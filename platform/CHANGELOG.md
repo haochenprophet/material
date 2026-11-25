@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.44.0 — 2026-11-25
+
+### Graceful Degradation
+- DegradationManager：fallback、只读/离线、依赖健康，10 PASS。
+- AUT-099 DONE；backlog 123/1300。
+
 ## 1.43.0 — 2026-11-25
 
 ### Observability Metrics

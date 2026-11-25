@@ -161,3 +161,8 @@
 - AUT-095/096/097：多端 SSR、消息队列、任务调度由现有服务端渲染/Outbox/CLI 队列复用关闭。
 - AUT-098：MetricsRegistry 指标注册表（9 PASS）。
 - 下一步：AUT-099 降级。
+
+## Cycle 26 — 2026-11-25 23:15
+
+- 开发：DegradationManager（fallback/只读/离线/依赖健康），10 PASS。
+- 回填 AUT-099；下一步 AUT-100 模块化单体演进（现有架构复用）。
