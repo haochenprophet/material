@@ -172,6 +172,7 @@ $required = [
     'app/Data/AuditChainEngine.php',
     'app/Data/TenantIsolationEngine.php',
     'app/Repository/PdoTaskRepository.php',
+    'app/Repository/PdoSalesOrderRepository.php',
     'app/Storage/LocalFileStorage.php',
     'app/Repository/PdoFileRepository.php',
     'app/Repository/PdoCommentRepository.php',

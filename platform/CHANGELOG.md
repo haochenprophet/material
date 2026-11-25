@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 — 2026-11-26
+
+### Sales Order Persistence
+- PdoSalesOrderRepository：订单/行事务、税/运费/优惠、状态；13 PASS。
+- AUT-2202 DONE；backlog 2202/2250。
+
 ## 1.99.0 — 2026-11-26
 
 ### Tenant Approval Guard

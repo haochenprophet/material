@@ -1,0 +1,66 @@
+<?php
+declare(strict_types=1);
+
+/** Transactional sales order persistence on MySQL sales_order/sales_order_line. */
+final class PdoSalesOrderRepository
+{
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    /**
+     * @param array<int,array{material_id:int,qty:float,unit_price:float,tax_rate?:float,listing_id?:int}> $items
+     */
+    public function create(int $buyerOrgId, ?int $buyerUserId, int $sellerOrgId, array $items, string $currency = 'CNY', float $shipping = 0.0, float $discount = 0.0, ?string $remark = null, string $orderNo = ''): array
+    {
+        if ($buyerOrgId < 1 || $sellerOrgId < 1) { throw new InvalidArgumentException('买卖组织非法'); }
+        if ($items === []) { throw new InvalidArgumentException('订单行不能为空'); }
+        $subtotal = 0.0; $tax = 0.0;
+        foreach ($items as $i => $it) {
+            $qty = (float) ($it['qty'] ?? 0); $price = (float) ($it['unit_price'] ?? 0); $rate = (float) ($it['tax_rate'] ?? 13);
+            if (!isset($it['material_id']) || (int) $it['material_id'] < 1 || $qty <= 0 || $price < 0 || $rate < 0) { throw new InvalidArgumentException('订单行非法'); }
+            $amount = $qty * $price; $subtotal += $amount; $tax += $amount * $rate / 100;
+        }
+        if ($shipping < 0 || $discount < 0 || $discount > $subtotal) { throw new InvalidArgumentException('运费/优惠非法'); }
+        $total = max(0.0, $subtotal + $tax + $shipping - $discount);
+        $orderNo = $orderNo !== '' ? $orderNo : 'SO-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 8));
+        $uuid = sprintf('%s-%s-%s-%s-%s', bin2hex(random_bytes(4)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(6)));
+        $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare("INSERT INTO sales_order (uuid,order_no,buyer_org_id,buyer_user_id,seller_org_id,status,currency,subtotal,tax,shipping,discount,total,remark) VALUES (?,?,?,?,?,'pending_payment',?,?,?,?,?,?,?)");
+            $stmt->execute([$uuid, $orderNo, $buyerOrgId, $buyerUserId, $sellerOrgId, strtoupper(substr($currency, 0, 3)), $subtotal, $tax, $shipping, $discount, $total, $remark]);
+            $orderId = (int) $this->pdo->lastInsertId();
+            $line = $this->pdo->prepare("INSERT INTO sales_order_line (order_id,line_no,material_id,listing_id,qty,unit_price,tax_rate,amount,status) VALUES (?,?,?,?,?,?,?,?,'pending')");
+            foreach (array_values($items) as $i => $it) {
+                $amount = (float) $it['qty'] * (float) $it['unit_price'];
+                $line->execute([$orderId, $i + 1, (int) $it['material_id'], $it['listing_id'] ?? null, $it['qty'], $it['unit_price'], $it['tax_rate'] ?? 13, $amount]);
+            }
+            $this->pdo->commit();
+            return ['id' => $orderId, 'order_no' => $orderNo, 'total' => round($total, 4), 'status' => 'pending_payment'];
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+    }
+
+    public function find(string $orderNo): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sales_order WHERE order_no=?');
+        $stmt->execute([$orderNo]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) { return null; }
+        $lines = $this->pdo->prepare('SELECT line_no,material_id,qty,unit_price,tax_rate,amount,status FROM sales_order_line WHERE order_id=? ORDER BY line_no');
+        $lines->execute([(int) $row['id']]);
+        $row['lines'] = $lines->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        return $row;
+    }
+
+    public function updateStatus(string $orderNo, string $status): void
+    {
+        $allowed = ['pending_payment', 'paid', 'allocating', 'shipped', 'received', 'completed', 'cancelled', 'after_sales'];
+        if (!in_array($status, $allowed, true)) { throw new InvalidArgumentException('订单状态非法'); }
+        $stmt = $this->pdo->prepare('UPDATE sales_order SET status=? WHERE order_no=?');
+        $stmt->execute([$status, $orderNo]);
+        if ($stmt->rowCount() === 0) { throw new RuntimeException('订单不存在'); }
+    }
+}
