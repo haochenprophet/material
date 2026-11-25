@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.71.0 — 2026-11-26
+
+### Data Subscription
+- DataSubscriptionEngine：目录/年付/席位/API 额度/超额计费；12 PASS。
+- AUT-248 DONE；backlog 312/2100。
+
 ## 1.70.0 — 2026-11-26
 
 ### Ad Auction
