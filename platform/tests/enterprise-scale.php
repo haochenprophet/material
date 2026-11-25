@@ -15,6 +15,7 @@ $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('CREATE TABLE sc_enterprise (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, name TEXT NOT NULL, enterprise_type TEXT DEFAULT \'both\', status TEXT DEFAULT \'pending\', industry TEXT, region TEXT, scale TEXT DEFAULT \'small\', employee_count INTEGER DEFAULT 0, credit_level TEXT DEFAULT \'new\', public_summary TEXT, logo_path TEXT, created_at TEXT, updated_at TEXT)');
 $pdo->exec('CREATE TABLE sc_enterprise_metric (id INTEGER PRIMARY KEY AUTOINCREMENT, enterprise_id INTEGER NOT NULL, metric_date TEXT NOT NULL, gmv REAL DEFAULT 0, order_count INTEGER DEFAULT 0, response_rate REAL DEFAULT 0, delivery_score REAL DEFAULT 0, quality_score REAL DEFAULT 0, created_at TEXT)');
+$pdo->exec('CREATE TABLE sc_enterprise_member (id INTEGER PRIMARY KEY AUTOINCREMENT, enterprise_id INTEGER NOT NULL, user_id INTEGER NOT NULL, member_role TEXT DEFAULT \'buyer\', status TEXT DEFAULT \'invited\', joined_at TEXT, created_at TEXT, UNIQUE(enterprise_id,user_id))');
 $pdo->exec("INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,credit_level) VALUES ('E1','深圳智能终端','buyer','active','电子','深圳','medium','A')");
 $pdo->exec("INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,credit_level) VALUES ('E2','华东工业供应链','seller','active','工业','上海','large','B')");
 $pdo->exec("INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,credit_level) VALUES ('E3','待审企业','both','pending','电子','深圳','small','new')");
@@ -36,6 +37,19 @@ ent_check('未公开不可见', $repo->findPublic(3) === null);
 $summary = $repo->publicSummary();
 ent_check('公开汇总', $summary['active'] === 2 && $summary['buyers'] === 1 && $summary['sellers'] === 1);
 ent_check('指标读取', count($repo->metrics(1)) === 1);
+$memberId = $repo->addMember(1, 101, 'admin');
+$memberAgain = $repo->addMember(1, 101, 'admin');
+ent_check('企业成员创建', $memberId > 0 && $memberAgain === $memberId && count($repo->members(1)) === 1);
+$repo->setMemberStatus($memberId, 'active');
+$member = $repo->members(1)[0];
+ent_check('成员激活', (string) $member['status'] === 'active' && $member['joined_at'] !== null);
+$metricId = $repo->upsertMetric(1, '2026-11-25', 20000, 20, 99.0, 4.9, 4.7);
+$metricAgain = $repo->upsertMetric(1, '2026-11-25', 21000, 21, 99.2, 4.9, 4.8);
+$metrics = $repo->metrics(1);
+ent_check('指标 upsert', $metricId > 0 && $metricAgain === $metricId && count($metrics) === 2 && abs((float) $metrics[0]['gmv'] - 21000.0) < 0.001);
+$badRole = false;
+try { $repo->addMember(1, 102, 'root'); } catch (InvalidArgumentException) { $badRole = true; }
+ent_check('非法角色拒绝', $badRole);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

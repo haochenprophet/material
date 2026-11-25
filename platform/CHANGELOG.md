@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0 — 2026-11-25
+
+### Commercial Scale Batch 1
+- 执行企业域首批 8 条任务：企业档案/成员/租户/分层/生命周期/名录/详情/无障碍。
+- 企业仓储新增成员列表/添加/状态、指标 upsert；enterprise-scale 13 PASS。
+- 商业队列 DONE 8 / PENDING 992；真实数据/压测仍 OUT_OF_SCOPE 非阻塞。
+
 ## 1.12.0 — 2026-11-25
 
 ### Commercial Scope Adjustment

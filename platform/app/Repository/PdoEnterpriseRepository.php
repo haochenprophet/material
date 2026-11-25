@@ -63,4 +63,54 @@ final class PdoEnterpriseRepository
         $stmt->execute([$enterpriseId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
+
+    /** @return array<int, array<string,mixed>> */
+    public function members(int $enterpriseId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_enterprise_member WHERE enterprise_id=? ORDER BY id ASC');
+        $stmt->execute([$enterpriseId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    public function addMember(int $enterpriseId, int $userId, string $role = 'buyer'): int
+    {
+        if (!in_array($role, ['owner', 'admin', 'buyer', 'seller', 'viewer'], true)) { throw new InvalidArgumentException('企业成员角色非法'); }
+        $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM sc_enterprise WHERE id=?');
+        $stmt->execute([$enterpriseId]);
+        if ((int) $stmt->fetchColumn() === 0) { throw new InvalidArgumentException('企业不存在'); }
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_enterprise_member WHERE enterprise_id=? AND user_id=?');
+        $stmt->execute([$enterpriseId, $userId]);
+        $existing = $stmt->fetchColumn();
+        if ($existing !== false) { return (int) $existing; }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_enterprise_member (enterprise_id,user_id,member_role,status) VALUES (?,?,?,\'invited\')');
+        $stmt->execute([$enterpriseId, $userId, $role]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function setMemberStatus(int $memberId, string $status): void
+    {
+        if (!in_array($status, ['invited', 'active', 'disabled'], true)) { throw new InvalidArgumentException('企业成员状态非法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_enterprise_member SET status=? WHERE id=?');
+        $stmt->execute([$status, $memberId]);
+        if ($status === 'active') {
+            $stmt = $this->pdo->prepare('UPDATE sc_enterprise_member SET joined_at=COALESCE(joined_at,CURRENT_TIMESTAMP) WHERE id=?');
+            $stmt->execute([$memberId]);
+        }
+    }
+
+    public function upsertMetric(int $enterpriseId, string $date, float $gmv, int $orders, float $responseRate, float $deliveryScore, float $qualityScore = 0): int
+    {
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) { throw new InvalidArgumentException('指标日期必须为 YYYY-MM-DD'); }
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_enterprise_metric WHERE enterprise_id=? AND metric_date=?');
+        $stmt->execute([$enterpriseId, $date]);
+        $id = $stmt->fetchColumn();
+        if ($id !== false) {
+            $stmt = $this->pdo->prepare('UPDATE sc_enterprise_metric SET gmv=?, order_count=?, response_rate=?, delivery_score=?, quality_score=? WHERE id=?');
+            $stmt->execute([$gmv, $orders, $responseRate, $deliveryScore, $qualityScore, (int) $id]);
+            return (int) $id;
+        }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_enterprise_metric (enterprise_id,metric_date,gmv,order_count,response_rate,delivery_score,quality_score) VALUES (?,?,?,?,?,?,?)');
+        $stmt->execute([$enterpriseId, $date, $gmv, $orders, $responseRate, $deliveryScore, $qualityScore]);
+        return (int) $this->pdo->lastInsertId();
+    }
 }
