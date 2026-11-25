@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.21.0 — 2026-11-25
+
+### Autonomous Cycle 4: Read/Write Router
+- ReadWriteRouter：SELECT 走副本、写/事务走主库、轮询与主库回退。
+- AUT-007 DONE；自主 backlog 7/300。
+- read-write-router 8 PASS；循环仍为单任务立即继续。
+
 ## 1.20.0 — 2026-11-25
 
 ### Autonomous Cycle 3: Durable Saga

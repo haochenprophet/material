@@ -23,3 +23,10 @@
 - 开发：037 saga_instance/saga_step + SagaCoordinator
 - 测试：tests/saga.php 9 PASS
 - 下一步：AUT-007 读写分离
+
+## Cycle 4 — 2026-11-25 21:05
+
+- 学习/调研：读写分离、主库写、副本轮询、事务边界
+- 开发：ReadWriteRouter + tests/read-write-router.php
+- 测试：8 PASS
+- 下一步：AUT-008 分片/路由
