@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.0 — 2026-11-26
+
+### Key Rotation
+- KeyRotationEngine：AES-GCM/版本/轮换/重加密；13 PASS。
+- AUT-2109 DONE；backlog 2109/2200。
+
 ## 1.94.0 — 2026-11-26
 
 ### CSRF Audit
