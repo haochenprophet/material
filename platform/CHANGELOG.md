@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.0 — 2026-11-25
+
+### Commercial 1,000 Task Closure
+- 全部 1,000 条商业规模化任务处理完毕：DONE 227 / SKIPPED 773 / PENDING 0。
+- DONE 为已实现/基线覆盖；SKIPPED 为需外部基础设施、KYC/搜索/数据/运营链路等当前无法执行项。
+- 不留阻塞；10万/100万真实数据与生产压测仍为非阻塞 OUT_OF_SCOPE。
+
 ## 1.14.0 — 2026-11-25
 
 ### Commercial Scale Batch 2
