@@ -1,0 +1,56 @@
+# UI 进度与验收证据
+
+## Batch 1（UI-0005–UI-0009）
+
+| 任务 | 验收 |
+|---|---|
+| UI-0005 空状态/加载态 | 搜索页区分在售/旧库；`form.filter-bar` 与 `form.drop-form` 提交 loading；skeleton 工具类 |
+| UI-0006 键盘焦点/aria | 全局 `:focus-visible`、`aria-current`、`aria-busy`、skip-link |
+| UI-0007 移动端 | 390×844：`scrollWidth=390`，搜索条重排 |
+| UI-0008 车机横屏 | 1280×480：侧栏抽屉化、全宽内容、菜单入口 |
+| UI-0009 家电大屏 | 1920×1080：`scrollWidth=1905`，10-foot 字号/宽度 |
+
+截图：
+
+- `storage/preview/ui-home-390.png`
+- `storage/preview/ui-bom-390.png`
+- `storage/preview/ui-car-1280x480.png`
+- `storage/preview/ui-tv-1920.png`
+
+## Batch 2（UI-0010–UI-0015）
+
+| 任务 | 验收 |
+|---|---|
+| UI-0010 对比度 | axe-core color-contrast：`/`、`/bom`、`/search` 全部 0 violations |
+| UI-0011 重复 CTA | 首页移除重复“找料”标题区；BOM 动作保持单一入口 |
+| UI-0012 图标/文案 | 旧库 fallback 增加 file 图标；侧栏四组文案统一 |
+| UI-0013 CSS 预算 | 删除未使用 `.bom-cta/.bom-card`；CSS ≤60KB |
+| UI-0014 回归断言 | `tests/ui-system.php` 10 PASS，加入 release-check |
+| UI-0015 证据记录 | 本文件 + 截图 + axe 日志 |
+
+截图：
+
+- `storage/preview/ui-final-home-1440.png`
+- `storage/preview/ui-final-bom-1440.png`
+- `storage/preview/apple-sidebar2-1440.png`
+
+## 自动化验证
+
+```text
+tests/ui-system.php       10 PASS
+tests/a11y.php            14 PASS
+tests/perf.php             9 PASS
+tests/category-pages.php  22 PASS
+tests/regression.php      31 PASS / 1 SKIP
+verify.php               382 PASS
+release-check.php         53 READY
+```
+
+## 队列
+
+```text
+总任务：5000
+DONE：15
+PENDING：4985
+下一项：UI-0016
+```

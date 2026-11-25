@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+$pass = 0;
+$fail = 0;
+function ui_check(string $label, bool $ok): void
+{
+    global $pass, $fail;
+    if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; }
+    else { $fail++; echo '  FAIL  ' . $label . PHP_EOL; }
+}
+
+echo '格物致知 UI system tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+
+$groups = CuiSidebar::groups('buyer');
+$titles = array_column($groups, 'title');
+ui_check('侧栏四组', $titles === ['技术与资源', '商业角色', '后台与数据', '其他']);
+ui_check('侧栏每组非空', count(array_filter($groups, static fn (array $g): bool => $g['items'] !== [])) === 4);
+ui_check('主导航链接', count(CuiSidebar::items('buyer')) >= 15);
+
+$queue = (string) file_get_contents(PLATFORM_PATH . '/docs/UI-5000-QUEUE.md');
+ui_check('UI 队列 5000', preg_match_all('/^\|\s*UI-\d{4}\s*\|/m', $queue) === 5000);
+ui_check('UI 队列有 DONE', substr_count($queue, '| DONE |') >= 9);
+
+$css = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app.css');
+ui_check('CSS 预算 ≤60KB', strlen($css) <= 61440);
+ui_check('Apple 令牌', str_contains($css, '#f5f5f7') && str_contains($css, '#0071e3'));
+ui_check('四组样式', str_contains($css, '.side-group-title') && str_contains($css, '.side-item.active'));
+ui_check('多端断点', str_contains($css, 'max-width:440px') && str_contains($css, 'max-height:560px'));
+ui_check('无旧品牌', !str_contains($css, '物格云'));
+
+echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
+exit($fail === 0 ? 0 : 1);

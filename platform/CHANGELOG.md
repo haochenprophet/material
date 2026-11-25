@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.68.0 — 2026-11-25
+
+### UI Batch 2（UI-0010–UI-0015）
+- axe color-contrast：首页/BOM/搜索 0 violations。
+- 首页删除重复标题 CTA；旧库 fallback 图标统一。
+- 移除未使用 BOM CSS，CSS 预算保持 ≤60KB。
+- 新增 `tests/ui-system.php`，纳入 release-check。
+- 新增 `UI-PROGRESS.md` 验收证据。
+
 ## 0.67.1 — 2026-11-25
 
 ### UI Batch 1（UI-0005–UI-0009）

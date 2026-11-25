@@ -7,6 +7,7 @@ $categories = MaterialCategory::all();
 $categoryTotal = array_sum(array_map(static fn (array $c): int => empty($c['virtual']) ? (int) $c['count'] : 0, $categories));
 
 echo '<section class="cat-hub" id="categories">';
+echo '<h1 class="sr-only">格物致知 · 电子物料选型与 BOM 配单</h1>';
 echo '<form class="cat-hub-search cat-hub-search-top" action="' . Cui::url('/search') . '" method="get" role="search">';
 echo '<span class="hub-search-icon">' . Cui::icon('search') . '</span>';
 echo '<label class="sr-only" for="hub-q">搜索物料</label>';
@@ -37,11 +38,6 @@ foreach ($categories as $key => $c) {
 echo '</div>';
 echo '<div class="cat-hub-foot"><span><b>' . count($categories) . '</b> 个品类</span><span><b>' . number_format($categoryTotal) . '</b> 条旧库样本</span><span>价格为演示参考 · 支持 BOM 配单</span></div>';
 echo '</section>';
-
-echo CuiPageHeader::render([
-    'title' => '找料，不再靠猜',
-    'subtitle' => '检测过、可追溯、可寄售的电子物料；上传 BOM，30 分钟出报价。',
-]);
 
 echo CuiChips::render([
     ['label' => '全部', 'active' => true],
