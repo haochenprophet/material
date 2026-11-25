@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.77.0 — 2026-11-26
+
+### Ops Assistant
+- OpsAssistantEngine：异常检测/建议排序/人工确认；14 PASS。
+- AUT-277 DONE；backlog 341/2100。
+
 ## 1.76.0 — 2026-11-26
 
 ### Recommendation Engine
