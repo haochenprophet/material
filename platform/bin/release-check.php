@@ -162,6 +162,7 @@ $checks = [
     'file_upload_wiring' => PLATFORM_PATH . '/tests/file-upload-wiring.php',
     'search_index_persistence' => PLATFORM_PATH . '/tests/search-index-persistence.php',
     'recommendation_events' => PLATFORM_PATH . '/tests/recommendation-events.php',
+    'warehouse_etl' => PLATFORM_PATH . '/tests/warehouse-etl.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

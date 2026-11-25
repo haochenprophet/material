@@ -537,3 +537,8 @@
 
 - 开发：052 sc_recommendation_event + repository，13 PASS；对象154。
 - 回填 AUT-2218；下一步 AUT-2219 数据仓库 ETL。
+
+## Cycle 96 — 2026-11-26 10:25
+
+- 开发：DataWarehouseEtlEngine + bin/dw-etl；本地0订单快照；11 PASS。
+- 回填 AUT-2219；下一步 AUT-2220 备份异地。

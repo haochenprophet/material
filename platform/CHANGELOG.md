@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.7.0 — 2026-11-26
+
+### Warehouse ETL
+- DataWarehouseEtlEngine + dw-etl；11 PASS；本地0订单快照。
+- AUT-2219 DONE；backlog 2219/2250。
+
 ## 3.6.0 — 2026-11-26
 
 ### Recommendation Telemetry
