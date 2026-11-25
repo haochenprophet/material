@@ -211,3 +211,10 @@
 - 开发：bin/system-audit.php，生成 SYSTEM-AUDIT.md 与 OPTIMIZATION-MASTER-PLAN.md。
 - 基线：117 PHP/114 类/51 页面/52 路由/104 测试/53 迁移/168 文档；141 对象/498 索引/4 TODO。
 - 新增 100 条全面优化任务（AUT-1601–1700）；下一步 AUT-184 移动端。
+
+## Cycle 35 — 2026-11-26 00:15
+
+- 调研：4 万注册用户容量模型（保守/目标/峰值），REALTIME-40K-ARCHITECTURE.md。
+- 开发：sc_user_presence + PdoPresenceRepository + heartbeat/online API + messages 心跳；presence 11 PASS。
+- 新增 100 条实时在线任务（AUT-1701–1800）。
+- 下一步：AUT-184 移动端。

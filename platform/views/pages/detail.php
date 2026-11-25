@@ -90,7 +90,7 @@ $buy .= '<h2 class="title-lg">' . CuiHtml::e($d['title']) . '</h2>';
 $buy .= '<div class="price-lg">' . CuiHtml::e($d['price']) . ' <small>/ ' . CuiHtml::e($d['unit']) . '（' . CuiHtml::e($d['tax']) . '）</small></div>';
 $buy .= CuiTable::render(['数量', '单价'], array_map(static fn ($t) => [$t[0], $t[1]], $d['tier']), ['class' => 'tier-table static-table compact']);
 $buy .= '<div class="kv"><b>库存</b><span>' . CuiHtml::e($d['stock']) . '</span><b>交期</b><span>' . CuiHtml::e($d['lead']) . '</span><b>质保</b><span>' . CuiHtml::e($d['warranty']) . '</span><b>封装</b><span>' . CuiHtml::e($d['package']) . '</span><b>卖家</b><span>' . CuiHtml::e($d['seller']) . '</span></div>';
-$buy .= '<div class="buy-actions">' . CuiButton::render(['label' => '加入询价', 'data' => ['action' => 'toast', 'toast' => '已加入询价']]) . CuiButton::render(['label' => '立即购买', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：跳转支付']]) . '</div>';
+$buy .= '<div class="buy-actions">' . CuiButton::render(['label' => '加入询价', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 询价')]) . CuiButton::render(['label' => '购买咨询', 'variant' => 'primary', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 购买咨询')]) . '</div>';
 if ($store !== null) {
     $buy .= '<div class="merchant-mini"><div><b>' . CuiHtml::e((string) $store['name']) . '</b><br><small class="muted">商家信用 ' . CuiHtml::e((string) ($store['grade'] ?? 'NA')) . ' · 评分 ' . number_format((float) ($store['rating'] ?? 0), 1) . '</small></div>'
         . CuiButton::render(['label' => '进入商家商城', 'href' => '/shop/' . rawurlencode((string) $store['slug'])]) . '</div>';
@@ -208,4 +208,4 @@ if ($dbProduct !== null) {
 }
 echo '</div>';
 
-echo '<div class="sticky-buy"><div class="price-lg">' . CuiHtml::e($d['price']) . ' <small>/ ' . CuiHtml::e($d['unit']) . '</small></div>' . CuiButton::render(['label' => '询价']) . CuiButton::render(['label' => '立即购买', 'variant' => 'primary']) . '</div>';
+echo '<div class="sticky-buy"><div class="price-lg">' . CuiHtml::e($d['price']) . ' <small>/ ' . CuiHtml::e($d['unit']) . '</small></div>' . CuiButton::render(['label' => '询价', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 询价')]) . CuiButton::render(['label' => '购买咨询', 'variant' => 'primary', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 购买咨询')]) . '</div>';

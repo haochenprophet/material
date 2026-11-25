@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.56.0 — 2026-11-26
+
+### 40k Realtime Architecture
+- 容量模型 + WebSocket/Redis/MQ/分片目标架构。
+- 在线状态表/心跳/在线统计 API；presence 11 PASS。
+- 新增 100 条实时在线任务（AUT-1701–1800）。
+
 ## 1.55.0 — 2026-11-26
 
 ### Full System Audit

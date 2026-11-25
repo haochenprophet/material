@@ -108,6 +108,7 @@ $checks = [
     'inventory_forecast' => PLATFORM_PATH . '/tests/inventory-forecast.php',
     'cost_model' => PLATFORM_PATH . '/tests/cost-model.php',
     'service_ticket' => PLATFORM_PATH . '/tests/service-ticket.php',
+    'presence' => PLATFORM_PATH . '/tests/presence.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

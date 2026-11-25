@@ -268,6 +268,26 @@ final class CuiRouter
             // finance view 由 GET 路由处理
         }
 
+        if ($path === '/api/presence/heartbeat' && $method === 'POST') {
+            header('Content-Type: application/json; charset=utf-8');
+            if (!Auth::check()) { http_response_code(401); echo json_encode(['ok' => false, 'error' => 'unauthorized']); return; }
+            $u = Auth::user();
+            try {
+                (new PdoPresenceRepository(Database::pdo()))->heartbeat((int) ($u['id'] ?? 0), (string) ($u['role'] ?? 'buyer'));
+                echo json_encode(['ok' => true]);
+            } catch (Throwable) { http_response_code(400); echo json_encode(['ok' => false, 'error' => 'heartbeat failed']); }
+            return;
+        }
+
+        if ($path === '/api/presence/online' && $method === 'GET') {
+            header('Content-Type: application/json; charset=utf-8');
+            try {
+                $repo = new PdoPresenceRepository(Database::pdo());
+                echo json_encode(['ok' => true, 'data' => ['total' => $repo->onlineTotal(), 'roles' => $repo->onlineCounts()]], JSON_UNESCAPED_UNICODE);
+            } catch (Throwable) { http_response_code(400); echo json_encode(['ok' => false, 'error' => 'presence unavailable']); }
+            return;
+        }
+
         if ($path === '/api/messages/poll' && $method === 'GET') {
             header('Content-Type: application/json; charset=utf-8');
             if (!Auth::check()) { http_response_code(401); echo json_encode(['ok' => false, 'error' => 'unauthorized']); return; }

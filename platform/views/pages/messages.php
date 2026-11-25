@@ -74,5 +74,7 @@ echo '<p class="hint">联系买家/卖家：填写对方用户 ID，选择“一
     } catch(e){}
   }
   setInterval(poll, 3000);
+  fetch('/api/presence/heartbeat', {method:'POST', headers:{'Accept':'application/json'}}).catch(()=>{});
+  setInterval(()=>fetch('/api/presence/heartbeat', {method:'POST', headers:{'Accept':'application/json'}}).catch(()=>{}), 60000);
 })();
 </script>

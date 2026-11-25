@@ -16,6 +16,7 @@ final class CuiHeader
         ['label' => '企业', 'href' => '/enterprise', 'key' => 'enterprise'],
         ['label' => '商家', 'href' => '/merchant', 'key' => 'merchant'],
         ['label' => '服务支持', 'href' => '/service', 'key' => 'service'],
+        ['label' => '消息', 'href' => '/messages', 'key' => 'messages'],
         ['label' => '技术资源', 'href' => '/developers', 'key' => 'developers'],
     ];
 

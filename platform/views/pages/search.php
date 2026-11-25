@@ -8,6 +8,26 @@ if ($q !== '') {
         return mb_stripos($p['title'] . ' ' . $p['spec'], $q) !== false;
     }));
 }
+$stockFilter = (string) ($_GET['stock'] ?? '');
+$gradeFilter = (string) ($_GET['grade'] ?? '');
+$locationFilter = (string) ($_GET['location'] ?? '');
+$sort = (string) ($_GET['sort'] ?? '');
+if ($stockFilter === 'in') {
+    $products = array_values(array_filter($products, static fn(array $p): bool => (int) preg_replace('/\D+/', '', (string) ($p['stock'] ?? '0')) > 0));
+}
+if ($gradeFilter !== '') {
+    $products = array_values(array_filter($products, static fn(array $p): bool => mb_stripos((string) ($p['badge'] ?? ''), $gradeFilter) !== false));
+}
+if ($locationFilter !== '') {
+    $products = array_values(array_filter($products, static fn(array $p): bool => mb_stripos((string) ($p['location'] ?? ''), $locationFilter) !== false));
+}
+if ($sort === 'price_asc') {
+    usort($products, static function (array $a, array $b): int {
+        $pa = (float) preg_replace('/[^0-9.]/', '', (string) ($a['price'] ?? '0'));
+        $pb = (float) preg_replace('/[^0-9.]/', '', (string) ($b['price'] ?? '0'));
+        return $pa <=> $pb;
+    });
+}
 $categoryHits = MaterialCategory::search($q);
 $legacyHits = [];
 if ($q !== '' && Database::configured()) {
@@ -54,12 +74,13 @@ if ($legacyHits !== []) {
     echo '</div></div>';
 }
 
+$base = '/search?q=' . rawurlencode($q);
 echo CuiChips::render([
-    ['label' => '全部', 'active' => true],
-    ['label' => '有库存', 'href' => '/search?q=' . rawurlencode($q)],
-    ['label' => 'A 级质检', 'href' => '/search?q=' . rawurlencode($q)],
-    ['label' => '48h 发货', 'href' => '/search?q=' . rawurlencode($q)],
-    ['label' => '价格从低到高', 'href' => '/search?q=' . rawurlencode($q)],
+    ['label' => '全部', 'href' => $base, 'active' => $stockFilter === '' && $gradeFilter === '' && $locationFilter === '' && $sort === ''],
+    ['label' => '有库存', 'href' => $base . '&stock=in', 'active' => $stockFilter === 'in'],
+    ['label' => 'A 级质检', 'href' => $base . '&grade=A', 'active' => $gradeFilter === 'A'],
+    ['label' => '深圳现货', 'href' => $base . '&location=' . rawurlencode('深圳'), 'active' => $locationFilter === '深圳'],
+    ['label' => '价格从低到高', 'href' => $base . '&sort=price_asc', 'active' => $sort === 'price_asc'],
 ]);
 
 if ($products === []) {
