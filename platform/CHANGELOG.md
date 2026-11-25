@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.64.0 — 2026-11-26
+
+### Backup & Restore Baseline
+- bin/backup-create.php：mysqldump + app 哈希清单；实际备份成功。
+- UI/多端重复任务去重；backlog 278/2100。
+
 ## 1.63.0 — 2026-11-26
 
 ### SEO

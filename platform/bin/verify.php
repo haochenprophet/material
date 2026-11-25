@@ -153,6 +153,7 @@ $required = [
     'bin/scale-model.php',
     'app/Repository/PdoServiceTicketRepository.php',
     'bin/system-audit.php',
+    'bin/backup-create.php',
     'app/Data/InventoryForecastEngine.php',
     'app/Data/CostModel.php',
     'app/Repository/PdoInventoryForecastRepository.php',
