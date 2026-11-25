@@ -176,6 +176,7 @@ $required = [
     'app/Repository/PdoSalesOrderRepository.php',
     'app/Repository/PdoPaymentSettlementRepository.php',
     'app/Repository/PdoInventoryReservationRepository.php',
+    'app/Repository/MigrationLedger.php',
     'app/Storage/LocalFileStorage.php',
     'app/Repository/PdoFileRepository.php',
     'app/Repository/PdoCommentRepository.php',

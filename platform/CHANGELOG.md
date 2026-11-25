@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 — 2026-11-26
+
+### Migration Ledger
+- MigrationLedger：校验和/幂等/回滚/漂移；12 PASS。
+- AUT-2206 DONE；backlog 2206/2250。
+
 ## 2.3.0 — 2026-11-26
 
 ### Permission Matrix
