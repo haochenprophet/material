@@ -40,6 +40,7 @@ final class CuiRouter
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
+            '/admin/categories' => ['view' => 'admin-categories', 'permission' => 'admin.view', 'layout' => ['title' => '品类管理', 'active' => 'admin-categories', 'variant' => 'admin']],
             '/admin/api-tokens' => ['view' => 'admin-api-tokens', 'permission' => 'admin.view', 'layout' => ['title' => 'API Token', 'active' => 'admin-api-tokens', 'variant' => 'admin']],
             '/ui' => ['view' => 'ui', 'layout' => ['title' => 'UI 组件库', 'active' => 'account']],
             '/trace' => ['view' => 'trace', 'layout' => ['title' => '版本与回溯', 'active' => 'account']],
@@ -461,6 +462,24 @@ final class CuiRouter
                 }
             }
             header('Location: ' . Cui::url('/admin/payments'));
+            return;
+        }
+
+        if ($path === '/admin/categories/save' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {
+                http_response_code(403);
+                return;
+            }
+            try {
+                $enabled = array_values(array_filter((array) ($_POST['enabled'] ?? []), 'is_string'));
+                $sort = is_array($_POST['sort'] ?? null) ? $_POST['sort'] : [];
+                MaterialCategory::saveSettings($enabled, $sort);
+                Cui::flash('category_admin_result', '品类设置已保存');
+            } catch (Throwable $e) {
+                Cui::flash('category_admin_error', '保存失败：' . $e->getMessage());
+            }
+            header('Location: ' . Cui::url('/admin/categories'));
             return;
         }
 
