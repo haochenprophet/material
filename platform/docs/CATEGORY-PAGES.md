@@ -39,7 +39,7 @@
 
 ## 2. 分类体系
 
-13 个一级品类，参考立创商城：
+14 个一级品类（13 个旧库 Part Type + 光电器件虚拟归类），参考立创商城：
 
 ```text
 电阻 / 电容 / 电感磁珠 / 连接器
@@ -54,24 +54,24 @@
 - `guide`：采购/选型提示
 
 配置：`platform/config/category-pages.php`
-样本：`platform/database/fixtures/category-samples.json`（13×8=104 条）
+样本：`platform/database/fixtures/category-samples.json`（14×8=112 条）
 
 ## 3. 页面
 
 | 路由 | 内容 |
 |---|---|
-| `/` | 搜索框上方 13 品类卡 + 品类搜索 |
+| `/` | 搜索框上方 14 品类卡 + 品类搜索 |
 | `/category/{slug}` | hero、统计、子类 chips、商家/价格/交期筛选、报价卡、参数/商家侧栏 |
 
 数据表：
 - `material.category_key` / `subcategory_key`（014 迁移）
-- 演示报价：104 条材料 + 104 条 listing，均标 `sample=true` / `legacy-cis`
+- 演示报价：112 条材料 + 112 条 listing，均标 `sample=true` / `legacy-cis`
 
 页面价格/库存/交期为**演示参考**，不是立创或商家的真实报价。
 
 ## 4. 任务队列
 
-`docs/CATEGORY-TASK-QUEUE.md`：500 条，覆盖 13 类 × 36 条 + 32 条全局/发布任务。
+`docs/CATEGORY-TASK-QUEUE.md`：500 条，覆盖原 13 类 × 36 条 + 32 条全局/发布任务；第 14 类光电器件为补充页，不改变原 500 任务编号。
 
 - 已形成数据/配置/仓储/页面/筛选/分页/搜索直达/SEO/测试基础；当前 500 DONE / 0 PENDING。
 - 剩余：真机、a11y、axe/Lighthouse、API、后台、SEO、压测、最终验收等。

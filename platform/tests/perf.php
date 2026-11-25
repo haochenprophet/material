@@ -65,9 +65,9 @@ foreach (array_keys(MaterialCategory::all()) as $slug) {
     $catViewport = $catViewport && str_contains($category, 'name="viewport"');
     $catExternalImg = $catExternalImg || preg_match('#<img[^>]+src="https?://#i', $category) === 1;
 }
-check('13 品类 HTML <180KB', $catMax < 180 * 1024, $catMax . ' bytes');
-check('13 品类 viewport', $catViewport);
-check('13 品类无外部图片', !$catExternalImg);
+check('14 品类 HTML <180KB', $catMax < 180 * 1024, $catMax . ' bytes');
+check('14 品类 viewport', $catViewport);
+check('14 品类无外部图片', !$catExternalImg);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 $out = (string) ob_get_clean();

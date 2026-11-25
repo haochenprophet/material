@@ -40,6 +40,7 @@ final class LegacyPartClassifier
             'communication' => preg_match('/WIFI|WLAN|802\.11/', $t) ? 'wifi' : (preg_match('/BLUETOOTH|\bBT\b/', $t) ? 'bluetooth' : (preg_match('/LTE|GSM|3G|4G|5G|CELL/', $t) ? 'cellular' : (preg_match('/GPS|GNSS/', $t) ? 'gps' : (preg_match('/NFC/', $t) ? 'nfc' : 'communication')))),
             'system' => preg_match('/VIBRAT/', $t) ? 'vibrator' : (preg_match('/BUZZER|SPEAKER/', $t) ? 'buzzer' : (preg_match('/FAN/', $t) ? 'fan' : (preg_match('/BATTERY/', $t) ? 'battery' : (preg_match('/ANTENNA/', $t) ? 'antenna' : 'module')))),
             'mechanical' => preg_match('/\bNUT\b/', $t) ? 'nut' : (preg_match('/\bSCREW\b/', $t) ? 'screw' : (preg_match('/STANDOFF|SPACER/', $t) ? 'standoff' : (preg_match('/HEATSINK|COOLER/', $t) ? 'heatsink' : (preg_match('/SHIELD/', $t) ? 'shield' : 'mechanical')))),
+            'optoelectronics' => preg_match('/LED\s*DRIVER/', $t) ? 'led_driver' : (preg_match('/OPTO|COUPLER|PHOTOCOUPLER/', $t) ? 'optocoupler' : (preg_match('/PHOTO\s*SENSOR|LIGHT\s*SENSOR|PHOTODIODE|PHOTOTRANS/', $t) ? 'photo_sensor' : (preg_match('/LASER/', $t) ? 'laser' : (preg_match('/DISPLAY|LCD|OLED|SEGMENT/', $t) ? 'display' : (preg_match('/\bLED\b/', $t) ? 'led' : 'other'))))),
             default => 'other',
         };
     }

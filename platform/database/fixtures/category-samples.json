@@ -1,7 +1,7 @@
 {
     "source": "material/database/hardware.sql",
     "source_table": "Greatwall CIS",
-    "generated_at": "2026-11-25T11:25:43+08:00",
+    "generated_at": "2026-11-25T14:15:49+08:00",
     "total_rows": 25267,
     "categories": {
         "resistor": {
@@ -1015,6 +1015,84 @@
                     "package": "SMD",
                     "subcategory_key": "nut",
                     "subcategory_name": "螺母"
+                }
+            ]
+        },
+        "optoelectronics": {
+            "key": "optoelectronics",
+            "legacy_count": 370,
+            "samples": [
+                {
+                    "part_number": "02033-00050000",
+                    "component_name": "C.S CH7517A-BF QFN40",
+                    "description": "[HF]CHRONTEL DISPLAYPORT TO VGA",
+                    "value": "CH7517A-BF",
+                    "package": "SMD",
+                    "subcategory_key": "display",
+                    "subcategory_name": "显示"
+                },
+                {
+                    "part_number": "06059-00010000",
+                    "component_name": "PHOTO SENSOR AL3003 CHIPLED-8",
+                    "description": "[HF]LITE-ON",
+                    "value": "AL3003",
+                    "package": "SMD",
+                    "subcategory_key": "photo_sensor",
+                    "subcategory_name": "光电传感"
+                },
+                {
+                    "part_number": "06073-00510000",
+                    "component_name": "MULTI FUN SEN. LTR-553ALS-01",
+                    "description": "LITEON CHIPLED-8",
+                    "value": "LTR-553ALS-01",
+                    "package": "SMD",
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他光电"
+                },
+                {
+                    "part_number": "06087-00010000",
+                    "component_name": "LED DRIVER IC LM3553SD-NOPB",
+                    "description": "[HF]NS LLP12",
+                    "value": "LM3553SD-NOPB",
+                    "package": "SMD",
+                    "subcategory_key": "led_driver",
+                    "subcategory_name": "LED 驱动"
+                },
+                {
+                    "part_number": "06087-00760200",
+                    "component_name": "LED DRIVE IT8232FN-56B/BX-AS02",
+                    "description": "[HE]ITE QFN-32",
+                    "value": "IT8232FN-56B/BX-AS02",
+                    "package": "SMD",
+                    "subcategory_key": "led",
+                    "subcategory_name": "LED"
+                },
+                {
+                    "part_number": "TEMP154",
+                    "component_name": "PHOTOCOUPLER",
+                    "description": "EVERLIGH/EL357N(D)(TA)-G",
+                    "value": "EL357N(D)(TA)-G",
+                    "package": "SMD",
+                    "subcategory_key": "optocoupler",
+                    "subcategory_name": "光耦"
+                },
+                {
+                    "part_number": "13060-00510000",
+                    "component_name": "ZE600KL EMI LASERFPC SPRING",
+                    "description": "RAYHOME/RHC-CP-18T07",
+                    "value": "EMI_SPRING_2P",
+                    "package": "SMD",
+                    "subcategory_key": "laser",
+                    "subcategory_name": "激光"
+                },
+                {
+                    "part_number": "02037-00060000",
+                    "component_name": "C.S TOSHIBA TC358860XBG FBGA65",
+                    "description": "[HF]TOSHIBA DISPLAY BRIDGE IC",
+                    "value": "TC358860XBG",
+                    "package": "SMD",
+                    "subcategory_key": "display",
+                    "subcategory_name": "显示"
                 }
             ]
         }

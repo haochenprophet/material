@@ -1,9 +1,9 @@
 {
     "app": "物格云 MaterialGrid",
-    "version": "0.62.1",
-    "release": "git-ai-test-v0.62.1",
+    "version": "0.63.0",
+    "release": "git-ai-test-v0.63.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-25T14:11:04+08:00",
+    "generated_at": "2026-11-25T14:18:34+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -17,9 +17,9 @@
             "mtime": "2026-11-25T14:11:03+08:00"
         },
         "CHANGELOG.md": {
-            "size": 21203,
-            "sha256": "7134fbe9ba761ab127318ff794ef07a63ccd3345e2525911e2bd7702175bbbb5",
-            "mtime": "2026-11-25T14:11:04+08:00"
+            "size": 21438,
+            "sha256": "d511e53eec0a6ad470e20d7af800cf09c5e7c760e2d0052f3ad26f57356d00b4",
+            "mtime": "2026-11-25T14:18:00+08:00"
         },
         "README.md": {
             "size": 2931,
@@ -28,8 +28,8 @@
         },
         "VERSION": {
             "size": 8,
-            "sha256": "e8850099bac69c99f64c1b318bb582b24259dd146eb1061e6d298844535f9a54",
-            "mtime": "2026-11-25T14:11:04+08:00"
+            "sha256": "8b4104239df33d9451c40f201f66a186a79fbc478945fd268d3149ef629233f6",
+            "mtime": "2026-11-25T14:18:00+08:00"
         },
         "app/Api.php": {
             "size": 9557,
@@ -87,9 +87,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Domain/LegacyPartClassifier.php": {
-            "size": 4829,
-            "sha256": "f916cb38b3c872b73dc7789b6db141b58cfa2b25e718309de9082f5f4cad979b",
-            "mtime": "2026-11-25T12:00:23+08:00"
+            "size": 5221,
+            "sha256": "1fc7ba6c8f2797e41a855f54cab5c408b4071aa6090471794d36a1c8a903c61a",
+            "mtime": "2026-11-25T14:15:42+08:00"
         },
         "app/Domain/MaterialCategory.php": {
             "size": 4966,
@@ -212,9 +212,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Repository/PdoLegacyPartRepository.php": {
-            "size": 3917,
-            "sha256": "584712cddcb211faf6aeb7fa3f49f846021197a2a0b53109e9a2cb7c177c421b",
-            "mtime": "2026-11-25T12:02:18+08:00"
+            "size": 5469,
+            "sha256": "7a91587fb7013a515bb4824cfba5603570ff4a4bd9dcdd35e7f600365e7f928e",
+            "mtime": "2026-11-25T14:16:06+08:00"
         },
         "app/Repository/PdoListingRepository.php": {
             "size": 3198,
@@ -357,9 +357,9 @@
             "mtime": "2026-11-25T14:11:03+08:00"
         },
         "bin/build-category-samples.php": {
-            "size": 7747,
-            "sha256": "46ca8162847609cd99754243e93bfe6fafb742b238394476c89dcf148291c5e3",
-            "mtime": "2026-11-25T14:11:03+08:00"
+            "size": 9329,
+            "sha256": "3230ed6ec17e505f4c9ad70e580d094075543968994ec4c37a65f5beb64ff407",
+            "mtime": "2026-11-25T14:15:48+08:00"
         },
         "bin/category-alerts.php": {
             "size": 1468,
@@ -502,9 +502,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "config/category-pages.php": {
-            "size": 10850,
-            "sha256": "afe95b98ba10fd3c26cdf5dabb92b4c23d537ab7fec2a367b9e9d6ee98abb74b",
-            "mtime": "2026-11-25T11:32:14+08:00"
+            "size": 11742,
+            "sha256": "8eda2e944931efe3932bb0e0acf3041acd965c673ee5de1c9daf8f4f47c980ab",
+            "mtime": "2026-11-25T14:15:32+08:00"
         },
         "config/database.php": {
             "size": 576,
@@ -567,9 +567,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "database/fixtures/category-samples.json": {
-            "size": 43524,
-            "sha256": "6f6da4d599f2f1205e5318a6187669cfe104bab3941083fb177326d66d497a13",
-            "mtime": "2026-11-25T14:11:03+08:00"
+            "size": 46872,
+            "sha256": "a115dc77c1aeca15011b7460a24e4a9bc98a6c07b7b4d55e1d9f3dc2c0e73748",
+            "mtime": "2026-11-25T14:15:49+08:00"
         },
         "database/generated/mats_platform_next/001_master.sql": {
             "size": 22755,
@@ -737,9 +737,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "docs/CATEGORY-CLOSURE.md": {
-            "size": 2964,
-            "sha256": "5caa8b50ba16c7acf024a408f1a5624fb58900a16940db5c7d285131c43ec0b1",
-            "mtime": "2026-11-25T11:54:04+08:00"
+            "size": 3053,
+            "sha256": "f88fd5096eb372a5c5bbfbe3f7bc1fc71c3d11cc25d20169970d192c69f9c510",
+            "mtime": "2026-11-25T14:18:00+08:00"
         },
         "docs/CATEGORY-OPS.md": {
             "size": 1156,
@@ -747,14 +747,14 @@
             "mtime": "2026-11-25T11:53:35+08:00"
         },
         "docs/CATEGORY-PAGES.md": {
-            "size": 3210,
-            "sha256": "d6850c1dc24bf19ebf3177017b8079158dd55ef9a7370d891ae0d2e729775a36",
-            "mtime": "2026-11-25T12:00:23+08:00"
+            "size": 3337,
+            "sha256": "49dabdee0016fc4151baba9258b55fc7dd2b086076ceacb7f378bd4e28b6828f",
+            "mtime": "2026-11-25T14:18:00+08:00"
         },
         "docs/CATEGORY-QA.md": {
             "size": 2214,
             "sha256": "add5dd19b3e0edd016dbd0b690988b3da64e7ad97c07bacc7e977008d34e105b",
-            "mtime": "2026-11-25T11:54:04+08:00"
+            "mtime": "2026-11-25T14:18:00+08:00"
         },
         "docs/CATEGORY-TASK-QUEUE.md": {
             "size": 65597,
@@ -997,9 +997,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "framework/CuiIcon.php": {
-            "size": 4472,
-            "sha256": "896025801a6c216940ad5fcbeca5710de3d495c3bea3446e921122009a80aa74",
-            "mtime": "2026-11-25T14:10:41+08:00"
+            "size": 4625,
+            "sha256": "b19fc904b6d10b0cc499206994ed3a8d1537d65740c41516485eb7b9c3491afb",
+            "mtime": "2026-11-25T14:15:35+08:00"
         },
         "framework/CuiLayout.php": {
             "size": 3487,
@@ -1183,8 +1183,8 @@
         },
         "tests/a11y.php": {
             "size": 2352,
-            "sha256": "10311d85665711bc2931c8e42b1c63c3ccc53ac4363b13b92c6b8b6f4742eb42",
-            "mtime": "2026-11-25T14:11:03+08:00"
+            "sha256": "64ed3e30a6d72f2b23145e9ace0045e38249e3eb55b7e6a8009a61475fa0be19",
+            "mtime": "2026-11-25T14:16:14+08:00"
         },
         "tests/api-auth.php": {
             "size": 2546,
@@ -1233,13 +1233,13 @@
         },
         "tests/category-admin.php": {
             "size": 1692,
-            "sha256": "d04260517e3749596578e102a2be48184aca2c40264b79d4a86b1e36a6b0ae22",
-            "mtime": "2026-11-25T14:11:03+08:00"
+            "sha256": "33e62add51a7fd725ec793c306772b7737bf695ddb7bfc6b085a5cf69f96ca3e",
+            "mtime": "2026-11-25T14:18:30+08:00"
         },
         "tests/category-pages.php": {
-            "size": 4692,
-            "sha256": "2003adaeab16b7dbf19e7ecabea4fcca0db40bb3624c34fb94d1c7bfa9de2cc1",
-            "mtime": "2026-11-25T14:11:03+08:00"
+            "size": 4719,
+            "sha256": "e19b687e8d840b649d8561ee681ef007da2ae6fbeb3ea9b26880e36c3959d9a4",
+            "mtime": "2026-11-25T14:16:39+08:00"
         },
         "tests/comment-tree.php": {
             "size": 2907,
@@ -1373,13 +1373,13 @@
         },
         "tests/perf.php": {
             "size": 2387,
-            "sha256": "88fd8ccb0f399bc9ca5cbbebe4a28edac8c7bd6fa80ddb9b2eff22d6a68e1b41",
-            "mtime": "2026-11-25T14:11:04+08:00"
+            "sha256": "a580b7e950a39735175fd4cfd742c634707f07b861285715df64733f3bff05c1",
+            "mtime": "2026-11-25T14:16:14+08:00"
         },
         "tests/regression.php": {
             "size": 5523,
-            "sha256": "371dfe3ea5a4f8da4ddb02c1805d337aed175fe72bb5d78646ed393199ff13c8",
-            "mtime": "2026-11-25T14:11:04+08:00"
+            "sha256": "c73c0098ef1c42ea118054ca891b97e61f77bc90a033c5d858a8b707dee0a280",
+            "mtime": "2026-11-25T14:17:39+08:00"
         },
         "tests/reputation-live.php": {
             "size": 3481,
@@ -1502,9 +1502,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "views/pages/home.php": {
-            "size": 3938,
-            "sha256": "f20a0b5728a310cf290178d1010f02e4373a63fa54ed26ba3cad75f6e301344b",
-            "mtime": "2026-11-25T14:11:04+08:00"
+            "size": 3965,
+            "sha256": "96a51afa63850bd52be32c4e49d23592b8d41693aca22f964f6cda99767aed29",
+            "mtime": "2026-11-25T14:15:42+08:00"
         },
         "views/pages/legacy-parts.php": {
             "size": 4396,

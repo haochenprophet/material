@@ -91,6 +91,37 @@ foreach ($categories as $key => $meta) {
     foreach ($samples as $s) { $seen[$key . ':' . $s['part_number']] = true; }
     $out['categories'][$key] = ['key' => $key, 'legacy_count' => (int) $meta['count'], 'samples' => $samples];
 }
+$optoMeta = $categories['optoelectronics'] ?? null;
+if ($optoMeta !== null) {
+    $candidates = [];
+    foreach ($rows as $r) {
+        $text = (string) $r['Component_Name'] . ' ' . (string) $r['Description'] . ' ' . (string) $r['Value'];
+        if (!preg_match('/LED|OPTO|PHOTO|INFRARED|LASER|PHOTODIODE|PHOTOTRANS|DISPLAY|OLED|LCD/i', $text)) { continue; }
+        $pn = trim((string) $r['Part Number']);
+        if ($pn === '' || isset($seen['optoelectronics:' . $pn])) { continue; }
+        $sub = LegacyPartClassifier::subcategory('optoelectronics', $text);
+        if (!isset($optoMeta['subs'][$sub])) { $sub = 'other'; }
+        $candidates[$sub][] = [
+            'part_number' => mb_substr($pn, 0, 120),
+            'component_name' => mb_substr(trim((string) $r['Component_Name']), 0, 180),
+            'description' => mb_substr(trim((string) $r['Description']), 0, 220),
+            'value' => mb_substr(trim((string) $r['Value']), 0, 120),
+            'package' => mb_substr(trim((string) $r['Package_Type']), 0, 40),
+            'subcategory_key' => $sub,
+            'subcategory_name' => $optoMeta['subs'][$sub],
+        ];
+    }
+    $samples = [];
+    foreach ($candidates as $items) { $samples[] = $items[0]; }
+    foreach ($candidates as $items) {
+        foreach (array_slice($items, 1) as $item) {
+            if (count($samples) >= 8) { break 2; }
+            $samples[] = $item;
+        }
+    }
+    $out['categories']['optoelectronics'] = ['key' => 'optoelectronics', 'legacy_count' => (int) $optoMeta['count'], 'samples' => array_slice($samples, 0, 8)];
+}
+
 $dir = PLATFORM_PATH . '/database/fixtures';
 if (!is_dir($dir) && !mkdir($dir, 0777, true) && !is_dir($dir)) { fwrite(STDERR, "无法创建 fixtures\n"); exit(1); }
 $json = json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL;

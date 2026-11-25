@@ -124,4 +124,13 @@ return [
         'subs' => ['nut' => '螺母', 'screw' => '螺丝', 'standoff' => '支柱/垫片', 'heatsink' => '散热', 'shield' => '屏蔽', 'mechanical' => '其他结构件'],
         'guide' => ['螺纹规格与扭力必须匹配。', '散热件需核对热阻与界面材料。'],
     ],
+    'optoelectronics' => [
+        'name' => '光电器件', 'en' => 'Optoelectronics', 'lcsc' => '光电器件', 'legacy_type' => 'VIRTUAL_OPTO', 'count' => 370, 'virtual' => true,
+        'icon' => 'opto', 'color' => '#db2777', 'soft' => '#fdf2f8',
+        'tagline' => 'LED、光耦、光电传感、激光与显示',
+        'description' => '从旧库 06IC/07DISCRETE 中按 LED/PHOTO/OPTO/LASER 关键词归集；覆盖发光、感光、隔离与显示驱动。',
+        'params' => ['类型', '波长/颜色', '正向电流', '封装', '隔离/响应'],
+        'subs' => ['led' => 'LED', 'led_driver' => 'LED 驱动', 'optocoupler' => '光耦', 'photo_sensor' => '光电传感', 'laser' => '激光', 'display' => '显示', 'other' => '其他光电'],
+        'guide' => ['光耦需核对 CTR、隔离电压与速度。', 'LED 注意波长/色温、正向电流与散热。'],
+    ],
 ];
