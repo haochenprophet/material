@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.78.0 — 2026-11-25
+
+### BOM & Trade Batch
+- 订单页新增四步进度：已下单/已支付/已发货/已收货。
+- BOM 与交易 UI-2751–UI-3250 批次验收完成。
+- bom 11 / trade 17 / finance 21 / ui-system 18 PASS；UI 队列 3250 DONE。
+
 ## 0.77.0 — 2026-11-25
 
 ### Category Pages Batch

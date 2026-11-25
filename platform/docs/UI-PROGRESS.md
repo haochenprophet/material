@@ -53,6 +53,17 @@
 | 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
 | 对比度 | axe：首页/BOM/搜索 0 violations |
 
+## Batch 11（UI-2751–UI-3250 BOM 与交易领域）
+
+| 任务 | 验收 |
+|---|---|
+| BOM | 上传/解析/匹配/报价/空状态 |
+| 报价 | 明细、费用、合计、下单 |
+| 订单 | 商品、时间线、应付、收货 |
+| 订单进度 | 已下单/已支付/已发货/已收货四步 |
+| 结算 | T+7、佣金/服务费、差异 |
+| 证据 | `UI-BATCH-6-BOM-TRADE.md`；bom11/trade17/finance21 |
+
 ## Batch 10（UI-1701–UI-2750 品类页面领域）
 
 | 任务 | 验收 |
@@ -132,7 +143,7 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       17 PASS
+tests/ui-system.php       18 PASS
 tests/a11y.php            24 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
