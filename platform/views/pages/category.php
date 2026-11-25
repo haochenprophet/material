@@ -10,6 +10,7 @@ if ($meta === null) {
     return;
 }
 $stats = ['offers' => 0, 'merchants' => 0, 'min_price' => null, 'avg_lead' => 0, 'subs' => []];
+$legacyCount = (int) $meta['count'];
 $offers = [];
 $merchants = [];
 $page = max(1, (int) ($_GET['page'] ?? 1));
@@ -19,6 +20,7 @@ if (Database::configured()) {
     $repo = new PdoCategoryCatalogRepository(Database::pdo());
     $stats = $repo->stats($slug);
     $merchants = $repo->merchants($slug);
+    $legacyCount = (new PdoLegacyPartRepository(Database::pdo()))->count($slug);
     $totalPages = max(1, (int) ceil(max(0, (int) $stats['offers']) / $perPage));
     if ($page > $totalPages) { $page = $totalPages; }
     $offers = $repo->offers($slug, [
@@ -66,7 +68,7 @@ echo '<div class="cat-kicker">' . CuiHtml::e($meta['en']) . ' · LCSC 类目：'
 echo '<h1>' . CuiHtml::e($meta['name']) . '<span>' . CuiHtml::e($meta['tagline']) . '</span></h1>';
 echo '<p>' . CuiHtml::e($meta['description']) . '</p>';
 echo '<div class="cat-hero-stats">';
-echo '<div><b>' . number_format((int) $meta['count']) . '</b><span>旧库物料样本</span></div>';
+echo '<div><b>' . number_format($legacyCount) . '</b><span>旧库物料样本</span></div>';
 echo '<div><b>' . (int) $stats['offers'] . '</b><span>在售报价</span></div>';
 echo '<div><b>' . (int) $stats['merchants'] . '</b><span>商家</span></div>';
 $minPriceHtml = $stats['min_price'] !== null ? $price($stats['min_price']) : '—';
@@ -76,7 +78,7 @@ echo '</div></div>';
 echo '<div class="cat-hero-side"><span class="cat-watermark">' . Cui::icon((string) $meta['icon'], 'cat-icon-lg') . '</span>';
 echo '<div class="cat-guide"><b>选型提示</b><ul>';
 foreach ($meta['guide'] as $g) { echo '<li>' . CuiHtml::e($g) . '</li>'; }
-echo '</ul></div></div></section>';
+echo '</ul><a class="link" href="' . Cui::url('/category/' . rawurlencode($slug) . '/parts') . '">浏览 ' . number_format($legacyCount) . ' 条旧库样本 →</a></div></div></section>';
 
 echo '<div class="cat-layout">';
 echo '<main class="cat-main">';

@@ -6,7 +6,7 @@
 
 | 命令 | PASS | 覆盖 |
 |---|---|---|
-| `php platform/bin/verify.php` | 361 | 路由/API/页面/manifest/旧代码 |
+| `php platform/bin/verify.php` | 371 | 路由/API/页面/manifest/旧代码 |
 | `php platform/tests/run.php` | 31 | 状态机/定价/BOM/规则 |
 | `php platform/tests/api.php` | 23 | API 信封/订单/报价/BOM |
 | `php platform/tests/db.php` | 7 | 配置/仓储/失败路径 |
@@ -43,6 +43,7 @@
 | `php platform/tests/api-auth.php` | 11 | token/scope/401/403/429 |
 | `php platform/tests/category-pages.php` | 22 | 13 品类/104 样本/分页/搜索 |
 | `php platform/tests/category-admin.php` | 6 | 启停/排序/至少一类 |
+| `php platform/tests/legacy-parts.php` | 11 | 25k 旧库/分类/分页 |
 | `php platform/tests/a11y.php` | 14 | 语义/标签/alt/按钮 |
 | `php platform/tests/migration-extended.php` | 12 | 007–013 增量/无 DROP |
 | `php platform/tests/regression.php` | 27 | 8091/8095/8096/8097 |
@@ -64,9 +65,9 @@
 
 ## 3. 总览
 
-- 测试文件：49
-- `release-check.php`：50 项（46 离线 + 4 DB live）
-- 离线套件：46 个
+- 测试文件：50
+- `release-check.php`：51 项（47 离线 + 4 DB live）
+- 离线套件：47 个
 - live：4 个（设置 `DB_USER` 时）
 - 断言总数：约 328（各套件 PASS 相加，不含重复的 verify 子检查）
 

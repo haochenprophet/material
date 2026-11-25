@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.61.0 — 2026-11-25
+
+### Added
+- `legacy_part` 全量导入：25,267 条 Greatwall CIS 有效料号，13 类/子类。
+- `/category/{slug}/parts` 旧库样本检索/分页/子类过滤。
+- `tests/legacy-parts.php` 11 条；表数 93。
+- 连续自动化队列、默认决策、人工干预清单。
+
 ## 0.60.0 — 2026-11-25
 
 ### Final

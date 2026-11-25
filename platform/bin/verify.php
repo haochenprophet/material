@@ -89,11 +89,13 @@ $required = [
     'app/Repository/PdoSandboxPaymentRepository.php',
     'app/Repository/PdoCommissionRuleRepository.php',
     'app/Repository/PdoCategoryCatalogRepository.php',
+    'app/Repository/PdoLegacyPartRepository.php',
     'app/Repository/ApiTokenRepository.php',
     'app/Repository/OrderRepository.php',
     'app/Repository/PdoOrderRepository.php',
     'database/dev-schema.sql',
     'database/014_category_catalog.sql',
+    'database/015_legacy_parts.sql',
     'bin/dev-db.php',
     'app/Storage/Storage.php',
     'app/Storage/LocalStorage.php',
@@ -120,6 +122,7 @@ $required = [
     'app/Domain/CreditHistory.php',
     'app/Domain/FieldMapping.php',
     'app/Domain/MaterialCategory.php',
+    'app/Domain/LegacyPartClassifier.php',
     'app/Domain/CommissionCalculator.php',
     'app/Domain/PaymentService.php',
     'app/Domain/LedgerService.php',
@@ -165,6 +168,7 @@ $required = [
     'tests/commission.php',
     'tests/category-pages.php',
     'tests/category-admin.php',
+    'tests/legacy-parts.php',
     'tests/api-auth.php',
     'tests/a11y.php',
     'tests/migration-extended.php',
@@ -216,6 +220,7 @@ $required = [
     'views/pages/category.php',
     'views/pages/admin-category-quality.php',
     'views/pages/admin-categories.php',
+    'views/pages/legacy-parts.php',
     'views/pages/admin-api-tokens.php',
     'views/pages/login.php',
     'views/pages/error.php',
@@ -269,6 +274,9 @@ $required = [
     'docs/CATEGORY-OPS.md',
     'docs/CATEGORY-QA.md',
     'docs/CATEGORY-CLOSURE.md',
+    'docs/CONTINUATION-QUEUE.md',
+    'docs/AUTOMATION-DEFAULTS.md',
+    'docs/HUMAN-INTERVENTION.md',
     'docs/CATEGORY-TASK-QUEUE.md',
     'docs/API-AUTH.md',
     'docs/A11Y-PERF.md',
@@ -326,7 +334,7 @@ $phpCount > 0 ? ok('扫描 PHP 文件', (string) $phpCount) : bad('扫描 PHP �
 
 // 4. 类与组件
 echo '[4/7] 类与组件' . PHP_EOL;
-$classes = ['Cui', 'CuiHtml', 'CuiTheme', 'CuiIcon', 'CuiLayout', 'CuiPage', 'CuiHeader', 'CuiSidebar', 'CuiBottomNav', 'CuiButton', 'CuiBadge', 'CuiCard', 'CuiStat', 'CuiChips', 'CuiBreadcrumb', 'CuiPageHeader', 'CuiField', 'CuiTable', 'CuiEmpty', 'CuiProductCard', 'CuiMatchCard', 'CuiStepper', 'CuiUploader', 'CuiQcItem', 'CuiKpi', 'CuiRouter', 'DemoData', 'StateMachine', 'Pricing', 'BomMatcher', 'Api', 'Database', 'MaterialRepository', 'DemoMaterialRepository', 'Auth', 'Rbac', 'BomCsvParser', 'Storage', 'LocalStorage', 'BomUploadService', 'CuiFileDrop', 'PdoMaterialRepository', 'PdoListingRepository', 'PdoListingWriter', 'PdoListingReview', 'PdoSellerListingRepository', 'CatalogRepositoryFactory', 'OrderService', 'SettlementService', 'OrderStore', 'OrderPresenter', 'CatalogDetailPresenter', 'PaymentService', 'LedgerService', 'OrderRepository', 'PdoOrderRepository', 'PaymentCallbackService', 'IdempotencyStore', 'ReconciliationService', 'SqlMigrationInspector', 'MigrationRunner', 'PdoAuthRepository', 'LoginThrottle', 'CreditScoring', 'PdoReviewRepository', 'PdoCreditRepository', 'PdoStoreRepository', 'PdoCommerceRepository', 'ReviewPolicy', 'CreditHistory', 'PdoMerchantKycRepository', 'ImageStorage', 'LocalImageStorage', 'ImageUploadService', 'PdoMaterialImageRepository', 'MerchantContext', 'FieldMapping', 'PdoSandboxPaymentRepository', 'CommissionCalculator', 'PdoCommissionRuleRepository', 'MaterialCategory', 'PdoCategoryCatalogRepository', 'ApiAuth', 'ApiRateLimiter', 'ApiTokenRepository', 'ApiAuthException'];
+$classes = ['Cui', 'CuiHtml', 'CuiTheme', 'CuiIcon', 'CuiLayout', 'CuiPage', 'CuiHeader', 'CuiSidebar', 'CuiBottomNav', 'CuiButton', 'CuiBadge', 'CuiCard', 'CuiStat', 'CuiChips', 'CuiBreadcrumb', 'CuiPageHeader', 'CuiField', 'CuiTable', 'CuiEmpty', 'CuiProductCard', 'CuiMatchCard', 'CuiStepper', 'CuiUploader', 'CuiQcItem', 'CuiKpi', 'CuiRouter', 'DemoData', 'StateMachine', 'Pricing', 'BomMatcher', 'Api', 'Database', 'MaterialRepository', 'DemoMaterialRepository', 'Auth', 'Rbac', 'BomCsvParser', 'Storage', 'LocalStorage', 'BomUploadService', 'CuiFileDrop', 'PdoMaterialRepository', 'PdoListingRepository', 'PdoListingWriter', 'PdoListingReview', 'PdoSellerListingRepository', 'CatalogRepositoryFactory', 'OrderService', 'SettlementService', 'OrderStore', 'OrderPresenter', 'CatalogDetailPresenter', 'PaymentService', 'LedgerService', 'OrderRepository', 'PdoOrderRepository', 'PaymentCallbackService', 'IdempotencyStore', 'ReconciliationService', 'SqlMigrationInspector', 'MigrationRunner', 'PdoAuthRepository', 'LoginThrottle', 'CreditScoring', 'PdoReviewRepository', 'PdoCreditRepository', 'PdoStoreRepository', 'PdoCommerceRepository', 'ReviewPolicy', 'CreditHistory', 'PdoMerchantKycRepository', 'ImageStorage', 'LocalImageStorage', 'ImageUploadService', 'PdoMaterialImageRepository', 'MerchantContext', 'FieldMapping', 'PdoSandboxPaymentRepository', 'CommissionCalculator', 'PdoCommissionRuleRepository', 'MaterialCategory', 'PdoCategoryCatalogRepository', 'LegacyPartClassifier', 'PdoLegacyPartRepository', 'ApiAuth', 'ApiRateLimiter', 'ApiTokenRepository', 'ApiAuthException'];
 foreach ($classes as $class) {
     $exists = in_array($class, ['MaterialRepository', 'Storage', 'ImageStorage', 'OrderRepository'], true) ? interface_exists($class) : class_exists($class);
     $exists ? ok('class ' . $class) : bad('class ' . $class);

@@ -5,7 +5,7 @@
 `material/database/hardware.sql`（MS Access → MySQL dump）
 
 - 数据库：`hardware` / 导入学习库 `hardware_learning`
-- 主表：`Greatwall CIS`，**25,270 行**
+- 主表：`Greatwall CIS`，**25,267 条有效料号**
 - 次表：`TMPPRTS`
 - 字段：Part Type、Part Number、Component_Name、Description、Value、Package_Type 等
 
@@ -26,7 +26,7 @@
 | 04SYSTEM_COMPONENT | 系统组件 | 87 |
 | 01CPU | 处理器 | 67 |
 | 0CCOMMUNCATION | 通信模块 | 42 |
-| **合计** | **13 类** | **25,270** |
+| **合计** | **13 类** | **25,267** |
 
 封装：SMD 18,454 / DIP 6,660 / 空 156。
 

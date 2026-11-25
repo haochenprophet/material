@@ -18,6 +18,7 @@ final class CuiRouter
             '/' => ['view' => 'home', 'layout' => ['title' => '首页', 'active' => 'home']],
             '/search' => ['view' => 'search', 'layout' => ['title' => '寻料 / 搜索', 'active' => 'search']],
             '/category/{slug}' => ['view' => 'category', 'layout' => ['title' => '物料品类', 'active' => 'search']],
+            '/category/{slug}/parts' => ['view' => 'legacy-parts', 'layout' => ['title' => '旧库样本', 'active' => 'search']],
             '/p/{id}' => ['view' => 'detail', 'layout' => ['title' => '物料详情', 'active' => 'search']],
             '/bom' => ['view' => 'bom', 'layout' => ['title' => 'BOM 配单', 'active' => 'bom']],
             '/bom/{id}' => ['view' => 'quote', 'layout' => ['title' => '匹配与报价', 'active' => 'bom']],
@@ -759,7 +760,7 @@ final class CuiRouter
             if (($route['view'] ?? '') === 'search') {
                 $data['q'] = (string) ($_GET['q'] ?? '');
             }
-            if (($route['view'] ?? '') === 'category') {
+            if (in_array((string) ($route['view'] ?? ''), ['category', 'legacy-parts'], true)) {
                 $category = MaterialCategory::find((string) ($params['slug'] ?? ''));
                 if ($category === null) {
                     CuiPage::notFound('品类不存在');

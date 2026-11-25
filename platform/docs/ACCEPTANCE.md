@@ -10,8 +10,8 @@
 |---|---|---|
 | UI/页面 | **PASS（切片）** | 15 路由、25 UI class、响应式、PDA |
 | 业务流程 | **PASS（内存/会话）** | 报价/订单/结算/支付/账本/回调 |
-| 数据层 | **PASS（只读/开发表）** | PDO 仓储、SQLite、MySQL 92 表、DB→HTML |
-| 迁移 | **PASS（本地演练）** | `mats_platform_next2` 92 表 |
+| 数据层 | **PASS（只读/开发表）** | PDO 仓储、SQLite、MySQL 93 表、DB→HTML |
+| 迁移 | **PASS（本地演练）** | `mats_platform_next2` 93 表 |
 | 测试 | **PASS** | `release-check.php` 全部 PASS |
 | 回溯 | **PASS** | manifest/SHA-256/release/rollback |
 | 生产上线 | **NO-GO** | 见风险清单 |
@@ -26,12 +26,12 @@ php platform/bin/release-check.php
 
 关键数据：
 
-- `verify.php` 361 PASS / 0 FAIL
-- 49 个测试文件全部 PASS
-- `mats_platform_next2` 92 表/种子
+- `verify.php` 371 PASS / 0 FAIL
+- 50 个测试文件全部 PASS
+- `mats_platform_next2` 93 表/种子
 - 旧 `materiel` 13 表/0 行
 - `mats_platform_next` 部分迁移现场保留
-- 当前 release：v0.60.0（git tag；`RELEASE` 形如 `git-ai-test-v0.60.0`）
+- 当前 release：v0.61.0（git tag；`RELEASE` 形如 `git-ai-test-v0.61.0`）
 - 旁路启动 8099：`/health` `/` `/bom` `/p/p1` `/trace` 200；`/pda` `/admin/listings` 未登录 302\n- QC 登录 8099 `/pda` 200，`layout-pda`
 - 旧代码完整性：`docs/GIT-INTEGRITY.md`（tracked 仅会话前已有 crdownload 删除）
 
