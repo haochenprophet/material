@@ -29,7 +29,7 @@ echo '<label class="sr-only" for="hub-q">搜索物料</label>';
 echo '<input id="hub-q" type="search" name="q" placeholder="输入型号 / 品牌 / 封装 / 参数，例如：STM32、0402、TVS、DDR">';
 echo '<button class="btn btn-primary" type="submit">搜全站</button>';
 echo '</form>';
-echo '<div class="cat-hub-foot"><span><b>' . count($categories) . '</b> 个品类</span><span><b>' . number_format($categoryTotal) . '</b> 条旧库样本</span><span>价格为演示参考 · 支持 BOM 配单</span></div>';
+echo '<div class="cat-hub-foot"><span><b>' . count($categories) . '</b> 个品类</span><span><b>' . number_format($categoryTotal) . '</b> 条旧库样本</span><a href="' . Cui::url('/category/resistor/parts') . '">旧库料号检索 →</a><span>价格为演示参考 · 支持 BOM 配单</span></div>';
 echo '</section>';
 
 echo CuiPageHeader::render([

@@ -28,6 +28,35 @@ final class PdoLegacyPartRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    /** @return array<int, array<string, mixed>> */
+    public function searchAll(string $q, int $limit = 12): array
+    {
+        $q = trim($q);
+        if ($q === '') { return []; }
+        $like = '%' . mb_substr($q, 0, 80) . '%';
+        $limit = max(1, min(50, $limit));
+        $stmt = $this->pdo->prepare("SELECT id,category_key,subcategory_key,part_number,component_name,description,value,package_type FROM legacy_part WHERE part_number LIKE ? OR component_name LIKE ? OR description LIKE ? OR value LIKE ? ORDER BY part_number ASC LIMIT {$limit}");
+        $stmt->execute([$like, $like, $like, $like]);
+        return $stmt->fetchAll() ?: [];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    public function export(string $categoryKey, string $sub = '', string $q = '', int $limit = 1000): array
+    {
+        $where = ['category_key=?'];
+        $args = [$categoryKey];
+        if ($sub !== '') { $where[] = 'subcategory_key=?'; $args[] = $sub; }
+        if ($q !== '') {
+            $where[] = '(part_number LIKE ? OR component_name LIKE ? OR description LIKE ? OR value LIKE ?)';
+            $like = '%' . mb_substr($q, 0, 80) . '%';
+            array_push($args, $like, $like, $like, $like);
+        }
+        $limit = max(1, min(1000, $limit));
+        $stmt = $this->pdo->prepare('SELECT part_number,greatwall_number,component_name,description,value,package_type,subcategory_key FROM legacy_part WHERE ' . implode(' AND ', $where) . " ORDER BY part_number ASC LIMIT {$limit}");
+        $stmt->execute($args);
+        return $stmt->fetchAll() ?: [];
+    }
+
     public function count(string $categoryKey, string $sub = '', string $q = ''): int
     {
         $where = ['category_key=?'];

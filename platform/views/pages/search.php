@@ -9,6 +9,10 @@ if ($q !== '') {
     }));
 }
 $categoryHits = MaterialCategory::search($q);
+$legacyHits = [];
+if ($q !== '' && Database::configured()) {
+    $legacyHits = (new PdoLegacyPartRepository(Database::pdo()))->searchAll($q, 12);
+}
 
 echo CuiBreadcrumb::render([
     ['label' => '首页', 'href' => '/'],
@@ -34,6 +38,15 @@ if ($categoryHits !== []) {
     foreach ($categoryHits as $hit) {
         $c = $hit['meta'];
         echo '<a href="' . Cui::url('/category/' . rawurlencode((string) $hit['key'])) . '" style="--cat:' . CuiHtml::e($c['color']) . ';--cat-soft:' . CuiHtml::e($c['soft']) . '">' . Cui::icon((string) $c['icon']) . '<b>' . CuiHtml::e((string) $c['name']) . '</b><span>' . number_format((int) $c['count']) . ' 样本</span></a>';
+    }
+    echo '</div></div>';
+}
+if ($legacyHits !== []) {
+    echo '<div class="card legacy-search"><div class="section-head"><h3>旧库料号</h3><span>Greatwall CIS 原始数据</span></div><div class="legacy-hit-list">';
+    foreach ($legacyHits as $hit) {
+        $catMeta = MaterialCategory::find((string) $hit['category_key']);
+        $catName = $catMeta['name'] ?? (string) $hit['category_key'];
+        echo '<a href="' . Cui::url('/category/' . rawurlencode((string) $hit['category_key']) . '/parts?q=' . rawurlencode($q)) . '"><code>' . CuiHtml::e((string) $hit['part_number']) . '</code><span>' . CuiHtml::e((string) $hit['component_name']) . '</span><em>' . CuiHtml::e((string) $catName) . '</em></a>';
     }
     echo '</div></div>';
 }

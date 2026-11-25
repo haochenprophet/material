@@ -21,16 +21,16 @@
 
 | ID | 任务 | 验收 | 状态 |
 |---|---|---|---|
-| AUTO-011 | 旧库样本入口加入首页/搜索 | 双入口 | PENDING |
-| AUTO-012 | 品类页显示真实旧库条数（非配置） | DB count | PENDING |
-| AUTO-013 | 旧库样本 CSV 导出 | 前 1000 行 | PENDING |
-| AUTO-014 | 子类空态/无结果优化 | 不 500 | PENDING |
-| AUTO-015 | 旧库关键词高亮 | XSS 安全 | PENDING |
-| AUTO-016 | 品类页 25k 计数 SEO 文案 | title/desc | PENDING |
-| AUTO-017 | 旧库样本 API | 只读/分页 | PENDING |
-| AUTO-018 | 旧库样本 sitemap（可索引策略） | noindex 或不收录 | PENDING |
-| AUTO-019 | 旧库样本移动端 390 | 无溢出 | PENDING |
-| AUTO-020 | 全量样本回归 | 13 页 + parts | PENDING |
+| AUTO-011 | 旧库样本入口加入首页/搜索 | 双入口 | DONE |
+| AUTO-012 | 品类页显示真实旧库条数（非配置） | DB count | DONE |
+| AUTO-013 | 旧库样本 CSV 导出 | 前 1000 行 | DONE |
+| AUTO-014 | 子类空态/无结果优化 | 不 500 | DONE |
+| AUTO-015 | 旧库关键词高亮 | XSS 安全 | DONE |
+| AUTO-016 | 品类页 25k 计数 SEO 文案 | title/desc | DONE |
+| AUTO-017 | 旧库样本 API | 只读/分页 | DONE |
+| AUTO-018 | 旧库样本 sitemap（可索引策略） | noindex 或不收录 | DONE |
+| AUTO-019 | 旧库样本移动端 390 | 无溢出 | DONE |
+| AUTO-020 | 全量样本回归 | 13 页 + parts | DONE |
 
 ## C. 自动化 / 队列
 
@@ -80,5 +80,5 @@
 ## 下一项
 
 ```text
-AUTO-011 旧库样本入口加入首页/搜索
+AUTO-023 队列状态脚本
 ```

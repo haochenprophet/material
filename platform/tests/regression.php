@@ -57,6 +57,14 @@ if ($db['code'] === 200) {
     check('8095 品类页电阻', fetch('http://127.0.0.1:8095/category/resistor')['code'] === 200);
     check('8095 品类页连接器', str_contains(fetch('http://127.0.0.1:8095/category/connector')['body'], '连接器'));
     check('8095 品类页非法 404', fetch('http://127.0.0.1:8095/category/no-such')['code'] === 404);
+    $partsAll = true;
+    foreach (array_keys(MaterialCategory::all()) as $slug) {
+        if (fetch('http://127.0.0.1:8095/category/' . rawurlencode($slug) . '/parts')['code'] !== 200) { $partsAll = false; break; }
+    }
+    check('8095 13 类旧库样本页 200', $partsAll);
+    check('8095 旧库 CSV', fetch('http://127.0.0.1:8095/category/resistor/parts.csv')['code'] === 200);
+    check('8095 旧库 API', fetch('http://127.0.0.1:8095/api/v1/categories/resistor/parts?q=THERMISTOR')['code'] === 200);
+    check('8095 搜索旧库料号', str_contains(fetch('http://127.0.0.1:8095/search?q=THERMISTOR')['body'], '旧库料号'));
     $catAll = true;
     foreach (array_keys(MaterialCategory::all()) as $slug) {
         if (fetch('http://127.0.0.1:8095/category/' . rawurlencode($slug))['code'] !== 200) { $catAll = false; break; }

@@ -713,6 +713,23 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/category/([^/]+)/parts\.csv$#', $path, $m) === 1 && $method === 'GET') {
+            $key = rawurldecode($m[1]);
+            $meta = MaterialCategory::find($key);
+            if ($meta === null) { CuiPage::notFound('品类不存在'); return; }
+            $sub = (string) ($_GET['sub'] ?? '');
+            $q = (string) ($_GET['q'] ?? '');
+            $rows = Database::configured() ? (new PdoLegacyPartRepository(Database::pdo()))->export($key, $sub, $q, 1000) : [];
+            header('Content-Type: text/csv; charset=UTF-8');
+            header('Content-Disposition: attachment; filename="' . $key . '-legacy-parts.csv"');
+            echo "\xEF\xBB\xBF";
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['part_number', 'greatwall_number', 'component_name', 'description', 'value', 'package_type', 'subcategory_key']);
+            foreach ($rows as $r) { fputcsv($out, [(string) $r['part_number'], (string) $r['greatwall_number'], (string) $r['component_name'], (string) $r['description'], (string) $r['value'], (string) $r['package_type'], (string) $r['subcategory_key']]); }
+            fclose($out);
+            return;
+        }
+
         if ($path === '/sitemap.xml' && $method === 'GET') {
             header('Content-Type: application/xml; charset=UTF-8');
             $urls = ['/', '/search', '/shops', '/bom'];
@@ -768,7 +785,10 @@ final class CuiRouter
                 }
                 $data['meta'] = $category;
                 $route['layout']['title'] = $category['name'] . ' · ' . $category['en'];
-                $route['layout']['description'] = $category['name'] . '品类：' . $category['tagline'] . '。按商家、价格、交期、参数筛选。';
+                $route['layout']['description'] = $category['name'] . '品类：' . $category['tagline'] . '。旧库约 ' . number_format((int) $category['count']) . ' 条样本，按商家、价格、交期、参数筛选。';
+                if (($route['view'] ?? '') === 'legacy-parts') {
+                    header('X-Robots-Tag: noindex, follow');
+                }
                 if (!headers_sent()) {
                     header('Cache-Control: public, max-age=60');
                 }

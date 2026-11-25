@@ -39,6 +39,26 @@ final class Api
                 ]);
                 return;
             }
+            if ($method === 'GET' && preg_match('#^/api/v1/categories/([^/]+)/parts$#', $path, $m)) {
+                $key = rawurldecode($m[1]);
+                $meta = MaterialCategory::find($key);
+                if ($meta === null) {
+                    self::fail('NOT_FOUND', '品类不存在', 404);
+                    return;
+                }
+                $q = (string) ($_GET['q'] ?? '');
+                $sub = (string) ($_GET['sub'] ?? '');
+                $page = max(1, (int) ($_GET['page'] ?? 1));
+                $rows = [];
+                $total = 0;
+                if (Database::configured()) {
+                    $repo = new PdoLegacyPartRepository(Database::pdo());
+                    $total = $repo->count($key, $sub, $q);
+                    $rows = $repo->search($key, $sub, $q, 50, ($page - 1) * 50);
+                }
+                self::ok(['category' => ['key' => $key, 'name' => $meta['name']], 'total' => $total, 'page' => $page, 'items' => $rows]);
+                return;
+            }
             if ($method === 'GET' && $path === '/api/v1/categories') {
                 $categories = [];
                 foreach (MaterialCategory::all() as $key => $c) {

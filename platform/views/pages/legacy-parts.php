@@ -48,19 +48,24 @@ foreach ($meta['subs'] as $sk => $sn) {
 }
 echo '</div>';
 echo '<div class="cat-result-head"><span>共 <b>' . number_format($total) . '</b> 条旧库料号' . ($total > $per ? ' · 第 ' . $page . ' 页' : '') . '</span><span class="tiny">原始 CIS 数据，无价格/库存；价格请回到品类页看演示报价</span></div>';
+$highlight = static function (string $text, string $needle): string {
+    $escaped = CuiHtml::e($text);
+    $n = CuiHtml::e($needle);
+    return $n === '' ? $escaped : str_ireplace($n, '<mark>' . $n . '</mark>', $escaped);
+};
 $rows = [];
 foreach ($parts as $p) {
     $rows[] = [
         '<code>' . CuiHtml::e((string) $p['part_number']) . '</code>',
-        CuiHtml::e((string) $p['component_name']),
-        CuiHtml::e((string) $p['description']),
+        $highlight((string) $p['component_name'], $q),
+        $highlight((string) $p['description'], $q),
         CuiHtml::e((string) $p['package_type']),
         CuiHtml::e((string) $p['value']),
         CuiHtml::e(MaterialCategory::subName($meta, (string) $p['subcategory_key'])),
     ];
 }
 if ($rows === []) { echo CuiEmpty::render('没有匹配的旧库料号', '换关键词或子类。'); }
-else { echo CuiCard::render(CuiTable::render(['料号', '名称', '描述', '封装', '参数', '子类'], $rows)); }
+else { echo CuiCard::render('<div class="table-wrap">' . CuiTable::render(['料号', '名称', '描述', '封装', '参数', '子类'], $rows) . '</div>'); }
 if ($total > $per) {
     $pages = (int) ceil($total / $per);
     echo '<nav class="cat-pager">';

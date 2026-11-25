@@ -43,10 +43,10 @@
 | `php platform/tests/api-auth.php` | 11 | token/scope/401/403/429 |
 | `php platform/tests/category-pages.php` | 22 | 13 品类/104 样本/分页/搜索 |
 | `php platform/tests/category-admin.php` | 6 | 启停/排序/至少一类 |
-| `php platform/tests/legacy-parts.php` | 11 | 25k 旧库/分类/分页 |
+| `php platform/tests/legacy-parts.php` | 13 | 25k 旧库/分类/分页 |
 | `php platform/tests/a11y.php` | 14 | 语义/标签/alt/按钮 |
 | `php platform/tests/migration-extended.php` | 12 | 007–013 增量/无 DROP |
-| `php platform/tests/regression.php` | 27 | 8091/8095/8096/8097 |
+| `php platform/tests/regression.php` | 31 | 8091/8095/8096/8097 |
 | `php platform/tests/throttle.php` | 7 | 登录限流 |
 | `php platform/tests/payment-callback.php` | 15 | 回调签名/幂等 |
 | `php platform/tests/migration.php` | 8 | 迁移 SQL 检查 |

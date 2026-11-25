@@ -32,6 +32,8 @@ $repo = new PdoLegacyPartRepository($pdo);
 check('电阻计数 2', $repo->count('resistor') === 2);
 check('子类过滤', count($repo->search('resistor', 'thermistor')) === 1);
 check('关键词过滤', count($repo->search('resistor', '', 'THERMISTOR')) === 1);
+check('全局搜索', count($repo->searchAll('THERMISTOR')) === 1);
+check('CSV 导出', count($repo->export('resistor', '', '', 1000)) === 2);
 check('分页 offset', count($repo->search('resistor', '', '', 1, 1)) === 1);
 check('子类统计', ($repo->subCounts('resistor')['thermistor'] ?? 0) === 1);
 
