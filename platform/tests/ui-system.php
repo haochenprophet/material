@@ -49,6 +49,7 @@ ui_check('消息中心页', is_file(PLATFORM_PATH . '/views/pages/messages.php')
 ui_check('供应链跟单页', is_file(PLATFORM_PATH . '/views/pages/enterprise-followup.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/enterprise-followup.php'), '自动通知'));
 ui_check('库存预测页', is_file(PLATFORM_PATH . '/views/pages/inventory.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/inventory.php'), '如何做库存管理'));
 ui_check('客户服务页', is_file(PLATFORM_PATH . '/views/pages/support.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/support.php'), '客户服务平台'));
+ui_check('评论社区页', is_file(PLATFORM_PATH . '/views/pages/comments.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/comments.php'), '评论社区'));
 ui_check('CSS 预算 ≤64KB', strlen($css) <= 65536);
 ui_check('Apple 令牌', str_contains($css, '#f5f5f7') && str_contains($css, '#0071e3'));
 ui_check('四组样式', str_contains($css, '.side-group-title') && str_contains($css, '.side-item.active'));

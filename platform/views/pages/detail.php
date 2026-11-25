@@ -56,11 +56,16 @@ if ($dbProduct === null && (($id ?? 'p1') !== 'p1')) {
     $d['stock'] = $p['stock'];
 }
 
+$commentCount = 0;
+if (Database::configured()) {
+    try { $commentCount = (new PdoCommentRepository(Database::pdo()))->count('material', (string) $d['id']); } catch (Throwable) {}
+}
 echo CuiBreadcrumb::render($d['crumbs']);
 echo CuiPageHeader::render([
     'title' => $d['title'],
     'subtitle' => '检测报告随货 · 30 天质保 · 寄售/撮合均可开票',
     'actions' => [
+        CuiButton::render(['label' => '评论 ' . $commentCount, 'icon' => 'chat', 'href' => '/comments?entity_type=material&entity_id=' . rawurlencode((string) $d['id'])]),
         CuiButton::render(['label' => '分享', 'icon' => 'share', 'data' => ['action' => 'toast', 'toast' => '已复制分享链接']]),
     ],
 ]);

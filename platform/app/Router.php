@@ -63,6 +63,7 @@ final class CuiRouter
             '/enterprise/followup' => ['view' => 'enterprise-followup', 'layout' => ['title' => '供应链跟单', 'active' => 'enterprise']],
             '/inventory' => ['view' => 'inventory', 'layout' => ['title' => '库存管理', 'active' => 'supply']],
             '/support' => ['view' => 'support', 'layout' => ['title' => '客户服务', 'active' => 'account']],
+            '/comments' => ['view' => 'comments', 'layout' => ['title' => '评论社区', 'active' => 'catalog']],
             '/messages' => ['view' => 'messages', 'layout' => ['title' => '消息中心', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
@@ -360,6 +361,35 @@ final class CuiRouter
                 } catch (Throwable $e) { Cui::flash('msg_error', $e->getMessage()); }
             }
             header('Location: ' . Cui::url('/messages'));
+            return;
+        }
+
+        if ($path === '/comments' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/comments')); return; }
+            $entityType = (string) ($_GET['entity_type'] ?? 'material');
+            $entityId = (string) ($_GET['entity_id'] ?? '');
+            try {
+                $repo = new PdoCommentRepository(Database::pdo());
+                $uid = (int) (Auth::user()['id'] ?? 0);
+                $action = (string) ($_POST['action'] ?? 'add');
+                if ($action === 'like') {
+                    $repo->like((int) ($_POST['comment_id'] ?? 0), $uid);
+                } elseif ($action === 'reply') {
+                    $parentId = (int) ($_POST['parent_id'] ?? 0);
+                    $repo->add($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', [], $parentId);
+                    Cui::flash('comment_notice', '回复已发布');
+                } else {
+                    $mediaType = (string) ($_POST['media_type'] ?? '');
+                    $mediaUrl = trim((string) ($_POST['media_url'] ?? ''));
+                    $media = ($mediaType !== '' && $mediaUrl !== '') ? [['type' => $mediaType, 'url' => $mediaUrl]] : [];
+                    $contentType = $media === [] ? 'text' : $mediaType;
+                    $repo->add($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), $contentType, $media);
+                    Cui::flash('comment_notice', '评论已发布');
+                }
+            } catch (Throwable $e) { Cui::flash('comment_error', $e->getMessage()); }
+            header('Location: ' . Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId)));
             return;
         }
 

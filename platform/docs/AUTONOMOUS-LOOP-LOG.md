@@ -218,3 +218,9 @@
 - 开发：sc_user_presence + PdoPresenceRepository + heartbeat/online API + messages 心跳；presence 11 PASS。
 - 新增 100 条实时在线任务（AUT-1701–1800）。
 - 下一步：AUT-184 移动端。
+
+## Cycle 36 — 2026-11-26 00:25
+
+- 调研：网易/抖音评论形态、图片/视频/表情/楼中楼/点赞/分页。
+- 开发：047 通用评论 + PdoCommentRepository + /comments UI + 回复/点赞/软删除；14 PASS。
+- 新增 100 条评论任务（AUT-1801–1900）；下一步 AUT-184 移动端。

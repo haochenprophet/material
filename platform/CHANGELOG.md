@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.57.0 — 2026-11-26
+
+### Universal Comments
+- 047 评论/点赞表；文字/图片/视频/表情/楼中楼/无限游标。
+- /comments UI + 详情评论数；14 PASS。
+- 新增 100 条评论任务（AUT-1801–1900）。
+
 ## 1.56.0 — 2026-11-26
 
 ### 40k Realtime Architecture

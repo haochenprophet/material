@@ -121,6 +121,9 @@ check('库存管理方法', str_contains($inventory, '如何做库存管理') &&
 $support = render('/support');
 check('客户服务页 h1', substr_count($support, '<h1') === 1);
 check('客户服务身份', str_contains($support, '客户服务平台') && str_contains($support, '请先登录'));
+$comments = render('/comments?entity_type=material&entity_id=p1');
+check('评论页 h1', substr_count($comments, '<h1') === 1);
+check('评论多媒体入口', str_contains($comments, '文字、图片、视频、表情'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

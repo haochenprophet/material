@@ -15,7 +15,7 @@ function db_check(string $label, bool $ok, string $detail = ''): void
 
 echo '格物致知 DB optimization live tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $objects = (int) $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='mats_platform_next2'")->fetchColumn();
-db_check('对象数 142', $objects === 142, (string) $objects);
+db_check('对象数 144', $objects === 144, (string) $objects);
 
 $requiredIndexes = ['idx_sc_lot_available','idx_sc_txn_lot_time','idx_sc_event_timeline','idx_sc_demand_material_status','idx_sc_shortage_open','idx_sc_alloc_project_status','idx_sc_quote_project_date','idx_order_buyer_user_status','idx_payment_order_time','idx_txn_lot_type_time','idx_material_lifecycle_category','idx_listing_category_status_time'];
 foreach ($requiredIndexes as $idx) {

@@ -1,0 +1,105 @@
+<?php
+declare(strict_types=1);
+
+/** Universal comments: text/image/video/emoji, nested replies, likes, soft delete. */
+final class PdoCommentRepository
+{
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    public function add(string $entityType, string $entityId, int $userId, string $body, string $contentType = 'text', array $media = [], int $parentId = 0): int
+    {
+        $entityType = trim($entityType);
+        $entityId = trim($entityId);
+        if ($entityType === '' || $entityId === '' || $userId < 1) { throw new InvalidArgumentException('评论对象/用户非法'); }
+        if (!in_array($contentType, ['text', 'image', 'video', 'emoji', 'mixed'], true)) { throw new InvalidArgumentException('内容类型非法'); }
+        $body = trim($body);
+        if ($body === '' && $media === []) { throw new InvalidArgumentException('评论内容不能为空'); }
+        if (mb_strlen($body) > 5000) { throw new InvalidArgumentException('评论过长'); }
+        if (count($media) > 9) { throw new InvalidArgumentException('媒体最多 9 个'); }
+        $clean = [];
+        foreach ($media as $m) {
+            if (!is_array($m) || !in_array((string) ($m['type'] ?? ''), ['image', 'video'], true)) { throw new InvalidArgumentException('媒体类型非法'); }
+            $url = (string) ($m['url'] ?? '');
+            if (filter_var($url, FILTER_VALIDATE_URL) === false || !preg_match('#^https?://#i', $url)) { throw new InvalidArgumentException('媒体 URL 非法'); }
+            $clean[] = ['type' => (string) $m['type'], 'url' => $url];
+        }
+        if ($parentId > 0) {
+            $stmt = $this->pdo->prepare('SELECT entity_type,entity_id,status FROM sc_comment WHERE id=?');
+            $stmt->execute([$parentId]);
+            $p = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!is_array($p) || $p['entity_type'] !== $entityType || $p['entity_id'] !== $entityId || $p['status'] !== 'visible') { throw new RuntimeException('父评论非法'); }
+        }
+        $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare('INSERT INTO sc_comment (entity_type,entity_id,parent_id,user_id,body,content_type,media_json,status) VALUES (?,?,?,?,?,?,?,\'visible\')');
+            $stmt->execute([$entityType, $entityId, $parentId, $userId, $body, $contentType, $clean === [] ? null : json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]);
+            $id = (int) $this->pdo->lastInsertId();
+            if ($parentId > 0) {
+                $stmt = $this->pdo->prepare('UPDATE sc_comment SET reply_count=reply_count+1 WHERE id=?');
+                $stmt->execute([$parentId]);
+            }
+            $this->pdo->commit();
+            return $id;
+        } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
+    }
+
+    /** @return array{items:array<int,array<string,mixed>>,next:int,count:int} */
+    public function list(string $entityType, string $entityId, int $afterId = 0, int $limit = 20, int $userId = 0, int $parentId = 0): array
+    {
+        $limit = max(1, min(50, $limit));
+        $sql = "SELECT c.*, (SELECT COUNT(*) FROM sc_comment_like l WHERE l.comment_id=c.id AND l.user_id=?) AS liked FROM sc_comment c WHERE c.entity_type=? AND c.entity_id=? AND c.status='visible' AND c.parent_id=? AND c.id>? ORDER BY c.id ASC LIMIT " . ($limit + 1);
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$userId, $entityType, $entityId, $parentId, max(0, $afterId)]);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $more = count($rows) > $limit;
+        if ($more) { array_pop($rows); }
+        $next = $rows === [] ? 0 : (int) end($rows)['id'];
+        foreach ($rows as &$r) {
+            $r['media'] = $r['media_json'] !== null ? (json_decode((string) $r['media_json'], true) ?: []) : [];
+            unset($r['media_json']);
+            $r['liked'] = (int) $r['liked'] > 0;
+        }
+        return ['items' => $rows, 'next' => $next, 'count' => count($rows)];
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function replies(int $commentId, int $userId = 0, int $limit = 50): array
+    {
+        $stmt = $this->pdo->prepare("SELECT c.*, (SELECT COUNT(*) FROM sc_comment_like l WHERE l.comment_id=c.id AND l.user_id=?) AS liked FROM sc_comment c WHERE c.parent_id=? AND c.status='visible' ORDER BY c.id ASC LIMIT " . max(1, min(100, $limit)));
+        $stmt->execute([$userId, $commentId]);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        foreach ($rows as &$r) { $r['media'] = $r['media_json'] !== null ? (json_decode((string) $r['media_json'], true) ?: []) : []; unset($r['media_json']); $r['liked'] = (int) $r['liked'] > 0; }
+        return $rows;
+    }
+
+    public function like(int $commentId, int $userId): void
+    {
+        if ($commentId < 1 || $userId < 1) { throw new InvalidArgumentException('参数非法'); }
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_comment_like WHERE comment_id=? AND user_id=?');
+        $stmt->execute([$commentId, $userId]);
+        if ($stmt->fetchColumn() !== false) { return; }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_comment_like (comment_id,user_id) VALUES (?,?)');
+        $stmt->execute([$commentId, $userId]);
+        $stmt = $this->pdo->prepare('UPDATE sc_comment SET like_count=like_count+1 WHERE id=?');
+        $stmt->execute([$commentId]);
+    }
+
+    public function softDelete(int $commentId, int $userId): void
+    {
+        $stmt = $this->pdo->prepare('SELECT user_id,status FROM sc_comment WHERE id=?');
+        $stmt->execute([$commentId]);
+        $r = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($r) || (int) $r['user_id'] !== $userId) { throw new RuntimeException('只能删除自己的评论'); }
+        $stmt = $this->pdo->prepare("UPDATE sc_comment SET status='deleted',body='[评论已删除]',media_json=NULL WHERE id=?");
+        $stmt->execute([$commentId]);
+    }
+
+    public function count(string $entityType, string $entityId): int
+    {
+        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM sc_comment WHERE entity_type=? AND entity_id=? AND status='visible'");
+        $stmt->execute([$entityType, $entityId]);
+        return (int) $stmt->fetchColumn();
+    }
+}
