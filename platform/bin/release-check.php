@@ -73,6 +73,7 @@ $checks = [
     'buyer_crm' => PLATFORM_PATH . '/tests/buyer-crm.php',
     'supplier_master' => PLATFORM_PATH . '/tests/supplier-master.php',
     'material_master' => PLATFORM_PATH . '/tests/material-master.php',
+    'db_optimization' => PLATFORM_PATH . '/tests/db-optimization.php',
 ];
 if ((string) getenv('DB_USER') !== '') {
     $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';
