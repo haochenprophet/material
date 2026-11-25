@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 — 2026-11-26
+
+### Inventory Reservation
+- PdoInventoryReservationRepository：行锁/预占/释放/消耗；12 PASS。
+- AUT-2204 DONE；backlog 2204/2250。
+
 ## 2.1.0 — 2026-11-26
 
 ### Payment & Settlement Persistence

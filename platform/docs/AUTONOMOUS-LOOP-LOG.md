@@ -459,3 +459,8 @@
 
 - 开发：PdoPaymentSettlementRepository（支付幂等/退款/结算行），15 PASS。
 - 回填 AUT-2203；下一步 AUT-2204 库存预占锁。
+
+## Cycle 81 — 2026-11-26 07:55
+
+- 开发：PdoInventoryReservationRepository（行锁/预占/释放/消耗），12 PASS。
+- 回填 AUT-2204；下一步 AUT-2205 权限矩阵。
