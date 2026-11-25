@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0 — 2026-11-25
+
+### Database Delete Requires Human Confirmation
+- 新增工作区/项目规则：所有数据库删除/破坏性操作必须人工确认，默认拒绝。
+- 新增 `DatabaseDeleteGuard` 只读检测器与 `bin/db-delete-guard.php`；不执行 SQL。
+- 覆盖 DELETE/TRUNCATE/DROP/ALTER DROP/ON DELETE CASCADE/REPLACE INTO。
+- 新增策略文档与 11 项测试；删除操作不得由任务队列绕过确认。
+
 ## 1.8.0 — 2026-11-25
 
 ### Test Data Cleanup
