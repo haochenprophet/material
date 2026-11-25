@@ -41,6 +41,6 @@ if ($comments['items'] === []) { echo '<p class="hint">还没有评论，来抢�
 }
 echo '</section>';
 ?>
-<script>
+<script nonce="<?= CuiHtml::e(Cui::cspNonce()) ?>">
 document.querySelectorAll('[data-emoji]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector('textarea[name=body]');if(t){t.value+=el.dataset.emoji;t.focus();}});});
 </script>

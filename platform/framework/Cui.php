@@ -44,6 +44,11 @@ final class Cui
         return (string) $_SESSION['_csrf'];
     }
 
+    public static function cspNonce(): string
+    {
+        return defined('CSP_NONCE') ? (string) CSP_NONCE : '';
+    }
+
     public static function csrfField(): string
     {
         return '<input type="hidden" name="_csrf" value="' . CuiHtml::e(self::csrf()) . '">';

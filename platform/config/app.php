@@ -10,12 +10,12 @@ return [
     'short'     => 'MaterialGrid',
     'version'   => trim((string) file_get_contents(PLATFORM_PATH . '/VERSION')),
     'base_url'  => '', // 部署在域名根目录时留空；子目录部署填 /material/platform/public
-    'debug'     => true,
+    'debug'     => getenv('APP_DEBUG') === '1',
     'session'   => [
         'name'     => 'wuge_sid',
         'httponly' => true,
         'samesite' => 'Lax',
-        'secure'   => false, // 生产 HTTPS 置 true
+        'secure'   => getenv('SESSION_SECURE') === '1', // 生产 HTTPS 置 true
     ],
-    'demo'      => true,
+    'demo'      => getenv('DEMO_MODE') === '1',
 ];

@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+$pass=0;$fail=0;
+function sh_check(string $label,bool $ok):void{global $pass,$fail;if($ok){$pass++;echo '  PASS  '.$label.PHP_EOL;}else{$fail++;echo '  FAIL  '.$label.PHP_EOL;}}
+echo '安全加固 tests · v'.APP_VERSION.PHP_EOL.PHP_EOL;
+$config=(string)file_get_contents(PLATFORM_PATH.'/config/app.php');
+sh_check('调试默认关闭',str_contains($config,"getenv('APP_DEBUG') === '1'"));
+sh_check('Secure Cookie 环境化',str_contains($config,"getenv('SESSION_SECURE') === '1'"));
+sh_check('Demo 环境化',str_contains($config,"getenv('DEMO_MODE') === '1'"));
+$bootstrap=(string)file_get_contents(PLATFORM_PATH.'/app/bootstrap.php');
+sh_check('CSP nonce 生成',str_contains($bootstrap,'CSP_NONCE'));
+sh_check('CSP script nonce',str_contains($bootstrap,"script-src 'self' 'nonce-"));
+sh_check('安全头',str_contains($bootstrap,'X-Content-Type-Options')&&str_contains($bootstrap,'X-Frame-Options'));
+foreach(['messages.php','comments.php','category.php','enterprise-detail.php'] as $f){$src=(string)file_get_contents(PLATFORM_PATH.'/views/pages/'.$f);sh_check('内联脚本 nonce '.$f,str_contains($src,'cspNonce'));}
+sh_check('CSRF 字段',method_exists('Cui','csrfField'));
+sh_check('无 demo 明文',!str_contains($config,"'demo'      => true"));
+echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

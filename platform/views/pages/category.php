@@ -40,7 +40,7 @@ $jsonLd = json_encode([
     'url' => '/category/' . $slug,
     'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => (int) $stats['offers']],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-echo '<script type="application/ld+json">' . $jsonLd . '</script>';
+echo '<script type="application/ld+json" nonce="' . CuiHtml::e(Cui::cspNonce()) . '">' . $jsonLd . '</script>';
 $sub = (string) ($_GET['sub'] ?? '');
 $selMerchant = (string) ($_GET['merchant'] ?? '');
 $min = (string) ($_GET['min_price'] ?? '');

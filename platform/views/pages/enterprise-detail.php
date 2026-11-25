@@ -42,7 +42,7 @@ $jsonLd = [
     'address' => ['@type' => 'PostalAddress', 'addressRegion' => (string) ($enterprise['region'] ?? '')],
     'identifier' => (string) $enterprise['code'],
 ];
-echo '<script type="application/ld+json">' . json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
+echo '<script type="application/ld+json" nonce="' . CuiHtml::e(Cui::cspNonce()) . '">' . json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
 if ($metrics !== []) {
     $rows = [];
     foreach ($metrics as $m) {

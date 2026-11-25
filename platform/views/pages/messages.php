@@ -55,7 +55,7 @@ echo '<div class="filter-group"><span>其他成员ID</span><input class="input" 
 echo '<div class="filter-actions">'.CuiButton::render(['label'=>'创建对话','variant'=>'primary','type'=>'submit']).'</div></form>';
 echo '<p class="hint">联系买家/卖家：填写对方用户 ID，选择“一对一”即可。群聊自动包含你和成员列表。</p></section>';
 ?>
-<script>
+<script nonce="<?= CuiHtml::e(Cui::cspNonce()) ?>">
 (function(){
   const thread = document.getElementById('msg-thread'); if(!thread) return;
   let last = parseInt(thread.dataset.last || '0', 10), cid = thread.dataset.c;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.91.0 — 2026-11-26
+
+### Security Hardening
+- APP_DEBUG/SESSION_SECURE/DEMO_MODE 环境化；CSP nonce；内联脚本 nonce；12 PASS。
+- 新建安全加固 Backlog 2101-2200；backlog 2105/2200。
+
 ## 1.90.0 — 2026-11-26
 
 ### Backlog Dedupe

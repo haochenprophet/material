@@ -72,6 +72,8 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 $requestId = 'req_' . bin2hex(random_bytes(8));
 define('APP_REQUEST_ID', $requestId);
+$cspNonce = bin2hex(random_bytes(16));
+define('CSP_NONCE', $cspNonce);
 header('X-Request-Id: ' . $requestId);
 header('X-App-Version: ' . APP_VERSION);
 header('X-Release-Id: ' . APP_RELEASE_ID);
@@ -80,7 +82,7 @@ header('X-Frame-Options: SAMEORIGIN');
 header('X-Permitted-Cross-Domain-Policies: none');
 header('Permissions-Policy: camera=(self), microphone=(), geolocation=()');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-" . $cspNonce . "'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
 if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
     header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
 }
