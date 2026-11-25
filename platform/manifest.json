@@ -3,7 +3,7 @@
     "version": "1.92.0",
     "release": "git-ai-test-v1.92.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-25T22:55:32+08:00",
+    "generated_at": "2026-11-25T22:57:32+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2787,9 +2787,9 @@
             "mtime": "2026-11-25T22:20:26+08:00"
         },
         "tests/a11y.php": {
-            "size": 8203,
-            "sha256": "9cffffbe7043c997f0ea278329369f50a4abd0a2c00d892bcf4016eea81317a8",
-            "mtime": "2026-11-25T22:55:01+08:00"
+            "size": 8368,
+            "sha256": "1d0d4dc43adab5da6d98db94e50cc197bca45b6006c735dff12e38429347d558",
+            "mtime": "2026-11-25T22:56:46+08:00"
         },
         "tests/access-control.php": {
             "size": 2102,

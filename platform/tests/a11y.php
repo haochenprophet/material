@@ -21,9 +21,10 @@ function check(string $name, bool $cond, string $detail = ''): void
     if ($cond) { $pass++; echo "  PASS  {$name}" . PHP_EOL; }
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
-function render(string $path): string
+function render(string $path, bool $authenticated = false): string
 {
     Auth::logout();
+    if ($authenticated) { $_SESSION['auth_user'] = ['id' => 1, 'account' => 'admin', 'name' => '管理员', 'role' => 'admin']; }
     $_SERVER['REQUEST_METHOD'] = 'GET';
     $_SERVER['REQUEST_URI'] = $path;
     $_GET = [];
@@ -99,7 +100,7 @@ check('财务总览付出/收获', str_contains($finance, '运营财务总览') 
 $leads = render('/leads');
 check('线索页单一 h1', substr_count($leads, '<h1') === 1);
 check('线索表单/线索池', str_contains($leads, '新建线索') && str_contains($leads, '线索池'));
-$analytics = render('/analytics');
+$analytics = render('/analytics', true);
 check('数据快照单一 h1', substr_count($analytics, '<h1') === 1);
 check('数据快照 KPI', str_contains($analytics, '运营数据快照') && str_contains($analytics, 'GMV'));
 $em = render('/enterprise/materials');
