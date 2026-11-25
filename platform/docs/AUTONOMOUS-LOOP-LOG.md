@@ -413,3 +413,8 @@
 - 开发：permission-audit.php（Auth/CSRF/敏感路由只读审计），7 PASS。
 - 修复 /analytics 未登录暴露；回填 AUT-2106。
 - 下一步：AUT-2107 API 鉴权。
+
+## Cycle 72 — 2026-11-26 06:25
+
+- API 鉴权默认开启，仅显式关闭；health 豁免；13 项安全测试通过。
+- 回填 AUT-2107；下一步 AUT-2108 CSRF 全量。

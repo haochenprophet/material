@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.93.0 — 2026-11-26
+
+### API Auth Default Secure
+- API_REQUIRE_TOKEN 默认开启；health 豁免；api 23 PASS。
+- AUT-2107 DONE；backlog 2107/2200。
+
 ## 1.92.0 — 2026-11-26
 
 ### Permission Audit

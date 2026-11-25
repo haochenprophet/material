@@ -12,6 +12,7 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require dirname(__DIR__) . '/app/bootstrap.php';
+putenv('API_REQUIRE_TOKEN=0');
 
 ob_start();
 

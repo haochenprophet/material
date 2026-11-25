@@ -1,43 +1,17 @@
-# API Token / 限流
+# API 鉴权默认开启（AUT-2107）
 
-## 开关
+- `API_REQUIRE_TOKEN` 默认开启（未设置也要求 Bearer Token）；
+- 仅显式 `0/false/off/no` 才关闭，用于本地契约测试；
+- `/api/v1/health` 豁免；
+- 读取 scope 校验、写 scope 校验、限流保留；
+- 无 Token → 401；无效/吊销 → 401；scope 不足 → 403；超限 → 429。
+
+测试：
 
 ```text
-API_REQUIRE_TOKEN=1
+tests/api.php          23 PASS（测试显式关闭鉴权）
+tests/api-auth.php     11 PASS
+tests/security-hardening.php 13 PASS
 ```
 
-- 默认关闭，本地演示无 token。
-- 开启后 `/api/v1/health` 仍公开；其余 API 需 `Authorization: Bearer sk_...`。
-
-## 表
-
-- `api_token`：token_hash（SHA-256）、client_name、scopes_json、rate_limit、status
-- `api_rate_limit`：token_id + window_start + count（固定 60 秒窗口）
-
-## Scope
-
-- `read`：GET
-- `write`：POST + GET
-- `admin`：全部
-
-无 scope → 403；token 无效/吊销 → 401；超额 → 429 + `Retry-After: 60`。
-
-## 管理
-
-`/admin/api-tokens`
-
-- 创建 token（明文只显示一次）
-- scope/每分钟额度
-- 吊销
-- 最后使用时间
-
-## 测试
-
-`tests/api-auth.php` 11 条：创建/查找/scope/401/403/429/吊销。
-
-## 边界
-
-- 固定窗口；生产建议 Redis 滑动窗口。
-- 未接 OAuth2/mTLS/IP 白名单。
-- token 明文不落库；丢失只能重建。
-- 审计只记 last_used_at，完整 API 审计需 event_log。
+边界：真实 Token 生命周期/轮换/审计仍继续。

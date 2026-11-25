@@ -12,7 +12,8 @@ final class ApiAuth
 
     public static function enabled(): bool
     {
-        return in_array(strtolower((string) getenv('API_REQUIRE_TOKEN')), ['1', 'true', 'yes', 'on'], true);
+        $v = strtolower(trim((string) getenv('API_REQUIRE_TOKEN')));
+        return !in_array($v, ['0', 'false', 'off', 'no'], true);
     }
 
     /** @return array<string, mixed>|null */

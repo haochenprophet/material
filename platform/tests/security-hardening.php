@@ -16,4 +16,5 @@ sh_check('安全头',str_contains($bootstrap,'X-Content-Type-Options')&&str_cont
 foreach(['messages.php','comments.php','category.php','enterprise-detail.php'] as $f){$src=(string)file_get_contents(PLATFORM_PATH.'/views/pages/'.$f);sh_check('内联脚本 nonce '.$f,str_contains($src,'cspNonce'));}
 sh_check('CSRF 字段',method_exists('Cui','csrfField'));
 sh_check('无 demo 明文',!str_contains($config,"'demo'      => true"));
+sh_check('API 默认鉴权',str_contains((string)file_get_contents(PLATFORM_PATH.'/app/Security/ApiAuth.php'),"!in_array(\$v, ['0', 'false', 'off', 'no'], true)"));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
