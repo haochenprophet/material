@@ -53,6 +53,15 @@
 | 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
 | 对比度 | axe：首页/BOM/搜索 0 violations |
 
+## Batch 7（UI-0301–UI-0700 技术与资源领域）
+
+| 任务 | 验收 |
+|---|---|
+| 技术资源页 | `/developers`：API/数据字典/组件/运维/快速开始 |
+| 旧库/API | 21 品类、25,267 料号、CSV、v1 API |
+| 性能 | app.source.css → app.css（≤64KB）；axe 0 violations |
+| 证据 | `UI-BATCH-2-TECH-RESOURCES.md`、`ui-developers-1440/390.png` |
+
 ## Batch 6（UI-0032）
 
 | 任务 | 验收 |
@@ -95,8 +104,8 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       14 PASS
-tests/a11y.php            18 PASS
+tests/ui-system.php       15 PASS
+tests/a11y.php            20 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
 tests/regression.php      31 PASS / 1 SKIP

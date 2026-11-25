@@ -13,7 +13,7 @@
 | 导航 | 四组可折叠侧栏：技术与资源 / 商业角色 / 后台与数据 / 其他 |
 | 多端 | 390 / 1024 / 1280×480 / 1920 基础适配，无横向溢出 |
 | 可访问性 | skip-link、focus-visible、aria-current、aria-busy、reduce-motion |
-| 性能 | CSS ≤60KB；LCP/CLS 见 perf 测试 |
+| 性能 | CSS ≤64KB；LCP/CLS 见 perf 测试 |
 | 商品展示 | 品类卡、商品卡、角色入口、服务页、买家中心 |
 | 文档 | `APPLE-UI-KNOWLEDGE.md`、`UI-SKILL.md`、`UI-PROGRESS.md`、本文件 |
 | 回归 | `tests/ui-system.php` 14 PASS；`a11y` 18 PASS；`verify` 382 PASS |

@@ -47,6 +47,7 @@ final class CuiRouter
             '/trace' => ['view' => 'trace', 'layout' => ['title' => '版本与回溯', 'active' => 'account']],
             '/service' => ['view' => 'service', 'layout' => ['title' => '服务与支持', 'active' => 'service']],
             '/account' => ['view' => 'account', 'layout' => ['title' => '买家中心', 'active' => 'buyer']],
+            '/developers' => ['view' => 'developers', 'layout' => ['title' => '技术资源', 'active' => 'developers']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
             '/health' => ['json' => true],
         ];
@@ -734,7 +735,7 @@ final class CuiRouter
 
         if ($path === '/sitemap.xml' && $method === 'GET') {
             header('Content-Type: application/xml; charset=UTF-8');
-            $urls = ['/', '/search', '/shops', '/bom', '/service'];
+            $urls = ['/', '/search', '/shops', '/bom', '/service', '/developers'];
             foreach (MaterialCategory::slugs() as $slug) {
                 $urls[] = '/category/' . $slug;
             }

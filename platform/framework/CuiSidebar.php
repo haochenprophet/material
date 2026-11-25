@@ -16,7 +16,7 @@ final class CuiSidebar
             ['label' => '物料商城', 'href' => '/shops', 'icon' => 'box', 'key' => 'shops'],
             ['label' => '旧库料号', 'href' => '/category/resistor/parts', 'icon' => 'file', 'key' => 'legacy'],
             ['label' => 'BOM 配单', 'href' => '/bom', 'icon' => 'upload', 'key' => 'bom'],
-            ['label' => 'API / 技术资源', 'href' => '/api/v1/health', 'icon' => 'scan', 'key' => 'api'],
+            ['label' => 'API / 技术资源', 'href' => '/developers', 'icon' => 'scan', 'key' => 'developers'],
             ['label' => 'UI 组件库', 'href' => '/ui', 'icon' => 'card', 'key' => 'ui'],
         ];
 

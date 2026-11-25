@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.74.0 — 2026-11-25
+
+### Technology Resources Batch
+- 新增 `/developers` 技术资源页：API、数据字典、组件库、运维、快速开始。
+- 技术与资源领域 UI-0301–UI-0700 批次验收完成。
+- CSS 源文件 app.source.css + 发布 app.css；预算 64KB。
+- 页面/API/旧库/组件/文档证据齐全；UI 队列 700 DONE。
+
 ## 0.73.0 — 2026-11-25
 
 ### Design System Batch Closure
