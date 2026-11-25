@@ -153,6 +153,7 @@ $checks = [
     'load_test' => PLATFORM_PATH . '/tests/load-test.php',
     'realtime_gateway' => PLATFORM_PATH . '/tests/realtime-gateway.php',
     'presence_cache' => PLATFORM_PATH . '/tests/presence-cache.php',
+    'finance_statements_page' => PLATFORM_PATH . '/tests/finance-statements-page.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

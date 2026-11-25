@@ -492,3 +492,8 @@
 - 开发：PresenceCache（TTL/在线列表/清理），10 PASS。
 - Redis 扩展与 redis-server 均未安装，当前 memory-fallback；不宣称 Redis 集群。
 - 回填 AUT-2209；下一步 AUT-2210 死代码接线。
+
+## Cycle 87 — 2026-11-26 08:55
+
+- 死代码接线：FinancialStatementsEngine 接入 /finance/statements，利润表/账龄/现金流；页面 200。
+- 回填 AUT-2210；下一步 AUT-2211 OpenAPI 对齐。

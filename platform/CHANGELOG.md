@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0 — 2026-11-26
+
+### Financial Statements Wiring
+- /finance/statements 接入 FinancialStatementsEngine；利润表/账龄/现金流。
+- AUT-2210 DONE；backlog 2210/2250。
+
 ## 2.7.0 — 2026-11-26
 
 ### Presence Cache
