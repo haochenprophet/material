@@ -58,3 +58,10 @@
 - 检查：库存、订单金额、超付超退、支付流水、结算净额、Outbox/Inbox 卡住
 - 测试：tests/data-consistency.php 7 PASS；当前库 0 critical
 - 下一步：AUT-035 索引/查询计划
+
+## Cycle 10 — 2026-11-25 21:30
+
+- 开发：QueryPlanAuditor + bin/query-audit.php
+- 索引：038 settlement/payment/order 热路径
+- 测试：tests/query-audit.php 6 PASS；EXPLAIN 命中索引
+- 下一步：AUT-036 分区/归档

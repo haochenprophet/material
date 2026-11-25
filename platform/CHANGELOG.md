@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.26.0 — 2026-11-25
+
+### Autonomous Cycle 10: Query/Index Audit
+- 038 settlement/payment/order 热路径索引。
+- QueryPlanAuditor + query-audit：EXPLAIN 审计与建议。
+- AUT-035 DONE；backlog 35/300；query-audit 6 PASS。
+
 ## 1.25.0 — 2026-11-25
 
 ### Autonomous Cycle 9: Data Consistency

@@ -130,6 +130,8 @@ $required = [
     'app/Data/ShardRouter.php',
     'app/Data/CircuitBreaker.php',
     'app/Data/DataConsistencyChecker.php',
+    'database/038_query_indexes.sql',
+    'app/Data/QueryPlanAuditor.php',
     'app/Repository/PdoEnterpriseRepository.php',
     'app/Repository/PdoMaterialMasterRepository.php',
     'app/Domain/MaterialMasterService.php',

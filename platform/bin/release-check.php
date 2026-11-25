@@ -85,6 +85,7 @@ $checks = [
     'api_contract' => PLATFORM_PATH . '/tests/api-contract.php',
     'circuit_breaker' => PLATFORM_PATH . '/tests/circuit-breaker.php',
     'data_consistency' => PLATFORM_PATH . '/tests/data-consistency.php',
+    'query_audit' => PLATFORM_PATH . '/tests/query-audit.php',
 ];
 if ((string) getenv('DB_USER') !== '') {
     $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';
