@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.89.0 — 2026-11-26
+
+### Project Portfolio
+- ProjectPortfolioEngine：阶段门/挣值/风险/盈利/变更；17 PASS。
+- 财务域重复任务去重；backlog 667/2100。
+
 ## 1.88.0 — 2026-11-26
 
 ### Financial Statements

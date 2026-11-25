@@ -137,6 +137,7 @@ $checks = [
     'reverse_logistics' => PLATFORM_PATH . '/tests/reverse-logistics.php',
     'multi_warehouse' => PLATFORM_PATH . '/tests/multi-warehouse.php',
     'financial_statements' => PLATFORM_PATH . '/tests/financial-statements.php',
+    'project_portfolio' => PLATFORM_PATH . '/tests/project-portfolio.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

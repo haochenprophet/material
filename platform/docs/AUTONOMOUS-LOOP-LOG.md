@@ -390,3 +390,9 @@
 - 物流域 AUT-409..500 重复任务去重关闭。
 - 开发：FinancialStatementsEngine（账龄/利润/现金流/试算/预算），16 PASS；回填财务域重复任务。
 - 下一步：AUT-582 财务域后续。
+
+## Cycle 68 — 2026-11-26 05:45
+
+- 财务域 AUT-582..600 重复任务去重关闭。
+- 开发：ProjectPortfolioEngine（阶段门/挣值/风险/盈利/变更），17 PASS；回填 AUT-602..608。
+- 下一步：AUT-609 NPI/IPD 后续。
