@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.36.0 — 2026-11-25
+
+### Data Service Snapshot
+- AnalyticsSnapshot：订单/结算聚合、环比、时间序列、Top、JSON 导出，12 PASS。
+- AUT-067 DONE；backlog 76/1000。
+
 ## 1.35.0 — 2026-11-25
 
 ### Parallel Wave: Inventory / Invoice / Search
