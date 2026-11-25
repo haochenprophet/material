@@ -2,54 +2,66 @@
   "openapi": "3.0.3",
   "info": {
     "title": "格物致知 Material Platform API",
-    "version": "1.23.0",
-    "description": "企业名录、财务、Outbox/Saga 的稳定契约；实现状态以代码为准。"
+    "version": "2.8.0",
+    "description": "仅声明已实现的 API v1 路径；健康检查免鉴权，其余路径默认要求 Bearer Token。"
   },
   "servers": [{"url": "/"}],
   "paths": {
-    "/health": {
+    "/api/v1/health": {
       "get": {"operationId": "health", "responses": {"200": {"description": "OK"}}}
     },
-    "/api/v1/enterprises": {
-      "get": {
-        "operationId": "listEnterprises",
-        "parameters": [
-          {"name": "q", "in": "query", "schema": {"type": "string"}},
-          {"name": "type", "in": "query", "schema": {"type": "string", "enum": ["buyer", "seller", "both"]}},
-          {"name": "before", "in": "query", "schema": {"type": "integer"}}
-        ],
-        "responses": {"200": {"description": "cursor list", "content": {"application/json": {"schema": {"type": "object", "properties": {"items": {"type": "array", "items": {"type": "object"}}, "next_cursor": {"type": "integer", "nullable": true}}}}}}}
-      }
+    "/api/v1/categories": {
+      "get": {"operationId": "listCategories", "responses": {"200": {"description": "category list"}}}
     },
-    "/api/v1/enterprises/{id}": {
+    "/api/v1/categories/{key}/parts": {
       "get": {
-        "operationId": "getEnterprise",
-        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}],
-        "responses": {"200": {"description": "enterprise profile"}, "404": {"description": "not found"}}
-      }
-    },
-    "/api/v1/finance/summary": {
-      "get": {
-        "operationId": "financeSummary",
-        "parameters": [{"name": "as", "in": "query", "schema": {"type": "string", "enum": ["buyer", "seller"]}}],
-        "responses": {"200": {"description": "cumulative finance summary"}}
-      }
-    },
-    "/api/v1/integration/outbox": {
-      "get": {"operationId": "outboxStatus", "responses": {"200": {"description": "outbox counts"}}}
-    },
-    "/api/v1/integration/sagas/{key}": {
-      "get": {
-        "operationId": "sagaStatus",
+        "operationId": "listCategoryParts",
         "parameters": [{"name": "key", "in": "path", "required": true, "schema": {"type": "string"}}],
-        "responses": {"200": {"description": "saga steps"}}
+        "responses": {"200": {"description": "category parts"}}
       }
+    },
+    "/api/v1/materials": {
+      "get": {"operationId": "listMaterials", "responses": {"200": {"description": "material list"}}}
+    },
+    "/api/v1/materials/{id}": {
+      "get": {
+        "operationId": "getMaterial",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "material detail"}, "404": {"description": "not found"}}
+      }
+    },
+    "/api/v1/orders": {
+      "post": {"operationId": "createOrder", "responses": {"201": {"description": "created"}}}
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "operationId": "getOrder",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "order detail"}}
+      }
+    },
+    "/api/v1/state": {
+      "get": {"operationId": "stateMachines", "responses": {"200": {"description": "state machines"}}}
+    },
+    "/api/v1/quotes": {
+      "post": {"operationId": "quote", "responses": {"200": {"description": "quote"}}}
+    },
+    "/api/v1/bom/parse": {
+      "post": {"operationId": "parseBom", "responses": {"200": {"description": "parsed lines"}}}
+    },
+    "/api/v1/bom/match": {
+      "post": {"operationId": "matchBom", "responses": {"200": {"description": "matched lines"}}}
+    },
+    "/api/v1/bom/upload": {
+      "post": {"operationId": "uploadBom", "responses": {"200": {"description": "uploaded"}}}
+    },
+    "/api/v1/settlements/preview": {
+      "post": {"operationId": "previewSettlement", "responses": {"200": {"description": "settlement preview"}}}
     }
   },
   "components": {
     "schemas": {
-      "Error": {"type": "object", "required": ["error"], "properties": {"error": {"type": "string"}}},
-      "Enterprise": {"type": "object", "required": ["id", "code", "name", "enterprise_type", "status"], "properties": {"id": {"type": "integer"}, "code": {"type": "string"}, "name": {"type": "string"}, "enterprise_type": {"type": "string"}, "status": {"type": "string"}}}
+      "Error": {"type": "object", "required": ["error"], "properties": {"error": {"type": "string"}}}
     }
   }
 }

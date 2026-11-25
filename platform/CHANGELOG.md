@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.0 — 2026-11-26
+
+### OpenAPI Alignment
+- openapi.json 重写为实际 13 路径；openapi-audit 7 PASS。
+- AUT-2211 DONE；backlog 2211/2250。
+
 ## 2.8.0 — 2026-11-26
 
 ### Financial Statements Wiring

@@ -190,6 +190,7 @@ $required = [
     'bin/rollback-plan.php',
     'bin/failure-drill.php',
     'bin/load-test.php',
+    'bin/openapi-audit.php',
     'bin/capacity-report.php',
     'bin/runbook.php',
     'bin/permission-audit.php',
