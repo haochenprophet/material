@@ -3,7 +3,7 @@
     "version": "2.8.0",
     "release": "git-ai-test-v2.8.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-25T23:15:40+08:00",
+    "generated_at": "2026-11-25T23:16:21+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1774,7 +1774,7 @@
         "docs/CLOSURE-REPORT.md": {
             "size": 10061,
             "sha256": "65b818c1880e08332165626e62f6f80087150dd5cc66a6014a96879345bb8995",
-            "mtime": "2026-11-25T23:15:16+08:00"
+            "mtime": "2026-11-25T23:16:21+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -2573,8 +2573,8 @@
         },
         "docs/TEST-MATRIX.md": {
             "size": 4407,
-            "sha256": "19ee05c1e7091a2c9ffb8af281d7e004bf7fa0807eeeb8a9e3754749c637a4fa",
-            "mtime": "2026-11-25T23:15:39+08:00"
+            "sha256": "e636852514e5a5177792ceaa64f10ef53239cb70d5a1905e39b0e5d466bf7d9a",
+            "mtime": "2026-11-25T23:16:21+08:00"
         },
         "docs/TRACEABILITY.md": {
             "size": 14392,
@@ -2644,7 +2644,7 @@
         "docs/UI-PROGRESS.md": {
             "size": 6816,
             "sha256": "1e1c6dd734c39dfdb6a4bbd4ff5475ef4c64becc195ac2c188d552113e5c9775",
-            "mtime": "2026-11-25T23:12:20+08:00"
+            "mtime": "2026-11-25T23:16:21+08:00"
         },
         "docs/UI-QA.md": {
             "size": 1533,
