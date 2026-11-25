@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.73.0 — 2026-11-26
+
+### Pricing Experiment
+- PricingExperimentEngine：转化/RPv/提升/z 检验；13 PASS。
+- AUT-251 DONE；backlog 315/2100。
+
 ## 1.72.0 — 2026-11-26
 
 ### Channel Revenue

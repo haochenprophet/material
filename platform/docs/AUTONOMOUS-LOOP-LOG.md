@@ -305,3 +305,8 @@
 
 - AUT-249 由 CreditTermsEngine 覆盖关闭；开发 ChannelRevenueEngine（阶梯/固定/退款/守恒），11 PASS。
 - 回填 AUT-250；下一步 AUT-251 定价实验。
+
+## Cycle 52 — 2026-11-26 02:55
+
+- 开发：PricingExperimentEngine（变体/RPv/提升/z 检验/显著性），13 PASS。
+- 回填 AUT-251；下一步 AUT-252 佣金/服务费。
