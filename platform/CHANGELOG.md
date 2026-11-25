@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.20.0 — 2026-11-25
+
+### Autonomous Cycle 3: Durable Saga
+- 037 saga_instance/saga_step + SagaCoordinator：成功、失败、逆序补偿、幂等。
+- AUT-006 DONE；自主 backlog 6/300。
+- saga 9 PASS；当前库 127 对象。
+- 循环改为单任务立即执行，无每小时定时。
+
 ## 1.19.0 — 2026-11-25
 
 ### Autonomous Loop: Immediate Single-Task Mode

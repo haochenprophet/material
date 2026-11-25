@@ -16,3 +16,10 @@
 - 测试：tests/idempotent-consumer.php 7 PASS
 - 模式调整：取消每小时定时，改为单任务完成后立即执行下一个
 - 下一任务：AUT-006 Saga/补偿
+
+## Cycle 3 — 2026-11-25 21:00
+
+- 学习/调研：Saga、逆序补偿、持久化实例
+- 开发：037 saga_instance/saga_step + SagaCoordinator
+- 测试：tests/saga.php 9 PASS
+- 下一步：AUT-007 读写分离

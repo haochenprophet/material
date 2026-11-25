@@ -124,6 +124,8 @@ $required = [
     'app/Repository/OutboxRepository.php',
     'database/036_idempotent_inbox.sql',
     'app/Repository/IdempotentConsumer.php',
+    'database/037_durable_saga.sql',
+    'app/Repository/SagaCoordinator.php',
     'app/Repository/PdoEnterpriseRepository.php',
     'app/Repository/PdoMaterialMasterRepository.php',
     'app/Domain/MaterialMasterService.php',

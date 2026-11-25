@@ -28,10 +28,10 @@
 ## 当前状态
 
 ```text
-Cycle：2
-DONE：5
-PENDING：295
-下一任务：AUT-006 Saga/补偿
-最近：Outbox + 幂等消费者 inbox
+Cycle：3
+DONE：6
+PENDING：294
+下一任务：AUT-007 读写分离
+最近：Saga/补偿持久化 + 幂等消费者
 停止条件：2026-11-26 09:00 或 Backlog 耗尽
 ```
