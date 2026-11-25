@@ -115,6 +115,9 @@ check('企业采购联系供应商', str_contains($enterprisePage, '联系供应
 $followup = render('/enterprise/followup');
 check('供应链跟单页 h1', substr_count($followup, '<h1') === 1);
 check('供应链跟单阶段', str_contains($followup, '供应链跟单跟料') && str_contains($followup, '自动通知'));
+$inventory = render('/inventory');
+check('库存管理页 h1', substr_count($inventory, '<h1') === 1);
+check('库存管理方法', str_contains($inventory, '如何做库存管理') && str_contains($inventory, '预测周期'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

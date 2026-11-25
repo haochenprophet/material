@@ -61,6 +61,7 @@ final class CuiRouter
             '/analytics' => ['view' => 'analytics', 'layout' => ['title' => '运营数据快照', 'active' => 'account']],
             '/enterprise/materials' => ['view' => 'enterprise-materials', 'layout' => ['title' => '企业物料流程', 'active' => 'enterprise']],
             '/enterprise/followup' => ['view' => 'enterprise-followup', 'layout' => ['title' => '供应链跟单', 'active' => 'enterprise']],
+            '/inventory' => ['view' => 'inventory', 'layout' => ['title' => '库存管理', 'active' => 'supply']],
             '/messages' => ['view' => 'messages', 'layout' => ['title' => '消息中心', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
@@ -338,6 +339,26 @@ final class CuiRouter
                 } catch (Throwable $e) { Cui::flash('msg_error', $e->getMessage()); }
             }
             header('Location: ' . Cui::url('/messages'));
+            return;
+        }
+
+        if ($path === '/inventory' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/inventory')); return; }
+            if (Database::configured()) {
+                try {
+                    $repo = new PdoInventoryForecastRepository(Database::pdo());
+                    $part = (string) ($_POST['part'] ?? '');
+                    $warehouse = (string) ($_POST['warehouse'] ?? 'DEFAULT');
+                    $lead = max(0, (int) ($_POST['lead_days'] ?? 30));
+                    $safety = max(0, (int) ($_POST['safety_days'] ?? 14));
+                    $repo->savePolicy($part, $warehouse, $lead, $safety);
+                    $repo->generate($part, $warehouse, [7, 30, 90, 180, 365], $lead, $safety);
+                    Cui::flash('inv_notice', '预测已生成');
+                } catch (Throwable $e) { Cui::flash('inv_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/inventory?part=' . urlencode((string) ($_POST['part'] ?? '')) . '&warehouse=' . urlencode((string) ($_POST['warehouse'] ?? 'DEFAULT'))));
             return;
         }
 

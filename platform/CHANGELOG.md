@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.52.0 — 2026-11-25
+
+### Inventory Management & Forecasting
+- 044 库存政策/预测表；/inventory 5 步库存管理。
+- 数量/价格/成本三趋势，周/月/季/半年/年预测。
+- 新增 100 条库存预测任务（AUT-1401–1500）。
+
 ## 1.51.0 — 2026-11-25
 
 ### Async Backpressure Queue
