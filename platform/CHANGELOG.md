@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.85.0 — 2026-11-26
+
+### Carrier Gateway
+- CarrierGateway：面单/取消/轨迹/健康/故障切换；13 PASS。
+- AUT-402/404/408 DONE；backlog 468/2100。
+
 ## 1.84.0 — 2026-11-26
 
 ### Logistics Rating
