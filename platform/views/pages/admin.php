@@ -9,6 +9,22 @@ echo CuiPageHeader::render([
     'actions' => [CuiButton::render(['label' => '导出', 'icon' => 'file']), CuiButton::render(['label' => '批量审核', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：批量审核']])],
 ]);
 
+echo '<nav class="admin-tabs" aria-label="后台模块">';
+$adminTabs = [
+    ['订单服务', '/admin/orders', true],
+    ['提报审核', '/admin/listings', false],
+    ['信用 / 商家', '/admin/credits', false],
+    ['KYC', '/admin/kyc', false],
+    ['沙箱支付', '/admin/payments', false],
+    ['佣金', '/admin/commission', false],
+    ['品类质量', '/admin/category-quality', false],
+    ['运维 / 版本', '/trace', false],
+];
+foreach ($adminTabs as [$label, $href, $active]) {
+    echo '<a class="admin-tab' . ($active ? ' active' : '') . '" href="' . Cui::url($href) . '"' . ($active ? ' aria-current="page"' : '') . '>' . CuiHtml::e($label) . '</a>';
+}
+echo '</nav>';
+
 echo '<div class="kpis">';
 foreach ($kpis as $k) {
     echo CuiKpi::render($k['value'], $k['label'], $k['trend'] ?? '');

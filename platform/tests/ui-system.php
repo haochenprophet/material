@@ -30,6 +30,7 @@ ui_check('服务页存在', is_file(PLATFORM_PATH . '/views/pages/service.php') 
 ui_check('买家中心存在', is_file(PLATFORM_PATH . '/views/pages/account.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/account.php'), 'account-grid'));
 ui_check('技术资源页存在', is_file(PLATFORM_PATH . '/views/pages/developers.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/developers.php'), 'dev-grid'));
 ui_check('企业/商家页存在', is_file(PLATFORM_PATH . '/views/pages/enterprise.php') && is_file(PLATFORM_PATH . '/views/pages/merchant.php'));
+ui_check('后台 tabs', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/admin.php'), 'admin-tabs'));
 ui_check('CSS 预算 ≤64KB', strlen($css) <= 65536);
 ui_check('Apple 令牌', str_contains($css, '#f5f5f7') && str_contains($css, '#0071e3'));
 ui_check('四组样式', str_contains($css, '.side-group-title') && str_contains($css, '.side-item.active'));

@@ -53,6 +53,15 @@
 | 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
 | 对比度 | axe：首页/BOM/搜索 0 violations |
 
+## Batch 9（UI-1201–UI-1700 后台与数据领域）
+
+| 任务 | 验收 |
+|---|---|
+| 后台 tabs | 订单/审核/信用/KYC/支付/佣金/品类/运维 |
+| 订单/异常 | KPI + 订单表 + 异常提示 |
+| 权限 | 仅 admin.view 可访问；admin-ui 5 PASS |
+| 证据 | `UI-BATCH-4-BACKEND-DATA.md` |
+
 ## Batch 8（UI-0701–UI-1200 商业角色领域）
 
 | 任务 | 验收 |
@@ -114,13 +123,13 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       16 PASS
+tests/ui-system.php       17 PASS
 tests/a11y.php            24 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
 tests/regression.php      31 PASS / 1 SKIP
 verify.php               382 PASS
-release-check.php         53 READY
+release-check.php         54 READY
 ```
 
 ## 队列

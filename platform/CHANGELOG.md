@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.76.0 — 2026-11-25
+
+### Backend & Data Batch
+- 运营工作台新增 Apple 式模块 tabs：订单/审核/信用/KYC/支付/佣金/品类/运维。
+- 新增 `tests/admin-ui.php` 5 PASS，纳入 release-check。
+- 后台与数据 UI-1201–UI-1700 批次验收；UI 队列 1700 DONE。
+
 ## 0.75.0 — 2026-11-25
 
 ### Commercial Roles Batch

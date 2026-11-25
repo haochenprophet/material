@@ -68,6 +68,7 @@ $checks = [
     'migration_runner' => PLATFORM_PATH . '/tests/migration-runner.php',
     'e2e' => PLATFORM_PATH . '/tests/e2e.php',
     'ui_system' => PLATFORM_PATH . '/tests/ui-system.php',
+    'admin_ui' => PLATFORM_PATH . '/tests/admin-ui.php',
 ];
 if ((string) getenv('DB_USER') !== '') {
     $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';
