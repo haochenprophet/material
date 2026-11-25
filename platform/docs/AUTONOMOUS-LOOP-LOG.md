@@ -51,3 +51,10 @@
 - 测试：tests/circuit-breaker.php 9 PASS
 - 去重：架构域 AUT-011..033 已完成能力对应项全部关闭，不重复开发
 - 下一步：AUT-034 数据校验（数据/存储）
+
+## Cycle 9 — 2026-11-25 21:25
+
+- 开发：DataConsistencyChecker + bin/data-validate.php
+- 检查：库存、订单金额、超付超退、支付流水、结算净额、Outbox/Inbox 卡住
+- 测试：tests/data-consistency.php 7 PASS；当前库 0 critical
+- 下一步：AUT-035 索引/查询计划

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.25.0 — 2026-11-25
+
+### Autonomous Cycle 9: Data Consistency
+- DataConsistencyChecker：库存、订单金额、支付、结算、Outbox/Inbox 只读检查。
+- AUT-034 DONE；backlog 34/300；data-consistency 7 PASS。
+- 当前库 0 critical / 0 warning。
+
 ## 1.24.0 — 2026-11-25
 
 ### Autonomous Cycle 8: Resilience + Architecture Dedupe
