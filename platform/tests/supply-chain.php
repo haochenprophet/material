@@ -28,6 +28,7 @@ $pdo->exec('CREATE TABLE sc_quote_line (id INTEGER PRIMARY KEY AUTOINCREMENT, qu
 $pdo->exec('CREATE TABLE sc_alternative (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, primary_part TEXT NOT NULL, alternative_part TEXT NOT NULL, alternative_name TEXT, reason TEXT, status TEXT DEFAULT \'proposed\', validated_by TEXT, validated_at TEXT, created_at TEXT, updated_at TEXT, UNIQUE(project_id, primary_part, alternative_part))');
 $pdo->exec('CREATE TABLE sc_shortage (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, demand_id INTEGER NOT NULL, material_part TEXT NOT NULL, gap_qty REAL DEFAULT 0, status TEXT DEFAULT \'open\', source TEXT DEFAULT \'mrp\', created_at TEXT, updated_at TEXT, UNIQUE(project_id, demand_id))');
 $pdo->exec('CREATE TABLE sc_forecast (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, material_part TEXT NOT NULL, period TEXT NOT NULL, quantity REAL NOT NULL, confidence REAL DEFAULT 60, source TEXT DEFAULT \'manual\', status TEXT DEFAULT \'draft\', notes TEXT, created_at TEXT, updated_at TEXT, UNIQUE(project_id, material_part, period))');
+$pdo->exec('CREATE TABLE sc_allocation (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, demand_id INTEGER NOT NULL, lot_id INTEGER NOT NULL, quantity REAL NOT NULL, status TEXT DEFAULT \'reserved\', idempotency_key TEXT UNIQUE NOT NULL, created_at TEXT, updated_at TEXT)');
 
 $repo = new PdoSupplyChainRepository($pdo);
 $service = new SupplyChainService($repo);
@@ -113,6 +114,19 @@ sc_check('隔离批次不可预留', $blockedReserve);
 $s = $repo->projectSummary($projectId);
 sc_check('不良计数', $s['failed_inspections'] === 1);
 sc_check('需求/库存守恒', $s['demand_qty'] === 150.0 && $s['stock_qty'] === 135.0 && abs($s['stock_value'] - 1137.5) < 0.001);
+
+$extraDemand = $service->addDemand($projectId, 'NEW-10', '分配测试料', 10, '2027-01-10');
+$extraLot = $service->receiveAndInspect($projectId, 'NEW-10', '分配测试料', 'WH-A', 'LOT-NEW', 20, 1.0, 'RCV-NEW', 'pass', 'IQC-01');
+$alloc = $service->autoAllocate($projectId);
+$allocations = $repo->allocations($projectId);
+$newAlloc = array_values(array_filter($allocations, static fn (array $a): bool => (int) $a['demand_id'] === $extraDemand))[0] ?? null;
+sc_check('自动分配条数', $alloc['allocations'] >= 1 && count($allocations) >= 1);
+sc_check('分配数量', is_array($newAlloc) && abs((float) $newAlloc['quantity'] - 10.0) < 0.001);
+$extra = $repo->findLot($extraLot);
+sc_check('分配释放可用量', abs(((float) $extra['quantity'] - (float) $extra['reserved']) - 10.0) < 0.001);
+$before = count($repo->allocations($projectId));
+$service->autoAllocate($projectId);
+sc_check('分配幂等', count($repo->allocations($projectId)) === $before);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

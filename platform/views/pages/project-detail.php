@@ -11,6 +11,7 @@ $matches = [];
 $alternatives = [];
 $shortages = [];
 $forecasts = [];
+$allocations = [];
 if (Database::configured()) {
     try {
         $repo = new PdoSupplyChainRepository(Database::pdo());
@@ -24,6 +25,7 @@ if (Database::configured()) {
             $alternatives = $repo->alternatives($id);
             $shortages = $repo->shortages($id);
             $forecasts = $repo->forecasts($id);
+            $allocations = $repo->allocations($id);
         }
     } catch (Throwable) {
         $project = null;
@@ -97,6 +99,21 @@ if ($matches === []) {
         $mRows[] = [CuiHtml::e((string) $m['material_part']), CuiHtml::e((string) $m['material_name']), number_format((float) $m['demand_qty']), number_format((float) $m['available']), number_format((float) $m['gap']), CuiBadge::render($label, $kind)];
     }
     echo CuiTable::render(['物料号', '名称', '需求', '可用', '缺口', '状态'], $mRows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>需求分配</h3><span>' . count($allocations) . ' 条</span></div>';
+if (Auth::check()) {
+    echo '<form method="post" action="' . Cui::url('/projects/' . $id . '/allocate') . '" style="margin:0 0 8px">' . Cui::csrfField() . CuiButton::render(['label' => '自动分配可用库存', 'icon' => 'box', 'type' => 'submit', 'size' => 'sm']) . '</form>';
+}
+if ($allocations === []) {
+    echo '<p class="hint">暂无分配；点击自动分配，将需求预留到可用批次。</p>';
+} else {
+    $aRows = [];
+    foreach ($allocations as $a) {
+        $aRows[] = ['#' . (int) $a['demand_id'], 'LOT#' . (int) $a['lot_id'], number_format((float) $a['quantity']), CuiBadge::render((string) $a['status'], $a['status'] === 'reserved' ? 'ok' : 'warn')];
+    }
+    echo CuiTable::render(['需求', '批次', '数量', '状态'], $aRows);
 }
 echo '</section>';
 

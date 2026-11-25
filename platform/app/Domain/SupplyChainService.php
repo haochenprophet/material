@@ -100,6 +100,12 @@ final class SupplyChainService
         return $this->repo->saveForecast($projectId, trim($part), $period, $qty, $confidence, $source);
     }
 
+    /** @return array{allocations:int,quantity:float} */
+    public function autoAllocate(int $projectId): array
+    {
+        return $this->repo->autoAllocate($projectId);
+    }
+
     /** @return array<string,mixed> */
     public function projectDashboard(int $projectId): array
     {

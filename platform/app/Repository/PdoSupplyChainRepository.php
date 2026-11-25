@@ -364,6 +364,54 @@ final class PdoSupplyChainRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    /** @return array{allocations:int,quantity:float} */
+    public function autoAllocate(int $projectId): array
+    {
+        $this->pdo->beginTransaction();
+        try {
+            $count = 0; $total = 0.0;
+            foreach ($this->demandMatches($projectId) as $match) {
+                $demandId = (int) $match['id'];
+                $stmt = $this->pdo->prepare("SELECT COALESCE(SUM(quantity),0) FROM sc_allocation WHERE demand_id=? AND status='reserved'");
+                $stmt->execute([$demandId]);
+                $remaining = (float) $match['demand_qty'] - (float) $stmt->fetchColumn();
+                if ($remaining <= 0) { continue; }
+                $stmt = $this->pdo->prepare("SELECT id,quantity,reserved FROM sc_inventory_lot WHERE material_part=? AND status='available' AND quantity>reserved ORDER BY id ASC");
+                $stmt->execute([(string) $match['material_part']]);
+                foreach ($stmt->fetchAll() ?: [] as $lot) {
+                    if ($remaining <= 0) { break; }
+                    $lotId = (int) $lot['id'];
+                    $available = (float) $lot['quantity'] - (float) $lot['reserved'];
+                    if ($available <= 0) { continue; }
+                    $qty = min($remaining, $available);
+                    $idem = 'ALLOC-' . $demandId . '-' . $lotId;
+                    if ($this->txnExists($idem)) { continue; }
+                    $up = $this->pdo->prepare('UPDATE sc_inventory_lot SET reserved=reserved+? WHERE id=?');
+                    $up->execute([$qty, $lotId]);
+                    $ins = $this->pdo->prepare('INSERT INTO sc_allocation (project_id,demand_id,lot_id,quantity,status,idempotency_key) VALUES (?,?,?,?,\'reserved\',?)');
+                    $ins->execute([$projectId, $demandId, $lotId, $qty, $idem]);
+                    $txn = $this->pdo->prepare('INSERT INTO sc_inventory_txn (lot_id,project_id,txn_type,quantity,ref_type,ref_id,idempotency_key,note) VALUES (?,?,\'reserve\',?,?,?,?,?)');
+                    $txn->execute([$lotId, $projectId, $qty, 'allocation', (string) $demandId, 'txn-' . $idem, '需求分配预留']);
+                    $remaining -= $qty; $count++; $total += $qty;
+                }
+            }
+            if ($count > 0) { $this->addEvent($projectId, 'allocation', '自动分配 ' . $count . ' 条 / ' . $total, 'planner', 'done'); }
+            $this->pdo->commit();
+            return ['allocations' => $count, 'quantity' => $total];
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function allocations(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_allocation WHERE project_id=? ORDER BY id DESC');
+        $stmt->execute([$projectId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
     /** @return array<int, array<string,mixed>> */
     public function timeline(int $projectId): array
     {
