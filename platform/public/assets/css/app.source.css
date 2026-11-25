@@ -841,3 +841,7 @@ mark{background:#fef08a;color:inherit;padding:0 1px;border-radius:2px}
 .comment-replies{margin:10px 0 0 24px;padding-left:12px;border-left:2px solid var(--line,#e5e7eb)}
 .comment-reply{padding:6px 0;font-size:14px}
 @media(max-width:640px){.comment-media img,.comment-media video{max-width:100%}.comment-reply-form{width:100%}}
+
+/* accessibility preferences */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-contrast: more){:root{--line:#111827;--muted:#1f2937}.btn,.input,.app-menu-item{outline-offset:2px}:focus-visible{outline:3px solid #111827}}

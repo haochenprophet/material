@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.62.0 — 2026-11-26
+
+### Accessibility
+- 无障碍声明页、减少动态/高对比 CSS、页脚入口；a11y 66 PASS。
+- AUT-185 DONE；backlog 249/2100。
+
 ## 1.61.0 — 2026-11-26
 
 ### Task Management

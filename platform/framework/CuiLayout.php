@@ -39,6 +39,7 @@ final class CuiLayout
         echo '<meta name="release-id" content="' . CuiHtml::e(APP_RELEASE_ID) . '">';
         echo '<title>' . CuiHtml::e($title) . ' · ' . CuiHtml::e(APP_NAME) . '</title>';
         echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/app.css')) . '">';
+        echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/app-extra.css')) . '">';
         echo '<link rel="manifest" href="' . CuiHtml::e(Cui::url('/manifest.webmanifest')) . '">';
         echo '<link rel="icon" type="image/svg+xml" href="' . CuiHtml::e(Cui::asset('img/app-icon.svg')) . '">';
         echo '<link rel="apple-touch-icon" href="' . CuiHtml::e(Cui::asset('img/app-icon.svg')) . '">';
@@ -62,7 +63,7 @@ final class CuiLayout
     public static function end(): void
     {
         if (self::$layout === 'app') {
-            echo '<footer class="app-footer">' . CuiHtml::e(APP_NAME) . ' · v' . CuiHtml::e(APP_VERSION) . ' · release ' . CuiHtml::e(APP_RELEASE_ID) . '</footer>';
+            echo '<footer class="app-footer">' . CuiHtml::e(APP_NAME) . ' · v' . CuiHtml::e(APP_VERSION) . ' · release ' . CuiHtml::e(APP_RELEASE_ID) . ' · <a href="' . Cui::url('/accessibility') . '">无障碍</a></footer>';
             echo '</main>';
             echo CuiBottomNav::render(self::$active, self::$variant);
             echo '</div></div>';

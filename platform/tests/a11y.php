@@ -130,6 +130,9 @@ check('文件管理登录提示', str_contains($files, '文件管理') && str_co
 $tasks = render('/tasks');
 check('任务中心页 h1', substr_count($tasks, '<h1') === 1);
 check('任务计划能力', str_contains($tasks, '任务计划中心') && str_contains($tasks, '优先级'));
+$a11yPage = render('/accessibility');
+check('无障碍页 h1', substr_count($a11yPage, '<h1') === 1);
+check('无障碍声明', str_contains($a11yPage, '无障碍声明') && str_contains($a11yPage, 'WCAG'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

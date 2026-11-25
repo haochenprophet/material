@@ -66,6 +66,7 @@ final class CuiRouter
             '/comments' => ['view' => 'comments', 'layout' => ['title' => '评论社区', 'active' => 'catalog']],
             '/files' => ['view' => 'files', 'layout' => ['title' => '文件管理', 'active' => 'account']],
             '/tasks' => ['view' => 'tasks', 'layout' => ['title' => '任务计划', 'active' => 'projects']],
+            '/accessibility' => ['view' => 'accessibility', 'layout' => ['title' => '无障碍声明', 'active' => 'service']],
             '/messages' => ['view' => 'messages', 'layout' => ['title' => '消息中心', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],

@@ -247,3 +247,8 @@
 - 开发：049 任务/依赖/日志表 + TaskPlanner + PdoTaskRepository + /tasks。
 - RICE/WSJF 排序、拓扑、循环拒绝、关键路径、阻塞、进度。
 - 新增 100 条任务管理任务（AUT-2001–2100）。
+
+## Cycle 41 — 2026-11-26 01:15
+
+- AUT-185：无障碍声明页、减少动态/高对比 CSS、页脚入口；a11y 66 PASS。
+- 下一步：AUT-186 SEO。
