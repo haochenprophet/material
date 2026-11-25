@@ -11,7 +11,7 @@
 | 供应链仓储 | `app/Repository/PdoSupplyChainRepository.php` |
 | 供应链服务 | `app/Domain/SupplyChainService.php` |
 | 核心测试 | `tests/supply-chain.php` 19 PASS |
-| 项目中心 | `/projects` |
+| 项目中心 | `/projects`、`/projects/{id}` |
 | 供应链控制台 | `/supply-chain` |
 | 多 Agent 审计 | `docs/SUPPLY-CHAIN-GAP-ANALYSIS.md` |
 | 测试策略 | `docs/SUPPLY-CHAIN-TEST-PLAN.md` |
@@ -21,9 +21,9 @@
 ```text
 功能：10,000
 任务：20,000
-DONE：1（需求创建后端）
+DONE：2（需求创建后端/前端）
 PENDING：19,999
-下一任务：DEV-00002 需求创建前端/验收
+下一任务：DEV-00003 报价创建后端
 ```
 
 ## 第一条垂直切片

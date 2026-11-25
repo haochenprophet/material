@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.88.0 — 2026-11-25
+
+### Project Detail & Demand Write Path
+- `/projects/{id}` 项目详情：需求清单、添加需求表单、时间线、库存/品质汇总。
+- 本地 DB 应用 016（101 表）并 seed NPI-2026-001；需求 POST + CSRF + 登录保护。
+- DEV 队列 2/20000 DONE；供应链 19 PASS；a11y 32、ui 23。
+
 ## 0.87.0 — 2026-11-25
 
 ### Supply Chain Live Foundation

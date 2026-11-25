@@ -1,0 +1,75 @@
+<?php
+declare(strict_types=1);
+/** @var string $id */
+$id = (int) ($id ?? 0);
+$project = null;
+$demands = [];
+$timeline = [];
+$summary = [];
+if (Database::configured()) {
+    try {
+        $repo = new PdoSupplyChainRepository(Database::pdo());
+        $project = $repo->findProject($id);
+        if ($project !== null) {
+            $demands = $repo->demands($id);
+            $timeline = $repo->timeline($id);
+            $summary = $repo->projectSummary($id);
+        }
+    } catch (Throwable) {
+        $project = null;
+    }
+}
+
+if ($project === null) {
+    echo CuiEmpty::render('项目不存在', '请从项目中心进入；本地演示项目需先执行 seed-supply-chain.php。', CuiButton::render(['label' => '返回项目中心', 'href' => '/projects']));
+    return;
+}
+
+$notice = Cui::flash('project_notice');
+$error = Cui::flash('project_error');
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '项目中心', 'href' => '/projects'], ['label' => $project['code']]]);
+echo CuiPageHeader::render([
+    'title' => $project['name'],
+    'subtitle' => $project['code'] . ' · ' . strtoupper((string) $project['project_type']) . ' · ' . $project['owner'],
+    'meta' => CuiBadge::render((string) $project['status'], $project['status'] === 'active' ? 'ok' : 'warn'),
+    'actions' => [CuiButton::render(['label' => '供应链控制台', 'icon' => 'box', 'href' => '/supply-chain'])],
+]);
+if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
+if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }
+
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $summary['demand_count'] . '</b><span>需求行</span><em>' . number_format((float) $summary['demand_qty']) . ' 件</em></div><div class="kpi"><b>' . number_format((float) $summary['stock_qty']) . '</b><span>库存</span><em>预留 ' . number_format((float) $summary['reserved_qty']) . '</em></div><div class="kpi"><b>¥' . number_format((float) $summary['stock_value'], 2) . '</b><span>库存金额</span><em>批次成本</em></div><div class="kpi"><b>' . (int) $summary['failed_inspections'] . '</b><span>不良检验</span><em>需隔离</em></div></div>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>新增需求</h3><span>CSRF / 登录保护</span></div>';
+if (!Auth::check()) {
+    echo '<p class="hint">写入需求需要登录：<a href="' . Cui::url('/login?next=' . rawurlencode('/projects/' . $id)) . '">去登录 →</a></p>';
+} else {
+    echo '<form method="post" action="' . Cui::url('/projects/' . $id . '/demand') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><span>物料号</span><input class="input" name="material_part" required placeholder="TE-170364-1"></div>';
+    echo '<div class="filter-group"><span>物料名</span><input class="input" name="material_name" placeholder="4Pin 连接器"></div>';
+    echo '<div class="filter-group"><span>数量</span><input class="input" name="quantity" type="number" min="0.0001" step="0.01" required></div>';
+    echo '<div class="filter-group"><span>需求日期</span><input class="input" name="need_date" type="date"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '添加需求', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>需求清单</h3><span>' . count($demands) . ' 行</span></div>';
+if ($demands === []) {
+    echo '<p class="hint">暂无需求；通过上方表单添加第一条。</p>';
+} else {
+    $rows = [];
+    foreach ($demands as $d) {
+        $rows[] = [CuiHtml::e((string) $d['material_part']), CuiHtml::e((string) $d['material_name']), CuiHtml::e((string) $d['quantity']), CuiHtml::e((string) ($d['need_date'] ?? '—')), CuiBadge::render((string) $d['status'], $d['status'] === 'open' ? 'warn' : 'ok')];
+    }
+    echo CuiTable::render(['物料号', '名称', '数量', '需求日期', '状态'], $rows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>项目时间线</h3><span>' . count($timeline) . ' 个事件</span></div>';
+if ($timeline === []) {
+    echo '<p class="hint">暂无事件。</p>';
+} else {
+    foreach ($timeline as $ev) {
+        echo '<div class="bom-line"><span class="no">' . CuiHtml::e(substr((string) $ev['event_at'], 11, 5)) . '</span><div class="grow"><b>' . CuiHtml::e((string) $ev['title']) . '</b><small>' . CuiHtml::e((string) $ev['event_type']) . ' · ' . CuiHtml::e((string) ($ev['actor'] ?? '')) . '</small></div>' . CuiBadge::render((string) $ev['status'], $ev['status'] === 'done' ? 'ok' : 'warn') . '</div>';
+    }
+}
+echo '</section>';

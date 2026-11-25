@@ -7,6 +7,7 @@ echo CuiPageHeader::render([
     'subtitle' => 'NPI / IPD 阶段、物料需求、库存与生产进度放在同一条项目时间线上。',
     'actions' => [
         CuiButton::render(['label' => '供应链控制台', 'icon' => 'box', 'href' => '/supply-chain', 'attrs' => ['class' => 'btn-bom']]),
+        CuiButton::render(['label' => 'NPI-2026-001', 'icon' => 'file', 'href' => '/projects/1']),
     ],
 ]);
 

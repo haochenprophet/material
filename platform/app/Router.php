@@ -51,6 +51,7 @@ final class CuiRouter
             '/enterprise' => ['view' => 'enterprise', 'layout' => ['title' => '企业采购', 'active' => 'enterprise']],
             '/merchant' => ['view' => 'merchant', 'layout' => ['title' => '商家入驻', 'active' => 'merchant']],
             '/projects' => ['view' => 'projects', 'layout' => ['title' => '项目中心', 'active' => 'projects']],
+            '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
             '/health' => ['json' => true],
@@ -91,6 +92,34 @@ final class CuiRouter
                 'time' => date('c'),
                 'manifest' => $manifest,
             ]);
+            return;
+        }
+
+        if (preg_match('#^/projects/(\d+)/demand$#', $path, $m) === 1 && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                http_response_code(403);
+                return;
+            }
+            if (!Auth::check()) {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode('/projects/' . (int) $m[1])));
+                return;
+            }
+            if (Database::configured()) {
+                try {
+                    $part = trim((string) ($_POST['material_part'] ?? ''));
+                    $name = trim((string) ($_POST['material_name'] ?? ''));
+                    $qty = (float) ($_POST['quantity'] ?? 0);
+                    if ($part === '' || $qty <= 0) { throw new InvalidArgumentException('物料与数量必填'); }
+                    $repo = new PdoSupplyChainRepository(Database::pdo());
+                    if ($repo->findProject((int) $m[1]) === null) { throw new RuntimeException('项目不存在'); }
+                    $repo->addDemand((int) $m[1], $part, $name, $qty, ($_POST['need_date'] ?? null) ?: null);
+                    Cui::flash('project_notice', '需求已创建：' . $part . ' × ' . $qty);
+                } catch (Throwable $e) {
+                    Cui::flash('project_error', $e->getMessage());
+                }
+            }
+            header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
             return;
         }
 

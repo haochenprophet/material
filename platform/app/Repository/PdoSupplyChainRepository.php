@@ -197,6 +197,23 @@ final class PdoSupplyChainRepository
         return $this->pdo->query('SELECT * FROM sc_project ORDER BY id DESC')->fetchAll() ?: [];
     }
 
+    /** @return array<string,mixed>|null */
+    public function findProject(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_project WHERE id=?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        return is_array($row) ? $row : null;
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function demands(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_demand WHERE project_id=? ORDER BY id DESC');
+        $stmt->execute([$projectId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
     /** @return array<int, array<string,mixed>> */
     public function timeline(int $projectId): array
     {

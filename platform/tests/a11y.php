@@ -69,6 +69,9 @@ check('项目阶段/时间线', str_contains($projects, 'service-steps') && str_
 $supply = render('/supply-chain');
 check('供应链单一 h1', substr_count($supply, '<h1') === 1);
 check('供应链供需表', str_contains($supply, '供需对照') && str_contains($supply, '库存批次'));
+$projectDetail = render('/projects/1');
+check('项目详情单一 h1', substr_count($projectDetail, '<h1') === 1);
+check('项目详情需求/时间线', str_contains($projectDetail, '新增需求') && str_contains($projectDetail, '项目时间线'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;
