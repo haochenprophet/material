@@ -507,3 +507,8 @@
 
 - 开发：delete-guard.php 只读扫描 57 文件，识别 CASCADE/DROP，不执行删除；8 PASS。
 - 回填 AUT-2212；下一步 AUT-2213 密码轮换。
+
+## Cycle 90 — 2026-11-26 09:25
+
+- 开发：PasswordRotationEngine（策略/Argon2id/轮换/历史），14 PASS。
+- 回填 AUT-2213；下一步 AUT-2214 审计落库。

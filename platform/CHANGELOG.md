@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0 — 2026-11-26
+
+### Password Rotation
+- PasswordRotationEngine：策略/Argon2id/轮换/历史；14 PASS。
+- AUT-2213 DONE；backlog 2213/2250。
+
 ## 3.0.0 — 2026-11-26
 
 ### Delete Governance

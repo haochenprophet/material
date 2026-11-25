@@ -156,6 +156,7 @@ $checks = [
     'finance_statements_page' => PLATFORM_PATH . '/tests/finance-statements-page.php',
     'openapi_audit' => PLATFORM_PATH . '/tests/openapi-audit.php',
     'delete_guard' => PLATFORM_PATH . '/tests/delete-guard.php',
+    'password_rotation' => PLATFORM_PATH . '/tests/password-rotation.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',
