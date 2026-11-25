@@ -116,6 +116,8 @@ $required = [
     'database/027_db_optimization_indexes.sql',
     'database/028_db_summary_views.sql',
     'database/031_second_index_batch.sql',
+    'database/032_commercial_enterprise.sql',
+    'app/Repository/PdoEnterpriseRepository.php',
     'app/Repository/PdoMaterialMasterRepository.php',
     'app/Domain/MaterialMasterService.php',
     'bin/dev-db.php',

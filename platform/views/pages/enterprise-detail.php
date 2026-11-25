@@ -1,0 +1,35 @@
+<?php
+declare(strict_types=1);
+/** @var string $id */
+$id = (int) ($id ?? 0);
+$enterprise = null;
+$metrics = [];
+if (Database::configured()) {
+    try {
+        $repo = new PdoEnterpriseRepository(Database::pdo());
+        $enterprise = $repo->findPublic($id);
+        if ($enterprise !== null) { $metrics = $repo->metrics($id, 30); }
+    } catch (Throwable) {
+        $enterprise = null;
+    }
+}
+if ($enterprise === null) {
+    echo CuiEmpty::render('企业不存在或未公开', '仅展示审核通过的企业。', CuiButton::render(['label' => '返回企业名录', 'href' => '/enterprises']));
+    return;
+}
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '企业名录', 'href' => '/enterprises'], ['label' => $enterprise['name']]]);
+echo CuiPageHeader::render([
+    'title' => (string) $enterprise['name'],
+    'subtitle' => (string) $enterprise['code'] . ' · ' . strtoupper((string) $enterprise['enterprise_type']) . ' · ' . (string) ($enterprise['industry'] ?? ''),
+    'meta' => CuiBadge::render((string) $enterprise['status'], 'ok'),
+    'actions' => [CuiButton::render(['label' => '返回名录', 'href' => '/enterprises'])],
+]);
+echo '<div class="kpis"><div class="kpi"><b>' . CuiHtml::e((string) $enterprise['scale']) . '</b><span>企业规模</span><em>' . (int) $enterprise['employee_count'] . ' 人</em></div><div class="kpi"><b>' . CuiHtml::e((string) $enterprise['credit_level']) . '</b><span>信用等级</span><em>平台评级</em></div><div class="kpi"><b>' . CuiHtml::e((string) ($enterprise['region'] ?? '—')) . '</b><span>地区</span><em>公开</em></div><div class="kpi"><b>' . count($metrics) . '</b><span>指标快照</span><em>近30天</em></div></div>';
+echo '<section class="service-panel"><div class="section-head"><h3>企业简介</h3><span>公开资料</span></div><p>' . CuiHtml::e((string) ($enterprise['public_summary'] ?? '暂无简介')) . '</p></section>';
+if ($metrics !== []) {
+    $rows = [];
+    foreach ($metrics as $m) {
+        $rows[] = [CuiHtml::e((string) $m['metric_date']), '¥' . number_format((float) $m['gmv'], 2), (int) $m['order_count'], number_format((float) $m['response_rate'], 1) . '%', number_format((float) $m['delivery_score'], 2)];
+    }
+    echo '<section class="service-panel"><div class="section-head"><h3>经营指标</h3><span>近30天</span></div>' . CuiTable::render(['日期', 'GMV', '订单', '响应率', '交付分'], $rows) . '</section>';
+}

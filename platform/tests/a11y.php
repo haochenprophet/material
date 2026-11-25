@@ -90,6 +90,9 @@ check('供应商/资质表单', str_contains($suppliers, '新建供应商') && s
 $materials = render('/materials');
 check('物料页单一 h1', substr_count($materials, '<h1') === 1);
 check('物料表单/生命周期', str_contains($materials, '新建/更新物料') && str_contains($materials, '生命周期'));
+$enterprises = render('/enterprises');
+check('企业名录单一 h1', substr_count($enterprises, '<h1') === 1);
+check('企业名录搜索/空态', str_contains($enterprises, '搜索与筛选') && str_contains($enterprises, '企业列表'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.0 — 2026-11-25
+
+### Commercial Scale Baseline
+- 032 企业/成员/指标三表，当前库 122 对象（120 表 + 2 视图）。
+- `/enterprises` 企业名录（关键词/类型/行业/地区、游标分页）与 `/enterprises/{id}` 企业详情。
+- 新增 1,000 条商业规模化任务队列和商业蓝图。
+- enterprise-scale 9 PASS；a11y 40；ui 27。
+
 ## 1.10.0 — 2026-11-25
 
 ### Storage / Test DB Cleanup
