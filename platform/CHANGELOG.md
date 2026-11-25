@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.79.0 — 2026-11-26
+
+### Smart Selection
+- SmartSelectionEngine：强制条件/加权/替代料；13 PASS。
+- AUT-279 DONE；backlog 343/2100。
+
 ## 1.78.0 — 2026-11-26
 
 ### Support Assistant

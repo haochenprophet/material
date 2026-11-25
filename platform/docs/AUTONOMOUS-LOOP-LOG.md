@@ -336,3 +336,8 @@
 
 - 开发：SupportAssistantEngine（意图/FAQ/情绪/升级），15 PASS。
 - 回填 AUT-278；下一步 AUT-279 智能选型。
+
+## Cycle 58 — 2026-11-26 03:55
+
+- 开发：SmartSelectionEngine（强制条件/加权/替代料），13 PASS。
+- 回填 AUT-279；下一步 AUT-280 供应商风险。
