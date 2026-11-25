@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.65.0 — 2026-11-26
+
+### Release Rollback Plan
+- bin/rollback-plan.php：只读回滚计划、命令预览、人工确认；8 PASS。
+- AUT-215 DONE；backlog 279/2100。
+
 ## 1.64.0 — 2026-11-26
 
 ### Backup & Restore Baseline

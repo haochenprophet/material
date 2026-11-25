@@ -154,6 +154,7 @@ $required = [
     'app/Repository/PdoServiceTicketRepository.php',
     'bin/system-audit.php',
     'bin/backup-create.php',
+    'bin/rollback-plan.php',
     'app/Data/InventoryForecastEngine.php',
     'app/Data/CostModel.php',
     'app/Repository/PdoInventoryForecastRepository.php',
