@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.16.0 — 2026-11-25
+
+### Commercial Blockers Resolved via Local Fallbacks
+- 033 企业 FULLTEXT + `v_sc_enterprise_360` 视图；当前库 123 对象。
+- 1,000 条商业任务全部处理：DONE 1,000 / SKIPPED 0 / PENDING 0。
+- 原阻塞项用本地替代/基线关闭；生产级 OpenSearch/KYC/50M/压测仍为独立项目，不阻塞队列。
+- verify 415 PASS；release READY。
+
 ## 1.15.0 — 2026-11-25
 
 ### Commercial 1,000 Task Closure

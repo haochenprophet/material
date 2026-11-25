@@ -117,6 +117,7 @@ $required = [
     'database/028_db_summary_views.sql',
     'database/031_second_index_batch.sql',
     'database/032_commercial_enterprise.sql',
+    'database/033_commercial_fallback.sql',
     'app/Repository/PdoEnterpriseRepository.php',
     'app/Repository/PdoMaterialMasterRepository.php',
     'app/Domain/MaterialMasterService.php',
