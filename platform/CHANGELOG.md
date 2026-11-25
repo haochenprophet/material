@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.29.0 — 2026-11-25
+
+### Autonomous Cycle 13: Hot/Warm/Cold Tiering
+- DataTierPlanner：热/温/冷只读分类与策略。
+- AUT-038 DONE；backlog 38/300；tier-planner 8 PASS。
+
 ## 1.28.0 — 2026-11-25
 
 ### Autonomous Cycle 12: Versioned Cache

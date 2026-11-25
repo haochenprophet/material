@@ -79,3 +79,9 @@
 - 文档：CACHE-CONSISTENCY.md（Redis 版本键/失效顺序）
 - 测试：tests/versioned-cache.php 8 PASS
 - 下一步：AUT-038 冷热分层
+
+## Cycle 13 — 2026-11-25 21:45
+
+- 开发：DataTierPlanner + tier-report（热/温/冷只读分类）
+- 测试：tests/tier-planner.php 8 PASS
+- 下一步：AUT-039 数据校验/缓存索引类重复项去重
