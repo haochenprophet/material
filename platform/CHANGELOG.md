@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.80.0 — 2026-11-25
+
+### Service & Support Batch
+- 服务页新增服务矩阵与升级路径。
+- 服务与支持 UI-4251–UI-4550 批次验收完成。
+- 服务 SLA/角色入口/FAQ/对比度证据齐全；UI 队列 4550 DONE。
+
 ## 0.79.0 — 2026-11-25
 
 ### Multi-device Batch

@@ -31,6 +31,20 @@ foreach ($services as [$title, $desc, $icon, $href, $note]) {
 }
 echo '</div>';
 
+echo '<section class="service-panel service-matrix"><div class="section-head"><h3>服务矩阵</h3><span>按角色找到入口</span></div>';
+echo CuiTable::render(['角色', '典型问题', '入口', '服务时效'], [
+    ['买家', '型号替代、BOM 缺料、订单/售后', '<a class="link" href="/account">买家中心</a>', '30min 首次响应'],
+    ['卖家', '提报审核、库存、图片、结算', '<a class="link" href="/seller">卖家工作台</a>', '1 个工作日'],
+    ['企业', '批量询价、合同账期、对账开票', '<a class="link" href="/enterprise">企业采购</a>', '专属跟进'],
+    ['商家', '入驻 KYC、商城经营、佣金', '<a class="link" href="/merchant">商家入驻</a>', '2 个工作日'],
+]);
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>升级路径</h3><span>复杂问题不丢线</span></div><div class="service-steps">';
+$esc = [['01', '一线服务', '需求登记 / 首次响应'], ['02', '品类工程师', '参数 / 替代 / 批次'], ['03', '商务与履约', '合同 / 交期 / 售后']];
+foreach ($esc as [$n, $t, $d]) { echo '<div class="service-step"><span>' . $n . '</span><b>' . CuiHtml::e($t) . '</b><small>' . CuiHtml::e($d) . '</small></div>'; }
+echo '</div></section>';
+
 echo '<section class="service-panel"><div class="section-head"><h3>服务流程</h3><span>每一步都可追溯</span></div><div class="service-steps">';
 $steps = [['01', '提交需求', 'BOM / 型号 / 数量'], ['02', '匹配报价', '库存 / 替代 / 交期'], ['03', '人工复核', '参数 / 批次 / 质检'], ['04', '履约交付', '发货 / 对账 / 售后']];
 foreach ($steps as [$no, $title, $desc]) {
