@@ -146,6 +146,8 @@ $required = [
     'database/048_file_management.sql',
     'database/049_task_planning.sql',
     'database/050_audit_chain.sql',
+    'database/051_search_index.sql',
+    'app/Repository/PdoSearchIndexRepository.php',
     'app/Repository/PdoAuditChainRepository.php',
     'app/Data/TaskPlanner.php',
     'app/Data/RevenueEngine.php',

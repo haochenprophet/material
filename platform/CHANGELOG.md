@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.0 — 2026-11-26
+
+### Search Index Persistence
+- 051 sc_search_index + repository；13 PASS；对象153。
+- AUT-2217 DONE；backlog 2217/2250。
+
 ## 3.4.0 — 2026-11-26
 
 ### Upload Security Wiring

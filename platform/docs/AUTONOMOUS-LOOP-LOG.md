@@ -527,3 +527,8 @@
 
 - 文件上传接入 UploadSecurityEngine（magic/MIME/文件名），6 PASS。
 - 回填 AUT-2216；下一步 AUT-2217 搜索索引持久化。
+
+## Cycle 94 — 2026-11-26 10:05
+
+- 开发：051 sc_search_index + PdoSearchIndexRepository，13 PASS；对象153。
+- 回填 AUT-2217；下一步 AUT-2218 推荐埋点。
