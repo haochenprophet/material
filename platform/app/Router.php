@@ -52,6 +52,7 @@ final class CuiRouter
             '/merchant' => ['view' => 'merchant', 'layout' => ['title' => '商家入驻', 'active' => 'merchant']],
             '/projects' => ['view' => 'projects', 'layout' => ['title' => '项目中心', 'active' => 'projects']],
             '/customers' => ['view' => 'customers', 'layout' => ['title' => '客户与商机', 'active' => 'buyer']],
+            '/suppliers' => ['view' => 'suppliers', 'layout' => ['title' => '供应商', 'active' => 'seller']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
@@ -121,6 +122,40 @@ final class CuiRouter
                 }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
+            return;
+        }
+
+        if ($path === '/suppliers' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/suppliers')); return; }
+            if (Database::configured()) {
+                try {
+                    (new SupplierService(new PdoSupplierRepository(Database::pdo())))->supplier(
+                        (string) ($_POST['code'] ?? ''), (string) ($_POST['name'] ?? ''),
+                        (string) ($_POST['supplier_type'] ?? 'distributor'), (string) ($_POST['owner'] ?? ''),
+                        (float) ($_POST['rating'] ?? 0), (int) ($_POST['lead_days'] ?? 0), (int) ($_POST['credit_days'] ?? 0)
+                    );
+                    Cui::flash('supplier_notice', '供应商已保存');
+                } catch (Throwable $e) { Cui::flash('supplier_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/suppliers'));
+            return;
+        }
+        if ($path === '/suppliers/qualification' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/suppliers')); return; }
+            if (Database::configured()) {
+                try {
+                    (new SupplierService(new PdoSupplierRepository(Database::pdo())))->qualification(
+                        (int) ($_POST['supplier_id'] ?? 0), (string) ($_POST['qualification_type'] ?? ''),
+                        (string) ($_POST['certificate_no'] ?? ''), ($_POST['valid_until'] ?? null) ?: null
+                    );
+                    Cui::flash('supplier_notice', '资质已保存');
+                } catch (Throwable $e) { Cui::flash('supplier_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/suppliers'));
             return;
         }
 

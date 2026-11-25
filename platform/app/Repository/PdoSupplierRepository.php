@@ -1,0 +1,70 @@
+<?php
+declare(strict_types=1);
+
+/** Supplier master + qualification. */
+final class PdoSupplierRepository
+{
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    public function saveSupplier(string $code, string $name, string $type = 'distributor', string $owner = '', float $rating = 0, int $leadDays = 0, int $creditDays = 0, string $email = '', string $phone = ''): int
+    {
+        $code = trim($code); $name = trim($name);
+        if ($code === '' || $name === '') { throw new InvalidArgumentException('供应商编码/名称不能为空'); }
+        if ($rating < 0 || $rating > 5) { throw new InvalidArgumentException('评分必须在 0–5'); }
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_supplier WHERE code=?');
+        $stmt->execute([$code]);
+        $id = $stmt->fetchColumn();
+        if ($id !== false) {
+            $stmt = $this->pdo->prepare('UPDATE sc_supplier SET name=?, supplier_type=?, owner=?, rating=?, lead_days=?, credit_days=?, email=?, phone=? WHERE id=?');
+            $stmt->execute([$name, $type, $owner, $rating, $leadDays, $creditDays, $email, $phone, (int) $id]);
+            return (int) $id;
+        }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_supplier (code,name,supplier_type,owner,status,rating,lead_days,credit_days,email,phone) VALUES (?,?,?,?,\'prospect\',?,?,?,?,?)');
+        $stmt->execute([$code, $name, $type, $owner, $rating, $leadDays, $creditDays, $email, $phone]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function qualify(int $supplierId, string $type, string $certificate = '', ?string $validUntil = null, string $status = 'valid', string $note = ''): int
+    {
+        if (!in_array($status, ['pending', 'valid', 'expired', 'rejected'], true)) { throw new InvalidArgumentException('资质状态非法'); }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_supplier_qualification (supplier_id,qualification_type,certificate_no,valid_until,status,note) VALUES (?,?,?,?,?,?)');
+        $stmt->execute([$supplierId, trim($type), $certificate, $validUntil, $status, $note]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function suppliers(): array
+    {
+        return $this->pdo->query('SELECT * FROM sc_supplier ORDER BY id DESC')->fetchAll() ?: [];
+    }
+
+    /** @return array<string,mixed>|null */
+    public function findSupplier(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_supplier WHERE id=?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        return is_array($row) ? $row : null;
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function qualifications(int $supplierId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_supplier_qualification WHERE supplier_id=? ORDER BY id DESC');
+        $stmt->execute([$supplierId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
+    /** @return array{suppliers:int,qualified:int,valid_qualifications:int,avg_rating:float} */
+    public function summary(): array
+    {
+        return [
+            'suppliers' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_supplier')->fetchColumn(),
+            'qualified' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_supplier WHERE status IN ('qualified','active')")->fetchColumn(),
+            'valid_qualifications' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_supplier_qualification WHERE status='valid'")->fetchColumn(),
+            'avg_rating' => (float) $this->pdo->query('SELECT COALESCE(AVG(rating),0) FROM sc_supplier')->fetchColumn(),
+        ];
+    }
+}

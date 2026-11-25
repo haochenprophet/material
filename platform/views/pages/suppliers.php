@@ -1,0 +1,68 @@
+<?php
+declare(strict_types=1);
+$supplierRows = [];
+$qualifications = [];
+$summary = ['suppliers' => 0, 'qualified' => 0, 'valid_qualifications' => 0, 'avg_rating' => 0.0];
+if (Database::configured()) {
+    try {
+        $repo = new PdoSupplierRepository(Database::pdo());
+        $supplierRows = $repo->suppliers();
+        $summary = $repo->summary();
+        foreach ($supplierRows as $s) { $qualifications[(int) $s['id']] = $repo->qualifications((int) $s['id']); }
+    } catch (Throwable) {
+        $supplierRows = [];
+    }
+}
+$notice = Cui::flash('supplier_notice');
+$error = Cui::flash('supplier_error');
+
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '供应商']]);
+echo CuiPageHeader::render([
+    'title' => '供应商准入与绩效',
+    'subtitle' => '供应商档案、资质、交期、账期与绩效，一条链路支撑采购和项目。',
+    'actions' => [CuiButton::render(['label' => '商家中心', 'icon' => 'store', 'href' => '/merchant'])],
+]);
+if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
+if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }
+
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $summary['suppliers'] . '</b><span>供应商</span><em>档案</em></div><div class="kpi"><b>' . (int) $summary['qualified'] . '</b><span>已准入</span><em>qualified/active</em></div><div class="kpi"><b>' . (int) $summary['valid_qualifications'] . '</b><span>有效资质</span><em>证书</em></div><div class="kpi"><b>' . number_format((float) $summary['avg_rating'], 2) . '</b><span>平均评分</span><em>0–5</em></div></div>';
+
+echo '<div class="dev-columns"><section class="service-panel"><div class="section-head"><h3>新建供应商</h3><span>编码唯一</span></div>';
+if (!Auth::check()) { echo '<p class="hint">需要登录。</p>'; } else {
+    echo '<form method="post" action="' . Cui::url('/suppliers') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><span>编码</span><input class="input" name="code" required placeholder="SUP-001"></div>';
+    echo '<div class="filter-group"><span>名称</span><input class="input" name="name" required></div>';
+    echo '<div class="filter-group"><span>类型</span><select class="input" name="supplier_type"><option value="distributor">渠道</option><option value="manufacturer">原厂</option><option value="broker">贸易</option><option value="service">服务</option></select></div>';
+    echo '<div class="filter-group"><span>负责人</span><input class="input" name="owner"></div>';
+    echo '<div class="filter-group"><span>评分</span><input class="input" name="rating" type="number" min="0" max="5" step="0.01" value="0"></div>';
+    echo '<div class="filter-group"><span>交期(天)</span><input class="input" name="lead_days" type="number" min="0" value="0"></div>';
+    echo '<div class="filter-group"><span>账期(天)</span><input class="input" name="credit_days" type="number" min="0" value="0"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存供应商', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>新增资质</h3><span>准入证据</span></div>';
+if (!Auth::check()) { echo '<p class="hint">需要登录。</p>'; } else {
+    echo '<form method="post" action="' . Cui::url('/suppliers/qualification') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><span>供应商</span><select class="input" name="supplier_id" required>';
+    foreach ($supplierRows as $s) { echo '<option value="' . (int) $s['id'] . '">' . CuiHtml::e((string) $s['name']) . '</option>'; }
+    echo '</select></div>';
+    echo '<div class="filter-group"><span>资质</span><input class="input" name="qualification_type" required placeholder="ISO9001"></div>';
+    echo '<div class="filter-group"><span>证书号</span><input class="input" name="certificate_no"></div>';
+    echo '<div class="filter-group"><span>有效期</span><input class="input" name="valid_until" type="date"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存资质', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+}
+echo '</section></div>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>供应商档案</h3><span>' . count($supplierRows) . ' 个</span></div>';
+if ($supplierRows === []) { echo '<p class="hint">暂无供应商；通过上方表单创建。</p>'; }
+else {
+    $rows = [];
+    foreach ($supplierRows as $s) {
+        $valid = 0;
+        foreach ($qualifications[(int) $s['id']] ?? [] as $q) { if ((string) $q['status'] === 'valid') { $valid++; } }
+        $rows[] = [CuiHtml::e((string) $s['code']), CuiHtml::e((string) $s['name']), CuiHtml::e((string) $s['supplier_type']), number_format((float) $s['rating'], 2), (int) $s['lead_days'] . ' 天', $valid . ' 项', CuiBadge::render((string) $s['status'], in_array((string) $s['status'], ['qualified', 'active'], true) ? 'ok' : 'warn')];
+    }
+    echo CuiTable::render(['编码', '名称', '类型', '评分', '交期', '有效资质', '状态'], $rows);
+}
+echo '</section>';

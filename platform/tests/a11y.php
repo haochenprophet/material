@@ -75,6 +75,9 @@ check('项目详情需求/时间线', str_contains($projectDetail, '新增需求
 $customers = render('/customers');
 check('客户页单一 h1', substr_count($customers, '<h1') === 1);
 check('客户/商机表单', str_contains($customers, '新建客户') && str_contains($customers, '新建商机'));
+$suppliers = render('/suppliers');
+check('供应商页单一 h1', substr_count($suppliers, '<h1') === 1);
+check('供应商/资质表单', str_contains($suppliers, '新建供应商') && str_contains($suppliers, '新增资质'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;
