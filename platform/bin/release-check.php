@@ -158,6 +158,7 @@ $checks = [
     'delete_guard' => PLATFORM_PATH . '/tests/delete-guard.php',
     'password_rotation' => PLATFORM_PATH . '/tests/password-rotation.php',
     'audit_chain_persistence' => PLATFORM_PATH . '/tests/audit-chain-persistence.php',
+    'alert_engine' => PLATFORM_PATH . '/tests/alert-engine.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.0 — 2026-11-26
+
+### Alert Engine
+- AlertEngine：阈值/冷却/静默/升级；13 PASS。
+- AUT-2215 DONE；backlog 2215/2250。
+
 ## 3.2.0 — 2026-11-26
 
 ### Audit Persistence
