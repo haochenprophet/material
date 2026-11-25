@@ -3,7 +3,7 @@
     "version": "1.57.0",
     "release": "git-ai-test-v1.57.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-25T22:11:56+08:00",
+    "generated_at": "2026-11-25T22:12:28+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1379,7 +1379,7 @@
         "docs/ARCHITECTURE-AUDIT.md": {
             "size": 66854,
             "sha256": "1144bbca911c491b978e30da0ac0eba0b7990e8d3ea9d4f9276b458ce8bbbc9c",
-            "mtime": "2026-11-25T22:11:39+08:00"
+            "mtime": "2026-11-25T22:12:28+08:00"
         },
         "docs/ARCHIVE-PARTITION-PLAN.md": {
             "size": 913,
