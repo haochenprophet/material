@@ -562,10 +562,10 @@ final class CuiRouter
                         $repo->createRequest($enterpriseId, $uid, null, null, (string) ($_POST['part_no'] ?? ''), (string) ($_POST['name'] ?? ''), (float) ($_POST['qty'] ?? 0), ($_POST['need_date'] ?? '') !== '' ? (string) $_POST['need_date'] : null, (string) ($_POST['reason'] ?? ''));
                         Cui::flash('em_notice', '物料申请已提交，等待签核');
                     } elseif ($action === 'approve') {
-                        $repo->approve((int) ($_POST['request_id'] ?? 0), $uid, (string) ($_POST['decision'] ?? ''), (string) ($_POST['comment'] ?? ''));
+                        $repo->approve((int) ($_POST['request_id'] ?? 0), $uid, (string) ($_POST['decision'] ?? ''), (string) ($_POST['comment'] ?? ''), $enterpriseId);
                         Cui::flash('em_notice', '签核已更新');
                     } elseif ($action === 'procure') {
-                        $repo->procure((int) ($_POST['request_id'] ?? 0), null, (float) ($_POST['qty'] ?? 0), (float) ($_POST['unit_price'] ?? 0), ($_POST['expected_at'] ?? '') !== '' ? (string) $_POST['expected_at'] : null);
+                        $repo->procure((int) ($_POST['request_id'] ?? 0), null, (float) ($_POST['qty'] ?? 0), (float) ($_POST['unit_price'] ?? 0), ($_POST['expected_at'] ?? '') !== '' ? (string) $_POST['expected_at'] : null, $enterpriseId);
                         Cui::flash('em_notice', '采购单已生成');
                     }
                 } catch (Throwable $e) { Cui::flash('em_error', $e->getMessage()); }

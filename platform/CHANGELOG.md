@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.99.0 — 2026-11-26
+
+### Tenant Approval Guard
+- 企业物料 approve/procure 增加 enterprise 范围校验；跨租户拒绝。
+- 安全域重复任务去重；新建审计加固 Backlog 2201-2250。
+
 ## 1.98.0 — 2026-11-26
 
 ### Tenant Isolation

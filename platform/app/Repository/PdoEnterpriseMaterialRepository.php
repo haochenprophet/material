@@ -53,13 +53,15 @@ final class PdoEnterpriseMaterialRepository
         return $id;
     }
 
-    public function approve(int $requestId, ?int $approverId, string $decision, string $comment = ''): void
+    public function approve(int $requestId, ?int $approverId, string $decision, string $comment = '', ?int $enterpriseId = null): void
     {
         if (!in_array($decision, ['approved', 'rejected'], true)) { throw new InvalidArgumentException('审批决定非法'); }
-        $stmt = $this->pdo->prepare('SELECT status FROM sc_material_request WHERE id=?');
+        $stmt = $this->pdo->prepare('SELECT status,enterprise_id FROM sc_material_request WHERE id=?');
         $stmt->execute([$requestId]);
-        $status = $stmt->fetchColumn();
-        if ($status === false) { throw new RuntimeException('申请不存在'); }
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) { throw new RuntimeException('申请不存在'); }
+        if ($enterpriseId !== null && $enterpriseId > 0 && (int) $row['enterprise_id'] !== $enterpriseId) { throw new RuntimeException('跨租户签核拒绝'); }
+        $status = (string) $row['status'];
         if ($status !== 'submitted') { throw new RuntimeException('申请不在待审批状态'); }
         $this->pdo->beginTransaction();
         try {
@@ -74,12 +76,15 @@ final class PdoEnterpriseMaterialRepository
         }
     }
 
-    public function procure(int $requestId, ?int $supplierId, float $qty, float $unitPrice, ?string $expectedAt = null): int
+    public function procure(int $requestId, ?int $supplierId, float $qty, float $unitPrice, ?string $expectedAt = null, ?int $enterpriseId = null): int
     {
         if ($qty <= 0 || $unitPrice < 0) { throw new InvalidArgumentException('采购数量/单价非法'); }
-        $stmt = $this->pdo->prepare('SELECT status FROM sc_material_request WHERE id=?');
+        $stmt = $this->pdo->prepare('SELECT status,enterprise_id FROM sc_material_request WHERE id=?');
         $stmt->execute([$requestId]);
-        $status = $stmt->fetchColumn();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) { throw new RuntimeException('申请不存在'); }
+        if ($enterpriseId !== null && $enterpriseId > 0 && (int) $row['enterprise_id'] !== $enterpriseId) { throw new RuntimeException('跨租户采购拒绝'); }
+        $status = (string) $row['status'];
         if ($status !== 'approved') { throw new RuntimeException('只有已批准申请可采购'); }
         $amount = round($qty * $unitPrice, 4);
         $this->pdo->beginTransaction();
