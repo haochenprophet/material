@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.51.0 — 2026-11-25
+
+### Async Backpressure Queue
+- BackpressureQueue：有界队列、背压、重试、死信、重投，11 PASS。
+- AUT-154 DONE；backlog 183/1400。
+
 ## 1.50.0 — 2026-11-25
 
 ### Supply Chain Follow-up

@@ -147,6 +147,7 @@ $required = [
     'app/Data/AccessControl.php',
     'app/Data/TenantGuard.php',
     'app/Data/SecretBox.php',
+    'app/Data/BackpressureQueue.php',
     'app/Repository/PdoEnterpriseMaterialRepository.php',
     'app/Repository/PdoLeadRepository.php',
     'app/Data/VersionedCache.php',
