@@ -3,7 +3,18 @@ declare(strict_types=1);
 
 final class CuiHeader
 {
-    public static function render(string $query = ''): string
+    /** 常用功能横向菜单；active 由 Router layout 传入。 */
+    private const MENU = [
+        ['label' => '首页', 'href' => '/', 'key' => 'home'],
+        ['label' => '品类寻料', 'href' => '/search', 'key' => 'search'],
+        ['label' => '物料商城', 'href' => '/shops', 'key' => 'shops'],
+        ['label' => 'BOM 配单', 'href' => '/bom', 'key' => 'bom'],
+        ['label' => '企业采购', 'href' => '/enterprise', 'key' => 'enterprise'],
+        ['label' => '服务支持', 'href' => '/service', 'key' => 'service'],
+        ['label' => '技术资源', 'href' => '/developers', 'key' => 'developers'],
+    ];
+
+    public static function render(string $query = '', string $active = ''): string
     {
         $user = Auth::user();
         $initial = $user !== null ? Cui::initials($user['name']) : '访';
@@ -14,10 +25,15 @@ final class CuiHeader
         $html = '<header class="app-header">';
         $html .= '<button type="button" class="icon-btn only-mobile" data-action="toggle-sidebar" aria-label="打开菜单" aria-expanded="false">' . Cui::icon('menu') . '</button>';
         $html .= '<a class="app-logo" href="' . Cui::url('/') . '">' . CuiHtml::e(APP_NAME) . '</a>';
+        $html .= '<nav class="app-menu" aria-label="常用功能">';
+        foreach (self::MENU as $item) {
+            $isActive = $active === $item['key'] || ($item['key'] === 'search' && in_array($active, ['category', 'legacy'], true));
+            $html .= '<a class="app-menu-item' . ($isActive ? ' active' : '') . '" href="' . Cui::url($item['href']) . '"' . ($isActive ? ' aria-current="page"' : '') . '>' . CuiHtml::e($item['label']) . '</a>';
+        }
+        $html .= '</nav>';
         $html .= '<form class="app-search" action="' . Cui::url('/search') . '" method="get" role="search">';
         $html .= Cui::icon('search');
-        $html .= '<input type="search" name="q" value="' . CuiHtml::e($query) . '" placeholder="搜索型号 / 品牌 / 封装 / 参数" aria-label="搜索物料">';
-        $html .= '<a class="search-bom" href="' . Cui::url('/bom') . '" aria-label="上传 BOM / BOM 配单">' . Cui::icon('upload') . '<span>BOM 配单</span></a>';
+        $html .= '<input type="search" name="q" value="' . CuiHtml::e($query) . '" placeholder="搜索型号 / 品牌 / 封装" aria-label="搜索物料">';
         $html .= '<kbd>⌘K</kbd></form>';
         $html .= '<div class="app-head-actions">';
         $html .= '<a class="avatar" href="' . Cui::url($avatarHref) . '" aria-label="' . CuiHtml::e($avatarTitle) . '" title="' . CuiHtml::e($avatarTitle) . '">' . CuiHtml::e($initial) . '</a>';

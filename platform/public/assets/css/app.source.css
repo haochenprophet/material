@@ -46,6 +46,16 @@ button,input,select,textarea{font:inherit}
 .app-search input{flex:1;border:0;background:transparent;outline:0;min-width:0;color:var(--ink);font-size:12.5px}
 .app-search kbd{font:10px monospace;background:#fff;border:1px solid #dbe3ee;border-radius:4px;padding:1px 5px;color:#94a3b8}
 .app-head-actions{display:flex;align-items:center;gap:6px}
+/* Horizontal utility menu replaces the full-width search as the primary header */
+.app-menu{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.app-menu::-webkit-scrollbar{display:none}
+.app-menu-item{padding:7px 9px;border-radius:8px;color:#424245;font-size:12px;font-weight:600;white-space:nowrap;line-height:1.2}
+.app-menu-item:hover{background:#f5f5f7;color:#1d1d1f;text-decoration:none}
+.app-menu-item.active{background:#e8f2ff;color:#0066cc}
+.app-header .app-search{flex:0 1 280px;max-width:300px;margin-left:auto}
+@media (min-width:761px) and (max-width:1100px){.app-header .app-search{display:none}}
+@media (max-width:1200px){.app-menu-item{padding:7px 6px;font-size:11px}}
+@media (max-width:760px){.app-menu{display:none}}
 .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#bfdbfe,#93c5fd);color:#1e3a8a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
 .avatar:hover{text-decoration:none}
 .app-main{width:100%;max-width:1320px;margin:0 auto;padding:20px 24px 30px;flex:1}

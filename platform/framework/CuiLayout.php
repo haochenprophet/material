@@ -47,7 +47,7 @@ final class CuiLayout
             echo '<div class="app-shell">';
             echo CuiSidebar::render($active, $variant);
             echo '<div class="app-main-wrap">';
-            echo CuiHeader::render((string) ($_GET['q'] ?? ''));
+            echo CuiHeader::render((string) ($_GET['q'] ?? ''), $active);
             echo '<main id="main" class="app-main" tabindex="-1">';
         } elseif ($layout === 'pda') {
             echo '<main id="main" class="pda-main" tabindex="-1">';
