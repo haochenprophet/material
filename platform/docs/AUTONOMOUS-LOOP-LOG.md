@@ -300,3 +300,8 @@
 
 - 开发：DataSubscriptionEngine（目录/年付/席位/API 额度/超额计费），12 PASS。
 - 回填 AUT-248；下一步 AUT-249 金融/信用。
+
+## Cycle 51 — 2026-11-26 02:45
+
+- AUT-249 由 CreditTermsEngine 覆盖关闭；开发 ChannelRevenueEngine（阶梯/固定/退款/守恒），11 PASS。
+- 回填 AUT-250；下一步 AUT-251 定价实验。

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.72.0 — 2026-11-26
+
+### Channel Revenue
+- ChannelRevenueEngine：阶梯/固定/退款/守恒；11 PASS。
+- AUT-249/250 DONE；backlog 314/2100。
+
 ## 1.71.0 — 2026-11-26
 
 ### Data Subscription
