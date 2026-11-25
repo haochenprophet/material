@@ -149,3 +149,9 @@
 
 - 业务模型域 AUT-072..093 与已交付的线索/信用/售后/数据服务/RFQ/供应商/分层/订阅能力重复，去重关闭。
 - 下一任务：AUT-094 BFF/API Gateway。
+
+## Cycle 24 — 2026-11-25 23:05
+
+- 开发：ApiGateway + tests/api-gateway.php（11 PASS）。
+- 路由/认证/限流/统一 envelope；回填 AUT-094。
+- 下一步：AUT-095 多端 SSR（现有服务端渲染可复用）。

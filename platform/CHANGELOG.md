@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.42.0 — 2026-11-25
+
+### API Gateway
+- ApiGateway：路由、路径参数、认证、限流、统一响应，11 PASS。
+- AUT-094 DONE；backlog 118/1300。
+
 ## 1.41.0 — 2026-11-25
 
 ### Message Management
