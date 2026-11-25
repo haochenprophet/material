@@ -1,0 +1,377 @@
+# 价格 / 报价引擎（PricingEngine）
+
+## 1. 定位
+
+`PricingEngine` 是物料平台的**价格/报价领域逻辑**，负责把「价格簿 + 数量 + 客户 + 币种 + 税费」解析成一张可落库、可审批的报价明细。
+
+| 项 | 值 |
+| --- | --- |
+| 实现 | `material/platform/app/Data/PricingEngine.php` |
+| 测试 | `material/platform/tests/pricing-engine.php` |
+| 运行测试 | `php material/platform/tests/pricing-engine.php` |
+| 运行环境 | PHP 8.4、`declare(strict_types=1)`、无 Composer 依赖 |
+| 数据依赖 | 纯数组入参；**不访问数据库、不调用外部汇率服务** |
+| 当前测试 | **65 PASS / 0 FAIL** |
+
+设计原则：
+
+1. **纯函数式编排**：价格簿、汇率、税率全部由调用方注入数组快照，引擎本身无状态（除构造函数可注入默认价格簿）。
+2. **业务拒绝不抛异常**：缺价、低于 MOQ、币种无汇率等返回 `status = rejected` + `reasons`，便于直接展示给用户；只有**配置错误**（未知舍入模式、非法税率/毛利、精度越界）才抛 `InvalidArgumentException`。
+3. **金额口径可审计**：每个中间量（原价、阶梯、折扣率、成本、毛利、最低售价、税额）都出现在输出明细里，便于报价复核与审批留痕。
+
+## 2. 价格簿结构
+
+```php
+$book = [
+    'base_currency' => 'CNY',                 // 记账/校验基准币种
+    'fx'            => ['USD' => 7.1, 'EUR' => 7.8], // 1 单位外币 = X 单位基准币种
+    'entries'       => [
+        [
+            'key'            => 'sup-S009-US',   // 可选，用于审计回溯
+            'sku'            => 'GRM188R71H104KA93D',
+            'type'           => 'supplier',      // customer | standard | supplier
+            'supplier_id'    => 'S009',          // null / '*' 表示不限
+            'customer_id'    => 'C001',          // null / '*' 表示不限
+            'currency'       => 'USD',           // 条目币种（价格/成本都按此币种）
+            'list_price'     => 3.00,            // 原价（未税）
+            'cost'           => 2.00,            // 成本（未税，条目币种）
+            'moq'            => 1000,            // 最小起订量，默认 1
+            'increment'      => 100,             // 起订步长（整箱/整卷），可选
+            'tiers'          => [                // 阶梯价，min_qty 升序
+                ['min_qty' => 1000, 'price' => 2.80],
+                ['min_qty' => 5000, 'price' => 2.55],
+            ],
+            'customer_tiers' => ['A' => 0.10, 'B' => 0.20], // 等级折扣，也接受 ['discount'=>0.1] / ['rate'=>0.1]
+            'quantity_discounts' => [            // 数量折扣（在阶梯价之上再打折）
+                ['min_qty' => 1000, 'rate' => 0.02],
+            ],
+            'min_margin'     => 0.10,            // 毛利底线（审批用），默认 0.10
+            'target_margin'  => 0.20,            // 目标毛利（最低售价校验），可选
+            'max_discount'   => 0.20,            // 折扣阈值（审批用），默认 0.20
+            'effective_from' => '2026-01-01',    // 生效期
+            'effective_to'   => null,            // 失效期，null = 长期
+            'status'         => 'active',        // 仅 active 参与选价
+        ],
+    ],
+];
+```
+
+要点：
+
+- **供应商价 / 客户价 / 币种**都由同一条目表达：`type` 区分价格角色，`supplier_id` / `customer_id` 表达归属，`currency` 表达币种。
+- `list_price`、`tiers[].price`、`cost` 使用**条目币种**；`line.cost_base`、毛利、折扣校验使用**基准币种**。
+- 汇率是**快照数组**，生产环境应由定时任务把当日汇率写入后传入，引擎内不做任何网络访问。
+
+## 3. 价格优先级（选价顺序）
+
+同一 SKU 可能命中多条价格簿条目，解析顺序固定为：
+
+| 步骤 | 规则 |
+| --- | --- |
+| 1 | **硬过滤**：SKU 必须一致；`status` 必须为 `active`；`date` 必须落在 `effective_from`–`effective_to` 内；指定了 `supplier_id` 时，条目供应商必须一致或未限定；指定了客户时，客户专属条目优先、非专属条目兜底；**未指定客户时不命中客户专属条目** |
+| 2 | **评分**：客户专属 `+100` / 通用 `+50`；供应商精确匹配 `+30`；`type` 为 `customer +15`、`standard +10`、其他（supplier）`+5` |
+| 3 | **同分**：`effective_from` 较新者优先；仍相同则取价格簿数组中**先定义**者 |
+
+优先级排序（高 → 低）：
+
+```text
+客户专属价（同客户）
+  > 供应商专属价（同供应商）
+  > 通用标准价
+  > 供应商成本价（作为兜底售价，type=supplier）
+```
+
+> 注意：`type` 只影响**同分排序**，不会跨过「客户专属 > 通用」这条主线。未指定客户时客户专属条目会被直接过滤，避免误用他人协议价。
+
+## 4. 价格组合与折扣叠加
+
+单行价格的合成顺序（每一步都记录在明细里）：
+
+```text
+1. 原价 list_price（折算到基准币种）
+2. 阶梯价：取 min_qty ≤ qty 的最大档，覆盖原价；未达最低档则用原价
+3. 手工改价 override_price：优先级最高，直接覆盖 2，且不再叠加后续折扣
+4. 客户等级折扣 customer_tiers[level]
+5. 数量折扣 quantity_discounts（min_qty ≤ qty 的最大档）
+6. 折算到报价币种
+7. 按舍入策略取整
+```
+
+- **阶梯价**与**数量折扣**是两件事：阶梯价替换基准单价，数量折扣是在替换后的价格上再乘 `(1 - rate)`；两者都配置时按上述顺序相乘。
+- **客户等级价**同样在阶梯价之后按比例相乘，三个折扣不会互相"覆盖"。
+- **手工改价**（`override_price`，按**报价币种**给出）覆盖一切折扣，并且必定进入审批。
+
+### MOQ 与起订步长（直接拒绝，不可审批）
+
+| 规则 | 说明 |
+| --- | --- |
+| `moq` | `qty < moq` → `below_moq`，拒绝 |
+| `increment` | `qty` 不是 `increment` 整数倍 → `qty_step_mismatch`，拒绝 |
+| 缺省 | `moq` 默认 1、`increment` 默认不校验 |
+
+## 5. 成本与毛利
+
+成本取值优先级（统一折算为基准币种）：
+
+```text
+1. line.cost_base            （基准币种，调用方直传）
+2. entry.cost                （条目币种 → 基准币种）
+3. 同 SKU 活跃条目中最便宜的 cost  （兜底）
+4. 都没有 → cost_base = null，跳过毛利校验（明细中 gross_margin = null）
+```
+
+核心公式：
+
+```text
+毛利率        = (净单价 - 成本) / 净单价
+最低售价      = 成本 / (1 - 目标毛利)        // PricingEngine::minimumPrice()
+最低售价(底线) = 成本 / (1 - 毛利底线)
+```
+
+- `target_margin`（目标毛利）：只有**显式配置**（`options.target_margin` 或条目 `target_margin`）时才计算并校验 `最低售价`，命中则追加审批原因 `below_target_price`。
+- `min_margin`（毛利底线）：默认 `0.10`，始终校验；命中追加 `below_margin_floor`。
+- 两者都在**基准币种**用未舍入值比较，输出里给出按策略舍入后的 `min_price_base` / `target_price_base`，仅用于展示。
+- 成本缺失时不做毛利判断（避免把"没有成本数据"误判成"低毛利"）。
+
+示例（测试用例）：
+
+```text
+成本 12.00，目标毛利 25%  → 最低售价 16.00
+售价 18.50                → 毛利率 35.14%，不审批
+售价 14.80                → 低于最低售价 16.00 → needs_approval（below_target_price）
+成本 12.00，毛利底线 10%  → 最低售价 13.33
+售价 9.25                 → 毛利率 -29.73% → needs_approval（below_margin_floor）
+```
+
+## 6. 汇率
+
+约定：`fx[币种]` 表示 **1 单位该币种 = X 单位基准币种**。
+
+```text
+USD → CNY ：金额 × fx['USD']              （100 USD × 7.1 = 710 CNY）
+CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
+任意 A→B  ：金额 × fx[A] ÷ fx[B]
+基准币种自身汇率恒为 1（即使外部数组写错也会被覆盖）。
+```
+
+- 报价币种由 `options.currency` 指定，缺省 = 价格簿 `base_currency`；单行调用时可用 `line.currency`。
+- 条目币种或报价币种不在 `fx` 表中 → `unsupported_currency`，**拒绝**（不会静默按 1:1 处理）。
+- 换算只发生在**输出前最后一步**；折扣率、毛利、审批判断全部在基准币种完成，避免汇率舍入影响审批边界。
+
+## 7. 税费
+
+- 本引擎输出的 `unit_price` / `amount` 均为**未税价**，税额单独计算。
+- 行税额：`tax = round(amount × tax_rate)`；整单税额 = 各行税额之和（与发票逐行计税一致）。
+- 整单 `subtotal` = 各行 `amount` 之和，`total = subtotal + tax`。
+- 税率来源优先级：`line.tax_rate` > `options.tax_rate` > 默认 `0.13`（增值税 13%）。
+- 税率必须落在 `[0, 1]`，否则抛 `InvalidArgumentException`（配置错误，不是业务拒绝）。
+
+## 8. 舍入策略
+
+`roundMoney($value, $mode = 'half_up', $scale = 2)`，`scale` 允许 0–6：
+
+| 模式 | 常量 | 行为 | 示例（scale=2） |
+| --- | --- | --- | --- |
+| `half_up` | `ROUND_HALF_UP` | 四舍五入（默认） | 18.456 → 18.46；18.454 → 18.45 |
+| `half_even` | `ROUND_HALF_EVEN` | 银行家舍入（.5 取偶） | 2.5（scale=0）→ 2.0 |
+| `up` | `ROUND_UP` | 远离零向上进位（报价保护毛利） | 10.001 → 10.01 |
+| `down` | `ROUND_DOWN` | 向零截断（让利报价） | 10.009 → 10.00 |
+
+舍入发生的位置（顺序固定）：
+
+1. 基准币种净单价取整（`unit_price_base`）；
+2. 报价币种单价取整（`unit_price`）；
+3. 行金额 `amount = round(qty × unit_price)`；
+4. 行税额 `tax = round(amount × tax_rate)`；
+5. 整单 `subtotal` / `tax` 为各行之和的再取整，`total = subtotal + tax`。
+
+未知模式或越界精度 → `InvalidArgumentException`。
+
+## 9. 审批与拒绝边界
+
+`status` 三态：`ok`（可直接报价）、`needs_approval`（需审批）、`rejected`（拒绝，不可报价）。
+
+| `reasons[].code` | severity | 触发条件 | 处理 |
+| --- | --- | --- | --- |
+| `missing_sku` | reject | 行缺少 `sku` | 拒绝 |
+| `invalid_qty` | reject | `qty` 非数字或 ≤ 0 | 拒绝 |
+| `no_price` | reject | 无可用价格簿条目 / 条目缺有效 `list_price` | 拒绝 |
+| `below_moq` | reject | `qty < moq` | 拒绝 |
+| `qty_step_mismatch` | reject | `qty` 非 `increment` 整数倍 | 拒绝 |
+| `unsupported_currency` | reject | 条目币种或报价币种无汇率 | 拒绝 |
+| `invalid_override` | reject | 改价非数字或 ≤ 0 | 拒绝 |
+| `below_margin_floor` | approval | 毛利率 < `min_margin`（净价 < 成本/(1-底线)） | 转审批 |
+| `below_target_price` | approval | 调用方给了 `target_margin` 且净价 < 成本/(1-目标) | 转审批 |
+| `discount_over_threshold` | approval | 总折扣率 > `max_discount` | 转审批 |
+| `manual_override` | approval | 存在 `override_price` | 转审批 |
+
+边界说明：
+
+- **"折扣率"** 统一相对 `list_price` 计算：`(原价 - 净单价) / 原价`，阶梯价、等级折扣、数量折扣、改价都已经体现在净单价里。
+- 折扣率**等于**阈值不触发审批，只有**大于**才触发（比较时带 `1e-9` 容差，避免浮点误差误报）。
+- 毛利率**等于**底线不触发，只有严格低于才触发。
+- `needs_approval` 行的 `ok` 仍为 `true`（价格已算出，可继续走审批流）；`rejected` 行 `ok = false` 且金额清零。
+- 多个审批原因会**全部**列出，不短路（方便审批人一次看到所有问题）。
+
+## 10. 输出明细
+
+`priceLine()` 输出（`quote()` 的 `lines[]` 同构）：
+
+| 字段 | 说明 |
+| --- | --- |
+| `line_no` | 行号（`quote()` 自动编号） |
+| `ok` / `status` / `requires_approval` | 结论：`ok` / `needs_approval` / `rejected` |
+| `sku` / `qty` / `customer_tier` / `supplier_id` / `customer_id` | 输入回显 |
+| `currency` / `base_currency` | 报价币种 / 基准币种 |
+| `entry_key` / `entry_type` / `entry_currency` | 命中的价格簿条目及其角色、币种 |
+| `list_price` / `list_price_base` | 原价（报价币种 / 基准币种） |
+| `tier` | 命中的阶梯 `{min_qty, price}`（报价币种），未命中为 `null` |
+| `customer_tier_discount` / `quantity_discount` | 等级折扣率 / 数量折扣率（0–1） |
+| `discount_rate` | 相对原价的总折扣率（0–1，4 位小数） |
+| `override_price` / `override_applied` | 手工改价及是否生效 |
+| `unit_price` / `unit_price_base` | **未税**成交单价（报价币种 / 基准币种） |
+| `amount` | 行金额 = `round(qty × unit_price)` |
+| `tax_rate` / `tax` / `total` | 税率（0–1）/ 行税额 / 行含税合计 |
+| `cost_base` | 成本（基准币种），缺失为 `null` |
+| `gross_margin` | 毛利率（0–1，4 位小数），成本缺失为 `null` |
+| `min_margin` / `min_price_base` | 毛利底线 / 底线最低售价（基准币种） |
+| `target_margin` / `target_price_base` | 目标毛利 / 目标最低售价（基准币种），未传入为 `null` |
+| `max_discount` | 生效的折扣阈值 |
+| `reasons[]` | `{code, message, severity}`，`quote()` 汇总时追加 `line_no` / `sku` |
+
+`quote()` 输出：
+
+| 字段 | 说明 |
+| --- | --- |
+| `ok` / `status` / `requires_approval` | 整单结论 |
+| `currency` / `base_currency` | 整单币种 |
+| `line_count` / `qty_total` | 行数 / 总数量 |
+| `subtotal` / `tax` / `total` | 未税小计 / 税额 / 含税合计 |
+| `lines[]` | 逐行明细（同 `priceLine()`） |
+| `reasons[]` | 汇总原因（带 `line_no` / `sku`） |
+
+整单聚合规则：
+
+- 任一行为 `rejected` → 整单 `rejected`（`ok = false`），被拒行金额计 0，不进入小计。
+- 否则任一行为 `needs_approval` → 整单 `needs_approval`（`ok = true`）。
+- 全部 `ok` → 整单 `ok`。
+- 整单币种以 `options.currency`（默认基准币种）为准，逐行统一传入，避免多币种混算。
+
+## 11. 与 `quote` / `quote_line` 的映射
+
+目标表：`database/generated/mats_platform_next2/004_bom_trade.sql` 中的 `quote` / `quote_line`（BOM 报价单）。
+
+### quote
+
+| 表字段 | 来源 | 说明 |
+| --- | --- | --- |
+| `currency` | `quote()['currency']` | 报价币种 |
+| `subtotal` | `quote()['subtotal']` | 未税小计 |
+| `tax` | `quote()['tax']` | 税额（逐行税额之和） |
+| `total` | `quote()['total']` | `subtotal + tax` |
+| `service_fee` | **不由本引擎产出** | 由 `Pricing::quote()` / 服务费规则另算 |
+| `shipping` | **不由本引擎产出** | 物流计价另算 |
+| `status` | `rejected` → 不落库；`needs_approval` → `draft` + 审批单；`ok` → `draft`（发送后 `sent`） |
+| `valid_until` | 调用方 | 引擎不处理有效期 |
+
+### quote_line
+
+| 表字段 | 来源 | 说明 |
+| --- | --- | --- |
+| `line_no` | `lines[].line_no` | 行号 |
+| `qty` | `lines[].qty` | 数量 |
+| `unit_price` | `lines[].unit_price` | **报价币种未税单价**；`unit_price_base` 供审计，不落库 |
+| `tax_rate` | `lines[].tax_rate × 100` | 表中为 `DECIMAL(5,2)` 百分数（默认 `13.00`） |
+| `amount` | `lines[].amount` | `qty × unit_price` |
+| `status` | 定价 `ok`/`needs_approval` → `available`；`rejected` 行不落库 | `substitute` / `shortage` 由 BOM 匹配结果决定，非本引擎 |
+| `note` | `reasons[].message` 摘要 | 拒绝/审批原因留痕 |
+| `material_id` / `listing_id` / `bom_line_id` | 调用方按 `sku` 解析 | 引擎不查库 |
+| `quote_id` | 调用方 | 外键 |
+
+### 供应商询价（`sc_quote` / `sc_quote_line`）
+
+`017_supply_quote.sql` 的供应商报价行可直接使用价格簿条目的字段：
+
+| `sc_quote_line` 字段 | 价格簿来源 |
+| --- | --- |
+| `unit_price` | `tiers[].price` 或 `list_price`（条目币种） |
+| `moq` | `entry.moq` |
+| `quantity` | 调用方需求量（校验 `moq` / `increment`） |
+| `note` | 命中阶梯档位 / 折扣说明 |
+
+## 12. 与现有计价类的关系
+
+| 类 | 职责 | 与本引擎关系 |
+| --- | --- | --- |
+| `app/Domain/Pricing.php` | 报价合计 / 寄售结算 / 买家节省 | 负责 `goods + qc + fulfillment + shipping + service` 的**含税**合计（`total` 为含税价）；本引擎负责商品行**未税**单价与税额。两者**口径不同，不要混用** |
+| `app/Domain/CommissionCalculator.php` | 平台佣金 / 卖家应结 | 佣金基于成交额另算，不参与单价与报价明细 |
+| `app/Data/PricingEngine.php` | 价格簿解析 / 阶梯 / 折扣 / 毛利 / 审批 | 本文件 |
+
+组合建议：
+
+```text
+PricingEngine::quote()  →  subtotal + tax（商品行，未税口径，直接对齐 quote 表）
+Pricing::quote()        →  含税 total（服务费/物流/质检等附加项口径）
+若需要一张单据同时包含两者：先算商品行 → 再算附加费 → 在明确税基后统一计税，避免对已含税金额二次计税。
+```
+
+## 13. 用法示例
+
+```php
+require 'material/platform/app/bootstrap.php';
+
+$engine = new PricingEngine($book);
+
+// 单行
+$detail = $engine->priceLine(
+    ['sku' => 'TIER-SKU', 'qty' => 1200],
+    null,
+    ['date' => '2026-11-25', 'currency' => 'CNY', 'tax_rate' => 0.13]
+);
+
+// 整单
+$quote = $engine->quote([
+    ['sku' => 'TIER-SKU', 'qty' => 1000],
+    ['sku' => 'CUST-SKU', 'qty' => 1, 'customer_tier' => 'B'],
+], null, ['date' => '2026-11-25']);
+```
+
+单个价格簿条目（原价 18.50、成本 12.00、1000 起 16.90）在 `qty = 1200` 时的输出概要：
+
+```text
+entry_key      = tier-TIER-SKU
+tier           = { min_qty: 1000, price: 16.90 }
+list_price     = 18.50     list_price_base = 18.50
+unit_price     = 16.90     unit_price_base = 16.90
+amount         = 20280.00
+tax_rate       = 0.13      tax = 2636.40      total = 22916.40
+cost_base      = 12.00     gross_margin = 0.2899
+min_margin     = 0.10      min_price_base = 13.33
+status         = ok
+```
+
+## 14. 测试覆盖
+
+命令：`php material/platform/tests/pricing-engine.php`，**65 PASS / 0 FAIL**，覆盖：
+
+| 分组 | 数量 | 覆盖点 |
+| --- | --- | --- |
+| 阶梯价 / MOQ / 步长 | 10 | 三档阶梯、未达档回退原价、MOQ 边界与拒绝、整箱步长、缺价/缺 SKU/非法数量 |
+| 价格优先级 | 5 | 客户专属价、供应商精确匹配、通用价兜底、未来生效条目、停用条目跳过 |
+| 客户等级价 | 5 | A/B/C 等级折扣、未知等级、未指定等级 |
+| 数量折扣 | 2 | 阶梯价叠加数量折扣、未达门槛不叠加 |
+| 成本 + 目标毛利 → 最低售价 | 12 | `minimumPrice`、`margin`、目标毛利审批、达标不审批、毛利底线审批、底线可配置、无成本跳过、非法毛利抛异常 |
+| 折扣阈值 / 手工改价 | 4 | 阈值内不审批、超阈值审批、阈值可配置、改价审批与非法改价拒绝 |
+| 汇率 | 8 | 双向换算、`fxRate`、条目币种折算、报价币种输出、两种无汇率拒绝 |
+| 税费与舍入 | 10 | 默认 13%、自定义 6%、half_up/half_even/up/down、3 位精度、非法模式、策略透传 |
+| 整单聚合 | 9 | 小计/税额/合计、拒绝行不计金额、审批汇总、行号与原因码 |
+
+## 15. 边界与未做事项
+
+- 只支持**单一基准币种**；多币种价格簿必须先在 `fx` 中登记汇率，否则拒绝。
+- 汇率为**调用方注入的快照**，引擎不维护汇率历史、不做币种精度差异（如 JPY 0 位小数）。
+- 未实现：客户协议价的**审批生效链**（引擎只标记 `needs_approval`，审批流由业务侧落地）、阶梯价的**区间上限**、促销/活动叠加、批量凑单、关税与出口退税。
+- `service_fee` / `shipping` / 质检费等附加项不在本引擎范围（见 `Pricing::quote()`）。
+- `quote_line.status` 的 `substitute` / `shortage` 由 BOM 匹配（`BomMatcher`）决定，本引擎只负责价格与审批结论。
+- 毛利校验需要成本；若价格簿未维护成本，本引擎**不会**拒绝，只会跳过毛利判断并在明细中标注 `null`。
+- 本引擎不写数据库：落库、幂等、审计日志由调用方（Repository / 应用服务）负责。

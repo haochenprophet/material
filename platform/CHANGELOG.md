@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.33.0 — 2026-11-25
+
+### Multi-Agent Domain Modules (DeepSeek server route)
+- payment/logistics/project-task/pricing/warehouse 5 个独立模块由 5 个 DeepSeek 子智能体并行交付。
+- 258 项测试 PASS：支付对账42、物流43、项目任务51、价格65、仓库57。
+- AUT-303/403/601/701/803/903 回填；backlog 70/1000。
+
+## 1.32.0 — 2026-11-25
+
+### Domain Backlog Expansion
+- 新增 700 条任务：支付、物流、财务、项目、任务、价格、分布式仓库。
+- 自主 Backlog 300 → 1,000 条。
+- 新增 DOMAIN-ROADMAP；下一任务 AUT-065 信用/账期。
+
 ## 1.31.0 — 2026-11-25
 
 ### Autonomous Cycle 15: Lead/Advertising

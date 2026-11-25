@@ -90,6 +90,11 @@ $checks = [
     'versioned_cache' => PLATFORM_PATH . '/tests/versioned-cache.php',
     'tier_planner' => PLATFORM_PATH . '/tests/tier-planner.php',
     'lead_model' => PLATFORM_PATH . '/tests/lead-model.php',
+    'payment_reconciliation' => PLATFORM_PATH . '/tests/payment-reconciliation.php',
+    'shipment_tracker' => PLATFORM_PATH . '/tests/shipment-tracker.php',
+    'project_task_board' => PLATFORM_PATH . '/tests/project-task-board.php',
+    'pricing_engine' => PLATFORM_PATH . '/tests/pricing-engine.php',
+    'warehouse_allocator' => PLATFORM_PATH . '/tests/warehouse-allocator.php',
 ];
 if ((string) getenv('DB_USER') !== '') {
     $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';
