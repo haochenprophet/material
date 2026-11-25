@@ -136,6 +136,7 @@ $required = [
     'database/039_lead_model.sql',
     'database/040_enterprise_material_flow.sql',
     'database/041_messaging.sql',
+    'database/042_message_management.sql',
     'app/Repository/PdoMessagingRepository.php',
     'app/Repository/PdoEnterpriseMaterialRepository.php',
     'app/Repository/PdoLeadRepository.php',

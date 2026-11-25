@@ -63,6 +63,8 @@ final class PdoMessagingRepository
             $stmt = $this->pdo->prepare('INSERT INTO sc_message (conversation_id,sender_user_id,body,content_type) VALUES (?,?,?,?)');
             $stmt->execute([$conversationId, $senderId, $body, 'text']);
             $id = (int) $this->pdo->lastInsertId();
+            $this->receipt($id, $senderId, 'read');
+            $this->emitEvent($conversationId, $id, ['conversation_id' => $conversationId, 'sender_user_id' => $senderId, 'message_id' => $id]);
             $stmt = $this->pdo->prepare('UPDATE sc_conversation SET last_message_at=CURRENT_TIMESTAMP WHERE id=?');
             $stmt->execute([$conversationId]);
             $stmt = $this->pdo->prepare('UPDATE sc_conversation_member SET last_read_message_id=? WHERE conversation_id=? AND user_id=?');
@@ -80,9 +82,9 @@ final class PdoMessagingRepository
     {
         $sql = "SELECT c.id,c.type,c.title,c.last_message_at,c.updated_at,
             (SELECT m.body FROM sc_message m WHERE m.conversation_id=c.id ORDER BY m.id DESC LIMIT 1) AS last_body,
-            (SELECT COUNT(*) FROM sc_message m2 WHERE m2.conversation_id=c.id AND m2.id>cm.last_read_message_id AND m2.sender_user_id<>?) AS unread
+            (SELECT COUNT(*) FROM sc_message m2 WHERE m2.conversation_id=c.id AND m2.id>cm.last_read_message_id AND m2.sender_user_id<>? AND m2.status NOT IN ('recalled','deleted')) AS unread
             FROM sc_conversation c JOIN sc_conversation_member cm ON cm.conversation_id=c.id
-            WHERE cm.user_id=? ORDER BY COALESCE(c.last_message_at,c.created_at) DESC LIMIT 100";
+            WHERE cm.user_id=? AND cm.left_at IS NULL ORDER BY cm.pinned DESC, COALESCE(c.last_message_at,c.created_at) DESC LIMIT 100";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$userId, $userId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
@@ -105,6 +107,84 @@ final class PdoMessagingRepository
         $max = (int) $stmt->fetchColumn();
         $stmt = $this->pdo->prepare('UPDATE sc_conversation_member SET last_read_message_id=? WHERE conversation_id=? AND user_id=?');
         $stmt->execute([$max, $conversationId, $userId]);
+        $stmt = $this->pdo->prepare("SELECT id FROM sc_message WHERE conversation_id=? AND id<=? AND sender_user_id<>?");
+        $stmt->execute([$conversationId, $max, $userId]);
+        foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) ?: [] as $mid) { $this->receipt((int) $mid, $userId, 'read'); }
+    }
+
+    public function recall(int $messageId, int $userId): void
+    {
+        $stmt = $this->pdo->prepare('SELECT conversation_id,sender_user_id,status FROM sc_message WHERE id=?');
+        $stmt->execute([$messageId]);
+        $m = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($m)) { throw new RuntimeException('消息不存在'); }
+        if ((int) $m['sender_user_id'] !== $userId) { throw new RuntimeException('只能撤回自己的消息'); }
+        if (!in_array((string) $m['status'], ['sent', 'delivered', 'read'], true)) { throw new RuntimeException('当前状态不可撤回'); }
+        $stmt = $this->pdo->prepare("UPDATE sc_message SET status='recalled',recalled_at=CURRENT_TIMESTAMP WHERE id=?");
+        $stmt->execute([$messageId]);
+        $this->emitEvent((int) $m['conversation_id'], $messageId, ['conversation_id' => (int) $m['conversation_id'], 'message_id' => $messageId, 'action' => 'recalled']);
+    }
+
+    public function softDelete(int $messageId, int $userId): void
+    {
+        $stmt = $this->pdo->prepare('SELECT conversation_id,sender_user_id FROM sc_message WHERE id=?');
+        $stmt->execute([$messageId]);
+        $m = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($m) || (int) $m['sender_user_id'] !== $userId) { throw new RuntimeException('只能删除自己的消息'); }
+        $stmt = $this->pdo->prepare("UPDATE sc_message SET status='deleted',deleted_at=CURRENT_TIMESTAMP WHERE id=?");
+        $stmt->execute([$messageId]);
+    }
+
+    public function receipt(int $messageId, int $userId, string $status = 'delivered'): void
+    {
+        if (!in_array($status, ['delivered', 'read'], true)) { throw new InvalidArgumentException('回执状态非法'); }
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_message_receipt WHERE message_id=? AND user_id=?');
+        $stmt->execute([$messageId, $userId]);
+        if ($stmt->fetchColumn() === false) {
+            $stmt = $this->pdo->prepare('INSERT INTO sc_message_receipt (message_id,user_id,status,read_at) VALUES (?,?,?,?)');
+            $stmt->execute([$messageId, $userId, $status, $status === 'read' ? date('Y-m-d H:i:s') : null]);
+        } else {
+            $stmt = $this->pdo->prepare('UPDATE sc_message_receipt SET status=?,read_at=? WHERE message_id=? AND user_id=?');
+            $stmt->execute([$status, $status === 'read' ? date('Y-m-d H:i:s') : null, $messageId, $userId]);
+        }
+    }
+
+    public function setMemberState(int $conversationId, int $userId, array $flags): void
+    {
+        if (!$this->isMember($conversationId, $userId)) { throw new RuntimeException('非会话成员'); }
+        $allowed = ['muted', 'pinned', 'archived'];
+        foreach ($flags as $k => $v) {
+            if (!in_array($k, $allowed, true)) { throw new InvalidArgumentException('非法会话设置'); }
+            $stmt = $this->pdo->prepare("UPDATE sc_conversation_member SET {$k}=? WHERE conversation_id=? AND user_id=?");
+            $stmt->execute([(int) (bool) $v, $conversationId, $userId]);
+        }
+    }
+
+    public function leave(int $conversationId, int $userId): void
+    {
+        $stmt = $this->pdo->prepare('UPDATE sc_conversation_member SET left_at=CURRENT_TIMESTAMP WHERE conversation_id=? AND user_id=?');
+        $stmt->execute([$conversationId, $userId]);
+    }
+
+    /** @return array<string,int> */
+    public function stats(int $conversationId, int $userId): array
+    {
+        if (!$this->isMember($conversationId, $userId)) { throw new RuntimeException('非会话成员'); }
+        $out = ['sent' => 0, 'delivered' => 0, 'read' => 0, 'recalled' => 0, 'deleted' => 0];
+        $stmt = $this->pdo->prepare('SELECT status,COUNT(*) AS n FROM sc_message WHERE conversation_id=? GROUP BY status');
+        $stmt->execute([$conversationId]);
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) { $out[(string) $r['status']] = (int) $r['n']; }
+        return $out;
+    }
+
+    private function emitEvent(int $conversationId, int $messageId, array $payload): void
+    {
+        try {
+            $stmt = $this->pdo->prepare('INSERT INTO integration_outbox (event_key,aggregate_type,aggregate_id,event_type,payload,status,attempts,available_at) VALUES (?,?,?,?,?,\'pending\',0,CURRENT_TIMESTAMP)');
+            $stmt->execute(['msg:' . $messageId . ':' . ($payload['action'] ?? 'created'), 'message', (string) $conversationId, 'message.' . ($payload['action'] ?? 'created'), json_encode($payload, JSON_UNESCAPED_UNICODE)]);
+        } catch (Throwable) {
+            // messaging works even if outbox table is absent in a minimal test DB
+        }
     }
 
     public function isMember(int $conversationId, int $userId): bool

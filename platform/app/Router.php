@@ -297,6 +297,31 @@ final class CuiRouter
                         header('Location: ' . Cui::url('/messages?c=' . $cid));
                         return;
                     }
+                    if ($action === 'recall') {
+                        $repo->recall((int) ($_POST['message_id'] ?? 0), $uid);
+                        Cui::flash('msg_notice', '消息已撤回');
+                        header('Location: ' . Cui::url('/messages?c=' . (int) ($_POST['conversation_id'] ?? 0)));
+                        return;
+                    }
+                    if ($action === 'delete') {
+                        $repo->softDelete((int) ($_POST['message_id'] ?? 0), $uid);
+                        Cui::flash('msg_notice', '消息已删除');
+                        header('Location: ' . Cui::url('/messages?c=' . (int) ($_POST['conversation_id'] ?? 0)));
+                        return;
+                    }
+                    if ($action === 'state') {
+                        $flag = (string) ($_POST['flag'] ?? '');
+                        $repo->setMemberState((int) ($_POST['conversation_id'] ?? 0), $uid, [$flag => 1]);
+                        Cui::flash('msg_notice', '会话设置已更新');
+                        header('Location: ' . Cui::url('/messages?c=' . (int) ($_POST['conversation_id'] ?? 0)));
+                        return;
+                    }
+                    if ($action === 'leave') {
+                        $repo->leave((int) ($_POST['conversation_id'] ?? 0), $uid);
+                        Cui::flash('msg_notice', '已离开会话');
+                        header('Location: ' . Cui::url('/messages'));
+                        return;
+                    }
                     if ($action === 'create') {
                         $type = (string) ($_POST['type'] ?? 'direct');
                         if ($type === 'group') {
