@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.34.0 — 2026-11-25
+
+### Parallel Wave: Credit / After-sales / General Ledger
+- CreditTermsEngine：信用、账期、AR 账龄、冻结建议，129 PASS。
+- AfterSalesService：RMA/退货/换货/退款，84 PASS。
+- GeneralLedger：复式记账、试算、P&L、资产负债表，65 PASS。
+- AUT-065/066/501 回填；backlog 73/1000。
+
 ## 1.33.0 — 2026-11-25
 
 ### Multi-Agent Domain Modules (DeepSeek server route)

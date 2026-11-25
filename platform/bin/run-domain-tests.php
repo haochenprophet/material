@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+$modules = [
+    'payment-reconciliation' => '支付对账',
+    'shipment-tracker' => '物流轨迹',
+    'project-task-board' => '项目/任务',
+    'pricing-engine' => '价格',
+    'warehouse-allocator' => '仓库分配',
+    'credit-terms-engine' => '信用/账期',
+    'after-sales-service' => '售后/RMA',
+    'general-ledger' => '复式总账',
+    'inventory-valuation' => '库存计价',
+    'invoice-tax-engine' => '发票税务',
+    'enterprise-search-indexer' => '搜索索引导出',
+];
+$failed = 0;
+$ran = 0;
+foreach ($modules as $file => $label) {
+    $test = PLATFORM_PATH . '/tests/' . $file . '.php';
+    if (!is_file($test)) { echo 'SKIP  ' . $label . '（未交付）' . PHP_EOL; continue; }
+    $ran++;
+    $cmd = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($test) . ' 2>&1';
+    $out = [];
+    $code = 0;
+    exec($cmd, $out, $code);
+    $last = '';
+    foreach (array_reverse($out) as $line) { if (str_contains($line, '结果：')) { $last = trim($line); break; } }
+    echo ($code === 0 ? 'PASS  ' : 'FAIL  ') . $label . ' · ' . ($last !== '' ? $last : 'no result') . PHP_EOL;
+    if ($code !== 0) { $failed++; }
+}
+echo PHP_EOL . 'ran=' . $ran . ' failed=' . $failed . PHP_EOL;
+exit($failed === 0 ? 0 : 1);
