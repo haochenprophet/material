@@ -2,6 +2,10 @@
 
 ## 规则
 
+> **频次：每完成一批任务，集中 push 一次；不逐 commit push。**
+
+
+
 `bin/push-if-available.php`：
 
 ```text

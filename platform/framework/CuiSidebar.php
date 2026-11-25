@@ -68,7 +68,7 @@ final class CuiSidebar
             ];
         } else {
             $commercial = [
-                ['label' => '买家中心', 'href' => '/orders/SO-20261124-0081', 'icon' => 'user', 'key' => 'buyer'],
+                ['label' => '买家中心', 'href' => '/account', 'icon' => 'user', 'key' => 'buyer'],
                 ['label' => '企业采购', 'href' => '/shops', 'icon' => 'box', 'key' => 'enterprise'],
                 ['label' => '卖家中心', 'href' => '/seller', 'icon' => 'home', 'key' => 'seller'],
                 ['label' => '商家入驻', 'href' => '/seller/kyc', 'icon' => 'user', 'key' => 'merchant-onboarding'],

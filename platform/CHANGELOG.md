@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.72.0 — 2026-11-25
+
+### Buyer Center
+- 新增 `/account` 买家中心：BOM/订单/选型/人工支持四卡 + 最近订单。
+- 侧栏与底部导航“我的”统一入口。
+- axe `/account` 0 violations；a11y 18 PASS。
+- UI 队列 32 DONE。
+
 ## 0.71.0 — 2026-11-25
 
 ### Service Center

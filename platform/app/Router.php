@@ -46,6 +46,7 @@ final class CuiRouter
             '/ui' => ['view' => 'ui', 'layout' => ['title' => 'UI 组件库', 'active' => 'account']],
             '/trace' => ['view' => 'trace', 'layout' => ['title' => '版本与回溯', 'active' => 'account']],
             '/service' => ['view' => 'service', 'layout' => ['title' => '服务与支持', 'active' => 'service']],
+            '/account' => ['view' => 'account', 'layout' => ['title' => '买家中心', 'active' => 'buyer']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
             '/health' => ['json' => true],
         ];

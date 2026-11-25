@@ -47,6 +47,19 @@
 | 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
 | 对比度 | axe：首页/BOM/搜索 0 violations |
 
+## Batch 6（UI-0032）
+
+| 任务 | 验收 |
+|---|---|
+| UI-0032 文档/状态 | 新增 `/account` 买家中心；服务页/买家中心入口打通 |
+| 买家中心 | BOM/订单/选型/人工支持四卡 + 最近订单；1440/390 截图 |
+| 对比度 | axe `/account` 0 violations；`a11y` 18 PASS |
+
+截图：
+
+- `storage/preview/ui-account-1440.png`
+- `storage/preview/ui-account-390.png`
+
 ## Batch 5（UI-0031）
 
 | 任务 | 验收 |
@@ -76,8 +89,8 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       13 PASS
-tests/a11y.php            16 PASS
+tests/ui-system.php       14 PASS
+tests/a11y.php            18 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
 tests/regression.php      31 PASS / 1 SKIP
@@ -89,7 +102,7 @@ release-check.php         53 READY
 
 ```text
 总任务：5000
-DONE：31
-PENDING：4969
-下一项：UI-0032
+DONE：32
+PENDING：4968
+下一项：UI-0033
 ```
