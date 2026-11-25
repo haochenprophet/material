@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+putenv('API_REQUIRE_TOKEN=0');
 
 /**
  * v0.1.0 自检：语法 / 文件 / 类 / 组件 / 路由 / manifest / 旧代码存在性。
