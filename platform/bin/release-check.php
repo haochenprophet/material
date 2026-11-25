@@ -131,6 +131,7 @@ $checks = [
     'supplier_risk' => PLATFORM_PATH . '/tests/supplier-risk.php',
     'payment_gateway' => PLATFORM_PATH . '/tests/payment-gateway.php',
     'refund_engine' => PLATFORM_PATH . '/tests/refund-engine.php',
+    'payment_security' => PLATFORM_PATH . '/tests/payment-security.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

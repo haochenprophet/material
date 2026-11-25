@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.83.0 — 2026-11-26
+
+### Payment Security
+- PaymentSecurityEngine：Luhn/掩码/令牌化/PCI 范围；16 PASS。
+- AUT-306/314/322/330 DONE；backlog 395/2100。
+
 ## 1.82.0 — 2026-11-26
 
 ### Refund Engine
