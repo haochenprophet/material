@@ -20,11 +20,11 @@ final class LocalFileStorage
         $tmp = (string) ($file['tmp_name'] ?? '');
         if ($tmp === '' || !is_file($tmp) || !is_uploaded_file($tmp)) { throw new RuntimeException('临时文件非法'); }
         $mime = $mime !== '' ? $mime : (string) ($file['type'] ?? 'application/octet-stream');
-        $allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf', 'text/plain', 'text/csv', 'application/zip', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/octet-stream'];
-        if (!in_array(strtolower($mime), $allowed, true)) { throw new RuntimeException('文件类型不允许'); }
+        $head = (string) file_get_contents($tmp, false, null, 0, 8);
+        $validated = (new UploadSecurityEngine())->validate((string) ($file['name'] ?? 'file'), $size, $mime, $head, self::MAX_BYTES);
+        $name = $validated['safe_name'];
+        $mime = $validated['mime'];
         $sha = hash_file('sha256', $tmp);
-        $name = basename((string) ($file['name'] ?? 'file'));
-        $name = preg_replace('/[^\p{L}\p{N}._-]+/u', '_', $name) ?: 'file';
         $dir = $this->root . DIRECTORY_SEPARATOR . substr($sha, 0, 2) . DIRECTORY_SEPARATOR . substr($sha, 2, 2);
         if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) { throw new RuntimeException('分片目录不可创建'); }
         $target = $dir . DIRECTORY_SEPARATOR . $sha;

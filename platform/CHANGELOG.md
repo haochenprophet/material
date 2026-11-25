@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.0 — 2026-11-26
+
+### Upload Security Wiring
+- LocalFileStorage 接入 UploadSecurityEngine；6 PASS。
+- AUT-2216 DONE；backlog 2216/2250。
+
 ## 3.3.0 — 2026-11-26
 
 ### Alert Engine
