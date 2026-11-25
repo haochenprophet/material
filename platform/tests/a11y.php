@@ -105,6 +105,9 @@ check('数据快照 KPI', str_contains($analytics, '运营数据快照') && str_
 $em = render('/enterprise/materials');
 check('企业物料页单一 h1', substr_count($em, '<h1') === 1);
 check('企业物料流程', str_contains($em, '物料申请') && str_contains($em, '待签核'));
+$msg = render('/messages');
+check('消息中心单一 h1', substr_count($msg, '<h1') === 1);
+check('消息中心登录提示', str_contains($msg, '消息中心'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

@@ -103,6 +103,7 @@ $checks = [
     'supplier_qualification' => PLATFORM_PATH . '/tests/supplier-qualification.php',
     'party_tiering' => PLATFORM_PATH . '/tests/party-tiering.php',
     'enterprise_material' => PLATFORM_PATH . '/tests/enterprise-material-flow.php',
+    'messaging' => PLATFORM_PATH . '/tests/messaging.php',
     'shipment_tracker' => PLATFORM_PATH . '/tests/shipment-tracker.php',
     'project_task_board' => PLATFORM_PATH . '/tests/project-task-board.php',
     'pricing_engine' => PLATFORM_PATH . '/tests/pricing-engine.php',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.40.0 — 2026-11-25
+
+### Realtime Messaging
+- 041 会话/成员/消息表；/messages 一对一、一对多、买家/卖家联系；增量轮询 API。
+- 消息 12 PASS；新增 100 条实时通信任务（AUT-1101–1200）。
+
 ## 1.39.0 — 2026-11-25
 
 ### Enterprise Material Workflow

@@ -60,6 +60,7 @@ final class CuiRouter
             '/leads' => ['view' => 'leads', 'layout' => ['title' => '线索与广告', 'active' => 'buyer']],
             '/analytics' => ['view' => 'analytics', 'layout' => ['title' => '运营数据快照', 'active' => 'account']],
             '/enterprise/materials' => ['view' => 'enterprise-materials', 'layout' => ['title' => '企业物料流程', 'active' => 'enterprise']],
+            '/messages' => ['view' => 'messages', 'layout' => ['title' => '消息中心', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
@@ -262,6 +263,56 @@ final class CuiRouter
 
         if ($path === '/finance' && $method === 'GET') {
             // finance view 由 GET 路由处理
+        }
+
+        if ($path === '/api/messages/poll' && $method === 'GET') {
+            header('Content-Type: application/json; charset=utf-8');
+            if (!Auth::check()) { http_response_code(401); echo json_encode(['ok' => false, 'error' => 'unauthorized']); return; }
+            $uid = (int) (Auth::user()['id'] ?? 0);
+            $cid = (int) ($_GET['c'] ?? 0);
+            $after = (int) ($_GET['after'] ?? 0);
+            try {
+                $repo = new PdoMessagingRepository(Database::pdo());
+                $rows = $repo->messages($cid, $uid, $after);
+                $repo->markRead($cid, $uid);
+                $out = [];
+                foreach ($rows as $m) { $out[] = ['id' => (int) $m['id'], 'sender_user_id' => (int) $m['sender_user_id'], 'body' => (string) $m['body'], 'created_at' => (string) $m['created_at'], 'mine' => (int) $m['sender_user_id'] === $uid]; }
+                echo json_encode(['ok' => true, 'data' => $out], JSON_UNESCAPED_UNICODE);
+            } catch (Throwable) { http_response_code(400); echo json_encode(['ok' => false, 'error' => 'bad conversation']); }
+            return;
+        }
+
+        if ($path === '/messages' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/messages')); return; }
+            if (Database::configured()) {
+                try {
+                    $repo = new PdoMessagingRepository(Database::pdo());
+                    $uid = (int) (Auth::user()['id'] ?? 0);
+                    $action = (string) ($_POST['action'] ?? '');
+                    if ($action === 'send') {
+                        $repo->send((int) ($_POST['conversation_id'] ?? 0), $uid, (string) ($_POST['body'] ?? ''));
+                        $cid = (int) ($_POST['conversation_id'] ?? 0);
+                        header('Location: ' . Cui::url('/messages?c=' . $cid));
+                        return;
+                    }
+                    if ($action === 'create') {
+                        $type = (string) ($_POST['type'] ?? 'direct');
+                        if ($type === 'group') {
+                            $ids = array_map('intval', array_filter(array_map('trim', explode(',', (string) ($_POST['member_ids'] ?? ''))), fn($v) => $v !== ''));
+                            $cid = $repo->createGroup((string) ($_POST['title'] ?? ''), $uid, $ids);
+                        } else {
+                            $cid = $repo->createDirect($uid, (int) ($_POST['to_user_id'] ?? 0), $uid);
+                        }
+                        Cui::flash('msg_notice', '对话已创建');
+                        header('Location: ' . Cui::url('/messages?c=' . $cid));
+                        return;
+                    }
+                } catch (Throwable $e) { Cui::flash('msg_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/messages'));
+            return;
         }
 
         if ($path === '/enterprise/materials' && $method === 'POST') {

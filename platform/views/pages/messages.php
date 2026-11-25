@@ -1,0 +1,60 @@
+<?php
+declare(strict_types=1);
+$conversations = []; $messages = []; $selected = (int) ($_GET['c'] ?? 0); $uid = 0; $notice = Cui::flash('msg_notice'); $error = Cui::flash('msg_error');
+if (Auth::check()) { $uid = (int) (Auth::user()['id'] ?? 0); }
+if (Database::configured() && $uid > 0) {
+    try {
+        $repo = new PdoMessagingRepository(Database::pdo());
+        $conversations = $repo->conversations($uid);
+        if ($selected > 0 && $repo->isMember($selected, $uid)) {
+            $messages = $repo->messages($selected, $uid);
+            $repo->markRead($selected, $uid);
+        }
+    } catch (Throwable) {}
+}
+echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'消息中心']]);
+echo CuiPageHeader::render(['title'=>'消息中心','subtitle'=>'一对一、买家/卖家联系、多人协作会话；页面自动轮询新消息。','actions'=>[CuiButton::render(['label'=>'买家中心','href'=>'/account']),CuiButton::render(['label'=>'卖家工作台','href'=>'/seller'])]]);
+if ($notice !== null) { echo '<div class="alert alert-ok">'.CuiHtml::e($notice).'</div>'; }
+if ($error !== null) { echo '<div class="alert alert-error">'.CuiHtml::e($error).'</div>'; }
+if (!Auth::check()) { echo '<section class="service-panel"><p class="hint">请先登录后使用消息中心。<a href="'.Cui::url('/login?next=/messages').'">去登录</a></p></section>'; return; }
+echo '<div class="msg-layout"><aside class="service-panel msg-side"><div class="section-head"><h3>会话</h3><span>'.count($conversations).'</span></div>';
+if ($conversations === []) { echo '<p class="hint">暂无会话。</p>'; } else { foreach ($conversations as $c) { $active = (int)$c['id'] === $selected ? ' msg-active' : ''; $title = ($c['type']==='group' ? ($c['title'] ?: '群聊') : ('用户 #'.(int)$c['id'])); echo '<a class="msg-conv'.$active.'" href="'.Cui::url('/messages?c='.(int)$c['id']).'"><b>'.CuiHtml::e($title).'</b><small>'.CuiHtml::e((string)($c['last_body']??'')).'</small>'.((int)$c['unread']>0?'<em>'.(int)$c['unread'].'</em>':'').'</a>'; } }
+echo '</aside><main class="service-panel msg-main">';
+if ($selected === 0) { echo '<p class="hint">选择左侧会话，或新建对话。</p>'; } else {
+    echo '<div class="section-head"><h3>会话 #'.$selected.'</h3><span>'.count($messages).' 条消息</span></div>';
+    echo '<div class="msg-thread" id="msg-thread" data-c="'.$selected.'" data-last="'.($messages===[]?0:(int)end($messages)['id']).'">';
+    foreach ($messages as $m) { $mine = (int)$m['sender_user_id']===$uid; echo '<div class="msg-bubble'.($mine?' msg-mine':'').'"><span>用户 #'.(int)$m['sender_user_id'].' · '.CuiHtml::e((string)$m['created_at']).'</span><p>'.nl2br(CuiHtml::e((string)$m['body'])).'</p></div>'; }
+    echo '</div>';
+    echo '<form method="post" action="'.Cui::url('/messages?c='.$selected).'" class="msg-form">'.Cui::csrfField().'<input type="hidden" name="action" value="send"><input type="hidden" name="conversation_id" value="'.$selected.'"><input class="input" name="body" maxlength="4000" required placeholder="输入消息，Enter 发送"><button class="btn btn-primary" type="submit">发送</button></form>';
+}
+echo '</main></div>';
+echo '<section class="service-panel"><div class="section-head"><h3>新建对话</h3><span>一对一 / 一对多 / 联系买家 / 联系卖家</span></div>';
+echo '<form method="post" action="'.Cui::url('/messages').'" class="cat-filter">'.Cui::csrfField().'<input type="hidden" name="action" value="create">';
+echo '<div class="filter-group"><span>类型</span><select class="input" name="type"><option value="direct">一对一</option><option value="group">一对多（群）</option></select></div>';
+echo '<div class="filter-group"><span>对方用户ID</span><input class="input" name="to_user_id" type="number" min="1" placeholder="买家/卖家用户ID"></div>';
+echo '<div class="filter-group"><span>群名称</span><input class="input" name="title" placeholder="仅群聊"></div>';
+echo '<div class="filter-group"><span>其他成员ID</span><input class="input" name="member_ids" placeholder="逗号分隔，群聊用"></div>';
+echo '<div class="filter-actions">'.CuiButton::render(['label'=>'创建对话','variant'=>'primary','type'=>'submit']).'</div></form>';
+echo '<p class="hint">联系买家/卖家：填写对方用户 ID，选择“一对一”即可。群聊自动包含你和成员列表。</p></section>';
+?>
+<script>
+(function(){
+  const thread = document.getElementById('msg-thread'); if(!thread) return;
+  let last = parseInt(thread.dataset.last || '0', 10), cid = thread.dataset.c;
+  function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+  async function poll(){
+    try {
+      const r = await fetch('/api/messages/poll?c='+encodeURIComponent(cid)+'&after='+last, {headers:{'Accept':'application/json'}});
+      if(!r.ok) return;
+      const j = await r.json();
+      if(!j.ok || !Array.isArray(j.data)) return;
+      for(const m of j.data){
+        if(m.id<=last) continue;
+        const d=document.createElement('div'); d.className='msg-bubble'+(m.mine?' msg-mine':''); d.innerHTML='<span>用户 #'+m.sender_user_id+' · '+esc(m.created_at)+'</span><p>'+esc(m.body).replace(/\n/g,'<br>')+'</p>';
+        thread.appendChild(d); last=m.id; thread.dataset.last=String(last); thread.scrollTop=thread.scrollHeight;
+      }
+    } catch(e){}
+  }
+  setInterval(poll, 3000);
+})();
+</script>
