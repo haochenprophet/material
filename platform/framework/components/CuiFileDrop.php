@@ -15,6 +15,7 @@ final class CuiFileDrop
         $label = (string) ($o['label'] ?? '拖入 BOM 文件，或点击上传');
         $hint = (string) ($o['hint'] ?? '支持 .csv / .txt，≤1MB、≤500 行；.xlsx 后续支持');
         $button = (string) ($o['button'] ?? '上传并解析');
+        $buttonClass = (string) ($o['button_class'] ?? '');
 
         $html = '<form class="drop-form" method="post" action="' . Cui::url($action) . '" enctype="multipart/form-data">';
         $html .= Cui::csrfField();
@@ -22,7 +23,7 @@ final class CuiFileDrop
         $html .= '<b>' . CuiHtml::e($label) . '</b><small>' . CuiHtml::e($hint) . '</small>';
         $html .= '<input id="' . $id . '" class="sr-only" type="file" name="' . CuiHtml::e($name) . '" accept="' . CuiHtml::e($accept) . '" required>';
         $html .= '</label>';
-        $html .= CuiButton::render(['label' => $button, 'variant' => 'primary', 'type' => 'submit', 'block' => true]);
+        $html .= CuiButton::render(['label' => $button, 'variant' => 'primary', 'type' => 'submit', 'block' => true, 'attrs' => $buttonClass !== '' ? ['class' => $buttonClass] : []]);
         return $html . '</form>';
     }
 }

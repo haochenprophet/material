@@ -13,6 +13,12 @@ echo '<label class="sr-only" for="hub-q">搜索物料</label>';
 echo '<input id="hub-q" type="search" name="q" placeholder="输入型号 / 品牌 / 封装 / 参数，例如：STM32、0402、TVS、DDR">';
 echo '<button class="btn btn-primary" type="submit">搜全站</button>';
 echo '</form>';
+echo '<div class="bom-quick">';
+echo '<div class="bom-quick-copy"><b>BOM 配单</b><span>上传 CSV / Excel，自动匹配库存、商家与替代料，30 分钟出报价</span></div>';
+echo '<div class="bom-quick-actions">';
+echo CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]);
+echo CuiButton::render(['label' => '开始配单', 'icon' => 'scan', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom-ghost']]);
+echo '</div></div>';
 echo '<div class="cat-hub-head"><div><span class="cat-kicker">品类寻料 · CATEGORY HUB</span><h2>按品类快速找料</h2><p>21 个物料大类，覆盖 25,270 条旧库样本；按商家、价格、交期、参数快速缩小范围。</p></div><a class="link" href="' . Cui::url('/search') . '">全站搜索 →</a></div>';
 echo '<div class="cat-hub-grid">';
 foreach ($categories as $key => $c) {
@@ -35,17 +41,7 @@ echo '</section>';
 echo CuiPageHeader::render([
     'title' => '找料，不再靠猜',
     'subtitle' => '检测过、可追溯、可寄售的电子物料；上传 BOM，30 分钟出报价。',
-    'actions' => [
-        CuiButton::render(['label' => '上传 BOM', 'variant' => 'primary', 'icon' => 'upload', 'href' => '/bom']),
-    ],
 ]);
-
-echo CuiCard::render(
-    '<div class="bom-cta"><div><span class="pill">BOM 配单</span><h2>上传 BOM，30 分钟出报价</h2><p>自动匹配自有库存、卖家寄售与外部供应商；缺料给替代建议。</p></div>'
-    . CuiButton::render(['label' => '开始配单', 'variant' => 'primary', 'icon' => 'upload', 'href' => '/bom'])
-    . '</div>',
-    ['class' => 'bom-card']
-);
 
 echo CuiChips::render([
     ['label' => '全部', 'active' => true],

@@ -9,7 +9,7 @@ echo CuiPageHeader::render([
     'subtitle' => $q['bom'] . ' · 匹配 ' . $q['matched'] . ' · 有效期 ' . $q['valid'],
     'actions' => [
         CuiButton::render(['label' => '导出 PDF', 'icon' => 'file']),
-        CuiButton::render(['label' => '去下单', 'variant' => 'primary', 'href' => '/orders/SO-20261124-0081']),
+        CuiButton::render(['label' => '去下单', 'icon' => 'card', 'href' => '/orders/SO-20261124-0081', 'attrs' => ['class' => 'btn-bom']]),
     ],
 ]);
 

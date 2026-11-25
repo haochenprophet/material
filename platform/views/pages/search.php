@@ -21,10 +21,9 @@ echo CuiBreadcrumb::render([
 
 echo CuiPageHeader::render([
     'title' => $q !== '' ? '搜索：' . $q : '全部物料',
-    'subtitle' => '共 ' . count($products) . ' 条结果；按价格/库存/质检/交期筛选。',
+    'subtitle' => '共 ' . count($products) . ' 条在售结果' . (count($legacyHits) > 0 ? ' + ' . count($legacyHits) . ' 条旧库料号' : '') . '；按价格/库存/质检/交期筛选。',
     'actions' => [
         CuiButton::render(['label' => '筛选', 'icon' => 'filter', 'data' => ['action' => 'toast', 'toast' => '筛选用底部抽屉；演示版仅展示交互入口']]),
-        CuiButton::render(['label' => '上传 BOM', 'variant' => 'primary', 'icon' => 'upload', 'href' => '/bom']),
     ],
 ]);
 
@@ -32,6 +31,10 @@ echo '<form class="filter-bar" action="' . Cui::url('/search') . '" method="get"
 echo '<input class="input" type="search" name="q" value="' . CuiHtml::e($q) . '" placeholder="型号 / 品牌 / 封装 / 参数" aria-label="搜索">';
 echo CuiButton::render(['label' => '搜索', 'variant' => 'primary', 'type' => 'submit']);
 echo '</form>';
+echo '<div class="bom-quick">';
+echo '<div class="bom-quick-copy"><b>BOM 配单</b><span>上传 CSV / Excel，自动匹配库存、商家与替代料</span></div>';
+echo '<div class="bom-quick-actions">' . CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]) . CuiButton::render(['label' => '开始配单', 'icon' => 'scan', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom-ghost']]) . '</div>';
+echo '</div>';
 
 if ($categoryHits !== []) {
     echo '<div class="search-cat-box"><span class="search-cat-kicker">品类直达</span><div class="search-cat-list">';
@@ -60,7 +63,7 @@ echo CuiChips::render([
 ]);
 
 if ($products === []) {
-    echo CuiEmpty::render('没有找到匹配物料', '换个型号/品牌，或上传 BOM 让我们帮你找。', CuiButton::render(['label' => '上传 BOM', 'variant' => 'primary', 'href' => '/bom']));
+    echo CuiEmpty::render('没有找到匹配物料', '换个型号/品牌，或上传 BOM 让我们帮你找。', CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]));
 } else {
     echo '<div class="product-grid">';
     foreach ($products as $p) {

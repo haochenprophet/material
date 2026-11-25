@@ -106,7 +106,7 @@ echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'v
 echo '</form>';
 
 if ($offers === []) {
-    echo CuiEmpty::render('该品类暂无在售报价', '可以上传 BOM 让我们帮你找货，或切换到其他子类。', CuiButton::render(['label' => '上传 BOM', 'variant' => 'primary', 'href' => '/bom']));
+    echo CuiEmpty::render('该品类暂无在售报价', '可以上传 BOM 让我们帮你找货，或切换到其他子类。', CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]));
 } else {
     echo '<div class="cat-result-head"><span>共 <b>' . count($offers) . '</b> 条报价' . ($totalPages > 1 ? ' · 第 ' . $page . '/' . $totalPages . ' 页' : '') . '</span><span class="tiny">价格为演示参考，实际以询价/合同为准</span></div>';
     echo '<div class="cat-offers">';

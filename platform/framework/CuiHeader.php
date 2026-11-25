@@ -17,9 +17,9 @@ final class CuiHeader
         $html .= '<form class="app-search" action="' . Cui::url('/search') . '" method="get" role="search">';
         $html .= Cui::icon('search');
         $html .= '<input type="search" name="q" value="' . CuiHtml::e($query) . '" placeholder="搜索型号 / 品牌 / 封装 / 参数" aria-label="搜索物料">';
+        $html .= '<a class="search-bom" href="' . Cui::url('/bom') . '" aria-label="上传 BOM / BOM 配单">' . Cui::icon('upload') . '<span>BOM 配单</span></a>';
         $html .= '<kbd>⌘K</kbd></form>';
         $html .= '<div class="app-head-actions">';
-        $html .= '<a class="icon-btn only-desktop" href="' . Cui::url('/bom') . '" aria-label="BOM 配单">' . Cui::icon('upload') . '</a>';
         $html .= '<a class="avatar" href="' . Cui::url($avatarHref) . '" aria-label="' . CuiHtml::e($avatarTitle) . '" title="' . CuiHtml::e($avatarTitle) . '">' . CuiHtml::e($initial) . '</a>';
         $html .= '</div></header>';
         return $html;
