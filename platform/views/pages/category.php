@@ -92,14 +92,14 @@ echo '</div></div>';
 
 echo '<form class="cat-filter" method="get" action="' . Cui::url($base) . '">';
 echo '<input type="hidden" name="sub" value="' . CuiHtml::e($sub) . '">';
-echo '<div class="filter-group"><span>商家</span><select name="merchant"><option value="">全部商家</option>';
+echo '<div class="filter-group"><span>商家</span><select name="merchant" aria-label="商家"><option value="">全部商家</option>';
 foreach ($merchants as $m) {
     echo '<option value="' . CuiHtml::e($m['slug']) . '"' . ($selMerchant === $m['slug'] ? ' selected' : '') . '>' . CuiHtml::e($m['name']) . '（' . $m['count'] . '）</option>';
 }
 echo '</select></div>';
 echo '<div class="filter-group filter-price"><span>价格</span><div class="price-inputs"><input class="input" name="min_price" type="number" step="0.01" placeholder="最低" value="' . CuiHtml::e($min) . '" aria-label="最低价格"><em>—</em><input class="input" name="max_price" type="number" step="0.01" placeholder="最高" value="' . CuiHtml::e($max) . '" aria-label="最高价格"></div></div>';
-echo '<div class="filter-group"><span>交期</span><select name="lead"><option value="">不限</option><option value="3"' . ($lead === '3' ? ' selected' : '') . '>≤3 天</option><option value="7"' . ($lead === '7' ? ' selected' : '') . '>≤7 天</option><option value="14"' . ($lead === '14' ? ' selected' : '') . '>≤14 天</option></select></div>';
-echo '<div class="filter-group"><span>排序</span><select name="sort"><option value="recommended"' . ($sort === 'recommended' ? ' selected' : '') . '>推荐</option><option value="price_asc"' . ($sort === 'price_asc' ? ' selected' : '') . '>价格低→高</option><option value="price_desc"' . ($sort === 'price_desc' ? ' selected' : '') . '>价格高→低</option><option value="lead_asc"' . ($sort === 'lead_asc' ? ' selected' : '') . '>交期短→长</option><option value="newest"' . ($sort === 'newest' ? ' selected' : '') . '>最新</option></select></div>';
+echo '<div class="filter-group"><span>交期</span><select name="lead" aria-label="交期"><option value="">不限</option><option value="3"' . ($lead === '3' ? ' selected' : '') . '>≤3 天</option><option value="7"' . ($lead === '7' ? ' selected' : '') . '>≤7 天</option><option value="14"' . ($lead === '14' ? ' selected' : '') . '>≤14 天</option></select></div>';
+echo '<div class="filter-group"><span>排序</span><select name="sort" aria-label="排序"><option value="recommended"' . ($sort === 'recommended' ? ' selected' : '') . '>推荐</option><option value="price_asc"' . ($sort === 'price_asc' ? ' selected' : '') . '>价格低→高</option><option value="price_desc"' . ($sort === 'price_desc' ? ' selected' : '') . '>价格高→低</option><option value="lead_asc"' . ($sort === 'lead_asc' ? ' selected' : '') . '>交期短→长</option><option value="newest"' . ($sort === 'newest' ? ' selected' : '') . '>最新</option></select></div>';
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) . '<a class="cat-reset" href="' . Cui::url($base) . '">重置</a></div>';
 echo '</form>';
 
@@ -144,14 +144,14 @@ if ($offers === []) {
 echo '</main>';
 
 echo '<aside class="cat-aside">';
-echo '<div class="cat-aside-card"><h3>按参数选型</h3><p>下单前核对以下字段，避免替代料风险。</p><div class="param-list">';
+echo '<div class="cat-aside-card"><h2>按参数选型</h2><p>下单前核对以下字段，避免替代料风险。</p><div class="param-list">';
 foreach ($meta['params'] as $p) { echo '<span>' . CuiHtml::e($p) . '</span>'; }
 echo '</div></div>';
-echo '<div class="cat-aside-card"><h3>商家</h3>';
+echo '<div class="cat-aside-card"><h2>商家</h2>';
 if ($merchants === []) { echo '<p class="muted">暂无商家报价。</p>'; }
 foreach ($merchants as $m) {
     echo '<a class="aside-merchant" href="' . Cui::url($base . $query(['merchant' => $m['slug']])) . '"><b>' . CuiHtml::e($m['name']) . '</b><span>' . $m['count'] . ' 条 · ' . ($m['min_price'] !== null ? $price($m['min_price']) . ' 起 · ' : '') . '平均 ' . $m['avg_lead'] . ' 天 →</span></a>';
 }
 echo '</div>';
-echo '<div class="cat-aside-card cat-aside-note"><b>数据说明</b><p>品类样本来自旧 <code>hardware.sql</code>（Greatwall CIS）；报价/库存/交期为演示数据，不代表真实供货。</p><a href="' . Cui::url('/bom') . '">上传 BOM 获取正式报价 →</a></div>';
+echo '<div class="cat-aside-card cat-aside-note"><h2>数据说明</h2><p>品类样本来自旧 <code>hardware.sql</code>（Greatwall CIS）；报价/库存/交期为演示数据，不代表真实供货。</p><a href="' . Cui::url('/bom') . '">上传 BOM 获取正式报价 →</a></div>';
 echo '</aside></div>';

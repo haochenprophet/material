@@ -267,6 +267,7 @@ $required = [
     'docs/COMMISSION.md',
     'docs/CATEGORY-PAGES.md',
     'docs/CATEGORY-OPS.md',
+    'docs/CATEGORY-QA.md',
     'docs/CATEGORY-TASK-QUEUE.md',
     'docs/API-AUTH.md',
     'docs/A11Y-PERF.md',

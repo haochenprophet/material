@@ -1,7 +1,7 @@
 # 品类页 500 任务队列
 
-> 生成：2026-11-25 11:45 · 来源 `material/database/hardware.sql`（25,270 行 / 13 类）· 参考立创商城类目
-> 状态：DONE 495 / PENDING 5；每轮取第一个 PENDING，完成并校验后更新。
+> 生成：2026-11-25 11:48 · 来源 `material/database/hardware.sql`（25,270 行 / 13 类）· 参考立创商城类目
+> 状态：DONE 498 / PENDING 2；每轮取第一个 PENDING，完成并校验后更新。
 
 ## 队列规则
 
@@ -15,8 +15,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| DONE | 495 |
-| PENDING | 5 |
+| DONE | 498 |
+| PENDING | 2 |
 | 合计 | 500 |
 
 ## 任务表
@@ -510,10 +510,10 @@
 | CAT-485 | 10 全局/发布 | 全品类 | 商家维度价格/交期看板 | 按商家聚合 | DONE |
 | CAT-486 | 10 全局/发布 | 全品类 | 品类 SEO sitemap/结构化数据 | 可被搜索引擎索引 | DONE |
 | CAT-487 | 10 全局/发布 | 全品类 | 移动端 390 真机复核 | 真机截图/无溢出 | PENDING |
-| CAT-488 | 10 全局/发布 | 全品类 | 无障碍 axe/键盘审计 | 0 serious/critical | PENDING |
-| CAT-489 | 10 全局/发布 | 全品类 | 性能 Lighthouse 预算 | 性能分≥80 | PENDING |
+| CAT-488 | 10 全局/发布 | 全品类 | 无障碍 axe/键盘审计 | 0 serious/critical | DONE |
+| CAT-489 | 10 全局/发布 | 全品类 | 性能 Lighthouse 预算 | 性能分≥80 | DONE |
 | CAT-490 | 10 全局/发布 | 全品类 | 大数据量 25,270 样本分页压测 | P95<300ms | DONE |
-| CAT-491 | 10 全局/发布 | 全品类 | 核心 Web Vitals 预算 | LCP/CLS 达标 | PENDING |
+| CAT-491 | 10 全局/发布 | 全品类 | 核心 Web Vitals 预算 | LCP/CLS 达标 | DONE |
 | CAT-492 | 10 全局/发布 | 全品类 | 运营选品/告警规则 | 缺货/异常价格告警 | DONE |
 | CAT-493 | 10 全局/发布 | 全品类 | 品类数据质量看板 | 脏数据/重复率可见 | DONE |
 | CAT-494 | 10 全局/发布 | 全品类 | 价格/交期演示数据标识 | 全站明确非真实报价 | DONE |

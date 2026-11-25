@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.59.4 — 2026-11-25
+
+### QA
+- Lighthouse: Performance 97 / Accessibility 100 / SEO 100。
+- axe（Lighthouse 内置）0 serious/critical；LCP 1.1s、CLS 0。
+- 修复对比度、heading order、select label。
+- 队列 498/500；仅剩 CAT-487 真机与 CAT-500 最终验收。
+
 ## 0.59.3 — 2026-11-25
 
 ### Added
