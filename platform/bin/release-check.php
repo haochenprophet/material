@@ -104,6 +104,7 @@ $checks = [
     'party_tiering' => PLATFORM_PATH . '/tests/party-tiering.php',
     'enterprise_material' => PLATFORM_PATH . '/tests/enterprise-material-flow.php',
     'messaging' => PLATFORM_PATH . '/tests/messaging.php',
+    'supply_followup' => PLATFORM_PATH . '/tests/supply-followup.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

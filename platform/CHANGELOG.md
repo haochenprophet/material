@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.50.0 — 2026-11-25
+
+### Supply Chain Follow-up
+- 043 跟单/事件/通知表；/enterprise/followup 全流程跟单。
+- 自动通知供应商/采购/平台；新增 100 条任务（AUT-1301–1400）。
+
 ## 1.49.0 — 2026-11-25
 
 ### Secret Encryption / Security Dedupe

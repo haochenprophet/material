@@ -60,6 +60,7 @@ final class CuiRouter
             '/leads' => ['view' => 'leads', 'layout' => ['title' => '线索与广告', 'active' => 'buyer']],
             '/analytics' => ['view' => 'analytics', 'layout' => ['title' => '运营数据快照', 'active' => 'account']],
             '/enterprise/materials' => ['view' => 'enterprise-materials', 'layout' => ['title' => '企业物料流程', 'active' => 'enterprise']],
+            '/enterprise/followup' => ['view' => 'enterprise-followup', 'layout' => ['title' => '供应链跟单', 'active' => 'enterprise']],
             '/messages' => ['view' => 'messages', 'layout' => ['title' => '消息中心', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
@@ -337,6 +338,33 @@ final class CuiRouter
                 } catch (Throwable $e) { Cui::flash('msg_error', $e->getMessage()); }
             }
             header('Location: ' . Cui::url('/messages'));
+            return;
+        }
+
+        if ($path === '/enterprise/followup' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/enterprise/followup')); return; }
+            if (Database::configured()) {
+                try {
+                    $repo = new PdoSupplyFollowupRepository(Database::pdo());
+                    $action = (string) ($_POST['action'] ?? '');
+                    $uid = (int) (Auth::user()['id'] ?? 0);
+                    if ($action === 'create') {
+                        $cid = $repo->createCase(null, null, (int) ($_POST['supplier_id'] ?? 0) ?: null, (string) ($_POST['material_part'] ?? ''), (string) ($_POST['material_name'] ?? ''), (string) ($_POST['po_ref'] ?? ''), $uid);
+                        Cui::flash('fu_notice', '跟单已建立，已自动通知供应商/采购/平台');
+                        header('Location: ' . Cui::url('/enterprise/followup?c=' . $cid));
+                        return;
+                    }
+                    if ($action === 'advance') {
+                        $repo->advance((int) ($_POST['case_id'] ?? 0), (string) ($_POST['stage'] ?? ''), $uid, (string) ($_POST['note'] ?? ''));
+                        Cui::flash('fu_notice', '阶段已推进并自动通知相关方');
+                        header('Location: ' . Cui::url('/enterprise/followup?c=' . (int) ($_POST['case_id'] ?? 0)));
+                        return;
+                    }
+                } catch (Throwable $e) { Cui::flash('fu_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/enterprise/followup'));
             return;
         }
 
