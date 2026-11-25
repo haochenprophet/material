@@ -140,6 +140,7 @@ $checks = [
     'project_portfolio' => PLATFORM_PATH . '/tests/project-portfolio.php',
     'security_hardening' => PLATFORM_PATH . '/tests/security-hardening.php',
     'permission_audit' => PLATFORM_PATH . '/tests/permission-audit.php',
+    'csrf_audit' => PLATFORM_PATH . '/tests/csrf-audit.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.94.0 — 2026-11-26
+
+### CSRF Audit
+- csrf-audit.php；24 POST / 24 CSRF；7 PASS。
+- AUT-2108 DONE；backlog 2108/2200。
+
 ## 1.93.0 — 2026-11-26
 
 ### API Auth Default Secure
