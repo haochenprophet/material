@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0 — 2026-11-25
+
+### Storage / Test DB Cleanup
+- 清理 QA 缓存、迁移测试目录、旧日志、测试上传和 15 份旧备份。
+- DROP 已备份的 restore/rebuild/test 三个平台测试库。
+- 释放约 299MB；storage 从约 514MB 降到 239.45MB。
+- 保留当前库、旧库、qa-tools、preview、最新3份备份。
+
 ## 1.9.0 — 2026-11-25
 
 ### Database Delete Requires Human Confirmation
