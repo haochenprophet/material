@@ -184,12 +184,12 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       30 PASS
-tests/a11y.php            46 PASS
+tests/ui-system.php       31 PASS
+tests/a11y.php            48 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
 tests/regression.php      31 PASS / 1 SKIP
-verify.php               473 PASS
+verify.php               476 PASS
 release-check.php         59 READY
 ```
 

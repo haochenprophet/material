@@ -102,6 +102,9 @@ check('线索表单/线索池', str_contains($leads, '新建线索') && str_cont
 $analytics = render('/analytics');
 check('数据快照单一 h1', substr_count($analytics, '<h1') === 1);
 check('数据快照 KPI', str_contains($analytics, '运营数据快照') && str_contains($analytics, 'GMV'));
+$em = render('/enterprise/materials');
+check('企业物料页单一 h1', substr_count($em, '<h1') === 1);
+check('企业物料流程', str_contains($em, '物料申请') && str_contains($em, '待签核'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

@@ -21,8 +21,8 @@ function check(string $name, bool $cond, string $detail = ''): void
 }
 
 echo '格物致知 migration extended tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
-$files = ['007_commerce.sql', '008_reputation.sql', '009_merchant_kyc.sql', '010_material_image.sql', '011_sandbox_payment.sql', '012_commission_version.sql', '013_api_auth.sql', '014_category_catalog.sql', '015_legacy_parts.sql', '016_supply_chain_core.sql', '017_supply_quote.sql', '018_material_alternative.sql', '019_shortage.sql', '020_forecast.sql', '021_allocation.sql', '022_contract.sql', '023_bom_version.sql', '024_buyer_crm.sql', '025_supplier_master.sql', '026_material_master.sql', '027_db_optimization_indexes.sql', '028_db_summary_views.sql', '031_second_index_batch.sql', '032_commercial_enterprise.sql', '033_commercial_fallback.sql', '034_finance_scope.sql', '035_distributed_outbox.sql', '036_idempotent_inbox.sql', '037_durable_saga.sql', '038_query_indexes.sql', '039_lead_model.sql'];
-check('31 个增量文件', count($files) === 31);
+$files = ['007_commerce.sql', '008_reputation.sql', '009_merchant_kyc.sql', '010_material_image.sql', '011_sandbox_payment.sql', '012_commission_version.sql', '013_api_auth.sql', '014_category_catalog.sql', '015_legacy_parts.sql', '016_supply_chain_core.sql', '017_supply_quote.sql', '018_material_alternative.sql', '019_shortage.sql', '020_forecast.sql', '021_allocation.sql', '022_contract.sql', '023_bom_version.sql', '024_buyer_crm.sql', '025_supplier_master.sql', '026_material_master.sql', '027_db_optimization_indexes.sql', '028_db_summary_views.sql', '031_second_index_batch.sql', '032_commercial_enterprise.sql', '033_commercial_fallback.sql', '034_finance_scope.sql', '035_distributed_outbox.sql', '036_idempotent_inbox.sql', '037_durable_saga.sql', '038_query_indexes.sql', '039_lead_model.sql', '040_enterprise_material_flow.sql'];
+check('32 个增量文件', count($files) === 32);
 foreach ($files as $f) {
     check('文件 ' . $f, is_file(PLATFORM_PATH . '/database/' . $f));
 }

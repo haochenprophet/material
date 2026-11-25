@@ -59,6 +59,7 @@ final class CuiRouter
             '/finance' => ['view' => 'finance', 'layout' => ['title' => '运营财务', 'active' => 'account']],
             '/leads' => ['view' => 'leads', 'layout' => ['title' => '线索与广告', 'active' => 'buyer']],
             '/analytics' => ['view' => 'analytics', 'layout' => ['title' => '运营数据快照', 'active' => 'account']],
+            '/enterprise/materials' => ['view' => 'enterprise-materials', 'layout' => ['title' => '企业物料流程', 'active' => 'enterprise']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
@@ -261,6 +262,31 @@ final class CuiRouter
 
         if ($path === '/finance' && $method === 'GET') {
             // finance view 由 GET 路由处理
+        }
+
+        if ($path === '/enterprise/materials' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/enterprise/materials')); return; }
+            if (Database::configured()) {
+                try {
+                    $repo = new PdoEnterpriseMaterialRepository(Database::pdo());
+                    $action = (string) ($_POST['action'] ?? '');
+                    $uid = (int) (Auth::user()['id'] ?? 0);
+                    if ($action === 'request') {
+                        $repo->createRequest(0, $uid, null, null, (string) ($_POST['part_no'] ?? ''), (string) ($_POST['name'] ?? ''), (float) ($_POST['qty'] ?? 0), ($_POST['need_date'] ?? '') !== '' ? (string) $_POST['need_date'] : null, (string) ($_POST['reason'] ?? ''));
+                        Cui::flash('em_notice', '物料申请已提交，等待签核');
+                    } elseif ($action === 'approve') {
+                        $repo->approve((int) ($_POST['request_id'] ?? 0), $uid, (string) ($_POST['decision'] ?? ''), (string) ($_POST['comment'] ?? ''));
+                        Cui::flash('em_notice', '签核已更新');
+                    } elseif ($action === 'procure') {
+                        $repo->procure((int) ($_POST['request_id'] ?? 0), null, (float) ($_POST['qty'] ?? 0), (float) ($_POST['unit_price'] ?? 0), ($_POST['expected_at'] ?? '') !== '' ? (string) $_POST['expected_at'] : null);
+                        Cui::flash('em_notice', '采购单已生成');
+                    }
+                } catch (Throwable $e) { Cui::flash('em_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/enterprise/materials'));
+            return;
         }
 
         if (preg_match('#^/projects/(\d+)/bom$#', $path, $m) === 1 && $method === 'POST') {

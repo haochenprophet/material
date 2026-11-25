@@ -2813,9 +2813,6 @@ final class RfqEngine
         return null;
     }
 
-    /**
-     * @param array<string, mixed> $row
-     */
     private function money(float $value): float
     {
         return round($value, $this->scale);

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.39.0 — 2026-11-25
+
+### Enterprise Material Workflow
+- 040 物料申请/签核/采购表；企业物料页面 /enterprise/materials。
+- 物料、替代料、申请、签核、采购一条链；10 PASS。
+- 新增 100 条企业物料流程任务（AUT-1001–1100）。
+
 ## 1.38.0 — 2026-11-25
 
 ### Business Model Wave

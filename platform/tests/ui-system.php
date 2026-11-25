@@ -44,6 +44,7 @@ ui_check('企业名录页', is_file(PLATFORM_PATH . '/views/pages/enterprises.ph
 ui_check('财务总览页', is_file(PLATFORM_PATH . '/views/pages/finance.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/finance.php'), '经营净额'));
 ui_check('线索/广告页', is_file(PLATFORM_PATH . '/views/pages/leads.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/leads.php'), '线索池'));
 ui_check('运营数据快照页', is_file(PLATFORM_PATH . '/views/pages/analytics.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/analytics.php'), 'Top 卖家'));
+ui_check('企业物料流程页', is_file(PLATFORM_PATH . '/views/pages/enterprise-materials.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/enterprise-materials.php'), '物料申请'));
 ui_check('CSS 预算 ≤64KB', strlen($css) <= 65536);
 ui_check('Apple 令牌', str_contains($css, '#f5f5f7') && str_contains($css, '#0071e3'));
 ui_check('四组样式', str_contains($css, '.side-group-title') && str_contains($css, '.side-item.active'));
