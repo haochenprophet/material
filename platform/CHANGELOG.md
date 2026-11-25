@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.55.0 — 2026-11-26
+
+### Full System Audit
+- bin/system-audit.php：代码/路由/测试/迁移/文档/数据库只读审计。
+- SYSTEM-AUDIT.md + OPTIMIZATION-MASTER-PLAN.md。
+- 新增 100 条全面优化任务（AUT-1601–1700）。
+
 ## 1.54.0 — 2026-11-26
 
 ### Customer Service Center

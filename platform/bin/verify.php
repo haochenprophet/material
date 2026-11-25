@@ -141,6 +141,7 @@ $required = [
     'database/044_inventory_planning.sql',
     'database/045_service_tickets.sql',
     'app/Repository/PdoServiceTicketRepository.php',
+    'bin/system-audit.php',
     'app/Data/InventoryForecastEngine.php',
     'app/Data/CostModel.php',
     'app/Repository/PdoInventoryForecastRepository.php',
