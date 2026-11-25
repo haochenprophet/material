@@ -52,7 +52,7 @@ try {
 }
 $tables = (int) $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=" . $pdo->quote($name))->fetchColumn();
 check('表数 >=45', $tables >= 45, (string) $tables);
-check('对象数 151', $tables === 151, (string) $tables);
+check('对象数 152', $tables === 152, (string) $tables);
 $role = (int) $pdo->query('SELECT COUNT(*) FROM role')->fetchColumn();
 check('role 10', $role === 10, (string) $role);
 $perm = (int) $pdo->query('SELECT COUNT(*) FROM permission')->fetchColumn();
