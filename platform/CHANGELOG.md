@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.85.0 — 2026-11-25
+
+### Role Menus in Header
+- 顶部常用功能菜单加入买家、卖家、企业、商家。
+- 卖家跳转 `/seller`，买家 `/account`，企业 `/enterprise`，商家 `/merchant`。
+- 菜单 10 项，active 跟随页面；移动端仍保留搜索/底部导航。
+
 ## 0.84.0 — 2026-11-25
 
 ### 24 Categories
