@@ -236,3 +236,14 @@
 - 可靠性修复：Outbox failed 事件可重新 claim/重试。
 - 租户修复：企业物料申请/待签核/采购按企业过滤；申请写入真实企业 ID。
 - 测试：outbox 9 PASS、enterprise-material-flow 12 PASS。
+
+## Cycle 39 — 2026-11-26 00:55
+
+- 移动端/PWA：manifest、图标、Service Worker、注册脚本；资源全部 200。
+- 回填 AUT-184；下一步 AUT-185 无障碍。
+
+## Cycle 40 — 2026-11-26 01:05
+
+- 开发：049 任务/依赖/日志表 + TaskPlanner + PdoTaskRepository + /tasks。
+- RICE/WSJF 排序、拓扑、循环拒绝、关键路径、阻塞、进度。
+- 新增 100 条任务管理任务（AUT-2001–2100）。

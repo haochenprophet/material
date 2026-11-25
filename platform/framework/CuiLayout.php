@@ -39,6 +39,9 @@ final class CuiLayout
         echo '<meta name="release-id" content="' . CuiHtml::e(APP_RELEASE_ID) . '">';
         echo '<title>' . CuiHtml::e($title) . ' · ' . CuiHtml::e(APP_NAME) . '</title>';
         echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/app.css')) . '">';
+        echo '<link rel="manifest" href="' . CuiHtml::e(Cui::url('/manifest.webmanifest')) . '">';
+        echo '<link rel="icon" type="image/svg+xml" href="' . CuiHtml::e(Cui::asset('img/app-icon.svg')) . '">';
+        echo '<link rel="apple-touch-icon" href="' . CuiHtml::e(Cui::asset('img/app-icon.svg')) . '">';
         echo '</head><body class="' . CuiHtml::e($bodyClass) . '" data-release="' . CuiHtml::e(APP_RELEASE_ID) . '" data-version="' . CuiHtml::e(APP_VERSION) . '">';
         echo CuiIcon::sprite();
         echo '<a class="skip-link" href="#main">跳到主内容</a>';
@@ -69,6 +72,7 @@ final class CuiLayout
         echo '<div id="toast" class="toast" role="status" aria-live="polite"></div>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/app.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/commerce.js')) . '" defer></script>';
+        echo '<script src="' . CuiHtml::e(Cui::asset('js/pwa.js')) . '" defer></script>';
         echo '</body></html>';
     }
 }

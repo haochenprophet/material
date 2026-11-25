@@ -1,0 +1,19 @@
+{
+  "name": "格物致知 · 分布式物料管理平台",
+  "short_name": "物料平台",
+  "description": "买家、卖家、商家、企业、供应商的物料寻源、交易、库存、财务与协同平台",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/assets/img/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

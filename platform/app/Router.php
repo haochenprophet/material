@@ -65,6 +65,7 @@ final class CuiRouter
             '/support' => ['view' => 'support', 'layout' => ['title' => '客户服务', 'active' => 'account']],
             '/comments' => ['view' => 'comments', 'layout' => ['title' => '评论社区', 'active' => 'catalog']],
             '/files' => ['view' => 'files', 'layout' => ['title' => '文件管理', 'active' => 'account']],
+            '/tasks' => ['view' => 'tasks', 'layout' => ['title' => '任务计划', 'active' => 'projects']],
             '/messages' => ['view' => 'messages', 'layout' => ['title' => '消息中心', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
@@ -362,6 +363,25 @@ final class CuiRouter
                 } catch (Throwable $e) { Cui::flash('msg_error', $e->getMessage()); }
             }
             header('Location: ' . Cui::url('/messages'));
+            return;
+        }
+
+        if ($path === '/tasks' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/tasks')); return; }
+            try {
+                $repo = new PdoTaskRepository(Database::pdo());
+                $uid = (int) (Auth::user()['id'] ?? 0);
+                if ((string) ($_POST['action'] ?? '') === 'create') {
+                    $repo->create((string) ($_POST['role'] ?? 'buyer'), $uid, null, null, (string) ($_POST['title'] ?? ''), (string) ($_POST['description'] ?? ''), (string) ($_POST['priority'] ?? 'normal'), ($_POST['due_date'] ?? '') !== '' ? (string) $_POST['due_date'] : null, (float) ($_POST['estimate_hours'] ?? 0));
+                    Cui::flash('task_notice', '任务已创建');
+                } else {
+                    $repo->update((int) ($_POST['task_id'] ?? 0), (string) ($_POST['status'] ?? 'todo'), (int) ($_POST['progress'] ?? 0), $uid, (string) ($_POST['note'] ?? ''));
+                    Cui::flash('task_notice', '任务已更新');
+                }
+            } catch (Throwable $e) { Cui::flash('task_error', $e->getMessage()); }
+            header('Location: ' . Cui::url('/tasks'));
             return;
         }
 

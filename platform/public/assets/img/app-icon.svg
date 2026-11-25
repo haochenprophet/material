@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="物料平台">
+  <rect width="192" height="192" rx="40" fill="#0f766e"/>
+  <path d="M48 58h96v16H48zM48 88h64v16H48zM48 118h80v16H48z" fill="#f8fafc"/>
+  <circle cx="144" cy="120" r="14" fill="#fbbf24"/>
+</svg>

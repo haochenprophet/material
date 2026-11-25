@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.61.0 — 2026-11-26
+
+### Task Management
+- 049 任务/依赖/日志表；TaskPlanner（优先级/拓扑/关键路径/阻塞）+ /tasks。
+- 13 PASS；新增 100 条任务管理任务（AUT-2001–2100）。
+
+## 1.60.0 — 2026-11-26
+
+### Mobile/PWA
+- manifest/Service Worker/图标/注册脚本；离线 shell。
+- AUT-184 DONE；ui-system 38 PASS。
+
 ## 1.59.0 — 2026-11-26
 
 ### Reliability & Tenant Hardening

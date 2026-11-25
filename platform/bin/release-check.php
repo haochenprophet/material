@@ -111,6 +111,7 @@ $checks = [
     'presence' => PLATFORM_PATH . '/tests/presence.php',
     'comment_system' => PLATFORM_PATH . '/tests/comment-system.php',
     'file_management' => PLATFORM_PATH . '/tests/file-management.php',
+    'task_management' => PLATFORM_PATH . '/tests/task-management.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

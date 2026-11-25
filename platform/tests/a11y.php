@@ -127,6 +127,9 @@ check('评论多媒体入口', str_contains($comments, '文字、图片、视频
 $files = render('/files');
 check('文件管理页 h1', substr_count($files, '<h1') === 1);
 check('文件管理登录提示', str_contains($files, '文件管理') && str_contains($files, '请先登录'));
+$tasks = render('/tasks');
+check('任务中心页 h1', substr_count($tasks, '<h1') === 1);
+check('任务计划能力', str_contains($tasks, '任务计划中心') && str_contains($tasks, '优先级'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;
