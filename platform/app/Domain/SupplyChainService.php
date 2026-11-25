@@ -106,6 +106,13 @@ final class SupplyChainService
         return $this->repo->autoAllocate($projectId);
     }
 
+    public function contract(int $projectId, string $contractNo, string $supplier, float $amount, ?string $start = null, ?string $end = null, ?string $terms = null): int
+    {
+        if (trim($contractNo) === '' || trim($supplier) === '') { throw new InvalidArgumentException('合同号/供应商不能为空'); }
+        if ($amount < 0) { throw new InvalidArgumentException('合同金额不能为负'); }
+        return $this->repo->saveContract($projectId, trim($contractNo), trim($supplier), $amount, $start, $end, $terms);
+    }
+
     /** @return array<string,mixed> */
     public function projectDashboard(int $projectId): array
     {

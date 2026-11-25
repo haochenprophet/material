@@ -12,6 +12,7 @@ $alternatives = [];
 $shortages = [];
 $forecasts = [];
 $allocations = [];
+$contracts = [];
 if (Database::configured()) {
     try {
         $repo = new PdoSupplyChainRepository(Database::pdo());
@@ -26,6 +27,7 @@ if (Database::configured()) {
             $shortages = $repo->shortages($id);
             $forecasts = $repo->forecasts($id);
             $allocations = $repo->allocations($id);
+            $contracts = $repo->contracts($id);
         }
     } catch (Throwable) {
         $project = null;
@@ -99,6 +101,27 @@ if ($matches === []) {
         $mRows[] = [CuiHtml::e((string) $m['material_part']), CuiHtml::e((string) $m['material_name']), number_format((float) $m['demand_qty']), number_format((float) $m['available']), number_format((float) $m['gap']), CuiBadge::render($label, $kind)];
     }
     echo CuiTable::render(['物料号', '名称', '需求', '可用', '缺口', '状态'], $mRows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>项目合同</h3><span>' . count($contracts) . ' 份</span></div>';
+if (Auth::check()) {
+    echo '<form method="post" action="' . Cui::url('/projects/' . $id . '/contract') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><span>合同号</span><input class="input" name="contract_no" required></div>';
+    echo '<div class="filter-group"><span>供应商</span><input class="input" name="supplier_name" required></div>';
+    echo '<div class="filter-group"><span>金额</span><input class="input" name="amount" type="number" min="0" step="0.01" value="0"></div>';
+    echo '<div class="filter-group"><span>开始</span><input class="input" name="start_date" type="date"></div>';
+    echo '<div class="filter-group"><span>结束</span><input class="input" name="end_date" type="date"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存合同', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+}
+if ($contracts === []) {
+    echo '<p class="hint">暂无合同。</p>';
+} else {
+    $cRows = [];
+    foreach ($contracts as $c) {
+        $cRows[] = [CuiHtml::e((string) $c['contract_no']), CuiHtml::e((string) $c['supplier_name']), '¥' . number_format((float) $c['amount'], 2), CuiHtml::e((string) ($c['start_date'] ?? '—')), CuiBadge::render((string) $c['status'], $c['status'] === 'active' ? 'ok' : 'warn')];
+    }
+    echo CuiTable::render(['合同号', '供应商', '金额', '开始', '状态'], $cRows);
 }
 echo '</section>';
 

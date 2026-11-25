@@ -47,4 +47,8 @@ if ($repo->forecasts($projectId) === []) {
     $service->forecast($projectId, 'STM32F103C8T6', '2026-12', 80, 65);
     echo "seeded forecasts\n";
 }
+if ($repo->contracts($projectId) === []) {
+    $service->contract($projectId, 'C-2026-001', '华强北工控优选', 12000, '2026-12-01', '2027-12-31', '年度框架');
+    echo "seeded contract\n";
+}
 echo 'projects: ' . count($repo->projects()) . PHP_EOL;

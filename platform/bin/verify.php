@@ -102,6 +102,7 @@ $required = [
     'database/019_shortage.sql',
     'database/020_forecast.sql',
     'database/021_allocation.sql',
+    'database/022_contract.sql',
     'app/Repository/PdoSupplyChainRepository.php',
     'app/Domain/SupplyChainService.php',
     'bin/dev-db.php',

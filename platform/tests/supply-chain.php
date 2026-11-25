@@ -29,6 +29,7 @@ $pdo->exec('CREATE TABLE sc_alternative (id INTEGER PRIMARY KEY AUTOINCREMENT, p
 $pdo->exec('CREATE TABLE sc_shortage (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, demand_id INTEGER NOT NULL, material_part TEXT NOT NULL, gap_qty REAL DEFAULT 0, status TEXT DEFAULT \'open\', source TEXT DEFAULT \'mrp\', created_at TEXT, updated_at TEXT, UNIQUE(project_id, demand_id))');
 $pdo->exec('CREATE TABLE sc_forecast (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, material_part TEXT NOT NULL, period TEXT NOT NULL, quantity REAL NOT NULL, confidence REAL DEFAULT 60, source TEXT DEFAULT \'manual\', status TEXT DEFAULT \'draft\', notes TEXT, created_at TEXT, updated_at TEXT, UNIQUE(project_id, material_part, period))');
 $pdo->exec('CREATE TABLE sc_allocation (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, demand_id INTEGER NOT NULL, lot_id INTEGER NOT NULL, quantity REAL NOT NULL, status TEXT DEFAULT \'reserved\', idempotency_key TEXT UNIQUE NOT NULL, created_at TEXT, updated_at TEXT)');
+$pdo->exec('CREATE TABLE sc_contract (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, contract_no TEXT UNIQUE NOT NULL, supplier_name TEXT NOT NULL, amount REAL DEFAULT 0, currency TEXT DEFAULT \'CNY\', status TEXT DEFAULT \'draft\', start_date TEXT, end_date TEXT, terms TEXT, created_at TEXT, updated_at TEXT)');
 
 $repo = new PdoSupplyChainRepository($pdo);
 $service = new SupplyChainService($repo);
@@ -127,6 +128,13 @@ sc_check('分配释放可用量', abs(((float) $extra['quantity'] - (float) $ext
 $before = count($repo->allocations($projectId));
 $service->autoAllocate($projectId);
 sc_check('分配幂等', count($repo->allocations($projectId)) === $before);
+
+$contractId = $service->contract($projectId, 'C-2026-001', '华强北供应商', 1000, '2026-12-01', '2027-12-31', '年度框架');
+$contracts = $repo->contracts($projectId);
+sc_check('合同创建', $contractId > 0 && count($contracts) === 1);
+$sameContract = $service->contract($projectId, 'C-2026-001', '华强北供应商', 1200);
+$contracts = $repo->contracts($projectId);
+sc_check('合同幂等更新', $sameContract === $contractId && count($contracts) === 1 && abs((float) $contracts[0]['amount'] - 1200.0) < 0.001);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

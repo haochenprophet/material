@@ -412,6 +412,31 @@ final class PdoSupplyChainRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    public function saveContract(int $projectId, string $contractNo, string $supplier, float $amount, ?string $start = null, ?string $end = null, ?string $terms = null): int
+    {
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_contract WHERE contract_no=?');
+        $stmt->execute([$contractNo]);
+        $existing = $stmt->fetchColumn();
+        if ($existing !== false) {
+            $stmt = $this->pdo->prepare('UPDATE sc_contract SET supplier_name=?, amount=?, start_date=?, end_date=?, terms=? WHERE id=?');
+            $stmt->execute([$supplier, $amount, $start, $end, $terms, (int) $existing]);
+            return (int) $existing;
+        }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_contract (project_id,contract_no,supplier_name,amount,start_date,end_date,terms,status) VALUES (?,?,?,?,?,?,?,\'draft\')');
+        $stmt->execute([$projectId, $contractNo, $supplier, $amount, $start, $end, $terms]);
+        $id = (int) $this->pdo->lastInsertId();
+        $this->addEvent($projectId, 'contract', '合同 ' . $contractNo . ' / ' . $supplier, 'buyer', 'done', 'sc_contract', (string) $id);
+        return $id;
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function contracts(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_contract WHERE project_id=? ORDER BY id DESC');
+        $stmt->execute([$projectId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
     /** @return array<int, array<string,mixed>> */
     public function timeline(int $projectId): array
     {
