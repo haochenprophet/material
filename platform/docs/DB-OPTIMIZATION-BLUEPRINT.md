@@ -91,7 +91,7 @@ MySQL InnoDB Cluster / MGR（1 主 2 副本 × 分片组）
 | DBO-OBS | 监控/容量/压测 | 4,000 |
 | DBO-OPS | 迁移/回滚/演练 | 4,000 |
 
-队列文件：`docs/DB-OPTIMIZATION-TASK-QUEUE-50000.md`
+V2 全面知识队列：`docs/DB-OPTIMIZATION-KNOWLEDGE-QUEUE-50000.md`（18 域 / 5 执行方式 / 50,000 条）\n\nV1 审计队列与执行报告保留：`docs/DB-OPTIMIZATION-TASK-QUEUE-50000.md`、`docs/DB-OPTIMIZATION-EXECUTION-REPORT.md`
 
 ## 5. 第一批执行（已落地/本次）
 

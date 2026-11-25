@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 — 2026-11-25
+
+### Comprehensive DB Optimization Knowledge Queue V2
+- 新增 18 个数据库知识域、5 种执行方式的 50,000 条任务队列。
+- 队列：`DB-OPTIMIZATION-KNOWLEDGE-QUEUE-50000.md`；矩阵：`DB-OPTIMIZATION-KNOWLEDGE-MATRIX.md`。
+- 分布：AUDIT 23,325 / CONTROLLED 10,934 / INFRA 11,159 / APP_CODE 2,916 / INDEX_DDL 1,666。
+- 全部 PENDING，未冒充执行；V1 队列与执行报告保留。
+
 ## 1.4.0 — 2026-11-25
 
 ### 50,000 DB Optimization Queue Execution
