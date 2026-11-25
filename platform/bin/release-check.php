@@ -128,6 +128,7 @@ $checks = [
     'ops_assistant' => PLATFORM_PATH . '/tests/ops-assistant.php',
     'support_assistant' => PLATFORM_PATH . '/tests/support-assistant.php',
     'smart_selection' => PLATFORM_PATH . '/tests/smart-selection.php',
+    'supplier_risk' => PLATFORM_PATH . '/tests/supplier-risk.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

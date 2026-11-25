@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.80.0 — 2026-11-26
+
+### Supplier Risk
+- SupplierRiskEngine：五维评分/HHI/处置；14 PASS。
+- AUT-280 DONE；backlog 344/2100。
+
 ## 1.79.0 — 2026-11-26
 
 ### Smart Selection
