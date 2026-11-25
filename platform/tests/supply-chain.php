@@ -1,0 +1,76 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+$pass = 0; $fail = 0;
+function sc_check(string $label, bool $ok, string $detail = ''): void
+{
+    global $pass, $fail;
+    if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; }
+    else { $fail++; echo '  FAIL  ' . $label . ($detail !== '' ? ' (' . $detail . ')' : '') . PHP_EOL; }
+}
+
+echo '格物致知 supply chain core tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+
+$pdo = new PDO('sqlite::memory:');
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pdo->exec('CREATE TABLE sc_project (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, name TEXT NOT NULL, project_type TEXT NOT NULL, stage TEXT NOT NULL, status TEXT NOT NULL, owner TEXT NOT NULL, customer TEXT, target_cost REAL DEFAULT 0, start_date TEXT, target_date TEXT, metadata TEXT, created_at TEXT, updated_at TEXT)');
+$pdo->exec('CREATE TABLE sc_project_event (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, event_type TEXT NOT NULL, title TEXT NOT NULL, event_at TEXT DEFAULT CURRENT_TIMESTAMP, actor TEXT, status TEXT DEFAULT \'done\', ref_type TEXT, ref_id TEXT, payload TEXT, created_at TEXT)');
+$pdo->exec('CREATE TABLE sc_demand (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, material_part TEXT NOT NULL, material_name TEXT, quantity REAL NOT NULL, need_date TEXT, source TEXT DEFAULT \'project\', status TEXT DEFAULT \'open\', note TEXT, created_at TEXT, updated_at TEXT)');
+$pdo->exec('CREATE TABLE sc_inventory_lot (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER, material_part TEXT NOT NULL, material_name TEXT, warehouse TEXT NOT NULL, lot_no TEXT NOT NULL, quantity REAL DEFAULT 0, reserved REAL DEFAULT 0, unit_cost REAL DEFAULT 0, status TEXT DEFAULT \'available\', created_at TEXT, updated_at TEXT, UNIQUE(material_part, warehouse, lot_no))');
+$pdo->exec('CREATE TABLE sc_inventory_txn (id INTEGER PRIMARY KEY AUTOINCREMENT, lot_id INTEGER NOT NULL, project_id INTEGER, txn_type TEXT NOT NULL, quantity REAL NOT NULL, ref_type TEXT, ref_id TEXT, idempotency_key TEXT UNIQUE NOT NULL, note TEXT, created_at TEXT)');
+$pdo->exec('CREATE TABLE sc_inspection (id INTEGER PRIMARY KEY AUTOINCREMENT, lot_id INTEGER NOT NULL, project_id INTEGER, inspection_type TEXT NOT NULL, quantity REAL NOT NULL, result TEXT NOT NULL, inspector TEXT, defect_code TEXT, notes TEXT, created_at TEXT)');
+$pdo->exec('CREATE TABLE sc_production_order (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, code TEXT UNIQUE NOT NULL, material_part TEXT NOT NULL, quantity REAL NOT NULL, status TEXT DEFAULT \'released\', planned_start TEXT, planned_end TEXT, created_at TEXT, updated_at TEXT)');
+$pdo->exec('CREATE TABLE sc_material_issue (id INTEGER PRIMARY KEY AUTOINCREMENT, production_order_id INTEGER NOT NULL, lot_id INTEGER NOT NULL, issue_type TEXT NOT NULL, quantity REAL NOT NULL, idempotency_key TEXT UNIQUE NOT NULL, operator TEXT, created_at TEXT)');
+
+$repo = new PdoSupplyChainRepository($pdo);
+$service = new SupplyChainService($repo);
+$projectId = $service->openProject('NPI-2026-001', '智能网关 NPI', 'npi', 'pm01', 'DemoCustomer');
+sc_check('创建项目', $projectId > 0);
+sc_check('项目时间线', count($repo->timeline($projectId)) === 1);
+
+$service->addDemand($projectId, 'TE-170364-1', '4Pin 连接器', 100, '2026-12-10');
+$lotId = $service->receiveAndInspect($projectId, 'TE-170364-1', '4Pin 连接器', 'WH-A', 'LOT-001', 100, 2.5, 'RCV-001', 'pass', 'IQC-01');
+$s = $repo->projectSummary($projectId);
+sc_check('需求数量', $s['demand_qty'] === 100.0);
+sc_check('收货库存', $s['stock_qty'] === 100.0);
+sc_check('库存金额', abs($s['stock_value'] - 250.0) < 0.001);
+sc_check('IQC 记录', count($repo->timeline($projectId)) >= 4);
+
+$service->reserve($lotId, 30, 'RSV-001', $projectId);
+$lot = $repo->findLot($lotId);
+sc_check('预留数量', abs((float) $lot['reserved'] - 30.0) < 0.001);
+sc_check('可用数量', abs(((float) $lot['quantity'] - (float) $lot['reserved']) - 70.0) < 0.001);
+
+$poId = $service->createProduction($projectId, 'WO-001', 'TE-170364-1', 20);
+$issueId = $service->issue($poId, $lotId, 20, 'ISS-001', 'operator');
+$lot = $repo->findLot($lotId);
+sc_check('领料扣减', abs((float) $lot['quantity'] - 80.0) < 0.001);
+sc_check('领料释放预留', abs((float) $lot['reserved'] - 10.0) < 0.001);
+sc_check('生产领料记录', $issueId > 0);
+
+$service->returnMaterial($issueId, 5, 'RET-001', 'operator');
+$lot = $repo->findLot($lotId);
+sc_check('退料回库', abs((float) $lot['quantity'] - 85.0) < 0.001);
+$overReturn = false;
+try { $service->returnMaterial($issueId, 100, 'RET-OVER', 'operator'); } catch (RuntimeException) { $overReturn = true; }
+sc_check('退料超限拒绝', $overReturn);
+
+$thrown = false;
+try { $service->receiveAndInspect($projectId, 'TE-170364-1', '4Pin 连接器', 'WH-A', 'LOT-001', 1, 2.5, 'RCV-001'); } catch (RuntimeException) { $thrown = true; }
+sc_check('收货幂等拒绝', $thrown);
+
+$ins = $repo->inspect($lotId, $projectId, 'FQC', 5, 'fail', 'QC-02', 'SOLDER', '虚焊');
+sc_check('不良检验', $ins > 0);
+$lot = $repo->findLot($lotId);
+sc_check('FQC 不良隔离', (string) $lot['status'] === 'blocked');
+$blockedReserve = false;
+try { $service->reserve($lotId, 1, 'RSV-BLOCKED'); } catch (RuntimeException) { $blockedReserve = true; }
+sc_check('隔离批次不可预留', $blockedReserve);
+$s = $repo->projectSummary($projectId);
+sc_check('不良计数', $s['failed_inspections'] === 1);
+sc_check('需求/库存守恒', $s['stock_qty'] === 85.0 && $s['stock_value'] === 212.5);
+
+echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
+exit($fail === 0 ? 0 : 1);

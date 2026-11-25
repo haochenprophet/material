@@ -735,7 +735,7 @@ mark{background:#fef08a;color:inherit;padding:0 1px;border-radius:2px}
 .service-panel{background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:17px 19px;margin:0 0 14px}
 .service-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .service-step{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:12px;background:#f5f5f7}
-.service-step span{font-size:10px;font-weight:800;color:#0066cc;letter-spacing:.08em}
+.service-step.sc-current{background:#e8f2ff}.service-step span{font-size:10px;font-weight:800;color:#0066cc;letter-spacing:.08em}
 .service-step b{font-size:12.5px}
 .service-step small{color:var(--muted);font-size:10.5px}
 .service-faq{border-top:1px solid #e5e5ea;padding:10px 0}

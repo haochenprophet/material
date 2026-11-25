@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.86.0 — 2026-11-25
+
+### Supply Chain Platform Foundation
+- 10,000 功能目录 + 20,000 开发任务队列。
+- 016 供应链核心 8 表迁移；PdoSupplyChainRepository/SupplyChainService。
+- `/projects` 项目中心、`/supply-chain` 供应链控制台。
+- 供应链测试 19 PASS（幂等/退料上限/不良隔离/金额守恒）。
+- DEV 队列 1/20000 DONE，P0 启动。
+
+## 0.86.0 — 2026-11-25
+
+### Supply Chain Platform Foundation
+- 新增 10,000 功能目录与 20,000 代码开发任务队列。
+- 新增供应链核心迁移 016（项目/时间线/需求/批次/流水/IQC/生产/领料）。
+- 新增 PdoSupplyChainRepository、SupplyChainService、SQLite 16 PASS。
+- 新增 `/projects` 项目中心、`/supply-chain` 供应链控制台；顶部/侧栏入口。
+- DEV 队列 1/20000 DONE；P0 地基开始。
+
 ## 0.85.0 — 2026-11-25
 
 ### Role Menus in Header

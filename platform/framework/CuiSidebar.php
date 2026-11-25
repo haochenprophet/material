@@ -16,6 +16,8 @@ final class CuiSidebar
             ['label' => '物料商城', 'href' => '/shops', 'icon' => 'box', 'key' => 'shops'],
             ['label' => '旧库料号', 'href' => '/category/resistor/parts', 'icon' => 'file', 'key' => 'legacy'],
             ['label' => 'BOM 配单', 'href' => '/bom', 'icon' => 'upload', 'key' => 'bom'],
+            ['label' => '项目中心', 'href' => '/projects', 'icon' => 'file', 'key' => 'projects'],
+            ['label' => '供应链', 'href' => '/supply-chain', 'icon' => 'box', 'key' => 'supply'],
             ['label' => 'API / 技术资源', 'href' => '/developers', 'icon' => 'scan', 'key' => 'developers'],
             ['label' => 'UI 组件库', 'href' => '/ui', 'icon' => 'card', 'key' => 'ui'],
         ];
@@ -76,7 +78,7 @@ final class CuiSidebar
             ];
             $backend = [
                 ['label' => '我的订单', 'href' => '/orders/SO-20261124-0081', 'icon' => 'list', 'key' => 'orders'],
-                ['label' => '项目 / BOM', 'href' => '/bom', 'icon' => 'file', 'key' => 'projects'],
+                ['label' => '项目 / BOM', 'href' => '/bom', 'icon' => 'file', 'key' => 'projects-bom'],
                 ['label' => '数据 / 追溯', 'href' => '/trace', 'icon' => 'scan', 'key' => 'trace'],
             ];
         }

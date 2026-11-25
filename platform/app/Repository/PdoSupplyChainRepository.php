@@ -1,0 +1,228 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Supply-chain core repository: project/NPI timeline, demand, lots, txns, IQC, production issue.
+ * PDO-only and SQLite/MySQL compatible for the first vertical slice.
+ */
+final class PdoSupplyChainRepository
+{
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    /** @param array<string,mixed> $data */
+    public function createProject(array $data): int
+    {
+        $stmt = $this->pdo->prepare('INSERT INTO sc_project (code,name,project_type,stage,status,owner,customer,target_cost,start_date,target_date) VALUES (?,?,?,?,?,?,?,?,?,?)');
+        $stmt->execute([
+            (string) $data['code'], (string) $data['name'], (string) ($data['project_type'] ?? 'npi'),
+            (string) ($data['stage'] ?? 'concept'), (string) ($data['status'] ?? 'active'),
+            (string) ($data['owner'] ?? 'system'), (string) ($data['customer'] ?? ''),
+            (float) ($data['target_cost'] ?? 0), $data['start_date'] ?? null, $data['target_date'] ?? null,
+        ]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function addEvent(int $projectId, string $type, string $title, ?string $actor = null, string $status = 'done', ?string $refType = null, ?string $refId = null): int
+    {
+        $stmt = $this->pdo->prepare('INSERT INTO sc_project_event (project_id,event_type,title,actor,status,ref_type,ref_id) VALUES (?,?,?,?,?,?,?)');
+        $stmt->execute([$projectId, $type, $title, $actor, $status, $refType, $refId]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function addDemand(int $projectId, string $part, string $name, float $qty, ?string $needDate = null, string $source = 'project'): int
+    {
+        $stmt = $this->pdo->prepare('INSERT INTO sc_demand (project_id,material_part,material_name,quantity,need_date,source,status) VALUES (?,?,?,?,?,?,\'open\')');
+        $stmt->execute([$projectId, $part, $name, $qty, $needDate, $source]);
+        $id = (int) $this->pdo->lastInsertId();
+        $this->addEvent($projectId, 'demand', '新增需求 ' . $part, 'buyer', 'done', 'sc_demand', (string) $id);
+        return $id;
+    }
+
+    /** @return array<string,mixed>|null */
+    public function findLot(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_inventory_lot WHERE id=?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        return is_array($row) ? $row : null;
+    }
+
+    /** @return array<string,mixed>|null */
+    public function findLotByKey(string $part, string $warehouse, string $lotNo): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_inventory_lot WHERE material_part=? AND warehouse=? AND lot_no=?');
+        $stmt->execute([$part, $warehouse, $lotNo]);
+        $row = $stmt->fetch();
+        return is_array($row) ? $row : null;
+    }
+
+    public function txnExists(string $key): bool
+    {
+        $stmt = $this->pdo->prepare('SELECT 1 FROM sc_inventory_txn WHERE idempotency_key=?');
+        $stmt->execute([$key]);
+        return (bool) $stmt->fetchColumn();
+    }
+
+    public function receive(int $projectId, string $part, string $name, string $warehouse, string $lotNo, float $qty, float $unitCost, string $idem, ?string $ref = null): int
+    {
+        if ($qty <= 0) { throw new InvalidArgumentException('收货数量必须大于 0'); }
+        $this->pdo->beginTransaction();
+        try {
+            if ($this->txnExists($idem)) {
+                throw new RuntimeException('重复的收货事务：' . $idem);
+            }
+            $lot = $this->findLotByKey($part, $warehouse, $lotNo);
+            if ($lot === null) {
+                $stmt = $this->pdo->prepare('INSERT INTO sc_inventory_lot (project_id,material_part,material_name,warehouse,lot_no,quantity,reserved,unit_cost,status) VALUES (?,?,?,?,?,?,0,?,\'available\')');
+                $stmt->execute([$projectId, $part, $name, $warehouse, $lotNo, $qty, $unitCost]);
+                $lotId = (int) $this->pdo->lastInsertId();
+            } else {
+                $lotId = (int) $lot['id'];
+                $oldQty = (float) $lot['quantity'];
+                $oldCost = (float) $lot['unit_cost'];
+                $newCost = $oldQty + $qty > 0 ? (($oldQty * $oldCost) + ($qty * $unitCost)) / ($oldQty + $qty) : $unitCost;
+                $stmt = $this->pdo->prepare('UPDATE sc_inventory_lot SET quantity=quantity+?, unit_cost=? WHERE id=?');
+                $stmt->execute([$qty, $newCost, $lotId]);
+            }
+            $stmt = $this->pdo->prepare('INSERT INTO sc_inventory_txn (lot_id,project_id,txn_type,quantity,ref_type,ref_id,idempotency_key,note) VALUES (?,?,\'receive\',?,?,?,?,?)');
+            $stmt->execute([$lotId, $projectId, $qty, 'receipt', $ref, $idem, '收货入库']);
+            $this->addEvent($projectId, 'inventory_receive', '收货 ' . $part . ' × ' . $qty, 'warehouse', 'done', 'sc_inventory_lot', (string) $lotId);
+            $this->pdo->commit();
+            return $lotId;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+    }
+
+    public function reserve(int $lotId, float $qty, string $idem, ?int $projectId = null): void
+    {
+        if ($qty <= 0) { throw new InvalidArgumentException('预留数量必须大于 0'); }
+        if ($this->txnExists($idem)) { throw new RuntimeException('重复的预留事务：' . $idem); }
+        $this->pdo->beginTransaction();
+        try {
+            $lot = $this->findLot($lotId);
+            if ($lot === null || (string) $lot['status'] !== 'available') { throw new RuntimeException('库存批次不可用'); }
+            if (((float) $lot['quantity'] - (float) $lot['reserved']) < $qty) { throw new RuntimeException('库存不足，无法预留'); }
+            $stmt = $this->pdo->prepare('UPDATE sc_inventory_lot SET reserved=reserved+? WHERE id=?');
+            $stmt->execute([$qty, $lotId]);
+            if ($stmt->rowCount() !== 1) { throw new RuntimeException('库存更新失败，无法预留'); }
+            $stmt = $this->pdo->prepare('INSERT INTO sc_inventory_txn (lot_id,project_id,txn_type,quantity,ref_type,idempotency_key,note) VALUES (?,?,\'reserve\',?,?,?,?)');
+            $stmt->execute([$lotId, $projectId, $qty, 'reservation', $idem, '预留库存']);
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+    }
+
+    public function issueToProduction(int $productionOrderId, int $lotId, float $qty, string $idem, ?string $operator = null): int
+    {
+        if ($qty <= 0) { throw new InvalidArgumentException('领料数量必须大于 0'); }
+        if ($this->txnExists($idem)) { throw new RuntimeException('重复的领料事务：' . $idem); }
+        $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare('UPDATE sc_inventory_lot SET quantity=quantity-?, reserved=reserved-? WHERE id=? AND quantity>=? AND reserved>=?');
+            $stmt->execute([$qty, $qty, $lotId, $qty, $qty]);
+            if ($stmt->rowCount() !== 1) { throw new RuntimeException('预留库存不足，无法领料'); }
+            $stmt = $this->pdo->prepare('INSERT INTO sc_material_issue (production_order_id,lot_id,issue_type,quantity,idempotency_key,operator) VALUES (?,?,\'issue\',?,?,?)');
+            $stmt->execute([$productionOrderId, $lotId, $qty, $idem, $operator]);
+            $issueId = (int) $this->pdo->lastInsertId();
+            $stmt = $this->pdo->prepare('INSERT INTO sc_inventory_txn (lot_id,project_id,txn_type,quantity,ref_type,ref_id,idempotency_key,note) VALUES (?,?,\'issue\',?,?,?,?,?)');
+            $projectId = (int) ($this->pdo->query('SELECT project_id FROM sc_production_order WHERE id=' . (int) $productionOrderId)->fetchColumn() ?: 0);
+            $stmt->execute([$lotId, $projectId ?: null, $qty, 'production', (string) $productionOrderId, 'txn-' . $idem, '生产领料']);
+            $this->pdo->commit();
+            return $issueId;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+    }
+
+    public function returnFromProduction(int $issueId, float $qty, string $idem, ?string $operator = null): void
+    {
+        if ($qty <= 0) { throw new InvalidArgumentException('退料数量必须大于 0'); }
+        $this->pdo->beginTransaction();
+        try {
+            if ($this->txnExists($idem)) { throw new RuntimeException('重复的退料事务：' . $idem); }
+            $stmt = $this->pdo->prepare('SELECT production_order_id,lot_id FROM sc_material_issue WHERE id=?');
+            $stmt->execute([$issueId]);
+            $issue = $stmt->fetch();
+            if (!is_array($issue)) { throw new RuntimeException('领料记录不存在'); }
+            $poId = (int) $issue['production_order_id'];
+            $lotId = (int) $issue['lot_id'];
+            $stmt = $this->pdo->prepare("SELECT COALESCE(SUM(CASE WHEN issue_type='issue' THEN quantity ELSE -quantity END),0) FROM sc_material_issue WHERE production_order_id=? AND lot_id=?");
+            $stmt->execute([$poId, $lotId]);
+            $netIssued = (float) $stmt->fetchColumn();
+            if ($qty > $netIssued) { throw new RuntimeException('退料数量超过净领料数量'); }
+            $stmt = $this->pdo->prepare('UPDATE sc_inventory_lot SET quantity=quantity+? WHERE id=?');
+            $stmt->execute([$qty, $lotId]);
+            $stmt = $this->pdo->prepare('INSERT INTO sc_material_issue (production_order_id,lot_id,issue_type,quantity,idempotency_key,operator) VALUES (?,?,\'return\',?,?,?)');
+            $stmt->execute([$poId, $lotId, $qty, $idem, $operator]);
+            $stmt = $this->pdo->prepare('INSERT INTO sc_inventory_txn (lot_id,txn_type,quantity,ref_type,ref_id,idempotency_key,note) VALUES (?,\'return\',?,?,?,?,?)');
+            $stmt->execute([$lotId, $qty, 'production', (string) $poId, 'txn-' . $idem, '生产退料']);
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+    }
+
+    public function createProductionOrder(int $projectId, string $code, string $part, float $qty, ?string $start = null, ?string $end = null): int
+    {
+        $stmt = $this->pdo->prepare('INSERT INTO sc_production_order (project_id,code,material_part,quantity,status,planned_start,planned_end) VALUES (?,?,?,?,\'released\',?,?)');
+        $stmt->execute([$projectId, $code, $part, $qty, $start, $end]);
+        $id = (int) $this->pdo->lastInsertId();
+        $this->addEvent($projectId, 'production', '生产订单 ' . $code, 'planner', 'done', 'sc_production_order', (string) $id);
+        return $id;
+    }
+
+    public function inspect(int $lotId, int $projectId, string $type, float $qty, string $result, string $inspector, ?string $defect = null, ?string $notes = null): int
+    {
+        $stmt = $this->pdo->prepare('INSERT INTO sc_inspection (lot_id,project_id,inspection_type,quantity,result,inspector,defect_code,notes) VALUES (?,?,?,?,?,?,?,?)');
+        $stmt->execute([$lotId, $projectId, $type, $qty, $result, $inspector, $defect, $notes]);
+        $id = (int) $this->pdo->lastInsertId();
+        $lotStatus = $result === 'pass' ? 'available' : ($result === 'concession' ? 'quarantine' : 'blocked');
+        $stmt = $this->pdo->prepare('UPDATE sc_inventory_lot SET status=? WHERE id=?');
+        $stmt->execute([$lotStatus, $lotId]);
+        $this->addEvent($projectId, 'inspection', $type . ' ' . $result, $inspector, 'done', 'sc_inspection', (string) $id);
+        return $id;
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function projects(): array
+    {
+        return $this->pdo->query('SELECT * FROM sc_project ORDER BY id DESC')->fetchAll() ?: [];
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function timeline(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_project_event WHERE project_id=? ORDER BY event_at ASC, id ASC');
+        $stmt->execute([$projectId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
+    /** @return array<string,float|int> */
+    public function projectSummary(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT COUNT(*) demand_count, COALESCE(SUM(quantity),0) demand_qty FROM sc_demand WHERE project_id=?');
+        $stmt->execute([$projectId]);
+        $demand = $stmt->fetch() ?: ['demand_count' => 0, 'demand_qty' => 0];
+        $stmt = $this->pdo->prepare('SELECT COALESCE(SUM(quantity),0) stock_qty, COALESCE(SUM(reserved),0) reserved_qty, COALESCE(SUM(quantity*unit_cost),0) stock_value FROM sc_inventory_lot WHERE project_id=?');
+        $stmt->execute([$projectId]);
+        $stock = $stmt->fetch() ?: ['stock_qty' => 0, 'reserved_qty' => 0, 'stock_value' => 0];
+        $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM sc_inspection WHERE project_id=? AND result=\'fail\'');
+        $stmt->execute([$projectId]);
+        return [
+            'demand_count' => (int) $demand['demand_count'],
+            'demand_qty' => (float) $demand['demand_qty'],
+            'stock_qty' => (float) $stock['stock_qty'],
+            'reserved_qty' => (float) $stock['reserved_qty'],
+            'stock_value' => (float) $stock['stock_value'],
+            'failed_inspections' => (int) $stmt->fetchColumn(),
+        ];
+    }
+}
