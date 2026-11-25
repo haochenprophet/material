@@ -4,11 +4,15 @@ declare(strict_types=1);
 $id = (int) ($id ?? 0);
 $enterprise = null;
 $metrics = [];
+$contactUserId = null;
 if (Database::configured()) {
     try {
         $repo = new PdoEnterpriseRepository(Database::pdo());
         $enterprise = $repo->findPublic($id);
-        if ($enterprise !== null) { $metrics = $repo->metrics($id, 30); }
+        if ($enterprise !== null) {
+            $metrics = $repo->metrics($id, 30);
+            $contactUserId = $repo->contactUserId($id);
+        }
     } catch (Throwable) {
         $enterprise = null;
     }
@@ -18,11 +22,14 @@ if ($enterprise === null) {
     return;
 }
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '企业名录', 'href' => '/enterprises'], ['label' => $enterprise['name']]]);
+$contactRole = (string) ($enterprise['enterprise_type'] ?? 'both');
+$contactLabel = $contactRole === 'buyer' ? '联系买家' : ($contactRole === 'seller' ? '联系卖家' : '联系企业');
+$contactHref = $contactUserId !== null ? '/messages?to=' . $contactUserId . '&role=' . $contactRole : '/messages?contact=' . $contactRole;
 echo CuiPageHeader::render([
     'title' => (string) $enterprise['name'],
     'subtitle' => (string) $enterprise['code'] . ' · ' . strtoupper((string) $enterprise['enterprise_type']) . ' · ' . (string) ($enterprise['industry'] ?? ''),
     'meta' => CuiBadge::render((string) $enterprise['status'], 'ok'),
-    'actions' => [CuiButton::render(['label' => '返回名录', 'href' => '/enterprises'])],
+    'actions' => [CuiButton::render(['label' => $contactLabel, 'icon' => 'chat', 'href' => $contactHref, 'variant' => 'primary']), CuiButton::render(['label' => '返回名录', 'href' => '/enterprises'])],
 ]);
 echo '<div class="kpis"><div class="kpi"><b>' . CuiHtml::e((string) $enterprise['scale']) . '</b><span>企业规模</span><em>' . (int) $enterprise['employee_count'] . ' 人</em></div><div class="kpi"><b>' . CuiHtml::e((string) $enterprise['credit_level']) . '</b><span>信用等级</span><em>平台评级</em></div><div class="kpi"><b>' . CuiHtml::e((string) ($enterprise['region'] ?? '—')) . '</b><span>地区</span><em>公开</em></div><div class="kpi"><b>' . count($metrics) . '</b><span>指标快照</span><em>近30天</em></div></div>';
 echo '<section class="service-panel"><div class="section-head"><h3>企业简介</h3><span>公开资料</span></div><p>' . CuiHtml::e((string) ($enterprise['public_summary'] ?? '暂无简介')) . '</p></section>';

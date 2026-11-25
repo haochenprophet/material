@@ -20,7 +20,7 @@ echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '�
 echo CuiPageHeader::render([
     'title' => '供应商准入与绩效',
     'subtitle' => '供应商档案、资质、交期、账期与绩效，一条链路支撑采购和项目。',
-    'actions' => [CuiButton::render(['label' => '商家中心', 'icon' => 'store', 'href' => '/merchant'])],
+    'actions' => [CuiButton::render(['label' => '联系供应商', 'icon' => 'chat', 'href' => '/messages?contact=supplier', 'variant' => 'primary']), CuiButton::render(['label' => '商家中心', 'icon' => 'store', 'href' => '/merchant'])],
 ]);
 if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }

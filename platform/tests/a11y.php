@@ -108,6 +108,10 @@ check('企业物料流程', str_contains($em, '物料申请') && str_contains($e
 $msg = render('/messages');
 check('消息中心单一 h1', substr_count($msg, '<h1') === 1);
 check('消息中心登录提示', str_contains($msg, '消息中心'));
+$accountPage = render('/account');
+check('买家中心联系卖家', str_contains($accountPage, '联系卖家') && str_contains($accountPage, '消息中心'));
+$enterprisePage = render('/enterprise');
+check('企业采购联系供应商', str_contains($enterprisePage, '联系供应商'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

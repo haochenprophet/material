@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 $conversations = []; $messages = []; $selected = (int) ($_GET['c'] ?? 0); $uid = 0; $notice = Cui::flash('msg_notice'); $error = Cui::flash('msg_error');
+$to = (int) ($_GET['to'] ?? 0);
+$role = (string) ($_GET['role'] ?? $_GET['contact'] ?? '');
+$roleLabels = ['buyer' => '买家', 'seller' => '卖家', 'supplier' => '供应商', 'both' => '企业'];
+$contactLabel = $roleLabels[$role] ?? '';
 if (Auth::check()) { $uid = (int) (Auth::user()['id'] ?? 0); }
 if (Database::configured() && $uid > 0) {
     try {
@@ -17,6 +21,17 @@ echo CuiPageHeader::render(['title'=>'消息中心','subtitle'=>'一对一、买
 if ($notice !== null) { echo '<div class="alert alert-ok">'.CuiHtml::e($notice).'</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error">'.CuiHtml::e($error).'</div>'; }
 if (!Auth::check()) { echo '<section class="service-panel"><p class="hint">请先登录后使用消息中心。<a href="'.Cui::url('/login?next=/messages').'">去登录</a></p></section>'; return; }
+if ($contactLabel !== '' && $selected === 0) {
+    echo '<section class="service-panel"><div class="section-head"><h3>联系'.$contactLabel.'</h3><span>站内私信</span></div>';
+    if ($to > 0) {
+        echo '<form method="post" action="'.Cui::url('/messages').'" class="cat-filter">'.Cui::csrfField().'<input type="hidden" name="action" value="create"><input type="hidden" name="type" value="direct"><input type="hidden" name="to_user_id" value="'.$to.'">';
+        echo '<p class="hint">将向用户 #'.$to.' 发起一对一对话。</p><div class="filter-actions">'.CuiButton::render(['label'=>'发起对话','variant'=>'primary','type'=>'submit']).'</div></form>';
+    } else {
+        echo '<p class="hint">请在下方新建对话中填写'.$contactLabel.'的用户 ID，或从企业详情页点击“联系'.$contactLabel.'”。</p>';
+        echo '<div class="filter-actions">'.CuiButton::render(['label'=>'新建联系','href'=>'/messages#new-conversation']).'</div>';
+    }
+    echo '</section>';
+}
 echo '<div class="msg-layout"><aside class="service-panel msg-side"><div class="section-head"><h3>会话</h3><span>'.count($conversations).'</span></div>';
 if ($conversations === []) { echo '<p class="hint">暂无会话。</p>'; } else { foreach ($conversations as $c) { $active = (int)$c['id'] === $selected ? ' msg-active' : ''; $title = ($c['type']==='group' ? ($c['title'] ?: '群聊') : ('用户 #'.(int)$c['id'])); echo '<a class="msg-conv'.$active.'" href="'.Cui::url('/messages?c='.(int)$c['id']).'"><b>'.CuiHtml::e($title).'</b><small>'.CuiHtml::e((string)($c['last_body']??'')).'</small>'.((int)$c['unread']>0?'<em>'.(int)$c['unread'].'</em>':'').'</a>'; } }
 echo '</aside><main class="service-panel msg-main">';
@@ -31,10 +46,10 @@ if ($selected === 0) { echo '<p class="hint">选择左侧会话，或新建对�
     echo '<form method="post" action="'.Cui::url('/messages?c='.$selected).'" style="display:inline">'.Cui::csrfField().'<input type="hidden" name="action" value="leave"><input type="hidden" name="conversation_id" value="'.$selected.'"><button class="btn btn-sm" type="submit">离开会话</button></form></div>';
 }
 echo '</main></div>';
-echo '<section class="service-panel"><div class="section-head"><h3>新建对话</h3><span>一对一 / 一对多 / 联系买家 / 联系卖家</span></div>';
+echo '<section class="service-panel" id="new-conversation"><div class="section-head"><h3>新建对话</h3><span>一对一 / 一对多 / 联系买家 / 联系卖家 / 联系供应商</span></div>';
 echo '<form method="post" action="'.Cui::url('/messages').'" class="cat-filter">'.Cui::csrfField().'<input type="hidden" name="action" value="create">';
 echo '<div class="filter-group"><span>类型</span><select class="input" name="type"><option value="direct">一对一</option><option value="group">一对多（群）</option></select></div>';
-echo '<div class="filter-group"><span>对方用户ID</span><input class="input" name="to_user_id" type="number" min="1" placeholder="买家/卖家用户ID"></div>';
+echo '<div class="filter-group"><span>对方用户ID</span><input class="input" name="to_user_id" type="number" min="1" value="'.($to > 0 ? $to : '').'" placeholder="买家/卖家/供应商用户ID"></div>';
 echo '<div class="filter-group"><span>群名称</span><input class="input" name="title" placeholder="仅群聊"></div>';
 echo '<div class="filter-group"><span>其他成员ID</span><input class="input" name="member_ids" placeholder="逗号分隔，群聊用"></div>';
 echo '<div class="filter-actions">'.CuiButton::render(['label'=>'创建对话','variant'=>'primary','type'=>'submit']).'</div></form>';

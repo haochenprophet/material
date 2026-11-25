@@ -37,7 +37,7 @@ echo CuiBreadcrumb::render([['label' => '卖家工作台', 'href' => '/seller'],
 echo CuiPageHeader::render([
     'title' => '提报物料',
     'subtitle' => '草稿自动保存 · 提交后 4 小时内审核 · 质检 72 小时',
-    'actions' => [CuiButton::render(['label' => '财务总览', 'icon' => 'card', 'href' => '/finance?as=seller']), CuiButton::render(['label' => '预览', 'icon' => 'search'])],
+    'actions' => [CuiButton::render(['label' => '联系买家', 'icon' => 'chat', 'href' => '/messages?contact=buyer', 'variant' => 'primary']), CuiButton::render(['label' => '消息中心', 'icon' => 'chat', 'href' => '/messages']), CuiButton::render(['label' => '财务总览', 'icon' => 'card', 'href' => '/finance?as=seller']), CuiButton::render(['label' => '预览', 'icon' => 'search'])],
 ]);
 
 echo CuiCard::render(CuiStepper::render($steps));

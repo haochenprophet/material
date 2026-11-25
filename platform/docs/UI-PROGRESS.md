@@ -185,7 +185,7 @@
 
 ```text
 tests/ui-system.php       32 PASS
-tests/a11y.php            50 PASS
+tests/a11y.php            52 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
 tests/regression.php      31 PASS / 1 SKIP
