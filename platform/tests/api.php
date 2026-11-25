@@ -56,7 +56,7 @@ function callApi(string $method, string $path, ?array $body = null): array
     ];
 }
 
-echo '物格云 API tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 API tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 $health = callApi('GET', '/api/v1/health');
 check('health 200', $health['status'] === 200);

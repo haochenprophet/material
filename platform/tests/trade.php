@@ -26,7 +26,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 trade tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 trade tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $orders = new OrderService();
 $settlements = new SettlementService();
 $lines = [['qty' => 10, 'unit' => 18.50]];

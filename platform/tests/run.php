@@ -45,7 +45,7 @@ function same(string $name, mixed $expected, mixed $actual): void
     check($name, $condition, 'expected=' . var_export($expected, true) . ' actual=' . var_export($actual, true));
 }
 
-echo '物格云 domain tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 domain tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 // 1. 状态机
 echo '[1/4] StateMachine' . PHP_EOL;

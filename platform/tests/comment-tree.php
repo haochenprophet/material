@@ -21,7 +21,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 comment tree tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 comment tree tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('CREATE TABLE material_comment (id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, material_id INT, parent_id INT, user_id INT, author_name TEXT, author_role TEXT, content TEXT, status TEXT, depth INT, path TEXT, created_at TEXT)');

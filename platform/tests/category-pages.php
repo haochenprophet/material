@@ -20,7 +20,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 category pages tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 category pages tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $cats = MaterialCategory::all();
 check('21 个品类', count($cats) === 21);
 check('总样本 25270', array_sum(array_map(static fn ($c) => empty($c['virtual']) ? (int) $c['count'] : 0, $cats)) === 25270);

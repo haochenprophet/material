@@ -26,7 +26,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 credit scoring tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 credit scoring tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $s = new CreditScoring();
 $empty = $s->material([]);
 check('空物料 NA', $empty['grade'] === 'NA' && $empty['score'] === 0);

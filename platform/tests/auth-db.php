@@ -26,7 +26,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 DB auth tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 DB auth tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('CREATE TABLE `user` (id INTEGER PRIMARY KEY, email TEXT, phone TEXT, display_name TEXT, password_hash TEXT, status TEXT, deleted_at TEXT)');

@@ -21,7 +21,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 credit history tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 credit history tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $h = new CreditHistory();
 $events = [
     ['id' => 3, 'score_after' => 80, 'created_at' => '2026-11-25 10:03'],

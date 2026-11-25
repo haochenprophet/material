@@ -21,7 +21,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 commission tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 commission tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $calc = new CommissionCalculator();
 $c = $calc->calculate(100, 0.20);
 check('20% 佣金', $c['commission'] === 20.0 && $c['seller_net'] === 80.0);

@@ -44,7 +44,7 @@ function warn(string $name, string $detail = ''): void
     echo "  WARN  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL;
 }
 
-echo '物格云 platform v' . APP_VERSION . ' · verify' . PHP_EOL;
+echo '格物致知 platform v' . APP_VERSION . ' · verify' . PHP_EOL;
 echo 'PHP ' . PHP_VERSION . ' · ' . date('c') . PHP_EOL . PHP_EOL;
 
 // 1. 环境

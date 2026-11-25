@@ -26,7 +26,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 BOM parser tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 BOM parser tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 $r = BomCsvParser::parse("mpn,qty,desc\nTE 170364-1,200,4Pin\nGRM188,5000,0402\n");
 check('标准表头 2 行', $r['count'] === 2 && $r['errors'] === []);

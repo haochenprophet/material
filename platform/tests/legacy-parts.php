@@ -16,7 +16,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 legacy parts tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 legacy parts tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 check('13 类映射', count(LegacyPartClassifier::typeMap()) === 13);
 check('连接器映射', LegacyPartClassifier::category('12CONNECTOR') === 'connector');
 check('未知类型回退', LegacyPartClassifier::category('99UNKNOWN') === 'ic');

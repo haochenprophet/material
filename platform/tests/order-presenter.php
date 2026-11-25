@@ -26,7 +26,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 order presenter tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 order presenter tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 putenv('AUTH_SOURCE=demo');
 Auth::logout();
 Auth::attempt('seller@demo', 'demo123');

@@ -27,7 +27,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 migration tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 migration tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $inspector = new SqlMigrationInspector();
 check('必需文件 7 个', count(SqlMigrationInspector::REQUIRED_FILES) === 7);
 $tables = $inspector->tables("CREATE TABLE `a` (id INT);\nCREATE TABLE IF NOT EXISTS b (id INT);\n");

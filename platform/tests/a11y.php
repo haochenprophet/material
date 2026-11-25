@@ -32,7 +32,7 @@ function render(string $path): string
     return (string) ob_get_clean();
 }
 
-echo '物格云 a11y tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 a11y tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $home = render('/');
 check('html lang', str_contains($home, '<html lang="zh-CN">'));
 check('viewport', str_contains($home, 'name="viewport"'));

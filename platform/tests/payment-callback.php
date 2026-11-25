@@ -35,7 +35,7 @@ function throws(callable $fn): bool
     }
 }
 
-echo '物格云 payment callback tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 payment callback tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $service = new PaymentCallbackService();
 $payments = new PaymentService();
 $store = new IdempotencyStore();

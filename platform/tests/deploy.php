@@ -27,7 +27,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 deployment tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 deployment tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $nginx = (string) file_get_contents(PLATFORM_PATH . '/deploy/nginx.conf.example');
 $fpm = (string) file_get_contents(PLATFORM_PATH . '/deploy/php-fpm-pool.conf.example');
 $readme = (string) file_get_contents(PLATFORM_PATH . '/deploy/README.md');

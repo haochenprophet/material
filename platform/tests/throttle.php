@@ -27,7 +27,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 login throttle tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 login throttle tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $t = new LoginThrottle();
 $account = 'user@example.com';
 $t->clear($account);

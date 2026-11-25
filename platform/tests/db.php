@@ -27,7 +27,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 data-layer tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 data-layer tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 check('DSN 是 mysql', str_starts_with(Database::dsn(), 'mysql:'));
 check('未配置账号不连接', Database::configured() === false || getenv('DB_USER') !== '');
 $repo = new DemoMaterialRepository();

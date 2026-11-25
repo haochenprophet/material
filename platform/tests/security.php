@@ -28,7 +28,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 security tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 security tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 putenv('AUTH_SOURCE=demo');
 check('XSS 转义', !str_contains(CuiHtml::e('<script>alert(1)</script>'), '<script>'));
 check('CSRF 长度', strlen(Cui::csrf()) >= 32);

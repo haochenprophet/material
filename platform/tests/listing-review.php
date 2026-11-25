@@ -26,7 +26,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 listing review tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 listing review tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY, part_number TEXT, deleted_at TEXT)');

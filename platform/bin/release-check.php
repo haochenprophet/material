@@ -14,7 +14,7 @@ if (PHP_SAPI !== 'cli') {
 
 require dirname(__DIR__) . '/app/bootstrap.php';
 
-echo '物格云 release-check · v' . APP_VERSION . ' · ' . APP_RELEASE_ID . PHP_EOL;
+echo '格物致知 release-check · v' . APP_VERSION . ' · ' . APP_RELEASE_ID . PHP_EOL;
 echo 'PHP ' . PHP_VERSION . ' · ' . date('c') . PHP_EOL . PHP_EOL;
 
 $php = escapeshellarg(PHP_BINARY);

@@ -16,7 +16,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 automation queue tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 automation queue tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $text = (string) file_get_contents(PLATFORM_PATH . '/docs/CONTINUATION-QUEUE.md');
 preg_match_all('/^\|\s*(AUTO-\d{3})\s*\|[^|]*\|[^|]*\|\s*(DONE|PENDING|HUMAN|ACCEPTED|SKIP)\s*\|/m', $text, $m, PREG_SET_ORDER);
 $counts = ['DONE' => 0, 'PENDING' => 0, 'HUMAN' => 0, 'ACCEPTED' => 0, 'SKIP' => 0];

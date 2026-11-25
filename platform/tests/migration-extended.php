@@ -20,7 +20,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 migration extended tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 migration extended tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $files = ['007_commerce.sql', '008_reputation.sql', '009_merchant_kyc.sql', '010_material_image.sql', '011_sandbox_payment.sql', '012_commission_version.sql', '013_api_auth.sql', '014_category_catalog.sql', '015_legacy_parts.sql'];
 check('9 个增量文件', count($files) === 9);
 foreach ($files as $f) {

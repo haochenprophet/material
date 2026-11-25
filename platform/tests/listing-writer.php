@@ -35,7 +35,7 @@ function throws(callable $fn): bool
     }
 }
 
-echo '物格云 listing writer tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 listing writer tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, code TEXT, part_number TEXT, name TEXT, description TEXT, category_id INT, uom_id INT, brand_id INT, manufacturer_id INT, package_id INT, lifecycle_status TEXT)');

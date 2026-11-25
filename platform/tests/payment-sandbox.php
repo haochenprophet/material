@@ -22,7 +22,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 sandbox payment tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 sandbox payment tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('CREATE TABLE sandbox_payment (id INTEGER PRIMARY KEY AUTOINCREMENT,payment_no TEXT UNIQUE,order_no TEXT,channel TEXT,amount REAL,currency TEXT,status TEXT,provider TEXT,external_id TEXT,idempotency_key TEXT UNIQUE,paid_at TEXT,created_at TEXT,updated_at TEXT)');

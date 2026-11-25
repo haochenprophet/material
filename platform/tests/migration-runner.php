@@ -27,7 +27,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 migration runner tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 migration runner tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $runner = new MigrationRunner();
 $sql = "CREATE DATABASE IF NOT EXISTS `mats`\n  DEFAULT CHARACTER SET utf8mb4;\nUSE `mats`;\nCREATE TABLE a (id INT);";
 $rewritten = $runner->rewrite($sql, 'mats_platform_next');

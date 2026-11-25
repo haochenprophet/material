@@ -32,7 +32,7 @@ function fetch(string $url, array $headers = []): array
     return ['code' => $code, 'body' => (string) $body];
 }
 
-echo '物格云 regression tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 regression tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $demo = fetch('http://127.0.0.1:8091/health');
 if ($demo['code'] !== 200) {
     echo 'SKIP: 8091 未启动' . PHP_EOL;

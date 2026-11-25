@@ -21,7 +21,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 field mapping tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 field mapping tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $rows = FieldMapping::all();
 check('33 列', count($rows) === FieldMapping::LEGACY_COLUMNS);
 check('旧列不重复', count(array_unique(array_column($rows, 'legacy'))) === 33);

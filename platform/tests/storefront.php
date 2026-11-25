@@ -21,7 +21,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 storefront tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 storefront tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('CREATE TABLE store (id INTEGER PRIMARY KEY, uuid TEXT, org_id INT, name TEXT, slug TEXT, logo TEXT, description TEXT, status TEXT, rating REAL, rating_count INT)');

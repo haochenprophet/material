@@ -30,7 +30,7 @@ function authError(int $status, callable $fn): bool
     }
 }
 
-echo '物格云 API auth tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 API auth tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 putenv('API_REQUIRE_TOKEN=1');
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

@@ -20,7 +20,7 @@ final class CuiLayout
         $active = (string) ($o['active'] ?? '');
         $variant = (string) ($o['variant'] ?? 'buyer');
         $layout = (string) ($o['layout'] ?? 'app');
-        $description = (string) ($o['description'] ?? '物格云 · 分布式物料管理与交易平台');
+        $description = (string) ($o['description'] ?? '格物致知 · 分布式物料管理与交易平台');
 
         self::$layout = $layout;
         self::$variant = $variant;

@@ -28,7 +28,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 performance tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 performance tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $css = (int) filesize(PUBLIC_PATH . '/assets/css/app.css');
 $js = (int) filesize(PUBLIC_PATH . '/assets/js/app.js');
 check('CSS ≤60KB', $css <= 60 * 1024, $css . ' bytes');

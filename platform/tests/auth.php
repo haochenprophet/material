@@ -26,7 +26,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 auth tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 auth tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 putenv('AUTH_SOURCE=demo');
 Auth::logout();
 check('初始未登录', !Auth::check());

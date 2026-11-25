@@ -1,4 +1,4 @@
-# 物格云 / MaterialGrid — Nginx 示例
+# 格物致知 / MaterialGrid — Nginx 示例
 # 生产必须用 Nginx + PHP-FPM；不要用 Apache mod_php 直接暴露公网。
 # 路径按实际部署调整；DocumentRoot 只指向 platform/public。
 

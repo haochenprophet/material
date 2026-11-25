@@ -21,7 +21,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 data isolation tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 data isolation tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 putenv('AUTH_SOURCE=demo');
 Auth::logout();
 Auth::attempt('seller@demo', 'demo123');

@@ -26,7 +26,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 catalog detail tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 catalog detail tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $product = [
     'id' => 'p1',
     'title' => 'TE 170364-1 connector',

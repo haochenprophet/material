@@ -35,7 +35,7 @@ function throws(callable $fn): bool
     }
 }
 
-echo '物格云 finance tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 finance tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $payments = new PaymentService();
 $ledger = new LedgerService();
 $order = ['id' => 'SO-TEST', 'pricing' => ['total' => 225.55]];

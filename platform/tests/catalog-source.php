@@ -27,7 +27,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 catalog source tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 catalog source tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 putenv('CATALOG_SOURCE');
 putenv('DB_USER');
 check('默认 demo', CatalogRepositoryFactory::source() === 'demo');

@@ -6,7 +6,7 @@ declare(strict_types=1);
  * 不读取 .env 之外的外部服务；首版为纯 UI 演示，不连数据库。
  */
 return [
-    'name'      => '物格云',
+    'name'      => '格物致知',
     'short'     => 'MaterialGrid',
     'version'   => trim((string) file_get_contents(PLATFORM_PATH . '/VERSION')),
     'base_url'  => '', // 部署在域名根目录时留空；子目录部署填 /material/platform/public

@@ -21,7 +21,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 review policy tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 review policy tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 check('DB 用户 key', ReviewPolicy::key(42, 'x') === 'user:42');
 $k1 = ReviewPolicy::key(null, 'Buyer@Demo');
 $k2 = ReviewPolicy::key(null, 'buyer@demo');

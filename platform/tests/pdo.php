@@ -27,7 +27,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 PDO repository tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 PDO repository tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 check('pdo_sqlite 可用', extension_loaded('pdo_sqlite'));
 if (!extension_loaded('pdo_sqlite')) {
     echo 'SKIP' . PHP_EOL;

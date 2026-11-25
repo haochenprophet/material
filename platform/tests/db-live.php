@@ -27,7 +27,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     }
 }
 
-echo '物格云 live DB tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 live DB tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $user = (string) getenv('DB_USER');
 $passwd = (string) getenv('DB_PASS');
 $name = getenv('DB_NAME') ?: 'mats_platform_next2';

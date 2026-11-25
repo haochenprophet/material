@@ -16,7 +16,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 category admin tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 category admin tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $file = PLATFORM_PATH . '/storage/category-settings.json';
 $backup = is_file($file) ? (string) file_get_contents($file) : null;
 try {

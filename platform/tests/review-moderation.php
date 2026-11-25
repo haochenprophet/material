@@ -21,7 +21,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 review moderation tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 review moderation tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('CREATE TABLE material_review (id INTEGER PRIMARY KEY, material_id INT, listing_id INT, store_id INT, author_name TEXT, content TEXT, rating INT, status TEXT, moderation_note TEXT, moderated_by INT, moderated_at TEXT)');

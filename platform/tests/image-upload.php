@@ -22,7 +22,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 image upload tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 image upload tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY, part_number TEXT, code TEXT, name TEXT, deleted_at TEXT)');

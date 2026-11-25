@@ -48,7 +48,7 @@ if ($files === []) {
 }
 
 $manifest = [
-    'app' => '物格云 MaterialGrid',
+    'app' => '格物致知 MaterialGrid',
     'version' => $version,
     'release' => $release,
     'branch' => $branch,

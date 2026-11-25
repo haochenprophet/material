@@ -67,7 +67,7 @@ function csrf(string $html): string
     return preg_match('/name="_csrf" value="([^"]+)"/', $html, $m) === 1 ? $m[1] : '';
 }
 
-echo '物格云 HTTP E2E · ' . $base . PHP_EOL . PHP_EOL;
+echo '格物致知 HTTP E2E · ' . $base . PHP_EOL . PHP_EOL;
 $health = @file_get_contents($base . '/health');
 if ($health === false) {
     echo 'SKIP：服务未启动（先启动 8091）' . PHP_EOL;

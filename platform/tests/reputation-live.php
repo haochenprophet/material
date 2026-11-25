@@ -22,7 +22,7 @@ function check(string $name, bool $cond, string $detail = ''): void
     else { $fail++; echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL; }
 }
 
-echo '物格云 reputation live schema tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+echo '格物致知 reputation live schema tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 if ((string) getenv('DB_USER') === '') {
     echo 'SKIP: DB_USER 未设置' . PHP_EOL;
     exit(0);

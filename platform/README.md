@@ -1,4 +1,4 @@
-# 物格云平台 v0.1.0（MaterialGrid Platform）
+# 格物致知平台 v0.1.0（MaterialGrid Platform）
 
 `material/platform/` 是**新增**的 PHP UI/流程框架，用于验证 v1.3 的全场景 UI 与业务流程。
 旧 `material/class`、`material/material`、旧页面与 `.git` **未修改、未删除**。

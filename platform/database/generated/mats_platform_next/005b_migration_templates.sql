@@ -1,5 +1,5 @@
 -- =============================================================================
--- 物格云 / MaterialGrid — 005b 旧模板表迁移（bill / constitute / order）
+-- 格物致知 / MaterialGrid — 005b 旧模板表迁移（bill / constitute / order）
 -- 说明：实时 materiel 库没有这三张表；它们只存在于 table/create_*.sql 模板。
 --       本脚本：
 --       1) 在 mats 建 staging 表（按模板结构）；
