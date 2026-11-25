@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.30.0 — 2026-11-25
+
+### Autonomous Cycle 14: Data/Storage Dedupe
+- 数据/存储域 AUT-039–063 与既有归档/缓存/索引/一致性/冷热分层能力重复，去重关闭。
+- 恢复误标 AUT-064–066 为 PENDING，避免虚报完成。
+- backlog 63/300；下一任务 AUT-064 广告/线索。
+
 ## 1.29.0 — 2026-11-25
 
 ### Autonomous Cycle 13: Hot/Warm/Cold Tiering
