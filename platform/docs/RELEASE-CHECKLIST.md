@@ -8,7 +8,7 @@
 - [ ] `php platform/bin/snapshot.php` → 只更新 manifest/RELEASE（不复制代码）
 - [ ] `php platform/bin/git-release.php` → git tag
 - [ ] `php platform/tests/e2e.php` → PASS（需 8091）
-- [ ] 数据库：新库 92 表/种子；旧 `materiel` 13/0
+- [ ] 数据库：新库 93 表/legacy_part 25,267；旧 `materiel` 13/0
 - [ ] 备份：数据库备份；代码由 git tag 保存（不再复制 release）
 - [ ] 回滚路径：`docs/ROLLBACK.md` 已复核
 

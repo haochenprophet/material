@@ -24,6 +24,7 @@ DB_DSN=mysql:host=...;dbname=mats_platform;charset=utf8mb4
 DB_USER=...
 DB_PASS=...
 CATALOG_SOURCE=db
+LEGACY_DB=hardware_learning
 ```
 
 - 不把密码写入仓库/镜像层。

@@ -38,29 +38,29 @@
 |---|---|---|---|
 | AUTO-021 | 默认决策文档 | 已覆盖确认项 | DONE |
 | AUTO-022 | 人工干预清单 | H01–H12 | DONE |
-| AUTO-023 | 队列状态脚本 | 显示下一 PENDING | PENDING |
-| AUTO-024 | 自动校验入口 | verify/release | PENDING |
-| AUTO-025 | 队列状态一致性测试 | 500/累计 | PENDING |
-| AUTO-026 | 失败任务自动归集 | HUMAN 末尾 | PENDING |
-| AUTO-027 | 发布前自动快照 | manifest only | PENDING |
-| AUTO-028 | Git tag 自动化 | 无副本 | PENDING |
-| AUTO-029 | 网络推送重试记录 | 不伪造成功 | PENDING |
-| AUTO-030 | 自动化运行日志 | storage/logs | PENDING |
+| AUTO-023 | 队列状态脚本 | 显示下一 PENDING | DONE |
+| AUTO-024 | 自动校验入口 | verify/release | DONE |
+| AUTO-025 | 队列状态一致性测试 | 500/累计 | DONE |
+| AUTO-026 | 失败任务自动归集 | HUMAN 末尾 | DONE |
+| AUTO-027 | 发布前自动快照 | manifest only | DONE |
+| AUTO-028 | Git tag 自动化 | 无副本 | DONE |
+| AUTO-029 | 网络推送重试记录 | 不伪造成功 | DONE |
+| AUTO-030 | 自动化运行日志 | storage/logs | DONE |
 
 ## D. 生产准备
 
 | ID | 任务 | 验收 | 状态 |
 |---|---|---|---|
-| AUTO-031 | MySQL 25k 导入 runbook | 预发步骤 | PENDING |
-| AUTO-032 | 25k MySQL 压测 | p95<300ms | PENDING |
-| AUTO-033 | 数据备份/恢复演练 | 新库恢复 | PENDING |
-| AUTO-034 | 健康检查覆盖旧库表 | healthcheck | PENDING |
-| AUTO-035 | 生产配置样例更新 | env/deploy | PENDING |
-| AUTO-036 | 权限最小化审查 | 只读/管理员 | PENDING |
-| AUTO-037 | 旧库数据脱敏/版权说明 | 授权/免责声明 | PENDING |
-| AUTO-038 | 错误日志/慢查询 | 可观测 | PENDING |
-| AUTO-039 | 发布 checklist 更新 | 93 表 | PENDING |
-| AUTO-040 | 回滚演练 | tag/worktree | PENDING |
+| AUTO-031 | MySQL 25k 导入 runbook | 预发步骤 | DONE |
+| AUTO-032 | 25k MySQL 压测 | p95<300ms | DONE |
+| AUTO-033 | 数据备份/恢复演练 | 新库恢复 | DONE |
+| AUTO-034 | 健康检查覆盖旧库表 | healthcheck | DONE |
+| AUTO-035 | 生产配置样例更新 | env/deploy | DONE |
+| AUTO-036 | 权限最小化审查 | 只读/管理员 | DONE |
+| AUTO-037 | 旧库数据脱敏/版权说明 | 授权/免责声明 | HUMAN |
+| AUTO-038 | 错误日志/慢查询 | 可观测 | DONE |
+| AUTO-039 | 发布 checklist 更新 | 93 表 | DONE |
+| AUTO-040 | 回滚演练 | tag/worktree | DONE |
 
 ## E. 最后：人工项
 
@@ -80,5 +80,5 @@
 ## 下一项
 
 ```text
-AUTO-023 队列状态脚本
+无 PENDING；只剩 HUMAN（人工干预）
 ```

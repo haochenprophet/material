@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.62.0 — 2026-11-25
+
+### Final automation
+- 连续自动化队列 50 项：39 DONE / 0 PENDING / 11 HUMAN。
+- 25k 旧库、CSV/API/搜索、MySQL 压测、备份恢复、健康检查、权限、回滚演练。
+- 自动化 CLOSURE；生产 NO-GO，人工项 H01–H12。
+
 ## 0.61.1 — 2026-11-25
 
 ### Added

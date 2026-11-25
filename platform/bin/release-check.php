@@ -55,6 +55,7 @@ $checks = [
     'category_pages' => PLATFORM_PATH . '/tests/category-pages.php',
     'category_admin' => PLATFORM_PATH . '/tests/category-admin.php',
     'legacy_parts' => PLATFORM_PATH . '/tests/legacy-parts.php',
+    'automation_queue' => PLATFORM_PATH . '/tests/automation-queue.php',
     'api_auth' => PLATFORM_PATH . '/tests/api-auth.php',
     'a11y' => PLATFORM_PATH . '/tests/a11y.php',
     'migration_extended' => PLATFORM_PATH . '/tests/migration-extended.php',

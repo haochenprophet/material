@@ -34,7 +34,14 @@ if (is_file($manifest)) {
 }
 if (Database::configured()) {
     try {
-        Database::pdo()->query('SELECT 1')->fetchColumn();
+        $pdo = Database::pdo();
+        $pdo->query('SELECT 1')->fetchColumn();
+        if ($pdo->query("SHOW TABLES LIKE 'legacy_part'")->fetchColumn() !== false) {
+            $legacy = (int) $pdo->query('SELECT COUNT(*) FROM legacy_part')->fetchColumn();
+            if ($legacy < 25000) {
+                $fail[] = 'legacy_part 行数不足: ' . $legacy;
+            }
+        }
     } catch (Throwable $e) {
         $fail[] = 'DB: ' . $e->getMessage();
     }
