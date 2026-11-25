@@ -196,6 +196,7 @@ $required = [
     'app/Repository/PdoServiceTicketRepository.php',
     'bin/system-audit.php',
     'bin/backup-create.php',
+    'bin/backup-offsite.php',
     'bin/rollback-plan.php',
     'bin/failure-drill.php',
     'bin/load-test.php',

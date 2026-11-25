@@ -542,3 +542,9 @@
 
 - 开发：DataWarehouseEtlEngine + bin/dw-etl；本地0订单快照；11 PASS。
 - 回填 AUT-2219；下一步 AUT-2220 备份异地。
+
+## Cycle 97 — 2026-11-26 10:35
+
+- 开发：backup-offsite.php，本地副本+SHA校验；6 PASS。
+- 明确不是远程对象存储；回填 AUT-2220。
+- 下一步剩余审计项。

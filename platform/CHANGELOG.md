@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.8.0 — 2026-11-26
+
+### Offsite Backup Copy
+- backup-offsite.php 本地副本+SHA；6 PASS；非远程对象存储。
+- AUT-2220 DONE；backlog 2220/2250。
+
 ## 3.7.0 — 2026-11-26
 
 ### Warehouse ETL
