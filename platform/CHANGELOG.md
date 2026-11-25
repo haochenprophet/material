@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.81.0 — 2026-11-26
+
+### Payment Gateway Router
+- PaymentGatewayRouter：能力/限额/健康/费率/优先级；13 PASS。
+- 研究域重复任务去重；backlog 365/2100。
+
 ## 1.80.0 — 2026-11-26
 
 ### Supplier Risk
