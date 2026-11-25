@@ -284,6 +284,7 @@ $required = [
     'docs/CONTINUATION-QUEUE.md',
     'docs/AUTOMATION-DEFAULTS.md',
     'docs/HUMAN-INTERVENTION.md',
+    'docs/HUMAN-DECISIONS.md',
     'docs/CATEGORY-TASK-QUEUE.md',
     'docs/API-AUTH.md',
     'docs/A11Y-PERF.md',

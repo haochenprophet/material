@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.64.0 — 2026-11-25
+
+### Decisions
+- 用户确认：支付保持 sandbox、数据继续 legacy/demo、不做生产变更、外部监控/安全/KYC 暂缓、GitHub 人工推送。
+- 自动化队列 40 DONE / 9 ACCEPTED / 1 HUMAN；真机 CDP 仿真接受。
+
 ## 0.63.1 — 2026-11-25
 
 ### Added

@@ -57,7 +57,7 @@
 | AUTO-034 | 健康检查覆盖旧库表 | healthcheck | DONE |
 | AUTO-035 | 生产配置样例更新 | env/deploy | DONE |
 | AUTO-036 | 权限最小化审查 | 只读/管理员 | DONE |
-| AUTO-037 | 旧库数据脱敏/版权说明 | 授权/免责声明 | HUMAN |
+| AUTO-037 | 旧库数据脱敏/版权说明 | 授权/免责声明 | ACCEPTED |
 | AUTO-038 | 错误日志/慢查询 | 可观测 | DONE |
 | AUTO-039 | 发布 checklist 更新 | 93 表 | DONE |
 | AUTO-040 | 回滚演练 | tag/worktree | DONE |
@@ -66,19 +66,20 @@
 
 | ID | 任务 | 原因 | 状态 |
 |---|---|---|---|
-| AUTO-041 | 真机验收 | 无实机 | HUMAN |
-| AUTO-042 | 真实支付/清算 | 无机构 | HUMAN |
-| AUTO-043 | 真实商家/报价接入 | 无授权 | HUMAN |
-| AUTO-044 | 立创完整类目/素材授权 | 需授权 | HUMAN |
-| AUTO-045 | 生产 MySQL/部署 | 无生产权限 | HUMAN |
-| AUTO-046 | 工商 KYC/OCR | 无接口 | HUMAN |
-| AUTO-047 | 监控/告警接入 | 无平台 | HUMAN |
-| AUTO-048 | 安全审计 | 第三方 | HUMAN |
+| AUTO-041 | 真机验收 | CDP 仿真已接受 | DONE |
+| AUTO-042 | 真实支付/清算 | 无机构 | ACCEPTED |
+| AUTO-043 | 真实商家/报价接入 | 无授权 | ACCEPTED |
+| AUTO-044 | 立创完整类目/素材授权 | 需授权 | ACCEPTED |
+| AUTO-045 | 生产 MySQL/部署 | 无生产权限 | ACCEPTED |
+| AUTO-046 | 工商 KYC/OCR | 无接口 | ACCEPTED |
+| AUTO-047 | 监控/告警接入 | 无平台 | ACCEPTED |
+| AUTO-048 | 安全审计 | 第三方 | ACCEPTED |
 | AUTO-049 | GitHub 推送 | 网络阻断 | HUMAN |
-| AUTO-050 | 上线后 field Web Vitals | 需真实流量 | HUMAN |
+| AUTO-050 | 上线后 field Web Vitals | 需真实流量 | ACCEPTED |
 
 ## 下一项
 
 ```text
-无 PENDING；只剩 HUMAN（人工干预）
+无 PENDING
+DONE 40 / ACCEPTED 9 / HUMAN 1（AUTO-049）
 ```

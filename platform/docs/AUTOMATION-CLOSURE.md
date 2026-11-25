@@ -2,7 +2,7 @@
 
 - 日期：2026-11-25
 - 队列：`CONTINUATION-QUEUE.md` **50 项**
-- 结果：**DONE 39 / PENDING 0 / HUMAN 11**
+- 结果：**DONE 40 / ACCEPTED 9 / PENDING 0 / HUMAN 1**
 - 原则：确认项按 `AUTOMATION-DEFAULTS.md` 自动执行；无法自动的集中在 HUMAN
 
 ## 自动化完成
@@ -23,7 +23,7 @@
 | 权限/日志/发布清单 | 完成 |
 | 回滚演练 | tag worktree，370 PASS |
 
-## 人工项（11）
+## 人工项（11，9 项已按默认决策 ACCEPTED）
 
 见 `HUMAN-INTERVENTION.md` 与队列末尾：
 
@@ -43,6 +43,6 @@ AUTO-050 上线后 field Web Vitals
 
 ## 结论
 
-- 自动化队列无 PENDING；全部可自动项已执行。
+- 自动化队列无 PENDING；全部可自动项已执行，9 项按用户决策 ACCEPTED。
 - 剩余 11 项均为外部资源/生产权限/授权/网络，进入人工推动。
 - 生产交易仍 NO-GO；演示与内部评审 GO。

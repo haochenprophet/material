@@ -18,8 +18,8 @@ function check(string $name, bool $cond, string $detail = ''): void
 
 echo '物格云 automation queue tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $text = (string) file_get_contents(PLATFORM_PATH . '/docs/CONTINUATION-QUEUE.md');
-preg_match_all('/^\|\s*(AUTO-\d{3})\s*\|[^|]*\|[^|]*\|\s*(DONE|PENDING|HUMAN)\s*\|/m', $text, $m, PREG_SET_ORDER);
-$counts = ['DONE' => 0, 'PENDING' => 0, 'HUMAN' => 0];
+preg_match_all('/^\|\s*(AUTO-\d{3})\s*\|[^|]*\|[^|]*\|\s*(DONE|PENDING|HUMAN|ACCEPTED)\s*\|/m', $text, $m, PREG_SET_ORDER);
+$counts = ['DONE' => 0, 'PENDING' => 0, 'HUMAN' => 0, 'ACCEPTED' => 0];
 $ids = [];
 foreach ($m as $r) { $ids[] = $r[1]; $counts[$r[2]]++; }
 check('50 条任务', count($m) === 50);

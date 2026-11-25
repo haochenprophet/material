@@ -26,7 +26,7 @@ php platform/bin/release-check.php
 
 关键数据：
 
-- `verify.php` 378 PASS / 0 FAIL
+- `verify.php` 379 PASS / 0 FAIL
 - 51 个测试文件全部 PASS
 - `mats_platform_next2` 93 表/种子
 - 旧 `materiel` 13 表/0 行

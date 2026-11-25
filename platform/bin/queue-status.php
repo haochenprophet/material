@@ -9,12 +9,12 @@ if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
 $file = dirname(__DIR__) . '/docs/CONTINUATION-QUEUE.md';
 $text = is_file($file) ? (string) file_get_contents($file) : '';
 $tasks = [];
-if (preg_match_all('/^\|\s*(AUTO-\d{3})\s*\|([^|]*)\|([^|]*)\|\s*(DONE|PENDING|HUMAN)\s*\|/m', $text, $m, PREG_SET_ORDER)) {
+if (preg_match_all('/^\|\s*(AUTO-\d{3})\s*\|([^|]*)\|([^|]*)\|\s*(DONE|PENDING|HUMAN|ACCEPTED)\s*\|/m', $text, $m, PREG_SET_ORDER)) {
     foreach ($m as $r) {
         $tasks[] = ['id' => trim($r[1]), 'area' => trim($r[2]), 'task' => trim($r[3]), 'status' => trim($r[4])];
     }
 }
-$counts = ['DONE' => 0, 'PENDING' => 0, 'HUMAN' => 0];
+$counts = ['DONE' => 0, 'PENDING' => 0, 'HUMAN' => 0, 'ACCEPTED' => 0];
 $next = null;
 $human = [];
 foreach ($tasks as $t) {
@@ -28,7 +28,7 @@ if (in_array('--json', $argv, true)) {
     exit(0);
 }
 echo 'total: ' . count($tasks) . PHP_EOL;
-echo 'DONE: ' . $counts['DONE'] . '  PENDING: ' . $counts['PENDING'] . '  HUMAN: ' . $counts['HUMAN'] . PHP_EOL;
+echo 'DONE: ' . $counts['DONE'] . '  PENDING: ' . $counts['PENDING'] . '  ACCEPTED: ' . $counts['ACCEPTED'] . '  HUMAN: ' . $counts['HUMAN'] . PHP_EOL;
 echo 'next: ' . ($next === null ? 'none (only HUMAN)' : $next['id'] . ' · ' . $next['task']) . PHP_EOL;
 if ($human !== []) {
     echo 'human:' . PHP_EOL;
