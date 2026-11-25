@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.76.0 — 2026-11-26
+
+### Recommendation Engine
+- RecommendationEngine：相似度/排除/冷启动/多样性；13 PASS。
+- AUT-276 DONE；backlog 340/2100。
+
 ## 1.75.0 — 2026-11-26
 
 ### Search Ranking
