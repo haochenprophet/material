@@ -40,7 +40,13 @@ try {
         $meta = $config[$key] ?? null;
         if ($meta === null) { continue; }
         $virtualIndex = array_search($key, $virtualKeys, true);
-        $brandId = $virtualIndex === false ? 1 : ((int) $virtualIndex + 1);
+        $brandId = 1;
+        $packageId = 1;
+        if ($virtualIndex !== false) {
+            $vi = (int) $virtualIndex;
+            $brandId = $vi < 8 ? ($vi + 1) : (($vi - 8) % 8 + 1);
+            $packageId = $vi < 8 ? 1 : 2;
+        }
         foreach ($cat['samples'] as $i => $s) {
             $code = 'CAT-' . strtoupper($key) . '-' . str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT);
             $stmt = $pdo->prepare('SELECT id FROM material WHERE code=? LIMIT 1');
@@ -59,7 +65,7 @@ try {
                     'sample' => true,
                 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 $ins = $pdo->prepare("INSERT INTO material (uuid,code,part_number,name,description,category_id,category_key,subcategory_key,brand_id,manufacturer_id,package_id,lifecycle_status,rohs,attributes_summary) VALUES (?,?,?,?,?,?,?,?,?,?,?,'active','yes',?)");
-                $ins->execute([$uuid, $code, $s['part_number'], $name, $s['description'], $categoryIdMap[$key] ?? 12, $key, $s['subcategory_key'], $brandId, 1, 1, $attrs]);
+                $ins->execute([$uuid, $code, $s['part_number'], $name, $s['description'], $categoryIdMap[$key] ?? 12, $key, $s['subcategory_key'], $brandId, 1, $packageId, $attrs]);
                 $mid = (int) $pdo->lastInsertId();
                 $insertedM++;
             }

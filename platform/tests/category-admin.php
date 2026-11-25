@@ -38,7 +38,7 @@ try {
     }
     MaterialCategory::resetCache();
 }
-check('恢复配置', count(MaterialCategory::all()) === 21);
+check('恢复配置', count(MaterialCategory::all()) === 24);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);

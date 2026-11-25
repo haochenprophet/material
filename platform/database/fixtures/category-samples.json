@@ -1,7 +1,7 @@
 {
     "source": "material/database/hardware.sql",
     "source_table": "Greatwall CIS",
-    "generated_at": "2026-11-25T14:27:23+08:00",
+    "generated_at": "2026-11-25T16:57:29+08:00",
     "total_rows": 25267,
     "categories": {
         "resistor": {
@@ -1639,6 +1639,240 @@
                     "package": "SMD",
                     "subcategory_key": "magnetic",
                     "subcategory_name": "磁/霍尔"
+                }
+            ]
+        },
+        "display-touch": {
+            "key": "display-touch",
+            "legacy_count": 197,
+            "samples": [
+                {
+                    "part_number": "02006-00030000",
+                    "component_name": "C.S ATMXT154EXES-CU VFBGA-49",
+                    "description": "[HF]ATMEL TOUCHSCREEN CONTROLLER",
+                    "value": "ATMXT154EXES-CU",
+                    "package": "SMD",
+                    "subcategory_key": "touch",
+                    "subcategory_name": "触控"
+                },
+                {
+                    "part_number": "02033-00050000",
+                    "component_name": "C.S CH7517A-BF QFN40",
+                    "description": "[HF]CHRONTEL DISPLAYPORT TO VGA",
+                    "value": "CH7517A-BF",
+                    "package": "SMD",
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他显示"
+                },
+                {
+                    "part_number": "06031-00010000",
+                    "component_name": "LCD CONTROLLER CXD4756GF",
+                    "description": "[HF]SONY WLCSP56",
+                    "value": "CXD4756GF",
+                    "package": "SMD",
+                    "subcategory_key": "lcd",
+                    "subcategory_name": "LCD"
+                },
+                {
+                    "part_number": "02006-00040000",
+                    "component_name": "C.S ATMXT768E-CUR VFBGA-96",
+                    "description": "[HF]ATMEL TOUCHSCREEN CONTROLLER",
+                    "value": "ATMXT768E-CUR",
+                    "package": "SMD",
+                    "subcategory_key": "touch",
+                    "subcategory_name": "触控"
+                },
+                {
+                    "part_number": "02006-00050000",
+                    "component_name": "C.S ATMXT1664SXES-CU VFBGA128",
+                    "description": "[HF]ATMEL TOUCHSCREEN CONTROLLER",
+                    "value": "ATMXT1664SXES-CU",
+                    "package": "SMD",
+                    "subcategory_key": "touch",
+                    "subcategory_name": "触控"
+                },
+                {
+                    "part_number": "02006-00050100",
+                    "component_name": "C.S ATMXT1664S-CUR VFBGA128",
+                    "description": "[HF]ATMEL TOUCHSCREEN CONTROLLER",
+                    "value": "ATMXT1664S-CUR",
+                    "package": "SMD",
+                    "subcategory_key": "touch",
+                    "subcategory_name": "触控"
+                },
+                {
+                    "part_number": "02006-00110000",
+                    "component_name": "C.S ATMXT3432S-SXES-CU",
+                    "description": "[HF]ATMEL TOUCH VFBGA-128",
+                    "value": "ATMXT3432S-SXES-CU",
+                    "package": "SMD",
+                    "subcategory_key": "touch",
+                    "subcategory_name": "触控"
+                },
+                {
+                    "part_number": "02006-00110200",
+                    "component_name": "C.S ATMXT3432S-S-CUR",
+                    "description": "[HF]ATMEL TOUCH VFBGA-128",
+                    "value": "ATMXT3432S-S-CUR",
+                    "package": "SMD",
+                    "subcategory_key": "touch",
+                    "subcategory_name": "触控"
+                }
+            ]
+        },
+        "rf-antenna": {
+            "key": "rf-antenna",
+            "legacy_count": 390,
+            "samples": [
+                {
+                    "part_number": "02032-00180100",
+                    "component_name": "C.S SN65DSI86ZQER PBGA-64",
+                    "description": "[HF]TI TRANSCEIVER INTERFACE",
+                    "value": "SN65DSI86ZQER",
+                    "package": "SMD",
+                    "subcategory_key": "transceiver",
+                    "subcategory_name": "收发/模块"
+                },
+                {
+                    "part_number": "04G580064100",
+                    "component_name": "EP90 GPS CHIP ANTENNA",
+                    "description": "[GA]INPAQ/ACD-5036-A3-CC-S",
+                    "value": "ACD-5036-A3-CC-S",
+                    "package": "SMD",
+                    "subcategory_key": "antenna",
+                    "subcategory_name": "天线"
+                },
+                {
+                    "part_number": "06060-00020000",
+                    "component_name": "LNA AMP. MAX2659ELT+ UDFN-6",
+                    "description": "[HF]MAXIM",
+                    "value": "MAX2659ELT+",
+                    "package": "SMD",
+                    "subcategory_key": "amplifier",
+                    "subcategory_name": "放大/前端"
+                },
+                {
+                    "part_number": "temp_T_001882",
+                    "component_name": "C.M. FILTER(0504)(Co-lay)",
+                    "description": "EMPASS/RFL11T2SA1AR (Co-lay)",
+                    "value": "RFL11T2SA1AR",
+                    "package": "SMD",
+                    "subcategory_key": "filter",
+                    "subcategory_name": "滤波器"
+                },
+                {
+                    "part_number": "02G611002700",
+                    "component_name": "C.S RTL8211B-GR QFN-64",
+                    "description": "[GA]REALTEK ETHERNET TRANSCEIVER",
+                    "value": "RTL8211B",
+                    "package": "SMD",
+                    "subcategory_key": "transceiver",
+                    "subcategory_name": "收发/模块"
+                },
+                {
+                    "part_number": "06047-00010000",
+                    "component_name": "RF TRANSCEIVER IPJ-P6001-Q2AT",
+                    "description": "[HF]IMPINJ XQFN-8P",
+                    "value": "IPJ-P6001-Q2AT",
+                    "package": "SMD",
+                    "subcategory_key": "transceiver",
+                    "subcategory_name": "收发/模块"
+                },
+                {
+                    "part_number": "06047-00080000",
+                    "component_name": "RF WTR-4605-0-60WLNSP-TR-01",
+                    "description": "[HF]QUALCOMM WLNSP60 TRANSCEIVER",
+                    "value": "WTR-4605-0-60WLNSP",
+                    "package": "SMD",
+                    "subcategory_key": "transceiver",
+                    "subcategory_name": "收发/模块"
+                },
+                {
+                    "part_number": "06047-00120000",
+                    "component_name": "RF TRANSCEIVER PMB5746 E100",
+                    "description": "[HF]INTEL VF2BGA324 SMARTI4.5S",
+                    "value": "PMB5746",
+                    "package": "SMD",
+                    "subcategory_key": "transceiver",
+                    "subcategory_name": "收发/模块"
+                }
+            ]
+        },
+        "cable-wire": {
+            "key": "cable-wire",
+            "legacy_count": 976,
+            "samples": [
+                {
+                    "part_number": "02106-00220000",
+                    "component_name": "C.S MT6630QP WLCSP-113",
+                    "description": "[HF]MEDIATEK WIRELESS COMBO",
+                    "value": "MT6630QP",
+                    "package": "SMD",
+                    "subcategory_key": "wire",
+                    "subcategory_name": "单线"
+                },
+                {
+                    "part_number": "temp_T_002134",
+                    "component_name": "FPC CON 16P 0.5MM,R/A,SMT",
+                    "description": "HRS/FH34SRJ-16S-0.5SH(50)",
+                    "value": "FPC_CON_16P",
+                    "package": "SMD",
+                    "subcategory_key": "ffc",
+                    "subcategory_name": "FFC/FPC"
+                },
+                {
+                    "part_number": "temp_M04_0011",
+                    "component_name": "ApplicableFPC/FFC dimension",
+                    "description": "",
+                    "value": "FPC_4P",
+                    "package": "SMD",
+                    "subcategory_key": "cable",
+                    "subcategory_name": "线缆"
+                },
+                {
+                    "part_number": "02G040003723",
+                    "component_name": "C.S VT1708S EUP (CD) LQFP48",
+                    "description": "[GA]VIA TAIWAN/CU-WIRE",
+                    "value": "VT1708S",
+                    "package": "SMD",
+                    "subcategory_key": "wire",
+                    "subcategory_name": "单线"
+                },
+                {
+                    "part_number": "06036-00100000",
+                    "component_name": "WIRELESS CHARGE IC AN32256A",
+                    "description": "[HF]PANASONIC WLCSP-20",
+                    "value": "AN32256A",
+                    "package": "SMD",
+                    "subcategory_key": "wire",
+                    "subcategory_name": "单线"
+                },
+                {
+                    "part_number": "06036-00100100",
+                    "component_name": "WIRELESS CHARGE IC AN32257A",
+                    "description": "[HF]PANASONIC WLCSP-48PIN",
+                    "value": "AN32257A",
+                    "package": "SMD",
+                    "subcategory_key": "wire",
+                    "subcategory_name": "单线"
+                },
+                {
+                    "part_number": "06036-00110000",
+                    "component_name": "WIRELESS CHARGE BQ51013ARHLR",
+                    "description": "[HF]TI QFN-20",
+                    "value": "BQ51013ARHLR",
+                    "package": "SMD",
+                    "subcategory_key": "wire",
+                    "subcategory_name": "单线"
+                },
+                {
+                    "part_number": "06036-00110100",
+                    "component_name": "WIRELESS CHARGE BQ51013BRHLR",
+                    "description": "[HF]TI QFN-20",
+                    "value": "BQ51013BRHLR",
+                    "package": "SMD",
+                    "subcategory_key": "wire",
+                    "subcategory_name": "单线"
                 }
             ]
         }

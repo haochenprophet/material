@@ -50,6 +50,9 @@ final class CuiIcon
         'iot' => '<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/>',
         'battery' => '<rect x="4" y="7" width="15" height="10" rx="2"/><path d="M19 10h2v4h-2M7 10v4M11 10v4"/>',
         'sensor' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+        'display' => '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+        'antenna' => '<path d="M12 21V8"/><path d="M8 8a5 5 0 0 1 8 0"/><path d="M5 5a9 9 0 0 1 14 0"/><circle cx="12" cy="21" r="1"/>',
+        'cable' => '<path d="M4 7h8a4 4 0 0 1 4 4v2a3 3 0 0 0 3 3h1"/><path d="M4 4v6M7 4v6M18 12v6M21 12v6"/>',
     ];
 
     public static function render(string $name, string $class = 'ic'): string
