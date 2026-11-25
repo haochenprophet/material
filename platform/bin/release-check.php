@@ -150,6 +150,7 @@ $checks = [
     'inventory_reservation' => PLATFORM_PATH . '/tests/inventory-reservation.php',
     'permission_matrix' => PLATFORM_PATH . '/tests/permission-matrix.php',
     'migration_ledger' => PLATFORM_PATH . '/tests/migration-ledger.php',
+    'load_test' => PLATFORM_PATH . '/tests/load-test.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

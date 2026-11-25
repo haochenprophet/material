@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.0 — 2026-11-26
+
+### Load Test Harness
+- load-test.php 本地基线 100/10，168.62 rps；8 PASS；不宣称 10k。
+- AUT-2207 DONE；backlog 2207/2250。
+
 ## 2.4.0 — 2026-11-26
 
 ### Migration Ledger

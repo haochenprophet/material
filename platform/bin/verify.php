@@ -187,6 +187,7 @@ $required = [
     'bin/backup-create.php',
     'bin/rollback-plan.php',
     'bin/failure-drill.php',
+    'bin/load-test.php',
     'bin/capacity-report.php',
     'bin/runbook.php',
     'bin/permission-audit.php',

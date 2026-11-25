@@ -474,3 +474,9 @@
 
 - 开发：MigrationLedger（校验和/幂等/回滚/漂移），12 PASS。
 - 回填 AUT-2206；下一步 AUT-2207 10k 并发压测。
+
+## Cycle 84 — 2026-11-26 08:25
+
+- 开发：load-test.php 本地 GET 基线 100/10，0 错误，168.62 rps；8 PASS。
+- 明确不是 10k 生产并发证明；回填 AUT-2207。
+- 下一步：AUT-2208 WebSocket 网关。
