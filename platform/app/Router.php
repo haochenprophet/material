@@ -64,6 +64,7 @@ final class CuiRouter
             '/inventory' => ['view' => 'inventory', 'layout' => ['title' => '库存管理', 'active' => 'supply']],
             '/support' => ['view' => 'support', 'layout' => ['title' => '客户服务', 'active' => 'account']],
             '/comments' => ['view' => 'comments', 'layout' => ['title' => '评论社区', 'active' => 'catalog']],
+            '/files' => ['view' => 'files', 'layout' => ['title' => '文件管理', 'active' => 'account']],
             '/messages' => ['view' => 'messages', 'layout' => ['title' => '消息中心', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
@@ -361,6 +362,53 @@ final class CuiRouter
                 } catch (Throwable $e) { Cui::flash('msg_error', $e->getMessage()); }
             }
             header('Location: ' . Cui::url('/messages'));
+            return;
+        }
+
+        if ($path === '/files' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/files')); return; }
+            try {
+                $uid = (int) (Auth::user()['id'] ?? 0);
+                $repo = new PdoFileRepository(Database::pdo());
+                $action = (string) ($_POST['action'] ?? '');
+                if ($action === 'upload') {
+                    $storage = new LocalFileStorage(PLATFORM_PATH . '/storage/files');
+                    $stored = $storage->store($_FILES['file'] ?? [], (string) ($_FILES['file']['type'] ?? ''));
+                    $res = $repo->create($uid, null, $stored, (string) ($_POST['category'] ?? 'general'), (string) ($_POST['visibility'] ?? 'private'));
+                    Cui::flash('file_notice', $res['dedup'] ? '文件已存在，秒传完成' : '文件上传成功');
+                } elseif ($action === 'share') {
+                    $share = $repo->share((string) ($_POST['file_key'] ?? ''), $uid, 24);
+                    Cui::flash('file_notice', '分享链接：' . Cui::url('/files/download?token=' . $share));
+                } elseif ($action === 'trash') {
+                    $repo->trash((string) ($_POST['file_key'] ?? ''), $uid);
+                    Cui::flash('file_notice', '已移入回收站');
+                }
+            } catch (Throwable $e) { Cui::flash('file_error', $e->getMessage()); }
+            header('Location: ' . Cui::url('/files'));
+            return;
+        }
+
+        if ($path === '/files/download' && $method === 'GET') {
+            try {
+                $repo = new PdoFileRepository(Database::pdo());
+                $key = (string) ($_GET['key'] ?? '');
+                $shareToken = (string) ($_GET['token'] ?? '');
+                $file = $shareToken !== '' ? $repo->resolveShare($shareToken) : null;
+                if ($file === null && $key !== '') {
+                    if (!Auth::check()) { http_response_code(401); return; }
+                    $file = $repo->findForUser($key, (int) (Auth::user()['id'] ?? 0), null);
+                }
+                if ($file === null) { http_response_code(404); return; }
+                $storage = new LocalFileStorage(PLATFORM_PATH . '/storage/files');
+                $path = $storage->read((string) $file['stored_path']);
+                $repo->logDownload((int) $file['id'], Auth::check() ? (int) (Auth::user()['id'] ?? 0) : null, (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+                header('Content-Type: ' . (string) $file['mime_type']);
+                header('Content-Length: ' . filesize($path));
+                header('Content-Disposition: attachment; filename="' . rawurlencode((string) $file['original_name']) . '"');
+                readfile($path);
+            } catch (Throwable) { http_response_code(404); }
             return;
         }
 

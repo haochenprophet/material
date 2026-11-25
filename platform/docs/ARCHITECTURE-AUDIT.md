@@ -13,7 +13,7 @@
 | 实测时间 | 2026-11-25 21:50–22:20 +08:00 |
 | 排除目录 | `storage/`、`public/uploads/`、`storage/qa-tools/node_modules/` |
 
-**重要前提（影响可复现性）**：审计期间工作树被并发修改（VERSION 1.54.0 → 1.56.0，`app/Router.php` 在 22:06 被改、`tests/` 一度被移走又恢复、`manifest.json` 于 22:07:35 重新生成）。本文所有数字均为上述提交下的一次性测量（命令见 §16）。结构性问题（未接线代码、鉴权缺口、CSP 冲突等）在快照前后均成立。
+**重要前提（影响可复现性）**：审计期间工作树被并发修改（VERSION 1.54.0 → 1.56.0，`app/Router.php` 两次被改、`tests/` 一度被移走又恢复、`manifest.json` 于 22:07:35 重新生成、并新增 `PdoCommentRepository`/`comments.php`/`047_universal_comments.sql`）。本文所有数字均为上述提交下的一次性测量（命令见 §16）；`app/Router.php` 行数在 **1,281–1,310** 之间波动，正文统一按 1,281 记录。结构性问题（未接线代码、鉴权缺口、CSP 冲突等）在快照前后均成立。
 
 ---
 
@@ -39,7 +39,7 @@ public/index.php                入口（仅 require bootstrap + CuiRouter::disp
 | 名义层 | 目录 | 文件 | 行数 | 实际职责 |
 |---|---|---:|---:|---|
 | 入口/框架 | `public/` | 2 | 17 | 仅转发 |
-| 启动/路由 | `app/*.php` | 3 | 1355 | `Router.php` 1281 行，事实上的 Controller 层 |
+| 启动/路由 | `app/*.php` | 3 | ≈1,600 | `Router.php` 1,281 行（快照），事实上的 Controller 层 |
 | Domain | `app/Domain/` | 27 | 1615 | 纯计算（`Pricing`、`StateMachine`、`BomCsvParser`），无框架依赖 |
 | Repository | `app/Repository/` | 38 | 3548 | PDO 仓储 + 可靠性组件（Outbox/Saga/Inbox，**未被调用**） |
 | Data（引擎） | `app/Data/` | 35 | 19860 | 22 个"业务引擎" God 类，**74.9% 不可达**（见 §3.6） |
@@ -120,7 +120,7 @@ tests → 任意层（含 app/Data 死代码）
 |---|---|
 | `app/Router.php` 集中所有写逻辑 | 43 处 `Database::configured()`、101 处 `Cui::flash()`、44 处 CSRF 校验、38 处 `catch (Throwable)`、5 处内联 `prepare()` |
 | 视图直连数据库 | 32/51 视图出现 `Database::pdo()/configured()`；40 处 `new Pdo*Repository` |
-| 单页多仓储 | `views/pages/detail.php` 实例化 7 个仓储（commerce/review×2/credit×2/store/presenter）；`shop.php` 7 个 |
+| 单页多仓储 | `views/pages/detail.php` 在视图内实例化 6 个仓储（`Commerce`/`Review`/`Credit`×2/`Store`/`Comment`）+ 1 个 Presenter；`shop.php` 3 个（`Store`/`Review`/`Credit`） |
 | 全局静态访问器 | `Auth`/`Rbac`/`Cui`/`Database` 全部静态调用，无注入点（`Database::pdo()` 单例 + `Auth` 读 `$_SESSION`） |
 | 演示数据耦合 | 11 个视图直接调用 `DemoData::`（15 处），替换真实数据源时必须改视图 |
 | 表结构耦合 | 84 处 `SELECT *`；14 处 `listing JOIN material` 片段散落在 9 个文件 |
@@ -201,7 +201,7 @@ tests → 任意层（含 app/Data 死代码）
 | "配置了 DB 才写" 样板 | 43 处 `if (Database::configured()) { try { ... } catch (Throwable) { Cui::flash('x_error', ...) } }` | 未配置 DB 时写操作**静默丢弃**（无提示），用户以为已保存 |
 | 错误闪现 | 72 处 `Cui::flash('<域>_error', ...)`，键名各写一套 | 无统一错误通道，前端无法一致提示 |
 | 测试脚手架 | 105 个测试文件里 **115 处** `function check()/same()/ob_check()/xx_check()` 重复声明 | 无法同进程聚合运行（函数重声明直接 fatal），只能一文件一进程 |
-| 队列工具 | `bin/{dev,ui,fin,com,dbx,db-opt,db1}-queue-{mark,status}.php` 共 12 个；行级 Jaccard ≥0.4 的有 9 对（如 `dev-queue-mark` vs `ui-queue-mark` = 0.54） | 同一份解析逻辑复制 12 次 |
+| 队列工具 | `bin/` 中 markdown 队列脚本共 17 个（`*-mark.php` 7 个、`*-status.php` 10 个）；行级 Jaccard ≥0.4 的有 9 对（如 `dev-queue-mark` vs `ui-queue-mark` = 0.54、`com-queue-mark` vs `dbx-queue-mark` = 0.48） | 同一份"读 md 表格→统计→取 next"逻辑复制十余次 |
 | 金额格式化 | `Cui::money()` 实现完整但**调用 0 次**；同时 45 个文件 **146 处** 各自 `number_format()`（`views/pages/finance.php` 31 次、`project-detail.php` 13 次） | 分/元、保留位数、¥ 前缀各处不一 |
 | 目录查询片段 | 14 处 `listing JOIN material` 分散在 9 个文件（`PdoCategoryCatalogRepository`、`PdoCreditRepository`、`PdoListingRepository`、`PdoListingReview`、`PdoSellerListingRepository`、`PdoStoreRepository`、`bin/category-alerts.php`、`bin/category-data-audit.php`、`views/pages/admin-category-quality.php`） | 口径易漂移（哪张表带 `deleted_at`、哪个状态算在售） |
 | 信用重算流程 | `Router.php` 三处相同块（`/p/{id}/reviews`、`/admin/reviews/(approve\|reject)`、`/admin/reviews/{id}/hide`）：查 review → `recalculateMaterial` → 条件 `recalculateMerchant` | 任一处漏改即信用户数不一致 |
@@ -216,7 +216,7 @@ tests → 任意层（含 app/Data 死代码）
 
 1. **路由表**：`app/Router.php::__construct()` 的 `$routes`（53 条 GET，带 `permission`/`layout` 元数据）；
 2. **内联分支**：`run()` 顶部的 45 个 `if ($path === … && $method === 'POST')`，权限/错误处理各写各的；
-3. **正则分支**：26 处 `preg_match('#^/…$#')`（`/projects/{id}/*`、`/reviews/*`、`/admin/*`、`/seller/images/*`）。
+3. **正则分支**：25 处 `preg_match('#^/…$#')`（`/projects/{id}/*`、`/reviews/*`、`/admin/*`、`/seller/images/*`）。
 
 同一 URL 空间的规则分散在 3 处，无法静态生成"路由清单"。`bin/verify.php` 因此维护了 **338 条硬编码路径清单**（含已不存在的旧 `class/*.php`），与代码无机械一致性校验。
 
@@ -389,9 +389,9 @@ tests → 任意层（含 app/Data 死代码）
 
 | 项 | 现状 |
 |---|---|
-| 代码规范 | 373/373 文件 `declare(strict_types=1)` ✔；但零命名空间、零 `use`、无静态分析（无 phpstan/psalm/php-cs-fixer 配置） |
+| 代码规范 | 379/379 文件 `declare(strict_types=1)` ✔；但零命名空间、零 `use`、无静态分析（无 phpstan/psalm/php-cs-fixer 配置） |
 | 文档-代码一致性 | `docs/CODE-MAP.md` 只列 16 条路由（实际 53+45）；`api/openapi.json` 声明 6 个路径（`/api/v1/enterprises`、`/finance/summary`、`/integration/outbox`、`/integration/sagas/{key}`），**Api.php 一个都没实现**；`docs/API.md` 列 11 个端点，缺 `/api/v1/categories*`；`docs/DATA-LAYER.md` 说"没有连接任何数据库"，但 32 个视图直接连库；`docs/SECURITY-PERF.md` 说"无 API 鉴权/限流"，实际有 `ApiAuth`+`ApiRateLimiter`（只是默认关） |
-| 清单维护 | `bin/verify.php` 硬编码 338 条文件路径 + 145 个类名，新增文件必须手改，否则"自检"形同虚设；`releases` 目录不存在但 README/deploy 文档都指向它 |
+| 清单维护 | `bin/verify.php` 硬编码 338 条文件路径 + 136 个类名，新增文件必须手改，否则"自检"形同虚设；`releases` 目录不存在但 README/deploy 文档都指向它 |
 | 仓库体积 | `docs/` 22 MB（20.6 MB 是任务队列 md）；`storage/` 239 MB（`qa-tools` 149.6 MB、`backups` 41.1 MB、`preview` 32.8 MB、46 个 `migration-test-*` 残留目录） |
 | 发布机制 | `manifest.json` 对 634 个文件逐一 SHA-256（含 20 MB 队列 md），`bin/verify.php` 每次全量重算；`RELEASE` 单一文件无签署 |
 | 命名分散 | flash 键 20+ 种（`login_error`/`review_error`/`seller_error`/`kyc_error`/`msg_error`/`sv_error`/`inv_error`/`fu_error`/`em_error`/`project_error`/`supplier_error`/`crm_error`/`lead_error`/`pay_error`/`api_error`/`commission_error`/`credit_error`/`image_error`/`bom_error`/`category_admin_error`） |
@@ -417,7 +417,7 @@ tests → 任意层（含 app/Data 死代码）
 3. `tests/access-control.php` 测的是不可达的 `AccessControl` 类，与线上 RBAC（`Rbac::can`）无关。
 4. 权限矩阵无测试：没有任何测试断言"buyer POST /materials 应 403"这类真实规则。
 5. CSRF 只有"token 长度 ≥32""登录页含 `_csrf`"正向断言，**无负例**（错误 token 应 403）。
-6. 路由覆盖：53 条 GET + 45 个 POST，`bin/verify.php` 只烟测 21 条 GET、0 个 POST 分支。
+6. 路由覆盖：53 条 GET + 45 个 POST，`bin/verify.php` 只烟测 20 条 GET、0 个 POST 分支。
 
 ---
 
@@ -427,9 +427,9 @@ tests → 任意层（含 app/Data 死代码）
 |---|---|---|
 | 迁移源 | `database/*.sql` 只有 **007–045**（39 个）；**001–006 缺失**，仅存在于 `database/generated/mats_platform_next/` 与 `.../next2/` 两份副本（各 77 张表） | 从零建库需手工拼两处；两份副本易分叉 |
 | 硬编码库名 | generated 目录内 9 处硬编码 `mats_platform_next(2)` 库名；5 处 DROP/TRUNCATE/DELETE | 误连/误删风险（RISK-REGISTER R1 已登记） |
-| 幂等性 | 65 处 `CREATE TABLE IF NOT EXISTS` ✔；但 8 个文件的 `ALTER TABLE ... ADD COLUMN/INDEX` **无幂等保护**（`010`、`012`、`014`、`033`、`034`、`039`、`042`） | 重跑迁移即失败 |
+| 幂等性 | 68 条 `CREATE TABLE IF NOT EXISTS` ✔；但 **7 个文件、8 条** `ALTER TABLE ... ADD COLUMN/INDEX` **无幂等保护**（`010`×2、`012`、`014`、`033`、`034`、`039`、`042`×2） | 重跑迁移即失败 |
 | 版本账本 | 无 `schema_migrations` 表；`app/Domain/MigrationRunner.php` 不可达 | 无法判断库当前版本 |
-| 表定义覆盖 | PHP 引用约 100 张表，`database/` 内仅定义 66 张；核心表 `user/role/org/org_member/store/material/listing/sales_order/sales_order_line/settlement` **在 `database/` 内无 DDL**（只在 generated 001–006） | 新环境 `CATALOG_SOURCE=db` 必挂 |
+| 表定义覆盖 | PHP 引用约 100 张表，`database/` 内仅 68 条 `CREATE TABLE IF NOT EXISTS`（67 张不同表）；核心表 `user/role/org/org_member/store/material/listing/sales_order/sales_order_line/settlement` **在 `database/` 内无 DDL**（只在 generated 001–006） | 新环境 `CATALOG_SOURCE=db` 必挂 |
 | 演示/dev schema | `database/dev-schema.sql` 只建 `materials/orders/order_lines`（3 表），与真实仓储用表完全不同 | `bin/dev-db.php` 只能跑 3 个测试 |
 | 目录残留 | `database/fixtures/category-samples.json` 80 KB 仅为 `admin-category-quality` 对账 | 可接受 |
 | 发布 | `docs/RELEASE-CHECKLIST.md`/`deploy/README.md` 要求 `releases/<id>` 副本，但 `platform/releases/` 不存在 | 文档与现状不符 |
@@ -526,7 +526,7 @@ tests → 任意层（含 app/Data 死代码）
 
 #### P0-14 审计落库（L）
 - 证据：`AuditTrail` 不可达；`audit_log` 表无请求路径写入；登录/权限/KYC/支付/审核均无审计。
-- 动作：新建 `database/035` 之外的 `audit_log(id, at, actor_id, actor_role, action, resource_type, resource_id, ip, request_id, payload_json, prev_hash, hash)`；接线 `AuditTrail` 持久化实现；在登录、角色变更、KYC 审核、支付/退款、review 审核、删除类操作写入；`bin/audit-verify.php` 校验哈希链。
+- 动作：新增 `database/046_audit_log.sql`（`audit_log(id, at, actor_id, actor_role, action, resource_type, resource_id, ip, request_id, payload_json, prev_hash, hash)`）；接线 `AuditTrail` 持久化实现；在登录、角色变更、KYC 审核、支付/退款、review 审核、删除类操作写入；`bin/audit-verify.php` 校验哈希链。
 - 验收：执行一次 `admin@demo` 审核 KYC 后，`SELECT action FROM audit_log` 出现 `kyc.review`；`php bin/audit-verify.php` 输出 `chain ok, n=N`。
 
 #### P0-15 敏感字段加密（M）
@@ -669,9 +669,9 @@ tests → 任意层（含 app/Data 死代码）
 - 验收：`grep -rn "JOIN material" app/ views/ bin/ | wc -l` ≤ 3（集中在 1–2 个仓储）。
 
 #### P2-04 队列脚本合并（S）
-- 证据：12 个 `*-queue-{mark,status}.php`，9 对 Jaccard ≥0.4。
+- 证据：`bin/` 中 markdown 队列脚本 17 个（`*-mark.php` 7、`*-status.php` 10），9 对行级 Jaccard ≥0.4（`dev-queue-mark` vs `ui-queue-mark` = 0.54）。
 - 动作：合并为 `bin/task-queue.php --queue=dev|ui|fin --mark|--status`（配置化队列文件与 ID 正则）。
-- 验收：`ls bin/*queue-* | wc -l` = 1；新旧行为 diff 为空。
+- 验收：`ls bin/*-mark.php bin/*-status.php | wc -l` = 1；新旧行为 diff 为空。
 
 #### P2-05 CLI 脚本分区（S）
 - 证据：`bin/` 74 个脚本混放（项目管理 40 / 审计 6 / DB 9 / 种子 7 / 其他）。
