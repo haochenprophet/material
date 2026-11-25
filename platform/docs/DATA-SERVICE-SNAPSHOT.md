@@ -22,6 +22,14 @@ GMV = Σ order.total
 完成率 = completed / 订单数
 ```
 
+## 命令
+
+```powershell
+php platform/bin/analytics-snapshot.php
+```
+
+输出当前库最近 5,000 订单/结算的 JSON 快照。当前库订单为空时返回零态摘要。
+
 ## 边界
 
 - 只读纯数组，不访问数据库。

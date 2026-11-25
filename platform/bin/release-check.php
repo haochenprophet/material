@@ -98,6 +98,7 @@ $checks = [
     'inventory_valuation' => PLATFORM_PATH . '/tests/inventory-valuation.php',
     'invoice_tax' => PLATFORM_PATH . '/tests/invoice-tax-engine.php',
     'analytics_snapshot' => PLATFORM_PATH . '/tests/analytics-snapshot.php',
+    'subscription_engine' => PLATFORM_PATH . '/tests/subscription-engine.php',
     'shipment_tracker' => PLATFORM_PATH . '/tests/shipment-tracker.php',
     'project_task_board' => PLATFORM_PATH . '/tests/project-task-board.php',
     'pricing_engine' => PLATFORM_PATH . '/tests/pricing-engine.php',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.37.0 — 2026-11-25
+
+### Subscription/Membership
+- SubscriptionEngine：计划、席位、试用、升级差价、取消、权益，11 PASS。
+- AUT-071 DONE；backlog 77/1000。
+
 ## 1.36.0 — 2026-11-25
 
 ### Data Service Snapshot
