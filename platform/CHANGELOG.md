@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.81.0 — 2026-11-25
+
+### A11y & Performance Batch
+- Lighthouse 首页 99/100/100，LCP 1.2s、CLS 0、TBT 100ms。
+- axe 8 页面 0 violations；多端 40 检查 0 横向溢出。
+- 可访问性与性能 UI-4551–UI-4800 批次验收；UI 队列 4800 DONE。
+
 ## 0.80.0 — 2026-11-25
 
 ### Service & Support Batch

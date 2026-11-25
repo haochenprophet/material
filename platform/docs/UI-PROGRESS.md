@@ -53,6 +53,17 @@
 | 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
 | 对比度 | axe：首页/BOM/搜索 0 violations |
 
+## Batch 14（UI-4551–UI-4800 可访问性与性能领域）
+
+| 指标 | 结果 |
+|---|---|
+| Lighthouse Performance | 99 |
+| Accessibility | 100 |
+| SEO | 100 |
+| LCP / CLS / TBT | 1.2s / 0 / 100ms |
+| axe 8 页面 | 0 violations |
+| 证据 | `UI-BATCH-9-A11Y-PERF.md`、`lh-home.json` |
+
 ## Batch 13（UI-4251–UI-4550 服务与支持领域）
 
 | 任务 | 验收 |
