@@ -11,13 +11,13 @@ final class CuiTheme
     public static function tokens(): array
     {
         return [
-            'brand'      => '#1e3a8a',
+            'brand'      => '#0071e3',
             'brand-2'    => '#0d9488',
-            'ink'        => '#0f172a',
-            'slate'      => '#334155',
-            'muted'      => '#64748b',
-            'line'       => '#e2e8f0',
-            'bg'         => '#f6f8fb',
+            'ink'        => '#1d1d1f',
+            'slate'      => '#424245',
+            'muted'      => '#6e6e73',
+            'line'       => '#d2d2d7',
+            'bg'         => '#f5f5f7',
             'card'       => '#ffffff',
             'ok'         => '#16a34a',
             'warn'       => '#d97706',

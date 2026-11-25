@@ -3,18 +3,20 @@
    令牌与 framework/CuiTheme.php 保持一致；改令牌先改 PHP。
    ========================================================================== */
 :root{
-  --brand:#1e3a8a; --brand-2:#0d9488; --ink:#0f172a; --slate:#334155;
-  --muted:#64748b; --line:#e2e8f0; --bg:#f6f8fb; --card:#fff;
+  --brand:#0071e3; --brand-2:#0d9488; --ink:#1d1d1f; --slate:#424245;
+  --muted:#6e6e73; --line:#d2d2d7; --bg:#f5f5f7; --card:#fff;
   --ok:#16a34a; --warn:#d97706; --danger:#b91c1c;
   --soft-blue:#eff6ff; --soft-teal:#f0fdfa; --soft-amber:#fffbeb; --soft-red:#fef2f2;
-  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.035);
+  --radius:18px; --shadow:0 1px 2px rgba(15,23,42,.035),0 8px 28px rgba(15,23,42,.04);
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Microsoft YaHei","Segoe UI",-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-decoration:none}
 a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid rgba(0,113,227,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 img{max-width:100%;height:auto}
 button,input,select,textarea{font:inherit}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -24,19 +26,19 @@ button,input,select,textarea{font:inherit}
 .only-mobile{display:none!important}
 
 /* shell */
-.app-shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
-.app-sidebar{position:sticky;top:0;height:100vh;background:#0b1220;color:#cbd5e1;padding:14px 10px;display:flex;flex-direction:column;gap:3px;overflow:auto;z-index:40}
-.brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;font-size:15px;padding:4px 8px 14px}
-.brand em{display:block;width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#38bdf8,#0d9488)}
-.side-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;color:#94a3b8;font-size:12.5px;font-weight:700}
-.side-item:hover{background:#111c33;color:#fff;text-decoration:none}
-.side-item.active{background:#172554;color:#fff}
+.app-shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.app-sidebar{position:sticky;top:0;height:100vh;background:#fff;color:#424245;padding:16px 12px 12px;display:flex;flex-direction:column;gap:0;overflow:auto;z-index:40;border-right:1px solid #e5e5ea}
+.brand{display:flex;align-items:center;gap:9px;color:#1d1d1f;font-weight:800;font-size:16px;letter-spacing:-.3px;padding:3px 9px 18px}
+.brand em{display:block;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#0071e3,#0d9488)}
+.side-group{margin:0 0 9px}.side-group-title{padding:9px 10px 6px;color:#86868b;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.side-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;color:#424245;font-size:12.5px;font-weight:600;line-height:1.25}
+.side-item:hover{background:#f5f5f7;color:#1d1d1f;text-decoration:none}
+.side-item.active{background:#e8f2ff;color:#0066cc}
 .side-item .ic{width:17px;height:17px}
-.side-foot{margin-top:auto;border-top:1px solid #1e293b;padding:12px 9px 2px;font-size:11px;color:#64748b;line-height:1.9}
-.side-foot a{color:#94a3b8}
+.side-foot{margin-top:auto;border-top:1px solid #e5e5ea;padding:12px 9px 2px;font-size:11px;color:#86868b;line-height:1.9}
+.side-foot a{color:#6e6e73}
 .app-main-wrap{min-width:0;display:flex;flex-direction:column}
 .app-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.app-logo{font-weight:900;color:var(--brand);font-size:13px;white-space:nowrap}
+.app-logo{display:none;font-weight:900;color:var(--brand);font-size:13px;white-space:nowrap}
 .app-logo:hover{text-decoration:none}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--slate);cursor:pointer;flex:0 0 auto}
 .icon-btn:hover{background:#f1f5f9;border-color:var(--line)}
@@ -642,6 +644,20 @@ mark{background:#fef08a;color:inherit;padding:0 1px;border-radius:2px}
   .bom-workflow-actions .btn{flex:1}
 }
 
+@media (max-width:760px){.app-logo{display:block}}
+@media (min-width:1600px){
+  .app-main{max-width:1520px}
+  .cat-hub-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+  body{font-size:15px}
+}
+@media (max-height:560px) and (min-width:900px){
+  .app-sidebar{width:200px;padding-top:10px}
+  .app-main{padding:12px 18px 18px}
+  .cat-hub{padding:14px}
+  .cat-hub-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cat-hub-card{min-height:112px}
+  .card{padding:12px 14px}
+}
 @media print{
   .app-sidebar,.app-header,.bottom-nav,.sticky-buy,.toast{display:none!important}
   .app-shell{display:block}
