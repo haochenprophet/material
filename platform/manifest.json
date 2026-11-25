@@ -3,7 +3,7 @@
     "version": "3.5.0",
     "release": "git-ai-test-v3.5.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-25T23:26:21+08:00",
+    "generated_at": "2026-11-25T23:27:06+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1824,7 +1824,7 @@
         "docs/CLOSURE-REPORT.md": {
             "size": 10061,
             "sha256": "94be65ee6e8a1183c4b827e086f5b4dc9d6068733e93c18d55aad71695a30767",
-            "mtime": "2026-11-25T23:26:20+08:00"
+            "mtime": "2026-11-25T23:27:05+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -2649,7 +2649,7 @@
         "docs/TEST-MATRIX.md": {
             "size": 4407,
             "sha256": "b9d04ca5cdc917d664f0ac889a83bdc00ec464649bc4b828f258999f43672517",
-            "mtime": "2026-11-25T23:26:20+08:00"
+            "mtime": "2026-11-25T23:27:05+08:00"
         },
         "docs/TRACEABILITY.md": {
             "size": 14392,
@@ -2719,7 +2719,7 @@
         "docs/UI-PROGRESS.md": {
             "size": 6816,
             "sha256": "1e1c6dd734c39dfdb6a4bbd4ff5475ef4c64becc195ac2c188d552113e5c9775",
-            "mtime": "2026-11-25T23:26:20+08:00"
+            "mtime": "2026-11-25T23:27:05+08:00"
         },
         "docs/UI-QA.md": {
             "size": 1533,
@@ -3203,13 +3203,13 @@
         },
         "tests/db-live.php": {
             "size": 2398,
-            "sha256": "864d35de9851e12485a30461667da1c11e316152099431e7afc1ee14ddcdcf43",
-            "mtime": "2026-11-25T23:26:14+08:00"
+            "sha256": "6d9a18b1e02ddf5938a562c399bd1541384e24e79d1f5251a852cabd29978e90",
+            "mtime": "2026-11-25T23:27:03+08:00"
         },
         "tests/db-optimization.php": {
             "size": 3541,
-            "sha256": "10baca7e41f06eaee284faba64af291e6044735901be6de275d4c5b24568a4e2",
-            "mtime": "2026-11-25T23:26:14+08:00"
+            "sha256": "5460772b72853c809eb184a589070e3f999a544f6364468f133f796138bb40be",
+            "mtime": "2026-11-25T23:27:03+08:00"
         },
         "tests/db.php": {
             "size": 1504,
@@ -3393,8 +3393,8 @@
         },
         "tests/migration-extended.php": {
             "size": 2602,
-            "sha256": "eb7b4609c0e87b02042e912ee618ce329ff4145492dcbe83c82362486b96e3fb",
-            "mtime": "2026-11-25T23:26:14+08:00"
+            "sha256": "9f73d06581422e74d5c050dd88246ea3280eb37dab84246261b5940a77690590",
+            "mtime": "2026-11-25T23:27:03+08:00"
         },
         "tests/migration-ledger.php": {
             "size": 2075,
