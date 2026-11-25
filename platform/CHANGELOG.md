@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0 — 2026-11-25
+
+### 10,000 DB Audit/Plan Task Execution
+- 生成并执行 10,000 条数据库优化任务（9,000 AUDIT + 1,000 PLAN）。
+- 队列：`DB-OPTIMIZATION-QUEUE-10000.md`；报告：`DB-OPTIMIZATION-EXECUTION-REPORT-10000.md`。
+- 追加 6 个覆盖索引（031），累计 18 个优化索引；索引条目 612。
+- 明确：DONE 是审计/方案完成，不等于 1M 在线/200k QPS/50M 行已达成。
+
 ## 1.5.0 — 2026-11-25
 
 ### Comprehensive DB Optimization Knowledge Queue V2

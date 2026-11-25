@@ -189,7 +189,7 @@ tests/a11y.php            38 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
 tests/regression.php      31 PASS / 1 SKIP
-verify.php               411 PASS
+verify.php               412 PASS
 release-check.php         59 READY
 ```
 

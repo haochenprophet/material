@@ -26,7 +26,7 @@ php platform/bin/release-check.php
 
 关键数据：
 
-- `verify.php` 411 PASS / 0 FAIL
+- `verify.php` 412 PASS / 0 FAIL
 - 51 个测试文件全部 PASS
 - `mats_platform_next2` 119 对象（含 016–028 供应链/物料/索引/视图/事件）/种子
 - 旧 `materiel` 13 表/0 行

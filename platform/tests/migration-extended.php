@@ -21,8 +21,8 @@ function check(string $name, bool $cond, string $detail = ''): void
 }
 
 echo '格物致知 migration extended tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
-$files = ['007_commerce.sql', '008_reputation.sql', '009_merchant_kyc.sql', '010_material_image.sql', '011_sandbox_payment.sql', '012_commission_version.sql', '013_api_auth.sql', '014_category_catalog.sql', '015_legacy_parts.sql', '016_supply_chain_core.sql', '017_supply_quote.sql', '018_material_alternative.sql', '019_shortage.sql', '020_forecast.sql', '021_allocation.sql', '022_contract.sql', '023_bom_version.sql', '024_buyer_crm.sql', '025_supplier_master.sql', '026_material_master.sql', '027_db_optimization_indexes.sql', '028_db_summary_views.sql'];
-check('22 个增量文件', count($files) === 22);
+$files = ['007_commerce.sql', '008_reputation.sql', '009_merchant_kyc.sql', '010_material_image.sql', '011_sandbox_payment.sql', '012_commission_version.sql', '013_api_auth.sql', '014_category_catalog.sql', '015_legacy_parts.sql', '016_supply_chain_core.sql', '017_supply_quote.sql', '018_material_alternative.sql', '019_shortage.sql', '020_forecast.sql', '021_allocation.sql', '022_contract.sql', '023_bom_version.sql', '024_buyer_crm.sql', '025_supplier_master.sql', '026_material_master.sql', '027_db_optimization_indexes.sql', '028_db_summary_views.sql', '031_second_index_batch.sql'];
+check('23 个增量文件', count($files) === 23);
 foreach ($files as $f) {
     check('文件 ' . $f, is_file(PLATFORM_PATH . '/database/' . $f));
 }

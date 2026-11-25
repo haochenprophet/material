@@ -16,7 +16,7 @@
 | 慢查询阈值 | `long_query_time=10s → 1s`，slow log ON |
 | 缓冲池 | `128MB → 1GB`（在线调整） |
 | IO/线程 | `innodb_io_capacity=1000`，`thread_cache_size=64` |
-| 索引 | 新增 12 个高并发路径索引（库存/流水/事件/需求/缺口/分配/报价/订单/支付/物料/列表） |
+| 索引 | 新增 18 个高并发路径索引（库存/流水/事件/需求/缺口/分配/报价/订单/支付/物料/列表） |
 | 视图 | `v_sc_inventory_available`、`v_sc_open_shortages` |
 | 汇总表 | `sc_inventory_summary` |
 | 事件 | `ev_sc_inventory_summary_refresh`，每 5 分钟刷新，状态 ENABLED |
