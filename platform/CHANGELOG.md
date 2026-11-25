@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.82.0 — 2026-11-26
+
+### Refund Engine
+- RefundEngine：部分/累计/幂等/原因；14 PASS。
+- 支付域重复任务去重；backlog 391/2100。
+
 ## 1.81.0 — 2026-11-26
 
 ### Payment Gateway Router

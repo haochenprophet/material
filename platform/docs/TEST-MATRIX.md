@@ -6,7 +6,7 @@
 
 | 命令 | PASS | 覆盖 |
 |---|---|---|
-| `php platform/bin/verify.php` | 558 | 路由/API/页面/manifest/旧代码 |
+| `php platform/bin/verify.php` | 560 | 路由/API/页面/manifest/旧代码 |
 | `php platform/tests/run.php` | 31 | 状态机/定价/BOM/规则 |
 | `php platform/tests/api.php` | 23 | API 信封/订单/报价/BOM |
 | `php platform/tests/db.php` | 7 | 配置/仓储/失败路径 |
@@ -67,7 +67,7 @@
 ## 3. 总览
 
 - 测试文件：51
-- `release-check.php`：127 项（123 离线 + 4 DB live）
+- `release-check.php`：128 项（124 离线 + 4 DB live）
 - 离线套件：48 个
 - live：4 个（设置 `DB_USER` 时）
 - 断言总数：约 328（各套件 PASS 相加，不含重复的 verify 子检查）
