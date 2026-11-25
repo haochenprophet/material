@@ -22,9 +22,9 @@ function check(string $name, bool $cond, string $detail = ''): void
 
 echo '物格云 category pages tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $cats = MaterialCategory::all();
-check('14 个品类', count($cats) === 14);
+check('21 个品类', count($cats) === 21);
 check('总样本 25270', array_sum(array_map(static fn ($c) => empty($c['virtual']) ? (int) $c['count'] : 0, $cats)) === 25270);
-check('字段完整', count(array_filter($cats, static fn ($c) => isset($c['name'], $c['legacy_type'], $c['subs'], $c['params'], $c['icon']))) === 14);
+check('字段完整', count(array_filter($cats, static fn ($c) => isset($c['name'], $c['legacy_type'], $c['subs'], $c['params'], $c['icon']))) === 21);
 check('默认品类', MaterialCategory::find(MaterialCategory::defaultKey()) !== null);
 check('非法品类', MaterialCategory::find('no-such') === null);
 check('搜索电阻', count(MaterialCategory::search('电阻')) === 1);
@@ -35,9 +35,9 @@ foreach ($cats as $key => $c) {
     $hits = MaterialCategory::search((string) $c['name']);
     if ($hits === [] || $hits[0]['key'] !== $key) { $allSearch = false; break; }
 }
-check('14 类均可搜索直达', $allSearch);
+check('21 类均可搜索直达', $allSearch);
 $fixture = json_decode((string) file_get_contents(PLATFORM_PATH . '/database/fixtures/category-samples.json'), true);
-check('fixture 14 类', is_array($fixture) && count($fixture['categories']) === 14);
+check('fixture 21 类', is_array($fixture) && count($fixture['categories']) === 21);
 $samples = 0;
 $badSample = false;
 foreach ($fixture['categories'] as $k => $c) {
@@ -46,7 +46,7 @@ foreach ($fixture['categories'] as $k => $c) {
         if (!isset($s['part_number'], $s['component_name'], $s['package'], $s['subcategory_key'])) { $badSample = true; }
     }
 }
-check('fixture 112 样本', $samples === 112);
+check('fixture 168 样本', $samples === 168);
 check('样本字段', !$badSample);
 $dup = false;
 foreach ($fixture['categories'] as $c) {
@@ -54,7 +54,7 @@ foreach ($fixture['categories'] as $c) {
     if (count($pns) !== count(array_unique($pns))) { $dup = true; }
 }
 check('fixture 无重复料号', !$dup);
-check('子类映射存在', count(array_filter($fixture['categories'], static fn ($c) => isset($cats[$c['key']]))) === 14);
+check('子类映射存在', count(array_filter($fixture['categories'], static fn ($c) => isset($cats[$c['key']]))) === 21);
 
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

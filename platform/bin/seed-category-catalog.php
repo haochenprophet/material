@@ -28,6 +28,7 @@ if ($stores === []) {
     fwrite(STDERR, "没有 active 店铺\n");
     exit(2);
 }
+$virtualKeys = array_keys(array_filter($config, static fn (array $m): bool => !empty($m['virtual'])));
 $categoryIdMap = ['resistor' => 12, 'capacitor' => 12, 'inductor' => 12, 'connector' => 11, 'discrete' => 12, 'ic' => 13, 'cpu' => 13, 'chipset' => 13, 'memory' => 13, 'programmable' => 13, 'communication' => 14, 'system' => 14, 'mechanical' => 12];
 $priceBase = ['resistor' => [0.02, 2], 'capacitor' => [0.05, 8], 'inductor' => [0.10, 12], 'connector' => [0.50, 50], 'discrete' => [0.10, 15], 'ic' => [2, 200], 'cpu' => [80, 2000], 'chipset' => [10, 300], 'memory' => [8, 500], 'programmable' => [3, 80], 'communication' => [20, 300], 'system' => [5, 100], 'mechanical' => [0.05, 5]];
 $insertedM = 0;
@@ -38,6 +39,8 @@ try {
     foreach ($fixture['categories'] as $key => $cat) {
         $meta = $config[$key] ?? null;
         if ($meta === null) { continue; }
+        $virtualIndex = array_search($key, $virtualKeys, true);
+        $brandId = $virtualIndex === false ? 1 : ((int) $virtualIndex + 1);
         foreach ($cat['samples'] as $i => $s) {
             $code = 'CAT-' . strtoupper($key) . '-' . str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT);
             $stmt = $pdo->prepare('SELECT id FROM material WHERE code=? LIMIT 1');
@@ -55,8 +58,8 @@ try {
                     'source' => 'hardware.sql / Greatwall CIS',
                     'sample' => true,
                 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-                $ins = $pdo->prepare("INSERT INTO material (uuid,code,part_number,name,description,category_id,category_key,subcategory_key,brand_id,manufacturer_id,package_id,lifecycle_status,rohs,attributes_summary) VALUES (?,?,?,?,?,?,?,?,1,1,1,'active','yes',?)");
-                $ins->execute([$uuid, $code, $s['part_number'], $name, $s['description'], $categoryIdMap[$key] ?? 12, $key, $s['subcategory_key'], $attrs]);
+                $ins = $pdo->prepare("INSERT INTO material (uuid,code,part_number,name,description,category_id,category_key,subcategory_key,brand_id,manufacturer_id,package_id,lifecycle_status,rohs,attributes_summary) VALUES (?,?,?,?,?,?,?,?,?,?,?,'active','yes',?)");
+                $ins->execute([$uuid, $code, $s['part_number'], $name, $s['description'], $categoryIdMap[$key] ?? 12, $key, $s['subcategory_key'], $brandId, 1, 1, $attrs]);
                 $mid = (int) $pdo->lastInsertId();
                 $insertedM++;
             }

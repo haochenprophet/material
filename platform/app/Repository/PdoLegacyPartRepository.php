@@ -15,18 +15,25 @@ final class PdoLegacyPartRepository
     {
         $where = [];
         $args = [];
-        if ($categoryKey === 'optoelectronics') {
-            $opto = "(component_name LIKE '%LED%' OR component_name LIKE '%OPTO%' OR component_name LIKE '%PHOTO%' OR component_name LIKE '%LASER%' OR component_name LIKE '%DISPLAY%' OR description LIKE '%LED%' OR description LIKE '%OPTO%' OR description LIKE '%PHOTO%' OR description LIKE '%LASER%' OR description LIKE '%DISPLAY%')";
-            $where[] = $opto;
-            $subMap = [
-                'led_driver' => "(component_name LIKE '%LED DRIVER%' OR description LIKE '%LED DRIVER%')",
-                'photo_sensor' => "(component_name LIKE '%PHOTO SENSOR%' OR component_name LIKE '%LIGHT SENSOR%' OR component_name LIKE '%PHOTODIODE%' OR description LIKE '%PHOTO SENSOR%' OR description LIKE '%LIGHT SENSOR%')",
-                'optocoupler' => "(component_name LIKE '%OPTO%' OR component_name LIKE '%COUPLER%' OR description LIKE '%OPTO%' OR description LIKE '%COUPLER%')",
-                'laser' => "(component_name LIKE '%LASER%' OR description LIKE '%LASER%')",
-                'display' => "(component_name LIKE '%DISPLAY%' OR component_name LIKE '%LCD%' OR component_name LIKE '%OLED%' OR description LIKE '%DISPLAY%')",
-                'led' => "(component_name LIKE '%LED%' OR description LIKE '%LED%')",
-            ];
-            if ($sub !== '' && isset($subMap[$sub])) { $where[] = $subMap[$sub]; }
+        $meta = MaterialCategory::find($categoryKey);
+        if ($meta !== null && !empty($meta['virtual'])) {
+            $ors = [];
+            foreach (($meta['keywords'] ?? []) as $kw) {
+                $ors[] = '(component_name LIKE ? OR description LIKE ? OR value LIKE ?)';
+                $like = '%' . $kw . '%';
+                array_push($args, $like, $like, $like);
+            }
+            $where[] = $ors === [] ? '1=0' : '(' . implode(' OR ', $ors) . ')';
+            if ($sub !== '' && isset($meta['sub_keywords'][$sub]) && $meta['sub_keywords'][$sub] !== []) {
+                $subOrs = [];
+                foreach ((array) $meta['sub_keywords'][$sub] as $kw) {
+                    $subOrs[] = '(component_name LIKE ? OR description LIKE ?)';
+                    $like = '%' . $kw . '%';
+                    $args[] = $like;
+                    $args[] = $like;
+                }
+                $where[] = '(' . implode(' OR ', $subOrs) . ')';
+            }
         } else {
             $where[] = 'category_key=?';
             $args[] = $categoryKey;
@@ -84,13 +91,21 @@ final class PdoLegacyPartRepository
     /** @return array<string, int> */
     public function subCounts(string $categoryKey): array
     {
-        if ($categoryKey === 'optoelectronics') {
+        $meta = MaterialCategory::find($categoryKey);
+        if ($meta !== null && !empty($meta['virtual'])) {
             [$where, $args] = $this->where($categoryKey);
-            $stmt = $this->pdo->prepare("SELECT component_name,description FROM legacy_part WHERE {$where}");
+            $stmt = $this->pdo->prepare("SELECT component_name,description,value FROM legacy_part WHERE {$where}");
             $stmt->execute($args);
             $out = [];
             foreach ($stmt->fetchAll() ?: [] as $r) {
-                $sub = LegacyPartClassifier::subcategory('optoelectronics', (string) $r['component_name'] . ' ' . (string) $r['description']);
+                $text = strtoupper((string) $r['component_name'] . ' ' . (string) $r['description'] . ' ' . (string) $r['value']);
+                $sub = 'other';
+                foreach (($meta['sub_keywords'] ?? []) as $sk => $keywords) {
+                    foreach ((array) $keywords as $kw) {
+                        if ($kw !== '' && str_contains($text, strtoupper((string) $kw))) { $sub = $sk; break 2; }
+                    }
+                }
+                if (!isset($meta['subs'][$sub])) { $sub = 'other'; }
                 $out[$sub] = ($out[$sub] ?? 0) + 1;
             }
             return $out;

@@ -1,7 +1,7 @@
 {
     "source": "material/database/hardware.sql",
     "source_table": "Greatwall CIS",
-    "generated_at": "2026-11-25T14:15:49+08:00",
+    "generated_at": "2026-11-25T14:27:23+08:00",
     "total_rows": 25267,
     "categories": {
         "resistor": {
@@ -1020,7 +1020,7 @@
         },
         "optoelectronics": {
             "key": "optoelectronics",
-            "legacy_count": 370,
+            "legacy_count": 413,
             "samples": [
                 {
                     "part_number": "02033-00050000",
@@ -1046,8 +1046,8 @@
                     "description": "LITEON CHIPLED-8",
                     "value": "LTR-553ALS-01",
                     "package": "SMD",
-                    "subcategory_key": "other",
-                    "subcategory_name": "其他光电"
+                    "subcategory_key": "led",
+                    "subcategory_name": "LED"
                 },
                 {
                     "part_number": "06087-00010000",
@@ -1059,13 +1059,13 @@
                     "subcategory_name": "LED 驱动"
                 },
                 {
-                    "part_number": "06087-00760200",
-                    "component_name": "LED DRIVE IT8232FN-56B/BX-AS02",
-                    "description": "[HE]ITE QFN-32",
-                    "value": "IT8232FN-56B/BX-AS02",
+                    "part_number": "07039-00060100",
+                    "component_name": "PHOTO INTERRUPTER Q65110A1209",
+                    "description": "[HF]OSRAM BPW34S",
+                    "value": "Q65110A1209",
                     "package": "SMD",
-                    "subcategory_key": "led",
-                    "subcategory_name": "LED"
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他光电"
                 },
                 {
                     "part_number": "TEMP154",
@@ -1093,6 +1093,552 @@
                     "package": "SMD",
                     "subcategory_key": "display",
                     "subcategory_name": "显示"
+                }
+            ]
+        },
+        "mobile-parts": {
+            "key": "mobile-parts",
+            "legacy_count": 1867,
+            "samples": [
+                {
+                    "part_number": "01G013070000",
+                    "component_name": "CPU PINEVIEW 902394 FCBGA8-559",
+                    "description": "[GA]INTEL 559 1.6GHZ 512KB A1",
+                    "value": "MICRO-FCBGA8-559",
+                    "package": "SMD",
+                    "subcategory_key": "audio",
+                    "subcategory_name": "音频/马达"
+                },
+                {
+                    "part_number": "02006-00030000",
+                    "component_name": "C.S ATMXT154EXES-CU VFBGA-49",
+                    "description": "[HF]ATMEL TOUCHSCREEN CONTROLLER",
+                    "value": "ATMXT154EXES-CU",
+                    "package": "SMD",
+                    "subcategory_key": "display",
+                    "subcategory_name": "显示/触控"
+                },
+                {
+                    "part_number": "02006-00130000",
+                    "component_name": "C.S AT90USB1286-MU QFN64",
+                    "description": "[HF]ATMEL/FLASH MCU/128K/2.7-5.5V",
+                    "value": "AT90USB1286-MU",
+                    "package": "SMD",
+                    "subcategory_key": "structure",
+                    "subcategory_name": "结构/连接"
+                },
+                {
+                    "part_number": "02061-00080100",
+                    "component_name": "C.S IO3737LU B1 QFN-40",
+                    "description": "[HF]ENE MOBILE IO CONTROLLER",
+                    "value": "IO3737LUB1",
+                    "package": "SMD",
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他"
+                },
+                {
+                    "part_number": "04081-00051300",
+                    "component_name": "CAMERA MODULE 0.3M PIXEL",
+                    "description": "[GA]HIMAX/HW82D1-HJ001H041",
+                    "value": "HW82D1-HJ001H041",
+                    "package": "SMD",
+                    "subcategory_key": "camera",
+                    "subcategory_name": "摄像头"
+                },
+                {
+                    "part_number": "04G580064100",
+                    "component_name": "EP90 GPS CHIP ANTENNA",
+                    "description": "[GA]INPAQ/ACD-5036-A3-CC-S",
+                    "value": "ACD-5036-A3-CC-S",
+                    "package": "SMD",
+                    "subcategory_key": "rf",
+                    "subcategory_name": "射频/天线"
+                },
+                {
+                    "part_number": "06050-00780000",
+                    "component_name": "USB CHARGER MAX14637EVB+T",
+                    "description": "[HF]MAXIM UTQFN-10",
+                    "value": "MAX14637EVB+T",
+                    "package": "SMD",
+                    "subcategory_key": "battery",
+                    "subcategory_name": "电池/充电"
+                },
+                {
+                    "part_number": "02000-00070000",
+                    "component_name": "C.S BD2610GW CSP224",
+                    "description": "[HF]ROHM PMIC",
+                    "value": "BD2610GW",
+                    "package": "SMD",
+                    "subcategory_key": "audio",
+                    "subcategory_name": "音频/马达"
+                }
+            ]
+        },
+        "automotive": {
+            "key": "automotive",
+            "legacy_count": 2177,
+            "samples": [
+                {
+                    "part_number": "01G013190000",
+                    "component_name": "CPU LINCROFT FCMB3 QS",
+                    "description": "[HF]INT 518 1.5GHZ 512KB",
+                    "value": "LINCROFT",
+                    "package": "SMD",
+                    "subcategory_key": "mcu",
+                    "subcategory_name": "控制/MCU"
+                },
+                {
+                    "part_number": "02000-00020000",
+                    "component_name": "C.S MAX77663AEMJ+ eMGA-90",
+                    "description": "[HF]MAXIM POWER MANAGE",
+                    "value": "MAX77663AEMJ+",
+                    "package": "SMD",
+                    "subcategory_key": "power",
+                    "subcategory_name": "功率/驱动"
+                },
+                {
+                    "part_number": "02006-00120000",
+                    "component_name": "C.S ATMXT540SXES-CCUR UFBGA-72",
+                    "description": "[HF]ATMEL TOUCHSCREEN SENSOR",
+                    "value": "ATMXT540SXES-CCU",
+                    "package": "SMD",
+                    "subcategory_key": "sensor",
+                    "subcategory_name": "传感器"
+                },
+                {
+                    "part_number": "06016-02210000",
+                    "component_name": "ANALOG SW. SN74CBT3384CDGVR",
+                    "description": "TI TVSOP-24",
+                    "value": "SN74CBT3384CDGVR",
+                    "package": "SMD",
+                    "subcategory_key": "protection",
+                    "subcategory_name": "保护"
+                },
+                {
+                    "part_number": "06066-00010000",
+                    "component_name": "AUDIO SW. TS3A225ERTER/WQFN-16",
+                    "description": "[HF]TI/AUTO AUDIO HEADSET SW",
+                    "value": "TS3A225ERTER",
+                    "package": "SMD",
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他"
+                },
+                {
+                    "part_number": "06073-00510000",
+                    "component_name": "MULTI FUN SEN. LTR-553ALS-01",
+                    "description": "LITEON CHIPLED-8",
+                    "value": "LTR-553ALS-01",
+                    "package": "SMD",
+                    "subcategory_key": "lighting",
+                    "subcategory_name": "车灯/显示"
+                },
+                {
+                    "part_number": "temp_T_003398",
+                    "component_name": "connector12016-00630500",
+                    "description": "connector12016-00630500",
+                    "value": "BTOB_CON_54P",
+                    "package": "SMD",
+                    "subcategory_key": "connector",
+                    "subcategory_name": "连接器"
+                },
+                {
+                    "part_number": "02089-00020000",
+                    "component_name": "C.S ARCTICLINK 3 S2 WLCSP-30",
+                    "description": "[HF]QUICKLOGIC",
+                    "value": "ARCTICLINK",
+                    "package": "SMD",
+                    "subcategory_key": "mcu",
+                    "subcategory_name": "控制/MCU"
+                }
+            ]
+        },
+        "robotics": {
+            "key": "robotics",
+            "legacy_count": 1379,
+            "samples": [
+                {
+                    "part_number": "02000-00020000",
+                    "component_name": "C.S MAX77663AEMJ+ eMGA-90",
+                    "description": "[HF]MAXIM POWER MANAGE",
+                    "value": "MAX77663AEMJ+",
+                    "package": "SMD",
+                    "subcategory_key": "power",
+                    "subcategory_name": "电源"
+                },
+                {
+                    "part_number": "02006-00080000",
+                    "component_name": "C.S ATTINY40-MMH VQFN-20",
+                    "description": "[HF]ATMEL FLASH MCU",
+                    "value": "ATTINY40-MMH",
+                    "package": "SMD",
+                    "subcategory_key": "controller",
+                    "subcategory_name": "控制器/MCU"
+                },
+                {
+                    "part_number": "02006-00120000",
+                    "component_name": "C.S ATMXT540SXES-CCUR UFBGA-72",
+                    "description": "[HF]ATMEL TOUCHSCREEN SENSOR",
+                    "value": "ATMXT540SXES-CCU",
+                    "package": "SMD",
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他"
+                },
+                {
+                    "part_number": "02020-00210100",
+                    "component_name": "C.S LIS3DSHTR LGA-16",
+                    "description": "[HE]ST MEMS_ACCELEROMETER",
+                    "value": "LIS3DSHTR",
+                    "package": "SMD",
+                    "subcategory_key": "encoder",
+                    "subcategory_name": "编码器/传感"
+                },
+                {
+                    "part_number": "04030-00170000",
+                    "component_name": "VIBRATION MOTOR",
+                    "description": "[GA]SELMAG/GS-2703",
+                    "value": "VIBRATOR_3P",
+                    "package": "SMD",
+                    "subcategory_key": "motor",
+                    "subcategory_name": "电机/驱动"
+                },
+                {
+                    "part_number": "temp_T_003398",
+                    "component_name": "connector12016-00630500",
+                    "description": "connector12016-00630500",
+                    "value": "BTOB_CON_54P",
+                    "package": "SMD",
+                    "subcategory_key": "structure",
+                    "subcategory_name": "结构/连接"
+                },
+                {
+                    "part_number": "02155-00010000",
+                    "component_name": "C.S MAX77612AEWJ+ WLP-90",
+                    "description": "[HF]MAXIM POWER MANAGEMENT",
+                    "value": "MAX77612AEWJ+",
+                    "package": "SMD",
+                    "subcategory_key": "power",
+                    "subcategory_name": "电源"
+                },
+                {
+                    "part_number": "06016-000100GW",
+                    "component_name": "POWER SW. SY6288E1AAC SOT23-5",
+                    "description": "SILERGY/SY6288E1AAC",
+                    "value": "SY6288E1AAC",
+                    "package": "SMD",
+                    "subcategory_key": "power",
+                    "subcategory_name": "电源"
+                }
+            ]
+        },
+        "home-appliances": {
+            "key": "home-appliances",
+            "legacy_count": 701,
+            "samples": [
+                {
+                    "part_number": "02002-000703DP",
+                    "component_name": "C.S CAPE VERDE PRX FCBGA-962",
+                    "description": "[GA]AMD 215-0825412",
+                    "value": "VERDE_PRX",
+                    "package": "SMD",
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他"
+                },
+                {
+                    "part_number": "02006-00030000",
+                    "component_name": "C.S ATMXT154EXES-CU VFBGA-49",
+                    "description": "[HF]ATMEL TOUCHSCREEN CONTROLLER",
+                    "value": "ATMXT154EXES-CU",
+                    "package": "SMD",
+                    "subcategory_key": "display",
+                    "subcategory_name": "显示/按键"
+                },
+                {
+                    "part_number": "02006-00080000",
+                    "component_name": "C.S ATTINY40-MMH VQFN-20",
+                    "description": "[HF]ATMEL FLASH MCU",
+                    "value": "ATTINY40-MMH",
+                    "package": "SMD",
+                    "subcategory_key": "control",
+                    "subcategory_name": "控制/MCU"
+                },
+                {
+                    "part_number": "02006-00120000",
+                    "component_name": "C.S ATMXT540SXES-CCUR UFBGA-72",
+                    "description": "[HF]ATMEL TOUCHSCREEN SENSOR",
+                    "value": "ATMXT540SXES-CCU",
+                    "package": "SMD",
+                    "subcategory_key": "sensor",
+                    "subcategory_name": "传感"
+                },
+                {
+                    "part_number": "04030-00170000",
+                    "component_name": "VIBRATION MOTOR",
+                    "description": "[GA]SELMAG/GS-2703",
+                    "value": "VIBRATOR_3P",
+                    "package": "SMD",
+                    "subcategory_key": "motor",
+                    "subcategory_name": "电机/压缩机"
+                },
+                {
+                    "part_number": "06004-00820000",
+                    "component_name": "CMOS INVERTER 74LVC2G04GW",
+                    "description": "[HE]NXP SOT363",
+                    "value": "74LVC2G04GW",
+                    "package": "SMD",
+                    "subcategory_key": "power",
+                    "subcategory_name": "电源/功率"
+                },
+                {
+                    "part_number": "02149-00010000",
+                    "component_name": "C.S CM3217A3OG OPLGA4",
+                    "description": "[HF]CAPELLA",
+                    "value": "CM3217A3OG",
+                    "package": "SMD",
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他"
+                },
+                {
+                    "part_number": "02149-00020000",
+                    "component_name": "C.S CM3218A3OP OPLGA6",
+                    "description": "[GA]CAPELLA",
+                    "value": "CM3218A3OP",
+                    "package": "SMD",
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他"
+                }
+            ]
+        },
+        "iot": {
+            "key": "iot",
+            "legacy_count": 556,
+            "samples": [
+                {
+                    "part_number": "02000-00070000",
+                    "component_name": "C.S BD2610GW CSP224",
+                    "description": "[HF]ROHM PMIC",
+                    "value": "BD2610GW",
+                    "package": "SMD",
+                    "subcategory_key": "power",
+                    "subcategory_name": "电源"
+                },
+                {
+                    "part_number": "02001-00460000",
+                    "component_name": "C.S PMB5502 P10 BGA-208",
+                    "description": "[HF]INTEL WIFI LNP",
+                    "value": "PMB5502",
+                    "package": "SMD",
+                    "subcategory_key": "wireless",
+                    "subcategory_name": "无线通信"
+                },
+                {
+                    "part_number": "02006-00080000",
+                    "component_name": "C.S ATTINY40-MMH VQFN-20",
+                    "description": "[HF]ATMEL FLASH MCU",
+                    "value": "ATTINY40-MMH",
+                    "package": "SMD",
+                    "subcategory_key": "mcu",
+                    "subcategory_name": "MCU/模块"
+                },
+                {
+                    "part_number": "02006-00120000",
+                    "component_name": "C.S ATMXT540SXES-CCUR UFBGA-72",
+                    "description": "[HF]ATMEL TOUCHSCREEN SENSOR",
+                    "value": "ATMXT540SXES-CCU",
+                    "package": "SMD",
+                    "subcategory_key": "sensor",
+                    "subcategory_name": "传感"
+                },
+                {
+                    "part_number": "04G580068000",
+                    "component_name": "EP102 PATCH ANTENNA",
+                    "description": "[HF]INPAQ/PA1575MR4G-178-HZP",
+                    "value": "ANTENNA_1P",
+                    "package": "DIP",
+                    "subcategory_key": "antenna",
+                    "subcategory_name": "天线"
+                },
+                {
+                    "part_number": "02000-00070100",
+                    "component_name": "C.S BD2610GW CSP224 A2",
+                    "description": "[HF]ROHM PMIC",
+                    "value": "BD2610GW",
+                    "package": "SMD",
+                    "subcategory_key": "power",
+                    "subcategory_name": "电源"
+                },
+                {
+                    "part_number": "02032-00060000",
+                    "component_name": "C.S PSNB5072A ZNB-289",
+                    "description": "[HF]TI PMIC",
+                    "value": "PSNB5072A",
+                    "package": "SMD",
+                    "subcategory_key": "power",
+                    "subcategory_name": "电源"
+                },
+                {
+                    "part_number": "02032-00060400",
+                    "component_name": "C.S SNB5072CZNBR ZNB289",
+                    "description": "[HF]TI PMIC",
+                    "value": "SNB5072CZNBR",
+                    "package": "SMD",
+                    "subcategory_key": "power",
+                    "subcategory_name": "电源"
+                }
+            ]
+        },
+        "power-battery": {
+            "key": "power-battery",
+            "legacy_count": 2179,
+            "samples": [
+                {
+                    "part_number": "02000-00020000",
+                    "component_name": "C.S MAX77663AEMJ+ eMGA-90",
+                    "description": "[HF]MAXIM POWER MANAGE",
+                    "value": "MAX77663AEMJ+",
+                    "package": "SMD",
+                    "subcategory_key": "passive",
+                    "subcategory_name": "电容/电感"
+                },
+                {
+                    "part_number": "02000-00070000",
+                    "component_name": "C.S BD2610GW CSP224",
+                    "description": "[HF]ROHM PMIC",
+                    "value": "BD2610GW",
+                    "package": "SMD",
+                    "subcategory_key": "pmic",
+                    "subcategory_name": "电源管理"
+                },
+                {
+                    "part_number": "06050-00780000",
+                    "component_name": "USB CHARGER MAX14637EVB+T",
+                    "description": "[HF]MAXIM UTQFN-10",
+                    "value": "MAX14637EVB+T",
+                    "package": "SMD",
+                    "subcategory_key": "charger",
+                    "subcategory_name": "充电"
+                },
+                {
+                    "part_number": "06053-00010000",
+                    "component_name": "MOSFET DRIVER IC NCP5911MNTBG",
+                    "description": "[HF]ONSEMI DFN-8",
+                    "value": "NCP5911MNTBG",
+                    "package": "SMD",
+                    "subcategory_key": "mosfet",
+                    "subcategory_name": "功率器件"
+                },
+                {
+                    "part_number": "temp_TAA1000299_0001",
+                    "component_name": "Battery 6pin pad",
+                    "description": "",
+                    "value": "BATTERY_6P",
+                    "package": "SMD",
+                    "subcategory_key": "battery",
+                    "subcategory_name": "电池"
+                },
+                {
+                    "part_number": "02002-000703DP",
+                    "component_name": "C.S CAPE VERDE PRX FCBGA-962",
+                    "description": "[GA]AMD 215-0825412",
+                    "value": "VERDE_PRX",
+                    "package": "SMD",
+                    "subcategory_key": "passive",
+                    "subcategory_name": "电容/电感"
+                },
+                {
+                    "part_number": "02149-00010000",
+                    "component_name": "C.S CM3217A3OG OPLGA4",
+                    "description": "[HF]CAPELLA",
+                    "value": "CM3217A3OG",
+                    "package": "SMD",
+                    "subcategory_key": "passive",
+                    "subcategory_name": "电容/电感"
+                },
+                {
+                    "part_number": "02149-00020000",
+                    "component_name": "C.S CM3218A3OP OPLGA6",
+                    "description": "[GA]CAPELLA",
+                    "value": "CM3218A3OP",
+                    "package": "SMD",
+                    "subcategory_key": "passive",
+                    "subcategory_name": "电容/电感"
+                }
+            ]
+        },
+        "sensors": {
+            "key": "sensors",
+            "legacy_count": 376,
+            "samples": [
+                {
+                    "part_number": "02000-00100000",
+                    "component_name": "C.S. WH88(R1) LQFP-48",
+                    "description": "[HF]MAGIC CONTROL DATA-BRIDGE",
+                    "value": "WH88",
+                    "package": "SMD",
+                    "subcategory_key": "magnetic",
+                    "subcategory_name": "磁/霍尔"
+                },
+                {
+                    "part_number": "02006-00120000",
+                    "component_name": "C.S ATMXT540SXES-CCUR UFBGA-72",
+                    "description": "[HF]ATMEL TOUCHSCREEN SENSOR",
+                    "value": "ATMXT540SXES-CCU",
+                    "package": "SMD",
+                    "subcategory_key": "other",
+                    "subcategory_name": "其他"
+                },
+                {
+                    "part_number": "02020-00090000",
+                    "component_name": "C.S LPS331APTR HCLGA-16L",
+                    "description": "[HF]ST PRESSURE SENSOR",
+                    "value": "LPS331APTR",
+                    "package": "SMD",
+                    "subcategory_key": "environment",
+                    "subcategory_name": "环境"
+                },
+                {
+                    "part_number": "02020-00100000",
+                    "component_name": "C.S STM8T143AU62TTR UFDFPN8",
+                    "description": "[HF]ST PROXIMITY SENSOR",
+                    "value": "STM8T143AU62TR",
+                    "package": "SMD",
+                    "subcategory_key": "optical",
+                    "subcategory_name": "光学/接近"
+                },
+                {
+                    "part_number": "02020-00210100",
+                    "component_name": "C.S LIS3DSHTR LGA-16",
+                    "description": "[HE]ST MEMS_ACCELEROMETER",
+                    "value": "LIS3DSHTR",
+                    "package": "SMD",
+                    "subcategory_key": "motion",
+                    "subcategory_name": "运动/姿态"
+                },
+                {
+                    "part_number": "04081-00051300",
+                    "component_name": "CAMERA MODULE 0.3M PIXEL",
+                    "description": "[GA]HIMAX/HW82D1-HJ001H041",
+                    "value": "HW82D1-HJ001H041",
+                    "package": "SMD",
+                    "subcategory_key": "image",
+                    "subcategory_name": "图像/摄像"
+                },
+                {
+                    "part_number": "02143-00010000",
+                    "component_name": "MAGNETIC IC AMI306 LGA-10",
+                    "description": "[HF]AICHI STEEL",
+                    "value": "AMI306",
+                    "package": "SMD",
+                    "subcategory_key": "magnetic",
+                    "subcategory_name": "磁/霍尔"
+                },
+                {
+                    "part_number": "02166-00010000",
+                    "component_name": "C.S WH8864(R5) LQFP-64",
+                    "description": "[HF]MAGIC CONTROL DATA-BRIDGE",
+                    "value": "WH8864",
+                    "package": "SMD",
+                    "subcategory_key": "magnetic",
+                    "subcategory_name": "磁/霍尔"
                 }
             ]
         }

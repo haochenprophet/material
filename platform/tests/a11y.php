@@ -54,9 +54,9 @@ foreach (array_keys(MaterialCategory::all()) as $slug) {
     $catLabel = $catLabel && str_contains($html, 'aria-label="最低价格"') && str_contains($html, 'aria-label="最高价格"');
     $catLd = $catLd && str_contains($html, 'application/ld+json');
 }
-check('14 品类 h1', $catH1);
-check('14 品类筛选 label', $catLabel);
-check('14 品类 JSON-LD', $catLd);
+check('21 品类 h1', $catH1);
+check('21 品类筛选 label', $catLabel);
+check('21 品类 JSON-LD', $catLd);
 check('品类页无正 tabindex', preg_match('/tabindex="[1-9]/', render('/category/resistor')) === 0);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

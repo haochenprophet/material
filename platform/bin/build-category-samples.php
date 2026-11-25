@@ -91,16 +91,26 @@ foreach ($categories as $key => $meta) {
     foreach ($samples as $s) { $seen[$key . ':' . $s['part_number']] = true; }
     $out['categories'][$key] = ['key' => $key, 'legacy_count' => (int) $meta['count'], 'samples' => $samples];
 }
-$optoMeta = $categories['optoelectronics'] ?? null;
-if ($optoMeta !== null) {
+foreach ($categories as $vkey => $vmeta) {
+    if (empty($vmeta['virtual'])) { continue; }
     $candidates = [];
     foreach ($rows as $r) {
         $text = (string) $r['Component_Name'] . ' ' . (string) $r['Description'] . ' ' . (string) $r['Value'];
-        if (!preg_match('/LED|OPTO|PHOTO|INFRARED|LASER|PHOTODIODE|PHOTOTRANS|DISPLAY|OLED|LCD/i', $text)) { continue; }
+        $upper = strtoupper($text);
+        $hit = false;
+        foreach (($vmeta['keywords'] ?? []) as $kw) {
+            if ($kw !== '' && str_contains($upper, strtoupper((string) $kw))) { $hit = true; break; }
+        }
+        if (!$hit) { continue; }
         $pn = trim((string) $r['Part Number']);
-        if ($pn === '' || isset($seen['optoelectronics:' . $pn])) { continue; }
-        $sub = LegacyPartClassifier::subcategory('optoelectronics', $text);
-        if (!isset($optoMeta['subs'][$sub])) { $sub = 'other'; }
+        if ($pn === '' || isset($seen[$vkey . ':' . $pn])) { continue; }
+        $sub = 'other';
+        foreach (($vmeta['sub_keywords'] ?? []) as $sk => $keywords) {
+            foreach ((array) $keywords as $kw) {
+                if ($kw !== '' && str_contains($upper, strtoupper((string) $kw))) { $sub = $sk; break 2; }
+            }
+        }
+        if (!isset($vmeta['subs'][$sub])) { $sub = 'other'; }
         $candidates[$sub][] = [
             'part_number' => mb_substr($pn, 0, 120),
             'component_name' => mb_substr(trim((string) $r['Component_Name']), 0, 180),
@@ -108,7 +118,7 @@ if ($optoMeta !== null) {
             'value' => mb_substr(trim((string) $r['Value']), 0, 120),
             'package' => mb_substr(trim((string) $r['Package_Type']), 0, 40),
             'subcategory_key' => $sub,
-            'subcategory_name' => $optoMeta['subs'][$sub],
+            'subcategory_name' => (string) ($vmeta['subs'][$sub] ?? '其他'),
         ];
     }
     $samples = [];
@@ -119,7 +129,7 @@ if ($optoMeta !== null) {
             $samples[] = $item;
         }
     }
-    $out['categories']['optoelectronics'] = ['key' => 'optoelectronics', 'legacy_count' => (int) $optoMeta['count'], 'samples' => array_slice($samples, 0, 8)];
+    $out['categories'][$vkey] = ['key' => $vkey, 'legacy_count' => (int) $vmeta['count'], 'samples' => array_slice($samples, 0, 8)];
 }
 
 $dir = PLATFORM_PATH . '/database/fixtures';
