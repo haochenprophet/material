@@ -155,6 +155,7 @@ $required = [
     'bin/system-audit.php',
     'bin/backup-create.php',
     'bin/rollback-plan.php',
+    'bin/failure-drill.php',
     'app/Data/InventoryForecastEngine.php',
     'app/Data/CostModel.php',
     'app/Repository/PdoInventoryForecastRepository.php',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.66.0 — 2026-11-26
+
+### Failure Drill
+- bin/failure-drill.php：DB/outbox/inbox/备份/磁盘只读检查；8 PASS。
+- AUT-216 DONE；backlog 280/2100。
+
 ## 1.65.0 — 2026-11-26
 
 ### Release Rollback Plan

@@ -268,3 +268,8 @@
 
 - 开发：bin/rollback-plan.php（只读回滚计划/命令预览/人工确认）。
 - 回填 AUT-215；下一步 AUT-216 故障演练。
+
+## Cycle 45 — 2026-11-26 01:55
+
+- 开发：bin/failure-drill.php 只读演练（DB/outbox/inbox/备份/磁盘）；8 PASS。
+- 回填 AUT-216；下一步 AUT-217 容量水位。
