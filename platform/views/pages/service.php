@@ -20,8 +20,8 @@ echo '<div class="service-grid">';
 $services = [
     ['买家服务', '选型、比价、BOM 配单与订单跟踪', 'search', '/bom', '从型号到报价'],
     ['卖家服务', '提报、库存、图片、结算与对账', 'upload', '/seller', '从物料到回款'],
-    ['企业采购', '批量询价、合同、交付与开票', 'box', '/shops', '从需求到履约'],
-    ['商家服务', '入驻、KYC、商城与商家经营', 'user', '/seller/kyc', '从认证到经营'],
+    ['企业采购', '批量询价、合同、交付与开票', 'box', '/enterprise', '从需求到履约'],
+    ['商家服务', '入驻、KYC、商城与商家经营', 'user', '/merchant', '从认证到经营'],
 ];
 foreach ($services as [$title, $desc, $icon, $href, $note]) {
     echo '<a class="service-card" href="' . Cui::url($href) . '">';

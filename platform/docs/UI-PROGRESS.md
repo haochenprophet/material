@@ -53,6 +53,16 @@
 | 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
 | 对比度 | axe：首页/BOM/搜索 0 violations |
 
+## Batch 8（UI-0701–UI-1200 商业角色领域）
+
+| 任务 | 验收 |
+|---|---|
+| 买家 | `/account` 买家中心 |
+| 卖家 | `/seller` 工作台/KYC/结算 |
+| 企业 | `/enterprise` 采购、合同、对账 |
+| 商家 | `/merchant` 入驻、权益、商城 |
+| 证据 | `UI-BATCH-3-COMMERCIAL-ROLES.md`、4 张角色截图 |
+
 ## Batch 7（UI-0301–UI-0700 技术与资源领域）
 
 | 任务 | 验收 |
@@ -104,8 +114,8 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       15 PASS
-tests/a11y.php            20 PASS
+tests/ui-system.php       16 PASS
+tests/a11y.php            24 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
 tests/regression.php      31 PASS / 1 SKIP

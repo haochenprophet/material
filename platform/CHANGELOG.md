@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.75.0 — 2026-11-25
+
+### Commercial Roles Batch
+- 新增 `/enterprise` 企业采购与 `/merchant` 商家入驻。
+- 买家/卖家/企业/商家四条路径打通；商业角色领域 UI-0701–UI-1200 批次验收。
+- `a11y` 24 PASS；axe 角色页 0 violations；UI 队列 1200 DONE。
+
 ## 0.74.0 — 2026-11-25
 
 ### Technology Resources Batch

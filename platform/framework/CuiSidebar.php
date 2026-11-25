@@ -23,9 +23,9 @@ final class CuiSidebar
         if ($variant === 'admin') {
             $commercial = [
                 ['label' => '买家视图', 'href' => '/orders/SO-20261124-0081', 'icon' => 'user', 'key' => 'admin-buyer'],
-                ['label' => '企业采购', 'href' => '/shops', 'icon' => 'box', 'key' => 'admin-enterprise'],
+                ['label' => '企业采购', 'href' => '/enterprise', 'icon' => 'box', 'key' => 'admin-enterprise'],
                 ['label' => '卖家工作台', 'href' => '/seller', 'icon' => 'home', 'key' => 'admin-seller'],
-                ['label' => '商家认证', 'href' => '/admin/kyc', 'icon' => 'user', 'key' => 'admin-merchant'],
+                ['label' => '商家入驻', 'href' => '/merchant', 'icon' => 'user', 'key' => 'admin-merchant'],
                 ['label' => '商家商城', 'href' => '/shop/hqb-industrial', 'icon' => 'box', 'key' => 'admin-shop'],
             ];
             $backend = [
@@ -45,7 +45,7 @@ final class CuiSidebar
             $commercial = [
                 ['label' => '卖家工作台', 'href' => '/seller', 'icon' => 'home', 'key' => 'seller'],
                 ['label' => '买家视角', 'href' => '/orders/SO-20261124-0081', 'icon' => 'user', 'key' => 'seller-buyer'],
-                ['label' => '企业采购', 'href' => '/shops', 'icon' => 'box', 'key' => 'seller-enterprise'],
+                ['label' => '企业采购', 'href' => '/enterprise', 'icon' => 'box', 'key' => 'seller-enterprise'],
                 ['label' => '商家认证', 'href' => '/seller/kyc', 'icon' => 'user', 'key' => 'seller-kyc'],
                 ['label' => '我的商城', 'href' => '/shop/hqb-industrial', 'icon' => 'box', 'key' => 'seller-shop'],
             ];
@@ -69,9 +69,9 @@ final class CuiSidebar
         } else {
             $commercial = [
                 ['label' => '买家中心', 'href' => '/account', 'icon' => 'user', 'key' => 'buyer'],
-                ['label' => '企业采购', 'href' => '/shops', 'icon' => 'box', 'key' => 'enterprise'],
+                ['label' => '企业采购', 'href' => '/enterprise', 'icon' => 'box', 'key' => 'enterprise'],
                 ['label' => '卖家中心', 'href' => '/seller', 'icon' => 'home', 'key' => 'seller'],
-                ['label' => '商家入驻', 'href' => '/seller/kyc', 'icon' => 'user', 'key' => 'merchant-onboarding'],
+                ['label' => '商家入驻', 'href' => '/merchant', 'icon' => 'user', 'key' => 'merchant'],
                 ['label' => '商家商城', 'href' => '/shop/hqb-industrial', 'icon' => 'box', 'key' => 'merchant-shop'],
             ];
             $backend = [

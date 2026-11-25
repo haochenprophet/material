@@ -1,0 +1,43 @@
+<?php
+declare(strict_types=1);
+
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '商家入驻']]);
+echo CuiPageHeader::render([
+    'title' => '商家入驻',
+    'subtitle' => '认证、提报、审核、开店；把库存与专业能力变成可持续的商家生意。',
+    'actions' => [
+        CuiButton::render(['label' => '开始认证', 'icon' => 'user', 'href' => '/seller/kyc', 'attrs' => ['class' => 'btn-bom']]),
+        CuiButton::render(['label' => '商家工作台', 'icon' => 'home', 'href' => '/seller']),
+    ],
+]);
+
+echo '<section class="service-hero"><div><span class="pill">MERCHANT PROGRAM</span><h2>好料，值得被更多买家看见</h2><p>统一物料数据、报价与履约基础设施；认证商家获得商城展示、询价与结算能力。</p></div>';
+echo '<div class="service-hero-metrics"><div><b>4<span>步</span></b><small>完成入驻</small></div><div><b>30<span>min</span></b><small>提报响应</small></div><div><b>1<span>套</span></b><small>对账结算</small></div></div></section>';
+
+echo '<div class="service-grid">';
+$cards = [
+    ['认证与资质', '营业执照、KYC、开票资料', 'user', '/seller/kyc'],
+    ['物料提报', '型号、参数、库存、图片', 'upload', '/seller/listings/new'],
+    ['商家商城', '店铺展示、询价、成交', 'box', '/shop/hqb-industrial'],
+    ['结算与对账', '订单、佣金、发票、回款', 'card', '/seller/settlements'],
+];
+foreach ($cards as [$t, $d, $ic, $u]) {
+    echo '<a class="service-card" href="' . Cui::url($u) . '"><span class="service-icon">' . Cui::icon($ic) . '</span><h3>' . CuiHtml::e($t) . '</h3><p>' . CuiHtml::e($d) . '</p><span class="service-note">进入 →</span></a>';
+}
+echo '</div>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>入驻流程</h3><span>平台审核</span></div><div class="service-steps">';
+$steps = [['01', '提交资料', '企业 / 联系人 / 资质'], ['02', 'KYC 审核', '主体 / 受益人 / 风险'], ['03', '提报物料', '参数 / 库存 / 图片'], ['04', '开店经营', '报价 / 成交 / 结算']];
+foreach ($steps as [$n, $t, $d]) { echo '<div class="service-step"><span>' . $n . '</span><b>' . CuiHtml::e($t) . '</b><small>' . CuiHtml::e($d) . '</small></div>'; }
+echo '</div></section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>商家权益</h3><span>与买家共赢</span></div><div class="dev-notes">';
+$notes = [
+    ['精准询价', '买家按品类/参数找到你，减少无效沟通。'],
+    ['数据复用', '一次提报，复用品类、参数与图片。'],
+    ['透明结算', '订单、佣金、结算单可追溯。'],
+    ['服务支持', '认证、审核、售后由平台服务中台支撑。'],
+];
+foreach ($notes as [$k, $v]) { echo '<div><b>' . CuiHtml::e($k) . '</b><p>' . CuiHtml::e($v) . '</p></div>'; }
+echo '</div></section>';
+echo '<div class="account-tip">' . Cui::icon('alert') . ' 认证/审核为演示入口；正式入驻需提交真实资质并由人工审核。</div>';

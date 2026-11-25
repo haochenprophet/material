@@ -45,8 +45,8 @@ echo '<div class="role-grid">';
 $roles = [
     ['买家', '选型、比价、BOM 配单', '25,270 旧库料号', 'search', '/search', 'blue'],
     ['卖家', '提报、库存、结算', '30 分钟报价', 'upload', '/seller', 'teal'],
-    ['企业', '批量采购、合同、对账', '批量询价', 'box', '/shops', 'amber'],
-    ['商家', '入驻、KYC、商家商城', '认证后开店', 'card', '/seller/kyc', 'rose'],
+    ['企业', '批量采购、合同、对账', '批量询价', 'box', '/enterprise', 'amber'],
+    ['商家', '入驻、KYC、商家商城', '认证后开店', 'card', '/merchant', 'rose'],
 ];
 foreach ($roles as [$name, $desc, $metric, $icon, $href, $tone]) {
     echo '<a class="role-card role-' . CuiHtml::e($tone) . '" href="' . Cui::url($href) . '">';
