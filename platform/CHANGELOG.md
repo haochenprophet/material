@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.53.0 — 2026-11-25
+
+### Cost Model
+- CostModel：到岸成本、汇率、毛利率、TCO，11 PASS。
+- AUT-155 DONE；backlog 189/1500。
+
 ## 1.52.0 — 2026-11-25
 
 ### Inventory Management & Forecasting

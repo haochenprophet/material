@@ -193,3 +193,8 @@
 
 - 开发：BackpressureQueue（有界队列/背压/重试/死信），11 PASS。
 - 回填 AUT-154；下一步 AUT-155 成本。
+
+## Cycle 32 — 2026-11-25 23:55
+
+- 开发：CostModel（到岸成本/汇率/毛利/TCO），11 PASS。
+- 回填 AUT-155；下一步 AUT-156 热点缓存（现有 VersionedCache 可复用）。
