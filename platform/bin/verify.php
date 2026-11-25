@@ -120,6 +120,8 @@ $required = [
     'database/033_commercial_fallback.sql',
     'database/034_finance_scope.sql',
     'app/Repository/PdoFinanceRepository.php',
+    'database/035_distributed_outbox.sql',
+    'app/Repository/OutboxRepository.php',
     'app/Repository/PdoEnterpriseRepository.php',
     'app/Repository/PdoMaterialMasterRepository.php',
     'app/Domain/MaterialMasterService.php',

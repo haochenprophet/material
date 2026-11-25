@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.18.0 — 2026-11-25
+
+### Autonomous Loop Cycle 1: Distributed Outbox
+- 035 `integration_outbox` 可靠事件表 + `OutboxRepository`（幂等/claim/发布/失败重试）。
+- 自主优化循环已排程至 2026-11-26 09:00；300 条自主 backlog。
+- outbox 8 PASS；当前库 124 对象。
+
 ## 1.17.0 — 2026-11-25
 
 ### Buyer/Seller Cumulative Finance
