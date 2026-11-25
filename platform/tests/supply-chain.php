@@ -30,6 +30,8 @@ $pdo->exec('CREATE TABLE sc_shortage (id INTEGER PRIMARY KEY AUTOINCREMENT, proj
 $pdo->exec('CREATE TABLE sc_forecast (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, material_part TEXT NOT NULL, period TEXT NOT NULL, quantity REAL NOT NULL, confidence REAL DEFAULT 60, source TEXT DEFAULT \'manual\', status TEXT DEFAULT \'draft\', notes TEXT, created_at TEXT, updated_at TEXT, UNIQUE(project_id, material_part, period))');
 $pdo->exec('CREATE TABLE sc_allocation (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, demand_id INTEGER NOT NULL, lot_id INTEGER NOT NULL, quantity REAL NOT NULL, status TEXT DEFAULT \'reserved\', idempotency_key TEXT UNIQUE NOT NULL, created_at TEXT, updated_at TEXT)');
 $pdo->exec('CREATE TABLE sc_contract (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, contract_no TEXT UNIQUE NOT NULL, supplier_name TEXT NOT NULL, amount REAL DEFAULT 0, currency TEXT DEFAULT \'CNY\', status TEXT DEFAULT \'draft\', start_date TEXT, end_date TEXT, terms TEXT, created_at TEXT, updated_at TEXT)');
+$pdo->exec('CREATE TABLE sc_bom (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, code TEXT NOT NULL, version TEXT DEFAULT \'A\', status TEXT DEFAULT \'draft\', note TEXT, created_at TEXT, updated_at TEXT, UNIQUE(project_id, code, version))');
+$pdo->exec('CREATE TABLE sc_bom_line (id INTEGER PRIMARY KEY AUTOINCREMENT, bom_id INTEGER NOT NULL, component_part TEXT NOT NULL, component_name TEXT, quantity_per REAL DEFAULT 1, unit TEXT DEFAULT \'pcs\', scrap_rate REAL DEFAULT 0, note TEXT, created_at TEXT)');
 
 $repo = new PdoSupplyChainRepository($pdo);
 $service = new SupplyChainService($repo);
@@ -135,6 +137,13 @@ sc_check('合同创建', $contractId > 0 && count($contracts) === 1);
 $sameContract = $service->contract($projectId, 'C-2026-001', '华强北供应商', 1200);
 $contracts = $repo->contracts($projectId);
 sc_check('合同幂等更新', $sameContract === $contractId && count($contracts) === 1 && abs((float) $contracts[0]['amount'] - 1200.0) < 0.001);
+
+$bomId = $service->bom($projectId, 'BOM-GW-01', 'A');
+$bomLine = $service->bomLine($bomId, 'TE-170364-1', '4Pin 连接器', 2);
+$sameBom = $service->bom($projectId, 'BOM-GW-01', 'A');
+sc_check('BOM 创建', $bomId > 0 && $sameBom === $bomId && count($repo->boms($projectId)) === 1);
+sc_check('BOM 组件行', $bomLine > 0 && count($repo->bomLines($bomId)) === 1 && abs((float) $repo->bomLines($bomId)[0]['quantity_per'] - 2.0) < 0.001);
+sc_check('BOM 版本时间线', count($repo->timeline($projectId)) >= 5);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

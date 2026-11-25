@@ -437,6 +437,43 @@ final class PdoSupplyChainRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    public function createBom(int $projectId, string $code, string $version = 'A', ?string $note = null): int
+    {
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_bom WHERE project_id=? AND code=? AND version=?');
+        $stmt->execute([$projectId, $code, $version]);
+        $existing = $stmt->fetchColumn();
+        if ($existing !== false) { return (int) $existing; }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_bom (project_id,code,version,status,note) VALUES (?,?,?,\'draft\',?)');
+        $stmt->execute([$projectId, $code, $version, $note]);
+        $id = (int) $this->pdo->lastInsertId();
+        $this->addEvent($projectId, 'bom', 'BOM ' . $code . ' v' . $version, 'engineer', 'done', 'sc_bom', (string) $id);
+        return $id;
+    }
+
+    public function addBomLine(int $bomId, string $component, string $name, float $qtyPer, string $unit = 'pcs', float $scrap = 0, ?string $note = null): int
+    {
+        if ($qtyPer <= 0) { throw new InvalidArgumentException('BOM 用量必须大于 0'); }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_bom_line (bom_id,component_part,component_name,quantity_per,unit,scrap_rate,note) VALUES (?,?,?,?,?,?,?)');
+        $stmt->execute([$bomId, $component, $name, $qtyPer, $unit, max(0, $scrap), $note]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function boms(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_bom WHERE project_id=? ORDER BY id DESC');
+        $stmt->execute([$projectId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function bomLines(int $bomId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_bom_line WHERE bom_id=? ORDER BY id ASC');
+        $stmt->execute([$bomId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
     /** @return array<int, array<string,mixed>> */
     public function timeline(int $projectId): array
     {

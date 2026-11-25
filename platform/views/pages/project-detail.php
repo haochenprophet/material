@@ -13,6 +13,7 @@ $shortages = [];
 $forecasts = [];
 $allocations = [];
 $contracts = [];
+$boms = [];
 if (Database::configured()) {
     try {
         $repo = new PdoSupplyChainRepository(Database::pdo());
@@ -28,6 +29,7 @@ if (Database::configured()) {
             $forecasts = $repo->forecasts($id);
             $allocations = $repo->allocations($id);
             $contracts = $repo->contracts($id);
+            $boms = $repo->boms($id);
         }
     } catch (Throwable) {
         $project = null;
@@ -101,6 +103,30 @@ if ($matches === []) {
         $mRows[] = [CuiHtml::e((string) $m['material_part']), CuiHtml::e((string) $m['material_name']), number_format((float) $m['demand_qty']), number_format((float) $m['available']), number_format((float) $m['gap']), CuiBadge::render($label, $kind)];
     }
     echo CuiTable::render(['物料号', '名称', '需求', '可用', '缺口', '状态'], $mRows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>BOM 版本</h3><span>' . count($boms) . ' 个</span></div>';
+if (Auth::check()) {
+    echo '<form method="post" action="' . Cui::url('/projects/' . $id . '/bom') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><span>BOM 编码</span><input class="input" name="code" required placeholder="BOM-GW-01"></div>';
+    echo '<div class="filter-group"><span>版本</span><input class="input" name="version" value="A" size="4"></div>';
+    echo '<div class="filter-group"><span>组件料号</span><input class="input" name="component_part" placeholder="TE-170364-1"></div>';
+    echo '<div class="filter-group"><span>单机用量</span><input class="input" name="quantity_per" type="number" min="0.000001" step="0.0001" value="1"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存 BOM', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+}
+if ($boms === []) {
+    echo '<p class="hint">暂无 BOM 版本。</p>';
+} else {
+    foreach ($boms as $b) {
+        $lines = $repo->bomLines((int) $b['id']);
+        echo '<div class="section-head"><h3>' . CuiHtml::e((string) $b['code']) . ' · v' . CuiHtml::e((string) $b['version']) . '</h3>' . CuiBadge::render((string) $b['status'], 'warn') . '</div>';
+        $bRows = [];
+        foreach ($lines as $l) {
+            $bRows[] = [CuiHtml::e((string) $l['component_part']), CuiHtml::e((string) $l['component_name']), CuiHtml::e((string) $l['quantity_per']) . ' / ' . CuiHtml::e((string) $l['unit'])];
+        }
+        echo $bRows === [] ? '<p class="hint">暂无组件行。</p>' : CuiTable::render(['组件料号', '名称', '用量'], $bRows);
+    }
 }
 echo '</section>';
 

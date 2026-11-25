@@ -51,4 +51,10 @@ if ($repo->contracts($projectId) === []) {
     $service->contract($projectId, 'C-2026-001', '华强北工控优选', 12000, '2026-12-01', '2027-12-31', '年度框架');
     echo "seeded contract\n";
 }
+if ($repo->boms($projectId) === []) {
+    $bomId = $service->bom($projectId, 'BOM-GW-01', 'A');
+    $service->bomLine($bomId, 'TE-170364-1', '4Pin 连接器', 2);
+    $service->bomLine($bomId, 'STM32F103C8T6', 'MCU LQFP48', 1);
+    echo "seeded BOM #{$bomId}\n";
+}
 echo 'projects: ' . count($repo->projects()) . PHP_EOL;

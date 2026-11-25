@@ -103,6 +103,7 @@ $required = [
     'database/020_forecast.sql',
     'database/021_allocation.sql',
     'database/022_contract.sql',
+    'database/023_bom_version.sql',
     'app/Repository/PdoSupplyChainRepository.php',
     'app/Domain/SupplyChainService.php',
     'bin/dev-db.php',

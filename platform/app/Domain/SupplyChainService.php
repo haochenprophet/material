@@ -113,6 +113,18 @@ final class SupplyChainService
         return $this->repo->saveContract($projectId, trim($contractNo), trim($supplier), $amount, $start, $end, $terms);
     }
 
+    public function bom(int $projectId, string $code, string $version = 'A'): int
+    {
+        if (trim($code) === '') { throw new InvalidArgumentException('BOM 编码不能为空'); }
+        return $this->repo->createBom($projectId, trim($code), trim($version) ?: 'A');
+    }
+
+    public function bomLine(int $bomId, string $component, string $name, float $qtyPer, string $unit = 'pcs', float $scrap = 0): int
+    {
+        if (trim($component) === '') { throw new InvalidArgumentException('BOM 物料不能为空'); }
+        return $this->repo->addBomLine($bomId, trim($component), $name, $qtyPer, $unit, $scrap);
+    }
+
     /** @return array<string,mixed> */
     public function projectDashboard(int $projectId): array
     {

@@ -123,6 +123,26 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/projects/(\d+)/bom$#', $path, $m) === 1 && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=' . rawurlencode('/projects/' . (int) $m[1]))); return; }
+            if (Database::configured()) {
+                try {
+                    $code = trim((string) ($_POST['code'] ?? ''));
+                    $version = trim((string) ($_POST['version'] ?? 'A')) ?: 'A';
+                    $component = trim((string) ($_POST['component_part'] ?? ''));
+                    $qty = (float) ($_POST['quantity_per'] ?? 0);
+                    $service = new SupplyChainService(new PdoSupplyChainRepository(Database::pdo()));
+                    $bomId = $service->bom((int) $m[1], $code, $version);
+                    if ($component !== '' && $qty > 0) { $service->bomLine($bomId, $component, (string) ($_POST['component_name'] ?? ''), $qty); }
+                    Cui::flash('project_notice', 'BOM 已保存：' . $code . ' v' . $version);
+                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
+            return;
+        }
+
         if (preg_match('#^/projects/(\d+)/contract$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
