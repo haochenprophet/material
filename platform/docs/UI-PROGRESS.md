@@ -25,19 +25,33 @@
 | UI-0011 重复 CTA | 首页移除重复“找料”标题区；BOM 动作保持单一入口 |
 | UI-0012 图标/文案 | 旧库 fallback 增加 file 图标；侧栏四组文案统一 |
 | UI-0013 CSS 预算 | 删除未使用 `.bom-cta/.bom-card`；CSS ≤60KB |
-| UI-0014 回归断言 | `tests/ui-system.php` 10 PASS，加入 release-check |
+| UI-0014 回归断言 | `tests/ui-system.php` 11 PASS，加入 release-check |
 | UI-0015 证据记录 | 本文件 + 截图 + axe 日志 |
+
+## Batch 3（UI-0016–UI-0020）
+
+| 任务 | 验收 |
+|---|---|
+| UI-0016 文档/状态 | 本文件更新；队列标记工具 `bin/ui-queue-mark.php` |
+| UI-0017 审计/截图 | 1440、390、1280×480、1920 截图；无横向溢出 |
+| UI-0018 令牌/组件 | Apple 令牌、四组侧栏、BOM 动作系统 |
+| UI-0019 信息层级 | 删除首页重复标题；四类侧栏可折叠 |
+| UI-0020 间距/圆角 | 18px 卡片、10px 控件、8px 网格；CSS ≤60KB |
 
 截图：
 
 - `storage/preview/ui-final-home-1440.png`
 - `storage/preview/ui-final-bom-1440.png`
+- `storage/preview/ui-sidebar-collapsible-1440.png`
 - `storage/preview/apple-sidebar2-1440.png`
+- `storage/preview/ui-home-390.png`
+- `storage/preview/ui-car-1280x480.png`
+- `storage/preview/ui-tv-1920.png`
 
 ## 自动化验证
 
 ```text
-tests/ui-system.php       10 PASS
+tests/ui-system.php       11 PASS
 tests/a11y.php            14 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
@@ -50,7 +64,7 @@ release-check.php         53 READY
 
 ```text
 总任务：5000
-DONE：15
-PENDING：4985
-下一项：UI-0016
+DONE：20
+PENDING：4980
+下一项：UI-0021
 ```

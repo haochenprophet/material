@@ -18,6 +18,7 @@ $titles = array_column($groups, 'title');
 ui_check('侧栏四组', $titles === ['技术与资源', '商业角色', '后台与数据', '其他']);
 ui_check('侧栏每组非空', count(array_filter($groups, static fn (array $g): bool => $g['items'] !== [])) === 4);
 ui_check('主导航链接', count(CuiSidebar::items('buyer')) >= 15);
+ui_check('侧栏可折叠', str_contains(CuiSidebar::render('home', 'buyer'), '<details class="side-group"'));
 
 $queue = (string) file_get_contents(PLATFORM_PATH . '/docs/UI-5000-QUEUE.md');
 ui_check('UI 队列 5000', preg_match_all('/^\|\s*UI-\d{4}\s*\|/m', $queue) === 5000);

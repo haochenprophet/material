@@ -113,13 +113,13 @@ final class CuiSidebar
         $html .= '<a class="brand" href="' . Cui::url('/') . '"><em></em>' . CuiHtml::e(APP_NAME) . '</a>';
         foreach (self::groups($variant) as $group) {
             if ($group['items'] === []) { continue; }
-            $html .= '<div class="side-group"><div class="side-group-title">' . CuiHtml::e($group['title']) . '</div>';
+            $html .= '<details class="side-group" open><summary class="side-group-title">' . CuiHtml::e($group['title']) . '</summary>';
             foreach ($group['items'] as $item) {
                 $isActive = Cui::isActive($active, $item['key']);
                 $html .= '<a class="side-item' . ($isActive ? ' active' : '') . '" href="' . Cui::url($item['href']) . '"' . ($isActive ? ' aria-current="page"' : '') . '>';
                 $html .= Cui::icon($item['icon']) . '<span>' . CuiHtml::e($item['label']) . '</span></a>';
             }
-            $html .= '</div>';
+            $html .= '</details>';
         }
         $html .= '<div class="side-foot">';
         $html .= '<a href="' . Cui::url('/seller') . '">卖家中心</a><br>';
