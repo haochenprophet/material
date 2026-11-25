@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.9.0 — 2026-11-26
+
+### Backlog Exhausted
+- 2250/2250 DONE；审计加固剩余重复项关闭。
+- 最终验证通过；系统进入稳定维护态。
+
 ## 3.8.0 — 2026-11-26
 
 ### Offsite Backup Copy
