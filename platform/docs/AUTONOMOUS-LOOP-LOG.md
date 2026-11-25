@@ -379,3 +379,8 @@
 
 - 开发：ReverseLogisticsEngine（退货/窗口/验收/入库/索赔），15 PASS。
 - 回填 AUT-405；下一步 AUT-407 多仓发货。
+
+## Cycle 66 — 2026-11-26 05:15
+
+- 开发：MultiWarehouseAllocator（区域/优先级/拆单/背单），13 PASS。
+- 回填 AUT-407；下一步物流域后续。

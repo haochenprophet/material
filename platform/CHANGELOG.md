@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.87.0 — 2026-11-26
+
+### Multi-Warehouse
+- MultiWarehouseAllocator：区域/优先级/拆单/背单；13 PASS。
+- AUT-407 DONE；backlog 470/2100。
+
 ## 1.86.0 — 2026-11-26
 
 ### Reverse Logistics
