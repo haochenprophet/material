@@ -78,6 +78,21 @@ if ($quotes === []) {
 }
 echo '</section>';
 
+echo '<section class="service-panel"><div class="section-head"><h3>新增供应商报价</h3><span>单行 RFQ 报价</span></div>';
+if (!Auth::check()) {
+    echo '<p class="hint">写入报价需要登录：<a href="' . Cui::url('/login?next=' . rawurlencode('/projects/' . $id)) . '">去登录 →</a></p>';
+} else {
+    echo '<form method="post" action="' . Cui::url('/projects/' . $id . '/quote') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><span>供应商</span><input class="input" name="supplier_name" required placeholder="华强北供应商"></div>';
+    echo '<div class="filter-group"><span>物料号</span><input class="input" name="material_part" required placeholder="TE-170364-1"></div>';
+    echo '<div class="filter-group"><span>数量</span><input class="input" name="quantity" type="number" min="0.0001" step="0.01" required></div>';
+    echo '<div class="filter-group"><span>单价</span><input class="input" name="unit_price" type="number" min="0" step="0.0001" required></div>';
+    echo '<div class="filter-group"><span>交期(天)</span><input class="input" name="lead_days" type="number" min="0" step="1" value="5"></div>';
+    echo '<div class="filter-group"><span>有效期</span><input class="input" name="valid_until" type="date"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '创建报价', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+}
+echo '</section>';
+
 echo '<section class="service-panel"><div class="section-head"><h3>项目时间线</h3><span>' . count($timeline) . ' 个事件</span></div>';
 if ($timeline === []) {
     echo '<p class="hint">暂无事件。</p>';

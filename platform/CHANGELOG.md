@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.90.0 — 2026-11-25
+
+### Quote Front-End
+- `/projects/{id}` 新增供应商报价表单：供应商/物料/数量/单价/交期/有效期。
+- POST `/projects/{id}/quote`：CSRF、登录、报价合计、项目时间线。
+- DEV-00004 DONE（4/20000）。
+
 ## 0.89.0 — 2026-11-25
 
 ### Quote / RFQ Backend

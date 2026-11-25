@@ -123,6 +123,36 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/projects/(\d+)/quote$#', $path, $m) === 1 && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                http_response_code(403);
+                return;
+            }
+            if (!Auth::check()) {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode('/projects/' . (int) $m[1])));
+                return;
+            }
+            if (Database::configured()) {
+                try {
+                    $supplier = trim((string) ($_POST['supplier_name'] ?? ''));
+                    $part = trim((string) ($_POST['material_part'] ?? ''));
+                    $qty = (float) ($_POST['quantity'] ?? 0);
+                    $price = (float) ($_POST['unit_price'] ?? 0);
+                    $lead = (int) ($_POST['lead_days'] ?? 0);
+                    if ($supplier === '' || $part === '' || $qty <= 0) { throw new InvalidArgumentException('供应商/物料/数量必填'); }
+                    (new SupplyChainService(new PdoSupplyChainRepository(Database::pdo())))->createQuote((int) $m[1], $supplier, [[
+                        'material_part' => $part, 'quantity' => $qty, 'unit_price' => $price, 'lead_days' => $lead,
+                    ]], ($_POST['valid_until'] ?? null) ?: null, $lead);
+                    Cui::flash('project_notice', '报价已创建：' . $supplier . ' / ' . $part);
+                } catch (Throwable $e) {
+                    Cui::flash('project_error', $e->getMessage());
+                }
+            }
+            header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
+            return;
+        }
+
         if (preg_match('#^/reviews/(\d+)/reply$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
