@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.37.1 — 2026-11-25
+
+### Analytics Snapshot UI
+- /analytics 页面：KPI、最近14天、Top 卖家/买家；财务页加入口。
+- a11y 46 PASS；ui-system 30 PASS。
+
 ## 1.37.0 — 2026-11-25
 
 ### Subscription/Membership

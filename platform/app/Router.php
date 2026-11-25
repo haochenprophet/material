@@ -58,6 +58,7 @@ final class CuiRouter
             '/enterprises/{id}' => ['view' => 'enterprise-detail', 'layout' => ['title' => '企业详情', 'active' => 'enterprise']],
             '/finance' => ['view' => 'finance', 'layout' => ['title' => '运营财务', 'active' => 'account']],
             '/leads' => ['view' => 'leads', 'layout' => ['title' => '线索与广告', 'active' => 'buyer']],
+            '/analytics' => ['view' => 'analytics', 'layout' => ['title' => '运营数据快照', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],

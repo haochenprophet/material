@@ -24,6 +24,7 @@ echo CuiPageHeader::render([
     'actions' => [
         CuiButton::render(['label' => '买家视角', 'href' => '/finance?as=buyer', 'variant' => $as === 'buyer' ? 'primary' : 'default']),
         CuiButton::render(['label' => '卖家视角', 'href' => '/finance?as=seller', 'variant' => $as === 'seller' ? 'primary' : 'default']),
+        CuiButton::render(['label' => '数据快照', 'href' => '/analytics', 'icon' => 'chart']),
     ],
 ]);
 if (!Auth::check()) {

@@ -99,6 +99,9 @@ check('财务总览付出/收获', str_contains($finance, '运营财务总览') 
 $leads = render('/leads');
 check('线索页单一 h1', substr_count($leads, '<h1') === 1);
 check('线索表单/线索池', str_contains($leads, '新建线索') && str_contains($leads, '线索池'));
+$analytics = render('/analytics');
+check('数据快照单一 h1', substr_count($analytics, '<h1') === 1);
+check('数据快照 KPI', str_contains($analytics, '运营数据快照') && str_contains($analytics, 'GMV'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;
