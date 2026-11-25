@@ -27,12 +27,12 @@ final class OutboxRepository
         $limit = max(1, min(100, $limit));
         $this->pdo->beginTransaction();
         try {
-            $stmt = $this->pdo->prepare("SELECT * FROM integration_outbox WHERE status='pending' AND available_at<=? ORDER BY id ASC LIMIT {$limit}");
+            $stmt = $this->pdo->prepare("SELECT * FROM integration_outbox WHERE status IN ('pending','failed') AND available_at<=? ORDER BY id ASC LIMIT {$limit}");
             $stmt->execute([date('Y-m-d H:i:s')]);
             $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
             $out = [];
             foreach ($rows as $row) {
-                $up = $this->pdo->prepare("UPDATE integration_outbox SET status='processing', attempts=attempts+1 WHERE id=? AND status='pending'");
+                $up = $this->pdo->prepare("UPDATE integration_outbox SET status='processing', attempts=attempts+1 WHERE id=? AND status IN ('pending','failed')");
                 $up->execute([(int) $row['id']]);
                 if ($up->rowCount() === 1) {
                     $row['status'] = 'processing';

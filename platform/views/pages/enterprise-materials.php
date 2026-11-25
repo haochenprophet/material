@@ -1,13 +1,18 @@
 <?php
 declare(strict_types=1);
 $materials = []; $requests = []; $pending = []; $procurements = []; $summary = ['requests'=>0,'pending'=>0,'approved'=>0,'ordered'=>0,'procurements'=>0]; $alternatives = [];
+$uid = Auth::check() ? (int) (Auth::user()['id'] ?? 0) : 0;
+$enterpriseId = null;
+if (Database::configured() && $uid > 0) {
+    try { $enterpriseId = (new PdoEnterpriseRepository(Database::pdo()))->enterpriseIdForUser($uid); } catch (Throwable) {}
+}
 if (Database::configured()) {
     try {
         $repo = new PdoEnterpriseMaterialRepository(Database::pdo());
         $materials = $repo->materials((string) ($_GET['q'] ?? ''));
-        $requests = $repo->requests();
-        $pending = $repo->pendingApprovals();
-        $procurements = $repo->procurements();
+        $requests = $repo->requests('', $enterpriseId);
+        $pending = $repo->pendingApprovals($enterpriseId);
+        $procurements = $repo->procurements($enterpriseId);
         $summary = $repo->summary();
         $altPart = trim((string) ($_GET['alt'] ?? ''));
         if ($altPart !== '') { $alternatives = $repo->alternatives($altPart); }

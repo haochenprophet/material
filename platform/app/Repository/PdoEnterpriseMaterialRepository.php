@@ -29,14 +29,16 @@ final class PdoEnterpriseMaterialRepository
     }
 
     /** @return array<int,array<string,mixed>> */
-    public function requests(string $status = ''): array
+    public function requests(string $status = '', ?int $enterpriseId = null): array
     {
-        if ($status !== '') {
-            $stmt = $this->pdo->prepare('SELECT * FROM sc_material_request WHERE status=? ORDER BY id DESC LIMIT 200');
-            $stmt->execute([$status]);
-            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
-        }
-        return $this->pdo->query('SELECT * FROM sc_material_request ORDER BY id DESC LIMIT 200')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $where = [];
+        $args = [];
+        if ($status !== '') { $where[] = 'status=?'; $args[] = $status; }
+        if ($enterpriseId !== null && $enterpriseId > 0) { $where[] = 'enterprise_id=?'; $args[] = $enterpriseId; }
+        $sql = 'SELECT * FROM sc_material_request' . ($where === [] ? '' : ' WHERE ' . implode(' AND ', $where)) . ' ORDER BY id DESC LIMIT 200';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($args);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 
     public function createRequest(?int $enterpriseId, ?int $requesterId, ?int $projectId, ?int $materialId, string $partNo, string $name, float $qty, ?string $needDate, string $reason = ''): int
@@ -96,15 +98,27 @@ final class PdoEnterpriseMaterialRepository
     }
 
     /** @return array<int,array<string,mixed>> */
-    public function pendingApprovals(): array
+    public function pendingApprovals(?int $enterpriseId = null): array
     {
-        return $this->pdo->query("SELECT r.* FROM sc_material_request r JOIN sc_material_approval a ON a.request_id=r.id WHERE r.status='submitted' AND a.decision='pending' ORDER BY r.id DESC LIMIT 100")->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $sql = "SELECT r.* FROM sc_material_request r JOIN sc_material_approval a ON a.request_id=r.id WHERE r.status='submitted' AND a.decision='pending'";
+        $args = [];
+        if ($enterpriseId !== null && $enterpriseId > 0) { $sql .= ' AND r.enterprise_id=?'; $args[] = $enterpriseId; }
+        $sql .= ' ORDER BY r.id DESC LIMIT 100';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($args);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 
     /** @return array<int,array<string,mixed>> */
-    public function procurements(): array
+    public function procurements(?int $enterpriseId = null): array
     {
-        return $this->pdo->query('SELECT * FROM sc_material_procurement ORDER BY id DESC LIMIT 100')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $sql = 'SELECT p.* FROM sc_material_procurement p';
+        $args = [];
+        if ($enterpriseId !== null && $enterpriseId > 0) { $sql .= ' JOIN sc_material_request r ON r.id=p.request_id WHERE r.enterprise_id=?'; $args[] = $enterpriseId; }
+        $sql .= ' ORDER BY p.id DESC LIMIT 100';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($args);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 
     /** @return array{requests:int,pending:int,approved:int,ordered:int,procurements:float} */

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.59.0 — 2026-11-26
+
+### Reliability & Tenant Hardening
+- Outbox failed 事件可重新领取/重试。
+- 企业物料申请/待签核/采购按 enterprise_id 过滤；申请绑定真实企业。
+- outbox 9 PASS；enterprise-material-flow 12 PASS。
+
 ## 1.58.0 — 2026-11-26
 
 ### File Management System

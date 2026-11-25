@@ -230,3 +230,9 @@
 - 开发：048 文件元数据/版本/分享/下载审计 + LocalFileStorage + PdoFileRepository + /files。
 - 秒传/配额/私密/同企业/公开/分享/回收站；14 PASS。
 - 新增 100 条文件管理任务（AUT-1901–2000）。
+
+## Cycle 38 — 2026-11-26 00:45
+
+- 可靠性修复：Outbox failed 事件可重新 claim/重试。
+- 租户修复：企业物料申请/待签核/采购按企业过滤；申请写入真实企业 ID。
+- 测试：outbox 9 PASS、enterprise-material-flow 12 PASS。

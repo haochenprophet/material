@@ -22,6 +22,9 @@ $id2 = $repo->enqueue('ord-2-paid', 'order', '2', 'order.paid', ['order_id' => 2
 $claimed2 = $repo->claim(1);
 $repo->markFailed($id2, 'broker timeout', 5);
 ob_check('失败可重试', $repo->statusCounts()['failed'] === 1 && count($claimed2) === 1);
+$pdo->exec("UPDATE integration_outbox SET available_at='2000-01-01 00:00:00' WHERE id=" . (int) $id2);
+$retry = $repo->claim(1);
+ob_check('失败事件可重新领取', count($retry) === 1 && (int) $retry[0]['id'] === $id2);
 ob_check('失败带错误', (string) $pdo->query('SELECT last_error FROM integration_outbox WHERE id=' . (int) $id2)->fetchColumn() === 'broker timeout');
 $bad = false; try { $repo->enqueue('', 'x', '1', 'x', []); } catch (InvalidArgumentException) { $bad = true; }
 ob_check('空 event_key 拒绝', $bad);

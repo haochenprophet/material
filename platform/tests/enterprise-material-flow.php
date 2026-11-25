@@ -29,4 +29,7 @@ $bad=false;try{$repo->createRequest(1,7,null,null,'','x',1,null,'');}catch(Inval
 em_check('空料号拒绝',$bad);
 $bad2=false;try{$repo->procure($id,null,1,1);}catch(RuntimeException){$bad2=true;}
 em_check('重复采购拒绝',$bad2);
+$id2=$repo->createRequest(2,8,null,null,'C-200','电容 100nF',50,null,'另一企业');
+em_check('租户过滤',count($repo->requests('',1))===1&&count($repo->requests('',2))===1);
+em_check('租户待签核过滤',count($repo->pendingApprovals(1))===0&&count($repo->pendingApprovals(2))===1);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

@@ -103,13 +103,22 @@ final class PdoEnterpriseRepository
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 
-    /** 返回可用于站内私信的企业联系人用户 ID。 */
+    /** 返回企业联系人用户 ID。 */
     public function contactUserId(int $enterpriseId): ?int
     {
         $stmt = $this->pdo->prepare("SELECT user_id FROM sc_enterprise_member WHERE enterprise_id=? AND status='active' ORDER BY (member_role='owner') DESC, id ASC LIMIT 1");
         $stmt->execute([$enterpriseId]);
         $uid = $stmt->fetchColumn();
         return $uid !== false ? (int) $uid : null;
+    }
+
+    /** 返回用户当前所属企业 ID。 */
+    public function enterpriseIdForUser(int $userId): ?int
+    {
+        $stmt = $this->pdo->prepare("SELECT enterprise_id FROM sc_enterprise_member WHERE user_id=? AND status='active' ORDER BY (member_role='owner') DESC, id ASC LIMIT 1");
+        $stmt->execute([$userId]);
+        $eid = $stmt->fetchColumn();
+        return $eid !== false ? (int) $eid : null;
     }
 
     public function addMember(int $enterpriseId, int $userId, string $role = 'buyer'): int

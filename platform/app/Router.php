@@ -524,8 +524,10 @@ final class CuiRouter
                     $repo = new PdoEnterpriseMaterialRepository(Database::pdo());
                     $action = (string) ($_POST['action'] ?? '');
                     $uid = (int) (Auth::user()['id'] ?? 0);
+                    $enterpriseId = null;
+                    try { $enterpriseId = (new PdoEnterpriseRepository(Database::pdo()))->enterpriseIdForUser($uid); } catch (Throwable) {}
                     if ($action === 'request') {
-                        $repo->createRequest(0, $uid, null, null, (string) ($_POST['part_no'] ?? ''), (string) ($_POST['name'] ?? ''), (float) ($_POST['qty'] ?? 0), ($_POST['need_date'] ?? '') !== '' ? (string) $_POST['need_date'] : null, (string) ($_POST['reason'] ?? ''));
+                        $repo->createRequest($enterpriseId, $uid, null, null, (string) ($_POST['part_no'] ?? ''), (string) ($_POST['name'] ?? ''), (float) ($_POST['qty'] ?? 0), ($_POST['need_date'] ?? '') !== '' ? (string) $_POST['need_date'] : null, (string) ($_POST['reason'] ?? ''));
                         Cui::flash('em_notice', '物料申请已提交，等待签核');
                     } elseif ($action === 'approve') {
                         $repo->approve((int) ($_POST['request_id'] ?? 0), $uid, (string) ($_POST['decision'] ?? ''), (string) ($_POST['comment'] ?? ''));
