@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.86.0 — 2026-11-26
+
+### Reverse Logistics
+- ReverseLogisticsEngine：退货/窗口/验收/入库/索赔；15 PASS。
+- AUT-405 DONE；backlog 469/2100。
+
 ## 1.85.0 — 2026-11-26
 
 ### Carrier Gateway

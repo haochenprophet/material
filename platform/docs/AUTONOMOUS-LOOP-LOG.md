@@ -374,3 +374,8 @@
 
 - 开发：CarrierGateway（面单/取消/轨迹/健康/故障切换），13 PASS。
 - 回填 AUT-402/404/408；下一步 AUT-405 退换货物流。
+
+## Cycle 65 — 2026-11-26 05:05
+
+- 开发：ReverseLogisticsEngine（退货/窗口/验收/入库/索赔），15 PASS。
+- 回填 AUT-405；下一步 AUT-407 多仓发货。
