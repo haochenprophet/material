@@ -8,3 +8,11 @@
 - 测试：`tests/outbox.php` 8 PASS
 - 结论：先补齐事务内事件入队 + 可重试投递，后续接入 MQ/消费者
 - 下一步：AUT-004（事件消费者幂等）或 AUT-005（Saga 补偿）按 P0 选取
+
+## Cycle 2 — 2026-11-25 20:55
+
+- 学习/调研：消费者幂等、失败重试、不同消费者隔离
+- 开发：036 integration_inbox + IdempotentConsumer
+- 测试：tests/idempotent-consumer.php 7 PASS
+- 模式调整：取消每小时定时，改为单任务完成后立即执行下一个
+- 下一任务：AUT-006 Saga/补偿

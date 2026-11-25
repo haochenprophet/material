@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.19.0 — 2026-11-25
+
+### Autonomous Loop: Immediate Single-Task Mode
+- 取消每小时定时触发，改为任务完成后立即执行下一条。
+- 036 幂等消费者 inbox + IdempotentConsumer；失败可重试、消费者隔离。
+- AUT-004/005 DONE；自主 backlog 5/300。
+- 当前库 125 对象；idempotent-consumer 7 PASS。
+
 ## 1.18.0 — 2026-11-25
 
 ### Autonomous Loop Cycle 1: Distributed Outbox

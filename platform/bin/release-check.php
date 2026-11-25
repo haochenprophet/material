@@ -78,6 +78,7 @@ $checks = [
     'enterprise_scale' => PLATFORM_PATH . '/tests/enterprise-scale.php',
     'finance_summary' => PLATFORM_PATH . '/tests/finance-summary.php',
     'outbox' => PLATFORM_PATH . '/tests/outbox.php',
+    'idempotent_consumer' => PLATFORM_PATH . '/tests/idempotent-consumer.php',
 ];
 if ((string) getenv('DB_USER') !== '') {
     $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';

@@ -122,6 +122,8 @@ $required = [
     'app/Repository/PdoFinanceRepository.php',
     'database/035_distributed_outbox.sql',
     'app/Repository/OutboxRepository.php',
+    'database/036_idempotent_inbox.sql',
+    'app/Repository/IdempotentConsumer.php',
     'app/Repository/PdoEnterpriseRepository.php',
     'app/Repository/PdoMaterialMasterRepository.php',
     'app/Domain/MaterialMasterService.php',
