@@ -23,6 +23,8 @@ $pdo->exec('CREATE TABLE sc_inventory_txn (id INTEGER PRIMARY KEY AUTOINCREMENT,
 $pdo->exec('CREATE TABLE sc_inspection (id INTEGER PRIMARY KEY AUTOINCREMENT, lot_id INTEGER NOT NULL, project_id INTEGER, inspection_type TEXT NOT NULL, quantity REAL NOT NULL, result TEXT NOT NULL, inspector TEXT, defect_code TEXT, notes TEXT, created_at TEXT)');
 $pdo->exec('CREATE TABLE sc_production_order (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, code TEXT UNIQUE NOT NULL, material_part TEXT NOT NULL, quantity REAL NOT NULL, status TEXT DEFAULT \'released\', planned_start TEXT, planned_end TEXT, created_at TEXT, updated_at TEXT)');
 $pdo->exec('CREATE TABLE sc_material_issue (id INTEGER PRIMARY KEY AUTOINCREMENT, production_order_id INTEGER NOT NULL, lot_id INTEGER NOT NULL, issue_type TEXT NOT NULL, quantity REAL NOT NULL, idempotency_key TEXT UNIQUE NOT NULL, operator TEXT, created_at TEXT)');
+$pdo->exec('CREATE TABLE sc_quote (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, project_id INTEGER NOT NULL, supplier_name TEXT NOT NULL, supplier_code TEXT, status TEXT DEFAULT \'draft\', currency TEXT DEFAULT \'CNY\', lead_days INTEGER DEFAULT 0, valid_until TEXT, total_amount REAL DEFAULT 0, notes TEXT, created_at TEXT, updated_at TEXT)');
+$pdo->exec('CREATE TABLE sc_quote_line (id INTEGER PRIMARY KEY AUTOINCREMENT, quote_id INTEGER NOT NULL, demand_id INTEGER, material_part TEXT NOT NULL, quantity REAL NOT NULL, unit_price REAL NOT NULL, lead_days INTEGER DEFAULT 0, moq REAL DEFAULT 1, note TEXT, created_at TEXT)');
 
 $repo = new PdoSupplyChainRepository($pdo);
 $service = new SupplyChainService($repo);
@@ -31,6 +33,16 @@ sc_check('创建项目', $projectId > 0);
 sc_check('项目时间线', count($repo->timeline($projectId)) === 1);
 
 $service->addDemand($projectId, 'TE-170364-1', '4Pin 连接器', 100, '2026-12-10');
+$quoteId = $service->createQuote($projectId, '华强北供应商', [
+    ['material_part' => 'TE-170364-1', 'quantity' => 100, 'unit_price' => 2.2, 'lead_days' => 5],
+    ['material_part' => 'STM32F103C8T6', 'quantity' => 50, 'unit_price' => 0.5, 'lead_days' => 7],
+], '2026-12-31', 5);
+$quotes = $repo->quotes($projectId);
+$qLines = $repo->quoteLines($quoteId);
+sc_check('报价创建', $quoteId > 0 && count($quotes) === 1);
+sc_check('报价行', count($qLines) === 2);
+sc_check('报价合计', abs((float) $quotes[0]['total_amount'] - 245.0) < 0.001);
+sc_check('报价时间线', count($repo->timeline($projectId)) >= 2);
 $lotId = $service->receiveAndInspect($projectId, 'TE-170364-1', '4Pin 连接器', 'WH-A', 'LOT-001', 100, 2.5, 'RCV-001', 'pass', 'IQC-01');
 $s = $repo->projectSummary($projectId);
 sc_check('需求数量', $s['demand_qty'] === 100.0);

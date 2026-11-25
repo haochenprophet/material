@@ -6,6 +6,7 @@ $project = null;
 $demands = [];
 $timeline = [];
 $summary = [];
+$quotes = [];
 if (Database::configured()) {
     try {
         $repo = new PdoSupplyChainRepository(Database::pdo());
@@ -14,6 +15,7 @@ if (Database::configured()) {
             $demands = $repo->demands($id);
             $timeline = $repo->timeline($id);
             $summary = $repo->projectSummary($id);
+            $quotes = $repo->quotes($id);
         }
     } catch (Throwable) {
         $project = null;
@@ -61,6 +63,18 @@ if ($demands === []) {
         $rows[] = [CuiHtml::e((string) $d['material_part']), CuiHtml::e((string) $d['material_name']), CuiHtml::e((string) $d['quantity']), CuiHtml::e((string) ($d['need_date'] ?? '—')), CuiBadge::render((string) $d['status'], $d['status'] === 'open' ? 'warn' : 'ok')];
     }
     echo CuiTable::render(['物料号', '名称', '数量', '需求日期', '状态'], $rows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>供应商报价</h3><span>' . count($quotes) . ' 份</span></div>';
+if ($quotes === []) {
+    echo '<p class="hint">暂无报价；后端已支持 `createQuote`，可通过服务/API 创建。</p>';
+} else {
+    $qRows = [];
+    foreach ($quotes as $q) {
+        $qRows[] = [CuiHtml::e((string) $q['code']), CuiHtml::e((string) $q['supplier_name']), '¥' . number_format((float) $q['total_amount'], 2), CuiHtml::e((string) $q['lead_days']) . ' 天', CuiBadge::render((string) $q['status'], $q['status'] === 'accepted' ? 'ok' : 'warn')];
+    }
+    echo CuiTable::render(['报价号', '供应商', '合计', '交期', '状态'], $qRows);
 }
 echo '</section>';
 

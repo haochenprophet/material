@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.89.0 — 2026-11-25
+
+### Quote / RFQ Backend
+- 017 报价 2 表（sc_quote/sc_quote_line）应用到本地库，103 表。
+- 新增 createQuote/addQuoteLine/quotes/quoteLines；报价合计、项目时间线。
+- 项目详情展示供应商报价；DEV-00003 DONE（3/20000）。
+- 供应链测试 23 PASS；migration 16 PASS；db-live 6 PASS。
+
 ## 0.88.0 — 2026-11-25
 
 ### Project Detail & Demand Write Path

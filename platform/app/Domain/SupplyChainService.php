@@ -59,6 +59,26 @@ final class SupplyChainService
         $this->repo->returnFromProduction($issueId, $qty, $idem, $operator);
     }
 
+    /**
+     * @param array<int, array{demand_id?:int|null,material_part:string,quantity:float,unit_price:float,lead_days?:int,moq?:float,note?:string}> $lines
+     */
+    public function createQuote(int $projectId, string $supplier, array $lines, ?string $validUntil = null, int $leadDays = 0): int
+    {
+        $supplier = trim($supplier);
+        if ($supplier === '') { throw new InvalidArgumentException('供应商不能为空'); }
+        if ($lines === []) { throw new InvalidArgumentException('报价至少需要一行'); }
+        $code = 'Q-' . $projectId . '-' . date('YmdHis') . '-' . random_int(100, 999);
+        $quoteId = $this->repo->createQuote($projectId, $code, $supplier, $validUntil, $leadDays);
+        foreach ($lines as $line) {
+            $part = trim((string) ($line['material_part'] ?? ''));
+            $qty = (float) ($line['quantity'] ?? 0);
+            $price = (float) ($line['unit_price'] ?? 0);
+            if ($part === '' || $qty <= 0 || $price < 0) { throw new InvalidArgumentException('报价行物料/数量/单价非法'); }
+            $this->repo->addQuoteLine($quoteId, isset($line['demand_id']) ? (int) $line['demand_id'] : null, $part, $qty, $price, (int) ($line['lead_days'] ?? $leadDays), (float) ($line['moq'] ?? 1), (string) ($line['note'] ?? ''));
+        }
+        return $quoteId;
+    }
+
     /** @return array<string,mixed> */
     public function projectDashboard(int $projectId): array
     {

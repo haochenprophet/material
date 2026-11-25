@@ -26,4 +26,11 @@ if ($projectId === 0) {
 } else {
     echo "exists project #{$projectId}\n";
 }
+if ($repo->quotes($projectId) === []) {
+    $quoteId = $service->createQuote($projectId, '华强北工控优选', [
+        ['material_part' => 'TE-170364-1', 'quantity' => 100, 'unit_price' => 2.2, 'lead_days' => 5],
+        ['material_part' => 'STM32F103C8T6', 'quantity' => 50, 'unit_price' => 0.5, 'lead_days' => 7],
+    ], '2026-12-31', 5);
+    echo "seeded quote #{$quoteId}\n";
+}
 echo 'projects: ' . count($repo->projects()) . PHP_EOL;

@@ -214,6 +214,42 @@ final class PdoSupplyChainRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    public function createQuote(int $projectId, string $code, string $supplier, ?string $validUntil = null, int $leadDays = 0, ?string $notes = null): int
+    {
+        $stmt = $this->pdo->prepare('INSERT INTO sc_quote (code,project_id,supplier_name,status,currency,lead_days,valid_until,total_amount,notes) VALUES (?,?,?,\'draft\',\'CNY\',?,?,0,?)');
+        $stmt->execute([$code, $projectId, $supplier, $leadDays, $validUntil, $notes]);
+        $id = (int) $this->pdo->lastInsertId();
+        $this->addEvent($projectId, 'quote', '创建报价 ' . $code . ' / ' . $supplier, 'buyer', 'done', 'sc_quote', (string) $id);
+        return $id;
+    }
+
+    public function addQuoteLine(int $quoteId, ?int $demandId, string $part, float $qty, float $unitPrice, int $leadDays = 0, float $moq = 1, ?string $note = null): int
+    {
+        if ($qty <= 0 || $unitPrice < 0) { throw new InvalidArgumentException('报价数量/单价非法'); }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_quote_line (quote_id,demand_id,material_part,quantity,unit_price,lead_days,moq,note) VALUES (?,?,?,?,?,?,?,?)');
+        $stmt->execute([$quoteId, $demandId, $part, $qty, $unitPrice, $leadDays, max(0, $moq), $note]);
+        $id = (int) $this->pdo->lastInsertId();
+        $stmt = $this->pdo->prepare('UPDATE sc_quote SET total_amount=(SELECT COALESCE(SUM(quantity*unit_price),0) FROM sc_quote_line WHERE quote_id=?) WHERE id=?');
+        $stmt->execute([$quoteId, $quoteId]);
+        return $id;
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function quotes(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_quote WHERE project_id=? ORDER BY id DESC');
+        $stmt->execute([$projectId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function quoteLines(int $quoteId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_quote_line WHERE quote_id=? ORDER BY id ASC');
+        $stmt->execute([$quoteId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
     /** @return array<int, array<string,mixed>> */
     public function timeline(int $projectId): array
     {
