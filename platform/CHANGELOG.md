@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.0 — 2026-11-26
+
+### Presence Cache
+- PresenceCache：TTL/在线列表/清理；10 PASS；Redis 未安装，memory-fallback。
+- AUT-2209 DONE；backlog 2209/2250。
+
 ## 2.6.0 — 2026-11-26
 
 ### Realtime Gateway

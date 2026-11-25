@@ -486,3 +486,9 @@
 - 开发：RealtimeGateway（订阅/发布/回放/SSE），13 PASS。
 - 明确是 SSE 语义，不是已部署 WebSocket；回填 AUT-2208。
 - 下一步：AUT-2209 Redis 在线状态。
+
+## Cycle 86 — 2026-11-26 08:45
+
+- 开发：PresenceCache（TTL/在线列表/清理），10 PASS。
+- Redis 扩展与 redis-server 均未安装，当前 memory-fallback；不宣称 Redis 集群。
+- 回填 AUT-2209；下一步 AUT-2210 死代码接线。
