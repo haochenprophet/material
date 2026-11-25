@@ -89,6 +89,12 @@ final class SupplyChainService
         $this->repo->approveAlternative($id, $status, $validator);
     }
 
+    /** @return array{opened:int,covered:int} */
+    public function refreshShortages(int $projectId): array
+    {
+        return $this->repo->refreshShortages($projectId);
+    }
+
     /** @return array<string,mixed> */
     public function projectDashboard(int $projectId): array
     {

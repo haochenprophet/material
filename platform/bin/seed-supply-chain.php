@@ -38,4 +38,8 @@ if ($repo->alternatives($projectId) === []) {
     $service->validateAlternative($altId, 'approved', 'engineer');
     echo "seeded alternative #{$altId}\n";
 }
+if ($repo->shortages($projectId) === []) {
+    $service->refreshShortages($projectId);
+    echo "seeded shortages\n";
+}
 echo 'projects: ' . count($repo->projects()) . PHP_EOL;

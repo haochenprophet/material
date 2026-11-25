@@ -9,6 +9,7 @@ $summary = [];
 $quotes = [];
 $matches = [];
 $alternatives = [];
+$shortages = [];
 if (Database::configured()) {
     try {
         $repo = new PdoSupplyChainRepository(Database::pdo());
@@ -20,6 +21,7 @@ if (Database::configured()) {
             $quotes = $repo->quotes($id);
             $matches = $repo->demandMatches($id);
             $alternatives = $repo->alternatives($id);
+            $shortages = $repo->shortages($id);
         }
     } catch (Throwable) {
         $project = null;
@@ -93,6 +95,21 @@ if ($matches === []) {
         $mRows[] = [CuiHtml::e((string) $m['material_part']), CuiHtml::e((string) $m['material_name']), number_format((float) $m['demand_qty']), number_format((float) $m['available']), number_format((float) $m['gap']), CuiBadge::render($label, $kind)];
     }
     echo CuiTable::render(['物料号', '名称', '需求', '可用', '缺口', '状态'], $mRows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>缺口清单</h3><span>MRP 快照</span></div>';
+if (Auth::check()) {
+    echo '<form method="post" action="' . Cui::url('/projects/' . $id . '/shortages/refresh') . '" style="margin:0 0 8px">' . Cui::csrfField() . CuiButton::render(['label' => '刷新缺口', 'icon' => 'scan', 'type' => 'submit', 'size' => 'sm']) . '</form>';
+}
+if ($shortages === []) {
+    echo '<p class="hint">暂无缺口记录；先刷新或添加无库存需求。</p>';
+} else {
+    $sRows = [];
+    foreach ($shortages as $s) {
+        $sRows[] = [CuiHtml::e((string) $s['material_part']), number_format((float) $s['gap_qty']), CuiBadge::render((string) $s['status'], $s['status'] === 'covered' || $s['status'] === 'closed' ? 'ok' : 'warn'), CuiHtml::e((string) $s['source'])];
+    }
+    echo CuiTable::render(['物料号', '缺口', '状态', '来源'], $sRows);
 }
 echo '</section>';
 

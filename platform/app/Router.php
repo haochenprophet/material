@@ -123,6 +123,20 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/projects/(\d+)/shortages/refresh$#', $path, $m) === 1 && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=' . rawurlencode('/projects/' . (int) $m[1]))); return; }
+            if (Database::configured()) {
+                try {
+                    (new SupplyChainService(new PdoSupplyChainRepository(Database::pdo())))->refreshShortages((int) $m[1]);
+                    Cui::flash('project_notice', '缺口已刷新');
+                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
+            return;
+        }
+
         if (preg_match('#^/projects/(\d+)/alternative$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }

@@ -299,6 +299,43 @@ final class PdoSupplyChainRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    /** @return array{opened:int,covered:int} */
+    public function refreshShortages(int $projectId): array
+    {
+        $opened = 0; $covered = 0;
+        foreach ($this->demandMatches($projectId) as $m) {
+            $demandId = (int) $m['id'];
+            $gap = (float) $m['gap'];
+            $stmt = $this->pdo->prepare('SELECT id FROM sc_shortage WHERE project_id=? AND demand_id=?');
+            $stmt->execute([$projectId, $demandId]);
+            $existing = $stmt->fetchColumn();
+            if ($gap > 0) {
+                if ($existing === false) {
+                    $stmt = $this->pdo->prepare('INSERT INTO sc_shortage (project_id,demand_id,material_part,gap_qty,status,source) VALUES (?,?,?,?,\'open\',\'mrp\')');
+                    $stmt->execute([$projectId, $demandId, $m['material_part'], $gap]);
+                } else {
+                    $stmt = $this->pdo->prepare('UPDATE sc_shortage SET gap_qty=?, status=\'open\' WHERE id=?');
+                    $stmt->execute([$gap, (int) $existing]);
+                }
+                $opened++;
+            } elseif ($existing !== false) {
+                $stmt = $this->pdo->prepare('UPDATE sc_shortage SET gap_qty=0, status=\'covered\' WHERE id=?');
+                $stmt->execute([(int) $existing]);
+                $covered++;
+            }
+        }
+        $this->addEvent($projectId, 'shortage_refresh', '刷新缺口：open ' . $opened . ' / covered ' . $covered, 'planner', 'done');
+        return ['opened' => $opened, 'covered' => $covered];
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function shortages(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_shortage WHERE project_id=? ORDER BY status ASC, id DESC');
+        $stmt->execute([$projectId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
     /** @return array<int, array<string,mixed>> */
     public function timeline(int $projectId): array
     {

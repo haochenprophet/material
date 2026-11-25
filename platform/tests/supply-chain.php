@@ -26,6 +26,7 @@ $pdo->exec('CREATE TABLE sc_material_issue (id INTEGER PRIMARY KEY AUTOINCREMENT
 $pdo->exec('CREATE TABLE sc_quote (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, project_id INTEGER NOT NULL, supplier_name TEXT NOT NULL, supplier_code TEXT, status TEXT DEFAULT \'draft\', currency TEXT DEFAULT \'CNY\', lead_days INTEGER DEFAULT 0, valid_until TEXT, total_amount REAL DEFAULT 0, notes TEXT, created_at TEXT, updated_at TEXT)');
 $pdo->exec('CREATE TABLE sc_quote_line (id INTEGER PRIMARY KEY AUTOINCREMENT, quote_id INTEGER NOT NULL, demand_id INTEGER, material_part TEXT NOT NULL, quantity REAL NOT NULL, unit_price REAL NOT NULL, lead_days INTEGER DEFAULT 0, moq REAL DEFAULT 1, note TEXT, created_at TEXT)');
 $pdo->exec('CREATE TABLE sc_alternative (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, primary_part TEXT NOT NULL, alternative_part TEXT NOT NULL, alternative_name TEXT, reason TEXT, status TEXT DEFAULT \'proposed\', validated_by TEXT, validated_at TEXT, created_at TEXT, updated_at TEXT, UNIQUE(project_id, primary_part, alternative_part))');
+$pdo->exec('CREATE TABLE sc_shortage (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, demand_id INTEGER NOT NULL, material_part TEXT NOT NULL, gap_qty REAL DEFAULT 0, status TEXT DEFAULT \'open\', source TEXT DEFAULT \'mrp\', created_at TEXT, updated_at TEXT, UNIQUE(project_id, demand_id))');
 
 $repo = new PdoSupplyChainRepository($pdo);
 $service = new SupplyChainService($repo);
@@ -34,6 +35,7 @@ sc_check('创建项目', $projectId > 0);
 sc_check('项目时间线', count($repo->timeline($projectId)) === 1);
 
 $service->addDemand($projectId, 'TE-170364-1', '4Pin 连接器', 100, '2026-12-10');
+$service->addDemand($projectId, 'STM32F103C8T6', 'MCU LQFP48', 50, '2026-12-20');
 $quoteId = $service->createQuote($projectId, '华强北供应商', [
     ['material_part' => 'TE-170364-1', 'quantity' => 100, 'unit_price' => 2.2, 'lead_days' => 5],
     ['material_part' => 'STM32F103C8T6', 'quantity' => 50, 'unit_price' => 0.5, 'lead_days' => 7],
@@ -55,13 +57,20 @@ $sameId = $service->proposeAlternative($projectId, 'TE-170364-1', 'TE-170364-2')
 sc_check('替代料幂等', $sameId === $altId);
 $lotId = $service->receiveAndInspect($projectId, 'TE-170364-1', '4Pin 连接器', 'WH-A', 'LOT-001', 100, 2.5, 'RCV-001', 'pass', 'IQC-01');
 $matches = $repo->demandMatches($projectId);
-sc_check('供需匹配行', count($matches) === 1);
-sc_check('可用库存匹配', abs((float) $matches[0]['available'] - 100.0) < 0.001 && $matches[0]['status'] === 'covered');
-sc_check('无缺口', abs((float) $matches[0]['gap']) < 0.001);
+$teMatch = array_values(array_filter($matches, static fn (array $m): bool => (string) $m['material_part'] === 'TE-170364-1'))[0] ?? [];
+sc_check('供需匹配行', count($matches) === 2);
+sc_check('可用库存匹配', abs((float) ($teMatch['available'] ?? 0) - 100.0) < 0.001 && ($teMatch['status'] ?? '') === 'covered');
+sc_check('无缺口', abs((float) ($teMatch['gap'] ?? 1)) < 0.001);
+$refresh = $repo->refreshShortages($projectId);
+sc_check('缺口生成', $refresh['opened'] === 1 && count($repo->shortages($projectId)) === 1);
+$service->receiveAndInspect($projectId, 'STM32F103C8T6', 'MCU LQFP48', 'WH-A', 'LOT-STM-001', 50, 18.5, 'RCV-STM-001', 'pass', 'IQC-01');
+$repo->refreshShortages($projectId);
+$shortages = $repo->shortages($projectId);
+sc_check('缺口覆盖', count($shortages) === 1 && (string) $shortages[0]['status'] === 'covered');
 $s = $repo->projectSummary($projectId);
-sc_check('需求数量', $s['demand_qty'] === 100.0);
-sc_check('收货库存', $s['stock_qty'] === 100.0);
-sc_check('库存金额', abs($s['stock_value'] - 250.0) < 0.001);
+sc_check('需求数量', $s['demand_qty'] === 150.0);
+sc_check('收货库存', $s['stock_qty'] === 150.0);
+sc_check('库存金额', abs($s['stock_value'] - 1175.0) < 0.001);
 sc_check('IQC 记录', count($repo->timeline($projectId)) >= 4);
 
 $service->reserve($lotId, 30, 'RSV-001', $projectId);
@@ -96,7 +105,7 @@ try { $service->reserve($lotId, 1, 'RSV-BLOCKED'); } catch (RuntimeException) { 
 sc_check('隔离批次不可预留', $blockedReserve);
 $s = $repo->projectSummary($projectId);
 sc_check('不良计数', $s['failed_inspections'] === 1);
-sc_check('需求/库存守恒', $s['stock_qty'] === 85.0 && $s['stock_value'] === 212.5);
+sc_check('需求/库存守恒', $s['demand_qty'] === 150.0 && $s['stock_qty'] === 135.0 && abs($s['stock_value'] - 1137.5) < 0.001);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
