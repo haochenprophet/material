@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.38.0 — 2026-11-25
+
+### Business Model Wave
+- RfqEngine 80 PASS、SupplierQualification 32 PASS、PartyTiering 27 PASS。
+- AUT-068/069/070 回填；backlog 80/1000。
+
 ## 1.37.1 — 2026-11-25
 
 ### Analytics Snapshot UI
