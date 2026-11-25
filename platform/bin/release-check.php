@@ -81,6 +81,7 @@ $checks = [
     'idempotent_consumer' => PLATFORM_PATH . '/tests/idempotent-consumer.php',
     'saga' => PLATFORM_PATH . '/tests/saga.php',
     'read_write_router' => PLATFORM_PATH . '/tests/read-write-router.php',
+    'shard_router' => PLATFORM_PATH . '/tests/shard-router.php',
 ];
 if ((string) getenv('DB_USER') !== '') {
     $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';

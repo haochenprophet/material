@@ -30,3 +30,10 @@
 - 开发：ReadWriteRouter + tests/read-write-router.php
 - 测试：8 PASS
 - 下一步：AUT-008 分片/路由
+
+## Cycle 5 — 2026-11-25 21:10
+
+- 学习/调研：分片键、稳定哈希、fanout、跨片事务边界
+- 开发：ShardRouter + tests/shard-router.php + SHARDING-ROUTING.md
+- 测试：8 PASS
+- 下一步：AUT-009 服务边界

@@ -28,10 +28,10 @@
 ## 当前状态
 
 ```text
-Cycle：4
-DONE：7
-PENDING：293
-下一任务：AUT-008 分片/路由
-最近：读写分离 router + Saga + 幂等消费者
+Cycle：5
+DONE：8
+PENDING：292
+下一任务：AUT-009 服务边界
+最近：分片路由 + 读写分离 + Saga
 停止条件：2026-11-26 09:00 或 Backlog 耗尽
 ```

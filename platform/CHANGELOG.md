@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.22.0 — 2026-11-25
+
+### Autonomous Cycle 5: Shard Router
+- ShardRouter：crc32 稳定分片、fanout、空键/空分片校验。
+- 分片键/跨片事务边界文档。
+- AUT-008 DONE；backlog 8/300；shard-router 8 PASS。
+
 ## 1.21.0 — 2026-11-25
 
 ### Autonomous Cycle 4: Read/Write Router
