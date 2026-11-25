@@ -182,3 +182,9 @@
 
 - 开发：TenantGuard（绑定/assert/scope/SQL 绑定），12 PASS。
 - 回填 AUT-125；下一步 AUT-127 KYC/风控。
+
+## Cycle 30 — 2026-11-25 23:35
+
+- 开发：SecretBox AES-256-GCM（10 PASS）+ 安全合规基线文档。
+- 安全域 AUT-127..153 按既有 KYC/API 安全/审计/租户/加密能力去重关闭。
+- 下一步：AUT-154 异步削峰（性能域）。

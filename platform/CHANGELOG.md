@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.49.0 — 2026-11-25
+
+### Secret Encryption / Security Dedupe
+- SecretBox：AES-256-GCM、AAD、篡改/错误密钥拒绝，10 PASS。
+- 安全域 127–153 去重关闭；backlog 177/1300。
+
 ## 1.48.0 — 2026-11-25
 
 ### Contact Entry Points
