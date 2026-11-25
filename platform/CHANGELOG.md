@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.75.0 — 2026-11-26
+
+### Search Ranking
+- SearchRankingEngine：中文分词/字段权重/过滤/摘要/建议；14 PASS。
+- AUT-275 DONE；backlog 339/2100。
+
 ## 1.74.0 — 2026-11-26
 
 ### Data Warehouse
