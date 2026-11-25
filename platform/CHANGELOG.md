@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.70.0 — 2026-11-26
+
+### Ad Auction
+- AdAuctionEngine：eCPM/第二价格/底价/预算/广告位；12 PASS。
+- AUT-247 DONE；backlog 311/2100。
+
 ## 1.69.0 — 2026-11-26
 
 ### Revenue Engine

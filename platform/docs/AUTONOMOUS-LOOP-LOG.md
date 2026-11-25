@@ -290,3 +290,8 @@
 - 运维域 AUT-219..243 与成本/指标/备份/回滚/演练/容量/Runbook 重复，去重关闭。
 - 开发：RevenueEngine（佣金/服务费/订阅/线索/账单），12 PASS；回填 AUT-244。
 - 下一步：AUT-245 会员套餐。
+
+## Cycle 49 — 2026-11-26 02:25
+
+- AUT-245/246 由 Subscription/Revenue 覆盖关闭；开发 AdAuctionEngine，12 PASS。
+- 回填 AUT-247；下一步 AUT-248 数据订阅。
