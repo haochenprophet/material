@@ -21,7 +21,7 @@ if (!preg_match('/^mats_platform_rebuild_[a-z0-9_]{2,40}$/', $target)) {
 $execute = in_array('--execute', $argv, true);
 $baseDir = PLATFORM_PATH . '/database/generated/mats_platform_next2';
 $baseFiles = ['001_master.sql', '002_inventory.sql', '003_listing.sql', '004_bom_trade.sql', '005_migration_legacy.sql', '005b_migration_templates.sql', '006_seed.sql'];
-$addFiles = ['007_commerce.sql', '008_reputation.sql', '009_merchant_kyc.sql', '010_material_image.sql', '011_sandbox_payment.sql', '012_commission_version.sql', '013_api_auth.sql', '014_category_catalog.sql', '015_legacy_parts.sql'];
+$addFiles = ['007_commerce.sql', '008_reputation.sql', '009_merchant_kyc.sql', '010_material_image.sql', '011_sandbox_payment.sql', '012_commission_version.sql', '013_api_auth.sql', '014_category_catalog.sql', '015_legacy_parts.sql', '016_supply_chain_core.sql'];
 $files = [];
 foreach ($baseFiles as $f) {
     $p = $baseDir . '/' . $f;
@@ -72,7 +72,7 @@ try {
     }
     $pdo = new PDO("mysql:host={$host};port={$port};dbname={$target};charset=utf8mb4", $user, $pass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $tables = (int) $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=" . $pdo->quote($target))->fetchColumn();
-    echo 'tables: ' . $tables . ' (expected 93)' . PHP_EOL;
+    echo 'tables: ' . $tables . ' (expected 101)' . PHP_EOL;
     $required = ['material', 'listing', 'material_provenance', 'material_comment', 'merchant_kyc', 'material_review', 'sandbox_payment', 'api_token'];
     $found = $pdo->query("SELECT table_name FROM information_schema.tables WHERE table_schema=" . $pdo->quote($target))->fetchAll(PDO::FETCH_COLUMN) ?: [];
     $missing = array_values(array_diff($required, $found));
@@ -81,7 +81,7 @@ try {
         exit(1);
     }
     echo 'required tables: OK' . PHP_EOL;
-    exit($tables === 92 ? 0 : 1);
+    exit($tables === 101 ? 0 : 1);
 } catch (Throwable $e) {
     fwrite(STDERR, 'FAIL: ' . $e->getMessage() . PHP_EOL);
     exit(1);

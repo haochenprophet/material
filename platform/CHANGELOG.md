@@ -1,10 +1,18 @@
 # Changelog
 
+## 0.87.0 — 2026-11-25
+
+### Supply Chain Live Foundation
+- 016 已应用到本地 `mats_platform_next2`：101 表；备份已生成。
+- `/projects` 项目中心、`/supply-chain` 供应链控制台；顶部/侧栏入口。
+- 供应链 SQLite 测试 19 PASS；db-live 101 表；verify 387。
+- DEV 队列 1/20000 DONE；20,000 任务已排程。
+
 ## 0.86.0 — 2026-11-25
 
 ### Supply Chain Platform Foundation
 - 10,000 功能目录 + 20,000 开发任务队列。
-- 016 供应链核心 8 表迁移；PdoSupplyChainRepository/SupplyChainService。
+- 016 供应链核心 8 表已应用到本地测试库（101 表）；PdoSupplyChainRepository/SupplyChainService。
 - `/projects` 项目中心、`/supply-chain` 供应链控制台。
 - 供应链测试 19 PASS（幂等/退料上限/不良隔离/金额守恒）。
 - DEV 队列 1/20000 DONE，P0 启动。
