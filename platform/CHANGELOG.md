@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.68.0 — 2026-11-26
+
+### Ops Runbook
+- RUNBOOK.md + bin/runbook.php 场景命令；8 PASS。
+- AUT-218 DONE；backlog 282/2100。
+
 ## 1.67.0 — 2026-11-26
 
 ### Capacity Waterline

@@ -279,3 +279,8 @@
 - 开发：bin/capacity-report.php（磁盘/DB/PHP/连接/大表/行数水位）。
 - 实际结果：磁盘87.3% warn、DB水位正常；8 PASS。
 - 回填 AUT-217；下一步 AUT-218 Runbook。
+
+## Cycle 47 — 2026-11-26 02:05
+
+- 开发：RUNBOOK.md + bin/runbook.php（场景/命令/人工确认）；8 PASS。
+- 回填 AUT-218；下一步 AUT-219 成本。
