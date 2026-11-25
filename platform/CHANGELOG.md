@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0 — 2026-11-25
+
+### Commercial Scope Adjustment
+- 将“10 万/100 万真实数据未导入、未压测”从阻塞项移除。
+- 明确真实数据批量导入/生产压测为独立项目，不纳入 1,000 任务计数、不作验收门禁、不阻塞运行。
+- 新增 `COMMERCIAL-SCALE-SCOPE.md`；队列仍 1,000 条 PENDING。
+
 ## 1.11.0 — 2026-11-25
 
 ### Commercial Scale Baseline

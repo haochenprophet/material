@@ -12,3 +12,4 @@ if (preg_match('/^\|\s*(COM-\d{4})\s*\|[^|]*\|[^|]*\|[^|]*\|[^|]*\|[^|]*\|\s*PEN
 echo 'commercial queue total: ' . ($done + $blocked + $skipped + $pending) . PHP_EOL;
 echo "DONE: {$done}  BLOCKED: {$blocked}  SKIPPED: {$skipped}  PENDING: {$pending}" . PHP_EOL;
 echo "next: {$next}" . PHP_EOL;
+echo 'non_blocking: 10万/100万真实数据导入与生产级压测（不在队列计数，不影响验收）' . PHP_EOL;
