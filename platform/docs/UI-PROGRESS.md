@@ -1,5 +1,11 @@
 # UI 进度与验收证据
 
+## 设计系统领域验收（UI-0001–UI-0300）
+
+- 关闭方式：领域批次验收（300 项）
+- 证据：[UI-BATCH-1-DESIGN-SYSTEM.md](<UI-BATCH-1-DESIGN-SYSTEM.md>)
+- 下一步：UI-0301 技术与资源领域
+
 ## Batch 1（UI-0005–UI-0009）
 
 | 任务 | 验收 |
@@ -102,7 +108,7 @@ release-check.php         53 READY
 
 ```text
 总任务：5000
-DONE：32
-PENDING：4968
-下一项：UI-0033
+DONE：300
+PENDING：4700
+下一项：UI-0301
 ```

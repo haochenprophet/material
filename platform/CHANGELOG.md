@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.73.0 — 2026-11-25
+
+### Design System Batch Closure
+- UI-0001–UI-0300 按领域批次验收完成。
+- 新增 `UI-BATCH-1-DESIGN-SYSTEM.md` 证据矩阵与 `ui-batch-close.php`。
+- UI 队列 300 DONE / 4700 PENDING。
+
 ## 0.72.0 — 2026-11-25
 
 ### Buyer Center
