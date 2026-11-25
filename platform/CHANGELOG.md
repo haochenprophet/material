@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.84.0 — 2026-11-26
+
+### Logistics Rating
+- LogisticsRatingEngine：体积重/分区/燃油/SLA/状态机；15 PASS。
+- 支付域重复任务去重；backlog 465/2100。
+
 ## 1.83.0 — 2026-11-26
 
 ### Payment Security
