@@ -38,6 +38,19 @@
 | UI-0019 信息层级 | 删除首页重复标题；四类侧栏可折叠 |
 | UI-0020 间距/圆角 | 18px 卡片、10px 控件、8px 网格；CSS ≤60KB |
 
+## Batch 4（UI-0021–UI-0030）
+
+| 任务 | 验收 |
+|---|---|
+| UI-0021–0024 | 空状态/加载态、移动端、车机、家电大屏复验 |
+| UI-0025–0030 | 大屏可读性、对比度、CTA、图标、CSS 预算、回归 |
+| 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
+| 对比度 | axe：首页/BOM/搜索 0 violations |
+
+截图：
+
+- `storage/preview/ui-role-portals-1440.png`
+
 截图：
 
 - `storage/preview/ui-final-home-1440.png`
@@ -51,7 +64,7 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       11 PASS
+tests/ui-system.php       12 PASS
 tests/a11y.php            14 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
@@ -64,7 +77,7 @@ release-check.php         53 READY
 
 ```text
 总任务：5000
-DONE：20
-PENDING：4980
-下一项：UI-0021
+DONE：30
+PENDING：4970
+下一项：UI-0031
 ```

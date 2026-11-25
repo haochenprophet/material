@@ -39,6 +39,24 @@ echo '</div>';
 echo '<div class="cat-hub-foot"><span><b>' . count($categories) . '</b> 个品类</span><span><b>' . number_format($categoryTotal) . '</b> 条旧库样本</span><span>价格为演示参考 · 支持 BOM 配单</span></div>';
 echo '</section>';
 
+echo '<section class="role-portals" aria-labelledby="role-heading">';
+echo '<div class="role-head"><div><span class="cat-kicker">TRADE ROLES</span><h2 id="role-heading">让每一种角色都更快成交</h2><p>买家、卖家、企业、商家共用一套物料数据、报价与履约基础设施。</p></div><a class="link" href="' . Cui::url('/shops') . '">进入物料商城 →</a></div>';
+echo '<div class="role-grid">';
+$roles = [
+    ['买家', '选型、比价、BOM 配单', '25,270 旧库料号', 'search', '/search', 'blue'],
+    ['卖家', '提报、库存、结算', '30 分钟报价', 'upload', '/seller', 'teal'],
+    ['企业', '批量采购、合同、对账', '批量询价', 'box', '/shops', 'amber'],
+    ['商家', '入驻、KYC、商家商城', '认证后开店', 'card', '/seller/kyc', 'rose'],
+];
+foreach ($roles as [$name, $desc, $metric, $icon, $href, $tone]) {
+    echo '<a class="role-card role-' . CuiHtml::e($tone) . '" href="' . Cui::url($href) . '">';
+    echo '<span class="role-icon">' . Cui::icon($icon) . '</span>';
+    echo '<span class="role-body"><b>' . CuiHtml::e($name) . '</b><span>' . CuiHtml::e($desc) . '</span></span>';
+    echo '<span class="role-meta">' . CuiHtml::e($metric) . ' <i>→</i></span>';
+    echo '</a>';
+}
+echo '</div></section>';
+
 echo CuiChips::render([
     ['label' => '全部', 'active' => true],
     ['label' => '连接器', 'href' => '/search?q=连接器'],

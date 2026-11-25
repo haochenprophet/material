@@ -70,7 +70,7 @@ button,input,select,textarea{font:inherit}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
 .section-head h3{font-size:14px;margin:0;color:var(--ink)}
 .section-head span,.section-head .link{font-size:11px;color:var(--muted)}
-.link{color:var(--brand);font-weight:700}
+.link{color:#0066cc;font-weight:700}
 .pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;background:#dbeafe;color:#1e40af;padding:2px 7px;border-radius:99px}
 .muted{color:var(--muted)}
 .text-muted{color:var(--muted)}
@@ -684,6 +684,24 @@ mark{background:#fef08a;color:inherit;padding:0 1px;border-radius:2px}
   .app-header .only-mobile{display:inline-flex!important}
   .app-main{padding:12px 18px 18px}
 }
+/* Role portals: same transaction system, four audiences */
+.role-portals{margin:0 0 20px}
+.role-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 10px}
+.role-head .cat-kicker{color:#0066cc}.role-head h2{margin:2px 0 3px;font-size:22px;letter-spacing:-.5px}
+.role-head p{margin:0;color:var(--muted);font-size:12px}
+.role-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.role-card{display:flex;flex-direction:column;gap:10px;min-height:116px;padding:15px;background:#fff;border:1px solid #e5e5ea;border-radius:16px;color:var(--ink);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.role-card:hover{transform:translateY(-2px);border-color:#c7c7cc;box-shadow:0 10px 28px rgba(15,23,42,.06);text-decoration:none}
+.role-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#f5f5f7}
+.role-icon .ic{width:17px;height:17px}
+.role-body{display:flex;flex-direction:column;gap:2px}
+.role-body b{font-size:14px}
+.role-body span{color:var(--muted);font-size:11px}
+.role-meta{margin-top:auto;color:#0066cc;font-size:10.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.role-meta i{font-style:normal}
+.role-blue .role-icon{background:#e8f2ff;color:#0066cc}.role-teal .role-icon{background:#e6fffa;color:#0f766e}.role-amber .role-icon{background:#fff8e1;color:#a16207}.role-rose .role-icon{background:#fff1f2;color:#be123c}
+@media(max-width:980px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.role-head{flex-direction:column;align-items:flex-start}.role-grid{grid-template-columns:1fr}.role-card{min-height:94px}}
 @media print{
   .app-sidebar,.app-header,.bottom-nav,.sticky-buy,.toast{display:none!important}
   .app-shell{display:block}

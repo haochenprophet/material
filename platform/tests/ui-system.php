@@ -25,6 +25,7 @@ ui_check('UI 队列 5000', preg_match_all('/^\|\s*UI-\d{4}\s*\|/m', $queue) === 
 ui_check('UI 队列有 DONE', substr_count($queue, '| DONE |') >= 9);
 
 $css = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app.css');
+ui_check('商业角色入口', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/home.php'), 'role-card') && str_contains($css, '.role-grid'));
 ui_check('CSS 预算 ≤60KB', strlen($css) <= 61440);
 ui_check('Apple 令牌', str_contains($css, '#f5f5f7') && str_contains($css, '#0071e3'));
 ui_check('四组样式', str_contains($css, '.side-group-title') && str_contains($css, '.side-item.active'));
