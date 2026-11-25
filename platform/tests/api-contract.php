@@ -10,11 +10,11 @@ $contexts=json_decode((string)file_get_contents(PLATFORM_PATH.'/config/bounded-c
 contract_check('OpenAPI JSON 有效',is_array($spec)&&($spec['openapi']??'')==='3.0.3');
 contract_check('版本',($spec['info']['version']??'')!=='');
 $paths=$spec['paths']??[];
-contract_check('健康检查契约',isset($paths['/health']['get']));
-contract_check('企业列表契约',isset($paths['/api/v1/enterprises']['get']));
-contract_check('企业详情契约',isset($paths['/api/v1/enterprises/{id}']['get']));
-contract_check('财务契约',isset($paths['/api/v1/finance/summary']['get']));
-contract_check('集成契约',isset($paths['/api/v1/integration/outbox']['get'])&&isset($paths['/api/v1/integration/sagas/{key}']['get']));
+contract_check('健康检查契约',isset($paths['/api/v1/health']['get']));
+contract_check('品类契约',isset($paths['/api/v1/categories']['get']));
+contract_check('物料契约',isset($paths['/api/v1/materials']['get']));
+contract_check('订单契约',isset($paths['/api/v1/orders']['post']));
+contract_check('BOM 契约',isset($paths['/api/v1/bom/parse']['post'])&&isset($paths['/api/v1/bom/match']['post']));
 foreach($paths as $path=>$ops){foreach($ops as $method=>$op){contract_check('operationId '.$path,$method!=='parameters'&&isset($op['operationId']));}}
 contract_check('上下文配置有效',is_array($contexts)&&count($contexts['contexts']??[])>=6);
 contract_check('边界规则',isset($contexts['rules'])&&in_array('no cross-shard transactions',$contexts['rules'],true));
