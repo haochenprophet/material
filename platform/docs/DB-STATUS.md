@@ -13,7 +13,7 @@ php platform/tests/db-live.php
 ```json
 {
   "database": "mats_platform_next2",
-  "tables": 151,
+  "tables": 152,
   "seed": {
     "role": 10,
     "permission": 25,

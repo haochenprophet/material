@@ -512,3 +512,8 @@
 
 - 开发：PasswordRotationEngine（策略/Argon2id/轮换/历史），14 PASS。
 - 回填 AUT-2213；下一步 AUT-2214 审计落库。
+
+## Cycle 91 — 2026-11-26 09:35
+
+- 开发：050 sc_audit_chain + PdoAuditChainRepository（持久化 HMAC 链），13 PASS；数据库对象152。
+- 回填 AUT-2214；下一步 AUT-2215 监控告警。

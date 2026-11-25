@@ -10,7 +10,7 @@
 |---|---|---|
 | UI/页面 | **PASS（切片）** | 15 路由、25 UI class、响应式、PDA |
 | 业务流程 | **PASS（内存/会话）** | 报价/订单/结算/支付/账本/回调 |
-| 数据层 | **PASS（只读/开发表）** | PDO 仓储、SQLite、MySQL 151 对象（148 表 + 3 视图）、DB→HTML |
+| 数据层 | **PASS（只读/开发表）** | PDO 仓储、SQLite、MySQL 152 对象（149 表 + 3 视图）、DB→HTML |
 | 迁移 | **PASS（本地演练）** | `mats_platform_next2` 119 对象（含 016–028 供应链/物料/索引/视图/事件） |
 | 测试 | **PASS** | `release-check.php` 全部 PASS |
 | 回溯 | **PASS** | manifest/SHA-256/release/rollback |

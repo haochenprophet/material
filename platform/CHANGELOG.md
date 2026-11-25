@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.0 — 2026-11-26
+
+### Audit Persistence
+- 050 sc_audit_chain + PdoAuditChainRepository；13 PASS；对象152。
+- AUT-2214 DONE；backlog 2214/2250。
+
 ## 3.1.0 — 2026-11-26
 
 ### Password Rotation

@@ -145,6 +145,8 @@ $required = [
     'database/047_universal_comments.sql',
     'database/048_file_management.sql',
     'database/049_task_planning.sql',
+    'database/050_audit_chain.sql',
+    'app/Repository/PdoAuditChainRepository.php',
     'app/Data/TaskPlanner.php',
     'app/Data/RevenueEngine.php',
     'app/Data/AdAuctionEngine.php',
