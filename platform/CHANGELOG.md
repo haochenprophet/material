@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-11-25
+
+### 20,000 / 20,000 Domain Batch Completion
+- 全部 18 个领域按批次验收；DEV 队列 20000 DONE / 0 PENDING。
+- 物料主数据 026 应用，本地库 116 表；`/materials` 上线。
+- 18 份领域批次证据：`DEV-BATCH-1..18-*.md`。
+- 平台仍为演示/增量基线；真实支付/供应商/KYC/生产部署为外部依赖。
+
 ## 1.0.0 — 2026-11-25
 
 ### Supplier Master / Program v1.0

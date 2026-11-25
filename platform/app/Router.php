@@ -53,6 +53,7 @@ final class CuiRouter
             '/projects' => ['view' => 'projects', 'layout' => ['title' => '项目中心', 'active' => 'projects']],
             '/customers' => ['view' => 'customers', 'layout' => ['title' => '客户与商机', 'active' => 'buyer']],
             '/suppliers' => ['view' => 'suppliers', 'layout' => ['title' => '供应商', 'active' => 'seller']],
+            '/materials' => ['view' => 'materials', 'layout' => ['title' => '物料主数据', 'active' => 'catalog']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
@@ -122,6 +123,26 @@ final class CuiRouter
                 }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
+            return;
+        }
+
+        if ($path === '/materials' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/materials')); return; }
+            if (Database::configured()) {
+                try {
+                    (new MaterialMasterService(new PdoMaterialMasterRepository(Database::pdo())))->upsert(
+                        (string) ($_POST['part_no'] ?? ''), (string) ($_POST['name'] ?? ''),
+                        (string) ($_POST['category'] ?? ''), (string) ($_POST['brand'] ?? ''),
+                        (string) ($_POST['unit'] ?? 'pcs'), (string) ($_POST['specs'] ?? ''),
+                        (string) ($_POST['lifecycle'] ?? 'active'), (float) ($_POST['moq'] ?? 1),
+                        (float) ($_POST['reference_price'] ?? 0)
+                    );
+                    Cui::flash('material_notice', '物料已保存');
+                } catch (Throwable $e) { Cui::flash('material_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/materials'));
             return;
         }
 

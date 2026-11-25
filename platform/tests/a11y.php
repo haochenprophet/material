@@ -78,6 +78,9 @@ check('客户/商机表单', str_contains($customers, '新建客户') && str_con
 $suppliers = render('/suppliers');
 check('供应商页单一 h1', substr_count($suppliers, '<h1') === 1);
 check('供应商/资质表单', str_contains($suppliers, '新建供应商') && str_contains($suppliers, '新增资质'));
+$materials = render('/materials');
+check('物料页单一 h1', substr_count($materials, '<h1') === 1);
+check('物料表单/生命周期', str_contains($materials, '新建/更新物料') && str_contains($materials, '生命周期'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;
