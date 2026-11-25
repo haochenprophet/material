@@ -122,6 +122,7 @@ $checks = [
     'data_subscription' => PLATFORM_PATH . '/tests/data-subscription.php',
     'channel_revenue' => PLATFORM_PATH . '/tests/channel-revenue.php',
     'pricing_experiment' => PLATFORM_PATH . '/tests/pricing-experiment.php',
+    'data_warehouse' => PLATFORM_PATH . '/tests/data-warehouse.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

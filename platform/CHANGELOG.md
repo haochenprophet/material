@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.74.0 — 2026-11-26
+
+### Data Warehouse
+- DataWarehouseEngine：事实/维度/SUM/AVG/COUNT；12 PASS。
+- 商业域重复任务去重；backlog 338/2100。
+
 ## 1.73.0 — 2026-11-26
 
 ### Pricing Experiment
