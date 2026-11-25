@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.43.0 — 2026-11-25
+
+### Observability Metrics
+- MetricsRegistry：counter/gauge/observation/Prometheus 输出，9 PASS。
+- AUT-095–098 去重关闭；backlog 122/1300。
+
 ## 1.42.0 — 2026-11-25
 
 ### API Gateway

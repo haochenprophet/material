@@ -155,3 +155,9 @@
 - 开发：ApiGateway + tests/api-gateway.php（11 PASS）。
 - 路由/认证/限流/统一 envelope；回填 AUT-094。
 - 下一步：AUT-095 多端 SSR（现有服务端渲染可复用）。
+
+## Cycle 25 — 2026-11-25 23:10
+
+- AUT-095/096/097：多端 SSR、消息队列、任务调度由现有服务端渲染/Outbox/CLI 队列复用关闭。
+- AUT-098：MetricsRegistry 指标注册表（9 PASS）。
+- 下一步：AUT-099 降级。
