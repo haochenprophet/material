@@ -20,6 +20,15 @@
   }
 
   ready(function () {
+    document.querySelectorAll('form.filter-bar, form.drop-form').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        var btn = form.querySelector('button[type="submit"]');
+        if (!btn) return;
+        btn.classList.add('is-loading');
+        btn.setAttribute('aria-busy', 'true');
+      });
+    });
+
     // 侧边栏抽屉
     var sidebar = document.getElementById('appSidebar');
     var toggle = document.querySelector('[data-action="toggle-sidebar"]');

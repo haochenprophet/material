@@ -63,7 +63,11 @@ echo CuiChips::render([
 ]);
 
 if ($products === []) {
-    echo CuiEmpty::render('没有找到匹配物料', '换个型号/品牌，或上传 BOM 让我们帮你找。', CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]));
+    if ($legacyHits !== []) {
+        echo '<div class="card search-fallback"><span class="pill">旧库可继续查</span><h3>在售目录暂无匹配</h3><p>旧库找到 ' . count($legacyHits) . ' 条相近料号，可继续按原厂型号核对。</p><a class="btn btn-bom" href="' . Cui::url('/category/resistor/parts?q=' . rawurlencode($q)) . '">查看旧库料号</a></div>';
+    } else {
+        echo CuiEmpty::render('没有找到匹配物料', '换个型号/品牌，或上传 BOM 让我们帮你找。', CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]));
+    }
 } else {
     echo '<div class="product-grid">';
     foreach ($products as $p) {
