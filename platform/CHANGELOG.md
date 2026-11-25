@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.63.0 — 2026-11-26
+
+### SEO
+- canonical/OG/Twitter/robots/sitemap；SEO 10 PASS。
+- AUT-186 DONE；backlog 250/2100。
+
 ## 1.62.0 — 2026-11-26
 
 ### Accessibility

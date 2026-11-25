@@ -34,6 +34,15 @@ final class CuiLayout
         echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
         echo '<meta name="theme-color" content="' . CuiHtml::e(CuiTheme::themeColor()) . '">';
         echo '<meta name="description" content="' . CuiHtml::e($description) . '">';
+        $canonical = Cui::url((string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/'));
+        echo '<link rel="canonical" href="' . CuiHtml::e($canonical) . '">';
+        echo '<meta name="robots" content="index,follow">';
+        echo '<meta property="og:type" content="website">';
+        echo '<meta property="og:site_name" content="' . CuiHtml::e(APP_NAME) . '">';
+        echo '<meta property="og:title" content="' . CuiHtml::e($title) . '">';
+        echo '<meta property="og:description" content="' . CuiHtml::e($description) . '">';
+        echo '<meta property="og:url" content="' . CuiHtml::e($canonical) . '">';
+        echo '<meta name="twitter:card" content="summary">';
         echo '<meta name="csrf-token" content="' . CuiHtml::e(Cui::csrf()) . '">';
         echo '<meta name="app-version" content="' . CuiHtml::e(APP_VERSION) . '">';
         echo '<meta name="release-id" content="' . CuiHtml::e(APP_RELEASE_ID) . '">';

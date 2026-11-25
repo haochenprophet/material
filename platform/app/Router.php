@@ -228,6 +228,17 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/sitemap.xml') {
+            header('Content-Type: application/xml; charset=utf-8');
+            $urls = ['/', '/search', '/shops', '/bom', '/enterprise', '/merchant', '/suppliers', '/projects', '/supply-chain', '/inventory', '/support', '/tasks', '/comments'];
+            foreach (MaterialCategory::slugs() as $slug) { $urls[] = '/category/' . $slug; }
+            $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . PHP_EOL;
+            foreach (array_unique($urls) as $u) { $xml .= '  <url><loc>' . CuiHtml::e(Cui::url($u)) . '</loc></url>' . PHP_EOL; }
+            $xml .= '</urlset>';
+            echo $xml;
+            return;
+        }
+
         if ($path === '/enterprises/sitemap.xml') {
             header('Content-Type: application/xml; charset=utf-8');
             $items = [];
