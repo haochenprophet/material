@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.92.0 — 2026-11-26
+
+### Permission Audit
+- permission-audit.php 只读审计；/analytics 加登录保护；7 PASS。
+- AUT-2106 DONE；backlog 2106/2200。
+
 ## 1.91.0 — 2026-11-26
 
 ### Security Hardening

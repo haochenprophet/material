@@ -179,6 +179,7 @@ $required = [
     'bin/failure-drill.php',
     'bin/capacity-report.php',
     'bin/runbook.php',
+    'bin/permission-audit.php',
     'app/Data/InventoryForecastEngine.php',
     'app/Data/CostModel.php',
     'app/Repository/PdoInventoryForecastRepository.php',

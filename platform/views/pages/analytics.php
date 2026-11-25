@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+if (!Auth::check()) { http_response_code(403); echo '<div class="alert alert-error">需要登录后查看运营数据。</div>'; return; }
 $orders = []; $settlements = []; $snapshot = new AnalyticsSnapshot(); $summary = $snapshot->aggregate([], []); $daily = []; $topSellers = []; $topBuyers = [];
 if (Database::configured()) {
     try {
