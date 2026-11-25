@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.78.0 — 2026-11-26
+
+### Support Assistant
+- SupportAssistantEngine：意图/FAQ/情绪/升级；15 PASS。
+- AUT-278 DONE；backlog 342/2100。
+
 ## 1.77.0 — 2026-11-26
 
 ### Ops Assistant
