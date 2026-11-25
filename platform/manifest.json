@@ -3,7 +3,7 @@
     "version": "1.67.0",
     "release": "git-ai-test-v1.67.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-25T22:26:31+08:00",
+    "generated_at": "2026-11-25T22:27:04+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1530,6 +1530,11 @@
             "size": 705,
             "sha256": "0531eb1ecbcec402864b23022b8e559da87e5e540afa151a5f51594ed6bdc7b0",
             "mtime": "2026-11-25T21:03:37+08:00"
+        },
+        "docs/CAPACITY-WATERLINE.md": {
+            "size": 458,
+            "sha256": "70ffd353c1523a2827628091dc74d687d56205ae28166bc3654f427d54343c4e",
+            "mtime": "2026-11-25T22:27:02+08:00"
         },
         "docs/CATALOG-SOURCE.md": {
             "size": 1401,
