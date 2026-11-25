@@ -3,7 +3,7 @@
     "version": "3.3.0",
     "release": "git-ai-test-v3.3.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-25T23:23:51+08:00",
+    "generated_at": "2026-11-25T23:24:36+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1704,12 +1704,12 @@
         "docs/AUTONOMOUS-OPTIMIZATION-LOOP.md": {
             "size": 917,
             "sha256": "898681614c382b63e6fc133e990d5ad7dd0e4b6222bb21f07a85bee7cf610354",
-            "mtime": "2026-11-25T23:23:50+08:00"
+            "mtime": "2026-11-25T23:24:36+08:00"
         },
         "docs/AUTONOMOUS-TASK-BACKLOG.md": {
-            "size": 208516,
-            "sha256": "4ced23fcf2419207878683b9258590996e5720bfaf9160f525364891172f615a",
-            "mtime": "2026-11-25T23:23:50+08:00"
+            "size": 208513,
+            "sha256": "17b9e2b84f50d0aa6169f993b937094efbc171a2f99374951f068458403bd043",
+            "mtime": "2026-11-25T23:24:36+08:00"
         },
         "docs/BACKPRESSURE-QUEUE.md": {
             "size": 623,
