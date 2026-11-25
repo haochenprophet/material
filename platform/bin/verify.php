@@ -191,6 +191,7 @@ $required = [
     'bin/failure-drill.php',
     'bin/load-test.php',
     'bin/openapi-audit.php',
+    'bin/delete-guard.php',
     'bin/capacity-report.php',
     'bin/runbook.php',
     'bin/permission-audit.php',

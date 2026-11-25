@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0 — 2026-11-26
+
+### Delete Governance
+- delete-guard.php 只读扫描；8 PASS；不执行删除。
+- AUT-2212 DONE；backlog 2212/2250。
+
 ## 2.9.0 — 2026-11-26
 
 ### OpenAPI Alignment
