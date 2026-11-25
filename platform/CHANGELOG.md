@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.27.0 — 2026-11-25
+
+### Autonomous Cycle 11: Archive Planner
+- ArchivePlanner：只读生成归档表/移动/删除 SQL，不执行。
+- 所有 DELETE 仍要求人工确认。
+- AUT-036 DONE；backlog 36/300；archive-planner 8 PASS。
+
 ## 1.26.0 — 2026-11-25
 
 ### Autonomous Cycle 10: Query/Index Audit

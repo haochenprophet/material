@@ -86,6 +86,7 @@ $checks = [
     'circuit_breaker' => PLATFORM_PATH . '/tests/circuit-breaker.php',
     'data_consistency' => PLATFORM_PATH . '/tests/data-consistency.php',
     'query_audit' => PLATFORM_PATH . '/tests/query-audit.php',
+    'archive_planner' => PLATFORM_PATH . '/tests/archive-planner.php',
 ];
 if ((string) getenv('DB_USER') !== '') {
     $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';

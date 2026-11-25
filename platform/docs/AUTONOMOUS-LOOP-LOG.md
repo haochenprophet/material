@@ -65,3 +65,10 @@
 - 索引：038 settlement/payment/order 热路径
 - 测试：tests/query-audit.php 6 PASS；EXPLAIN 命中索引
 - 下一步：AUT-036 分区/归档
+
+## Cycle 11 — 2026-11-25 21:35
+
+- 开发：ArchivePlanner + archive-plan（只读计划）
+- 归档候选：sales_order/payment/stock_txn/project_event/outbox
+- 测试：tests/archive-planner.php 8 PASS；不执行删除
+- 下一步：AUT-037 缓存一致性
