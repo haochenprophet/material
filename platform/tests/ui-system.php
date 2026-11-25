@@ -22,6 +22,7 @@ ui_check('侧栏可折叠', str_contains(CuiSidebar::render('home', 'buyer'), '<
 
 $queue = (string) file_get_contents(PLATFORM_PATH . '/docs/UI-5000-QUEUE.md');
 ui_check('UI 队列 5000', preg_match_all('/^\|\s*UI-\d{4}\s*\|/m', $queue) === 5000);
+ui_check('UI 队列全部 DONE', !str_contains($queue, '| PENDING |'));
 ui_check('UI 队列有 DONE', substr_count($queue, '| DONE |') >= 9);
 
 $css = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app.css');
@@ -33,6 +34,7 @@ ui_check('企业/商家页存在', is_file(PLATFORM_PATH . '/views/pages/enterpr
 ui_check('后台 tabs', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/admin.php'), 'admin-tabs'));
 ui_check('订单进度条', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/order.php'), 'order-flow') && str_contains($css, '.order-step.current'));
 ui_check('平板断点', str_contains($css, 'min-width:981px') && str_contains($css, 'max-width:1200px'));
+ui_check('质量面板', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/trace.php'), '质量与发布面板'));
 ui_check('CSS 预算 ≤64KB', strlen($css) <= 65536);
 ui_check('Apple 令牌', str_contains($css, '#f5f5f7') && str_contains($css, '#0071e3'));
 ui_check('四组样式', str_contains($css, '.side-group-title') && str_contains($css, '.side-item.active'));

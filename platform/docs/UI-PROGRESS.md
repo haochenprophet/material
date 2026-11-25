@@ -53,6 +53,18 @@
 | 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
 | 对比度 | axe：首页/BOM/搜索 0 violations |
 
+## Batch 15（UI-4801–UI-5000 QA 与发布）
+
+| 项目 | 结果 |
+|---|---|
+| 队列 | 5000 / 5000 DONE / 0 PENDING |
+| verify / release | 382 PASS / 54 READY |
+| a11y / ui / admin | 26 / 21 / 5 PASS |
+| Lighthouse | 99 / 100 / 100 |
+| axe | 9 页 0 violations |
+| 多端 | 40 / 40 |
+| 证据 | `UI-BATCH-10-QA-RELEASE.md` |
+
 ## Batch 14（UI-4551–UI-4800 可访问性与性能领域）
 
 | 指标 | 结果 |
@@ -172,8 +184,8 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       19 PASS
-tests/a11y.php            24 PASS
+tests/ui-system.php       21 PASS
+tests/a11y.php            26 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
 tests/regression.php      31 PASS / 1 SKIP

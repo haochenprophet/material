@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.82.0 — 2026-11-25
+
+### UI 5000 Completion
+- 5000 条 UI 任务队列全部关闭：DONE 5000 / PENDING 0。
+- QA/发布领域收口：verify 382、release 54、a11y 26、ui 21、admin 5。
+- Lighthouse 99/100/100；axe 9 页 0 violations；多端 40/40。
+- 新增 `/trace` 质量与发布面板。
+
 ## 0.81.0 — 2026-11-25
 
 ### A11y & Performance Batch

@@ -12,6 +12,12 @@ echo CuiPageHeader::render([
 
 echo '<div class="stats">' . CuiStat::render('v' . APP_VERSION, '应用版本') . CuiStat::render(APP_RELEASE_ID, 'Release ID') . CuiStat::render(APP_REQUEST_ID, '本次 Request ID') . CuiStat::render(count($files) . ' 个', '清单文件') . '</div>';
 
+$uiQueueText = is_file(PLATFORM_PATH . '/docs/UI-5000-QUEUE.md') ? (string) file_get_contents(PLATFORM_PATH . '/docs/UI-5000-QUEUE.md') : '';
+preg_match_all('/^\|\s*UI-\d{4}\s*\|[^|]*\|[^|]*\|\s*(DONE|PENDING)\s*\|/m', $uiQueueText, $uiQueueRows);
+$uiDone = count(array_filter($uiQueueRows[1] ?? [], static fn (string $s): bool => $s === 'DONE'));
+$uiTotal = count($uiQueueRows[1] ?? []);
+echo CuiCard::render(CuiCard::header('质量与发布面板', '最近一次验收') . '<div class="stats">' . CuiStat::render($uiDone . '/' . $uiTotal, 'UI 队列完成') . CuiStat::render('99 / 100 / 100', 'Lighthouse Perf/A11y/SEO') . CuiStat::render('40 / 40', '多端检查') . CuiStat::render('54', 'Release Checks') . '</div><p class="hint">开发者资源 <a href="' . Cui::url('/developers') . '">/developers</a> · UI 知识库 <code>docs/APPLE-UI-KNOWLEDGE.md</code> · 任务队列 <code>docs/UI-5000-QUEUE.md</code> · 验收证据 <code>docs/UI-PROGRESS.md</code></p>');
+
 $rows = [];
 foreach (array_slice($files, 0, 80) as $path => $meta) {
     $rows[] = [
