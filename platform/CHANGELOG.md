@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.97.0 — 2026-11-26
+
+### Audit Chain
+- AuditChainEngine：HMAC 链/脱敏/校验；13 PASS。
+- AUT-2111 DONE；backlog 2111/2200。
+
 ## 1.96.0 — 2026-11-26
 
 ### Upload Security
