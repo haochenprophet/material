@@ -133,6 +133,8 @@ $required = [
     'database/038_query_indexes.sql',
     'app/Data/QueryPlanAuditor.php',
     'app/Data/ArchivePlanner.php',
+    'database/039_lead_model.sql',
+    'app/Repository/PdoLeadRepository.php',
     'app/Data/VersionedCache.php',
     'app/Data/DataTierPlanner.php',
     'app/Repository/PdoEnterpriseRepository.php',

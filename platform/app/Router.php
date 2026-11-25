@@ -57,6 +57,7 @@ final class CuiRouter
             '/enterprises' => ['view' => 'enterprises', 'layout' => ['title' => '企业名录', 'active' => 'enterprise']],
             '/enterprises/{id}' => ['view' => 'enterprise-detail', 'layout' => ['title' => '企业详情', 'active' => 'enterprise']],
             '/finance' => ['view' => 'finance', 'layout' => ['title' => '运营财务', 'active' => 'account']],
+            '/leads' => ['view' => 'leads', 'layout' => ['title' => '线索与广告', 'active' => 'buyer']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
@@ -230,6 +231,35 @@ final class CuiRouter
             $xml .= '</urlset>' . PHP_EOL;
             echo $xml;
             return;
+        }
+
+        if ($path === '/leads' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/leads')); return; }
+            if (Database::configured()) {
+                try {
+                    $customerId = (int) ($_POST['customer_id'] ?? 0);
+                    (new PdoLeadRepository(Database::pdo()))->createLead(
+                        $customerId > 0 ? $customerId : null,
+                        (string) ($_POST['title'] ?? ''),
+                        (string) ($_POST['source'] ?? 'organic'),
+                        (string) ($_POST['campaign'] ?? ''),
+                        (float) ($_POST['amount'] ?? 0),
+                        (string) ($_POST['contact_name'] ?? ''),
+                        (string) ($_POST['contact_phone'] ?? ''),
+                        (string) (Auth::user()['name'] ?? ''),
+                        (int) ($_POST['score'] ?? 0)
+                    );
+                    Cui::flash('lead_notice', '线索已保存');
+                } catch (Throwable $e) { Cui::flash('lead_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/leads'));
+            return;
+        }
+
+        if ($path === '/finance' && $method === 'GET') {
+            // finance view 由 GET 路由处理
         }
 
         if (preg_match('#^/projects/(\d+)/bom$#', $path, $m) === 1 && $method === 'POST') {

@@ -89,6 +89,7 @@ $checks = [
     'archive_planner' => PLATFORM_PATH . '/tests/archive-planner.php',
     'versioned_cache' => PLATFORM_PATH . '/tests/versioned-cache.php',
     'tier_planner' => PLATFORM_PATH . '/tests/tier-planner.php',
+    'lead_model' => PLATFORM_PATH . '/tests/lead-model.php',
 ];
 if ((string) getenv('DB_USER') !== '') {
     $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';

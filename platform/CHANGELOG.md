@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.31.0 — 2026-11-25
+
+### Autonomous Cycle 15: Lead/Advertising
+- 039 opportunity 线索字段：source/campaign/score/contact/owner。
+- /leads 页面、POST 创建、线索池/阶段/赢单/转化率。
+- AUT-064 DONE；backlog 64/300；lead-model 8 PASS。
+
 ## 1.30.0 — 2026-11-25
 
 ### Autonomous Cycle 14: Data/Storage Dedupe

@@ -96,6 +96,9 @@ check('企业名录搜索/空态', str_contains($enterprises, '搜索与筛选')
 $finance = render('/finance?as=buyer');
 check('财务总览单一 h1', substr_count($finance, '<h1') === 1);
 check('财务总览付出/收获', str_contains($finance, '运营财务总览') && str_contains($finance, '付出/收获'));
+$leads = render('/leads');
+check('线索页单一 h1', substr_count($leads, '<h1') === 1);
+check('线索表单/线索池', str_contains($leads, '新建线索') && str_contains($leads, '线索池'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;
