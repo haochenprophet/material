@@ -37,6 +37,7 @@ ui_check('平板断点', str_contains($css, 'min-width:981px') && str_contains($
 ui_check('质量面板', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/trace.php'), '质量与发布面板'));
 ui_check('项目/供应链页', is_file(PLATFORM_PATH . '/views/pages/projects.php') && is_file(PLATFORM_PATH . '/views/pages/supply-chain.php'));
 ui_check('项目详情页', is_file(PLATFORM_PATH . '/views/pages/project-detail.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/project-detail.php'), '新增需求'));
+ui_check('客户/商机页', is_file(PLATFORM_PATH . '/views/pages/customers.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/customers.php'), '新建商机'));
 ui_check('CSS 预算 ≤64KB', strlen($css) <= 65536);
 ui_check('Apple 令牌', str_contains($css, '#f5f5f7') && str_contains($css, '#0071e3'));
 ui_check('四组样式', str_contains($css, '.side-group-title') && str_contains($css, '.side-item.active'));

@@ -1,0 +1,88 @@
+<?php
+declare(strict_types=1);
+
+/** Buyer/customer CRM: customer, contacts, opportunities. */
+final class PdoBuyerCrmRepository
+{
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    public function saveCustomer(string $code, string $name, string $type = 'buyer', string $owner = '', string $email = '', string $phone = '', float $credit = 0): int
+    {
+        $code = trim($code); $name = trim($name);
+        if ($code === '' || $name === '') { throw new InvalidArgumentException('客户编码/名称不能为空'); }
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_customer WHERE code=?');
+        $stmt->execute([$code]);
+        $id = $stmt->fetchColumn();
+        if ($id !== false) {
+            $stmt = $this->pdo->prepare('UPDATE sc_customer SET name=?, customer_type=?, owner=?, email=?, phone=?, credit_limit=? WHERE id=?');
+            $stmt->execute([$name, $type, $owner, $email, $phone, $credit, (int) $id]);
+            return (int) $id;
+        }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_customer (code,name,customer_type,owner,status,credit_limit,email,phone) VALUES (?,?,?,?,\'active\',?,?,?)');
+        $stmt->execute([$code, $name, $type, $owner, $credit, $email, $phone]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function addContact(int $customerId, string $name, string $role = '', string $email = '', string $phone = '', bool $primary = false): int
+    {
+        if (trim($name) === '') { throw new InvalidArgumentException('联系人姓名不能为空'); }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_contact (customer_id,name,role,email,phone,primary_flag) VALUES (?,?,?,?,?,?)');
+        $stmt->execute([$customerId, trim($name), $role, $email, $phone, $primary ? 1 : 0]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function addOpportunity(int $customerId, ?int $projectId, string $title, string $stage = 'lead', float $amount = 0, ?string $expected = null): int
+    {
+        if (trim($title) === '') { throw new InvalidArgumentException('商机标题不能为空'); }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_opportunity (customer_id,project_id,title,stage,amount,status,expected_date) VALUES (?,?,?,?,?,\'open\',?)');
+        $stmt->execute([$customerId, $projectId, trim($title), $stage, $amount, $expected]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function customers(): array
+    {
+        return $this->pdo->query('SELECT * FROM sc_customer ORDER BY id DESC')->fetchAll() ?: [];
+    }
+
+    /** @return array<string,mixed>|null */
+    public function findCustomer(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_customer WHERE id=?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        return is_array($row) ? $row : null;
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function contacts(int $customerId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_contact WHERE customer_id=? ORDER BY primary_flag DESC, id ASC');
+        $stmt->execute([$customerId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function opportunities(int $customerId = 0): array
+    {
+        if ($customerId > 0) {
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_opportunity WHERE customer_id=? ORDER BY id DESC');
+            $stmt->execute([$customerId]);
+            return $stmt->fetchAll() ?: [];
+        }
+        return $this->pdo->query('SELECT * FROM sc_opportunity ORDER BY id DESC')->fetchAll() ?: [];
+    }
+
+    /** @return array{customers:int,contacts:int,open_opportunities:int,pipeline:float} */
+    public function summary(): array
+    {
+        return [
+            'customers' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_customer')->fetchColumn(),
+            'contacts' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_contact')->fetchColumn(),
+            'open_opportunities' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_opportunity WHERE status='open'")->fetchColumn(),
+            'pipeline' => (float) $this->pdo->query("SELECT COALESCE(SUM(amount),0) FROM sc_opportunity WHERE status='open'")->fetchColumn(),
+        ];
+    }
+}

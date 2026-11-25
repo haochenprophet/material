@@ -23,7 +23,8 @@ echo '<section class="account-grid">';
 echo '<a class="account-card" href="/bom"><span>' . Cui::icon('upload') . '</span><b>BOM 配单</b><small>上传、匹配、报价</small><i>→</i></a>';
 echo '<a class="account-card" href="/orders/SO-20261124-0081"><span>' . Cui::icon('list') . '</span><b>我的订单</b><small>跟踪、对账、售后</small><i>→</i></a>';
 echo '<a class="account-card" href="/search"><span>' . Cui::icon('search') . '</span><b>继续选型</b><small>21 品类、25,270 料号</small><i>→</i></a>';
-echo '<a class="account-card" href="/service"><span>' . Cui::icon('user') . '</span><b>人工支持</b><small>30 分钟响应</small><i>→</i></a>';
+echo '<a class="account-card" href="/customers"><span>' . Cui::icon('user') . '</span><b>客户与商机</b><small>客户档案/商机</small><i>→</i></a>';
+echo '<a class="account-card" href="/service"><span>' . Cui::icon('file') . '</span><b>人工支持</b><small>30 分钟响应</small><i>→</i></a>';
 echo '</section>';
 
 $rows = [];

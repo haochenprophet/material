@@ -72,6 +72,9 @@ check('供应链供需表', str_contains($supply, '供需对照') && str_contain
 $projectDetail = render('/projects/1');
 check('项目详情单一 h1', substr_count($projectDetail, '<h1') === 1);
 check('项目详情需求/时间线', str_contains($projectDetail, '新增需求') && str_contains($projectDetail, '项目时间线'));
+$customers = render('/customers');
+check('客户页单一 h1', substr_count($customers, '<h1') === 1);
+check('客户/商机表单', str_contains($customers, '新建客户') && str_contains($customers, '新建商机'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

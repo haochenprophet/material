@@ -51,6 +51,7 @@ final class CuiRouter
             '/enterprise' => ['view' => 'enterprise', 'layout' => ['title' => '企业采购', 'active' => 'enterprise']],
             '/merchant' => ['view' => 'merchant', 'layout' => ['title' => '商家入驻', 'active' => 'merchant']],
             '/projects' => ['view' => 'projects', 'layout' => ['title' => '项目中心', 'active' => 'projects']],
+            '/customers' => ['view' => 'customers', 'layout' => ['title' => '客户与商机', 'active' => 'buyer']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
@@ -120,6 +121,40 @@ final class CuiRouter
                 }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
+            return;
+        }
+
+        if ($path === '/customers' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/customers')); return; }
+            if (Database::configured()) {
+                try {
+                    (new BuyerCrmService(new PdoBuyerCrmRepository(Database::pdo())))->customer(
+                        (string) ($_POST['code'] ?? ''), (string) ($_POST['name'] ?? ''),
+                        (string) ($_POST['customer_type'] ?? 'buyer'), (string) ($_POST['owner'] ?? ''),
+                        (string) ($_POST['email'] ?? ''), '', (float) ($_POST['credit_limit'] ?? 0)
+                    );
+                    Cui::flash('crm_notice', '客户已保存');
+                } catch (Throwable $e) { Cui::flash('crm_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/customers'));
+            return;
+        }
+        if ($path === '/customers/opportunity' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/customers')); return; }
+            if (Database::configured()) {
+                try {
+                    (new BuyerCrmService(new PdoBuyerCrmRepository(Database::pdo())))->opportunity(
+                        (int) ($_POST['customer_id'] ?? 0), null, (string) ($_POST['title'] ?? ''),
+                        (string) ($_POST['stage'] ?? 'lead'), (float) ($_POST['amount'] ?? 0)
+                    );
+                    Cui::flash('crm_notice', '商机已保存');
+                } catch (Throwable $e) { Cui::flash('crm_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/customers'));
             return;
         }
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.99.0 — 2026-11-25
+
+### Buyer CRM Batch
+- 024 客户/联系人/商机三表应用，本地库 113 表。
+- `/customers` 客户与商机页；新增客户/商机、KPI、客户/商机列表。
+- DEV-02001–DEV-03200 领域批次验收；DEV 队列 3200/20000。
+- buyer-crm 8 PASS；a11y 34；ui 24。
+
 ## 0.98.0 — 2026-11-25
 
 ### DEV Batch 1: Demand
