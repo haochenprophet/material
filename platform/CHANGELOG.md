@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.45.0 — 2026-11-25
+
+### Audit Trail
+- AuditTrail：哈希链、篡改检测、email/phone 脱敏，10 PASS。
+- 技术模型域 100–123 去重关闭；backlog 148/1300。
+
 ## 1.44.0 — 2026-11-25
 
 ### Graceful Degradation
