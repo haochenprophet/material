@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.46.0 — 2026-11-25
+
+### RBAC + ABAC
+- AccessControl：角色权限 + 属性策略 + deny 优先，11 PASS。
+- AUT-124 DONE；backlog 149/1300。
+
 ## 1.45.0 — 2026-11-25
 
 ### Audit Trail

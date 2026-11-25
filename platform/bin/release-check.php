@@ -108,6 +108,7 @@ $checks = [
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',
     'audit_trail' => PLATFORM_PATH . '/tests/audit-trail.php',
+    'access_control' => PLATFORM_PATH . '/tests/access-control.php',
     'shipment_tracker' => PLATFORM_PATH . '/tests/shipment-tracker.php',
     'project_task_board' => PLATFORM_PATH . '/tests/project-task-board.php',
     'pricing_engine' => PLATFORM_PATH . '/tests/pricing-engine.php',

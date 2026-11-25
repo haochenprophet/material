@@ -172,3 +172,8 @@
 - 技术模型域 AUT-100..123 与既有模块化单体/SSR/Outbox/调度/指标/降级重复，去重关闭。
 - 开发：AuditTrail（哈希链+脱敏），10 PASS；回填 AUT-126。
 - 下一步：AUT-124 RBAC/ABAC。
+
+## Cycle 28 — 2026-11-25 23:25
+
+- 开发：AccessControl（RBAC + ABAC，deny 优先），11 PASS。
+- 回填 AUT-124；下一步 AUT-125 租户隔离。
