@@ -12,6 +12,7 @@ echo CuiPageHeader::render([
     'subtitle' => '项目、BOM、订单与信用，一处掌握；需要人工支持时随时进入服务中台。',
     'actions' => [
         CuiButton::render(['label' => '联系卖家', 'icon' => 'chat', 'href' => '/messages?contact=seller', 'variant' => 'primary']),
+        CuiButton::render(['label' => '买家服务', 'icon' => 'chat', 'href' => '/support']),
         CuiButton::render(['label' => '消息中心', 'icon' => 'chat', 'href' => '/messages']),
         CuiButton::render(['label' => '财务总览', 'icon' => 'card', 'href' => '/finance?as=buyer']),
         CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]),

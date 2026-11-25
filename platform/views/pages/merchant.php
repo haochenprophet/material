@@ -9,6 +9,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '财务总览', 'icon' => 'card', 'href' => '/finance?as=seller']),
         CuiButton::render(['label' => '开始认证', 'icon' => 'user', 'href' => '/seller/kyc', 'attrs' => ['class' => 'btn-bom']]),
         CuiButton::render(['label' => '商家工作台', 'icon' => 'home', 'href' => '/seller']),
+        CuiButton::render(['label' => '商家服务', 'icon' => 'chat', 'href' => '/support']),
     ],
 ]);
 

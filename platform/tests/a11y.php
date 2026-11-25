@@ -118,6 +118,9 @@ check('供应链跟单阶段', str_contains($followup, '供应链跟单跟料') 
 $inventory = render('/inventory');
 check('库存管理页 h1', substr_count($inventory, '<h1') === 1);
 check('库存管理方法', str_contains($inventory, '如何做库存管理') && str_contains($inventory, '预测周期'));
+$support = render('/support');
+check('客户服务页 h1', substr_count($support, '<h1') === 1);
+check('客户服务身份', str_contains($support, '客户服务平台') && str_contains($support, '请先登录'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

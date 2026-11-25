@@ -62,6 +62,7 @@ final class CuiRouter
             '/enterprise/materials' => ['view' => 'enterprise-materials', 'layout' => ['title' => '企业物料流程', 'active' => 'enterprise']],
             '/enterprise/followup' => ['view' => 'enterprise-followup', 'layout' => ['title' => '供应链跟单', 'active' => 'enterprise']],
             '/inventory' => ['view' => 'inventory', 'layout' => ['title' => '库存管理', 'active' => 'supply']],
+            '/support' => ['view' => 'support', 'layout' => ['title' => '客户服务', 'active' => 'account']],
             '/messages' => ['view' => 'messages', 'layout' => ['title' => '消息中心', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
@@ -339,6 +340,33 @@ final class CuiRouter
                 } catch (Throwable $e) { Cui::flash('msg_error', $e->getMessage()); }
             }
             header('Location: ' . Cui::url('/messages'));
+            return;
+        }
+
+        if ($path === '/support' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/support')); return; }
+            if (Database::configured()) {
+                try {
+                    $repo = new PdoServiceTicketRepository(Database::pdo());
+                    $uid = (int) (Auth::user()['id'] ?? 0);
+                    $action = (string) ($_POST['action'] ?? '');
+                    if ($action === 'create') {
+                        $tid = $repo->create((string) ($_POST['account_type'] ?? ''), $uid, null, (string) ($_POST['category'] ?? ''), (string) ($_POST['subject'] ?? ''), (string) ($_POST['description'] ?? ''), (string) ($_POST['priority'] ?? 'normal'));
+                        Cui::flash('sv_notice', '工单已提交');
+                        header('Location: ' . Cui::url('/support?t=' . $tid));
+                        return;
+                    }
+                    if ($action === 'reply') {
+                        $repo->reply((int) ($_POST['ticket_id'] ?? 0), $uid, (string) ($_POST['body'] ?? ''));
+                        Cui::flash('sv_notice', '回复已提交');
+                        header('Location: ' . Cui::url('/support?t=' . (int) ($_POST['ticket_id'] ?? 0)));
+                        return;
+                    }
+                } catch (Throwable $e) { Cui::flash('sv_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/support'));
             return;
         }
 
