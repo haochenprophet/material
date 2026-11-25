@@ -177,3 +177,8 @@
 
 - 开发：AccessControl（RBAC + ABAC，deny 优先），11 PASS。
 - 回填 AUT-124；下一步 AUT-125 租户隔离。
+
+## Cycle 29 — 2026-11-25 23:30
+
+- 开发：TenantGuard（绑定/assert/scope/SQL 绑定），12 PASS。
+- 回填 AUT-125；下一步 AUT-127 KYC/风控。

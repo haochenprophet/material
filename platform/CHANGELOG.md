@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.47.0 — 2026-11-25
+
+### Tenant Isolation
+- TenantGuard：绑定/断言/行级过滤/SQL 绑定，12 PASS。
+- AUT-125 DONE；backlog 150/1300。
+
 ## 1.46.0 — 2026-11-25
 
 ### RBAC + ABAC
