@@ -480,3 +480,9 @@
 - 开发：load-test.php 本地 GET 基线 100/10，0 错误，168.62 rps；8 PASS。
 - 明确不是 10k 生产并发证明；回填 AUT-2207。
 - 下一步：AUT-2208 WebSocket 网关。
+
+## Cycle 85 — 2026-11-26 08:35
+
+- 开发：RealtimeGateway（订阅/发布/回放/SSE），13 PASS。
+- 明确是 SSE 语义，不是已部署 WebSocket；回填 AUT-2208。
+- 下一步：AUT-2209 Redis 在线状态。

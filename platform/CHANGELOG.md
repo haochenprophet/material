@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0 — 2026-11-26
+
+### Realtime Gateway
+- RealtimeGateway：订阅/发布/回放/SSE；13 PASS；不是已部署 WebSocket。
+- AUT-2208 DONE；backlog 2208/2250。
+
 ## 2.5.0 — 2026-11-26
 
 ### Load Test Harness
