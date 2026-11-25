@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.96.0 — 2026-11-26
+
+### Upload Security
+- UploadSecurityEngine：大小/白名单/magic/路径/净化；13 PASS。
+- AUT-2110 DONE；backlog 2110/2200。
+
 ## 1.95.0 — 2026-11-26
 
 ### Key Rotation
