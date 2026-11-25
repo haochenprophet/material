@@ -45,11 +45,19 @@ $login = render('/login');
 check('登录 label', str_contains($login, '<label'));
 check('登录 input 有 name', str_contains($login, 'name="account"') && str_contains($login, 'name="password"'));
 check('登录无正 tabindex', preg_match('/tabindex="[1-9]/', $login) === 0);
-$category = render('/category/resistor');
-check('品类页 h1', str_contains($category, '<h1>电阻'));
-check('品类筛选 label', str_contains($category, 'aria-label="最低价格"') && str_contains($category, 'aria-label="最高价格"'));
-check('品类页无正 tabindex', preg_match('/tabindex="[1-9]/', $category) === 0);
-check('品类页 JSON-LD', str_contains($category, 'application/ld+json'));
+$catH1 = true;
+$catLabel = true;
+$catLd = true;
+foreach (array_keys(MaterialCategory::all()) as $slug) {
+    $html = render('/category/' . rawurlencode($slug));
+    $catH1 = $catH1 && str_contains($html, '<h1>');
+    $catLabel = $catLabel && str_contains($html, 'aria-label="最低价格"') && str_contains($html, 'aria-label="最高价格"');
+    $catLd = $catLd && str_contains($html, 'application/ld+json');
+}
+check('13 品类 h1', $catH1);
+check('13 品类筛选 label', $catLabel);
+check('13 品类 JSON-LD', $catLd);
+check('品类页无正 tabindex', preg_match('/tabindex="[1-9]/', render('/category/resistor')) === 0);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);

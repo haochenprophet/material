@@ -213,6 +213,7 @@ $required = [
     'views/pages/admin-payments.php',
     'views/pages/admin-commission.php',
     'views/pages/category.php',
+    'views/pages/admin-category-quality.php',
     'views/pages/admin-api-tokens.php',
     'views/pages/login.php',
     'views/pages/error.php',

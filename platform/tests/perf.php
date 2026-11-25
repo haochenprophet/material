@@ -52,14 +52,22 @@ check('首页 HTML <120KB', strlen($home) < 120 * 1024, strlen($home) . ' bytes'
 check('首页无内联 script', !str_contains($home, '<script>'));
 check('首页有 viewport', str_contains($home, 'name="viewport"'));
 
-$_SERVER['REQUEST_URI'] = '/category/resistor';
-$_GET = [];
-ob_start();
-CuiRouter::dispatch();
-$category = (string) ob_get_clean();
-check('品类页 HTML <180KB', strlen($category) < 180 * 1024, strlen($category) . ' bytes');
-check('品类页有 viewport', str_contains($category, 'name="viewport"'));
-check('品类页无外部图片', !preg_match('#<img[^>]+src="https?://#i', $category));
+$catMax = 0;
+$catViewport = true;
+$catExternalImg = false;
+foreach (array_keys(MaterialCategory::all()) as $slug) {
+    $_SERVER['REQUEST_URI'] = '/category/' . rawurlencode($slug);
+    $_GET = [];
+    ob_start();
+    CuiRouter::dispatch();
+    $category = (string) ob_get_clean();
+    $catMax = max($catMax, strlen($category));
+    $catViewport = $catViewport && str_contains($category, 'name="viewport"');
+    $catExternalImg = $catExternalImg || preg_match('#<img[^>]+src="https?://#i', $category) === 1;
+}
+check('13 品类 HTML <180KB', $catMax < 180 * 1024, $catMax . ' bytes');
+check('13 品类 viewport', $catViewport);
+check('13 品类无外部图片', !$catExternalImg);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 $out = (string) ob_get_clean();

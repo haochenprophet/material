@@ -39,6 +39,7 @@ final class CuiRouter
             '/admin/kyc' => ['view' => 'admin-kyc', 'permission' => 'admin.view', 'layout' => ['title' => '商家认证', 'active' => 'admin-kyc', 'variant' => 'admin']],
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
+            '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
             '/admin/api-tokens' => ['view' => 'admin-api-tokens', 'permission' => 'admin.view', 'layout' => ['title' => 'API Token', 'active' => 'admin-api-tokens', 'variant' => 'admin']],
             '/ui' => ['view' => 'ui', 'layout' => ['title' => 'UI 组件库', 'active' => 'account']],
             '/trace' => ['view' => 'trace', 'layout' => ['title' => '版本与回溯', 'active' => 'account']],
@@ -692,6 +693,20 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/sitemap.xml' && $method === 'GET') {
+            header('Content-Type: application/xml; charset=UTF-8');
+            $urls = ['/', '/search', '/shops', '/bom'];
+            foreach (MaterialCategory::slugs() as $slug) {
+                $urls[] = '/category/' . $slug;
+            }
+            $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+            foreach ($urls as $u) {
+                $xml .= '<url><loc>' . CuiHtml::e('https://material.example.com' . $u) . '</loc></url>';
+            }
+            echo $xml . '</urlset>';
+            return;
+        }
+
         if ($method !== 'GET' && $method !== 'HEAD') {
             http_response_code(405);
             Cui::json(['error' => ['code' => 'METHOD_NOT_ALLOWED', 'message' => '仅支持 GET']], 405);
@@ -734,6 +749,9 @@ final class CuiRouter
                 $data['meta'] = $category;
                 $route['layout']['title'] = $category['name'] . ' · ' . $category['en'];
                 $route['layout']['description'] = $category['name'] . '品类：' . $category['tagline'] . '。按商家、价格、交期、参数筛选。';
+                if (!headers_sent()) {
+                    header('Cache-Control: public, max-age=60');
+                }
             }
             CuiPage::render((string) $route['view'], $data, (array) ($route['layout'] ?? []));
             return;

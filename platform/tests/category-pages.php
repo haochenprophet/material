@@ -30,6 +30,12 @@ check('非法品类', MaterialCategory::find('no-such') === null);
 check('搜索电阻', count(MaterialCategory::search('电阻')) === 1);
 check('搜索 connector', count(MaterialCategory::search('connector')) >= 1);
 check('空搜索', MaterialCategory::search('') === []);
+$allSearch = true;
+foreach ($cats as $key => $c) {
+    $hits = MaterialCategory::search((string) $c['name']);
+    if ($hits === [] || $hits[0]['key'] !== $key) { $allSearch = false; break; }
+}
+check('13 类均可搜索直达', $allSearch);
 $fixture = json_decode((string) file_get_contents(PLATFORM_PATH . '/database/fixtures/category-samples.json'), true);
 check('fixture 13 类', is_array($fixture) && count($fixture['categories']) === 13);
 $samples = 0;

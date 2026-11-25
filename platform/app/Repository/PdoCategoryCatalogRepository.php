@@ -86,14 +86,20 @@ final class PdoCategoryCatalogRepository
         ];
     }
 
-    /** @return array<int, array{slug:string,name:string,count:int}> */
+    /** @return array<int, array{slug:string,name:string,count:int,min_price:?float,avg_lead:float}> */
     public function merchants(string $categoryKey): array
     {
-        $stmt = $this->pdo->prepare("SELECT s.slug,s.name,COUNT(*) c,MAX(s.rating) rating FROM listing l
+        $stmt = $this->pdo->prepare("SELECT s.slug,s.name,COUNT(*) c,MIN(l.price) min_price,AVG(l.lead_time_days) avg_lead FROM listing l
             JOIN material m ON m.id=l.material_id JOIN store s ON s.id=l.store_id
             WHERE l.status='listed' AND l.deleted_at IS NULL AND m.deleted_at IS NULL AND m.category_key=?
             GROUP BY s.id,s.slug,s.name ORDER BY c DESC");
         $stmt->execute([$categoryKey]);
-        return array_map(static fn (array $r): array => ['slug' => (string) $r['slug'], 'name' => (string) $r['name'], 'count' => (int) $r['c']], $stmt->fetchAll() ?: []);
+        return array_map(static fn (array $r): array => [
+            'slug' => (string) $r['slug'],
+            'name' => (string) $r['name'],
+            'count' => (int) $r['c'],
+            'min_price' => $r['min_price'] !== null ? (float) $r['min_price'] : null,
+            'avg_lead' => round((float) ($r['avg_lead'] ?? 0), 1),
+        ], $stmt->fetchAll() ?: []);
     }
 }

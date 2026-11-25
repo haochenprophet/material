@@ -150,7 +150,7 @@ echo '</div></div>';
 echo '<div class="cat-aside-card"><h3>商家</h3>';
 if ($merchants === []) { echo '<p class="muted">暂无商家报价。</p>'; }
 foreach ($merchants as $m) {
-    echo '<a class="aside-merchant" href="' . Cui::url($base . $query(['merchant' => $m['slug']])) . '"><b>' . CuiHtml::e($m['name']) . '</b><span>' . $m['count'] . ' 条报价 →</span></a>';
+    echo '<a class="aside-merchant" href="' . Cui::url($base . $query(['merchant' => $m['slug']])) . '"><b>' . CuiHtml::e($m['name']) . '</b><span>' . $m['count'] . ' 条 · ' . ($m['min_price'] !== null ? $price($m['min_price']) . ' 起 · ' : '') . '平均 ' . $m['avg_lead'] . ' 天 →</span></a>';
 }
 echo '</div>';
 echo '<div class="cat-aside-card cat-aside-note"><b>数据说明</b><p>品类样本来自旧 <code>hardware.sql</code>（Greatwall CIS）；报价/库存/交期为演示数据，不代表真实供货。</p><a href="' . Cui::url('/bom') . '">上传 BOM 获取正式报价 →</a></div>';

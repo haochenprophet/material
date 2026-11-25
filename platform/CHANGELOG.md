@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.59.2 — 2026-11-25
+
+### Added
+- `/api/v1/categories`、`/sitemap.xml`、品类数据质量后台、商家价格/交期看板。
+- 13 品类 a11y/perf 循环校验；1440/500 截图覆盖。
+- 500 队列推进至 492 DONE / 8 PENDING。
+
 ## 0.59.1 — 2026-11-25
 
 ### Added

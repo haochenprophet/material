@@ -6,7 +6,7 @@
 
 | 命令 | PASS | 覆盖 |
 |---|---|---|
-| `php platform/bin/verify.php` | 355 | 路由/API/页面/manifest/旧代码 |
+| `php platform/bin/verify.php` | 356 | 路由/API/页面/manifest/旧代码 |
 | `php platform/tests/run.php` | 31 | 状态机/定价/BOM/规则 |
 | `php platform/tests/api.php` | 23 | API 信封/订单/报价/BOM |
 | `php platform/tests/db.php` | 7 | 配置/仓储/失败路径 |
@@ -41,10 +41,10 @@
 | `php platform/tests/payment-sandbox.php` | 10 | 支付/分账/退款/对账 |
 | `php platform/tests/commission.php` | 11 | 佣金规则/最低最高/版本 |
 | `php platform/tests/api-auth.php` | 11 | token/scope/401/403/429 |
-| `php platform/tests/category-pages.php` | 21 | 13 品类/104 样本/分页/搜索 |
+| `php platform/tests/category-pages.php` | 22 | 13 品类/104 样本/分页/搜索 |
 | `php platform/tests/a11y.php` | 14 | 语义/标签/alt/按钮 |
 | `php platform/tests/migration-extended.php` | 12 | 007–013 增量/无 DROP |
-| `php platform/tests/regression.php` | 25 | 8091/8095/8096/8097 |
+| `php platform/tests/regression.php` | 27 | 8091/8095/8096/8097 |
 | `php platform/tests/throttle.php` | 7 | 登录限流 |
 | `php platform/tests/payment-callback.php` | 15 | 回调签名/幂等 |
 | `php platform/tests/migration.php` | 8 | 迁移 SQL 检查 |

@@ -39,6 +39,24 @@ final class Api
                 ]);
                 return;
             }
+            if ($method === 'GET' && $path === '/api/v1/categories') {
+                $categories = [];
+                foreach (MaterialCategory::all() as $key => $c) {
+                    $categories[] = [
+                        'key' => $key,
+                        'name' => $c['name'],
+                        'en' => $c['en'],
+                        'lcsc' => $c['lcsc'],
+                        'legacy_type' => $c['legacy_type'],
+                        'sample_count' => (int) $c['count'],
+                        'subcategories' => $c['subs'],
+                        'parameters' => $c['params'],
+                        'url' => '/category/' . $key,
+                    ];
+                }
+                self::ok(['total' => count($categories), 'categories' => $categories]);
+                return;
+            }
             if ($method === 'GET' && $path === '/api/v1/materials') {
                 self::ok(DemoData::products());
                 return;

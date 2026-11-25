@@ -1,10 +1,10 @@
-# v0.59.0 品类页扩展报告（CLOSURE REPORT）
+# v0.59.2 品类页扩展报告（CLOSURE REPORT）
 
 - 窗口：2026-11-24 18:40 起（Asia/Shanghai），10 小时持续目标
 - 本轮检查点：2026-11-24 18:47
 - 代码根：`E:\patent-sys\material\platform`
 - 旧代码：`E:\patent-sys\material`（未修改、未删除）
-- 版本：0.59.0
+- 版本：0.59.2
 
 ## 1. 本轮完成
 
@@ -83,7 +83,7 @@
 | 检查 | 结果 |
 |---|---|
 | `php -l` 全部 PHP | 0 failure |
-| `php bin/verify.php` | PASS 355 / FAIL 0 / WARN 0 |
+| `php bin/verify.php` | PASS 356 / FAIL 0 / WARN 0 |
 | `php tests/run.php` | PASS 31 / FAIL 0 |
 | `php tests/api.php` | PASS 23 / FAIL 0 |
 | `php tests/db.php` | PASS 7 / FAIL 0 |

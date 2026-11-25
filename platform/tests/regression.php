@@ -67,6 +67,10 @@ if ($db['code'] === 200) {
     check('品类页 meta description', str_contains($catHtml, '电阻品类：'));
     check('品类页 JSON-LD', str_contains($catHtml, 'application/ld+json'));
     check('搜索品类直达', str_contains(fetch('http://127.0.0.1:8095/search?q=%E7%94%B5%E9%98%BB')['body'], '品类直达'));
+    $apiCats = fetch('http://127.0.0.1:8095/api/v1/categories');
+    check('品类 API 13 类', $apiCats['code'] === 200 && str_contains($apiCats['body'], '"total": 13'));
+    $sitemap = fetch('http://127.0.0.1:8095/sitemap.xml');
+    check('sitemap 品类 13', $sitemap['code'] === 200 && substr_count($sitemap['body'], '/category/') === 13);
 } else {
     echo 'SKIP: 8095 未启动' . PHP_EOL;
     $skip++;
