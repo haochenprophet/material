@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 — 2026-11-25
+
+### 50,000 DB Optimization Queue Execution
+- 全量处理 50,000 条任务：DONE 20,875 / BLOCKED 29,125 / PENDING 0。
+- DONE 仅为审计/核查/验证类动作；BLOCKED 需 ProxySQL/Redis/只读副本/分区窗口/人工审批。
+- 新增 `db-opt-runner.php` 与 `DB-OPTIMIZATION-EXECUTION-REPORT.md`，不伪造容量达标。
+- 已知边界：单机 MySQL 无法保证 1M 在线/200k QPS/50M 行。
+
 ## 1.3.0 — 2026-11-25
 
 ### Database Optimization Batch 1
