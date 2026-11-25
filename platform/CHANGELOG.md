@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.77.0 — 2026-11-25
+
+### Category Pages Batch
+- 21 品类页面 UI-1701–UI-2750 批次验收完成。
+- 品类模板：hero、统计、子类、筛选、报价卡、侧栏、分页、空状态。
+- 全品类 200；a11y 24 PASS；UI 队列 2750 DONE。
+
 ## 0.76.0 — 2026-11-25
 
 ### Backend & Data Batch
