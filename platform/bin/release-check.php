@@ -144,6 +144,7 @@ $checks = [
     'key_rotation' => PLATFORM_PATH . '/tests/key-rotation.php',
     'upload_security' => PLATFORM_PATH . '/tests/upload-security.php',
     'audit_chain' => PLATFORM_PATH . '/tests/audit-chain.php',
+    'tenant_isolation' => PLATFORM_PATH . '/tests/tenant-isolation.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

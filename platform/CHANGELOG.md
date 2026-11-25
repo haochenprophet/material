@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.98.0 — 2026-11-26
+
+### Tenant Isolation
+- TenantIsolationEngine：租户/组织/企业/门店隔离；12 PASS。
+- AUT-2112 DONE；backlog 2112/2200。
+
 ## 1.97.0 — 2026-11-26
 
 ### Audit Chain

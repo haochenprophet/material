@@ -1,26 +1,14 @@
-# 租户隔离（AUT-125）
+# 租户隔离（AUT-2112）
 
-`TenantGuard`：
+`TenantIsolationEngine`：
 
-- 绑定当前租户；
-- `assert()` 同租户通过、跨租户拒绝；
-- `scope()` 行级过滤；
-- `guardSql()` 自动追加 `tenant_id = ?`；
-- `withTenant()` 传递租户上下文；
-- 未绑定/非法租户拒绝。
+- 租户/组织/企业/门店范围解析；
+- 行级 `canAccess`；
+- 批量过滤；
+- 跨租户断言拒绝；
+- 未知字段放行（由上层 scope 决定）；
+- 缺租户/空 ID 处理。
 
-## 使用
+边界：纯规则引擎；仓储层需在 SQL 中强制 `tenant_id/org_id/enterprise_id` 条件。
 
-```php
-$g = new TenantGuard();
-$g->bind($enterpriseId);
-[$sql, $params] = $g->guardSql('SELECT * FROM orders WHERE status=?');
-```
-
-## 边界
-
-- 应用层强制隔离；数据库行级安全（RLS）尚未启用。
-- 所有仓储查询必须接入 guard；当前为基线组件。
-- 不替代审计/权限策略。
-
-测试：`tests/tenant-guard.php` 12 PASS。
+测试：`tests/tenant-isolation.php` 12 PASS。
