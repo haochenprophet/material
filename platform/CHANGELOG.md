@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.35.0 — 2026-11-25
+
+### Parallel Wave: Inventory / Invoice / Search
+- InventoryValuation：FIFO/移动平均，61 PASS。
+- InvoiceTaxEngine：发票/税务，154 PASS。
+- EnterpriseSearchIndexer：增量索引导出，47 PASS。
+- AUT-503/902 回填；并行子智能体累计 10 个领域模块。
+
 ## 1.34.0 — 2026-11-25
 
 ### Parallel Wave: Credit / After-sales / General Ledger
