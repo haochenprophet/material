@@ -79,6 +79,16 @@ final class SupplyChainService
         return $quoteId;
     }
 
+    public function proposeAlternative(int $projectId, string $primary, string $alternative, string $name = '', string $reason = ''): int
+    {
+        return $this->repo->addAlternative($projectId, $primary, $alternative, $name, $reason);
+    }
+
+    public function validateAlternative(int $id, string $status, string $validator = 'engineer'): void
+    {
+        $this->repo->approveAlternative($id, $status, $validator);
+    }
+
     /** @return array<string,mixed> */
     public function projectDashboard(int $projectId): array
     {

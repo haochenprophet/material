@@ -25,6 +25,7 @@ $pdo->exec('CREATE TABLE sc_production_order (id INTEGER PRIMARY KEY AUTOINCREME
 $pdo->exec('CREATE TABLE sc_material_issue (id INTEGER PRIMARY KEY AUTOINCREMENT, production_order_id INTEGER NOT NULL, lot_id INTEGER NOT NULL, issue_type TEXT NOT NULL, quantity REAL NOT NULL, idempotency_key TEXT UNIQUE NOT NULL, operator TEXT, created_at TEXT)');
 $pdo->exec('CREATE TABLE sc_quote (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, project_id INTEGER NOT NULL, supplier_name TEXT NOT NULL, supplier_code TEXT, status TEXT DEFAULT \'draft\', currency TEXT DEFAULT \'CNY\', lead_days INTEGER DEFAULT 0, valid_until TEXT, total_amount REAL DEFAULT 0, notes TEXT, created_at TEXT, updated_at TEXT)');
 $pdo->exec('CREATE TABLE sc_quote_line (id INTEGER PRIMARY KEY AUTOINCREMENT, quote_id INTEGER NOT NULL, demand_id INTEGER, material_part TEXT NOT NULL, quantity REAL NOT NULL, unit_price REAL NOT NULL, lead_days INTEGER DEFAULT 0, moq REAL DEFAULT 1, note TEXT, created_at TEXT)');
+$pdo->exec('CREATE TABLE sc_alternative (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, primary_part TEXT NOT NULL, alternative_part TEXT NOT NULL, alternative_name TEXT, reason TEXT, status TEXT DEFAULT \'proposed\', validated_by TEXT, validated_at TEXT, created_at TEXT, updated_at TEXT, UNIQUE(project_id, primary_part, alternative_part))');
 
 $repo = new PdoSupplyChainRepository($pdo);
 $service = new SupplyChainService($repo);
@@ -43,6 +44,15 @@ sc_check('报价创建', $quoteId > 0 && count($quotes) === 1);
 sc_check('报价行', count($qLines) === 2);
 sc_check('报价合计', abs((float) $quotes[0]['total_amount'] - 245.0) < 0.001);
 sc_check('报价时间线', count($repo->timeline($projectId)) >= 2);
+
+$altId = $service->proposeAlternative($projectId, 'TE-170364-1', 'TE-170364-2', '替代连接器', 'pin-to-pin');
+sc_check('替代料创建', $altId > 0 && count($repo->alternatives($projectId)) === 1);
+$service->validateAlternative($altId, 'approved', 'engineer');
+$alt = $repo->alternatives($projectId)[0];
+sc_check('替代料审批', (string) $alt['status'] === 'approved');
+sc_check('替代料时间线', count($repo->timeline($projectId)) >= 3);
+$sameId = $service->proposeAlternative($projectId, 'TE-170364-1', 'TE-170364-2');
+sc_check('替代料幂等', $sameId === $altId);
 $lotId = $service->receiveAndInspect($projectId, 'TE-170364-1', '4Pin 连接器', 'WH-A', 'LOT-001', 100, 2.5, 'RCV-001', 'pass', 'IQC-01');
 $matches = $repo->demandMatches($projectId);
 sc_check('供需匹配行', count($matches) === 1);

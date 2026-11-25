@@ -123,6 +123,23 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/projects/(\d+)/alternative$#', $path, $m) === 1 && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=' . rawurlencode('/projects/' . (int) $m[1]))); return; }
+            if (Database::configured()) {
+                try {
+                    $primary = trim((string) ($_POST['primary_part'] ?? ''));
+                    $alt = trim((string) ($_POST['alternative_part'] ?? ''));
+                    if ($primary === '' || $alt === '') { throw new InvalidArgumentException('主料/替代料必填'); }
+                    (new SupplyChainService(new PdoSupplyChainRepository(Database::pdo())))->proposeAlternative((int) $m[1], $primary, $alt, (string) ($_POST['alternative_name'] ?? ''), (string) ($_POST['reason'] ?? ''));
+                    Cui::flash('project_notice', '替代料已创建：' . $primary . ' → ' . $alt);
+                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
+            return;
+        }
+
         if (preg_match('#^/projects/(\d+)/quote$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {

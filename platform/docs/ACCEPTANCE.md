@@ -10,8 +10,8 @@
 |---|---|---|
 | UI/页面 | **PASS（切片）** | 15 路由、25 UI class、响应式、PDA |
 | 业务流程 | **PASS（内存/会话）** | 报价/订单/结算/支付/账本/回调 |
-| 数据层 | **PASS（只读/开发表）** | PDO 仓储、SQLite、MySQL 103 表、DB→HTML |
-| 迁移 | **PASS（本地演练）** | `mats_platform_next2` 103 表（含 016 供应链 8 表 + 017 报价 2 表） |
+| 数据层 | **PASS（只读/开发表）** | PDO 仓储、SQLite、MySQL 104 表、DB→HTML |
+| 迁移 | **PASS（本地演练）** | `mats_platform_next2` 104 表（含 016 供应链 8 表 + 017 报价 2 表 + 018 替代料） |
 | 测试 | **PASS** | `release-check.php` 全部 PASS |
 | 回溯 | **PASS** | manifest/SHA-256/release/rollback |
 | 生产上线 | **NO-GO** | 见风险清单 |
@@ -26,9 +26,9 @@ php platform/bin/release-check.php
 
 关键数据：
 
-- `verify.php` 388 PASS / 0 FAIL
+- `verify.php` 389 PASS / 0 FAIL
 - 51 个测试文件全部 PASS
-- `mats_platform_next2` 103 表（含 016 供应链 8 表 + 017 报价 2 表）/种子
+- `mats_platform_next2` 104 表（含 016 供应链 8 表 + 017 报价 2 表 + 018 替代料）/种子
 - 旧 `materiel` 13 表/0 行
 - `mats_platform_next` 部分迁移现场保留
 - 当前 release：v0.61.0（git tag；`RELEASE` 形如 `git-ai-test-v0.61.0`）

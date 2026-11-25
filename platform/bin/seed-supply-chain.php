@@ -33,4 +33,9 @@ if ($repo->quotes($projectId) === []) {
     ], '2026-12-31', 5);
     echo "seeded quote #{$quoteId}\n";
 }
+if ($repo->alternatives($projectId) === []) {
+    $altId = $service->proposeAlternative($projectId, 'TE-170364-1', 'TE-170364-2', '替代连接器', 'pin-to-pin');
+    $service->validateAlternative($altId, 'approved', 'engineer');
+    echo "seeded alternative #{$altId}\n";
+}
 echo 'projects: ' . count($repo->projects()) . PHP_EOL;

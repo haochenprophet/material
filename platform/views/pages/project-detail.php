@@ -8,6 +8,7 @@ $timeline = [];
 $summary = [];
 $quotes = [];
 $matches = [];
+$alternatives = [];
 if (Database::configured()) {
     try {
         $repo = new PdoSupplyChainRepository(Database::pdo());
@@ -18,6 +19,7 @@ if (Database::configured()) {
             $summary = $repo->projectSummary($id);
             $quotes = $repo->quotes($id);
             $matches = $repo->demandMatches($id);
+            $alternatives = $repo->alternatives($id);
         }
     } catch (Throwable) {
         $project = null;
@@ -91,6 +93,27 @@ if ($matches === []) {
         $mRows[] = [CuiHtml::e((string) $m['material_part']), CuiHtml::e((string) $m['material_name']), number_format((float) $m['demand_qty']), number_format((float) $m['available']), number_format((float) $m['gap']), CuiBadge::render($label, $kind)];
     }
     echo CuiTable::render(['物料号', '名称', '需求', '可用', '缺口', '状态'], $mRows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>替代料</h3><span>工程验证</span></div>';
+if (!Auth::check()) {
+    echo '<p class="hint">写入替代料需要登录：<a href="' . Cui::url('/login?next=' . rawurlencode('/projects/' . $id)) . '">去登录 →</a></p>';
+} else {
+    echo '<form method="post" action="' . Cui::url('/projects/' . $id . '/alternative') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><span>主料</span><input class="input" name="primary_part" required placeholder="TE-170364-1"></div>';
+    echo '<div class="filter-group"><span>替代料</span><input class="input" name="alternative_part" required placeholder="TE-170364-2"></div>';
+    echo '<div class="filter-group"><span>说明</span><input class="input" name="reason" placeholder="pin-to-pin / 交期替代"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '提交替代', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+}
+if ($alternatives !== []) {
+    $aRows = [];
+    foreach ($alternatives as $a) {
+        $aRows[] = [CuiHtml::e((string) $a['primary_part']), CuiHtml::e((string) $a['alternative_part']), CuiHtml::e((string) ($a['reason'] ?? '')), CuiBadge::render((string) $a['status'], $a['status'] === 'approved' ? 'ok' : 'warn')];
+    }
+    echo CuiTable::render(['主料', '替代料', '原因', '状态'], $aRows);
+} else {
+    echo '<p class="hint">暂无替代料。</p>';
 }
 echo '</section>';
 

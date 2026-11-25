@@ -10,7 +10,7 @@
 | 核心迁移（8 表） | `database/016_supply_chain_core.sql` |
 | 供应链仓储 | `app/Repository/PdoSupplyChainRepository.php` |
 | 供应链服务 | `app/Domain/SupplyChainService.php` |
-| 核心测试 | `tests/supply-chain.php` 26 PASS |
+| 核心测试 | `tests/supply-chain.php` 30 PASS |
 | 项目中心 | `/projects`、`/projects/{id}` |
 | 供应链控制台 | `/supply-chain` |
 | 多 Agent 审计 | `docs/SUPPLY-CHAIN-GAP-ANALYSIS.md` |
@@ -21,9 +21,9 @@
 ```text
 功能：10,000
 任务：20,000
-DONE：8（需求、报价、供需匹配后端/前端）
+DONE：10（需求、报价、供需匹配、替代料后端/前端）
 PENDING：19,999
-下一任务：DEV-00009 替代料创建后端
+下一任务：DEV-00011 缺口创建后端
 ```
 
 ## 第一条垂直切片
@@ -47,7 +47,7 @@ PENDING：19,999
 
 ## 默认决策
 
-- `016`/`017` 已应用到本地 `mats_platform_next2`（103 表）；生产数据库仍未执行。
+- `016`/`017`/`018` 已应用到本地 `mats_platform_next2`（104 表）；生产数据库仍未执行。
 - 真实支付/供应商/KYC 继续 sandbox/demo。
 - 远端 DeepSeek：本会话无可用远端凭证，不伪造调用；本地执行。
 - 旧代码、旧库、release 目录不删除。

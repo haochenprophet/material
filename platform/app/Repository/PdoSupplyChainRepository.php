@@ -268,6 +268,37 @@ final class PdoSupplyChainRepository
         return $out;
     }
 
+    public function addAlternative(int $projectId, string $primary, string $alternative, string $name = '', string $reason = ''): int
+    {
+        $primary = trim($primary);
+        $alternative = trim($alternative);
+        if ($primary === '' || $alternative === '' || $primary === $alternative) { throw new InvalidArgumentException('替代料号非法'); }
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_alternative WHERE project_id=? AND primary_part=? AND alternative_part=?');
+        $stmt->execute([$projectId, $primary, $alternative]);
+        $existing = $stmt->fetchColumn();
+        if ($existing !== false) { return (int) $existing; }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_alternative (project_id,primary_part,alternative_part,alternative_name,reason,status) VALUES (?,?,?,?,?,\'proposed\')');
+        $stmt->execute([$projectId, $primary, $alternative, $name, $reason]);
+        $id = (int) $this->pdo->lastInsertId();
+        $this->addEvent($projectId, 'alternative', '替代料 ' . $primary . ' → ' . $alternative, 'engineer', 'done', 'sc_alternative', (string) $id);
+        return $id;
+    }
+
+    public function approveAlternative(int $id, string $status, string $validator): void
+    {
+        if (!in_array($status, ['validating', 'approved', 'rejected'], true)) { throw new InvalidArgumentException('替代料状态非法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_alternative SET status=?, validated_by=?, validated_at=CURRENT_TIMESTAMP WHERE id=?');
+        $stmt->execute([$status, $validator, $id]);
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function alternatives(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_alternative WHERE project_id=? ORDER BY id DESC');
+        $stmt->execute([$projectId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
     /** @return array<int, array<string,mixed>> */
     public function timeline(int $projectId): array
     {

@@ -98,6 +98,7 @@ $required = [
     'database/015_legacy_parts.sql',
     'database/016_supply_chain_core.sql',
     'database/017_supply_quote.sql',
+    'database/018_material_alternative.sql',
     'app/Repository/PdoSupplyChainRepository.php',
     'app/Domain/SupplyChainService.php',
     'bin/dev-db.php',
