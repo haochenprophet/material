@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.6.0 — 2026-11-26
+
+### Recommendation Telemetry
+- 052 sc_recommendation_event + repository；13 PASS；对象154。
+- AUT-2218 DONE；backlog 2218/2250。
+
 ## 3.5.0 — 2026-11-26
 
 ### Search Index Persistence

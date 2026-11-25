@@ -147,6 +147,8 @@ $required = [
     'database/049_task_planning.sql',
     'database/050_audit_chain.sql',
     'database/051_search_index.sql',
+    'database/052_recommendation_events.sql',
+    'app/Repository/PdoRecommendationEventRepository.php',
     'app/Repository/PdoSearchIndexRepository.php',
     'app/Repository/PdoAuditChainRepository.php',
     'app/Data/TaskPlanner.php',
