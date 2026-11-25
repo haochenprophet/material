@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 — 2026-11-26
+
+### Payment & Settlement Persistence
+- PdoPaymentSettlementRepository：支付幂等/退款/结算行；15 PASS。
+- AUT-2203 DONE；backlog 2203/2250。
+
 ## 2.0.0 — 2026-11-26
 
 ### Sales Order Persistence

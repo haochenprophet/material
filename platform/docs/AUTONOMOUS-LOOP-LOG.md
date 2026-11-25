@@ -454,3 +454,8 @@
 
 - 开发：PdoSalesOrderRepository（订单/行事务、税额、状态），13 PASS。
 - 回填 AUT-2202；下一步 AUT-2203 支付/结算持久化。
+
+## Cycle 80 — 2026-11-26 07:45
+
+- 开发：PdoPaymentSettlementRepository（支付幂等/退款/结算行），15 PASS。
+- 回填 AUT-2203；下一步 AUT-2204 库存预占锁。
