@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /** @var string $slug */
 $slug = (string) ($slug ?? '');
-$meta = MaterialCategory::find($slug);
+$meta = $meta ?? MaterialCategory::find($slug);
 if ($meta === null) {
     http_response_code(404);
     echo CuiPageHeader::render(['title' => '品类不存在', 'subtitle' => '请返回品类导航重新选择。']);
@@ -12,10 +12,15 @@ if ($meta === null) {
 $stats = ['offers' => 0, 'merchants' => 0, 'min_price' => null, 'avg_lead' => 0, 'subs' => []];
 $offers = [];
 $merchants = [];
+$page = max(1, (int) ($_GET['page'] ?? 1));
+$perPage = 24;
+$totalPages = 1;
 if (Database::configured()) {
     $repo = new PdoCategoryCatalogRepository(Database::pdo());
     $stats = $repo->stats($slug);
     $merchants = $repo->merchants($slug);
+    $totalPages = max(1, (int) ceil(max(0, (int) $stats['offers']) / $perPage));
+    if ($page > $totalPages) { $page = $totalPages; }
     $offers = $repo->offers($slug, [
         'sub' => (string) ($_GET['sub'] ?? ''),
         'merchant' => (string) ($_GET['merchant'] ?? ''),
@@ -23,8 +28,17 @@ if (Database::configured()) {
         'max_price' => (float) ($_GET['max_price'] ?? 0),
         'lead' => (int) ($_GET['lead'] ?? 0),
         'sort' => (string) ($_GET['sort'] ?? 'recommended'),
-    ]);
+    ], $perPage, ($page - 1) * $perPage);
 }
+$jsonLd = json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'CollectionPage',
+    'name' => $meta['name'] . ' · ' . $meta['en'],
+    'description' => $meta['tagline'] . '；' . $meta['description'],
+    'url' => '/category/' . $slug,
+    'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => (int) $stats['offers']],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+echo '<script type="application/ld+json">' . $jsonLd . '</script>';
 $sub = (string) ($_GET['sub'] ?? '');
 $selMerchant = (string) ($_GET['merchant'] ?? '');
 $min = (string) ($_GET['min_price'] ?? '');
@@ -40,6 +54,7 @@ $query = static function (array $overrides = []) use ($sub, $selMerchant, $min, 
     foreach ($overrides as $k => $v) {
         if ($v === '' || $v === null) { unset($q[$k]); } else { $q[$k] = $v; }
     }
+    if ((int) ($overrides['page'] ?? 1) > 1) { $q['page'] = (int) $overrides['page']; } else { unset($q['page']); }
     return $q === [] ? '' : '?' . http_build_query($q);
 };
 $price = static fn ($v): string => $v === null || (float) $v <= 0 ? '询价' : '¥' . number_format((float) $v, (float) $v < 1 ? 4 : 2);
@@ -91,7 +106,7 @@ echo '</form>';
 if ($offers === []) {
     echo CuiEmpty::render('该品类暂无在售报价', '可以上传 BOM 让我们帮你找货，或切换到其他子类。', CuiButton::render(['label' => '上传 BOM', 'variant' => 'primary', 'href' => '/bom']));
 } else {
-    echo '<div class="cat-result-head"><span>共 <b>' . count($offers) . '</b> 条报价</span><span class="tiny">价格为演示参考，实际以询价/合同为准</span></div>';
+    echo '<div class="cat-result-head"><span>共 <b>' . count($offers) . '</b> 条报价' . ($totalPages > 1 ? ' · 第 ' . $page . '/' . $totalPages . ' 页' : '') . '</span><span class="tiny">价格为演示参考，实际以询价/合同为准</span></div>';
     echo '<div class="cat-offers">';
     foreach ($offers as $o) {
         $attrs = $o['attrs'];
@@ -112,6 +127,19 @@ if ($offers === []) {
         echo '</article>';
     }
     echo '</div>';
+    if ($totalPages > 1) {
+        echo '<nav class="cat-pager" aria-label="分页">';
+        if ($page > 1) {
+            echo '<a href="' . Cui::url($base . $query(['page' => $page - 1])) . '">← 上一页</a>';
+        }
+        for ($i = 1; $i <= $totalPages; $i++) {
+            echo '<a class="' . ($i === $page ? 'active' : '') . '" href="' . Cui::url($base . $query(['page' => $i])) . '"' . ($i === $page ? ' aria-current="page"' : '') . '>' . $i . '</a>';
+        }
+        if ($page < $totalPages) {
+            echo '<a href="' . Cui::url($base . $query(['page' => $page + 1])) . '">下一页 →</a>';
+        }
+        echo '</nav>';
+    }
 }
 echo '</main>';
 

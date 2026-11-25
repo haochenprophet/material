@@ -24,7 +24,7 @@
 | `php platform/tests/seller-listings.php` | 7 | 卖家状态/驳回原因 |
 | `php platform/tests/catalog-source.php` | 6 | 数据源开关 |
 | `php platform/tests/catalog-detail.php` | 6 | 详情映射 |
-| `php platform/tests/perf.php` | 6 | CSS/JS/HTML 预算 |
+| `php platform/tests/perf.php` | 9 | CSS/JS/HTML 预算 |
 | `php platform/tests/security.php` | 12 | XSS/CSRF/CSP/头/路由 |
 | `php platform/tests/deploy.php` | 11 | Nginx/FPM/健康检查/备份 |
 | `php platform/tests/auth-db.php` | 8 | DB 认证 SQLite |
@@ -41,10 +41,10 @@
 | `php platform/tests/payment-sandbox.php` | 10 | 支付/分账/退款/对账 |
 | `php platform/tests/commission.php` | 11 | 佣金规则/最低最高/版本 |
 | `php platform/tests/api-auth.php` | 11 | token/scope/401/403/429 |
-| `php platform/tests/category-pages.php` | 15 | 13 品类/104 样本/过滤 |
-| `php platform/tests/a11y.php` | 10 | 语义/标签/alt/按钮 |
+| `php platform/tests/category-pages.php` | 21 | 13 品类/104 样本/分页/搜索 |
+| `php platform/tests/a11y.php` | 14 | 语义/标签/alt/按钮 |
 | `php platform/tests/migration-extended.php` | 12 | 007–013 增量/无 DROP |
-| `php platform/tests/regression.php` | 18 | 8091/8095/8096/8097 |
+| `php platform/tests/regression.php` | 25 | 8091/8095/8096/8097 |
 | `php platform/tests/throttle.php` | 7 | 登录限流 |
 | `php platform/tests/payment-callback.php` | 15 | 回调签名/幂等 |
 | `php platform/tests/migration.php` | 8 | 迁移 SQL 检查 |

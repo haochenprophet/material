@@ -45,6 +45,11 @@ $login = render('/login');
 check('登录 label', str_contains($login, '<label'));
 check('登录 input 有 name', str_contains($login, 'name="account"') && str_contains($login, 'name="password"'));
 check('登录无正 tabindex', preg_match('/tabindex="[1-9]/', $login) === 0);
+$category = render('/category/resistor');
+check('品类页 h1', str_contains($category, '<h1>电阻'));
+check('品类筛选 label', str_contains($category, 'aria-label="最低价格"') && str_contains($category, 'aria-label="最高价格"'));
+check('品类页无正 tabindex', preg_match('/tabindex="[1-9]/', $category) === 0);
+check('品类页 JSON-LD', str_contains($category, 'application/ld+json'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);

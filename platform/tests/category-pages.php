@@ -27,6 +27,9 @@ check('总样本 25270', array_sum(array_map(static fn ($c) => (int) $c['count']
 check('字段完整', count(array_filter($cats, static fn ($c) => isset($c['name'], $c['legacy_type'], $c['subs'], $c['params'], $c['icon']))) === 13);
 check('默认品类', MaterialCategory::find(MaterialCategory::defaultKey()) !== null);
 check('非法品类', MaterialCategory::find('no-such') === null);
+check('搜索电阻', count(MaterialCategory::search('电阻')) === 1);
+check('搜索 connector', count(MaterialCategory::search('connector')) >= 1);
+check('空搜索', MaterialCategory::search('') === []);
 $fixture = json_decode((string) file_get_contents(PLATFORM_PATH . '/database/fixtures/category-samples.json'), true);
 check('fixture 13 类', is_array($fixture) && count($fixture['categories']) === 13);
 $samples = 0;
@@ -39,6 +42,12 @@ foreach ($fixture['categories'] as $k => $c) {
 }
 check('fixture 104 样本', $samples === 104);
 check('样本字段', !$badSample);
+$dup = false;
+foreach ($fixture['categories'] as $c) {
+    $pns = array_column($c['samples'], 'part_number');
+    if (count($pns) !== count(array_unique($pns))) { $dup = true; }
+}
+check('fixture 无重复料号', !$dup);
 check('子类映射存在', count(array_filter($fixture['categories'], static fn ($c) => isset($cats[$c['key']]))) === 13);
 
 $pdo = new PDO('sqlite::memory:');
@@ -48,15 +57,17 @@ $pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY,part_number TEXT,name 
 $pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY,title TEXT,price REAL,currency TEXT,quantity REAL,moq REAL,lead_time_days INT,grade TEXT,item_condition TEXT,warranty_days INT,status TEXT,deleted_at TEXT,material_id INT,store_id INT)');
 $pdo->exec("INSERT INTO store VALUES (1,'华强北工控优选','hqb-industrial',4.8,12),(2,'苏州余料科技','suzhou-surplus',4.6,8)");
 $pdo->exec("INSERT INTO material VALUES (1,'R-1','10K 电阻','0402 1%','{\"value\":\"10K\",\"package\":\"0402\"}','chip_resistor','resistor',NULL),(2,'C-1','100nF 电容','0603 50V','{\"value\":\"100nF\",\"package\":\"0603\"}','mlcc','capacitor',NULL)");
-$pdo->exec("INSERT INTO listing VALUES (1,'10K 电阻',0.02,'CNY',1000,1,2,'A','surplus',30,'listed',NULL,1,1),(2,'100nF 电容',0.05,'CNY',500,10,5,'A','surplus',30,'listed',NULL,2,2)");
+$pdo->exec("INSERT INTO listing VALUES (1,'10K 电阻',0.02,'CNY',1000,1,2,'A','surplus',30,'listed',NULL,1,1),(2,'100nF 电容',0.05,'CNY',500,10,5,'A','surplus',30,'listed',NULL,2,2),(3,'10K 电阻 B',0.03,'CNY',800,1,4,'A','surplus',30,'listed',NULL,1,2),(4,'10K 电阻 C',0.01,'CNY',300,1,8,'A','surplus',30,'listed',NULL,1,1)");
 $repo = new PdoCategoryCatalogRepository($pdo);
 $offers = $repo->offers('resistor');
-check('电阻报价', count($offers) === 1 && $offers[0]['part_number'] === 'R-1');
+check('电阻报价', count($offers) === 3 && $offers[0]['part_number'] === 'R-1');
 check('参数 JSON', ($offers[0]['attrs']['value'] ?? '') === '10K');
 $stats = $repo->stats('resistor');
-check('统计', $stats['offers'] === 1 && $stats['merchants'] === 1);
-check('商家过滤', count($repo->offers('resistor', ['merchant' => 'hqb-industrial'])) === 1);
-check('无匹配', $repo->offers('resistor', ['merchant' => 'suzhou-surplus']) === []);
+check('统计', $stats['offers'] === 3 && $stats['merchants'] === 2);
+check('分页 offset', count($repo->offers('resistor', [], 1, 1)) === 1);
+check('最大 60 限制', count($repo->offers('resistor', [], 999, 0)) <= 60);
+check('商家过滤', count($repo->offers('resistor', ['merchant' => 'hqb-industrial'])) === 2);
+check('无匹配', $repo->offers('resistor', ['merchant' => 'nope']) === []);
 check('子类过滤', $repo->offers('resistor', ['sub' => 'mlcc']) === []);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

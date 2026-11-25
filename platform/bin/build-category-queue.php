@@ -19,6 +19,7 @@ $doneKeys = array_flip([
     'int-1','int-3',
     'test-1','test-2','doc-1',
 ]);
+$doneIds = array_flip(['CAT-009','CAT-013','CAT-028','CAT-030','CAT-031','CAT-032','CAT-036']);
 $phaseNames = [
     'disc' => '01 数据发现与分类',
     'data' => '02 样本与数据管道',
@@ -92,7 +93,7 @@ foreach ($categories as $key => $c) {
         foreach ($rows as [$suffix, $title, $accept]) {
             $n++;
             $id = 'CAT-' . str_pad((string) $n, 3, '0', STR_PAD_LEFT);
-            $status = isset($doneKeys[$phase . '-' . $suffix]) ? 'DONE' : 'PENDING';
+            $status = (isset($doneKeys[$phase . '-' . $suffix]) || isset($doneIds[$id])) ? 'DONE' : 'PENDING';
             $tasks[] = [$id, $phaseNames[$phase], $c['name'], str_replace(['{name}', '{legacy}', '{count}'], [$c['name'], $c['legacy_type'], (string) $c['count']], $title), $accept, $status];
         }
     }

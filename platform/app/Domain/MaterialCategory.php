@@ -37,6 +37,26 @@ final class MaterialCategory
         return array_keys(self::all());
     }
 
+    /** @return array<int, array<string, mixed>> */
+    public static function search(string $query, int $limit = 6): array
+    {
+        $q = mb_strtolower(trim($query));
+        if ($q === '') {
+            return [];
+        }
+        $hits = [];
+        foreach (self::all() as $key => $c) {
+            $hay = mb_strtolower($c['name'] . ' ' . $c['en'] . ' ' . $c['lcsc'] . ' ' . $c['legacy_type'] . ' ' . implode(' ', $c['subs']));
+            if (mb_strpos($hay, $q) === false) {
+                continue;
+            }
+            $score = mb_strtolower($c['name']) === $q ? 0 : (mb_strpos(mb_strtolower($c['name']), $q) !== false ? 1 : 2);
+            $hits[] = ['key' => $key, 'score' => $score, 'meta' => $c];
+        }
+        usort($hits, static fn (array $a, array $b): int => $a['score'] <=> $b['score']);
+        return array_slice($hits, 0, max(1, min(10, $limit)));
+    }
+
     /** @param array<string, mixed> $meta */
     public static function subName(array $meta, ?string $subKey): string
     {

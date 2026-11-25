@@ -725,9 +725,15 @@ final class CuiRouter
             if (($route['view'] ?? '') === 'search') {
                 $data['q'] = (string) ($_GET['q'] ?? '');
             }
-            if (($route['view'] ?? '') === 'category' && MaterialCategory::find((string) ($params['slug'] ?? '')) === null) {
-                CuiPage::notFound('品类不存在');
-                return;
+            if (($route['view'] ?? '') === 'category') {
+                $category = MaterialCategory::find((string) ($params['slug'] ?? ''));
+                if ($category === null) {
+                    CuiPage::notFound('品类不存在');
+                    return;
+                }
+                $data['meta'] = $category;
+                $route['layout']['title'] = $category['name'] . ' · ' . $category['en'];
+                $route['layout']['description'] = $category['name'] . '品类：' . $category['tagline'] . '。按商家、价格、交期、参数筛选。';
             }
             CuiPage::render((string) $route['view'], $data, (array) ($route['layout'] ?? []));
             return;

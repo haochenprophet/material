@@ -12,7 +12,7 @@ final class PdoCategoryCatalogRepository
 
     /** @param array{sub?:string,merchant?:string,min_price?:float,max_price?:float,lead?:int,sort?:string} $filters
      *  @return array<int, array<string, mixed>> */
-    public function offers(string $categoryKey, array $filters = [], int $limit = 24): array
+    public function offers(string $categoryKey, array $filters = [], int $limit = 24, int $offset = 0): array
     {
         $where = ["l.status='listed'", 'l.deleted_at IS NULL', 'm.deleted_at IS NULL', 'm.category_key=?'];
         $args = [$categoryKey];
@@ -44,11 +44,12 @@ final class PdoCategoryCatalogRepository
             default => 's.rating DESC, l.price ASC, l.id DESC',
         };
         $limit = max(1, min(60, $limit));
+        $offset = max(0, $offset);
         $sql = "SELECT l.id listing_id,l.title,l.price,l.currency,l.quantity,l.moq,l.lead_time_days,l.grade,l.item_condition,l.warranty_days,
                        m.id material_id,m.part_number,m.name,m.description,m.attributes_summary,m.subcategory_key,
                        s.id store_id,s.name store_name,s.slug store_slug,s.rating store_rating,s.rating_count store_rating_count
                 FROM listing l JOIN material m ON m.id=l.material_id JOIN store s ON s.id=l.store_id
-                WHERE " . implode(' AND ', $where) . " ORDER BY {$order} LIMIT {$limit}";
+                WHERE " . implode(' AND ', $where) . " ORDER BY {$order} LIMIT {$limit} OFFSET {$offset}";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($args);
         $rows = $stmt->fetchAll() ?: [];

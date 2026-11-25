@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.59.1 — 2026-11-25
+
+### Added
+- 品类分页（24/页、最多 60）、搜索品类直达、SEO title/description/JSON-LD。
+- 数据审计脚本；a11y/perf/regression 覆盖品类页。
+- 队列 CAT-009/013/028/030/031/032/036 DONE。
+
 ## 0.59.0 — 2026-11-25
 
 ### Added

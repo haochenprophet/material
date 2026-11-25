@@ -62,6 +62,11 @@ if ($db['code'] === 200) {
         if (fetch('http://127.0.0.1:8095/category/' . rawurlencode($slug))['code'] !== 200) { $catAll = false; break; }
     }
     check('8095 13 品类页全部 200', $catAll);
+    $catHtml = fetch('http://127.0.0.1:8095/category/resistor')['body'];
+    check('品类页 SEO title', str_contains($catHtml, '<title>电阻 · Resistors'));
+    check('品类页 meta description', str_contains($catHtml, '电阻品类：'));
+    check('品类页 JSON-LD', str_contains($catHtml, 'application/ld+json'));
+    check('搜索品类直达', str_contains(fetch('http://127.0.0.1:8095/search?q=%E7%94%B5%E9%98%BB')['body'], '品类直达'));
 } else {
     echo 'SKIP: 8095 未启动' . PHP_EOL;
     $skip++;

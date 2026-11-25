@@ -526,6 +526,17 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .filter-actions{display:flex;align-items:center;gap:6px;padding-bottom:1px}
 .filter-actions .btn{min-height:30px;font-size:11px;padding:4px 12px}
 .cat-reset{font-size:10px;color:#64748b;padding:5px 4px;white-space:nowrap}
+.cat-pager{display:flex;gap:5px;justify-content:center;align-items:center;margin:14px 0 2px;flex-wrap:wrap}
+.cat-pager a{min-width:30px;text-align:center;padding:5px 9px;border:1px solid #dbe3ee;border-radius:7px;background:#fff;color:#475569;font-size:11px;font-weight:700}
+.cat-pager a:hover{border-color:#94a3b8;text-decoration:none}
+.cat-pager a.active{background:#0f172a;border-color:#0f172a;color:#fff}
+.search-cat-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px;padding:9px 10px;background:#fff;border:1px solid var(--line);border-radius:11px}
+.search-cat-kicker{font-size:9px;font-weight:900;letter-spacing:.08em;color:#64748b;white-space:nowrap}
+.search-cat-list{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.search-cat-list a{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid var(--cat-soft);border-radius:7px;background:var(--cat-soft);color:var(--cat);font-size:10px;font-weight:800}
+.search-cat-list a:hover{text-decoration:none;filter:saturate(1.2)}
+.search-cat-list .ic{width:13px;height:13px}
+.search-cat-list span{font-size:8.5px;font-weight:600;opacity:.72}
 .cat-result-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 2px 7px;color:#64748b;font-size:10.5px}
 .cat-result-head b{color:#0f172a}
 .cat-result-head .tiny{color:#94a3b8}

@@ -8,6 +8,7 @@ if ($q !== '') {
         return mb_stripos($p['title'] . ' ' . $p['spec'], $q) !== false;
     }));
 }
+$categoryHits = MaterialCategory::search($q);
 
 echo CuiBreadcrumb::render([
     ['label' => '首页', 'href' => '/'],
@@ -27,6 +28,15 @@ echo '<form class="filter-bar" action="' . Cui::url('/search') . '" method="get"
 echo '<input class="input" type="search" name="q" value="' . CuiHtml::e($q) . '" placeholder="型号 / 品牌 / 封装 / 参数" aria-label="搜索">';
 echo CuiButton::render(['label' => '搜索', 'variant' => 'primary', 'type' => 'submit']);
 echo '</form>';
+
+if ($categoryHits !== []) {
+    echo '<div class="search-cat-box"><span class="search-cat-kicker">品类直达</span><div class="search-cat-list">';
+    foreach ($categoryHits as $hit) {
+        $c = $hit['meta'];
+        echo '<a href="' . Cui::url('/category/' . rawurlencode((string) $hit['key'])) . '" style="--cat:' . CuiHtml::e($c['color']) . ';--cat-soft:' . CuiHtml::e($c['soft']) . '">' . Cui::icon((string) $c['icon']) . '<b>' . CuiHtml::e((string) $c['name']) . '</b><span>' . number_format((int) $c['count']) . ' 样本</span></a>';
+    }
+    echo '</div></div>';
+}
 
 echo CuiChips::render([
     ['label' => '全部', 'active' => true],
