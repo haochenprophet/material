@@ -384,3 +384,9 @@
 
 - 开发：MultiWarehouseAllocator（区域/优先级/拆单/背单），13 PASS。
 - 回填 AUT-407；下一步物流域后续。
+
+## Cycle 67 — 2026-11-26 05:30
+
+- 物流域 AUT-409..500 重复任务去重关闭。
+- 开发：FinancialStatementsEngine（账龄/利润/现金流/试算/预算），16 PASS；回填财务域重复任务。
+- 下一步：AUT-582 财务域后续。

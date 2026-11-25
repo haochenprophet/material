@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.88.0 — 2026-11-26
+
+### Financial Statements
+- FinancialStatementsEngine：账龄/利润/现金流/试算/预算；16 PASS。
+- 物流/财务重复任务去重；backlog 641/2100。
+
 ## 1.87.0 — 2026-11-26
 
 ### Multi-Warehouse
