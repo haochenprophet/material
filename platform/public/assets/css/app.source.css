@@ -799,6 +799,14 @@ mark{background:#fef08a;color:inherit;padding:0 1px;border-radius:2px}
 .order-step.current b{color:#0066cc}
 .order-step b{font-weight:700}
 @media(max-width:540px){.order-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+/* Tablet: avoid squeezing desktop grids between sidebar and content */
+@media (min-width:981px) and (max-width:1200px){
+  .app-shell{grid-template-columns:216px minmax(0,1fr)}
+  .app-sidebar{width:216px}
+  .app-main{padding:18px}
+  .cat-hub-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .role-grid,.service-grid,.dev-grid,.account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media print{
   .app-sidebar,.app-header,.bottom-nav,.sticky-buy,.toast{display:none!important}
   .app-shell{display:block}

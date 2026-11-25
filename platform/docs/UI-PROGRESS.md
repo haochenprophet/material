@@ -53,6 +53,15 @@
 | 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
 | 对比度 | axe：首页/BOM/搜索 0 violations |
 
+## Batch 12（UI-3251–UI-4250 多端体验领域）
+
+| 视口 | 结果 |
+|---|---|
+| 1440 / 1024 / 390 / 1280×480 / 1920 | 8 页 × 5 视口 = 40 检查 |
+| 横向溢出 | 0 |
+| 平板 | 981–1200 断点：品类 5 列，角色/服务 2 列 |
+| 证据 | `UI-BATCH-7-MULTI-DEVICE.md`、`ui-device-audit.json` |
+
 ## Batch 11（UI-2751–UI-3250 BOM 与交易领域）
 
 | 任务 | 验收 |
@@ -143,7 +152,7 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       18 PASS
+tests/ui-system.php       19 PASS
 tests/a11y.php            24 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
