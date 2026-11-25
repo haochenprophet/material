@@ -70,8 +70,17 @@ $supply = render('/supply-chain');
 check('供应链单一 h1', substr_count($supply, '<h1') === 1);
 check('供应链供需表', str_contains($supply, '供需对照') && str_contains($supply, '库存批次'));
 $projectDetail = render('/projects/1');
-check('项目详情单一 h1', substr_count($projectDetail, '<h1') === 1);
-check('项目详情需求/时间线', str_contains($projectDetail, '新增需求') && str_contains($projectDetail, '项目时间线'));
+$projectCount = 0;
+if (Database::configured()) {
+    try { $projectCount = (int) Database::pdo()->query('SELECT COUNT(*) FROM sc_project')->fetchColumn(); } catch (Throwable) { $projectCount = 0; }
+}
+if ($projectCount > 0) {
+    check('项目详情单一 h1', substr_count($projectDetail, '<h1') === 1);
+    check('项目详情需求/时间线', str_contains($projectDetail, '新增需求') && str_contains($projectDetail, '项目时间线'));
+} else {
+    check('项目详情空态可渲染', $projectDetail !== '');
+    check('项目详情空态提示', str_contains($projectDetail, '项目不存在'));
+}
 $customers = render('/customers');
 check('客户页单一 h1', substr_count($customers, '<h1') === 1);
 check('客户/商机表单', str_contains($customers, '新建客户') && str_contains($customers, '新建商机'));

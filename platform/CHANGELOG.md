@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0 — 2026-11-25
+
+### Test Data Cleanup
+- 清空 `mats_platform_next2` 的 sc_* 测试/演示数据（项目、需求、批次、流水、报价、BOM、合同、客户/供应商/物料行）。
+- 保留全部表、索引、视图、事件、迁移和代码；清理前已备份。
+- 清理后 a11y 38 PASS、db-optimization 24 PASS、db-live 6 PASS。
+
 ## 1.7.0 — 2026-11-25
 
 ### Skip Unmet, Complete Feasible
