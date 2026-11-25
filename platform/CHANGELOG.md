@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.24.0 — 2026-11-25
+
+### Autonomous Cycle 8: Resilience + Architecture Dedupe
+- CircuitBreaker：closed/open/half-open/fallback。
+- 架构域重复任务 011–033 已按既有能力关闭，不重复开发。
+- AUT-034 数据校验成为下一任务；backlog 33/300。
+
 ## 1.22.0 — 2026-11-25
 
 ### Autonomous Cycle 5: Shard Router

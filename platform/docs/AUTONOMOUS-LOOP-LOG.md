@@ -37,3 +37,17 @@
 - 开发：ShardRouter + tests/shard-router.php + SHARDING-ROUTING.md
 - 测试：8 PASS
 - 下一步：AUT-009 服务边界
+
+## Cycle 6/7 — 2026-11-25 21:15
+
+- AUT-009：服务边界/上下文映射/依赖规则
+- AUT-010：OpenAPI 契约 + 机器可读上下文 + 契约测试
+- 测试：tests/api-contract.php PASS
+- 下一步：AUT-011 故障隔离
+
+## Cycle 8 — 2026-11-25 21:20
+
+- 开发：CircuitBreaker（closed/open/half-open/fallback）
+- 测试：tests/circuit-breaker.php 9 PASS
+- 去重：架构域 AUT-011..033 已完成能力对应项全部关闭，不重复开发
+- 下一步：AUT-034 数据校验（数据/存储）

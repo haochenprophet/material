@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "contexts": {
+    "enterprise": {"owner": "enterprise", "tables": ["sc_enterprise", "sc_enterprise_member", "sc_enterprise_metric"]},
+    "project": {"owner": "project-bom", "tables": ["sc_project", "sc_project_event", "sc_bom", "sc_bom_line"]},
+    "sourcing": {"owner": "demand-sourcing", "tables": ["sc_demand", "sc_quote", "sc_quote_line", "sc_shortage", "sc_allocation", "sc_forecast"]},
+    "supply": {"owner": "supply-chain", "tables": ["sc_inventory_lot", "sc_inventory_txn", "sc_inspection", "sc_production_order", "sc_material_issue"]},
+    "commerce": {"owner": "commerce", "tables": ["sales_order", "sales_order_line", "payment", "refund", "settlement"]},
+    "finance": {"owner": "finance", "read_models": ["v_sc_enterprise_360"], "tables": ["sc_enterprise_metric"]},
+    "integration": {"owner": "platform-integration", "tables": ["integration_outbox", "integration_inbox", "saga_instance", "saga_step"]}
+  },
+  "rules": [
+    "finance is read-only over commerce",
+    "search is read-only over contexts",
+    "integration consumes events, does not own business tables",
+    "no cross-shard transactions"
+  ]
+}
