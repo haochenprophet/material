@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.67.0 — 2026-11-26
+
+### Capacity Waterline
+- bin/capacity-report.php：磁盘/DB/连接/大表/行数只读水位；8 PASS。
+- AUT-217 DONE；backlog 281/2100。
+
 ## 1.66.0 — 2026-11-26
 
 ### Failure Drill

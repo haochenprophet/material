@@ -273,3 +273,9 @@
 
 - 开发：bin/failure-drill.php 只读演练（DB/outbox/inbox/备份/磁盘）；8 PASS。
 - 回填 AUT-216；下一步 AUT-217 容量水位。
+
+## Cycle 46 — 2026-11-26 02:00
+
+- 开发：bin/capacity-report.php（磁盘/DB/PHP/连接/大表/行数水位）。
+- 实际结果：磁盘87.3% warn、DB水位正常；8 PASS。
+- 回填 AUT-217；下一步 AUT-218 Runbook。
