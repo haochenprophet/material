@@ -26,6 +26,16 @@ echo CuiPageHeader::render([
 ]);
 echo '<div class="kpis"><div class="kpi"><b>' . CuiHtml::e((string) $enterprise['scale']) . '</b><span>企业规模</span><em>' . (int) $enterprise['employee_count'] . ' 人</em></div><div class="kpi"><b>' . CuiHtml::e((string) $enterprise['credit_level']) . '</b><span>信用等级</span><em>平台评级</em></div><div class="kpi"><b>' . CuiHtml::e((string) ($enterprise['region'] ?? '—')) . '</b><span>地区</span><em>公开</em></div><div class="kpi"><b>' . count($metrics) . '</b><span>指标快照</span><em>近30天</em></div></div>';
 echo '<section class="service-panel"><div class="section-head"><h3>企业简介</h3><span>公开资料</span></div><p>' . CuiHtml::e((string) ($enterprise['public_summary'] ?? '暂无简介')) . '</p></section>';
+$jsonLd = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Organization',
+    'name' => (string) $enterprise['name'],
+    'url' => Cui::url('/enterprises/' . $id),
+    'description' => (string) ($enterprise['public_summary'] ?? ''),
+    'address' => ['@type' => 'PostalAddress', 'addressRegion' => (string) ($enterprise['region'] ?? '')],
+    'identifier' => (string) $enterprise['code'],
+];
+echo '<script type="application/ld+json">' . json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
 if ($metrics !== []) {
     $rows = [];
     foreach ($metrics as $m) {

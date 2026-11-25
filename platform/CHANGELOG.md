@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.14.0 — 2026-11-25
+
+### Commercial Scale Batch 2
+- 企业入驻 pending/审核 active/状态切换；成员角色校验；企业 JSON-LD 与 sitemap。
+- 商业队列 DONE 13 / PENDING 987；enterprise-scale 17 PASS。
+- 真实数据/压测继续非阻塞。
+
 ## 1.13.0 — 2026-11-25
 
 ### Commercial Scale Batch 1

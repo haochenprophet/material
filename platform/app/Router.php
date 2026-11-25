@@ -216,6 +216,21 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/enterprises/sitemap.xml') {
+            header('Content-Type: application/xml; charset=utf-8');
+            $items = [];
+            if (Database::configured()) {
+                try { $items = (new PdoEnterpriseRepository(Database::pdo()))->publicDirectory('', '', '', '', null, 100)['items']; } catch (Throwable) { $items = []; }
+            }
+            $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . PHP_EOL;
+            foreach ($items as $e) {
+                $xml .= '  <url><loc>' . CuiHtml::e(Cui::url('/enterprises/' . (int) $e['id'])) . '</loc></url>' . PHP_EOL;
+            }
+            $xml .= '</urlset>' . PHP_EOL;
+            echo $xml;
+            return;
+        }
+
         if (preg_match('#^/projects/(\d+)/bom$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }

@@ -46,6 +46,37 @@ final class PdoEnterpriseRepository
         return is_array($row) ? $row : null;
     }
 
+    public function createPending(string $code, string $name, string $type = 'both', string $industry = '', string $region = '', string $scale = 'small', string $summary = ''): int
+    {
+        $code = trim($code); $name = trim($name);
+        if ($code === '' || $name === '') { throw new InvalidArgumentException('企业编码/名称不能为空'); }
+        if (!in_array($type, ['buyer', 'seller', 'both'], true)) { throw new InvalidArgumentException('企业类型非法'); }
+        if (!in_array($scale, ['micro', 'small', 'medium', 'large', 'key'], true)) { throw new InvalidArgumentException('企业规模非法'); }
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_enterprise WHERE code=?');
+        $stmt->execute([$code]);
+        $existing = $stmt->fetchColumn();
+        if ($existing !== false) { return (int) $existing; }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,public_summary) VALUES (?,?,?,\'pending\',?,?,?,?)');
+        $stmt->execute([$code, $name, $type, $industry, $region, $scale, $summary]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function setStatus(int $id, string $status): void
+    {
+        if (!in_array($status, ['pending', 'active', 'paused', 'closed'], true)) { throw new InvalidArgumentException('企业状态非法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_enterprise SET status=? WHERE id=?');
+        $stmt->execute([$status, $id]);
+    }
+
+    /** @return array<string,mixed>|null */
+    public function findByCode(string $code): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_enterprise WHERE code=?');
+        $stmt->execute([trim($code)]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return is_array($row) ? $row : null;
+    }
+
     /** @return array{active:int,buyers:int,sellers:int} */
     public function publicSummary(): array
     {

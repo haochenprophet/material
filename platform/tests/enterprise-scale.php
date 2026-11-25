@@ -51,5 +51,17 @@ $badRole = false;
 try { $repo->addMember(1, 102, 'root'); } catch (InvalidArgumentException) { $badRole = true; }
 ent_check('非法角色拒绝', $badRole);
 
+$newId = $repo->createPending('E4', '新入驻企业', 'seller', '工业', '苏州', 'medium', '新入驻');
+$sameNew = $repo->createPending('E4', '新入驻企业', 'seller');
+$new = $repo->findByCode('E4');
+ent_check('入驻 pending', $newId > 0 && $sameNew === $newId && ($new['status'] ?? '') === 'pending');
+$repo->setStatus($newId, 'active');
+ent_check('审核激活', ($repo->findByCode('E4')['status'] ?? '') === 'active');
+$after = $repo->publicDirectory('', '', '', '', null, 10);
+ent_check('激活后进入公开目录', count($after['items']) === 3);
+$badType = false;
+try { $repo->createPending('E5', '非法类型', 'admin'); } catch (InvalidArgumentException) { $badType = true; }
+ent_check('非法企业类型拒绝', $badType);
+
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
