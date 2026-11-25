@@ -76,6 +76,7 @@ $checks = [
     'db_optimization' => PLATFORM_PATH . '/tests/db-optimization.php',
     'database_delete_policy' => PLATFORM_PATH . '/tests/database-delete-policy.php',
     'enterprise_scale' => PLATFORM_PATH . '/tests/enterprise-scale.php',
+    'finance_summary' => PLATFORM_PATH . '/tests/finance-summary.php',
 ];
 if ((string) getenv('DB_USER') !== '') {
     $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';

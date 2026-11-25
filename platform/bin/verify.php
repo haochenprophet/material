@@ -118,6 +118,8 @@ $required = [
     'database/031_second_index_batch.sql',
     'database/032_commercial_enterprise.sql',
     'database/033_commercial_fallback.sql',
+    'database/034_finance_scope.sql',
+    'app/Repository/PdoFinanceRepository.php',
     'app/Repository/PdoEnterpriseRepository.php',
     'app/Repository/PdoMaterialMasterRepository.php',
     'app/Domain/MaterialMasterService.php',

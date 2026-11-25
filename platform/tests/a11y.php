@@ -93,6 +93,9 @@ check('物料表单/生命周期', str_contains($materials, '新建/更新物料
 $enterprises = render('/enterprises');
 check('企业名录单一 h1', substr_count($enterprises, '<h1') === 1);
 check('企业名录搜索/空态', str_contains($enterprises, '搜索与筛选') && str_contains($enterprises, '企业列表'));
+$finance = render('/finance?as=buyer');
+check('财务总览单一 h1', substr_count($finance, '<h1') === 1);
+check('财务总览付出/收获', str_contains($finance, '运营财务总览') && str_contains($finance, '付出/收获'));
 $catH1 = true;
 $catLabel = true;
 $catLd = true;

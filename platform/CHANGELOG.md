@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.17.0 — 2026-11-25
+
+### Buyer/Seller Cumulative Finance
+- 新增 PdoFinanceRepository：买家/卖家订单与结算累计财务。
+- 新增 `/finance` 财务总览；买家中心/卖家工作台/商家入口接入。
+- 034 企业 org 映射；5,000 条财务任务队列，启动并回填 14 条。
+- finance-summary 14 PASS；a11y 42；ui 28。
+
 ## 1.16.0 — 2026-11-25
 
 ### Commercial Blockers Resolved via Local Fallbacks

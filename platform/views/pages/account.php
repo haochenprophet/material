@@ -1,12 +1,17 @@
 <?php
 declare(strict_types=1);
 $orders = DemoData::orders();
+$buyerFinance = null;
+if (Database::configured()) {
+    try { $buyerFinance = (new PdoFinanceRepository(Database::pdo()))->buyerSummary(Auth::id()); } catch (Throwable) { $buyerFinance = null; }
+}
 
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '买家中心']]);
 echo CuiPageHeader::render([
     'title' => '买家中心',
     'subtitle' => '项目、BOM、订单与信用，一处掌握；需要人工支持时随时进入服务中台。',
     'actions' => [
+        CuiButton::render(['label' => '财务总览', 'icon' => 'card', 'href' => '/finance?as=buyer']),
         CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]),
         CuiButton::render(['label' => '服务与支持', 'icon' => 'file', 'href' => '/service']),
     ],
@@ -18,6 +23,11 @@ echo CuiKpi::render('4', '进行中项目', '2 个待报价');
 echo CuiKpi::render('12', '订单', '3 个待收货');
 echo CuiKpi::render('A', '买家信用', '履约良好');
 echo '</div>';
+
+if (is_array($buyerFinance)) {
+    $bf = $buyerFinance;
+    echo '<section class="service-panel"><div class="section-head"><h3>我的累计财务</h3><span>付出 / 收获</span></div><div class="kpis"><div class="kpi"><b>¥' . number_format((float) $bf['paid'], 2) . '</b><span>累计已付</span><em>' . (int) $bf['orders'] . ' 单</em></div><div class="kpi"><b>¥' . number_format((float) $bf['outstanding'], 2) . '</b><span>待付/售后</span><em>' . (int) $bf['pending_orders'] . ' 单</em></div><div class="kpi"><b>¥' . number_format((float) $bf['refunds'], 2) . '</b><span>累计退款</span><em>退回</em></div><div class="kpi"><b>' . number_format((float) $bf['items']) . '</b><span>累计收获件数</span><em>' . (int) $bf['completed'] . ' 单完成</em></div></div><p><a class="btn btn-sm" href="' . Cui::url('/finance?as=buyer') . '">查看完整买家财务 →</a></p></section>';
+}
 
 echo '<section class="account-grid">';
 echo '<a class="account-card" href="/bom"><span>' . Cui::icon('upload') . '</span><b>BOM 配单</b><small>上传、匹配、报价</small><i>→</i></a>';

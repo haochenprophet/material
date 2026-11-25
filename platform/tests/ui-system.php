@@ -41,6 +41,7 @@ ui_check('客户/商机页', is_file(PLATFORM_PATH . '/views/pages/customers.php
 ui_check('供应商页', is_file(PLATFORM_PATH . '/views/pages/suppliers.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/suppliers.php'), '新建供应商'));
 ui_check('物料主数据页', is_file(PLATFORM_PATH . '/views/pages/materials.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/materials.php'), '生命周期'));
 ui_check('企业名录页', is_file(PLATFORM_PATH . '/views/pages/enterprises.php') && is_file(PLATFORM_PATH . '/views/pages/enterprise-detail.php'));
+ui_check('财务总览页', is_file(PLATFORM_PATH . '/views/pages/finance.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/finance.php'), '经营净额'));
 ui_check('CSS 预算 ≤64KB', strlen($css) <= 65536);
 ui_check('Apple 令牌', str_contains($css, '#f5f5f7') && str_contains($css, '#0071e3'));
 ui_check('四组样式', str_contains($css, '.side-group-title') && str_contains($css, '.side-item.active'));

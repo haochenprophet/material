@@ -24,15 +24,29 @@ $fields = '<div class="form2">'
 
 $sellerOk = Cui::flash('seller_result');
 $sellerErr = Cui::flash('seller_error');
+$sellerFinance = null; $sellerOrg = null;
+if (Database::configured()) {
+    try {
+        $fr = new PdoFinanceRepository(Database::pdo());
+        $sellerOrg = $fr->resolveSellerOrg((int) (Auth::id() ?? 0));
+        if ($sellerOrg !== null) { $sellerFinance = $fr->sellerSummary($sellerOrg); }
+    } catch (Throwable) { $sellerFinance = null; }
+}
 
 echo CuiBreadcrumb::render([['label' => '卖家工作台', 'href' => '/seller'], ['label' => '提报物料']]);
 echo CuiPageHeader::render([
     'title' => '提报物料',
     'subtitle' => '草稿自动保存 · 提交后 4 小时内审核 · 质检 72 小时',
-    'actions' => [CuiButton::render(['label' => '预览', 'icon' => 'search'])],
+    'actions' => [CuiButton::render(['label' => '财务总览', 'icon' => 'card', 'href' => '/finance?as=seller']), CuiButton::render(['label' => '预览', 'icon' => 'search'])],
 ]);
 
 echo CuiCard::render(CuiStepper::render($steps));
+if (is_array($sellerFinance)) {
+    $sf = $sellerFinance;
+    echo '<section class="service-panel"><div class="section-head"><h3>经营财务累计</h3><span>成交 / 成本 / 净收益</span></div><div class="kpis"><div class="kpi"><b>¥' . number_format((float)$sf['gross'],2) . '</b><span>累计成交</span><em>' . (int)$sf['orders'] . ' 单</em></div><div class="kpi"><b>¥' . number_format((float)$sf['commission'] + (float)$sf['service_fee'],2) . '</b><span>平台费用</span><em>佣金+服务费</em></div><div class="kpi"><b>¥' . number_format((float)$sf['net'],2) . '</b><span>经营净额</span><em>结算后</em></div><div class="kpi"><b>¥' . number_format((float)$sf['settle_pending'],2) . '</b><span>待结算</span><em>应收</em></div></div><p><a class="btn btn-sm" href="' . Cui::url('/finance?as=seller') . '">查看完整卖家财务 →</a></p></section>';
+} elseif (Auth::check() && in_array(Auth::role(), ['seller','merchant'], true)) {
+    echo '<div class="alert alert-warn">当前账号未绑定商家企业（enterprise.org_id），暂无法汇总卖家财务。</div>';
+}
 if ($sellerOk !== null) {
     echo '<div class="alert alert-ok">' . CuiHtml::e($sellerOk) . '</div>';
 }
