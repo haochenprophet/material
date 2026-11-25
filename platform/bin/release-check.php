@@ -117,6 +117,7 @@ $checks = [
     'failure_drill' => PLATFORM_PATH . '/tests/failure-drill.php',
     'capacity_report' => PLATFORM_PATH . '/tests/capacity-report.php',
     'runbook' => PLATFORM_PATH . '/tests/runbook.php',
+    'revenue_engine' => PLATFORM_PATH . '/tests/revenue-engine.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

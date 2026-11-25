@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.69.0 — 2026-11-26
+
+### Revenue Engine
+- RevenueEngine：佣金/服务费/订阅/线索/账单，12 PASS。
+- 运维域重复任务去重；backlog 308/2100。
+
 ## 1.68.0 — 2026-11-26
 
 ### Ops Runbook
