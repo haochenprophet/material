@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.62.1 — 2026-11-25
+
+### Changed
+- 首页搜索框移到品类 Hub 最顶部，并 sticky 在 header 下。
+- 恢复 13 品类图标 sprite（此前分支同步丢失）。
+
 ## 0.62.0 — 2026-11-25
 
 ### Final automation
