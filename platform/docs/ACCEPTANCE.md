@@ -26,12 +26,12 @@ php platform/bin/release-check.php
 
 关键数据：
 
-- `verify.php` 360 PASS / 0 FAIL
+- `verify.php` 361 PASS / 0 FAIL
 - 49 个测试文件全部 PASS
 - `mats_platform_next2` 92 表/种子
 - 旧 `materiel` 13 表/0 行
 - `mats_platform_next` 部分迁移现场保留
-- 当前 release：v0.59.4（git tag；`RELEASE` 形如 `git-ai-test-v0.59.4`）
+- 当前 release：v0.60.0（git tag；`RELEASE` 形如 `git-ai-test-v0.60.0`）
 - 旁路启动 8099：`/health` `/` `/bom` `/p/p1` `/trace` 200；`/pda` `/admin/listings` 未登录 302\n- QC 登录 8099 `/pda` 200，`layout-pda`
 - 旧代码完整性：`docs/GIT-INTEGRITY.md`（tracked 仅会话前已有 crdownload 删除）
 

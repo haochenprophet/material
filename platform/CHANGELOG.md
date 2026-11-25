@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.60.0 — 2026-11-25
+
+### Final
+- 品类页 500/500 队列关闭；CAT-487 按用户决定接受 CDP 390 仿真 + 500px 截图替代真机。
+- CATEGORY-CLOSURE：UI/演示 GO；生产交易 NO-GO。
+- Lighthouse 97/100/100；LCP 1.1s、CLS 0。
+
 ## 0.59.5 — 2026-11-25
 
 ### Fixed

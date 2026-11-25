@@ -62,7 +62,7 @@ seo 100
 
 ## 390 移动端复核（CDP 仿真）\n\n- Chrome CDP `Emulation.setDeviceMetricsOverride` 390×1000\n- `innerWidth=390`、`documentElement.scrollWidth=390`\n- 无元素超出 390；hero/filter 宽 366\n- 截图：`platform/storage/preview/category-390-cdp.png`\n- 这是**仿真**，不是 iPhone/Android/微信/PDA 真机\n\n## 未完成
 
-- CAT-487 390 真机复核：没有 iPhone/Android/微信/PDA 实机，只有 500px headless 截图与 Lighthouse 移动仿真；不能宣称真机通过。
+- CAT-487 390 真机复核：用户已接受 Chrome CDP 390 仿真 + 500px 截图作为替代验收；真实设备仍未验证，列生产风险。
 - CAT-500 最终验收：依赖 CAT-487。
 
 ## 复现

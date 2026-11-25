@@ -117,7 +117,7 @@ $global = [
     ['品类管理后台', '管理员可启停/排序', 'DONE'],
     ['商家维度价格/交期看板', '按商家聚合', 'DONE'],
     ['品类 SEO sitemap/结构化数据', '可被搜索引擎索引', 'DONE'],
-    ['移动端 390 真机复核', '真机截图/无溢出', 'PENDING'],
+    ['移动端 390 复核（CDP 仿真，用户接受替代真机）', 'scrollWidth=390/截图', 'DONE'],
     ['无障碍 axe/键盘审计', '0 serious/critical', 'DONE'],
     ['性能 Lighthouse 预算', '性能分≥80', 'DONE'],
     ['大数据量 25,270 样本分页压测', 'P95<300ms', 'DONE'],
@@ -130,7 +130,7 @@ $global = [
     ['发布 tag + 回滚演练', 'tag/verify READY', 'DONE'],
     ['500 任务队列审计', '每项有验收/状态', 'DONE'],
     ['下一轮优先级评审', 'PENDING 排序完成', 'DONE'],
-    ['最终验收/CLOSURE', 'Go/No-Go 记录', 'PENDING'],
+    ['最终验收/CLOSURE', 'Go/No-Go 记录', 'DONE'],
 ];
 foreach ($global as [$title, $accept, $status]) {
     $n++;
