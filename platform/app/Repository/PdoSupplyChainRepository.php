@@ -250,6 +250,24 @@ final class PdoSupplyChainRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    /** @return array<int, array<string,mixed>> demand vs available lots */
+    public function demandMatches(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare("SELECT d.id,d.material_part,d.material_name,d.quantity demand_qty,COALESCE(SUM(CASE WHEN l.status='available' THEN l.quantity-l.reserved ELSE 0 END),0) available
+            FROM sc_demand d LEFT JOIN sc_inventory_lot l ON l.material_part=d.material_part
+            WHERE d.project_id=? GROUP BY d.id,d.material_part,d.material_name,d.quantity ORDER BY d.id DESC");
+        $stmt->execute([$projectId]);
+        $out = [];
+        foreach ($stmt->fetchAll() ?: [] as $row) {
+            $demand = (float) $row['demand_qty'];
+            $available = (float) $row['available'];
+            $row['gap'] = max(0, $demand - $available);
+            $row['status'] = $available >= $demand ? 'covered' : ($available > 0 ? 'partial' : 'shortage');
+            $out[] = $row;
+        }
+        return $out;
+    }
+
     /** @return array<int, array<string,mixed>> */
     public function timeline(int $projectId): array
     {

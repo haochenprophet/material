@@ -7,6 +7,7 @@ $demands = [];
 $timeline = [];
 $summary = [];
 $quotes = [];
+$matches = [];
 if (Database::configured()) {
     try {
         $repo = new PdoSupplyChainRepository(Database::pdo());
@@ -16,6 +17,7 @@ if (Database::configured()) {
             $timeline = $repo->timeline($id);
             $summary = $repo->projectSummary($id);
             $quotes = $repo->quotes($id);
+            $matches = $repo->demandMatches($id);
         }
     } catch (Throwable) {
         $project = null;
@@ -75,6 +77,20 @@ if ($quotes === []) {
         $qRows[] = [CuiHtml::e((string) $q['code']), CuiHtml::e((string) $q['supplier_name']), '¥' . number_format((float) $q['total_amount'], 2), CuiHtml::e((string) $q['lead_days']) . ' 天', CuiBadge::render((string) $q['status'], $q['status'] === 'accepted' ? 'ok' : 'warn')];
     }
     echo CuiTable::render(['报价号', '供应商', '合计', '交期', '状态'], $qRows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>供需匹配</h3><span>需求 vs 可用库存</span></div>';
+if ($matches === []) {
+    echo '<p class="hint">暂无需求匹配。</p>';
+} else {
+    $mRows = [];
+    foreach ($matches as $m) {
+        $kind = $m['status'] === 'covered' ? 'ok' : ($m['status'] === 'partial' ? 'warn' : 'fail');
+        $label = $m['status'] === 'covered' ? '已覆盖' : ($m['status'] === 'partial' ? '部分缺口' : '缺料');
+        $mRows[] = [CuiHtml::e((string) $m['material_part']), CuiHtml::e((string) $m['material_name']), number_format((float) $m['demand_qty']), number_format((float) $m['available']), number_format((float) $m['gap']), CuiBadge::render($label, $kind)];
+    }
+    echo CuiTable::render(['物料号', '名称', '需求', '可用', '缺口', '状态'], $mRows);
 }
 echo '</section>';
 

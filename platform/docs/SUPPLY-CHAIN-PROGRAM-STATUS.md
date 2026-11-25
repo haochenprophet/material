@@ -10,7 +10,7 @@
 | 核心迁移（8 表） | `database/016_supply_chain_core.sql` |
 | 供应链仓储 | `app/Repository/PdoSupplyChainRepository.php` |
 | 供应链服务 | `app/Domain/SupplyChainService.php` |
-| 核心测试 | `tests/supply-chain.php` 23 PASS |
+| 核心测试 | `tests/supply-chain.php` 26 PASS |
 | 项目中心 | `/projects`、`/projects/{id}` |
 | 供应链控制台 | `/supply-chain` |
 | 多 Agent 审计 | `docs/SUPPLY-CHAIN-GAP-ANALYSIS.md` |
@@ -21,9 +21,9 @@
 ```text
 功能：10,000
 任务：20,000
-DONE：4（需求创建 + 报价后端/前端）
+DONE：8（需求、报价、供需匹配后端/前端）
 PENDING：19,999
-下一任务：DEV-00005 报价行/验收
+下一任务：DEV-00009 替代料创建后端
 ```
 
 ## 第一条垂直切片

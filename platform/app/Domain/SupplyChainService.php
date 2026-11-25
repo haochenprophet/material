@@ -85,6 +85,7 @@ final class SupplyChainService
         return [
             'summary' => $this->repo->projectSummary($projectId),
             'timeline' => $this->repo->timeline($projectId),
+            'matches' => $this->repo->demandMatches($projectId),
         ];
     }
 }
