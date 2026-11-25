@@ -84,7 +84,7 @@ final class CuiSidebar
         $other = [
             ['label' => '我的项目', 'href' => '/bom', 'icon' => 'file', 'key' => 'other-projects'],
             ['label' => '订单服务', 'href' => '/orders/SO-20261124-0081', 'icon' => 'list', 'key' => 'other-orders'],
-            ['label' => '帮助 / 文档', 'href' => '/trace', 'icon' => 'file', 'key' => 'other-help'],
+            ['label' => '帮助 / 文档', 'href' => '/service', 'icon' => 'file', 'key' => 'service'],
             ['label' => '多端 / 设备', 'href' => '/ui', 'icon' => 'scan', 'key' => 'other-device'],
             ['label' => '关于 / 版本', 'href' => '/trace', 'icon' => 'settings', 'key' => 'other-about'],
         ];

@@ -47,6 +47,18 @@
 | 商业角色入口 | 首页新增买家/卖家/企业/商家四卡，统一交易系统 |
 | 对比度 | axe：首页/BOM/搜索 0 violations |
 
+## Batch 5（UI-0031）
+
+| 任务 | 验收 |
+|---|---|
+| UI-0031 证据记录 | 新增 `/service` 服务页：买家/卖家/企业/商家服务、流程、FAQ、承诺 |
+| 服务页 | 1440/390 截图；`tests/a11y.php` 16 PASS；axe 0 violations |
+
+截图：
+
+- `storage/preview/ui-service-1440.png`
+- `storage/preview/ui-service-390.png`
+
 截图：
 
 - `storage/preview/ui-role-portals-1440.png`
@@ -64,8 +76,8 @@
 ## 自动化验证
 
 ```text
-tests/ui-system.php       12 PASS
-tests/a11y.php            14 PASS
+tests/ui-system.php       13 PASS
+tests/a11y.php            16 PASS
 tests/perf.php             9 PASS
 tests/category-pages.php  22 PASS
 tests/regression.php      31 PASS / 1 SKIP
@@ -77,7 +89,7 @@ release-check.php         53 READY
 
 ```text
 总任务：5000
-DONE：30
-PENDING：4970
-下一项：UI-0031
+DONE：31
+PENDING：4969
+下一项：UI-0032
 ```

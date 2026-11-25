@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.71.0 — 2026-11-25
+
+### Service Center
+- 新增 `/service` 服务与支持页：四角色服务、流程、FAQ、承诺。
+- 侧栏「帮助/文档」指向服务页；sitemap 增加 `/service`。
+- `tests/a11y.php` 16 PASS；axe 服务页 0 violations。
+- UI 队列 31 DONE。
+
 ## 0.70.0 — 2026-11-25
 
 ### Business UI
