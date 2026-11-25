@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.83.1 — 2026-11-25
+
+### Cleaner Home
+- 移除首页搜索下方的 BOM 快捷条；BOM 仍保留在顶部菜单、侧栏与搜索页。
+- 首页从搜索直接进入品类 Hub，层级更简洁。
+
 ## 0.83.0 — 2026-11-25
 
 ### Horizontal Header Menu
