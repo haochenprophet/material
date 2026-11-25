@@ -10,6 +10,7 @@ $quotes = [];
 $matches = [];
 $alternatives = [];
 $shortages = [];
+$forecasts = [];
 if (Database::configured()) {
     try {
         $repo = new PdoSupplyChainRepository(Database::pdo());
@@ -22,6 +23,7 @@ if (Database::configured()) {
             $matches = $repo->demandMatches($id);
             $alternatives = $repo->alternatives($id);
             $shortages = $repo->shortages($id);
+            $forecasts = $repo->forecasts($id);
         }
     } catch (Throwable) {
         $project = null;
@@ -95,6 +97,26 @@ if ($matches === []) {
         $mRows[] = [CuiHtml::e((string) $m['material_part']), CuiHtml::e((string) $m['material_name']), number_format((float) $m['demand_qty']), number_format((float) $m['available']), number_format((float) $m['gap']), CuiBadge::render($label, $kind)];
     }
     echo CuiTable::render(['物料号', '名称', '需求', '可用', '缺口', '状态'], $mRows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>需求预测</h3><span>月度滚动</span></div>';
+if (Auth::check()) {
+    echo '<form method="post" action="' . Cui::url('/projects/' . $id . '/forecast') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><span>物料号</span><input class="input" name="material_part" required placeholder="TE-170364-1"></div>';
+    echo '<div class="filter-group"><span>周期</span><input class="input" name="period" type="month" required></div>';
+    echo '<div class="filter-group"><span>数量</span><input class="input" name="quantity" type="number" min="0.0001" step="0.01" required></div>';
+    echo '<div class="filter-group"><span>置信度</span><input class="input" name="confidence" type="number" min="0" max="100" value="60"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存预测', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+}
+if ($forecasts !== []) {
+    $fRows = [];
+    foreach ($forecasts as $f) {
+        $fRows[] = [CuiHtml::e((string) $f['material_part']), CuiHtml::e((string) $f['period']), number_format((float) $f['quantity']), number_format((float) $f['confidence'], 1) . '%', CuiBadge::render((string) $f['status'], 'warn')];
+    }
+    echo CuiTable::render(['物料号', '周期', '预测数量', '置信度', '状态'], $fRows);
+} else {
+    echo '<p class="hint">暂无预测。</p>';
 }
 echo '</section>';
 

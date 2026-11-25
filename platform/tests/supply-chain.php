@@ -27,6 +27,7 @@ $pdo->exec('CREATE TABLE sc_quote (id INTEGER PRIMARY KEY AUTOINCREMENT, code TE
 $pdo->exec('CREATE TABLE sc_quote_line (id INTEGER PRIMARY KEY AUTOINCREMENT, quote_id INTEGER NOT NULL, demand_id INTEGER, material_part TEXT NOT NULL, quantity REAL NOT NULL, unit_price REAL NOT NULL, lead_days INTEGER DEFAULT 0, moq REAL DEFAULT 1, note TEXT, created_at TEXT)');
 $pdo->exec('CREATE TABLE sc_alternative (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, primary_part TEXT NOT NULL, alternative_part TEXT NOT NULL, alternative_name TEXT, reason TEXT, status TEXT DEFAULT \'proposed\', validated_by TEXT, validated_at TEXT, created_at TEXT, updated_at TEXT, UNIQUE(project_id, primary_part, alternative_part))');
 $pdo->exec('CREATE TABLE sc_shortage (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, demand_id INTEGER NOT NULL, material_part TEXT NOT NULL, gap_qty REAL DEFAULT 0, status TEXT DEFAULT \'open\', source TEXT DEFAULT \'mrp\', created_at TEXT, updated_at TEXT, UNIQUE(project_id, demand_id))');
+$pdo->exec('CREATE TABLE sc_forecast (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, material_part TEXT NOT NULL, period TEXT NOT NULL, quantity REAL NOT NULL, confidence REAL DEFAULT 60, source TEXT DEFAULT \'manual\', status TEXT DEFAULT \'draft\', notes TEXT, created_at TEXT, updated_at TEXT, UNIQUE(project_id, material_part, period))');
 
 $repo = new PdoSupplyChainRepository($pdo);
 $service = new SupplyChainService($repo);
@@ -55,6 +56,12 @@ sc_check('替代料审批', (string) $alt['status'] === 'approved');
 sc_check('替代料时间线', count($repo->timeline($projectId)) >= 3);
 $sameId = $service->proposeAlternative($projectId, 'TE-170364-1', 'TE-170364-2');
 sc_check('替代料幂等', $sameId === $altId);
+$forecastId = $service->forecast($projectId, 'TE-170364-1', '2026-12', 120, 80);
+$sameForecast = $service->forecast($projectId, 'TE-170364-1', '2026-12', 150, 85);
+$forecasts = $repo->forecasts($projectId);
+sc_check('预测创建', $forecastId > 0 && count($forecasts) === 1);
+sc_check('预测同周期更新', $sameForecast === $forecastId && abs((float) $forecasts[0]['quantity'] - 150.0) < 0.001);
+sc_check('预测置信度', abs((float) $forecasts[0]['confidence'] - 85.0) < 0.001);
 $lotId = $service->receiveAndInspect($projectId, 'TE-170364-1', '4Pin 连接器', 'WH-A', 'LOT-001', 100, 2.5, 'RCV-001', 'pass', 'IQC-01');
 $matches = $repo->demandMatches($projectId);
 $teMatch = array_values(array_filter($matches, static fn (array $m): bool => (string) $m['material_part'] === 'TE-170364-1'))[0] ?? [];

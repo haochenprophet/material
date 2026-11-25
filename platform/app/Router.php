@@ -123,6 +123,24 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/projects/(\d+)/forecast$#', $path, $m) === 1 && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=' . rawurlencode('/projects/' . (int) $m[1]))); return; }
+            if (Database::configured()) {
+                try {
+                    $part = trim((string) ($_POST['material_part'] ?? ''));
+                    $period = trim((string) ($_POST['period'] ?? ''));
+                    $qty = (float) ($_POST['quantity'] ?? 0);
+                    $confidence = (float) ($_POST['confidence'] ?? 60);
+                    (new SupplyChainService(new PdoSupplyChainRepository(Database::pdo())))->forecast((int) $m[1], $part, $period, $qty, $confidence);
+                    Cui::flash('project_notice', '预测已保存：' . $part . ' / ' . $period);
+                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+            }
+            header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
+            return;
+        }
+
         if (preg_match('#^/projects/(\d+)/shortages/refresh$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }

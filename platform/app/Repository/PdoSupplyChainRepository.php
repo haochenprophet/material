@@ -336,6 +336,34 @@ final class PdoSupplyChainRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    public function saveForecast(int $projectId, string $part, string $period, float $qty, float $confidence = 60, string $source = 'manual', ?string $notes = null): int
+    {
+        if (!preg_match('/^\d{4}-\d{2}$/', $period)) { throw new InvalidArgumentException('预测周期必须为 YYYY-MM'); }
+        if ($qty <= 0) { throw new InvalidArgumentException('预测数量必须大于 0'); }
+        if ($confidence < 0 || $confidence > 100) { throw new InvalidArgumentException('置信度必须在 0–100'); }
+        $stmt = $this->pdo->prepare('SELECT id FROM sc_forecast WHERE project_id=? AND material_part=? AND period=?');
+        $stmt->execute([$projectId, $part, $period]);
+        $existing = $stmt->fetchColumn();
+        if ($existing !== false) {
+            $stmt = $this->pdo->prepare('UPDATE sc_forecast SET quantity=?, confidence=?, source=?, notes=?, status=\'draft\' WHERE id=?');
+            $stmt->execute([$qty, $confidence, $source, $notes, (int) $existing]);
+            return (int) $existing;
+        }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_forecast (project_id,material_part,period,quantity,confidence,source,notes,status) VALUES (?,?,?,?,?,?,?,\'draft\')');
+        $stmt->execute([$projectId, $part, $period, $qty, $confidence, $source, $notes]);
+        $id = (int) $this->pdo->lastInsertId();
+        $this->addEvent($projectId, 'forecast', '预测 ' . $part . ' / ' . $period . ' × ' . $qty, 'planner', 'done', 'sc_forecast', (string) $id);
+        return $id;
+    }
+
+    /** @return array<int, array<string,mixed>> */
+    public function forecasts(int $projectId): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_forecast WHERE project_id=? ORDER BY period ASC, id DESC');
+        $stmt->execute([$projectId]);
+        return $stmt->fetchAll() ?: [];
+    }
+
     /** @return array<int, array<string,mixed>> */
     public function timeline(int $projectId): array
     {

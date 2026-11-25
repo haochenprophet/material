@@ -95,6 +95,11 @@ final class SupplyChainService
         return $this->repo->refreshShortages($projectId);
     }
 
+    public function forecast(int $projectId, string $part, string $period, float $qty, float $confidence = 60, string $source = 'manual'): int
+    {
+        return $this->repo->saveForecast($projectId, trim($part), $period, $qty, $confidence, $source);
+    }
+
     /** @return array<string,mixed> */
     public function projectDashboard(int $projectId): array
     {

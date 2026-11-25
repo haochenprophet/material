@@ -42,4 +42,9 @@ if ($repo->shortages($projectId) === []) {
     $service->refreshShortages($projectId);
     echo "seeded shortages\n";
 }
+if ($repo->forecasts($projectId) === []) {
+    $service->forecast($projectId, 'TE-170364-1', '2026-12', 120, 80);
+    $service->forecast($projectId, 'STM32F103C8T6', '2026-12', 80, 65);
+    echo "seeded forecasts\n";
+}
 echo 'projects: ' . count($repo->projects()) . PHP_EOL;
