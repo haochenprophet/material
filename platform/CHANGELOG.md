@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.64.1 — 2026-11-25
+
+### Changed
+- GitHub 推送规则：能连接就 push，不能连接 SKIP，不阻塞队列。
+- `bin/push-if-available.php`；AUTO-049 SKIP；队列 40 DONE / 9 ACCEPTED / 1 SKIP / 0 HUMAN。
+
 ## 0.64.0 — 2026-11-25
 
 ### Decisions

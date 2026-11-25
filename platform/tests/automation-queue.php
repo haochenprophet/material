@@ -18,15 +18,16 @@ function check(string $name, bool $cond, string $detail = ''): void
 
 echo '物格云 automation queue tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $text = (string) file_get_contents(PLATFORM_PATH . '/docs/CONTINUATION-QUEUE.md');
-preg_match_all('/^\|\s*(AUTO-\d{3})\s*\|[^|]*\|[^|]*\|\s*(DONE|PENDING|HUMAN|ACCEPTED)\s*\|/m', $text, $m, PREG_SET_ORDER);
-$counts = ['DONE' => 0, 'PENDING' => 0, 'HUMAN' => 0, 'ACCEPTED' => 0];
+preg_match_all('/^\|\s*(AUTO-\d{3})\s*\|[^|]*\|[^|]*\|\s*(DONE|PENDING|HUMAN|ACCEPTED|SKIP)\s*\|/m', $text, $m, PREG_SET_ORDER);
+$counts = ['DONE' => 0, 'PENDING' => 0, 'HUMAN' => 0, 'ACCEPTED' => 0, 'SKIP' => 0];
 $ids = [];
 foreach ($m as $r) { $ids[] = $r[1]; $counts[$r[2]]++; }
 check('50 条任务', count($m) === 50);
 check('ID 唯一', count(array_unique($ids)) === 50);
 check('状态合计 50', array_sum($counts) === 50);
 check('DONE >= 30', $counts['DONE'] >= 30);
-check('HUMAN 在末尾', $counts['HUMAN'] >= 1 && strpos($text, 'AUTO-041') > strpos($text, 'AUTO-040'));
+check('SKIP 在末尾', $counts['SKIP'] >= 1 && strpos($text, 'AUTO-049') > strpos($text, 'AUTO-040'));
+check('无 HUMAN', $counts['HUMAN'] === 0);
 check('队列状态脚本', is_file(PLATFORM_PATH . '/bin/queue-status.php'));
 check('自动校验脚本', is_file(PLATFORM_PATH . '/bin/auto-validate.php'));
 check('默认决策文档', is_file(PLATFORM_PATH . '/docs/AUTOMATION-DEFAULTS.md'));

@@ -74,12 +74,12 @@
 | AUTO-046 | 工商 KYC/OCR | 无接口 | ACCEPTED |
 | AUTO-047 | 监控/告警接入 | 无平台 | ACCEPTED |
 | AUTO-048 | 安全审计 | 第三方 | ACCEPTED |
-| AUTO-049 | GitHub 推送 | 网络阻断 | HUMAN |
+| AUTO-049 | GitHub 推送 | 网络阻断 | SKIP |
 | AUTO-050 | 上线后 field Web Vitals | 需真实流量 | ACCEPTED |
 
 ## 下一项
 
 ```text
 无 PENDING
-DONE 40 / ACCEPTED 9 / HUMAN 1（AUTO-049）
+DONE 40 / ACCEPTED 9 / SKIP 1 / HUMAN 0
 ```

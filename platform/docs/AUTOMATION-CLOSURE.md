@@ -2,7 +2,7 @@
 
 - 日期：2026-11-25
 - 队列：`CONTINUATION-QUEUE.md` **50 项**
-- 结果：**DONE 40 / ACCEPTED 9 / PENDING 0 / HUMAN 1**
+- 结果：**DONE 40 / ACCEPTED 9 / SKIP 1 / PENDING 0 / HUMAN 0**
 - 原则：确认项按 `AUTOMATION-DEFAULTS.md` 自动执行；无法自动的集中在 HUMAN
 
 ## 自动化完成

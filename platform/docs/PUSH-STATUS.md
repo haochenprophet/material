@@ -1,29 +1,33 @@
-# GitHub 推送状态
+# GitHub 推送规则（2026-11-25 更新）
 
-## 已尝试
+## 规则
 
-| 时间 | 方式 | 结果 |
-|---|---|---|
-| 2026-11-25 | 直连 `https://github.com` | 连接被重置 |
-| 2026-11-25 | GitHub 边缘 IP + 本地 CONNECT 代理 | 成功推送 0.59.0；后续 TLS 握手失败 |
-| 2026-11-25 | 重试直连 | `RPC failed / connection reset` |
-
-## 当前
+`bin/push-if-available.php`：
 
 ```text
-origin/ai       230f3de  (0.59.0)
-origin/ai-test  e4052f4  (0.59.0)
-本地 ai-test    v0.61.1+
+能连接 GitHub  → git push origin ai ai-test --tags
+不能连接       → SKIP，退出 0，不阻塞队列
+连接可达但 push 失败 → 报错，需人工处理
 ```
 
-本地提交/tag 完整保留。未伪造“已推送”。
+判断：
 
-## 人工动作
+- `https://github.com` HTTP 可访问（2xx/3xx）才 push
+- 当前检查 `github_http: 0` → SKIP
+- 不伪造“已推送”
+- 本地 commit/tag 始终保留
 
-恢复网络/可用代理后执行：
+## 当前结果
+
+```text
+SKIP: GitHub 不可达
+AUTO-049 → SKIP
+```
+
+## 手工推送
+
+网络恢复后：
 
 ```bash
 git -C material push origin ai ai-test --tags
 ```
-
-或由人工把本地 tag/commit 推到可达远端。

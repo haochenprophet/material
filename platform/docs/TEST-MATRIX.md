@@ -47,7 +47,7 @@
 | `php platform/tests/a11y.php` | 14 | 语义/标签/alt/按钮 |
 | `php platform/tests/migration-extended.php` | 12 | 007–013 增量/无 DROP |
 | `php platform/tests/regression.php` | 31 |
-| `php platform/tests/automation-queue.php` | 9 | 50 项队列/人工归集 | 8091/8095/8096/8097 |
+| `php platform/tests/automation-queue.php` | 10 | 50 项队列/人工归集 | 8091/8095/8096/8097 |
 | `php platform/tests/throttle.php` | 7 | 登录限流 |
 | `php platform/tests/payment-callback.php` | 15 | 回调签名/幂等 |
 | `php platform/tests/migration.php` | 8 | 迁移 SQL 检查 |
