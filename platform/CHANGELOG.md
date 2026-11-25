@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0 — 2026-11-25
+
+### Skip Unmet, Complete Feasible
+- 10,000 队列：9,000 AUDIT DONE；1,000 PLAN（50M/分片/副本）SKIPPED。
+- V1 50,000 队列：20,875 DONE；29,125 基础设施/受控变更 SKIPPED。
+- 18 个优化索引、2 视图、汇总表/事件、慢查询 1s、buffer 1GB 已落地。
+- 1M/200k/50M 目标未达成，按要求跳过，不再阻塞。
+
 ## 1.6.0 — 2026-11-25
 
 ### 10,000 DB Audit/Plan Task Execution
