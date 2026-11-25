@@ -148,6 +148,7 @@ $checks = [
     'sales_order_persistence' => PLATFORM_PATH . '/tests/sales-order-persistence.php',
     'payment_settlement_persistence' => PLATFORM_PATH . '/tests/payment-settlement-persistence.php',
     'inventory_reservation' => PLATFORM_PATH . '/tests/inventory-reservation.php',
+    'permission_matrix' => PLATFORM_PATH . '/tests/permission-matrix.php',
     'api_gateway' => PLATFORM_PATH . '/tests/api-gateway.php',
     'metrics_registry' => PLATFORM_PATH . '/tests/metrics-registry.php',
     'degradation_manager' => PLATFORM_PATH . '/tests/degradation-manager.php',

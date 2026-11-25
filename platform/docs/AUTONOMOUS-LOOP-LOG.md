@@ -464,3 +464,8 @@
 
 - 开发：PdoInventoryReservationRepository（行锁/预占/释放/消耗），12 PASS。
 - 回填 AUT-2204；下一步 AUT-2205 权限矩阵。
+
+## Cycle 82 — 2026-11-26 08:05
+
+- 开发：PermissionMatrixEngine（继承/deny/矩阵/覆盖），14 PASS。
+- 回填 AUT-2205；下一步 AUT-2206 迁移幂等账本。

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 — 2026-11-26
+
+### Permission Matrix
+- PermissionMatrixEngine：继承/deny/矩阵/覆盖；14 PASS。
+- AUT-2205 DONE；backlog 2205/2250。
+
 ## 2.2.0 — 2026-11-26
 
 ### Inventory Reservation
