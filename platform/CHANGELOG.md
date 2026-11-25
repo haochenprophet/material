@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.28.0 — 2026-11-25
+
+### Autonomous Cycle 12: Versioned Cache
+- VersionedCache：版本失效、TTL、原子写、forget。
+- 缓存一致性文档与 Redis 版本键方案。
+- AUT-037 DONE；backlog 37/300；versioned-cache 8 PASS。
+
 ## 1.27.0 — 2026-11-25
 
 ### Autonomous Cycle 11: Archive Planner

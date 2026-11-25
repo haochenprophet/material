@@ -72,3 +72,10 @@
 - 归档候选：sales_order/payment/stock_txn/project_event/outbox
 - 测试：tests/archive-planner.php 8 PASS；不执行删除
 - 下一步：AUT-037 缓存一致性
+
+## Cycle 12 — 2026-11-25 21:40
+
+- 开发：VersionedCache（TTL/版本失效/原子写/forget）
+- 文档：CACHE-CONSISTENCY.md（Redis 版本键/失效顺序）
+- 测试：tests/versioned-cache.php 8 PASS
+- 下一步：AUT-038 冷热分层
