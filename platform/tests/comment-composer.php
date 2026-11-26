@@ -23,4 +23,7 @@ cc_check('CSRF',str_contains($html,'name="_csrf"'));
 cc_check('幂等 token',str_contains($html,'name="client_token"'));
 cc_check('无 JS 提交',str_contains($html,'method="post"')&&str_contains($html,'type="submit"'));
 cc_check('社区规范',str_contains($html,'社区规范'));
+cc_check('面板可关闭',str_contains($html,'data-emoji-close')&&str_contains($html,'comment-emoji-backdrop'));
+cc_check('对话框语义',str_contains($html,'role="dialog"')&&str_contains($html,'aria-modal="true"'));
+cc_check('搜索与最近使用',str_contains($html,'data-emoji-recent')&&str_contains($html,'data-emoji-search'));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

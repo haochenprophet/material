@@ -153,3 +153,33 @@
 .comment-emoji-tabs{gap:3px}
 .comment-emoji-tab{font-family:inherit}
 @media(max-width:520px){.comment-emoji-panel{width:calc(100vw - 24px)}.comment-emoji{font-size:23px}.comment-emoji-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+
+/* emoji dialog: explicit close, backdrop, Escape/outside click support */
+body.emoji-open{overflow:hidden}
+.comment-emoji-tool{position:relative}
+.comment-emoji-tool[open] .comment-emoji-panel{display:flex}
+.comment-emoji-backdrop{display:none;position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.34);backdrop-filter:blur(2px)}
+.comment-emoji-tool[open] .comment-emoji-backdrop{display:block}
+.comment-emoji-panel{position:fixed;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:101;width:min(430px,calc(100vw - 32px));max-height:min(80vh,560px);padding:14px;border-radius:18px;border-color:#dbe3ee;box-shadow:0 28px 80px rgba(15,23,42,.28);animation:commentEmojiIn .16s ease-out}
+@keyframes commentEmojiIn{from{opacity:0;transform:translate(-50%,-47%) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.comment-emoji-head{display:flex;align-items:center;gap:8px;min-height:28px}
+.comment-emoji-head b{font-size:14px}
+.comment-emoji-head>span{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comment-emoji-close{flex:0 0 auto;width:30px;height:30px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;color:#475569;font-size:20px;line-height:1;cursor:pointer;padding:0 0 2px}
+.comment-emoji-close:hover{background:#fee2e2;border-color:#fecaca;color:#b91c1c}
+.comment-emoji-search{min-height:36px;font-size:12px;flex:0 0 auto}
+.comment-emoji-tabs{display:flex;flex-wrap:wrap;gap:4px;max-height:58px;overflow-y:auto;overflow-x:hidden;flex:0 0 auto;padding:1px 1px 2px;scrollbar-width:thin}
+.comment-emoji-tab{min-height:26px;padding:0 8px;font-size:10.5px;flex:0 0 auto}
+.comment-emoji-groups{max-height:none;min-height:120px;flex:1 1 auto;overflow-y:auto;padding:2px 3px 2px 1px}
+.comment-emoji-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.comment-emoji{font-size:23px;min-height:36px}
+.comment-emoji-recent{padding-bottom:8px;margin-bottom:1px}
+@media(max-width:520px){
+  .comment-emoji-panel{width:calc(100vw - 20px);max-height:84vh;padding:11px;border-radius:14px}
+  .comment-emoji-head>span{display:none}
+  .comment-emoji-tabs{max-height:64px}
+  .comment-emoji-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .comment-emoji{min-height:38px;font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.comment-emoji-panel{animation:none}}
+.comment-emoji-tool:not([open]) .comment-emoji-panel,.comment-emoji-tool:not([open]) .comment-emoji-backdrop{display:none!important}

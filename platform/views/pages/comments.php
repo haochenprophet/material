@@ -108,6 +108,13 @@ require PLATFORM_PATH . '/views/components/comment-composer.php';
   if(search) search.addEventListener('input',filter);
   bindEmoji(f.querySelector('[data-emoji-groups]'));
   renderRecent();
-  var emojiTool=f.querySelector('.comment-emoji-tool'); if(emojiTool){ emojiTool.addEventListener('toggle',function(){ if(emojiTool.open&&search) setTimeout(function(){search.focus();},30); }); }
+  var emojiTool=f.querySelector('.comment-emoji-tool'), emojiTrigger=emojiTool?emojiTool.querySelector('[data-emoji-trigger]'):null;
+  function closeEmoji(){ if(!emojiTool||!emojiTool.open) return; emojiTool.open=false; document.body.classList.remove('emoji-open'); if(emojiTrigger) emojiTrigger.focus(); }
+  if(emojiTool){
+    emojiTool.addEventListener('toggle',function(){ document.body.classList.toggle('emoji-open',emojiTool.open); if(emojiTrigger) emojiTrigger.setAttribute('aria-expanded',emojiTool.open?'true':'false'); if(emojiTool.open&&search) setTimeout(function(){search.focus();},30); });
+    emojiTool.querySelectorAll('[data-emoji-close]').forEach(function(x){ x.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeEmoji(); }); });
+    document.addEventListener('click',function(e){ if(emojiTool.open&&!emojiTool.contains(e.target)) closeEmoji(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&emojiTool.open){ e.preventDefault(); closeEmoji(); } });
+  }
 })();
 </script>

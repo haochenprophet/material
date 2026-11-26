@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.19.0 — 2026-11-26
+
+### Emoji Dialog Close Fix
+- 表情面板增加显式关闭按钮、背景点击关闭、Esc 关闭、焦点返回、页面滚动恢复。
+- 面板改为居中对话框，分类 tabs 可换行，移动端适配。
+
 ## 3.18.0 — 2026-11-26
 
 ### Emoji Picker Expansion

@@ -37,10 +37,11 @@ $commentCountValue = (int) ($comments['count'] ?? 0);
             <span id="comment-count" class="comment-count" aria-live="polite">0 / 2000</span>
           </div>
           <div class="comment-toolbar">
-            <details class="comment-tool comment-emoji-tool">
-              <summary>😊 表情 <span class="comment-tool-count"><?= EmojiCatalog::count() ?></span></summary>
-              <div class="comment-emoji-panel">
-                <div class="comment-emoji-head"><b>表情</b><span>共 <?= EmojiCatalog::count() ?> 个 · 点击插入光标位置</span></div>
+            <details class="comment-tool comment-emoji-tool" data-emoji-tool>
+              <summary data-emoji-trigger>😊 表情 <span class="comment-tool-count"><?= EmojiCatalog::count() ?></span></summary>
+              <div class="comment-emoji-backdrop" data-emoji-close aria-hidden="true"></div>
+              <div class="comment-emoji-panel" role="dialog" aria-modal="true" aria-labelledby="comment-emoji-title">
+                <div class="comment-emoji-head"><b id="comment-emoji-title">表情</b><span>共 <?= EmojiCatalog::count() ?> 个 · 点击插入光标位置</span><button type="button" class="comment-emoji-close" data-emoji-close aria-label="关闭表情面板">×</button></div>
                 <label class="sr-only" for="comment-emoji-search">搜索表情</label>
                 <input id="comment-emoji-search" class="input comment-emoji-search" type="search" placeholder="搜索：价格、物流、质量、感谢…" autocomplete="off" data-emoji-search>
                 <div class="comment-emoji-recent" data-emoji-recent hidden>
