@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-27T00:10:42+08:00",
+    "generated_at": "2026-11-27T00:15:45+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -4769,7 +4769,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-27T00:08:14+08:00"
+            "mtime": "2026-11-27T00:13:27+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7242,9 +7242,9 @@
             "mtime": "2026-11-26T15:08:04+08:00"
         },
         "tests/party-scale.php": {
-            "size": 11206,
-            "sha256": "6fc5b5462ee49438d4444e1021d8da01ed5371eefe3f5757e253ea43dd760d50",
-            "mtime": "2026-11-26T14:47:24+08:00"
+            "size": 11289,
+            "sha256": "9e1e1d51a98af928a35952b46342e96ef70d22690d564a3d44db007b9bef8d96",
+            "mtime": "2026-11-27T00:15:39+08:00"
         },
         "tests/party-tiering.php": {
             "size": 10093,

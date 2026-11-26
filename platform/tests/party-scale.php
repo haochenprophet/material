@@ -149,6 +149,7 @@ try { $planner->plan(['left' => 'material', 'right' => '']); } catch (InvalidArg
 sc_check('缺实体拒绝', $badPlan);
 
 // ------------------------------------------------- 7. 页面：/scale 架构容量看板
+Auth::attempt(Auth::source() === 'db' ? 'dbadmin@demo' : 'admin@demo', 'demo123');
 $_SERVER['REQUEST_METHOD'] = 'GET';
 $_SERVER['REQUEST_URI'] = '/scale';
 $_SERVER['HTTP_HOST'] = '127.0.0.1';
