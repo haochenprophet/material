@@ -39,7 +39,7 @@ foreach (['listing', 'material', 'sc_enterprise'] as $table) {
     if (!in_array($table, $tables, true)) { $out['sources'][$table] = 'MISSING'; continue; }
     try {
         if ($table === 'listing') {
-            $count = (int) $pdo->query("SELECT COUNT(*) FROM listing WHERE status='listed' AND deleted_at IS NULL")->fetchColumn();
+            $count = (int) $pdo->query("SELECT COUNT(*) FROM listing WHERE status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)")->fetchColumn();
         } elseif ($table === 'material') {
             $count = (int) $pdo->query('SELECT COUNT(*) FROM material WHERE deleted_at IS NULL')->fetchColumn();
         } else {
