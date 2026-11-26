@@ -52,9 +52,9 @@ final class StagingImportDrill
         $stats['finished'] = $session->finish('staging-drill');
         $stats['report'] = ['at' => date('c'), 'source' => $source->path(), 'stats' => $stats];
         $dir = (defined('STORAGE_PATH') ? STORAGE_PATH : sys_get_temp_dir()) . '/reports';
-        if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
+        SafeIo::mkdir($dir);
         $reportPath = $dir . '/staging-drill-' . date('YmdHis') . '.json';
-        @file_put_contents($reportPath, json_encode($stats['report'], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . PHP_EOL);
+        SafeIo::write($reportPath, json_encode($stats['report'], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . PHP_EOL);
         $stats['report_path'] = $reportPath;
         return $stats;
     }

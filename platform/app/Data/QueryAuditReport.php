@@ -13,7 +13,7 @@ final class QueryAuditReport
     public static function write(array $plans, string $dir = ''): array
     {
         $dir = $dir !== '' ? $dir : (defined('STORAGE_PATH') ? STORAGE_PATH : sys_get_temp_dir());
-        if (!is_dir($dir) && !@mkdir($dir, 0777, true) && !is_dir($dir)) {
+        if (!SafeIo::mkdir($dir) && !is_dir($dir)) {
             throw new RuntimeException('无法创建报告目录：' . $dir);
         }
         $audit = QueryPlanRules::audit($plans, 20);

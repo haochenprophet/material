@@ -14,7 +14,7 @@ final class CapacityReportArchive
     {
         $dir = $this->baseDir !== '' ? $this->baseDir : (defined('STORAGE_PATH') ? STORAGE_PATH . '/reports' : sys_get_temp_dir() . '/reports');
         $archive = rtrim($dir, '/\\') . '/archive';
-        if (!is_dir($archive) && !@mkdir($archive, 0777, true) && !is_dir($archive)) {
+        if (!SafeIo::mkdir($archive) && !is_dir($archive)) {
             throw new RuntimeException('无法创建归档目录：' . $archive);
         }
         return $archive;

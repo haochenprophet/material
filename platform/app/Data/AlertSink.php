@@ -14,7 +14,7 @@ final class AlertSink
     private function file(): string
     {
         $dir = $this->dir !== '' ? $this->dir : (defined('STORAGE_PATH') ? STORAGE_PATH . '/alerts' : sys_get_temp_dir() . '/alerts');
-        if (!is_dir($dir) && !@mkdir($dir, 0777, true) && !is_dir($dir)) {
+        if (!SafeIo::mkdir($dir) && !is_dir($dir)) {
             throw new RuntimeException('无法创建告警目录：' . $dir);
         }
         return rtrim($dir, '/\\') . '/scale-alerts.jsonl';
