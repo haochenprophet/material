@@ -121,6 +121,7 @@ final class PdoListingWriter
             if ($own) {
                 $this->pdo->commit();
             }
+            SearchCacheInvalidator::search();
             return $listingId;
         } catch (Throwable $e) {
             if ($own && $this->pdo->inTransaction()) {

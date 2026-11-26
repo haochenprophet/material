@@ -168,6 +168,7 @@ $required = [
     'app/Data/ScaleApiFacade.php',
     'app/Data/SitemapBuilder.php',
     'app/Data/SearchResultCache.php',
+    'app/Data/SearchCacheInvalidator.php',
     'framework/SafeIo.php',
     'app/Repository/PdoSearchRepository.php',
     'bin/search-optimization.php',
