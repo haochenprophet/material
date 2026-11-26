@@ -34,6 +34,17 @@ if ($dbProduct !== null && Database::configured()) {
     if ($imagePath !== '') {
         $productJsonLd['image'] = Cui::absoluteUrl($imagePath);
     }
+    $rating = (float) ($dbProduct['rating'] ?? 0);
+    $reviewCount = (int) ($dbProduct['review_count'] ?? 0);
+    if ($rating > 0 && $reviewCount > 0) {
+        $productJsonLd['aggregateRating'] = [
+            '@type' => 'AggregateRating',
+            'ratingValue' => round($rating, 1),
+            'reviewCount' => $reviewCount,
+            'bestRating' => 5,
+            'worstRating' => 1,
+        ];
+    }
     if ($price !== null && $price > 0) {
         $condition = strtolower(trim((string) ($dbProduct['item_condition'] ?? $dbProduct['condition'] ?? '')));
         $conditionMap = [
