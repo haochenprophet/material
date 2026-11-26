@@ -194,6 +194,7 @@ final class PdoReviewRepository
         } catch (Throwable) {
             // audit_log 在部分开发库可能不存在；状态更新仍生效，避免阻塞审核。
         }
+        if ($upd->rowCount() > 0) { SearchCacheInvalidator::search(); }
         return $upd->rowCount() > 0;
     }
 
