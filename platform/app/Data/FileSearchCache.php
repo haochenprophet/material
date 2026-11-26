@@ -164,7 +164,13 @@ final class FileSearchCache
         $invalidations = $this->invalidations();
         $invalidations[$prefix] = $now;
         $encoded = json_encode($invalidations, JSON_UNESCAPED_UNICODE);
-        if (!is_string($encoded) || !SafeIo::write($this->dir . '/_invalidations.json', $encoded)) {
+        if (!is_string($encoded)) {
+            throw new RuntimeException('失效标记序列化失败');
+        }
+        $file = $this->dir . '/_invalidations.json';
+        $tmp = $file . '.tmp-' . bin2hex(random_bytes(4));
+        if (!SafeIo::write($tmp, $encoded, LOCK_EX) || !rename($tmp, $file)) {
+            SafeIo::unlink($tmp);
             throw new RuntimeException('失效标记写入失败');
         }
         $surface = self::surfaceOfPrefix($prefix);
