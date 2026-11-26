@@ -121,6 +121,7 @@ $checks = [
     'sitemap_builder' => PLATFORM_PATH . '/tests/sitemap-builder.php',
     'safe_io' => PLATFORM_PATH . '/tests/safe-io.php',
     'code_audit_allowlist' => PLATFORM_PATH . '/tests/code-audit-allowlist.php',
+    'code_audit_gate' => PLATFORM_PATH . '/tests/code-audit-gate.php',
     'batch6_shard' => PLATFORM_PATH . '/tests/batch6-shard.php',
     'batch7_ops' => PLATFORM_PATH . '/tests/batch7-ops.php',
     'batch8_ops' => PLATFORM_PATH . '/tests/batch8-ops.php',

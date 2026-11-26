@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T21:47:15+08:00",
+    "generated_at": "2026-11-26T21:53:52+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2037,9 +2037,9 @@
             "mtime": "2026-11-26T15:51:53+08:00"
         },
         "bin/code-audit.php": {
-            "size": 6329,
-            "sha256": "71d2632079f2ddeff6e91878926c1597f507b72a43afc6b8751aba4794bc7598",
-            "mtime": "2026-11-26T21:00:32+08:00"
+            "size": 6614,
+            "sha256": "7b0cfcfcd2fd8ea09623cdb4622aef2950495b24fa0db7926bddc01e1f25522a",
+            "mtime": "2026-11-26T21:51:53+08:00"
         },
         "bin/com-close-all-tasks.php": {
             "size": 4592,
@@ -2332,9 +2332,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 18271,
-            "sha256": "e3ee5f355a1cf7768d09795ac7f95ee5d0b935d642b11f958ff95651aa7418a1",
-            "mtime": "2026-11-26T21:39:25+08:00"
+            "size": 18342,
+            "sha256": "25c869eb8b8cd314f0e9d7ea4573a9c9a5c2f960dbad63d1e7fe44b454ed19cd",
+            "mtime": "2026-11-26T21:53:52+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -3832,9 +3832,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 8655,
-            "sha256": "8569c8815a102d63551eb379623e40d244798d1f6c7e79ba3af89428afa1291a",
-            "mtime": "2026-11-26T21:47:14+08:00"
+            "size": 8794,
+            "sha256": "68663b8b7dce5949bf46cf5eed8111f4c62ed20fb357c7f03d7c9479e0ee0c98",
+            "mtime": "2026-11-26T21:53:52+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4759,7 +4759,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T21:45:25+08:00"
+            "mtime": "2026-11-26T21:47:41+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6845,6 +6845,11 @@
             "size": 1296,
             "sha256": "de01a92bb04be534b2b500fe5f700d010cb77055a3ebb090b509255049646a7e",
             "mtime": "2026-11-26T21:01:36+08:00"
+        },
+        "tests/code-audit-gate.php": {
+            "size": 963,
+            "sha256": "12c1fcb8f577ff7735ff4b35a6d0696363f43f6519d788b385f190ab898252ee",
+            "mtime": "2026-11-26T21:51:53+08:00"
         },
         "tests/comment-composer.php": {
             "size": 3702,

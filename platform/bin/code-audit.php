@@ -81,6 +81,7 @@ $outDir = $root . '/storage/audit';
 if (!is_dir($outDir)) { @mkdir($outDir, 0775, true); }
 file_put_contents($outDir . '/code-audit-latest.json', json_encode($report, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);
 if (in_array('--json', $argv, true)) { echo json_encode($report, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL; exit(0); }
+$blocking = array_filter($findings, static fn(array $f): bool => in_array($f['severity'], ['critical', 'high'], true));
 echo 'code audit · files=' . $stats['files'] . ' lint_fail=' . $stats['lint_fail'] . ' findings=' . count($findings) . ' accepted=' . $accepted . PHP_EOL;
 foreach (['critical', 'high', 'medium', 'low', 'accepted'] as $sev) {
     $count = count(array_filter($findings, static fn(array $f): bool => $f['severity'] === $sev));
@@ -90,4 +91,8 @@ foreach (array_slice($findings, 0, 20) as $f) {
     echo '[' . $f['severity'] . '] ' . $f['code'] . ' ' . $f['file'] . ':' . $f['line'] . ' · ' . $f['message'] . PHP_EOL;
 }
 echo 'report: ' . $outDir . '/code-audit-latest.json' . PHP_EOL;
+if (in_array('--gate', $argv, true) && $blocking !== []) {
+    fwrite(STDERR, 'GATE FAILED: unresolved critical/high=' . count($blocking) . PHP_EOL);
+    exit(1);
+}
 exit($stats['lint_fail'] === 0 ? 0 : 1);
