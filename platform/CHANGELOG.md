@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.26.0 — 2026-11-26
+
+### Scale Data Architecture & 10,000 Queue
+- GlobalId/分片映射、PartyRole、跨分片计划、容量规划与 /scale 看板。
+- 10,000 条规模化迭代队列与 Wave 0 38 条交付；party-scale 50 PASS。
+- 061/062 additive migrations 已登记，尚未对生产库执行 DDL。
+
 ## 3.25.0 — 2026-11-26
 
 ### Seller Tier Editor & Persistence

@@ -213,6 +213,19 @@ $required = [
     'database/058_schema_audit_registries.sql',
     'database/059_schema_constraint_hardening.sql',
     'database/060_comment_idempotency.sql',
+    'database/061_party_scale.sql',
+    'database/062_material_scale.sql',
+    'app/Domain/GlobalId.php',
+    'app/Data/ScaleShardMap.php',
+    'app/Domain/PartyRole.php',
+    'app/Repository/PdoPartyRepository.php',
+    'app/Domain/MaterialCapacityPlanner.php',
+    'app/Data/CrossShardJoinPlan.php',
+    'bin/build-scale-plan-10000.php',
+    'bin/scale-plan-status.php',
+    'bin/scale-plan-mark.php',
+    'views/pages/scale.php',
+    'tests/party-scale.php',
     'bin/db-capability-seed.php',
     'bin/db-capability-worker.php',
     'bin/db-task-distribute.php',
@@ -552,6 +565,7 @@ $routes = [
     '/orders/SO-20261124-0081', '/seller', '/seller/listings/new',
     '/qc/QC-20261124-018', '/ops/pick/P-1024', '/pda', '/admin/orders',
     '/seller/settlements', '/ui', '/trace', '/login', '/shops', '/shop/hqb-industrial', '/admin/credits',
+    '/scale',
 ];
 Auth::logout();
 Auth::attempt('admin@demo', 'demo123') ? ok('admin 登录（路由烟测）') : bad('admin 登录（路由烟测）');

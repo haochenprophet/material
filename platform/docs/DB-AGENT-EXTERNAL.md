@@ -1,4 +1,4 @@
-﻿# 外部数据库目录盘点与复用建议（DB-AGENT-EXTERNAL）
+# 外部数据库目录盘点与复用建议（DB-AGENT-EXTERNAL）
 
 - 生成时间：2026-11-26
 - 盘点范围：`E:\patent-sys\material\database`（12 份 SQL）+ `E:\patent-sys\database`（206 份 SQL dump）
@@ -246,7 +246,7 @@
 ### 5.4 P0-C 映射注册表（草案，**未执行**）
 
 ```sql
--- 建议：platform/database/056_field_mapping_registry.sql（草案，未执行）
+-- 建议：platform/database/063_field_mapping_registry.sql（草案，未执行；061/062 已被规模主体/物料占用）
 CREATE TABLE IF NOT EXISTS sc_field_mapping (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   source_domain VARCHAR(32) NOT NULL,     -- materiel | hardware_cis | company | price

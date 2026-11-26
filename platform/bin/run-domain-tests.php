@@ -14,6 +14,7 @@ $modules = [
     'inventory-valuation' => '库存计价',
     'invoice-tax-engine' => '发票税务',
     'enterprise-search-indexer' => '搜索索引导出',
+    'party-scale' => '规模底座（分片/角色/容量）',
 ];
 $failed = 0;
 $ran = 0;
