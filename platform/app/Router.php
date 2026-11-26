@@ -793,49 +793,13 @@ final class CuiRouter
 
         if ($path === '/sitemap.xml') {
             header('Content-Type: application/xml; charset=utf-8');
-            $urls = ['/', '/shops', '/bom', '/enterprise', '/merchant', '/suppliers', '/projects', '/supply-chain', '/inventory', '/support', '/tasks', '/comments'];
-            foreach (MaterialCategory::slugs() as $slug) { $urls[] = '/category/' . $slug; }
-            $lastmod = [];
-            if (Database::configured()) {
-                try {
-                    $stmt = Database::pdo()->query("SELECT id, updated_at FROM listing WHERE status='listed' AND deleted_at IS NULL ORDER BY id LIMIT 50000");
-                    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
-                        $url = '/p/p' . (string) (int) $row['id'];
-                        $urls[] = $url;
-                        if (!empty($row['updated_at'])) { $lastmod[$url] = (string) $row['updated_at']; }
-                    }
-                } catch (Throwable) {
-                    // Sitemap remains valid for static/category URLs when DB is unavailable.
-                }
-            }
-            $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . PHP_EOL;
-            foreach (array_values(array_unique($urls)) as $u) {
-                $loc = CuiHtml::e(Cui::absoluteUrl($u));
-                $lm = $lastmod[$u] ?? '';
-                $xml .= '  <url><loc>' . $loc . '</loc>';
-                if ($lm !== '') {
-                    $ts = strtotime($lm);
-                    if ($ts !== false) { $xml .= '<lastmod>' . date('c', $ts) . '</lastmod>'; }
-                }
-                $xml .= '</url>' . PHP_EOL;
-            }
-            $xml .= '</urlset>';
-            echo $xml;
+            echo SitemapBuilder::productSitemap(Database::configured() ? Database::pdo() : null);
             return;
         }
 
         if ($path === '/enterprises/sitemap.xml') {
             header('Content-Type: application/xml; charset=utf-8');
-            $items = [];
-            if (Database::configured()) {
-                try { $items = (new PdoEnterpriseRepository(Database::pdo()))->publicDirectory('', '', '', '', null, 100)['items']; } catch (Throwable) { $items = []; }
-            }
-            $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . PHP_EOL;
-            foreach ($items as $e) {
-                $xml .= '  <url><loc>' . CuiHtml::e(Cui::absoluteUrl('/enterprises/' . (int) $e['id'])) . '</loc></url>' . PHP_EOL;
-            }
-            $xml .= '</urlset>' . PHP_EOL;
-            echo $xml;
+            echo SitemapBuilder::enterpriseSitemap(Database::configured() ? Database::pdo() : null);
             return;
         }
 

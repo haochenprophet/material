@@ -166,6 +166,7 @@ $required = [
     'app/Data/SearchQueryParser.php',
     'app/Data/SearchOptimization2000.php',
     'app/Data/ScaleApiFacade.php',
+    'app/Data/SitemapBuilder.php',
     'app/Repository/PdoSearchRepository.php',
     'bin/search-optimization.php',
     'tests/search-query-parser.php',

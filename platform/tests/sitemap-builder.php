@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+$pass=0;$fail=0;
+function sm_check(string $label,bool $ok):void{global $pass,$fail;if($ok){$pass++;echo '  PASS  '.$label.PHP_EOL;}else{$fail++;echo '  FAIL  '.$label.PHP_EOL;}}
+echo 'SitemapBuilder tests · v'.APP_VERSION.PHP_EOL.PHP_EOL;
+$xml=SitemapBuilder::xml(['/','/category/resistor'],['/'=>'2026-11-20 10:00:00']);
+sm_check('XML 头',str_starts_with($xml,'<?xml version="1.0"'));
+sm_check('urlset 命名空间',str_contains($xml,'http://www.sitemaps.org/schemas/sitemap/0.9'));
+sm_check('静态 URL',str_contains($xml,'<loc>/</loc>'));
+sm_check('lastmod',str_contains($xml,'<lastmod>'));
+sm_check('闭合标签',str_ends_with($xml,'</urlset>'));
+$pdo=new PDO('sqlite::memory:');$pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+$pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY, status TEXT, deleted_at TEXT, updated_at TEXT)');
+$pdo->exec("INSERT INTO listing VALUES (1,'listed',NULL,'2026-11-20 10:00:00'),(2,'paused',NULL,'2026-11-20 10:00:00'),(3,'listed',NULL,'2026-11-21 10:00:00')");
+$product=SitemapBuilder::productSitemap($pdo);
+sm_check('商品 URL 存在',str_contains($product,'<loc>/p/p1</loc>'));
+sm_check('排除 paused',!str_contains($product,'/p/p2</loc>'));
+sm_check('商品 lastmod',str_contains($product,'<lastmod>'));
+$noDb=SitemapBuilder::productSitemap(null);
+sm_check('无数据库仍返回静态 sitemap',str_contains($noDb,'<urlset') && !str_contains($noDb,'/p/p1'));
+echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
