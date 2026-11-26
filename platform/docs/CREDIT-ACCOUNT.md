@@ -1,9 +1,10 @@
 # 信用与账期（M05 信用与账期）
 
-> 队列：Batch #21 · M05 信用与账期（仓储 / 服务 / 4 个 API）；Batch #22 扩展到 10 个 API + 页面
-> API：`/api/v1/credit/accounts`（Batch #21 交付 4 个路由）
+> 队列：Batch #21（仓储 / 服务 / 4 API）· Batch #22（扩展到 10 API + 页面 + 交互）
+> API：`/api/v1/credit`（10 个路由）
+> 页面：`/finance/credit`（需 `settlement.view`）
 > 迁移：`database/080_credit_account.sql`（仅新增，幂等）
-> 测试：`tests/batch21-credit-account.php`
+> 测试：`tests/batch21-credit-account.php`、`tests/batch22-credit-page.php`
 
 ## 1. 目标与边界
 
@@ -42,7 +43,7 @@ append-only：`event_type`（opened/adjusted/frozen/unfrozen/overdue/repaid/clos
 - `idx_sc_trade_credit_account_cursor(id)`、`idx_sc_trade_credit_account_status_created(status, created_at)`、
   `idx_sc_trade_credit_account_buyer(buyer_id, status)`、`idx_sc_trade_credit_account_risk(risk_level, status, id)`。
 
-## 3. API 契约（Batch #21 交付 4 个路由）
+## 3. API 契约（10 个路由）
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
@@ -50,8 +51,12 @@ append-only：`event_type`（opened/adjusted/frozen/unfrozen/overdue/repaid/clos
 | POST | `/api/v1/credit/accounts` | 幂等开户（新建 201 / 重复 200） |
 | GET | `/api/v1/credit/accounts/summary` | 汇总 + KPI（授信/已用/可用/逾期） |
 | GET | `/api/v1/credit/accounts/{account_no}` | 账户详情 + 事件 + 可用动作 |
-
-Batch #22 继续交付：`/events`、`/adjust-limit`、`/freeze`、`/unfreeze`、`/repay` 与 `/api/v1/credit/aging`。
+| GET | `/api/v1/credit/accounts/{account_no}/events` | 事件时间线（游标分页） |
+| POST | `/api/v1/credit/accounts/{account_no}/adjust-limit` | 调整授信额度（不得低于已用） |
+| POST | `/api/v1/credit/accounts/{account_no}/freeze` | 冻结账户 |
+| POST | `/api/v1/credit/accounts/{account_no}/unfreeze` | 解除冻结 |
+| POST | `/api/v1/credit/accounts/{account_no}/repay` | 登记还款（`amount` 必填） |
+| GET | `/api/v1/credit/aging` | 账龄分析（0-30/31-60/61-90/90+ 分桶） |
 
 错误码：`invalid_request(422)`、`procurement_not_found(404)`、`procurement_conflict(409)`、
 `procurement_unavailable(503)`、`route_not_found(404)`、`method_not_allowed(405)`、`AUTH_ERROR(401)`。
@@ -71,7 +76,19 @@ Batch #22 继续交付：`/events`、`/adjust-limit`、`/freeze`、`/unfreeze`�
 - 领域服务不把 SQL 泄漏给页面：只抛出 `ProcurementException` 的 code/message/status；
 - 事件 `dedupe_key` 幂等：重复追加返回既有事件，不产生重复行。
 
-## 5. 安全与数据保留
+## 5. 页面与交互（Batch #22）
+
+- 路由 `/finance/credit`，权限 `settlement.view`（finance / admin）；
+- KPI 五项、5 档状态 Tab（←/→/Home/End）、风险等级筛选与关键词搜索；
+- 账龄分析区块：0-30 / 31-60 / 61-90 / 90+ 分桶账户数与已用额度；
+- 列表 keyset 游标分页，`加载更多` 无脚本退化为链接；
+- 详情区展示额度/账期/风险/信用分/事件时间线；动作表单（冻结/解冻/还款/关闭）与调额表单真实 POST（CSRF）；
+- 390px 表格转卡片、点击区 ≥44px、结果区预留 520px 高度防布局抖动；
+- 键盘：`f` 冻结、`u` 解冻、`r` 还款、`l` 聚焦调额、`Esc` 返回列表；
+- JSON 端点：`/finance/credit/rows.json`、`/summary.json`；
+- 表单端点：`/finance/credit/create`、`/action`、`/adjust-limit`（CSRF + 失败回显，不泄漏 SQL）。
+
+## 6. 安全与数据保留
 
 - 仅新增表与行，不使用 `DELETE/TRUNCATE/DROP/ALTER ... DROP`，不建 `ON DELETE CASCADE`；
 - 账户与事件保留 10 年（金融审计），任何清理需人工确认（见 `docs/DATABASE-DELETE-POLICY.md`）；

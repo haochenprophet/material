@@ -780,6 +780,23 @@ $required = [
     'app/Data/SettlementPageData.php',
     'views/pages/finance-settlements.php',
     'tests/batch21-settlement-page.php',
+    'app/Data/CreditAccountPageData.php',
+    'views/pages/finance-credit.php',
+    'tests/batch22-credit-page.php',
+    'database/081_trade_risk.sql',
+    'app/Repository/PdoTradeRiskRepository.php',
+    'app/Domain/TradeRiskService.php',
+    'app/Data/TradeRiskApi.php',
+    'app/Data/TradeRiskPageData.php',
+    'views/pages/admin-risk-control.php',
+    'docs/RISK-CONTROL.md',
+    'tests/batch22-risk-control.php',
+    'database/082_multi_warehouse_inventory.sql',
+    'app/Repository/PdoMultiWarehouseRepository.php',
+    'app/Domain/MultiWarehouseInventoryService.php',
+    'app/Data/MultiWarehouseApi.php',
+    'docs/MULTI-WAREHOUSE-INVENTORY.md',
+    'tests/batch22-multi-warehouse.php',
 ];
 foreach ($required as $rel) {
     // release 分支（无 tests/seed 资产）跳过测试与演示种子文件；ai-test 分支仍完整检查。
@@ -895,6 +912,14 @@ foreach ([
     'CreditAccountService',
     'CreditAccountApi',
     'SettlementPageData',
+    'CreditAccountPageData',
+    'PdoTradeRiskRepository',
+    'TradeRiskService',
+    'TradeRiskApi',
+    'TradeRiskPageData',
+    'PdoMultiWarehouseRepository',
+    'MultiWarehouseInventoryService',
+    'MultiWarehouseApi',
 ] as $class) {
     class_exists($class) ? ok('class ' . $class) : bad('class ' . $class);
 }
@@ -935,6 +960,8 @@ $routes = [
     '/buyer/payments',
     '/buyer/after-sales',
     '/finance/settlements',
+    '/finance/credit',
+    '/admin/risk-control',
 ];
 Auth::logout();
 Auth::attempt('admin@demo', 'demo123') ? ok('admin 登录（路由烟测）') : bad('admin 登录（路由烟测）');
@@ -980,7 +1007,7 @@ QueryPlanRules::thresholds()['rows_critical'] === 1_000_000
 
 // API 只读路由（CLI 捕获 JSON）
 echo '[5b/7] API' . PHP_EOL;
-$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback', '/api/v1/ops/release-pipeline/status', '/api/v1/ops/release-pipeline/summary', '/api/v1/ops/release-pipeline/stages', '/api/v1/ops/release-pipeline/gates', '/api/v1/ops/release-pipeline/runs', '/api/v1/ops/rollback-drills', '/api/v1/ops/rollback-drills/summary', '/api/v1/procurement/requirements', '/api/v1/procurement/requirements/summary', '/api/v1/procurement/rfqs', '/api/v1/procurement/rfqs/summary', '/api/v1/procurement/comparisons', '/api/v1/procurement/comparisons/summary', '/api/v1/contracts', '/api/v1/contracts/summary', '/api/v1/trade/orders', '/api/v1/trade/orders/summary', '/api/v1/payments/intents', '/api/v1/payments/intents/summary', '/api/v1/settlements/plans', '/api/v1/settlements/plans/summary', '/api/v1/settlements/plans/reconciliation', '/api/v1/after-sales/cases', '/api/v1/after-sales/cases/summary', '/api/v1/credit/accounts', '/api/v1/credit/accounts/summary'];
+$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback', '/api/v1/ops/release-pipeline/status', '/api/v1/ops/release-pipeline/summary', '/api/v1/ops/release-pipeline/stages', '/api/v1/ops/release-pipeline/gates', '/api/v1/ops/release-pipeline/runs', '/api/v1/ops/rollback-drills', '/api/v1/ops/rollback-drills/summary', '/api/v1/procurement/requirements', '/api/v1/procurement/requirements/summary', '/api/v1/procurement/rfqs', '/api/v1/procurement/rfqs/summary', '/api/v1/procurement/comparisons', '/api/v1/procurement/comparisons/summary', '/api/v1/contracts', '/api/v1/contracts/summary', '/api/v1/trade/orders', '/api/v1/trade/orders/summary', '/api/v1/payments/intents', '/api/v1/payments/intents/summary', '/api/v1/settlements/plans', '/api/v1/settlements/plans/summary', '/api/v1/settlements/plans/reconciliation', '/api/v1/after-sales/cases', '/api/v1/after-sales/cases/summary', '/api/v1/credit/accounts', '/api/v1/credit/accounts/summary', '/api/v1/credit/aging', '/api/v1/risk/events', '/api/v1/risk/events/summary', '/api/v1/risk/rules', '/api/v1/inventory/warehouses', '/api/v1/inventory/balances', '/api/v1/inventory/summary'];
 foreach ($apiRoutes as $path) {
     ob_start();
     Api::dispatch('GET', $path);

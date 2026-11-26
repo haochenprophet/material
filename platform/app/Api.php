@@ -459,6 +459,99 @@ final class Api
                 }
                 return;
             }
+            // ---- M05/M06 交易风控 ----
+            if (str_starts_with($path, '/api/v1/risk/')) {
+                $empty = static function () use ($path): array {
+                    if (str_ends_with($path, '/events/summary')) {
+                        $summary = [
+                            'total' => 0,
+                            'by_status' => array_fill_keys(TradeRiskService::STATUSES, 0),
+                            'by_decision' => array_fill_keys(TradeRiskService::DECISIONS, 0),
+                            'by_risk' => array_fill_keys(TradeRiskService::RISK_LEVELS, 0),
+                            'amount_total' => 0.0,
+                            'blocked_amount' => 0.0,
+                            'review_amount' => 0.0,
+                        ];
+                        return ['summary' => $summary, 'kpis' => TradeRiskService::kpis($summary), 'source' => 'demo', 'notice' => '风控表尚未就绪，返回空汇总'];
+                    }
+                    if ($path === '/api/v1/risk/rules') {
+                        return ['items' => TradeRiskService::defaultRules(), 'count' => count(TradeRiskService::defaultRules()), 'source' => 'default', 'notice' => '风控规则表尚未就绪，返回默认规则'];
+                    }
+                    if (preg_match('#/api/v1/risk/events/RK-[A-Z0-9-]{6,36}$#', $path) === 1) {
+                        return ['event' => null, 'rule_hits' => [], 'available_actions' => [], 'notify_preview' => ['dry_run' => true, 'sent' => false, 'notice' => 'dry-run'], 'source' => 'demo', 'notice' => '风控表尚未就绪，返回空详情'];
+                    }
+                    if (str_ends_with($path, '/events')) {
+                        $summary = [
+                            'total' => 0,
+                            'by_status' => array_fill_keys(TradeRiskService::STATUSES, 0),
+                            'by_decision' => array_fill_keys(TradeRiskService::DECISIONS, 0),
+                            'by_risk' => array_fill_keys(TradeRiskService::RISK_LEVELS, 0),
+                            'amount_total' => 0.0,
+                            'blocked_amount' => 0.0,
+                            'review_amount' => 0.0,
+                        ];
+                        return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => $summary, 'kpis' => TradeRiskService::kpis($summary), 'source' => 'demo', 'notice' => '风控表尚未就绪，返回空数据'];
+                    }
+                    return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'source' => 'demo', 'notice' => '风控表尚未就绪，返回空数据'];
+                };
+                try {
+                    $pdo = Database::configured() ? Database::pdo() : null;
+                    $api = new TradeRiskApi(new TradeRiskService($pdo instanceof PDO ? new PdoTradeRiskRepository($pdo) : null));
+                    $body = $method === 'POST' ? self::body() : [];
+                    [$status, $payload] = $api->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        self::ok($empty());
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'RISK_ERROR'),
+                            (string) ($payload['error']['message'] ?? '风控服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok($empty());
+                        return;
+                    }
+                    self::fail('RISK_ERROR', '风控服务异常', 503);
+                }
+                return;
+            }
+            // ---- M06 多仓库存 ----
+            if (str_starts_with($path, '/api/v1/inventory/')) {
+                $empty = static function () use ($path): array {
+                    if (str_ends_with($path, '/balances')) {
+                        return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'limit' => 20, 'cursor_applied' => false, 'summary' => ['warehouses' => 0, 'skus' => 0, 'on_hand_total' => 0.0, 'reserved_total' => 0.0, 'available_total' => 0.0, 'by_warehouse' => []], 'kpis' => [], 'source' => 'demo', 'notice' => '库存表尚未就绪，返回空数据'];
+                    }
+                    return ['summary' => ['warehouses' => 0, 'skus' => 0, 'on_hand_total' => 0.0, 'reserved_total' => 0.0, 'available_total' => 0.0, 'by_warehouse' => []], 'items' => [], 'kpis' => [], 'source' => 'demo', 'notice' => '库存表尚未就绪，返回空数据'];
+                };
+                try {
+                    $pdo = Database::configured() ? Database::pdo() : null;
+                    $api = new MultiWarehouseApi(new MultiWarehouseInventoryService($pdo instanceof PDO ? new PdoMultiWarehouseRepository($pdo) : null));
+                    $body = $method === 'POST' ? self::body() : [];
+                    [$status, $payload] = $api->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        self::ok($empty());
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'INVENTORY_ERROR'),
+                            (string) ($payload['error']['message'] ?? '库存服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok($empty());
+                        return;
+                    }
+                    self::fail('INVENTORY_ERROR', '库存服务异常', 503);
+                }
+                return;
+            }
             if ($method === 'GET' && $path === '/api/v1/search/suggest') {
                 $rawPrefix = trim((string) ($_GET['q'] ?? ''));
                 if (mb_strlen($rawPrefix) > SearchSuggestionPageData::MAX_PREFIX_LENGTH) {

@@ -558,6 +558,9 @@ final class CreditAccountService
                 $out[$action] = $meta;
             }
         }
+        if (in_array($status, ['active', 'overdue'], true) && (float) ($row['used_amount'] ?? 0) > 0.0001 && !isset($out['repay'])) {
+            $out['repay'] = self::ACTIONS['repay'];
+        }
         return $out;
     }
 

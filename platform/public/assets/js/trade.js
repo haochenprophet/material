@@ -780,6 +780,266 @@
   }
 
 
+  function initCredit() {
+    var root = document.querySelector('[data-credit]');
+    if (!root) return;
+    var live = document.querySelector('[data-credit-live]');
+    var tbody = root.querySelector('[data-credit-body]');
+    var table = root.querySelector('[data-credit-table]');
+    var more = root.querySelector('[data-credit-more]');
+    var moreFallback = root.querySelector('[data-credit-more-fallback]');
+    var refreshBtn = root.querySelector('[data-credit-refresh]');
+    var rowsEndpoint = root.getAttribute('data-credit-rows-endpoint') || '/finance/credit/rows.json';
+    var summaryEndpoint = root.getAttribute('data-credit-summary-endpoint') || '/finance/credit/summary.json';
+    var results = root.querySelector('[data-credit-results]');
+    var skeleton = root.querySelector('[data-credit-skeleton]');
+
+    function announce(message) {
+      if (live) live.textContent = message;
+    }
+
+    function setBusy(on) {
+      if (skeleton) skeleton.hidden = !on;
+      if (results) results.setAttribute('aria-busy', on ? 'true' : 'false');
+    }
+
+    function appendRows(items) {
+      if (!tbody) return;
+      items.forEach(function (item) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-credit-row', '');
+        tr.setAttribute('tabindex', '-1');
+        tr.appendChild(codeCell('账户编号', item.account_no || ''));
+        tr.appendChild(cell('买家/企业', (item.buyer_name || '') + ' / ' + (item.org_name || '')));
+        tr.appendChild(cell('授信额度', item.limit_display || '¥0.00'));
+        tr.appendChild(cell('已用额度', item.used_display || '¥0.00'));
+        tr.appendChild(cell('可用额度', item.available_display || '¥0.00'));
+        tr.appendChild(cell('账期', String(item.due_days || 0) + ' 天'));
+        tr.appendChild(cell('状态', item.status_label || ''));
+        tr.appendChild(cell('风险', item.risk_label || ''));
+        tr.appendChild(cell('信用分', String(item.score || 0)));
+        tr.appendChild(cell('创建时间', item.created_at || ''));
+        tr.appendChild(linkCell('操作', item.detail_url || '#', '查看'));
+        tbody.appendChild(tr);
+      });
+      if (table) table.hidden = false;
+    }
+
+    if (more) {
+      more.addEventListener('click', function () {
+        var nextUrl = more.getAttribute('data-next-url') || '';
+        var cursor = cursorOf(nextUrl);
+        more.disabled = true;
+        setBusy(true);
+        announce('正在加载更多信用账户');
+        fetch(rowsEndpoint + (cursor ? '?cursor=' + encodeURIComponent(cursor) : '?limit=20'), {
+          headers: { Accept: 'application/json' },
+          credentials: 'same-origin'
+        })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '加载失败');
+            var data = payload.data || {};
+            appendRows(data.items || []);
+            var next = data.next_cursor || '';
+            setBusy(false);
+            more.disabled = false;
+            if (next) {
+              var base = nextUrl.split('?')[0] || '/finance/credit';
+              more.setAttribute('data-next-url', base + '?cursor=' + encodeURIComponent(next));
+              announce('已加载 ' + (data.items || []).length + ' 个信用账户，仍有更多');
+            } else {
+              more.hidden = true;
+              announce('已加载全部信用账户');
+            }
+          })
+          .catch(function (error) {
+            setBusy(false);
+            more.disabled = false;
+            if (moreFallback) moreFallback.hidden = false;
+            announce('加载更多失败：' + error.message + '（可点击无脚本链接重试）');
+          });
+      });
+    }
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function () {
+        refreshBtn.disabled = true;
+        announce('正在刷新信用汇总');
+        fetch(summaryEndpoint, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '刷新失败');
+            var data = payload.data || {};
+            (data.kpis || []).forEach(function (kpi) {
+              var el = root.parentNode ? root.parentNode.querySelector('[data-kpi="' + kpi.key + '"] b') : null;
+              if (el) el.textContent = kpi.value;
+            });
+            refreshBtn.disabled = false;
+            announce('信用汇总已刷新');
+          })
+          .catch(function (error) {
+            refreshBtn.disabled = false;
+            announce('刷新信用汇总失败：' + error.message);
+          });
+      });
+    }
+
+    initStatusTabs('[data-credit-status-tab]', '/finance/credit');
+    initCreateShortcut('[data-credit-create-form]');
+    initAsyncForms('[data-credit-create-form], [data-credit-actions] form, [data-credit-adjust-form]', '[data-credit-form-error]', live);
+
+    document.addEventListener('keydown', function (e) {
+      if (!root.isConnected || isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+      var map = { f: 'freeze', u: 'unfreeze', r: 'repay' };
+      var action = map[e.key];
+      if (action) {
+        var form = document.querySelector('[data-credit-form="' + action + '"]');
+        if (form) {
+          e.preventDefault();
+          form.requestSubmit ? form.requestSubmit() : form.submit();
+        }
+      } else if (e.key === 'l') {
+        var adjust = document.querySelector('[data-credit-adjust-form]');
+        if (adjust) {
+          e.preventDefault();
+          var input = adjust.querySelector('input[name="credit_limit"]');
+          if (input) input.focus();
+        }
+      } else if (e.key === 'Escape' && document.querySelector('[data-credit-detail]')) {
+        e.preventDefault();
+        window.location.href = '/finance/credit';
+      }
+    });
+  }
+
+  function initTradeRisk() {
+    var root = document.querySelector('[data-risk]');
+    if (!root) return;
+    var live = document.querySelector('[data-risk-live]');
+    var tbody = root.querySelector('[data-risk-body]');
+    var table = root.querySelector('[data-risk-table]');
+    var more = root.querySelector('[data-risk-more]');
+    var moreFallback = root.querySelector('[data-risk-more-fallback]');
+    var refreshBtn = root.querySelector('[data-risk-refresh]');
+    var rowsEndpoint = root.getAttribute('data-risk-rows-endpoint') || '/admin/risk-control/rows.json';
+    var summaryEndpoint = root.getAttribute('data-risk-summary-endpoint') || '/admin/risk-control/summary.json';
+    var results = root.querySelector('[data-risk-results]');
+    var skeleton = root.querySelector('[data-risk-skeleton]');
+
+    function announce(message) {
+      if (live) live.textContent = message;
+    }
+
+    function setBusy(on) {
+      if (skeleton) skeleton.hidden = !on;
+      if (results) results.setAttribute('aria-busy', on ? 'true' : 'false');
+    }
+
+    function appendRows(items) {
+      if (!tbody) return;
+      items.forEach(function (item) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-risk-row', '');
+        tr.setAttribute('tabindex', '-1');
+        tr.appendChild(codeCell('事件编号', item.event_no || ''));
+        tr.appendChild(cell('订单', item.order_no || '—'));
+        tr.appendChild(cell('买家', item.buyer_name || ''));
+        tr.appendChild(cell('渠道', item.channel_label || ''));
+        tr.appendChild(cell('金额', item.amount_display || '¥0.00'));
+        tr.appendChild(cell('风险分', String(item.score || 0)));
+        tr.appendChild(cell('风险', item.risk_label || ''));
+        tr.appendChild(cell('决策', item.decision_label || ''));
+        tr.appendChild(cell('状态', item.status_label || ''));
+        tr.appendChild(cell('命中规则', item.rule_hits || '—'));
+        tr.appendChild(cell('创建时间', item.created_at || ''));
+        tr.appendChild(linkCell('操作', item.detail_url || '#', '查看'));
+        tbody.appendChild(tr);
+      });
+      if (table) table.hidden = false;
+    }
+
+    if (more) {
+      more.addEventListener('click', function () {
+        var nextUrl = more.getAttribute('data-next-url') || '';
+        var cursor = cursorOf(nextUrl);
+        more.disabled = true;
+        setBusy(true);
+        announce('正在加载更多风控事件');
+        fetch(rowsEndpoint + (cursor ? '?cursor=' + encodeURIComponent(cursor) : '?limit=20'), {
+          headers: { Accept: 'application/json' },
+          credentials: 'same-origin'
+        })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '加载失败');
+            var data = payload.data || {};
+            appendRows(data.items || []);
+            var next = data.next_cursor || '';
+            setBusy(false);
+            more.disabled = false;
+            if (next) {
+              var base = nextUrl.split('?')[0] || '/admin/risk-control';
+              more.setAttribute('data-next-url', base + '?cursor=' + encodeURIComponent(next));
+              announce('已加载 ' + (data.items || []).length + ' 条风控事件，仍有更多');
+            } else {
+              more.hidden = true;
+              announce('已加载全部风控事件');
+            }
+          })
+          .catch(function (error) {
+            setBusy(false);
+            more.disabled = false;
+            if (moreFallback) moreFallback.hidden = false;
+            announce('加载更多失败：' + error.message + '（可点击无脚本链接重试）');
+          });
+      });
+    }
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function () {
+        refreshBtn.disabled = true;
+        announce('正在刷新风控汇总');
+        fetch(summaryEndpoint, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '刷新失败');
+            var data = payload.data || {};
+            (data.kpis || []).forEach(function (kpi) {
+              var el = root.parentNode ? root.parentNode.querySelector('[data-kpi="' + kpi.key + '"] b') : null;
+              if (el) el.textContent = kpi.value;
+            });
+            refreshBtn.disabled = false;
+            announce('风控汇总已刷新（黑名单通知 dry-run）');
+          })
+          .catch(function (error) {
+            refreshBtn.disabled = false;
+            announce('刷新风控汇总失败：' + error.message);
+          });
+      });
+    }
+
+    initStatusTabs('[data-risk-status-tab]', '/admin/risk-control');
+    initAsyncForms('[data-risk-evaluate-form], [data-risk-actions] form, [data-risk-rule-form]', '[data-risk-form-error]', live);
+
+    document.addEventListener('keydown', function (e) {
+      if (!root.isConnected || isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+      var map = { v: 'review', a: 'release', b: 'block' };
+      var action = map[e.key];
+      if (action) {
+        var form = document.querySelector('[data-risk-form="' + action + '"]');
+        if (form) {
+          e.preventDefault();
+          form.requestSubmit ? form.requestSubmit() : form.submit();
+        }
+      } else if (e.key === 'Escape' && document.querySelector('[data-risk-detail]')) {
+        e.preventDefault();
+        window.location.href = '/admin/risk-control';
+      }
+    });
+  }
+
+
   ready(function () {
     initBuyerComparisons();
     initContracts();
@@ -787,5 +1047,7 @@
     initPayments();
     initAfterSales();
     initSettlements();
+    initCredit();
+    initTradeRisk();
   });
 })();

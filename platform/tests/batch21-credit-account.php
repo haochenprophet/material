@@ -106,7 +106,7 @@ $opened = $service->open([
 ca_check('开户成功 + 正常态', $opened['created'] === true && $opened['account']['status'] === 'active');
 ca_check('可用额度 = 授信 − 已用', abs($opened['account']['available_amount'] - 132000.0) < 0.01 && $opened['account']['available_display'] === '¥132,000.00');
 ca_check('开户写 opened 事件', $opened['event']['created'] === true);
-ca_check('可用动作 freeze/mark_overdue/close', array_keys($opened['available_actions']) === ['freeze', 'mark_overdue', 'close']);
+ca_check('可用动作 repay/freeze/mark_overdue/close', array_keys($opened['available_actions']) === ['freeze', 'mark_overdue', 'close', 'repay']);
 $dup = $service->open(['account_no' => 'CR-20261126-0001', 'credit_limit' => 1]);
 ca_check('account_no 幂等', $dup['created'] === false && $dup['account']['account_no'] === 'CR-20261126-0001');
 $dup2 = $service->open(['credit_limit' => 2, 'dedupe_key' => 'buyer7-credit-open']);
@@ -207,8 +207,8 @@ ca_check('API 汇总', $status === 200 && $payload['data']['summary']['total'] =
 ca_check('API 未知账户 404', $status === 404 && $payload['error']['code'] === 'procurement_not_found');
 [$status, $payload] = $caApi->handle('DELETE', '/api/v1/credit/accounts');
 ca_check('API 方法不允许 405', $status === 405);
-ca_check('API 路由表 4 条', count(CreditAccountApi::routes()) === 4);
-ca_check('API 规则 6 条', count(CreditAccountApi::rules()) === 6);
+ca_check('API 路由表 10 条（Batch22 扩展）', count(CreditAccountApi::routes()) === 10);
+ca_check('API 规则 8 条（Batch22 扩展）', count(CreditAccountApi::rules()) === 8);
 
 // Api 集成
 [$code, $raw] = ca_api('GET', '/api/v1/credit/accounts', ['limit' => 2]);
@@ -231,7 +231,7 @@ ca_check('限流窗口生效（limit=1 第二次拒绝）', $limiter->hit(9, 1) 
 // ---------------------------------------------------------------- 文档 / DDL / OpenAPI
 $openapi = json_decode((string) file_get_contents(PLATFORM_PATH . '/api/openapi.json'), true);
 $paths = array_keys((array) ($openapi['paths'] ?? []));
-ca_check('OpenAPI 声明信用 4 路由', count(array_filter($paths, static fn (string $p): bool => str_starts_with($p, '/api/v1/credit/accounts'))) === 3);
+ca_check('OpenAPI 声明信用 9 路径（Batch22 扩展）', count(array_filter($paths, static fn (string $p): bool => str_starts_with($p, '/api/v1/credit/'))) === 9);
 $doc = PLATFORM_PATH . '/docs/CREDIT-ACCOUNT.md';
 $docText = is_file($doc) ? (string) file_get_contents($doc) : '';
 ca_check('契约文档含额度公式与错误码', str_contains($docText, 'available = credit_limit − used_amount') && str_contains($docText, 'procurement_conflict'));

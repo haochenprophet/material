@@ -1285,6 +1285,273 @@
                 }
             }
         },
+        "/api/v1/credit/accounts/{account_no}/adjust-limit": {
+            "post": {
+                "operationId": "creditAccountAdjustlimit",
+                "description": "调整授信额度：credit_limit 必填，且不得低于已用额度",
+                "parameters": [
+                    {
+                        "name": "account_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^CR-[A-Z0-9-]{6,36}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "actor": {
+                                        "type": "string"
+                                    },
+                                    "amount": {
+                                        "type": "number"
+                                    },
+                                    "credit_limit": {
+                                        "type": "number"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "account + event"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "409": {
+                        "description": "procurement_conflict"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    }
+                }
+            }
+        },
+        "/api/v1/credit/accounts/{account_no}/events": {
+            "get": {
+                "operationId": "creditAccountEvents",
+                "description": "信用事件时间线（keyset 游标）",
+                "parameters": [
+                    {
+                        "name": "account_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^CR-[A-Z0-9-]{6,36}$"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "items + next_cursor"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    }
+                }
+            }
+        },
+        "/api/v1/credit/accounts/{account_no}/freeze": {
+            "post": {
+                "operationId": "creditAccountFreeze",
+                "description": "冻结账户：active/overdue → frozen",
+                "parameters": [
+                    {
+                        "name": "account_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^CR-[A-Z0-9-]{6,36}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "actor": {
+                                        "type": "string"
+                                    },
+                                    "amount": {
+                                        "type": "number"
+                                    },
+                                    "credit_limit": {
+                                        "type": "number"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "account + event"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "409": {
+                        "description": "procurement_conflict"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    }
+                }
+            }
+        },
+        "/api/v1/credit/accounts/{account_no}/repay": {
+            "post": {
+                "operationId": "creditAccountRepay",
+                "description": "登记还款：amount 必填；减少已用额度，逾期还清自动恢复",
+                "parameters": [
+                    {
+                        "name": "account_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^CR-[A-Z0-9-]{6,36}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "actor": {
+                                        "type": "string"
+                                    },
+                                    "amount": {
+                                        "type": "number"
+                                    },
+                                    "credit_limit": {
+                                        "type": "number"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "account + event"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "409": {
+                        "description": "procurement_conflict"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    }
+                }
+            }
+        },
+        "/api/v1/credit/accounts/{account_no}/unfreeze": {
+            "post": {
+                "operationId": "creditAccountUnfreeze",
+                "description": "解除冻结：frozen → active",
+                "parameters": [
+                    {
+                        "name": "account_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^CR-[A-Z0-9-]{6,36}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "actor": {
+                                        "type": "string"
+                                    },
+                                    "amount": {
+                                        "type": "number"
+                                    },
+                                    "credit_limit": {
+                                        "type": "number"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "account + event"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "409": {
+                        "description": "procurement_conflict"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    }
+                }
+            }
+        },
+        "/api/v1/credit/aging": {
+            "get": {
+                "operationId": "creditAging",
+                "description": "账龄分析：按 0-30/31-60/61-90/90+ 分桶统计账户数与已用额度",
+                "responses": {
+                    "200": {
+                        "description": "buckets + total_accounts + used_total"
+                    },
+                    "503": {
+                        "description": "procurement_unavailable"
+                    }
+                }
+            }
+        },
         "/api/v1/directory/enterprises": {
             "get": {
                 "operationId": "listDirectoryEnterprises",
@@ -1796,6 +2063,145 @@
                 "responses": {
                     "200": {
                         "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/v1/inventory/allocate": {
+            "post": {
+                "operationId": "allocateInventory",
+                "description": "跨仓分配（预留）：指定仓库优先 → 可用量降序；库存不足 409 且自动释放已预留部分",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "sku",
+                                    "qty"
+                                ],
+                                "properties": {
+                                    "sku": {
+                                        "type": "string"
+                                    },
+                                    "qty": {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0
+                                    },
+                                    "preferred_warehouses": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "actor": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "lines + allocated_qty + txn"
+                    },
+                    "409": {
+                        "description": "procurement_conflict"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    },
+                    "401": {
+                        "description": "缺少或无效 Bearer Token"
+                    }
+                }
+            }
+        },
+        "/api/v1/inventory/balances": {
+            "get": {
+                "operationId": "listInventoryBalances",
+                "description": "多仓余额列表（keyset 游标 + warehouse_code/sku/keyword 过滤）",
+                "parameters": [
+                    {
+                        "name": "warehouse_code",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^WH-[A-Z0-9-]{2,36}$"
+                        }
+                    },
+                    {
+                        "name": "sku",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 60
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "items + next_cursor + summary + kpis"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    },
+                    "401": {
+                        "description": "缺少或无效 Bearer Token"
+                    }
+                }
+            }
+        },
+        "/api/v1/inventory/summary": {
+            "get": {
+                "operationId": "inventorySummary",
+                "description": "多仓汇总：仓库数/SKU 数/在库/预留/可用合计与按仓分布",
+                "responses": {
+                    "200": {
+                        "description": "summary + kpis"
+                    },
+                    "503": {
+                        "description": "procurement_unavailable"
+                    }
+                }
+            }
+        },
+        "/api/v1/inventory/warehouses": {
+            "get": {
+                "operationId": "listWarehouses",
+                "description": "仓库列表（有余额的仓）",
+                "responses": {
+                    "200": {
+                        "description": "items + count"
+                    },
+                    "503": {
+                        "description": "procurement_unavailable"
                     }
                 }
             }
@@ -4229,6 +4635,431 @@
                 "responses": {
                     "200": {
                         "description": "quote"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/evaluate": {
+            "post": {
+                "operationId": "evaluateRisk",
+                "description": "幂等风控评估：风险分 = 基础分 10 + 命中规则权重（封顶 100），返回决策与命中规则",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "amount"
+                                ],
+                                "properties": {
+                                    "event_no": {
+                                        "type": "string"
+                                    },
+                                    "order_no": {
+                                        "type": "string"
+                                    },
+                                    "buyer_id": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "buyer_name": {
+                                        "type": "string"
+                                    },
+                                    "channel": {
+                                        "type": "string",
+                                        "enum": [
+                                            "web",
+                                            "app",
+                                            "api",
+                                            "offline"
+                                        ]
+                                    },
+                                    "amount": {
+                                        "type": "number"
+                                    },
+                                    "dedupe_key": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created=true"
+                    },
+                    "200": {
+                        "description": "created=false（幂等）"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    },
+                    "401": {
+                        "description": "缺少或无效 Bearer Token"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/events": {
+            "get": {
+                "operationId": "listRiskEvents",
+                "description": "风控事件列表（keyset 游标 + status/decision/risk_level/keyword 过滤）",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "open",
+                                "reviewing",
+                                "released",
+                                "blocked",
+                                "closed"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "decision",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "allow",
+                                "review",
+                                "block"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "risk_level",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "low",
+                                "medium",
+                                "high"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 60
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "items + next_cursor + summary + kpis"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    },
+                    "401": {
+                        "description": "缺少或无效 Bearer Token"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/events/summary": {
+            "get": {
+                "operationId": "riskSummary",
+                "description": "风控汇总：事件数/待复核/拦截数/拦截金额/复核金额",
+                "responses": {
+                    "200": {
+                        "description": "summary + kpis"
+                    },
+                    "503": {
+                        "description": "procurement_unavailable"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/events/{event_no}": {
+            "get": {
+                "operationId": "getRiskEvent",
+                "description": "风控事件详情 + 命中规则 + dry-run 黑名单预览",
+                "parameters": [
+                    {
+                        "name": "event_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^RK-[A-Z0-9-]{6,36}$"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "event + rule_hits + available_actions + notify_preview"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/events/{event_no}/block": {
+            "post": {
+                "operationId": "riskEventBlock",
+                "description": "拦截：open/reviewing → blocked，黑名单通知 dry-run",
+                "parameters": [
+                    {
+                        "name": "event_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^RK-[A-Z0-9-]{6,36}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "actor": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "to_status + event + notify_preview"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "409": {
+                        "description": "procurement_conflict"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/events/{event_no}/close": {
+            "post": {
+                "operationId": "riskEventClose",
+                "description": "关闭事件：released/blocked → closed",
+                "parameters": [
+                    {
+                        "name": "event_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^RK-[A-Z0-9-]{6,36}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "actor": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "to_status + event + notify_preview"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "409": {
+                        "description": "procurement_conflict"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/events/{event_no}/release": {
+            "post": {
+                "operationId": "riskEventRelease",
+                "description": "放行：open/reviewing → released",
+                "parameters": [
+                    {
+                        "name": "event_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^RK-[A-Z0-9-]{6,36}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "actor": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "to_status + event + notify_preview"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "409": {
+                        "description": "procurement_conflict"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/events/{event_no}/review": {
+            "post": {
+                "operationId": "riskEventReview",
+                "description": "进入复核：open → reviewing",
+                "parameters": [
+                    {
+                        "name": "event_no",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^RK-[A-Z0-9-]{6,36}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "actor": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "to_status + event + notify_preview"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "409": {
+                        "description": "procurement_conflict"
+                    },
+                    "422": {
+                        "description": "invalid_request"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/rules": {
+            "get": {
+                "operationId": "listRiskRules",
+                "description": "风控规则列表（含启停状态；空表回退默认规则）",
+                "responses": {
+                    "200": {
+                        "description": "items + source"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/rules/{rule_key}/toggle": {
+            "post": {
+                "operationId": "toggleRiskRule",
+                "description": "启用/停用规则（只改状态，不删除规则）",
+                "parameters": [
+                    {
+                        "name": "rule_key",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9._-]{2,40}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "enabled": {
+                                        "type": "boolean"
+                                    },
+                                    "actor": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "rule + changed"
+                    },
+                    "404": {
+                        "description": "procurement_not_found"
+                    },
+                    "422": {
+                        "description": "invalid_request"
                     }
                 }
             }

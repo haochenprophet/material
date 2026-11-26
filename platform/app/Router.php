@@ -52,6 +52,8 @@ final class CuiRouter
             '/buyer/payments' => ['view' => 'buyer-payments', 'permission' => 'quote.create', 'layout' => ['title' => '支付', 'active' => 'buyer']],
             '/buyer/after-sales' => ['view' => 'buyer-after-sales', 'permission' => 'quote.create', 'layout' => ['title' => '售后', 'active' => 'buyer']],
             '/finance/settlements' => ['view' => 'finance-settlements', 'permission' => 'settlement.view', 'layout' => ['title' => '结算分账', 'active' => 'account']],
+            '/finance/credit' => ['view' => 'finance-credit', 'permission' => 'settlement.view', 'layout' => ['title' => '信用与账期', 'active' => 'account']],
+            '/admin/risk-control' => ['view' => 'admin-risk-control', 'permission' => 'admin.view', 'layout' => ['title' => '交易风控', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
@@ -255,6 +257,18 @@ final class CuiRouter
             }
             if ($method === 'POST') {
                 self::serviceDeskAction($path);
+                return;
+            }
+        }
+
+        // ---- M05 信用与账期 / 交易风控 页面 JSON 与表单动作 ----
+        if (str_starts_with($path, '/finance/credit') || str_starts_with($path, '/admin/risk-control')) {
+            if (str_ends_with($path, '.json') && $method === 'GET') {
+                self::financeRiskJson($path);
+                return;
+            }
+            if ($method === 'POST') {
+                self::financeRiskAction($path);
                 return;
             }
         }
@@ -2033,6 +2047,14 @@ final class CuiRouter
                 $data['model'] = self::settlementModel();
                 $route['layout']['description'] = '结算分账：结算计划 → 提交复核 → 复核通过 → 放款/取消，金额公式与事件全程留痕。';
             }
+            if (($route['view'] ?? '') === 'finance-credit') {
+                $data['model'] = self::creditModel();
+                $route['layout']['description'] = '信用与账期：开户 → 授信额度 → 账期 → 逾期/冻结 → 还款 → 关闭，额度与账龄全程留痕。';
+            }
+            if (($route['view'] ?? '') === 'admin-risk-control') {
+                $data['model'] = self::riskModel();
+                $route['layout']['description'] = '交易风控：评估 → 复核 → 放行/拦截 → 关闭，风险分与命中规则全程留痕，黑名单通知 dry-run。';
+            }
             CuiPage::render((string) $route['view'], $data, (array) ($route['layout'] ?? []));
             return;
         }
@@ -3376,6 +3398,349 @@ final class CuiRouter
             'cursor_applied' => false,
             'summary' => $summary,
             'kpis' => SettlementPlanService::kpis($summary),
+            'source' => 'empty',
+            'generated_at' => date('c'),
+        ];
+    }
+
+    /**
+     * 信用与账期页面模型（M05 信用与账期）：列表 + 详情 + 账龄；异常一律四态之一。
+     *
+     * @return array<string,mixed>
+     */
+    private static function creditModel(): array
+    {
+        $query = self::cleanQuery();
+        if (($query['status'] ?? '') === 'all') {
+            unset($query['status']);
+        }
+        $accountNo = strtoupper(trim((string) ($query['account_no'] ?? '')));
+        if (!Database::configured()) {
+            $dashboard = CreditAccountPageData::demoDashboard();
+            $detail = null;
+            if ($accountNo !== '') {
+                foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                    if (is_array($item) && (string) ($item['account_no'] ?? '') === $accountNo) {
+                        $detail = ['account' => $item, 'events' => [], 'event_count' => 0, 'available_actions' => CreditAccountService::availableActions($item), 'source' => 'demo'];
+                        break;
+                    }
+                }
+            }
+            $demoService = new CreditAccountService();
+            return CreditAccountPageData::build($dashboard, $query, [
+                'source' => 'demo',
+                'detail' => $detail,
+                'aging' => $demoService->aging(),
+            ]);
+        }
+        try {
+            $service = new CreditAccountService(new PdoCreditAccountRepository(Database::pdo()));
+            $limit = max(1, min(100, (int) ($query['limit'] ?? CreditAccountPageData::PAGE_SIZE)));
+            $cursor = trim((string) ($query['cursor'] ?? ''));
+            $dashboard = $service->list($query, $cursor === '' ? null : $cursor, $limit);
+            $detail = null;
+            if ($accountNo !== '') {
+                $result = $service->safeDetail($accountNo);
+                if ($result['ok']) {
+                    $detail = (array) $result['data'];
+                }
+            }
+            $aging = null;
+            $agingResult = $service->safeAging();
+            if ($agingResult['ok']) {
+                $aging = (array) $agingResult['data'];
+            }
+            return CreditAccountPageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+                'aging' => $aging,
+            ]);
+        } catch (ProcurementException $e) {
+            return CreditAccountPageData::build(CreditAccountPageData::emptyDashboard(), $query, [
+                'state' => CreditAccountPageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return CreditAccountPageData::build(CreditAccountPageData::emptyDashboard(), $query, [
+                'state' => CreditAccountPageData::STATE_ERROR,
+                'error' => '信用服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * 交易风控页面模型（M05/M06 交易风控）：列表 + 详情 + 规则；异常一律四态之一。
+     *
+     * @return array<string,mixed>
+     */
+    private static function riskModel(): array
+    {
+        $query = self::cleanQuery();
+        if (($query['status'] ?? '') === 'all') {
+            unset($query['status']);
+        }
+        $eventNo = strtoupper(trim((string) ($query['event_no'] ?? '')));
+        if (!Database::configured()) {
+            $dashboard = TradeRiskPageData::demoDashboard();
+            $detail = null;
+            if ($eventNo !== '') {
+                foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                    if (is_array($item) && (string) ($item['event_no'] ?? '') === $eventNo) {
+                        $detail = ['event' => $item, 'rule_hits' => array_values(array_filter(explode(',', (string) ($item['rule_hits'] ?? '')))), 'available_actions' => TradeRiskService::availableActions($item), 'source' => 'demo'];
+                        break;
+                    }
+                }
+            }
+            $demoService = new TradeRiskService();
+            return TradeRiskPageData::build($dashboard, $query, [
+                'source' => 'demo',
+                'detail' => $detail,
+                'rules' => $demoService->ruleList(),
+            ]);
+        }
+        try {
+            $service = new TradeRiskService(new PdoTradeRiskRepository(Database::pdo()));
+            $limit = max(1, min(100, (int) ($query['limit'] ?? TradeRiskPageData::PAGE_SIZE)));
+            $cursor = trim((string) ($query['cursor'] ?? ''));
+            $dashboard = $service->list($query, $cursor === '' ? null : $cursor, $limit);
+            $detail = null;
+            if ($eventNo !== '') {
+                $result = $service->safeDetail($eventNo);
+                if ($result['ok']) {
+                    $detail = (array) $result['data'];
+                }
+            }
+            $rules = null;
+            $rulesResult = $service->safeRules();
+            if ($rulesResult['ok']) {
+                $rules = (array) $rulesResult['data'];
+            }
+            return TradeRiskPageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+                'rules' => $rules,
+            ]);
+        } catch (ProcurementException $e) {
+            return TradeRiskPageData::build(TradeRiskPageData::emptyDashboard(), $query, [
+                'state' => TradeRiskPageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return TradeRiskPageData::build(TradeRiskPageData::emptyDashboard(), $query, [
+                'state' => TradeRiskPageData::STATE_ERROR,
+                'error' => '风控服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * 信用 / 风控页面 JSON 端点：GET /finance/credit/(rows|summary).json、
+     * GET /admin/risk-control/(rows|summary|rules).json。
+     * 表未就绪或仓储异常时返回 200 空数据（页面降级而不是 503）。
+     */
+    private static function financeRiskJson(string $path): void
+    {
+        $isCredit = str_starts_with($path, '/finance/credit');
+        if (!Auth::can($isCredit ? 'settlement.view' : 'admin.view')) {
+            Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            return;
+        }
+        if (!Database::configured()) {
+            if ($isCredit) {
+                $service = new CreditAccountService();
+                $data = str_ends_with($path, 'summary.json') ? $service->summary() : CreditAccountPageData::demoDashboard();
+            } else {
+                $service = new TradeRiskService();
+                $data = str_ends_with($path, 'summary.json') ? $service->summary() : (str_ends_with($path, 'rules.json') ? $service->ruleList() : TradeRiskPageData::demoDashboard());
+            }
+            Cui::json(['ok' => true, 'data' => $data + ['source' => 'demo']]);
+            return;
+        }
+        try {
+            $pdo = Database::pdo();
+            if ($isCredit) {
+                $service = new CreditAccountService(new PdoCreditAccountRepository($pdo));
+                if (str_ends_with($path, 'summary.json')) {
+                    $result = $service->safeSummary();
+                } elseif (str_ends_with($path, 'aging.json')) {
+                    $result = $service->safeAging();
+                } else {
+                    $result = $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+                }
+                $empty = self::creditEmptyData();
+            } else {
+                $service = new TradeRiskService(new PdoTradeRiskRepository($pdo));
+                if (str_ends_with($path, 'summary.json')) {
+                    $result = $service->safeSummary();
+                } elseif (str_ends_with($path, 'rules.json')) {
+                    $result = $service->safeRules();
+                } else {
+                    $result = $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+                }
+                $empty = self::riskEmptyData();
+            }
+            if (!$result['ok']) {
+                Cui::json(['ok' => true, 'data' => $empty + ['notice' => '数据表尚未就绪，返回空数据']]);
+                return;
+            }
+            Cui::json(['ok' => true, 'data' => $result['data']]);
+        } catch (Throwable) {
+            $empty = $isCredit ? self::creditEmptyData() : self::riskEmptyData();
+            Cui::json(['ok' => true, 'data' => $empty + ['notice' => '数据表尚未就绪，返回空数据']]);
+        }
+    }
+
+    /**
+     * 信用 / 风控表单动作（POST + CSRF）：全部 POST/Redirect/GET，失败写错误提示（不泄漏 SQL）。
+     */
+    private static function financeRiskAction(string $path): void
+    {
+        $accept = str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
+        $isCredit = str_starts_with($path, '/finance/credit');
+        $back = $isCredit ? '/finance/credit' : '/admin/risk-control';
+        $flashPrefix = $isCredit ? 'credit' : 'risk';
+        $permission = $isCredit ? 'settlement.view' : 'admin.view';
+        if (!Auth::can($permission)) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            } else {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode($path)));
+            }
+            return;
+        }
+        $token = $_POST['_csrf'] ?? '';
+        if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'csrf_failed', 'message' => 'CSRF 校验失败']], 403);
+            } else {
+                Cui::flash($flashPrefix . '_error', '表单已过期，请刷新后重试');
+                header('Location: ' . Cui::url($back));
+            }
+            return;
+        }
+        $actor = (string) (Auth::user()['name'] ?? 'system');
+        $message = '';
+        $error = null;
+        $redirect = $back;
+        try {
+            if (!Database::configured()) {
+                throw ProcurementException::unavailable('数据库未配置，动作不可用');
+            }
+            $pdo = Database::pdo();
+            if ($isCredit) {
+                $service = new CreditAccountService(new PdoCreditAccountRepository($pdo));
+                if ($path === '/finance/credit/create') {
+                    $result = $service->open([
+                        'buyer_name' => (string) ($_POST['buyer_name'] ?? ''),
+                        'org_name' => (string) ($_POST['org_name'] ?? ''),
+                        'credit_limit' => (string) ($_POST['credit_limit'] ?? '0'),
+                        'used_amount' => (string) ($_POST['used_amount'] ?? '0'),
+                        'due_days' => (string) ($_POST['due_days'] ?? '30'),
+                        'risk_level' => (string) ($_POST['risk_level'] ?? 'low'),
+                        'score' => (string) ($_POST['score'] ?? '700'),
+                        'actor' => $actor,
+                    ]);
+                    $message = $result['created'] ? '信用账户已开通：' . $result['account']['account_no'] : '信用账户已存在（幂等）：' . $result['account']['account_no'];
+                    $redirect = '/finance/credit?account_no=' . rawurlencode((string) $result['account']['account_no']);
+                } elseif ($path === '/finance/credit/action') {
+                    $accountNo = strtoupper(trim((string) ($_POST['account_no'] ?? '')));
+                    $result = $service->transition($accountNo, (string) ($_POST['action'] ?? ''), $actor, [
+                        'amount' => (string) ($_POST['amount'] ?? ''),
+                    ]);
+                    $message = '信用账户 ' . $accountNo . '：' . $result['from_status'] . ' → ' . $result['to_status'];
+                    $redirect = '/finance/credit?account_no=' . rawurlencode($accountNo);
+                } elseif ($path === '/finance/credit/adjust-limit') {
+                    $accountNo = strtoupper(trim((string) ($_POST['account_no'] ?? '')));
+                    $result = $service->adjustLimit($accountNo, ['credit_limit' => (string) ($_POST['credit_limit'] ?? '')], $actor);
+                    $message = '信用账户 ' . $accountNo . ' 授信额度调整为 ' . $result['account']['limit_display'];
+                    $redirect = '/finance/credit?account_no=' . rawurlencode($accountNo);
+                } else {
+                    throw ProcurementException::notFound('未知信用动作');
+                }
+            } else {
+                $service = new TradeRiskService(new PdoTradeRiskRepository($pdo));
+                if ($path === '/admin/risk-control/evaluate') {
+                    $result = $service->evaluate([
+                        'amount' => (string) ($_POST['amount'] ?? '0'),
+                        'order_no' => (string) ($_POST['order_no'] ?? ''),
+                        'buyer_name' => (string) ($_POST['buyer_name'] ?? ''),
+                        'channel' => (string) ($_POST['channel'] ?? 'web'),
+                        'dedupe_key' => (string) ($_POST['dedupe_key'] ?? ''),
+                        'actor' => $actor,
+                    ]);
+                    $message = '风控评估完成：' . $result['event']['event_no'] . ' · ' . $result['decision_label'] . ' · 风险分 ' . $result['score'];
+                    $redirect = '/admin/risk-control?event_no=' . rawurlencode((string) $result['event']['event_no']);
+                } elseif ($path === '/admin/risk-control/action') {
+                    $eventNo = strtoupper(trim((string) ($_POST['event_no'] ?? '')));
+                    $result = $service->transition($eventNo, (string) ($_POST['action'] ?? ''), $actor);
+                    $message = '风控事件 ' . $eventNo . '：' . $result['from_status'] . ' → ' . $result['to_status'] . '（黑名单通知 dry-run）';
+                    $redirect = '/admin/risk-control?event_no=' . rawurlencode($eventNo);
+                } elseif ($path === '/admin/risk-control/rule') {
+                    $ruleKey = strtolower(trim((string) ($_POST['rule_key'] ?? '')));
+                    $enabled = (string) ($_POST['enabled'] ?? '1') === '1';
+                    $result = $service->toggleRule($ruleKey, $enabled, $actor);
+                    $message = '规则 ' . $ruleKey . ' 已' . ($enabled ? '启用' : '停用');
+                    $redirect = '/admin/risk-control#risk-rules-heading';
+                } else {
+                    throw ProcurementException::notFound('未知风控动作');
+                }
+            }
+        } catch (ProcurementException $e) {
+            $error = $e->getMessage();
+        } catch (Throwable) {
+            $error = '动作执行失败，请稍后重试';
+        }
+        if ($accept) {
+            if ($error !== null) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'finance_risk_action_failed', 'message' => $error]], 422);
+            } else {
+                Cui::json(['ok' => true, 'data' => ['message' => $message, 'redirect' => Cui::url($redirect)]]);
+            }
+            return;
+        }
+        if ($error !== null) {
+            Cui::flash($flashPrefix . '_error', $error);
+        } else {
+            Cui::flash($flashPrefix . '_notice', $message);
+        }
+        header('Location: ' . Cui::url($redirect));
+    }
+
+    /** @return array<string,mixed> */
+    private static function creditEmptyData(): array
+    {
+        $summary = CreditAccountPageData::defaultSummary();
+        return [
+            'items' => [],
+            'count' => 0,
+            'next_cursor' => null,
+            'has_more' => false,
+            'limit' => CreditAccountPageData::PAGE_SIZE,
+            'cursor_applied' => false,
+            'summary' => $summary,
+            'kpis' => CreditAccountService::kpis($summary),
+            'source' => 'empty',
+            'generated_at' => date('c'),
+        ];
+    }
+
+    /** @return array<string,mixed> */
+    private static function riskEmptyData(): array
+    {
+        $summary = TradeRiskPageData::defaultSummary();
+        return [
+            'items' => [],
+            'count' => 0,
+            'next_cursor' => null,
+            'has_more' => false,
+            'limit' => TradeRiskPageData::PAGE_SIZE,
+            'cursor_applied' => false,
+            'summary' => $summary,
+            'kpis' => TradeRiskService::kpis($summary),
             'source' => 'empty',
             'generated_at' => date('c'),
         ];

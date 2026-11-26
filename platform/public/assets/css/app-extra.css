@@ -756,3 +756,51 @@ body.emoji-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .as-skeleton-row,.st-skeleton-row{animation:none;background:#f1f5f9}
 }
+
+/* M05/M06 信用与账期 / 交易风控：列表、规则、详情、390px 卡片化 */
+.cr-panel,.cr-detail,.cr-create,.cr-aging,.rk-panel,.rk-detail,.rk-evaluate,.rk-rules{margin-top:14px}
+.cr-tabs,.rk-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.cr-tab,.rk-tab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line,#e5e7eb);border-radius:999px;color:var(--muted,#6e6e73);text-decoration:none;white-space:nowrap;font-size:13px}
+.cr-tab.is-active,.rk-tab.is-active{border-color:var(--accent,#0071e3);color:var(--accent,#0071e3);background:rgba(0,113,227,.06);font-weight:600}
+.cr-tab-count,.rk-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(0,0,0,.06);font-size:12px}
+.cr-toolbar,.rk-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.cr-toolbar-actions,.rk-toolbar-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cr-results,.rk-results{position:relative}
+.cr-skeleton,.rk-skeleton{display:grid;gap:10px;padding:6px 0}
+.cr-skeleton-row,.rk-skeleton-row{height:44px;border-radius:10px;background:linear-gradient(90deg,#f1f5f9,#e2e8f0,#f1f5f9);background-size:200% 100%;animation:bo-shimmer 1.2s infinite}
+.cr-table,.rk-table{width:100%}
+.cr-detail-grid,.rk-detail-grid,.cr-aging-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 16px;margin:10px 0}
+.cr-detail-grid div,.rk-detail-grid div,.cr-aging-grid div{min-width:0;padding:8px 10px;border:1px solid var(--line,#f1f5f9);border-radius:10px}
+.cr-detail-grid dt,.rk-detail-grid dt,.cr-aging-grid dt{font-size:12px;color:var(--muted,#6e6e73)}
+.cr-detail-grid dd,.rk-detail-grid dd,.cr-aging-grid dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.cr-timeline{list-style:none;margin:8px 0 0;padding:0}
+.cr-timeline li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line,#f1f5f9);font-size:13px}
+.cr-timeline li:last-child{border-bottom:0}
+.cr-actions,.rk-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.cr-inline-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
+.cr-inline-form .input{max-width:200px}
+.cr-form,.rk-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin:8px 0}
+.cr-form .field,.rk-form .field{min-width:0}
+.cr-form-actions,.rk-form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rk-hits{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0;padding:0}
+.rk-hits li{padding:6px 10px;border:1px solid var(--line,#e5e7eb);border-radius:999px;font-size:12px;background:rgba(0,0,0,.02)}
+.rk-rule-table{width:100%}
+.rk-rule-table form{display:inline-flex;gap:6px;align-items:center;margin:0}
+@media (max-width:720px){
+  .cr-table thead,.rk-table thead,.rk-rule-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cr-table tbody tr,.rk-table tbody tr,.rk-rule-table tbody tr{display:block;border:1px solid var(--line,#e5e7eb);border-radius:12px;margin-bottom:10px;padding:10px}
+  .cr-table tbody td,.rk-table tbody td,.rk-rule-table tbody td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}
+  .cr-table tbody td::before,.rk-table tbody td::before,.rk-rule-table tbody td::before{content:attr(data-label);font-weight:600;color:var(--muted,#6e6e73)}
+}
+@media (max-width:480px){
+  .cr-tab,.rk-tab{min-height:44px}
+  .cr-toolbar .btn,.rk-toolbar .btn,.cr-more .btn,.rk-more .btn,.cr-actions .btn,.rk-actions .btn{min-height:44px}
+  .cr-form,.rk-form{grid-template-columns:minmax(0,1fr)}
+  .cr-actions form,.rk-actions form{flex:1 1 100%}
+  .cr-detail-grid,.rk-detail-grid,.cr-aging-grid{grid-template-columns:minmax(0,1fr)}
+  .cr-inline-form{flex-direction:column;align-items:stretch}
+  .cr-inline-form .input{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .cr-skeleton-row,.rk-skeleton-row{animation:none;background:#f1f5f9}
+}
