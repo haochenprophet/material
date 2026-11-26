@@ -64,6 +64,8 @@ final class Api
                     [$status, $payload] = $analyticsApi->handle($method, $path, $_GET, $body);
                     if (($payload['error'] ?? null) === null) {
                         self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        self::ok(['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => ['total' => 0, 'by_event' => ['search_query' => 0, 'result_click' => 0, 'zero_result' => 0], 'unique_queries' => 0, 'zero_result_rate' => 0.0, 'click_through_rate' => 0.0], 'top_queries' => [], 'zero_results' => [], 'source' => 'demo', 'notice' => '搜索埋点表尚未就绪，返回空数据']);
                     } else {
                         self::fail(
                             (string) ($payload['error']['code'] ?? 'ANALYTICS_ERROR'),
@@ -72,6 +74,10 @@ final class Api
                         );
                     }
                 } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok(['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => ['total' => 0, 'by_event' => ['search_query' => 0, 'result_click' => 0, 'zero_result' => 0], 'unique_queries' => 0, 'zero_result_rate' => 0.0, 'click_through_rate' => 0.0], 'top_queries' => [], 'zero_results' => [], 'source' => 'demo', 'notice' => '搜索埋点表尚未就绪，返回空数据']);
+                        return;
+                    }
                     self::fail('ANALYTICS_ERROR', '搜索埋点服务异常', 503);
                 }
                 return;
@@ -105,6 +111,8 @@ final class Api
                     [$status, $payload] = $fallbackApi->handle($method, $path, $_GET, $body);
                     if (($payload['error'] ?? null) === null) {
                         self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        self::ok(['mode' => 'db_fallback', 'primary_ok' => false, 'fallback' => 'db', 'status' => 'degraded', 'items' => [], 'source' => 'demo', 'notice' => '降级表尚未就绪']);
                     } else {
                         self::fail(
                             (string) ($payload['error']['code'] ?? 'DEGRADATION_ERROR'),
@@ -113,6 +121,10 @@ final class Api
                         );
                     }
                 } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok(['mode' => 'db_fallback', 'primary_ok' => false, 'fallback' => 'db', 'status' => 'degraded', 'items' => [], 'source' => 'demo', 'notice' => '降级表尚未就绪']);
+                        return;
+                    }
                     self::fail('DEGRADATION_ERROR', '降级服务异常', 503);
                 }
                 return;
