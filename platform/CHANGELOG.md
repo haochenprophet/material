@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.27.0 — 2026-11-26
+
+### Scale Wave 1
+- 企业360/KYC/成员权限、物料分区规划/千万导入/去重、搜索同步计划。
+- /enterprises 角色筛选；新增 4 个规模测试（130 PASS）。
+- 061–064 仍为未执行 additive migrations。
+
 ## 3.26.0 — 2026-11-26
 
 ### Scale Data Architecture & 10,000 Queue

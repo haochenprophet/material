@@ -178,12 +178,27 @@
 | 页面 | `views/pages/scale.php`（`/scale`） | 20.8 KB、关键数字齐全 |
 | 测试 | `tests/party-scale.php` | **50 PASS / 0 FAIL** |
 
+### 6.1b Wave 1 追加交付（企业 360 / KYC / 物料运维 / 搜索同步）
+
+| 能力 | 代码 | 验证 |
+|---|---|---|
+| 企业 360 读模型 | `app/Repository/PdoEnterprise360Repository.php` | 主体+角色+档案+KYC+指标+成员数；按角色名录 |
+| KYC 状态机 | `app/Domain/EnterpriseKyc.php` + `database/063_party_kyc_member.sql` | 注册号/税号校验、角色 KYC 门槛 |
+| 成员访问策略 | `app/Domain/PartyAccessPolicy.php` | owner/admin 才能开通角色；buyer/seller 只能改自己档案 |
+| 物料分区计划 | `app/Domain/MaterialPartitionPlanner.php` | 1000 万行 → 5 区，DDL 只生成不执行 |
+| 千万级导入规划 | `app/Data/MaterialImportPlanner.php` | 2000 批、进度、ETA、断点 |
+| 去重键 | `app/Domain/MaterialDedupKey.php` | 归一化 + sha256 + 同桶候选对（不自动合并） |
+| 物料运维仓储 | `app/Repository/PdoMaterialScaleRepository.php` + `database/064_material_ops.sql` | 属性索引、导入账本、质量工单 |
+| 搜索文档/同步 | `app/Domain/SearchDocBuilder.php`、`app/Data/SearchSyncPlan.php` | 确定 hash、last-wins、tombstone、500/批 |
+| 名录角色筛选 | `views/pages/enterprises.php`（`?role=`） | chip 切换 + 游标分页保留筛选 |
+| 测试 | `tests/enterprise-360.php` 30 / `material-scale-ops.php` 29 / `search-sync.php` 21 | **合计 130 PASS** |
+
 ### 6.2 验收标准
 
 1. `php platform/bin/verify.php` 通过（含 `/scale` 路由烟测）；
-2. `php platform/tests/party-scale.php` 50 PASS；
-3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 38 / PENDING ≤ 9962`；
-4. 迁移 `061`/`062` 为纯 additive，可在 `mats_platform_rebuild_*` 空库重建；
+2. `php platform/tests/party-scale.php` 50 PASS；`enterprise-360.php` 30 PASS；`material-scale-ops.php` 29 PASS；`search-sync.php` 21 PASS；
+3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 64 / PENDING ≤ 9936`；
+4. 迁移 `061`–`064` 为纯 additive，可在 `mats_platform_rebuild_*` 空库重建；
 5. 未触碰生产库、未执行任何删除。
 
 ### 6.3 风险与对策
@@ -203,5 +218,5 @@
 - 队列：`docs/SCALE-TASK-QUEUE-10000.md`（10 模块 × 10 功能 × 10 动作 × 10 批次 = 10,000）
 - 机器可读：`storage/scale-plan-10000.csv`
 - 状态工具：`php platform/bin/scale-plan-status.php`、`php platform/bin/scale-plan-mark.php`
-- 首批已完成的 38 条（M01 数据架构 24 条、M02 主体角色 11 条、M03 物料 3 条）即本文第 6.1 节交付物；
+- 已完成 64 条（Wave 0 38 + Wave 1 26）即本文第 6.1/6.1b 节交付物；
 - 执行记录：`docs/SCALE-10000-EXECUTION-LOG.md`。

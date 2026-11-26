@@ -72,7 +72,7 @@
 ## 3. 总览
 
 - 测试文件：56
-- `release-check.php`：约 171 项（含 5 个搜索测试）
+- `release-check.php`：175 项（171 离线 + 4 DB live）
 - 离线套件：53 个
 - live：4 个（设置 `DB_USER` 时）
 - 断言总数：约 420（各套件 PASS 相加，不含重复的 verify 子检查）

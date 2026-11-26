@@ -77,7 +77,6 @@ if ($changed === []) {
     exit(0);
 }
 if ($target !== []) {
-    $missing = array_diff_key($target, array_fill_keys($changed, true));
     // 允许"已是目标状态"的 ID 不出现在 changed 中，所以只校验完全找不到的 ID
     $known = array_fill_keys(array_column($rows, 'id'), true);
     foreach (array_keys($target) as $id) {
