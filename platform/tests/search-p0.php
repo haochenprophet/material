@@ -28,6 +28,10 @@ if ($oldHost === null) { unset($_SERVER['HTTP_HOST']); } else { $_SERVER['HTTP_H
 p0_check('商品 JSON-LD 使用绝对 URL', str_contains($detail, "Cui::absoluteUrl('/p/p'"));
 p0_check('商品成色映射', str_contains($detail, "'new' => 'NewCondition'") && str_contains($detail, "'refurb' => 'RefurbishedCondition'"));
 p0_check('面包屑绝对 URL', str_contains($detail, "Cui::absoluteUrl((string) \$crumb['href'])"));
+$category = (string) file_get_contents(PLATFORM_PATH . '/views/pages/category.php');
+$enterprise = (string) file_get_contents(PLATFORM_PATH . '/views/pages/enterprise-detail.php');
+p0_check('品类 schema 绝对 URL', str_contains($category, "Cui::absoluteUrl('/category/'"));
+p0_check('企业 schema 绝对 URL', str_contains($enterprise, "Cui::absoluteUrl('/enterprises/'"));
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
 $sitemapBuilder = (string) file_get_contents(PLATFORM_PATH . '/app/Data/SitemapBuilder.php');
 p0_check('sitemap 不含 /search', !str_contains($sitemapBuilder, "'/search'"));

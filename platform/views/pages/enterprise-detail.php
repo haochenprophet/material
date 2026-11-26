@@ -66,7 +66,7 @@ $jsonLd = [
     '@context' => 'https://schema.org',
     '@type' => 'Organization',
     'name' => (string) $enterprise['name'],
-    'url' => Cui::url('/enterprises/' . $id),
+    'url' => Cui::absoluteUrl('/enterprises/' . $id),
     'description' => (string) ($enterprise['public_summary'] ?? ''),
     'address' => ['@type' => 'PostalAddress', 'addressRegion' => (string) ($enterprise['region'] ?? '')],
     'identifier' => (string) $enterprise['code'],

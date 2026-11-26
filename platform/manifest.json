@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T21:23:45+08:00",
+    "generated_at": "2026-11-26T21:25:21+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -3817,9 +3817,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 6647,
-            "sha256": "5773bdb8a87e39f0e35f69bf1e47574b4ed635b2022bf60ebf1326bfd9e82a4e",
-            "mtime": "2026-11-26T21:23:45+08:00"
+            "size": 6801,
+            "sha256": "6bea0a65bd827988ac738604a1c41a16ede1627a7ebfdf1631e336ddb3bef50a",
+            "mtime": "2026-11-26T21:25:21+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4744,7 +4744,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T21:22:39+08:00"
+            "mtime": "2026-11-26T21:24:12+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7937,9 +7937,9 @@
             "mtime": "2026-11-26T12:11:01+08:00"
         },
         "tests/search-p0.php": {
-            "size": 5368,
-            "sha256": "669bb85c1e09fe9fb3d91c520572db607174dfc17c30ffb2273eaefb977a8315",
-            "mtime": "2026-11-26T21:23:39+08:00"
+            "size": 5746,
+            "sha256": "5b7dfbcfdecc130dfe2b37a755ec47875b944198af7d23168f3b841a79f8bbeb",
+            "mtime": "2026-11-26T21:25:14+08:00"
         },
         "tests/search-query-parser.php": {
             "size": 2813,
@@ -8362,9 +8362,9 @@
             "mtime": "2026-11-26T18:44:31+08:00"
         },
         "views/pages/category.php": {
-            "size": 12116,
-            "sha256": "0beefc85ecc5a764c024e489e032c33f844e3af502a0bbe7d4bbc93e78b0db55",
-            "mtime": "2026-11-25T22:54:59+08:00"
+            "size": 12134,
+            "sha256": "aaa1c03cb691950767c575335c5d2301e77b47cb086d5e27b65558af2ef82e50",
+            "mtime": "2026-11-26T21:25:14+08:00"
         },
         "views/pages/comments.php": {
             "size": 12871,
@@ -8387,9 +8387,9 @@
             "mtime": "2026-11-25T15:27:24+08:00"
         },
         "views/pages/enterprise-detail.php": {
-            "size": 5157,
-            "sha256": "a40c0915cff803f464e1f75c8a383778d917a7705d4acb05d88e5beb563268ac",
-            "mtime": "2026-11-26T15:08:04+08:00"
+            "size": 5165,
+            "sha256": "b373e7fe9becd3dcae6d1becf8f3b3c09f0fa3825da80ab8eccd2d1e5935ec12",
+            "mtime": "2026-11-26T21:25:14+08:00"
         },
         "views/pages/enterprise-followup.php": {
             "size": 5461,

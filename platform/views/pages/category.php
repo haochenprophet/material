@@ -37,7 +37,7 @@ $jsonLd = json_encode([
     '@type' => 'CollectionPage',
     'name' => $meta['name'] . ' · ' . $meta['en'],
     'description' => $meta['tagline'] . '；' . $meta['description'],
-    'url' => '/category/' . $slug,
+    'url' => Cui::absoluteUrl('/category/' . $slug),
     'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => (int) $stats['offers']],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 echo '<script type="application/ld+json" nonce="' . CuiHtml::e(Cui::cspNonce()) . '">' . $jsonLd . '</script>';
