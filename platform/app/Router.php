@@ -525,7 +525,11 @@ final class CuiRouter
                     if (!is_array($row) || (string) $row['entity_type'] !== $entityType || (string) $row['entity_id'] !== $entityId) { throw new RuntimeException('评论不属于当前对象'); }
                     $repo->like($commentId, $uid);
                 } elseif ($action === 'reply') {
-                    $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', [], (int) ($_POST['parent_id'] ?? 0), ((string) ($_POST['client_token'] ?? '')) ?: null);
+                    $mediaType = (string) ($_POST['media_type'] ?? '');
+                    $mediaUrl = trim((string) ($_POST['media_url'] ?? ''));
+                    $media = ($mediaType !== '' && $mediaUrl !== '') ? [['type' => $mediaType, 'url' => $mediaUrl]] : [];
+                    $contentType = $media === [] ? 'text' : $mediaType;
+                    $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), $contentType, $media, (int) ($_POST['parent_id'] ?? 0), ((string) ($_POST['client_token'] ?? '')) ?: null);
                     Cui::flash('comment_notice', '回复已发布');
                 } else {
                     $mediaType = (string) ($_POST['media_type'] ?? '');

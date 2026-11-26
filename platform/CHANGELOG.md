@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.20.0 — 2026-11-26
+
+### Reply Composer Full Upgrade
+- 回复窗口补齐评论窗口能力：父评论上下文、头像、自动增高、字符计数、共享 247 表情、搜索/最近使用、媒体、取消、提交中状态、移动端布局。
+- 共享 emoji 对话框改为原生 `<dialog>`，支持显式关闭、背景点击、Esc、焦点返回。
+- 回复支持图片/视频和评论点赞；回复列表展示作者/时间/media/点赞。
+- 新增 REPLY-UI-OPTIMIZATION-2000.md（2000 条 granular checklist）。
+
 ## 3.19.0 — 2026-11-26
 
 ### Emoji Dialog Close Fix

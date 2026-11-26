@@ -31,44 +31,13 @@ $commentCountValue = (int) ($comments['count'] ?? 0);
         <div class="comment-avatar" aria-hidden="true"><?= CuiHtml::e($commentInitial) ?></div>
         <div class="comment-composer-main">
           <label class="sr-only" for="comment-body">评论内容</label>
-          <textarea id="comment-body" class="comment-textarea" name="body" rows="4" maxlength="2000" placeholder="说点什么…例如：交期、批次、质检或包装体验" aria-describedby="comment-help comment-count"></textarea>
+          <textarea id="comment-body" class="comment-textarea" name="body" rows="4" maxlength="2000" placeholder="说点什么…例如：交期、批次、质检或包装体验" aria-describedby="comment-help comment-count" data-comment-textarea></textarea>
           <div class="comment-help-row">
             <span id="comment-help">文明交流，不公开他人隐私；支持图片/视频链接。</span>
-            <span id="comment-count" class="comment-count" aria-live="polite">0 / 2000</span>
+            <span id="comment-count" class="comment-count" data-comment-counter aria-live="polite">0 / 2000</span>
           </div>
           <div class="comment-toolbar">
-            <details class="comment-tool comment-emoji-tool" data-emoji-tool>
-              <summary data-emoji-trigger>😊 表情 <span class="comment-tool-count"><?= EmojiCatalog::count() ?></span></summary>
-              <div class="comment-emoji-backdrop" data-emoji-close aria-hidden="true"></div>
-              <div class="comment-emoji-panel" role="dialog" aria-modal="true" aria-labelledby="comment-emoji-title">
-                <div class="comment-emoji-head"><b id="comment-emoji-title">表情</b><span>共 <?= EmojiCatalog::count() ?> 个 · 点击插入光标位置</span><button type="button" class="comment-emoji-close" data-emoji-close aria-label="关闭表情面板">×</button></div>
-                <label class="sr-only" for="comment-emoji-search">搜索表情</label>
-                <input id="comment-emoji-search" class="input comment-emoji-search" type="search" placeholder="搜索：价格、物流、质量、感谢…" autocomplete="off" data-emoji-search>
-                <div class="comment-emoji-recent" data-emoji-recent hidden>
-                  <p class="comment-emoji-category">最近使用</p>
-                  <div class="comment-emoji-grid" data-emoji-recent-grid></div>
-                </div>
-                <div class="comment-emoji-tabs" role="tablist" aria-label="表情分类">
-                  <button type="button" class="comment-emoji-tab is-active" role="tab" aria-selected="true" data-emoji-tab="all">全部</button>
-                  <?php foreach (EmojiCatalog::categories() as $emojiKey => $emojiCategory): ?>
-                    <button type="button" class="comment-emoji-tab" role="tab" aria-selected="false" data-emoji-tab="<?= CuiHtml::e($emojiKey) ?>"><?= CuiHtml::e($emojiCategory['label']) ?></button>
-                  <?php endforeach; ?>
-                </div>
-                <div class="comment-emoji-groups" data-emoji-groups>
-                  <?php foreach (EmojiCatalog::categories() as $emojiKey => $emojiCategory): ?>
-                    <div class="comment-emoji-group" data-emoji-group="<?= CuiHtml::e($emojiKey) ?>">
-                      <p class="comment-emoji-category"><?= CuiHtml::e($emojiCategory['icon'] . ' ' . $emojiCategory['label']) ?></p>
-                      <div class="comment-emoji-grid">
-                        <?php foreach ($emojiCategory['items'] as $emoji): ?>
-                          <button type="button" class="comment-emoji" data-emoji="<?= CuiHtml::e($emoji['emoji']) ?>" data-label="<?= CuiHtml::e($emoji['label']) ?>" data-keywords="<?= CuiHtml::e($emoji['keywords']) ?>" aria-label="插入<?= CuiHtml::e($emoji['label']) ?>"><?= CuiHtml::e($emoji['emoji']) ?></button>
-                        <?php endforeach; ?>
-                      </div>
-                    </div>
-                  <?php endforeach; ?>
-                  <p class="comment-emoji-none" data-emoji-none hidden>没有匹配的表情，试试「价格」「物流」「质量」。</p>
-                </div>
-              </div>
-            </details>
+            <button type="button" class="comment-tool comment-emoji-open" data-emoji-open aria-haspopup="dialog">😊 表情 <span class="comment-tool-count"><?= EmojiCatalog::count() ?></span></button>
             <details class="comment-tool comment-media-tool">
               <summary>🖼 添加媒体</summary>
               <div class="comment-media-fields">

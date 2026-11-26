@@ -183,3 +183,48 @@ body.emoji-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.comment-emoji-panel{animation:none}}
 .comment-emoji-tool:not([open]) .comment-emoji-panel,.comment-emoji-tool:not([open]) .comment-emoji-backdrop{display:none!important}
+
+/* shared emoji dialog + reply composer */
+.comment-emoji-open{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#475569;font-size:11.5px;font-weight:700;cursor:pointer}
+.comment-emoji-open:hover{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
+.comment-emoji-dialog{border:1px solid #dbe3ee;border-radius:18px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 28px 80px rgba(15,23,42,.28);width:min(430px,calc(100vw - 32px));max-width:430px;max-height:min(80vh,560px);padding:14px;overflow:hidden;margin:auto;color:#0f172a}
+.comment-emoji-dialog:not([open]){display:none}
+.comment-emoji-dialog[open]{display:flex;flex-direction:column;gap:8px}
+.comment-emoji-dialog::backdrop{background:rgba(15,23,42,.34);backdrop-filter:blur(2px)}
+.comment-emoji-dialog .comment-emoji-groups{flex:1 1 auto;max-height:none;min-height:120px;overflow-y:auto}
+.comment-emoji-dialog .comment-emoji-recent{flex:0 0 auto}
+.comment-reply-form{display:block;margin:8px 0 0;width:min(100%,760px)}
+.comment-reply-card{display:grid;grid-template-columns:32px minmax(0,1fr);gap:9px;padding:12px;border:1px solid #dbeafe;border-radius:14px;background:#f8fbff}
+.comment-reply-card>.comment-avatar{width:30px;height:30px;border-radius:9px;font-size:11px}
+.comment-reply-main{min-width:0}
+.comment-reply-target{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:0 0 6px;color:#64748b;font-size:10.5px}
+.comment-reply-target b{color:#1e3a8a;font-size:11.5px}
+.comment-reply-target span{color:#94a3b8}
+.comment-textarea-sm{min-height:76px;padding:9px 10px;font-size:12px;border-radius:9px;background:#fff}
+.comment-reply-toolbar{margin-top:8px;padding-top:8px}
+.comment-reply-toolbar .comment-media-fields{width:100%;margin-top:6px}
+.comment-cancel{min-height:30px;padding:0 9px;border:1px solid transparent;border-radius:8px;background:transparent;color:#64748b;font-size:11px;font-weight:700;cursor:pointer}
+.comment-cancel:hover{background:#f1f5f9;color:#334155}
+.comment-reply-submit{margin-left:auto;min-height:32px}
+.comment-reply-wrap[open]>summary{background:#eff6ff;color:#1d4ed8}
+.comment-reply-wrap>summary{cursor:pointer}
+.comment-reply-wrap>summary::-webkit-details-marker{display:none}
+@media(max-width:640px){
+  .comment-emoji-dialog{width:calc(100vw - 20px);max-height:84vh;padding:11px;border-radius:14px}
+  .comment-reply-card{grid-template-columns:1fr;padding:10px}
+  .comment-reply-card>.comment-avatar{display:none}
+  .comment-reply-toolbar .comment-emoji-open{flex:1}
+  .comment-reply-submit{width:100%;margin-left:0}
+  .comment-cancel{min-height:34px}
+  .comment-reply-toolbar{display:flex;flex-wrap:wrap}
+}
+.comment-reply-head{display:flex;gap:8px;align-items:baseline;margin-bottom:2px}
+.comment-reply-head time{color:#94a3b8;font-size:9.5px}
+.comment-reply-like{display:inline-flex;margin-top:5px}
+.comment-reply .comment-media{margin:6px 0 0}
+.comment-reply .comment-media img,.comment-reply .comment-media video{max-width:220px;max-height:160px}
+.comment-action.is-liked{color:#be123c}
+.comment-reply .comment-action{font-size:10px;min-height:24px}
+.comment-reply-card .comment-reply-toolbar .comment-emoji-open{min-height:30px}
+.comment-reply-login{display:inline-flex;margin:7px 0 0;font-size:11px;color:#0066cc;font-weight:700}.comment-reply-login b{color:#1e293b}
+.comment-reply-quote{flex:1 1 100%;margin:2px 0 0;color:#64748b;font-size:10.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

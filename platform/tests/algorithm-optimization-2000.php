@@ -56,8 +56,19 @@ $ops = array_values(array_unique(array_column($all, 'op')));
 algo_check('20 个算子全覆盖', count($ops) === 20, (string) count($ops));
 $leverCounts = array_count_values(array_column($all, 'lever'));
 algo_check('每个杠杆 100 条', count(array_filter($leverCounts, static fn(int $n): bool => $n === 100)) === 20);
+$domainLabels = [];
+foreach ($all as $rule) {
+    $domainLabels[$rule['domain']][$rule['lever_label']] = true;
+}
+$focusOk = count($domainLabels) === 10;
+foreach ($domainLabels as $labels) {
+    if (count($labels) !== 20) {
+        $focusOk = false;
+    }
+}
+algo_check('每域 20 个专用动作', $focusOk, (string) count($domainLabels));
 
-$required = ['id', 'domain', 'entity', 'segment', 'scenario', 'action', 'formula', 'metric', 'guardrail', 'op', 'priority', 'hook'];
+$required = ['id', 'domain', 'entity', 'segment', 'scenario', 'action', 'formula', 'metric', 'guardrail', 'op', 'priority', 'hook', 'condition'];
 $missing = 0;
 foreach ($all as $rule) {
     foreach ($required as $key) {
@@ -165,6 +176,26 @@ $storeRules = $engine->filter(['domain' => '店铺管理']);
 algo_check('域过滤可用', count($storeRules) === 200, (string) count($storeRules));
 algo_check('find 已知 ID', $engine->find('STORE-0001') !== null);
 algo_check('find 未知 ID 返回 null', $engine->find('NOPE-9999') === null);
+
+$segNew = $engine->segmentUser(['recency_days' => 2, 'frequency_90d' => 0, 'monetary_180d' => 0, 'order_count' => 0, 'credit_score' => 50]);
+algo_check('新用户分层=新注册', $segNew['segment'] === '新注册', $segNew['segment']);
+algo_check('分层返回规则', count($segNew['recommended_rules']) > 0);
+$segHigh = $engine->segmentUser(['recency_days' => 3, 'frequency_90d' => 20, 'monetary_180d' => 500000, 'order_count' => 100, 'credit_score' => 90]);
+algo_check('高价值用户分层=高价值', $segHigh['segment'] === '高价值', $segHigh['segment']);
+algo_check('高价值 RFM 更高', $segHigh['rfm'] > $segNew['rfm']);
+
+$storeHi = $engine->storeScore(['quality' => 0.95, 'logistics' => 0.9, 'service' => 0.9, 'price' => 0.8, 'compliance' => 0.95]);
+$storeLo = $engine->storeScore(['quality' => 0.3, 'logistics' => 0.4, 'service' => 0.3, 'price' => 0.5, 'compliance' => 0.2, 'refund_rate' => 0.3]);
+algo_check('高分店分数更高', $storeHi['score'] > $storeLo['score'], $storeHi['score'] . ' vs ' . $storeLo['score']);
+algo_check('低分店有风险标记', in_array('合规风险', $storeLo['flags'], true) && in_array('高退款', $storeLo['flags'], true));
+
+$ranked = $engine->rankCandidates([
+    ['id' => 'm1', 'score' => 0.6, 'signals' => ['类目热度' => 0.95, '价格带匹配' => 0.9, '交期匹配' => 0.9, '认证等级' => 0.9]],
+    ['id' => 'm2', 'score' => 0.6, 'signals' => ['类目热度' => 0.1, '价格带匹配' => 0.2, '交期匹配' => 0.1, '认证等级' => 0.2]],
+], ['entity_type' => 'material', 'segment' => '新买家']);
+algo_check('候选排序返回 2 条', count($ranked) === 2, (string) count($ranked));
+algo_check('候选按最终分排序', ($ranked[0]['final_score'] ?? 0) >= ($ranked[1]['final_score'] ?? 0));
+algo_check('候选附带执行规则', count($ranked[0]['applied_rules'] ?? []) > 0);
 
 $markdown = $engine->renderMarkdown();
 algo_check('Markdown 非空', strlen($markdown) > 100000, (string) strlen($markdown));

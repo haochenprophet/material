@@ -62,16 +62,20 @@ require PLATFORM_PATH . '/views/components/comment-composer.php';
             </form>
             <details class="comment-reply-wrap">
               <summary class="comment-action">回复</summary>
-              <form method="post" action="<?= CuiHtml::e(Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId))) ?>" class="comment-reply-form">
-                <?= Cui::csrfField() ?><input type="hidden" name="action" value="reply"><input type="hidden" name="parent_id" value="<?= (int) $c['id'] ?>"><input type="hidden" name="client_token" value="<?= bin2hex(random_bytes(16)) ?>">
-                <label class="sr-only" for="reply-<?= (int) $c['id'] ?>">回复内容</label><input id="reply-<?= (int) $c['id'] ?>" class="input" name="body" maxlength="2000" required placeholder="回复这条评论…"><button class="btn btn-sm" type="submit">发布回复</button>
-              </form>
+              <?php $replyParentId = (int) $c['id']; $replyAuthorLabel = '用户 #' . (int) $c['user_id']; $replyParentExcerpt = mb_substr(trim((string) $c['body']), 0, 80); require PLATFORM_PATH . '/views/components/reply-composer.php'; ?>
             </details>
           </div>
           <?php $replies = Database::configured() ? (new PdoCommentRepository(Database::pdo()))->replies((int) $c['id'], $uid) : []; ?>
           <?php if ($replies !== []): ?>
             <div class="comment-replies">
-              <?php foreach ($replies as $rep): ?><div class="comment-reply"><b>用户 #<?= (int) $rep['user_id'] ?></b><span><?= CuiHtml::e((string) $rep['body']) ?></span></div><?php endforeach; ?>
+              <?php foreach ($replies as $rep): ?>
+                <div class="comment-reply">
+                  <div class="comment-reply-head"><b>用户 #<?= (int) $rep['user_id'] ?></b><time><?= CuiHtml::e((string) $rep['created_at']) ?></time></div>
+                  <span><?= nl2br(CuiHtml::e((string) $rep['body'])) ?></span>
+                  <?php if (($rep['media'] ?? []) !== []): ?><div class="comment-media"><?php foreach ($rep['media'] as $rm): ?><?php if (($rm['type'] ?? '') === 'image'): ?><a href="<?= CuiHtml::e((string) $rm['url']) ?>" target="_blank" rel="noopener noreferrer"><img src="<?= CuiHtml::e((string) $rm['url']) ?>" alt="回复图片" loading="lazy"></a><?php else: ?><video controls preload="metadata" src="<?= CuiHtml::e((string) $rm['url']) ?>"></video><?php endif; ?><?php endforeach; ?></div><?php endif; ?>
+                  <form method="post" action="<?= CuiHtml::e(Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId))) ?>" class="comment-reply-like"><?= Cui::csrfField() ?><input type="hidden" name="action" value="like"><input type="hidden" name="comment_id" value="<?= (int) $rep['id'] ?>"><button class="<?= $rep['liked'] ? 'comment-action is-liked' : 'comment-action' ?>" type="submit"><?= $rep['liked'] ? '♥ 已赞' : '♡ 点赞' ?> <?= (int) $rep['like_count'] ?></button></form>
+                </div>
+              <?php endforeach; ?>
             </div>
           <?php endif; ?>
         </div>
@@ -80,41 +84,36 @@ require PLATFORM_PATH . '/views/components/comment-composer.php';
   <?php endif; ?>
   <?php if ((int) $comments['next'] > 0): ?><div class="comment-more"><a class="btn" href="<?= CuiHtml::e(Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId) . '&after=' . (int) $comments['next'])) ?>">加载更早的评论</a></div><?php endif; ?>
 </section>
+<?php require PLATFORM_PATH . '/views/components/emoji-dialog.php'; ?>
 <script nonce="<?= CuiHtml::e(Cui::cspNonce()) ?>">
 (function(){
-  var f=document.querySelector('[data-comment-form]'); if(!f) return;
-  var t=f.querySelector('textarea[name=body]'), c=f.querySelector('#comment-count'), btn=f.querySelector('.comment-submit');
-  function sync(){ if(!t||!c) return; c.textContent=t.value.length+' / 2000'; c.classList.toggle('is-near', t.value.length>1800); }
-  if(t){ t.addEventListener('input',sync); sync();
-    t.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){ e.preventDefault(); f.requestSubmit ? f.requestSubmit() : f.submit(); } });
-  }
-  var search=f.querySelector('[data-emoji-search]'), groups=f.querySelector('[data-emoji-groups]'), none=f.querySelector('[data-emoji-none]'), current='all';
-  var recentBox=f.querySelector('[data-emoji-recent]'), recentGrid=f.querySelector('[data-emoji-recent-grid]');
-  var recent=[];
+  var dialog=document.getElementById('comment-emoji-dialog');
+  var activeTextarea=null,lastTrigger=null,current='all',recent=[];
+  var search=dialog?dialog.querySelector('[data-emoji-search]'):null;
+  var groups=dialog?dialog.querySelector('[data-emoji-groups]'):null;
+  var none=dialog?dialog.querySelector('[data-emoji-none]'):null;
+  var recentBox=dialog?dialog.querySelector('[data-emoji-recent]'):null;
+  var recentGrid=dialog?dialog.querySelector('[data-emoji-recent-grid]'):null;
   try{ recent=JSON.parse(localStorage.getItem('comment-emoji-recent')||'[]'); if(!Array.isArray(recent)) recent=[]; }catch(err){ recent=[]; }
-  function bindEmoji(root){ if(!root) return; root.querySelectorAll('[data-emoji]').forEach(function(e){ e.addEventListener('click',function(){ insertEmoji(e.dataset.emoji||''); }); }); }
-  function insertEmoji(emoji){ if(!t||!emoji) return; var start=typeof t.selectionStart==='number'?t.selectionStart:t.value.length; var end=typeof t.selectionEnd==='number'?t.selectionEnd:start; t.value=t.value.slice(0,start)+emoji+t.value.slice(end); t.focus(); try{t.selectionStart=t.selectionEnd=start+emoji.length;}catch(err){} sync(); remember(emoji); }
+  function openDialog(){ if(!dialog) return; if(typeof dialog.showModal==='function'){ if(!dialog.open) dialog.showModal(); } else { dialog.setAttribute('open',''); } document.body.classList.add('emoji-open'); }
+  function closeDialog(){ if(!dialog) return; if(typeof dialog.close==='function'&&dialog.open){ dialog.close(); } else { dialog.removeAttribute('open'); } document.body.classList.remove('emoji-open'); if(lastTrigger){ lastTrigger.focus(); lastTrigger=null; } activeTextarea=null; }
+  function insertEmoji(emoji){ if(!activeTextarea||!emoji) return; var t=activeTextarea; var start=typeof t.selectionStart==='number'?t.selectionStart:t.value.length; var end=typeof t.selectionEnd==='number'?t.selectionEnd:start; t.value=t.value.slice(0,start)+emoji+t.value.slice(end); t.focus(); try{t.selectionStart=t.selectionEnd=start+emoji.length;}catch(err){} t.dispatchEvent(new Event('input',{bubbles:true})); remember(emoji); }
   function remember(emoji){ recent=[emoji].concat(recent.filter(function(x){return x!==emoji;})).slice(0,8); try{localStorage.setItem('comment-emoji-recent',JSON.stringify(recent));}catch(err){} renderRecent(); }
-  function renderRecent(){ if(!recentBox||!recentGrid) return; recentGrid.textContent=''; recent.forEach(function(emoji){ var b=document.createElement('button'); b.type='button'; b.className='comment-emoji'; b.setAttribute('data-emoji',emoji); b.setAttribute('aria-label','最近使用 '+emoji); b.textContent=emoji; recentGrid.appendChild(b); }); recentBox.hidden=recent.length===0; bindEmoji(recentGrid); }
-  function filter(){ if(!groups) return; var q=(search&&search.value||'').trim().toLowerCase(); var visible=0;
-    groups.querySelectorAll('[data-emoji-group]').forEach(function(g){ var cat=g.getAttribute('data-emoji-group'); var showCat=current==='all'||current===cat; var groupVisible=0;
-      g.querySelectorAll('[data-emoji]').forEach(function(b){ var hay=((b.getAttribute('data-label')||'')+' '+(b.getAttribute('data-keywords')||'')+' '+(b.dataset.emoji||'')).toLowerCase(); var show=showCat&&(!q||hay.indexOf(q)!==-1); b.hidden=!show; if(show){groupVisible++;visible++;} });
-      g.hidden=!groupVisible;
-    });
-    if(none) none.hidden=visible!==0;
-    if(recentBox) recentBox.hidden=q!==''||recent.length===0;
+  function renderRecent(){ if(!recentBox||!recentGrid) return; recentGrid.textContent=''; recent.forEach(function(emoji){ var b=document.createElement('button'); b.type='button'; b.className='comment-emoji'; b.setAttribute('data-emoji',emoji); b.setAttribute('aria-label','最近使用 '+emoji); b.textContent=emoji; recentGrid.appendChild(b); }); recentBox.hidden=recent.length===0; }
+  function filter(){ if(!groups) return; var q=(search&&search.value||'').trim().toLowerCase(); var visible=0; groups.querySelectorAll('[data-emoji-group]').forEach(function(g){ var cat=g.getAttribute('data-emoji-group'); var showCat=current==='all'||current===cat; var groupVisible=0; g.querySelectorAll('[data-emoji]').forEach(function(b){ var hay=((b.getAttribute('data-label')||'')+' '+(b.getAttribute('data-keywords')||'')+' '+(b.dataset.emoji||'')).toLowerCase(); var show=showCat&&(!q||hay.indexOf(q)!==-1); b.hidden=!show; if(show){groupVisible++;visible++;} }); g.hidden=!groupVisible; }); if(none) none.hidden=visible!==0; if(recentBox) recentBox.hidden=q!==''||recent.length===0; }
+  function openFor(trigger){ activeTextarea=trigger.closest('form')?trigger.closest('form').querySelector('textarea[name=body]'):null; lastTrigger=trigger; openDialog(); if(search){ search.value=''; current='all'; filter(); setTimeout(function(){search.focus();},30); } }
+  document.querySelectorAll('[data-emoji-open]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); openFor(b); }); });
+  if(dialog){
+    dialog.querySelectorAll('[data-emoji-close]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); closeDialog(); }); });
+    dialog.addEventListener('click',function(e){ if(e.target===dialog){ closeDialog(); return; } var b=e.target.closest&&e.target.closest('[data-emoji]'); if(b){ e.preventDefault(); insertEmoji(b.dataset.emoji||''); } });
+    dialog.addEventListener('close',function(){ document.body.classList.remove('emoji-open'); if(lastTrigger){ lastTrigger.focus(); lastTrigger=null; } activeTextarea=null; });
+    dialog.addEventListener('cancel',function(){ document.body.classList.remove('emoji-open'); });
   }
-  f.querySelectorAll('[data-emoji-tab]').forEach(function(tab){ tab.addEventListener('click',function(){ current=tab.getAttribute('data-emoji-tab')||'all'; f.querySelectorAll('[data-emoji-tab]').forEach(function(x){x.classList.toggle('is-active',x===tab);x.setAttribute('aria-selected',x===tab?'true':'false');}); filter(); }); });
-  if(search) search.addEventListener('input',filter);
-  bindEmoji(f.querySelector('[data-emoji-groups]'));
-  renderRecent();
-  var emojiTool=f.querySelector('.comment-emoji-tool'), emojiTrigger=emojiTool?emojiTool.querySelector('[data-emoji-trigger]'):null;
-  function closeEmoji(){ if(!emojiTool||!emojiTool.open) return; emojiTool.open=false; document.body.classList.remove('emoji-open'); if(emojiTrigger) emojiTrigger.focus(); }
-  if(emojiTool){
-    emojiTool.addEventListener('toggle',function(){ document.body.classList.toggle('emoji-open',emojiTool.open); if(emojiTrigger) emojiTrigger.setAttribute('aria-expanded',emojiTool.open?'true':'false'); if(emojiTool.open&&search) setTimeout(function(){search.focus();},30); });
-    emojiTool.querySelectorAll('[data-emoji-close]').forEach(function(x){ x.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeEmoji(); }); });
-    document.addEventListener('click',function(e){ if(emojiTool.open&&!emojiTool.contains(e.target)) closeEmoji(); });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&emojiTool.open){ e.preventDefault(); closeEmoji(); } });
-  }
+  if(dialog&&search){ search.addEventListener('input',filter); dialog.querySelectorAll('[data-emoji-tab]').forEach(function(tab){ tab.addEventListener('click',function(){ current=tab.getAttribute('data-emoji-tab')||'all'; dialog.querySelectorAll('[data-emoji-tab]').forEach(function(x){x.classList.toggle('is-active',x===tab);x.setAttribute('aria-selected',x===tab?'true':'false');}); filter(); }); }); renderRecent(); }
+  document.querySelectorAll('[data-comment-textarea]').forEach(function(t){ var form=t.closest('form'), counter=form?form.querySelector('[data-comment-counter]'):null; function sync(){ if(counter) counter.textContent=t.value.length+' / 2000'; if(counter) counter.classList.toggle('is-near',t.value.length>1800); } t.addEventListener('input',sync); sync(); t.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){ e.preventDefault(); if(form){ if(form.requestSubmit) form.requestSubmit(); else form.submit(); } } }); });
+  document.querySelectorAll('[data-reply-wrap]').forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open){ var t=d.querySelector('textarea'); if(t) setTimeout(function(){t.focus();},30); } }); });
+  document.querySelectorAll('[data-reply-cancel]').forEach(function(b){ b.addEventListener('click',function(){ var d=b.closest('[data-reply-wrap]'); if(d) d.open=false; }); });
+  document.querySelectorAll('[data-comment-textarea]').forEach(function(t){ function grow(){ t.style.height='auto'; t.style.height=Math.min(Math.max(t.scrollHeight,74),220)+'px'; } t.addEventListener('input',grow); grow(); });
+  document.querySelectorAll('form[data-comment-form],form[data-reply-form]').forEach(function(form){ form.addEventListener('submit',function(){ var b=form.querySelector('[type=submit]'); if(b&&!b.disabled){ b.classList.add('is-loading'); b.dataset.label=b.textContent; b.disabled=true; b.textContent='发布中…'; } }); });
 })();
 </script>
