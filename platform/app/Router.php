@@ -80,7 +80,7 @@ final class CuiRouter
             '/workbench' => ['view' => 'workbench', 'layout' => ['title' => '角色工作台', 'active' => 'account']],
             '/enterprises/{id}' => ['view' => 'enterprise-detail', 'layout' => ['title' => '企业详情', 'active' => 'enterprise']],
             '/finance' => ['view' => 'finance', 'layout' => ['title' => '运营财务', 'active' => 'account']],
-            '/finance/statements' => ['view' => 'finance-statements', 'layout' => ['title' => '财务报表', 'active' => 'account']],
+            '/finance/statements' => ['view' => 'finance-statements', 'permission' => 'settlement.approve', 'layout' => ['title' => '财务报表', 'active' => 'account']],
             '/leads' => ['view' => 'leads', 'permission' => 'quote.create', 'layout' => ['title' => '线索与广告', 'active' => 'buyer']],
             '/analytics' => ['view' => 'analytics', 'permission' => 'settlement.view', 'layout' => ['title' => '运营数据快照', 'active' => 'account']],
             '/enterprise/materials' => ['view' => 'enterprise-materials', 'permission' => 'quote.create', 'layout' => ['title' => '企业物料流程', 'active' => 'enterprise']],
