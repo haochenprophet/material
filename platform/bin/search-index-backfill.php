@@ -45,7 +45,9 @@ $upsert = static function (string $type, string $id, string $title, string $body
 
 $listing = $pdo->query("SELECT l.id, l.title, l.description, l.grade, m.part_number, m.name
     FROM listing l LEFT JOIN material m ON m.id = l.material_id
-    WHERE l.status='listed' AND l.deleted_at IS NULL ORDER BY l.id LIMIT {$limit}");
+    WHERE l.status='listed' AND l.deleted_at IS NULL
+      AND (l.expires_at IS NULL OR l.expires_at > NOW())
+    ORDER BY l.id LIMIT {$limit}");
 try {
     foreach ($listing->fetchAll(PDO::FETCH_ASSOC) as $r) {
     $upsert('listing', (string) $r['id'], (string) ($r['title'] ?: $r['name']),
