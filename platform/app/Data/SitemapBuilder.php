@@ -4,7 +4,7 @@ declare(strict_types=1);
 /** 生成 sitemap XML，隔离 Router 中的 SEO 输出逻辑。 */
 final class SitemapBuilder
 {
-    private const STATIC_PATHS = ['/', '/shops', '/bom', '/enterprise', '/merchant', '/projects', '/comments'];
+    private const STATIC_PATHS = ['/', '/shops', '/bom', '/enterprise', '/enterprises', '/merchant', '/projects', '/comments', '/accessibility'];
 
     public static function productSitemap(?PDO $pdo): string
     {

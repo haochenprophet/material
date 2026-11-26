@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T21:31:02+08:00",
+    "generated_at": "2026-11-26T21:32:45+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -772,9 +772,9 @@
             "mtime": "2026-11-25T21:15:42+08:00"
         },
         "app/Data/SitemapBuilder.php": {
-            "size": 2469,
-            "sha256": "92d83a8f999687886f6b53bf87a8482d39862bf7ced44d6765ab8825eb28d827",
-            "mtime": "2026-11-26T21:15:15+08:00"
+            "size": 2503,
+            "sha256": "f11a2323c2526ff659b09467c32af2024e05f36b5d984243b50bb5067da57ba6",
+            "mtime": "2026-11-26T21:32:37+08:00"
         },
         "app/Data/SmartSelectionEngine.php": {
             "size": 3055,
@@ -3827,9 +3827,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 7295,
-            "sha256": "15e1fff6a4180d1c98876af255f538504979bcc243c388c777f39ac2d7c1862f",
-            "mtime": "2026-11-26T21:31:01+08:00"
+            "size": 7446,
+            "sha256": "8171c7e24bd7773b6dbe632a821e70ced01a64ede52772fbcf0fd60f8b3d2068",
+            "mtime": "2026-11-26T21:32:44+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4754,7 +4754,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T21:29:37+08:00"
+            "mtime": "2026-11-26T21:31:28+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8027,9 +8027,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/sitemap-builder.php": {
-            "size": 2004,
-            "sha256": "8300709e58834381d82247daa4ff91b2f35ce60dc379e5a79d50ea5c7a695ffb",
-            "mtime": "2026-11-26T21:15:15+08:00"
+            "size": 2149,
+            "sha256": "58595fb8934b67593e62e2339520b24a4d118c39b0bb0af62d4af91608e63128",
+            "mtime": "2026-11-26T21:32:37+08:00"
         },
         "tests/smart-selection.php": {
             "size": 2210,

@@ -23,4 +23,5 @@ sm_check('无数据库仍返回静态 sitemap',str_contains($noDb,'<urlset') && 
 sm_check('不收录 noindex 的 /tasks',!str_contains($noDb,'<loc>/tasks</loc>'));
 sm_check('不收录私有库存/供应链页',!str_contains($noDb,'<loc>/inventory</loc>') && !str_contains($noDb,'<loc>/supply-chain</loc>'));
 sm_check('不收录登录型业务页',!str_contains($noDb,'<loc>/suppliers</loc>') && !str_contains($noDb,'<loc>/support</loc>'));
+sm_check('包含公开企业名录/无障碍',str_contains($noDb,'<loc>/enterprises</loc>') && str_contains($noDb,'<loc>/accessibility</loc>'));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
