@@ -7,6 +7,8 @@ declare(strict_types=1);
  */
 final class PdoAuthRepository
 {
+    private const DUMMY_HASH = '$2y$12$cbyyJVWtkXqocOaLJx/w7eP/XSL.LZGuVD3jk9B3E4huZTIIXHOoS';
+
     public function __construct(private readonly PDO $pdo)
     {
     }
@@ -29,7 +31,9 @@ final class PdoAuthRepository
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['email' => $account, 'phone' => $account]);
         $row = $stmt->fetch();
-        if (!is_array($row) || !password_verify($password, (string) $row['password_hash'])) {
+        $hash = is_array($row) ? (string) $row['password_hash'] : self::DUMMY_HASH;
+        $verified = password_verify($password, $hash);
+        if (!is_array($row) || !$verified) {
             return null;
         }
         return [

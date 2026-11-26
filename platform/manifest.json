@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T22:49:05+08:00",
+    "generated_at": "2026-11-26T22:51:45+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1452,9 +1452,9 @@
             "mtime": "2026-11-25T23:23:21+08:00"
         },
         "app/Repository/PdoAuthRepository.php": {
-            "size": 1896,
-            "sha256": "a370f66f55c108989a2c83e5da1718a46aefc4f4dcf2b2a912aa9334487fff4f",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 2082,
+            "sha256": "b90e48870040ac560d1b3b87092ae5d77065f38e9d35a3959386739a2948fd87",
+            "mtime": "2026-11-26T22:51:36+08:00"
         },
         "app/Repository/PdoBuyerCrmRepository.php": {
             "size": 4333,
@@ -3842,9 +3842,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 11800,
-            "sha256": "3714f6a4812ed8e293abbfd4725a5548dc58d01bb2fb511b2bc4b5e91b7f6e35",
-            "mtime": "2026-11-26T22:49:05+08:00"
+            "size": 11952,
+            "sha256": "165e9764327c310c47740cbcd23456a77d3189af6fb728c807dc21b1b84e77e2",
+            "mtime": "2026-11-26T22:51:44+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4769,7 +4769,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T22:46:58+08:00"
+            "mtime": "2026-11-26T22:49:32+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
