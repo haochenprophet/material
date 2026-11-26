@@ -108,6 +108,8 @@ final class Api
                     [$status, $payload] = $storeApi->handle($method, $path, $_GET, $requestBody);
                     if (($payload['error'] ?? null) === null) {
                         self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET' && in_array($path, ['/api/v1/directory/shops', '/api/v1/directory/products'], true)) {
+                        self::ok(['items' => [], 'count' => 0, 'total' => 0, 'next_cursor' => null, 'has_more' => false, 'facets' => [], 'source' => 'demo', 'notice' => '店铺商品表尚未就绪，返回空目录']);
                     } else {
                         self::fail((string) ($payload['error']['code'] ?? 'INTERNAL'), (string) ($payload['error']['message'] ?? '服务异常'), $status);
                     }
