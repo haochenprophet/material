@@ -8,6 +8,7 @@ echo 'Search P0 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 p0_check('搜索页 noindex,follow', CuiLayout::robotsForPath('/search') === 'noindex,follow');
 p0_check('后台 noindex,nofollow', CuiLayout::robotsForPath('/admin/orders') === 'noindex,nofollow');
+p0_check('库存/供应链控制台 noindex', CuiLayout::robotsForPath('/inventory') === 'noindex,nofollow' && CuiLayout::robotsForPath('/supply-chain') === 'noindex,nofollow');
 p0_check('首页可索引', CuiLayout::robotsForPath('/') === 'index,follow');
 p0_check('商品详情可索引', CuiLayout::robotsForPath('/p/p14') === 'index,follow');
 
