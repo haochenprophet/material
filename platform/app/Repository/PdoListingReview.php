@@ -70,6 +70,7 @@ final class PdoListingReview
             if ($ownTransaction) {
                 $this->pdo->commit();
             }
+            SearchCacheInvalidator::search();
             return true;
         } catch (Throwable $e) {
             if ($ownTransaction && $this->pdo->inTransaction()) {

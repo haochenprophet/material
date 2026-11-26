@@ -16,5 +16,7 @@ $key2=SearchCachePolicy::key(['q'=>'电阻','surface'=>'suggest','role'=>'public
 $cache->set($key2,['items'=>[['id'=>2]]],60,['surface'=>'suggest','role'=>'public']);
 SearchCacheInvalidator::search($dir);
 sci_check('其他 surface 不受影响',is_array($cache->get($key2)));
+$reviewSource=(string)file_get_contents(PLATFORM_PATH.'/app/Repository/PdoListingReview.php');
+sci_check('审核通过后失效',str_contains($reviewSource,'SearchCacheInvalidator::search()'));
 foreach(glob($dir.'/*')?:[] as $f){@unlink($f);}@rmdir($dir);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
