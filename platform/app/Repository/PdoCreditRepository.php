@@ -76,7 +76,7 @@ final class PdoCreditRepository
         $stmt = $this->pdo->prepare("SELECT * FROM material_review WHERE material_id=? AND status='visible'");
         $stmt->execute([$materialId]);
         $reviews = $stmt->fetchAll() ?: [];
-        $grade = (string) ($this->pdo->query('SELECT COALESCE(MAX(grade),\'NA\') FROM listing WHERE material_id=' . $materialId)->fetchColumn() ?: 'NA');
+        $grade = (string) ($this->pdo->query("SELECT COALESCE(MAX(grade),'NA') FROM listing WHERE material_id=" . $materialId . " AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)")->fetchColumn() ?: 'NA');
         $credit = $this->scoring->material($reviews, ['grade' => $grade]);
         $before = $this->material($materialId);
         $this->upsertMaterial($materialId, $credit);
@@ -91,16 +91,17 @@ final class PdoCreditRepository
              FROM listing l
              JOIN material_credit mc ON mc.material_id = l.material_id
              JOIN material m ON m.id = l.material_id
-             WHERE l.store_id=? AND l.deleted_at IS NULL"
+             WHERE l.store_id=? AND l.status='listed' AND l.deleted_at IS NULL
+               AND (l.expires_at IS NULL OR l.expires_at > ?)"
         );
-        $stmt->execute([$storeId]);
+        $stmt->execute([$storeId, date('Y-m-d H:i:s')]);
         $rows = $stmt->fetchAll() ?: [];
         $materials = array_map(static fn ($r) => ['score' => (int) $r['score'], 'review_count' => (int) $r['review_count'], 'verified_count' => (int) $r['verified_count']], $rows);
         $store = $this->pdo->prepare('SELECT * FROM store WHERE id=?');
         $store->execute([$storeId]);
         $s = $store->fetch() ?: [];
-        $listed = (int) ($this->pdo->query('SELECT COUNT(*) FROM listing WHERE store_id=' . $storeId . " AND status='listed' AND deleted_at IS NULL")->fetchColumn() ?: 0);
-        $materialsCount = (int) ($this->pdo->query('SELECT COUNT(DISTINCT material_id) FROM listing WHERE store_id=' . $storeId . ' AND deleted_at IS NULL')->fetchColumn() ?: 0);
+        $listed = (int) ($this->pdo->query('SELECT COUNT(*) FROM listing WHERE store_id=' . $storeId . " AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)")->fetchColumn() ?: 0);
+        $materialsCount = (int) ($this->pdo->query('SELECT COUNT(DISTINCT material_id) FROM listing WHERE store_id=' . $storeId . " AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)")->fetchColumn() ?: 0);
         $reviews = (int) ($this->pdo->query('SELECT COUNT(*) FROM material_review WHERE store_id=' . $storeId . " AND status='visible'")->fetchColumn() ?: 0);
         $verified = (int) ($this->pdo->query('SELECT COUNT(*) FROM material_review WHERE store_id=' . $storeId . " AND status='visible' AND verified_purchase=1")->fetchColumn() ?: 0);
         $avg = (float) ($this->pdo->query('SELECT COALESCE(AVG(rating),0) FROM material_review WHERE store_id=' . $storeId . " AND status='visible'")->fetchColumn() ?: 0);

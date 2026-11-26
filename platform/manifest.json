@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T23:35:55+08:00",
+    "generated_at": "2026-11-26T23:38:38+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1492,9 +1492,9 @@
             "mtime": "2026-11-26T19:35:39+08:00"
         },
         "app/Repository/PdoCreditRepository.php": {
-            "size": 8942,
-            "sha256": "37f07c7f72e45d5f4edc48d36a65e00d37cbe906e85411e8256b381e4bdce041",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 9290,
+            "sha256": "2d313545098a8d02c016ec0b017af71b048db063dc6097bf598863f4f776fad8",
+            "mtime": "2026-11-26T23:38:32+08:00"
         },
         "app/Repository/PdoEnterprise360Repository.php": {
             "size": 5528,
@@ -1782,9 +1782,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 207879,
-            "sha256": "d525fb37fb84961ec6c32d330b56af4b9558b8c02b599c1b3265907dbc0091e3",
-            "mtime": "2026-11-26T22:30:09+08:00"
+            "size": 208007,
+            "sha256": "b6b6a70afb2c387c1f1e1f9f1b1de67b60ed6be012b6e0d31283dfd4b60164d1",
+            "mtime": "2026-11-26T23:38:32+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -3842,9 +3842,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 14003,
-            "sha256": "50b365960c9a242f56181ede9310b063ba0911e8c382d1d20afc125b3296338c",
-            "mtime": "2026-11-26T23:35:55+08:00"
+            "size": 14202,
+            "sha256": "86c00b24c3a8eacf803f70d5cd924dead4e2e48b35808fead0a5b744898eaa18",
+            "mtime": "2026-11-26T23:38:38+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4769,7 +4769,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T23:33:51+08:00"
+            "mtime": "2026-11-26T23:36:23+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,

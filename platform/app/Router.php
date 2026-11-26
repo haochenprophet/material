@@ -1342,8 +1342,8 @@ final class CuiRouter
             }
             try {
                 $pdo = Database::pdo();
-                $stmt = $pdo->prepare("SELECT material_id,store_id FROM listing WHERE id=? AND status='listed' AND deleted_at IS NULL");
-                $stmt->execute([(int) $m[1]]);
+                $stmt = $pdo->prepare("SELECT material_id,store_id FROM listing WHERE id=? AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > ?)");
+                $stmt->execute([(int) $m[1], date('Y-m-d H:i:s')]);
                 $row = $stmt->fetch();
                 if (!is_array($row)) {
                     throw new RuntimeException('物料不存在或未上架');
@@ -1514,8 +1514,8 @@ final class CuiRouter
             if (Database::configured()) {
                 try {
                     $pdo = Database::pdo();
-                    $stmt = $pdo->prepare("SELECT material_id FROM listing WHERE id=? AND status='listed' AND deleted_at IS NULL");
-                    $stmt->execute([(int) $m[1]]);
+                    $stmt = $pdo->prepare("SELECT material_id FROM listing WHERE id=? AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > ?)");
+                    $stmt->execute([(int) $m[1], date('Y-m-d H:i:s')]);
                     $materialId = (int) $stmt->fetchColumn();
                     if ($materialId <= 0) {
                         throw new RuntimeException('物料不存在');
