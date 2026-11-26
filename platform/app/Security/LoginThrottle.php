@@ -28,15 +28,28 @@ final class LoginThrottle
 
     public function fail(string $key): void
     {
-        $state = $this->read($key);
-        $now = time();
-        if ($state === null || $now - (int) ($state['first_at'] ?? 0) >= self::WINDOW_SECONDS) {
-            $state = ['first_at' => $now, 'failures' => 0];
-        }
-        $state['failures'] = (int) ($state['failures'] ?? 0) + 1;
-        $state['last_at'] = $now;
         SafeIo::mkdir($this->dir);
-        SafeIo::write($this->path($key), json_encode($state, JSON_UNESCAPED_UNICODE) . PHP_EOL, LOCK_EX);
+        $path = $this->path($key);
+        $lockPath = $path . '.lock';
+        $handle = fopen($lockPath, 'c');
+        if (is_resource($handle)) {
+            flock($handle, LOCK_EX);
+        }
+        try {
+            $state = $this->read($key);
+            $now = time();
+            if ($state === null || $now - (int) ($state['first_at'] ?? 0) >= self::WINDOW_SECONDS) {
+                $state = ['first_at' => $now, 'failures' => 0];
+            }
+            $state['failures'] = (int) ($state['failures'] ?? 0) + 1;
+            $state['last_at'] = $now;
+            SafeIo::write($path, json_encode($state, JSON_UNESCAPED_UNICODE) . PHP_EOL, LOCK_EX);
+        } finally {
+            if (is_resource($handle)) {
+                flock($handle, LOCK_UN);
+                fclose($handle);
+            }
+        }
     }
 
     public function clear(string $key): void
