@@ -110,11 +110,14 @@ final class PdoCommentRepository
 
     public function softDelete(int $commentId, int $userId): void
     {
-        $stmt = $this->pdo->prepare('SELECT user_id,status,parent_id FROM sc_comment WHERE id=?');
+        $stmt = $this->pdo->prepare('SELECT user_id,status,parent_id,reply_count FROM sc_comment WHERE id=?');
         $stmt->execute([$commentId]);
         $r = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!is_array($r) || (int) $r['user_id'] !== $userId) { throw new RuntimeException('只能删除自己的评论'); }
         if ((string) $r['status'] === 'deleted') { return; }
+        if ((int) ($r['parent_id'] ?? 0) === 0 && (int) ($r['reply_count'] ?? 0) > 0) {
+            throw new RuntimeException('该评论仍有回复，请先处理回复');
+        }
         $own = !$this->pdo->inTransaction();
         if ($own) { $this->pdo->beginTransaction(); }
         try {

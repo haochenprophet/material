@@ -20,6 +20,8 @@ cmt_check('评论列表',count($list['items'])===3&&$list['items'][0]['media']==
 cmt_check('分页游标',$list['next']===$c3);
 $reply=$r->add('material','p1',4,'回复', 'text',[],$c1);
 $top=$r->list('material','p1',0,10,1);cmt_check('回复计数',$r->list('material','p1',0,10,1)['items'][0]['reply_count']===1);
+$blocked=false;try{$r->softDelete($c1,1);}catch(RuntimeException){$blocked=true;}
+cmt_check('有回复时禁止删除',$blocked);
 cmt_check('回复列表',count($r->replies($c1,1))===1);
 $r->like($c1,2);$r->like($c1,2);$row=$r->list('material','p1',0,10,2)['items'][0];cmt_check('点赞幂等',$row['like_count']===1&&$row['liked']===true);
 cmt_check('评论计数',$r->count('material','p1')===4);
