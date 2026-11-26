@@ -74,15 +74,23 @@ final class PdoEnterpriseDirectoryRepository
     /** 批量 upsert，返回写入统计（幂等：重复行不产生新行）。 */
     public function upsertBatch(array $rows): array
     {
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         $ids = [];
         $inserted = 0;
         $updated = 0;
-        foreach ($rows as $row) {
-            if (!is_array($row)) { throw new InvalidArgumentException('批量数据必须为对象数组'); }
-            $existed = false;
-            $id = $this->upsertInternal($row, false, $existed);
-            $ids[] = $id;
-            if ($existed) { $updated++; } else { $inserted++; }
+        try {
+            foreach ($rows as $row) {
+                if (!is_array($row)) { throw new InvalidArgumentException('批量数据必须为对象数组'); }
+                $existed = false;
+                $id = $this->upsertInternal($row, false, $existed);
+                $ids[] = $id;
+                if ($existed) { $updated++; } else { $inserted++; }
+            }
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
         }
         if ($inserted + $updated > 0) { SearchCacheInvalidator::search(); }
         return ['ids' => $ids, 'inserted' => $inserted, 'updated' => $updated];

@@ -68,14 +68,22 @@ final class PdoStoreProductDirectoryRepository
     /** 批量幂等写入。 */
     public function ingestBatch(array $rows): array
     {
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         $ids = [];
         $inserted = 0;
         $updated = 0;
-        foreach ($rows as $row) {
-            if (!is_array($row)) { throw new InvalidArgumentException('批量数据必须为对象数组'); }
-            $existed = false;
-            $ids[] = $this->upsertInternal($row, $existed);
-            if ($existed) { $updated++; } else { $inserted++; }
+        try {
+            foreach ($rows as $row) {
+                if (!is_array($row)) { throw new InvalidArgumentException('批量数据必须为对象数组'); }
+                $existed = false;
+                $ids[] = $this->upsertInternal($row, $existed);
+                if ($existed) { $updated++; } else { $inserted++; }
+            }
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
         }
         return ['ids' => $ids, 'inserted' => $inserted, 'updated' => $updated];
     }
