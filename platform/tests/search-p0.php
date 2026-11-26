@@ -17,6 +17,11 @@ $detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/detail.php');
 p0_check('商品 Product JSON-LD', str_contains($detail, "'@type' => 'Product'"));
 p0_check('商品 Offer JSON-LD', str_contains($detail, "'@type' => 'Offer'"));
 p0_check('商品 BreadcrumbList', str_contains($detail, "'@type' => 'BreadcrumbList'"));
+$oldHost = $_SERVER['HTTP_HOST'] ?? null;
+$_SERVER['HTTP_HOST'] = 'example.test';
+p0_check('canonical 绝对 URL', Cui::absoluteUrl('/search') === 'http://example.test/search');
+if ($oldHost === null) { unset($_SERVER['HTTP_HOST']); } else { $_SERVER['HTTP_HOST'] = $oldHost; }
+p0_check('商品 JSON-LD 使用绝对 URL', str_contains($detail, "Cui::absoluteUrl('/p/p'"));
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
 p0_check('sitemap 不再含 /search', !str_contains($router, "'/search', '/shops'"));
 p0_check('sitemap 商品 SQL', str_contains($router, "status='listed'") && str_contains($router, "'/p/p'"));

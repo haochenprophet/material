@@ -54,7 +54,10 @@ final class PdoInventoryForecastRepository
         foreach ($result['horizons'] as $h) {
             $stmt = $this->pdo->prepare("INSERT INTO sc_inventory_forecast (material_part,warehouse,horizon_days,qty_forecast,price_forecast,cost_forecast,confidence,method,recommendation,generated_at) VALUES (?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP) ON DUPLICATE KEY UPDATE qty_forecast=VALUES(qty_forecast),price_forecast=VALUES(price_forecast),cost_forecast=VALUES(cost_forecast),confidence=VALUES(confidence),recommendation=VALUES(recommendation),generated_at=CURRENT_TIMESTAMP");
             try { $stmt->execute([$part, $warehouse, (int) $h['horizon_days'], $h['qty_forecast'], $h['price_forecast'], $h['cost_forecast'], $result['confidence'], 'linear_trend', $h['recommendation'] . ' / 建议采购 ' . $h['order_qty']]); }
-            catch (Throwable) { /* SQLite fallback: delete+insert omitted in test */ }
+            catch (Throwable $e) {
+                // SQLite 测试库不支持 ON DUPLICATE KEY；MySQL 失败必须显式暴露。
+                if ((string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') { throw $e; }
+            }
         }
         return $result;
     }
@@ -70,7 +73,10 @@ final class PdoInventoryForecastRepository
     public function savePolicy(string $part, string $warehouse, int $leadDays, int $safetyDays, float $serviceLevel = 95.0): void
     {
         $stmt = $this->pdo->prepare('INSERT INTO sc_inventory_policy (material_part,warehouse,lead_days,safety_days,service_level) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE lead_days=VALUES(lead_days),safety_days=VALUES(safety_days),service_level=VALUES(service_level)');
-        try { $stmt->execute([$part, $warehouse, $leadDays, $safetyDays, $serviceLevel]); } catch (Throwable) {}
+        try { $stmt->execute([$part, $warehouse, $leadDays, $safetyDays, $serviceLevel]); }
+        catch (Throwable $e) {
+            if ((string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') { throw $e; }
+        }
     }
 
     public function policy(string $part, string $warehouse = 'DEFAULT'): ?array

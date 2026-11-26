@@ -8,7 +8,7 @@ if (CatalogRepositoryFactory::source() === 'db') {
 $d = $dbProduct !== null ? (new CatalogDetailPresenter())->present($dbProduct) : DemoData::detail();
 $productJsonLd = null;
 if ($dbProduct !== null && Database::configured()) {
-    $ldUrl = Cui::url('/p/p' . (int) ($dbProduct['listing_id'] ?? 0));
+    $ldUrl = Cui::absoluteUrl('/p/p' . (int) ($dbProduct['listing_id'] ?? 0));
     $priceRaw = $dbProduct['price'] ?? $d['price'] ?? null;
     $price = is_numeric($priceRaw) ? (float) $priceRaw : null;
     if ($price === null && is_string($priceRaw)) {

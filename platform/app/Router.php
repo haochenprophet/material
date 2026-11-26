@@ -810,7 +810,7 @@ final class CuiRouter
             }
             $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . PHP_EOL;
             foreach (array_values(array_unique($urls)) as $u) {
-                $loc = CuiHtml::e(Cui::url($u));
+                $loc = CuiHtml::e(Cui::absoluteUrl($u));
                 $lm = $lastmod[$u] ?? '';
                 $xml .= '  <url><loc>' . $loc . '</loc>';
                 if ($lm !== '') {
@@ -832,7 +832,7 @@ final class CuiRouter
             }
             $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . PHP_EOL;
             foreach ($items as $e) {
-                $xml .= '  <url><loc>' . CuiHtml::e(Cui::url('/enterprises/' . (int) $e['id'])) . '</loc></url>' . PHP_EOL;
+                $xml .= '  <url><loc>' . CuiHtml::e(Cui::absoluteUrl('/enterprises/' . (int) $e['id'])) . '</loc></url>' . PHP_EOL;
             }
             $xml .= '</urlset>' . PHP_EOL;
             echo $xml;

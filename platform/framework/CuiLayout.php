@@ -23,7 +23,7 @@ final class CuiLayout
         $description = (string) ($o['description'] ?? '格物致知 · 分布式物料管理与交易平台');
         $path = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
         $robots = (string) ($o['robots'] ?? self::robotsForPath($path));
-        $canonical = (string) ($o['canonical'] ?? Cui::url($path));
+        $canonical = (string) ($o['canonical'] ?? Cui::absoluteUrl($path));
 
         self::$layout = $layout;
         self::$variant = $variant;
@@ -43,8 +43,7 @@ final class CuiLayout
         echo '<meta property="og:site_name" content="' . CuiHtml::e(APP_NAME) . '">';
         echo '<meta property="og:title" content="' . CuiHtml::e($title) . '">';
         echo '<meta property="og:description" content="' . CuiHtml::e($description) . '">';
-        echo '<meta property="og:url" content="' . CuiHtml::e($canonical) . '">';
-        echo '<meta name="twitter:card" content="summary">';
+        echo '<meta property="og:url" content="' . CuiHtml::e($canonical) . '">';        echo '<meta name="twitter:card" content="summary">';
         echo '<meta name="csrf-token" content="' . CuiHtml::e(Cui::csrf()) . '">';
         echo '<meta name="app-version" content="' . CuiHtml::e(APP_VERSION) . '">';
         echo '<meta name="release-id" content="' . CuiHtml::e(APP_RELEASE_ID) . '">';

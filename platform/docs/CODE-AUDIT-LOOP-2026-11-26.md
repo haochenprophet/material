@@ -1,0 +1,114 @@
+# 全站代码审计与自动修复循环（2026-11-26）
+
+> 目标：在 2026-11-27 10:00 Asia/Shanghai 前，按轮次扫描、修复、验证，不伪造完成。
+> 扫描器：`php platform/bin/code-audit.php`
+> 原始结果：`storage/audit/code-audit-latest.json`
+> 约束：数据库删除仍必须人工确认；DDL/DML 不批量执行；每轮必须有测试/验证证据。
+
+## 1. 扫描基线
+
+```text
+PHP 文件：596（app/framework/views/bin）
+php -l：0 错误
+strict_types：596 / 596
+测试：336 个测试文件；全站 verify 1,103 PASS
+OpenAPI：135 paths；CSRF 26/26；权限审计通过；删除治理需人工确认
+```
+
+扫描统计：
+
+| 类别 | 数量 | 判断 |
+|---|---:|---|
+| 危险函数（exec/extract 等） | 8 | CLI 发布/快照与 `extract()` 受控，误报 |
+| SQL 变量插值 | 27 | 需逐项确认白名单，未发现直接用户输入拼接 |
+| 空 catch | 18 | 多数为页面降级；数据层 2 处已修复 |
+| `@` 错误抑制 | 30 | 多为缓存/文件/测试；建议逐步替换 |
+| 大文件 >100KB | 3 | Router 207KB、RfqEngine 124KB、InvoiceTaxEngine 105KB |
+| 重复类名 | 0 | 无 |
+| TODO/FIXME | 7 | 仅已有状态名/文案，无真实 TODO |
+
+## 2. 已确认并修复
+
+### F-001 数据层静默吞异常
+
+文件：`app/Repository/PdoInventoryForecastRepository.php`
+
+问题：
+
+- MySQL 保存预测/策略失败时被空 catch 吞掉，调用方误以为成功；
+- SQLite 测试需要降级，但不能因此隐藏 MySQL 故障。
+
+修复：
+
+```php
+catch (Throwable $e) {
+    if ((string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') {
+        throw $e;
+    }
+}
+```
+
+验证：`tests/inventory-forecast.php` PASS 12 / 0 FAIL。
+
+### F-002 canonical / OG / sitemap / JSON-LD 相对 URL
+
+文件：`framework/Cui.php`、`framework/CuiLayout.php`、`app/Router.php`、`views/pages/detail.php`
+
+问题：
+
+- `base_url` 为空时 canonical、OG、sitemap、商品 JSON-LD 输出相对 URL；
+- Google 结构化数据与 sitemap 需要绝对 URL。
+
+修复：
+
+- 新增 `Cui::absoluteUrl()`；
+- canonical/OG/url、sitemap loc、商品 JSON-LD 全部使用绝对 URL；
+- 使用请求 Host 与 HTTPS 状态生成，生产不依赖 localhost。
+
+## 3. 待修复队列（按轮次）
+
+| ID | 优先级 | 问题 | 落点 | 验收 |
+|---|---|---|---|---|
+| F-003 | P0 | robots.txt Sitemap 仍是 127.0.0.1 | `public/robots.txt` / 部署配置 | 生产域名/可配置 |
+| F-004 | P0 | `sc_search_index` 无 FULLTEXT 且为空 | `database/review/083...` + backfill | 评审后执行并验证 |
+| F-005 | P0 | 搜索零结果无系统放宽容错 | `PdoSearchRepository` / `search.php` | 零结果率下降，有测试 |
+| F-006 | P1 | 页面空 catch 吞掉 DB 错误 | 13 个 views | 记录日志/降级提示 |
+| F-007 | P1 | 搜索无 NDGG/零结果基线 | `tests/` + 搜索事件 | 可量化评测 |
+| F-008 | P1 | Router 207KB 单体 | `Router` 拆分 | 路由/权限不回归 |
+| F-009 | P1 | 30 处 @ I/O 抑制 | `app/Data/*` | 显式错误处理 |
+| F-010 | P2 | RfqEngine/InvoiceTaxEngine 大文件 | `app/Data` | 拆分后测试全绿 |
+| F-011 | P2 | SQL 动态表/列审计缺测试 | `tests/` | 白名单测试 |
+| F-012 | P2 | 危险函数误报无可执行审计白名单 | `bin/code-audit.php` | 误报标注/规则配置 |
+
+## 4. 自动循环规则
+
+每一轮：
+
+```text
+1. 运行 code-audit.php 与全站 verify
+2. 从队列取最高优先级 OPEN 项
+3. 复现/定位 → 修复 → 加测试
+4. 运行相关测试 + verify + release-check
+5. snapshot / git commit
+6. 更新本文件状态
+7. 立即进入下一项；到 2026-11-27 10:00 停止
+```
+
+不得：
+
+- 用批量标记/生成文本冒充修复；
+- 执行未确认的数据库删除；
+- 在没有测试证据时标记完成。
+
+## 5. 当前结论
+
+代码库整体健康：596 个 PHP 文件无语法错误，全站 1,103 项自检通过。
+当前风险不在“语法 bug”，而在：
+
+1. 搜索索引/收录链路的真实数据未接通；
+2. 若干部署环境配置仍是本地占位；
+3. 大量页面级空 catch 会掩盖运行时故障；
+4. Router 等超大文件增加后续修改回归风险；
+5. 缺少搜索质量评测和错误可观测性。
+
+下一步从 F-003/F-004/F-005 开始。

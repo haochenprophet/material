@@ -26,6 +26,22 @@ final class Cui
         return APP_BASE_URL . $path;
     }
 
+    /** 绝对 URL，用于 canonical / OG / JSON-LD / sitemap。 */
+    public static function absoluteUrl(string $path = '/'): string
+    {
+        $url = self::url($path);
+        if (preg_match('#^https?://#i', $url)) {
+            return $url;
+        }
+        $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+        if ($host === '') {
+            return $url;
+        }
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443';
+        return ($https ? 'https://' : 'http://') . $host . $url;
+    }
+
     public static function asset(string $path): string
     {
         return self::url('/assets/' . ltrim($path, '/')) . '?v=' . rawurlencode(APP_VERSION);
