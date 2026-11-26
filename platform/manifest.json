@@ -1,9 +1,9 @@
 {
     "app": "格物致知 MaterialGrid",
-    "version": "3.35.0",
-    "release": "git-ai-test-v3.35.0",
+    "version": "3.36.0",
+    "release": "git-ai-test-v3.36.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T15:57:49+08:00",
+    "generated_at": "2026-11-26T16:00:30+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -22,9 +22,9 @@
             "mtime": "2026-11-26T14:09:50+08:00"
         },
         "CHANGELOG.md": {
-            "size": 68237,
-            "sha256": "2deb2de7ebeb3854d2646906c86c9b66957c0b5e5d4b375a79e61df283e37ffe",
-            "mtime": "2026-11-26T15:55:52+08:00"
+            "size": 68533,
+            "sha256": "03cfb54b504e35da15b545cb7b9d2fb3c69f57c5902b9462ed4019753576d9dd",
+            "mtime": "2026-11-26T16:00:28+08:00"
         },
         "README.md": {
             "size": 2934,
@@ -33,8 +33,8 @@
         },
         "VERSION": {
             "size": 8,
-            "sha256": "50890319fdba1cda64df492b25c99e418c5431f348e80f7a4a3cf7b7f5ebb53d",
-            "mtime": "2026-11-26T15:55:52+08:00"
+            "sha256": "fce6085e1ea9149fb9a61617e188cdea19a63e854afb46f281d028c49b97b809",
+            "mtime": "2026-11-26T16:00:28+08:00"
         },
         "api/openapi.json": {
             "size": 4610,
@@ -1451,6 +1451,11 @@
             "sha256": "3ed374d857361eeba93b0b858c32805fcfb278867976ade8a2053ab0319bfd8b",
             "mtime": "2026-11-25T23:31:26+08:00"
         },
+        "bin/batch-design-test-generator.php": {
+            "size": 7620,
+            "sha256": "a7c6ed0bb0dce80cdb3d11bc7fa9b8ca49a96691a9cd88529f7814bdf791fa23",
+            "mtime": "2026-11-26T15:59:06+08:00"
+        },
         "bin/batch-docs-generator.php": {
             "size": 5456,
             "sha256": "980be953caeb4f24c506a56cf7c73ec2d2ca38e1f6f900d2b3fbfe6fef55d507",
@@ -1847,9 +1852,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 14902,
-            "sha256": "3cb93e01bedbe89e8ac2b26162554ac8aa868ce3c2d2b2e47bc68b86f977036c",
-            "mtime": "2026-11-26T15:51:53+08:00"
+            "size": 14974,
+            "sha256": "ab05fcbb8bf60042469da63623f5ea71a379eaafefdc5a451ca3e35ad9301089",
+            "mtime": "2026-11-26T16:00:28+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -1870,6 +1875,11 @@
             "size": 3197,
             "sha256": "efa3334c982709252bdf72be4066f2c5c3688c4c15823cd193b5edb49d66f3f6",
             "mtime": "2026-11-26T15:51:53+08:00"
+        },
+        "bin/run-feature-tests.php": {
+            "size": 1211,
+            "sha256": "961a1ccd44675f8f8afbd521ff65746d7e8515cc2afd68f40b283d82ffb1a802",
+            "mtime": "2026-11-26T15:58:27+08:00"
         },
         "bin/runbook.php": {
             "size": 1288,
@@ -2713,8 +2723,8 @@
         },
         "docs/CLOSURE-REPORT.md": {
             "size": 10064,
-            "sha256": "b94bab6b69c7bc9991f285ccc4a152f84611586936638810c4842e3cfdfa8678",
-            "mtime": "2026-11-26T15:55:52+08:00"
+            "sha256": "a4e60a961bb027cc643b122278e5edf516e6002ce3875282577a4c63bf79bda2",
+            "mtime": "2026-11-26T16:00:28+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -3572,14 +3582,519 @@
             "mtime": "2026-11-26T15:54:04+08:00"
         },
         "docs/SCALE-CAPACITY-REPORT.md": {
-            "size": 1077,
-            "sha256": "300b7b3018f32ad95319a1ba9a28067fb146aa6ec1f3bb18c9a7e36f38ff303e",
-            "mtime": "2026-11-26T15:56:54+08:00"
+            "size": 1080,
+            "sha256": "2764f15ff041ccabc93dc7bf9d1ac0524ba9b5bef95195990de035d9ba938e99",
+            "mtime": "2026-11-26T15:58:33+08:00"
         },
         "docs/SCALE-DATA-ARCHITECTURE-100K-10M.md": {
             "size": 18935,
             "sha256": "7e4b0da7470972c72f4889dca0a1d6cec5ff99f912684c4e59662f01f3a49cd8",
             "mtime": "2026-11-26T15:51:53+08:00"
+        },
+        "docs/SCALE-DESIGN/INDEX.md": {
+            "size": 91,
+            "sha256": "3d9fc341dd1e0fe38be3580fc8c771fe38301774eadd2b9d9db311528ed55077",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F01.md": {
+            "size": 1819,
+            "sha256": "8b4e1e4a3b98f325832c3ea95dd496697c395be40e044983215b74d8451a74e4",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F02.md": {
+            "size": 1825,
+            "sha256": "43d5c59fd5a58683e38012457206907ed996d424ad1ca92bca16b17c21260fbb",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F03.md": {
+            "size": 1819,
+            "sha256": "6b6e6760503ff71e2bcba2ddde431ebf60009eff2c965dfcb68cca63ea4ac808",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F04.md": {
+            "size": 1824,
+            "sha256": "7ac0e144837d22ce23133a8672722102e81b5375b4ba6ef2e4d5f74053b45d9b",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F05.md": {
+            "size": 1822,
+            "sha256": "68fb25de4e63d29e9e304cd6fea7ba96e5fecee53fa2526b0d77218ce85e2dfd",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F06.md": {
+            "size": 1944,
+            "sha256": "1389fe38b5152c5339577cca63c6a89462d1fd36b0f2acbb742ecf4952eb7822",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F07.md": {
+            "size": 1944,
+            "sha256": "97726ce4c6fcb3c3b945309cb2239893affbeccb3db3a08d46a607953a071014",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F08.md": {
+            "size": 1941,
+            "sha256": "7c952230c05db72f11ab1a94b02adf0774acca24bb82ab020dbdd83d217179f1",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F09.md": {
+            "size": 1944,
+            "sha256": "6ba2bcf5a125020000fa3c24a8f2f1349bd61df8aa78ed20846c39d0897d5c46",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M01/F10.md": {
+            "size": 1944,
+            "sha256": "26fb655e24850250ab119b7a4a452c11a3798e42c7f06f36ca38b8e529e19274",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F01.md": {
+            "size": 1968,
+            "sha256": "337eb240072763c5dd1b0043e3cf151c0cad3dc114cec52b49f1f746686a40cc",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F02.md": {
+            "size": 1965,
+            "sha256": "fe21617ddddf1564709431e86ad852d744eaa22b99f7bd60f94aa8c998689020",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F03.md": {
+            "size": 1965,
+            "sha256": "12b58201e18949905eb9f177fd881597e931813bf218a45e7c39793b4fa2818c",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F04.md": {
+            "size": 1965,
+            "sha256": "6dc184a3788a2860af3c0cbca86856e5433143e46d626b24122fe50efbe11b33",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F05.md": {
+            "size": 1974,
+            "sha256": "569dfabbc1e47ab1bece2db56639818dc4341d32f8ebec92df59705473f363a1",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F06.md": {
+            "size": 1974,
+            "sha256": "a1c52cf6591d86074c0a8b7190b8e047eb54030793ca8919151b202aafa03cf3",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F07.md": {
+            "size": 1968,
+            "sha256": "1a4182a231d52615719da64301097cfcdf6626896049144039f67cc90370d378",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F08.md": {
+            "size": 1843,
+            "sha256": "4e04d531428d488bc71c9e3c5de187a0adc33b7416ff58660fffd2935aad7388",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F09.md": {
+            "size": 1974,
+            "sha256": "e3b6fea21969b83918d62704b5b3b58ea77c6094920494a8ebba3c668d0ec1fc",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M02/F10.md": {
+            "size": 1977,
+            "sha256": "916109d772580399d8e7a3704ca6b1ec2f80bea531db047058b0868aefcfbced",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F01.md": {
+            "size": 1943,
+            "sha256": "d2fb51b602d4ac9f146ea5d6abd21cfea76fca640649af292b431aac394cf514",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F02.md": {
+            "size": 1943,
+            "sha256": "22a3f1ac2c1b241fd0cad49ddd003757994a5027668e029de3880ad0f758acf3",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F03.md": {
+            "size": 1937,
+            "sha256": "48b4a73d9c1780ff116f4ec65fd4005fe356598547e9781d530b52aa4d0f9180",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F04.md": {
+            "size": 1937,
+            "sha256": "194cc4a24b3973cfd14f0d373a12d651fdbaf841288644b4870972f20fe9deb9",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F05.md": {
+            "size": 1940,
+            "sha256": "dc149ec55e777f685c19f1ec8323bbe37d7f4260d3159e628a8ee21a39d0fd63",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F06.md": {
+            "size": 1815,
+            "sha256": "be70dddad98f6b8de8cd8c89c959123fa711d17284c86fb228b68c369a6db7e4",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F07.md": {
+            "size": 1943,
+            "sha256": "436014c4403e83a85abf92f8ea322c5fe5aa956171e3a4bc5cd18ca7a78c80f8",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F08.md": {
+            "size": 1943,
+            "sha256": "5d045dce6b527a0ee3f47de2aa14cd0a87ecc77528d1f9d0def2e80a0790838e",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F09.md": {
+            "size": 1934,
+            "sha256": "c3f0a318d4837114ad7195d4ea5b044d62b653c8ebaab0107856c47e1d33dcb4",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M03/F10.md": {
+            "size": 1940,
+            "sha256": "c91e27553dbd9a3c495588d6301ba974555a2232ad9401c9f6add9dc9dc2f229",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F01.md": {
+            "size": 1788,
+            "sha256": "dbf7588a6aa5944218b5826420e8deedcb06ea74809ae17776f649d660d0a873",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F02.md": {
+            "size": 1913,
+            "sha256": "ebc0f4bd92e28380f35627dea8438e1a6ff2785f99da56b83ac8331cd3dd6451",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F03.md": {
+            "size": 1913,
+            "sha256": "2bbaac678da369eeccad0581f86d7d73be2df2bf3338235328a05c337ff7f900",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F04.md": {
+            "size": 1910,
+            "sha256": "4a773bededa5c45158017cbefb7ec28354fdcd0775382526cf75a511f57066cd",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F05.md": {
+            "size": 1910,
+            "sha256": "c8878d0e222cb448b4c4be670b1a20f9eab4c0861e2381d5f06530ea6da253e2",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F06.md": {
+            "size": 1913,
+            "sha256": "9929fd81c630532680a86f66214bc24a8c14596d40a09d64bfa1cd2ca634eef5",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F07.md": {
+            "size": 1911,
+            "sha256": "ae80b0a4a43522ce603972f0ecfadd3de73900a1b299029f7249b15db542fbd9",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F08.md": {
+            "size": 1910,
+            "sha256": "df0566e297d21f7b74f9345c736c42547d775c753ac8895534171ac0c0423b4e",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F09.md": {
+            "size": 1910,
+            "sha256": "e88bd9150156ebb29a0e318833c9ac98399d037626920abadb18636de052e0a2",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M04/F10.md": {
+            "size": 1913,
+            "sha256": "083688b9e462e89be7ad6e0b873f6324431fadb188e316a52262433d901e80ab",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F01.md": {
+            "size": 1907,
+            "sha256": "782238b6ab763e9cd7ac2d2366f976490bd212f83722ba000de91e68da4726af",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F02.md": {
+            "size": 1908,
+            "sha256": "e2c787c282117ee3a6e722eb25594a2eb768d11d89294a0623adb4e338b8992a",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F03.md": {
+            "size": 1910,
+            "sha256": "89582bbefec1b0a2e78c43693ef8cbd84b6e04d532d6165ac9066dfbd4c6dcd3",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F04.md": {
+            "size": 1901,
+            "sha256": "ff19fbcdf9931ab0a1601ebba6198abda86d984309f80d40ef8de98e3fa2e2fc",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F05.md": {
+            "size": 1901,
+            "sha256": "a9b5fc7d5bcbb96c894922a2483b683e42e7109fab52fd9fe9ab75ae047a5a6e",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F06.md": {
+            "size": 1901,
+            "sha256": "ba0a13ead024c4e789eeb40c4379e724ddba027f03895cd9a0fb10413a1673a6",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F07.md": {
+            "size": 1907,
+            "sha256": "8d5c67a710d3157496935d2070b1d0a63cf917c4ea85fa05c1530ebbb02ac1ce",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F08.md": {
+            "size": 1901,
+            "sha256": "7311984cffeee2ddb47b2e10a6cfaaf05c4690ce02d42d950130879b3599dfcf",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F09.md": {
+            "size": 1910,
+            "sha256": "9a2ba6d9e74c1f59c9900de16fae8d78f963840499054ac5c13ce250ffe2f3d4",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M05/F10.md": {
+            "size": 1907,
+            "sha256": "b1256003b0e30482552892de582c2d74a3c3da46cb1b9f6950bf4ebb524d8ccb",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F01.md": {
+            "size": 1907,
+            "sha256": "6005dbf8d1041c5a185f85886cc7a2c7416ac0e4b08f245c48ccac3ef2d506f0",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F02.md": {
+            "size": 1910,
+            "sha256": "b012741a113cbc5073baec20cfdb6e1182059f0293be0aa94809f516d399d53e",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F03.md": {
+            "size": 1910,
+            "sha256": "fd47fdaa73b402dbd3b62b389b05846ed16dffc9cd45825e8121ef4c23030f6b",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F04.md": {
+            "size": 1901,
+            "sha256": "b5425cf8b66974819c0a47370bb1abcf41768c4e7bbffdbd5e7989592d2a476d",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F05.md": {
+            "size": 1907,
+            "sha256": "eec61172881cb7eec5dd04223d9ccaa6c5de4ea7373528d08dbe2b454001abdc",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F06.md": {
+            "size": 1907,
+            "sha256": "48124e23d052b629bfb3fbc8b6d445e3b122e098248304d4f5c5106d1b57ad32",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F07.md": {
+            "size": 1907,
+            "sha256": "fefa75d257fdf6f6a0a3b4b4f70e351e8f09020c92c758a49f38eaa2952653ec",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F08.md": {
+            "size": 1901,
+            "sha256": "be131a9f7f99b9352edef0056643976d1347e646a6abb1a931d73a8a06ed3278",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F09.md": {
+            "size": 1907,
+            "sha256": "b8828c8039f07a047f2c99cb26597d5d1ee6c2c3d758e003d68f565617dda11d",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M06/F10.md": {
+            "size": 1904,
+            "sha256": "1e9f8d170d0b1c3a7843aa4cb06d18ab5c8564b8ebe41d1e600e8d2bc7ed127a",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F01.md": {
+            "size": 1882,
+            "sha256": "2a611308d05c17cdc1595982f886e76b0b4d8d37da1ff901074644a7f1fccf43",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F02.md": {
+            "size": 1891,
+            "sha256": "7ee75615dbe557777b15b4faf319b1cf8a02d6fb798f01e19d0a3f352de785c7",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F03.md": {
+            "size": 1891,
+            "sha256": "a44148ca899db56ac74517163d1abd6a30d7e7a32e35cfa421bf637b0f1afc09",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F04.md": {
+            "size": 1894,
+            "sha256": "c2d831daf5c273366bec2cb1615d2008fc1c01d82be73b9524a7707af66bc37d",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F05.md": {
+            "size": 1885,
+            "sha256": "07d3478f181cd81a4abb153b383f98cd4363028cad03c98608670feb24fdc954",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F06.md": {
+            "size": 1891,
+            "sha256": "a596ced4eb33af8bdd2c545a1c9c58817827d1ce3ba11220a46a7e2ac31a030d",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F07.md": {
+            "size": 1891,
+            "sha256": "a613d91f23dc29e20a8e42c691bcd8beb9d9c21cb70ba72db61cb0033cfa24c9",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F08.md": {
+            "size": 1888,
+            "sha256": "177b9c243a2587ceabc0cf18d0f60d67903d44f2f5f5564f7452b650342620d4",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F09.md": {
+            "size": 1888,
+            "sha256": "874a484959f36268f1e1bd551cd3408d6504bde69436b1ffd248d735f9aea1a0",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M07/F10.md": {
+            "size": 1897,
+            "sha256": "be448f5a05d6708bc44a57f2be4d5370b1867dd58d5886157fbe831d35ad2372",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F01.md": {
+            "size": 1920,
+            "sha256": "2c53385f44de03364e28d6703dadea6e24d63df1c8ea8d5fdef9e15a67d0e9b0",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F02.md": {
+            "size": 1914,
+            "sha256": "1fd4992aa4f548a26a06dcd546425b8ca1bdfdad6c526404f82f57206a1bc97a",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F03.md": {
+            "size": 1911,
+            "sha256": "b40c6a549c27625d3ca04b40c7ed9cc63f8fbaf0a2c8cc22363b19b883d5b681",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F04.md": {
+            "size": 1911,
+            "sha256": "f5d776d6f53d06f6f254ba02ed0a12559246ea172363f81d7db1b01646a626aa",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F05.md": {
+            "size": 1914,
+            "sha256": "0e9d1a930d733887e76181429e7464cd3f203cb845b9afd0d8a7b5b910ab006b",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F06.md": {
+            "size": 1914,
+            "sha256": "0d2e6efef642f7d68001b9f31ab73c6b2d28428c9dec8de65ac6938c601cae95",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F07.md": {
+            "size": 1911,
+            "sha256": "5fc419075696952bb93d2139bb8262da1591cd83a40b7f162e8219bdc2833b27",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F08.md": {
+            "size": 1920,
+            "sha256": "d32d68a7681b73ffc23d9f932af09482ccb186bf0a521a52b6ca0a846265596b",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F09.md": {
+            "size": 1911,
+            "sha256": "22c8e51e964e28fab0245673e28ddcd7bd1a99cf8228047ea19b082439736d7a",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M08/F10.md": {
+            "size": 1911,
+            "sha256": "c288edbfe888f1255a4edf6f74420ec66e62400375c532d5b6f41481572fc720",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F01.md": {
+            "size": 1919,
+            "sha256": "5b7604ca559edbd2dc7e52116b6f8a593caa1f92d5f4976e3598457803bd9e3f",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F02.md": {
+            "size": 1916,
+            "sha256": "05b97fedf61fb1b1e99b0b4b1173aa1760753c057c5840362b6cfdfc5c06c8a8",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F03.md": {
+            "size": 1925,
+            "sha256": "f884469335fe6732b335344b7064dcb7c527f90d55cdc48521ae04b8b19bb720",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F04.md": {
+            "size": 1913,
+            "sha256": "cbb0ffb2301bd6fb29b1a15b6bef0ec23a4599510dc5b933d3f5080ff4f34e1f",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F05.md": {
+            "size": 1919,
+            "sha256": "41bd2b98c90185a5a0a5d112d4c0df77622355de3519bc73a6ea5c2cb80b316c",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F06.md": {
+            "size": 1914,
+            "sha256": "e0f8925a895b26deda0ff6b986881783959cd4292783e253837ec8df25dd3301",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F07.md": {
+            "size": 1925,
+            "sha256": "3ebb33fbf2a31427317816a89a39c9bb75b0035735aebcf4c71f74aa4d92cafa",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F08.md": {
+            "size": 1916,
+            "sha256": "03004de0c21ab319366fbb63dcd9ec6b613a8ae43ae42ace8767a74015626cac",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F09.md": {
+            "size": 1919,
+            "sha256": "976881564e98b02c3ba4afa17dc4c4bf4381325e016c110aeead64b6d4d43f34",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M09/F10.md": {
+            "size": 1919,
+            "sha256": "666e5544c10d1fd8948098ae2113bbeab6e7668e0b9712f164a15c2a508d0654",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F01.md": {
+            "size": 1911,
+            "sha256": "8cb4c98018302e8074fdcdaefbf5f22a09d53a1e59631296b1b7c127e334bd39",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F02.md": {
+            "size": 1914,
+            "sha256": "dede0e63349d584ff44b71f8dc159a83928ae35df8d38393d55a6cd094084271",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F03.md": {
+            "size": 1905,
+            "sha256": "18bd767044f9e64f6744f87466dc5e0f9bb4a01f5f151847c7f3b2ba188a012b",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F04.md": {
+            "size": 1902,
+            "sha256": "5c9feeabe0fc02e548ed12cc916868ea31cfdd703a8e659a54c8b02f40a75d1d",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F05.md": {
+            "size": 1905,
+            "sha256": "9a2aa1f8509ce1610dfec880c2f32c6d0c7f8bd20bbb1d08f7df20fd8665914f",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F06.md": {
+            "size": 1911,
+            "sha256": "c53598ca2355f424c06087df1742d14b244bbdc8362ea5adf699dc8fbed2acf1",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F07.md": {
+            "size": 1914,
+            "sha256": "21df72864a07281d489a123e5a8ca0dab9d052ce67b741aaf5cb46d2216bc394",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F08.md": {
+            "size": 1911,
+            "sha256": "33cefd176061d5d00b660b8db3814cf782e2abf2a0df05d4ad90d4d6dc88cc23",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F09.md": {
+            "size": 1911,
+            "sha256": "075e8791d1115d4750d5e2e8dab202eed88369f183311a5125e629252cce3d45",
+            "mtime": "2026-11-26T15:58:32+08:00"
+        },
+        "docs/SCALE-DESIGN/M10/F10.md": {
+            "size": 1911,
+            "sha256": "8cd7d93773bf686de027db6324185c251d2c3074fa9f03224c6aced096402829",
+            "mtime": "2026-11-26T15:58:32+08:00"
         },
         "docs/SCALE-FEATURE-DOCS/INDEX.md": {
             "size": 6077,
@@ -4087,9 +4602,9 @@
             "mtime": "2026-11-26T15:57:18+08:00"
         },
         "docs/SCALE-TASK-QUEUE-10000.md": {
-            "size": 2842611,
-            "sha256": "15da85977291acfe9b71d739e8e6aacfd0bde20f96c446dbaac5146721dd712a",
-            "mtime": "2026-11-26T15:57:39+08:00"
+            "size": 2836833,
+            "sha256": "b94d4f4670413512b33978504d432ee9250fa03a347211623d2ddd4ad786b210",
+            "mtime": "2026-11-26T15:59:39+08:00"
         },
         "docs/SCALE-WAVE-QUEUE.md": {
             "size": 2304,
@@ -4253,8 +4768,8 @@
         },
         "docs/TEST-MATRIX.md": {
             "size": 4848,
-            "sha256": "cd98d3253b0e57774e5942772f186a097104c174347601000a2eea257c45aeed",
-            "mtime": "2026-11-26T15:55:52+08:00"
+            "sha256": "5ba1802ce82a1047d6787e624767ad296966a0500e41dcd66a392ec9658a8c87",
+            "mtime": "2026-11-26T16:00:28+08:00"
         },
         "docs/TRACEABILITY.md": {
             "size": 14392,
@@ -5490,6 +6005,511 @@
             "size": 2722,
             "sha256": "8dbcdfc2b104de9dcf0cbadadc2f5090a7b69d762e045e5327b657af9864108c",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/scale-features/INDEX.md": {
+            "size": 6938,
+            "sha256": "645afe63311ccbe685d972c4f9f7b16c6e0e4fa094a6c919ebbbbd6fbad2e455",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F01.php": {
+            "size": 1155,
+            "sha256": "f1363fd675cd0a3c4508568e759b6d6478afceba477e994c4d1fc7160302223f",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F02.php": {
+            "size": 1161,
+            "sha256": "6ff154deadb4ac962f78d0a0862d67bc99bfd8cbc8bc4534d7c4d2199c8d99f2",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F03.php": {
+            "size": 1155,
+            "sha256": "abb5c8bec5e397bfe3e33d0a6eeb6b5c25dbadeb372e050d3ea4913ff478427a",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F04.php": {
+            "size": 1160,
+            "sha256": "2b420424a081b362f002a75a97e8f9e44c51c7a5a45b085d1df8b70235812a60",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F05.php": {
+            "size": 1158,
+            "sha256": "20066ff8f5f50ed12bc170ba580dc9ad937c2ca8b3815b386f1f454526d59f51",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F06.php": {
+            "size": 1158,
+            "sha256": "fca1eabfd55bf82c84520f07abf13e6a5649fa5b411a0789263dc995d55b5658",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F07.php": {
+            "size": 1158,
+            "sha256": "4190783d4f3ca82f227d40e17b2534c36786b148135d18cbb8308d34462fbef8",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F08.php": {
+            "size": 1155,
+            "sha256": "7d990a6a6f8ff29a6fb205ba276b8a18313b22012100b650a2fb7f88bfe0f21a",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F09.php": {
+            "size": 1158,
+            "sha256": "2fdba04f4cb67c6dc0e06b23e4277d7c614bcba5b95efbd8edd22e1806fc02b2",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M01_F10.php": {
+            "size": 1158,
+            "sha256": "bd5aabcb1e46b1b9c7b876a368cc31cd1e7373454e7a2313391f04e8ed9db3ee",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F01.php": {
+            "size": 1160,
+            "sha256": "b0d62992d8fed8eaa2278121d1324d022803645f1ff542a79742c17534e2e0b6",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F02.php": {
+            "size": 1157,
+            "sha256": "c9280dce85d0a5cf3fb96f622d48ca7f3b579c0c182b6b3a7ad5c7725599f421",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F03.php": {
+            "size": 1157,
+            "sha256": "7e7ba5b40e43e6af55cd2121a37923306ea3732c42db1bc7bf42e73500cd889d",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F04.php": {
+            "size": 1157,
+            "sha256": "57041c8e044847d836aeed0143cabd225c23d1b33e1973cb729a4e1006c42eeb",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F05.php": {
+            "size": 1166,
+            "sha256": "31ffb200480d0aa81cc7b5564577275963156ddb330e76213517886dc23a5e0a",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F06.php": {
+            "size": 1166,
+            "sha256": "6e3fd4c3d0b1601338e5af0b6e96262d420c3d857e1bc9c66e07b6b57007bab4",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F07.php": {
+            "size": 1160,
+            "sha256": "6f7df5807f19eefddb71c937210ff6360e1db755d284a1990d351d7f21648288",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F08.php": {
+            "size": 1157,
+            "sha256": "151cf23f66a1c285314809985fd2edf499fa67bbb89f7a3b151dae6f8c70c474",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F09.php": {
+            "size": 1166,
+            "sha256": "8a17f619015e8527ef0df86bd7f4377dddc76d7c35822673e9f56609a13c0c01",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M02_F10.php": {
+            "size": 1169,
+            "sha256": "57f131d57ebff6b059c763ae2181532f30c0361b8c00320b394b5b25ca996fd8",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F01.php": {
+            "size": 1219,
+            "sha256": "554855b07421bbbb920b6f3c7a012dbbb2b6113f9bf095022ed1749b68a1ba34",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F02.php": {
+            "size": 1219,
+            "sha256": "f88b590b8cfdac92ad747f5b42dc5f120ff5ab24df680edbbbecbc3afcf235c2",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F03.php": {
+            "size": 1213,
+            "sha256": "ecf2e382ecedbf86b68074c00c2afb1817ed7113504344694b68d26ee88bb582",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F04.php": {
+            "size": 1213,
+            "sha256": "bc5a0fd32e6e4cdec1d430f2d67da7c47cb1e6eff3e31fd00b7f25ad9be6f2e8",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F05.php": {
+            "size": 1216,
+            "sha256": "284f71a1bd11253022bdc710b112edc8df4d92e64b70f48781785568782a9cdf",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F06.php": {
+            "size": 1213,
+            "sha256": "f1f2ab4edc3e86bebe99c7da1461a17494a8da04cf0e33b5d59b54f607ae2c90",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F07.php": {
+            "size": 1219,
+            "sha256": "115d8819cefd5141d3c175c4ea2a510db2ebbe2cc853df005a8b0a27f4f0e150",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F08.php": {
+            "size": 1219,
+            "sha256": "6a47e99dbe6d63f48c2602110b09edaeaece267286c557394129694d274cc430",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F09.php": {
+            "size": 1210,
+            "sha256": "ad96437f23087d336b11842964167e3492a410979ac3ac6a1fc06d5725d7aa21",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M03_F10.php": {
+            "size": 1216,
+            "sha256": "7e797492bade15083876605804e272db87bc7a54de86ea7c7b8faafd5d6a2277",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F01.php": {
+            "size": 1184,
+            "sha256": "f6e3c0fc733119a9946c7ee96db929d807afa181c119ce3cf30c25927db06529",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F02.php": {
+            "size": 1187,
+            "sha256": "113b27bb0af7bfd76aff6b9de974dfecdebb71822df59148aaab79d160fb76ef",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F03.php": {
+            "size": 1187,
+            "sha256": "63ce573c5b12f1b24580f0505f154277383249c005a2b6ba712d8481bfc10f56",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F04.php": {
+            "size": 1184,
+            "sha256": "808919cdee19b7ad9b98d83292a2ea62e36cddd2f7f3f6b122c77db469249050",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F05.php": {
+            "size": 1184,
+            "sha256": "da7992b904213e11fcc5d3b45ef3ed07f505a0cb7dd986729e21984015f9bca8",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F06.php": {
+            "size": 1187,
+            "sha256": "6251b598668d25f357c8beb55ce6fb3e84cb20e94e8c7933432f82052f465e72",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F07.php": {
+            "size": 1185,
+            "sha256": "c2eaf87ee05beeda321d973f668745a3f8299d4015a09b5edb17023dd19f71d1",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F08.php": {
+            "size": 1184,
+            "sha256": "e1462b5793a00b46685ac53e2db982efb5129a70cfd2398c81bb2ff628a46f9a",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F09.php": {
+            "size": 1184,
+            "sha256": "f538de8c5eafa0b8a979b0f00f4390a838cdf437f0afe28c7f42b46a833cb050",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M04_F10.php": {
+            "size": 1187,
+            "sha256": "4cd11fb12463d6e10a01af4cab75d5ce83fa940b7b4ddb722e7bbecd43063be1",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F01.php": {
+            "size": 1172,
+            "sha256": "0d353829bd15e9752a9454abc93b7589a2f6e20112246305bcb5ae4369d857e2",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F02.php": {
+            "size": 1173,
+            "sha256": "7078e77812a09aa5e65c7c7c4f871b33d6bf929a5a494a5bb2ded0e6a8549820",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F03.php": {
+            "size": 1175,
+            "sha256": "d3d1ad7f1f024dece2c00aa2ed903855f49fae019f1b16df07c6fdf3457aa30b",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F04.php": {
+            "size": 1166,
+            "sha256": "e9818e008dec78247eeae17b599713dd792553bcd48798abd6c3edf5ae2d4aec",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F05.php": {
+            "size": 1166,
+            "sha256": "ea67864c1e42de0c3e34f0465e2eef7e806e0b2697f8cbc066bbe2bde9659fe9",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F06.php": {
+            "size": 1166,
+            "sha256": "135e3edd401c1dd3059e057ef2052f2479a35d975942ccb6107027462e1ec3ef",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F07.php": {
+            "size": 1172,
+            "sha256": "c69faab5625b5b6a078e3875d94881e08ddd75f69ef340c74fb4cb4d35e340a5",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F08.php": {
+            "size": 1166,
+            "sha256": "b8eb0c408eab236fe59b0240dc5fb444e1cd8a04f92787516fe8a8e056ef157f",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F09.php": {
+            "size": 1175,
+            "sha256": "14832eb0b0a6670a78407a40557163786c11e35af07d7e8ef0f47dfe61b85d59",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M05_F10.php": {
+            "size": 1172,
+            "sha256": "e9221525840cb409003b73c695a3b232b150bbb714ae8ca0366310bc623d2f7b",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F01.php": {
+            "size": 1239,
+            "sha256": "254c4fd333e35698a92652299df085bd013c8ecf7630ce25bf32f4a20fba6ab3",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F02.php": {
+            "size": 1242,
+            "sha256": "02377c478488dd972bdd77dc486b9785885306ce195de853019d1e2f52e5315b",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F03.php": {
+            "size": 1242,
+            "sha256": "739f9f9c58f11d1e9c6320829fd07ec992a9317b70ab27210f32af0f4c4990d3",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F04.php": {
+            "size": 1233,
+            "sha256": "591b30760a67e3397b6523dc3e4669fc411c06c1eee4ca6123d871687d25ea98",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F05.php": {
+            "size": 1239,
+            "sha256": "b873d8c8fbb83ca398ca0f577eadae7df99d90d76c10ba6c5fddb6207372c693",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F06.php": {
+            "size": 1239,
+            "sha256": "15bb04c34e5d7b256bd126d9528c3397d0dc343d8a0ed450f73374b04c5bd15e",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F07.php": {
+            "size": 1239,
+            "sha256": "6a06d3e16aeac06678848423ba0979dc8813f699b8aac1ce7c9e92fe28ec52c8",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F08.php": {
+            "size": 1233,
+            "sha256": "6a0401fcf0ae481f0052d4839a307e3aef79f8e3a178f949f401aa2e2804415e",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F09.php": {
+            "size": 1239,
+            "sha256": "e1ff186be7ceb3caca7942ee6de95377d6408dd49f17a8fe89aecfa0346d4943",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M06_F10.php": {
+            "size": 1236,
+            "sha256": "41b2fee8005390f9b0bf0e4eb42c552230ec5b5931cb16b32226aab5de5249e2",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F01.php": {
+            "size": 1035,
+            "sha256": "2e098915fc31e2ab580d2f68466b7c98184cbd87d29f14b2ecca688a900d8911",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F02.php": {
+            "size": 1044,
+            "sha256": "d03b80dbeb2f76cdae7cc2c13d6ea20252db7c4b0b5897238f8d7eff1ae6bf60",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F03.php": {
+            "size": 1044,
+            "sha256": "6f54e771547c02b0d94fbe57f7973da1990521b97070acffcc68b3e17342e2da",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F04.php": {
+            "size": 1047,
+            "sha256": "a61aac22788b3152708c47e3e8cfdb089acef261c2d4b3eacc47e90758fdf5a9",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F05.php": {
+            "size": 1038,
+            "sha256": "8d17cbe83607fa88aa8e4066a548a3570db6d34cb630ea64b5bc6b71cb209d34",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F06.php": {
+            "size": 1044,
+            "sha256": "3b07466c8d8b6c34a9f11a6c050addd80ea4ddabd727389f691e1589ecf23787",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F07.php": {
+            "size": 1044,
+            "sha256": "f462b5c1e27ea665723af38da9bb4266a4d76949b102a8a5a922ee284caf46b8",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F08.php": {
+            "size": 1041,
+            "sha256": "aacd7bce9e9fd1755fac1522c35ac853ab541062be44ea10b63450c3da9cf7c9",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F09.php": {
+            "size": 1041,
+            "sha256": "7b6aa3c186518b167d9a5acde27375eb603366908b540de240eb35b8ae5b8be4",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M07_F10.php": {
+            "size": 1050,
+            "sha256": "bf07b764ea8244bb83e50e2cabf8122a4bd6d8f88bb95aeca65217c19195667b",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F01.php": {
+            "size": 1176,
+            "sha256": "4c6d48c56a60f8638a42c8927b2006324b6627663828569062ab778db0a3a761",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F02.php": {
+            "size": 1170,
+            "sha256": "c10af7fa10ac8ba77bac559db92e92a8505800ebaa9f13dcae9e2cbf084357cd",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F03.php": {
+            "size": 1167,
+            "sha256": "6a888cb5ffeee346fe4cf25b882cc0b898a98f63b7ddb1b68d1227c3bf0836b3",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F04.php": {
+            "size": 1167,
+            "sha256": "f35cb80939794b9fc10b6373fae32d9edffffc3f0f0e0d50e79d0b253e0032d3",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F05.php": {
+            "size": 1170,
+            "sha256": "ee9f092cbf35bba4411d24c21a2a0a8c20614a7e546e445ab3d6ebe4ceab038f",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F06.php": {
+            "size": 1170,
+            "sha256": "903f2d2abe09c746bbd92670270f091c7135aa878c2be305253d7353b0a3d457",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F07.php": {
+            "size": 1167,
+            "sha256": "b00800ec5ac8327787bcdba5105b27d64104bb3ecbd2c88365bbf644d69fdfa7",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F08.php": {
+            "size": 1176,
+            "sha256": "fe8c4a8003d94f6f91c9078d867053ac43412d7088597ae0896c9f8836943151",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F09.php": {
+            "size": 1167,
+            "sha256": "f6394ac72e1d48344ef86d8a80588d838df747bd44f9abe3ae7fcefa97d62672",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M08_F10.php": {
+            "size": 1167,
+            "sha256": "38b4f91da08a2d2a231d86bf4e7e4d18219f4f0fc8957303b98ac47780ef52e4",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F01.php": {
+            "size": 1107,
+            "sha256": "002645b5599f077b6bade2ccd02b3512392f64f0c1743d1a184c1c185df4102e",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F02.php": {
+            "size": 1104,
+            "sha256": "398fa45f23c9966e0d53f5ec22802247a277abd6552df42e2798e9ee019a93b4",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F03.php": {
+            "size": 1113,
+            "sha256": "4b0e175571980bdcdf6813e41d164fcbaf802296b86d7a67342023bca31796d6",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F04.php": {
+            "size": 1101,
+            "sha256": "c56bd58e49353c6a5ea1b82d1ff104e03d048925cf17b9950f9aa9fc15ca2e24",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F05.php": {
+            "size": 1107,
+            "sha256": "8732adff22e354e2256de16c5c701a9d8ade91d96a1a502a588ea4cb12a29760",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F06.php": {
+            "size": 1102,
+            "sha256": "6eca3c2c0c3af1c2a9b67ae659cde1471db0660a291de57fb5337884628939e5",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F07.php": {
+            "size": 1113,
+            "sha256": "165bfd69cb49ce77e272759af52fd731f76e741d4461107155a7f880e12fcc15",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F08.php": {
+            "size": 1104,
+            "sha256": "80ec454231240882f4fd6a23fe8180f1cf45305680056c79eab1f328b1d3a3f5",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F09.php": {
+            "size": 1107,
+            "sha256": "e53aeaabf04a0fc13931c0f30637900cb5eb3950a2c18719383e4da50471f7cc",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M09_F10.php": {
+            "size": 1107,
+            "sha256": "fe208e976fc52db27fff9c76ea70d31ab00b3457c0ea98e7b81c49003cec6010",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F01.php": {
+            "size": 1171,
+            "sha256": "795239a7d8be43e20788e3003445e91c7b6468ae7c1cdf91c8ff87f349655d21",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F02.php": {
+            "size": 1174,
+            "sha256": "cfb550b80caf2fef37e581dfb2bdb3798a21b8ffa0c93285201b7ef45a8c6d11",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F03.php": {
+            "size": 1165,
+            "sha256": "a70a2b8e666468fec17fe6a3fbbaef1a35f61a593e3fda44c60e8245008c77f0",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F04.php": {
+            "size": 1162,
+            "sha256": "22ab8e656a51025885e2c02501f2d6010e5254985e8a5447c8355a0450a10bc0",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F05.php": {
+            "size": 1165,
+            "sha256": "a090b75bcb516ea0b1a36e7bdb67700c48998be9511eeceddbe565af96ca5a71",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F06.php": {
+            "size": 1171,
+            "sha256": "dcd57fe063af6966bdd47c5946a2c06f774b720ef3d646cdd2353b8a5424ab18",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F07.php": {
+            "size": 1174,
+            "sha256": "daca943b00a675d001250e87916237187533778a36109d16d55f39400f5bc8a9",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F08.php": {
+            "size": 1171,
+            "sha256": "3572f979871079d4883f0c0945ae8d8d79c85414d82c5689311b3158c2bd3536",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F09.php": {
+            "size": 1171,
+            "sha256": "3c19b930cc6e93512bb09629583850b13bf2d7a194790fc9af96546fdc1baaa2",
+            "mtime": "2026-11-26T15:59:07+08:00"
+        },
+        "tests/scale-features/M10_F10.php": {
+            "size": 1171,
+            "sha256": "9921bcc6b8fcd1e8a28ed8a0392c9e40b76f5d91895837486644de84887bdbc7",
+            "mtime": "2026-11-26T15:59:07+08:00"
         },
         "tests/scale-infra.php": {
             "size": 5782,

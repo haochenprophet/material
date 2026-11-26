@@ -90,15 +90,15 @@
 | ID | 波次 | 阶段 | 模块 | 功能 | 动作 | 优先级 | 类型 | 状态 | 任务 | 范围 | 验收 |
 |---|---:|---|---|---|---|---|---|---|---|---|---|
 | SCALE-00001 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00002 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片键与路由 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00003 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片键与路由 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00004 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片键与路由 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00005 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片键与路由 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00006 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片键与路由 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00007 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片键与路由 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00008 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分片键与路由 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00009 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分片键与路由 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00010 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分片键与路由 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00002 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00003 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00004 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00005 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00006 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00007 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00008 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00009 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00010 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00011 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00012 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00013 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -161,14 +161,14 @@
 | SCALE-00070 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 分片键与路由 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00071 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00072 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00073 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00074 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00075 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00076 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00077 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00078 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00079 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00080 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00073 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00074 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00075 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00076 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00077 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00078 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00079 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00080 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分片键与路由 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00081 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00082 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00083 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -190,15 +190,15 @@
 | SCALE-00099 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00100 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00101 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00102 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00103 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00104 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00105 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00106 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00107 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00108 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00109 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00110 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00102 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00103 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00104 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00105 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00106 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00107 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00108 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00109 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00110 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00111 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00112 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00113 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -259,16 +259,16 @@
 | SCALE-00168 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 分片元数据与注册 · 交互 · 批次8/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00169 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 分片元数据与注册 · 交互 · 批次9/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00170 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 分片元数据与注册 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-00171 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00172 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00173 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00174 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00175 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00176 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00177 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00178 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00179 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00180 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00171 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00172 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00173 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00174 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00175 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00176 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00177 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00178 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00179 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00180 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00181 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00182 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00183 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -290,15 +290,15 @@
 | SCALE-00199 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00200 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00201 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00202 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00203 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00204 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00205 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00206 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00207 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00208 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00209 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00210 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00202 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00203 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00204 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00205 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00206 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00207 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00208 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00209 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00210 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00211 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00212 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00213 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -360,15 +360,15 @@
 | SCALE-00269 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 跨库引用协议 · 交互 · 批次9/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00270 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 跨库引用协议 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00271 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00272 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00273 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00274 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00275 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00276 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00277 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00278 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00279 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00280 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00272 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00273 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00274 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00275 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00276 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00277 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00278 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00279 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00280 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 跨库引用协议 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00281 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00282 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00283 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -390,15 +390,15 @@
 | SCALE-00299 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00300 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00301 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00302 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00303 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00304 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00305 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00306 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00307 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00308 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00309 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00310 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00302 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00303 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00304 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00305 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00306 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00307 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00308 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00309 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00310 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00311 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00312 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00313 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -460,15 +460,15 @@
 | SCALE-00369 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 交互 · 批次9/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00370 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00371 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00372 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00373 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00374 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00375 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00376 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00377 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00378 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00379 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00380 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00372 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00373 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00374 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00375 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00376 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00377 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00378 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00379 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00380 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00381 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00382 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00383 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -490,15 +490,15 @@
 | SCALE-00399 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00400 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00401 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00402 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00403 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00404 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00405 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00406 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00407 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00408 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00409 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00410 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00402 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00403 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00404 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00405 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00406 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00407 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00408 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00409 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00410 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00411 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00412 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00413 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -560,15 +560,15 @@
 | SCALE-00469 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 容量模型与阈值 · 交互 · 批次9/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00470 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 容量模型与阈值 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00471 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00472 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00473 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00474 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00475 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00476 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00477 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00478 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00479 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00480 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00472 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00473 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00474 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00475 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00476 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00477 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00478 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00479 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00480 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00481 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00482 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00483 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -589,16 +589,16 @@
 | SCALE-00498 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00499 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00500 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00501 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00502 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00503 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00504 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00505 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00506 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00507 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00508 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00509 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00510 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00501 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00502 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00503 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00504 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00505 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00506 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00507 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00508 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00509 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00510 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00511 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00512 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00513 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -659,16 +659,16 @@
 | SCALE-00568 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 分区与冷热分层 · 交互 · 批次8/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00569 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 分区与冷热分层 · 交互 · 批次9/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00570 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 分区与冷热分层 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-00571 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00572 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00573 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00574 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00575 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00576 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00577 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00578 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00579 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00580 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00571 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00572 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00573 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00574 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00575 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00576 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00577 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00578 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00579 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00580 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00581 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00582 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00583 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -689,16 +689,16 @@
 | SCALE-00598 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00599 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00600 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00601 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00602 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00603 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00604 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00605 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00606 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00607 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00608 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00609 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00610 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00601 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00602 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00603 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00604 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00605 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00606 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00607 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00608 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00609 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00610 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00611 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00612 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00613 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -759,16 +759,16 @@
 | SCALE-00668 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 读写分离与副本 · 交互 · 批次8/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00669 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 读写分离与副本 · 交互 · 批次9/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00670 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 读写分离与副本 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-00671 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00672 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00673 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00674 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00675 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00676 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00677 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00678 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00679 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00680 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00671 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00672 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00673 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00674 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00675 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00676 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00677 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00678 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00679 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00680 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 读写分离与副本 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00681 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00682 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00683 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -789,16 +789,16 @@
 | SCALE-00698 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00699 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00700 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00701 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00702 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00703 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00704 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00705 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00706 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00707 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00708 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00709 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00710 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00701 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00702 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00703 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00704 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00705 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00706 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00707 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00708 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00709 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00710 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00711 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00712 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00713 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -859,16 +859,16 @@
 | SCALE-00768 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 一致性与事件 · 交互 · 批次8/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00769 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 一致性与事件 · 交互 · 批次9/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00770 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 一致性与事件 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-00771 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00772 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00773 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00774 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00775 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00776 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00777 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00778 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00779 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00780 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00771 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00772 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00773 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00774 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00775 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00776 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00777 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00778 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00779 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00780 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 一致性与事件 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00781 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00782 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00783 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -889,16 +889,16 @@
 | SCALE-00798 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00799 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00800 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00801 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00802 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00803 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00804 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00805 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00806 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00807 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00808 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00809 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00810 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00801 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00802 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00803 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00804 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00805 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00806 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00807 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00808 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00809 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00810 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00811 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00812 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00813 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -959,16 +959,16 @@
 | SCALE-00868 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 交互 · 批次8/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00869 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 交互 · 批次9/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00870 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-00871 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00872 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00873 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00874 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00875 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00876 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00877 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00878 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00879 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00880 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00871 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00872 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00873 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00874 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00875 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00876 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00877 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00878 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00879 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00880 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00881 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00882 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00883 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -989,16 +989,16 @@
 | SCALE-00898 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00899 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00900 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00901 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00902 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00903 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00904 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00905 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00906 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00907 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P1 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00908 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00909 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00910 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P2 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00901 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00902 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00903 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00904 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次4/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00905 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次5/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00906 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次6/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00907 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P1 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次7/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00908 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00909 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-00910 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00911 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00912 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00913 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1060,15 +1060,15 @@
 | SCALE-00969 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 分片观测与巡检 · 交互 · 批次9/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00970 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A07 交互 | P2 | 前端 | PENDING | 数据架构与分片 · 分片观测与巡检 · 交互 · 批次10/10 | database/ app/Data/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-00971 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次1/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00972 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00973 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P0 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00974 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00975 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00976 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00977 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P1 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00978 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00979 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00980 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00972 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次2/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00973 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P0 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次3/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00974 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次4/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00975 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次5/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00976 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次6/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00977 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P1 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次7/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00978 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00979 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-00980 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P2 | 测试 | DONE | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00981 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00982 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00983 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1089,16 +1089,16 @@
 | SCALE-00998 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00999 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01000 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01001 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01002 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01003 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01004 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01005 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01006 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01007 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01008 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01009 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01010 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01001 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01002 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01003 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01004 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01005 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01006 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01007 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01008 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01009 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01010 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01011 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01012 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01013 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1160,15 +1160,15 @@
 | SCALE-01069 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 主体主数据 · 交互 · 批次9/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01070 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 主体主数据 · 交互 · 批次10/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01071 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01072 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01073 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01074 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01075 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01076 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01077 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01078 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01079 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01080 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01072 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01073 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01074 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01075 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01076 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01077 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01078 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01079 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01080 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 主体主数据 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01081 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01082 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01083 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1189,16 +1189,16 @@
 | SCALE-01098 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01099 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01100 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01101 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01102 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01103 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01104 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01105 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01106 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01107 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01108 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01109 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01110 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01101 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01102 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01103 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01104 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01105 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01106 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01107 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01108 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01109 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01110 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01111 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01112 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01113 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1260,15 +1260,15 @@
 | SCALE-01169 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 买家角色 · 交互 · 批次9/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01170 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 买家角色 · 交互 · 批次10/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01171 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01172 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01173 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01174 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01175 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01176 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01177 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01178 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01179 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01180 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01172 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01173 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01174 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01175 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01176 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01177 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01178 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01179 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01180 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 买家角色 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01181 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01182 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01183 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1289,16 +1289,16 @@
 | SCALE-01198 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01199 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01200 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01201 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01202 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01203 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01204 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01205 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01206 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01207 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01208 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01209 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01210 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01201 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01202 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01203 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01204 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01205 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01206 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01207 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01208 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01209 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01210 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01211 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01212 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01213 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1360,15 +1360,15 @@
 | SCALE-01269 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 卖家角色 · 交互 · 批次9/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01270 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 卖家角色 · 交互 · 批次10/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01271 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01272 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01273 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01274 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01275 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01276 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01277 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01278 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01279 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01280 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01272 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01273 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01274 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01275 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01276 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01277 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01278 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01279 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01280 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 卖家角色 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01281 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01282 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01283 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1389,16 +1389,16 @@
 | SCALE-01298 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01299 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01300 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01301 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01302 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01303 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01304 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01305 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01306 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01307 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01308 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01309 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01310 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01301 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01302 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01303 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01304 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01305 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01306 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01307 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01308 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01309 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01310 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01311 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01312 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01313 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1459,16 +1459,16 @@
 | SCALE-01368 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 商家角色 · 交互 · 批次8/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01369 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 商家角色 · 交互 · 批次9/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01370 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 商家角色 · 交互 · 批次10/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-01371 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01372 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01373 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01374 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01375 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01376 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01377 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01378 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01379 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01380 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01371 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01372 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01373 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01374 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01375 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01376 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01377 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01378 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01379 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01380 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 商家角色 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01381 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01382 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01383 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1489,16 +1489,16 @@
 | SCALE-01398 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01399 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01400 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01401 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01402 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01403 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01404 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01405 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01406 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01407 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01408 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01409 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01410 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01401 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01402 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01403 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01404 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01405 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01406 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01407 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01408 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01409 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01410 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01411 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01412 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01413 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1559,16 +1559,16 @@
 | SCALE-01468 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 企业主体与资质 · 交互 · 批次8/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01469 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 企业主体与资质 · 交互 · 批次9/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01470 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 企业主体与资质 · 交互 · 批次10/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-01471 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01472 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01473 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01474 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01475 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01476 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01477 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01478 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01479 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01480 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01471 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01472 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01473 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01474 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01475 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01476 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01477 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01478 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01479 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01480 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 企业主体与资质 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01481 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01482 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01483 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1589,16 +1589,16 @@
 | SCALE-01498 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01499 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01500 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01501 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01502 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01503 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01504 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01505 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01506 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01507 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01508 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01509 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01510 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01501 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01502 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01503 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01504 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01505 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01506 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01507 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01508 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01509 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01510 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01511 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01512 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01513 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1661,14 +1661,14 @@
 | SCALE-01570 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 角色切换与合并 · 交互 · 批次10/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01571 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01572 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01573 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01574 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01575 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01576 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01577 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01578 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01579 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01580 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01573 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01574 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01575 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01576 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01577 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01578 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01579 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01580 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 角色切换与合并 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01581 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01582 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01583 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1689,16 +1689,16 @@
 | SCALE-01598 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01599 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01600 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01601 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01602 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01603 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01604 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01605 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01606 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01607 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01608 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01609 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01610 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01601 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01602 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01603 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01604 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01605 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01606 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01607 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01608 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01609 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01610 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01611 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01612 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01613 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 成员与权限 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1764,11 +1764,11 @@
 | SCALE-01673 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 成员与权限 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01674 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 成员与权限 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01675 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 成员与权限 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01676 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 成员与权限 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01676 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 成员与权限 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01677 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 成员与权限 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01678 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 成员与权限 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01679 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 成员与权限 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01680 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 成员与权限 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01678 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 成员与权限 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01679 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 成员与权限 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01680 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 成员与权限 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01681 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01682 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01683 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1790,15 +1790,15 @@
 | SCALE-01699 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01700 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01701 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01702 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01703 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01704 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01705 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01706 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01707 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01708 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01709 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01710 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01702 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01703 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01704 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01705 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01706 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01707 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01708 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01709 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01710 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01711 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01712 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01713 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1861,14 +1861,14 @@
 | SCALE-01770 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · KYC与实名 · 交互 · 批次10/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01771 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01772 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01773 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01774 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01775 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01776 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01777 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01778 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01779 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01780 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01773 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01774 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01775 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01776 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01777 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01778 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01779 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01780 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · KYC与实名 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01781 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01782 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01783 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1889,16 +1889,16 @@
 | SCALE-01798 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01799 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01800 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01801 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01802 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01803 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01804 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01805 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01806 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01807 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01808 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01809 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01810 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01801 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01802 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01803 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01804 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01805 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01806 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01807 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01808 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01809 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01810 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01811 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01812 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01813 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -1959,16 +1959,16 @@
 | SCALE-01868 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 生命周期与冻结 · 交互 · 批次8/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01869 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 生命周期与冻结 · 交互 · 批次9/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01870 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 生命周期与冻结 · 交互 · 批次10/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-01871 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01872 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01873 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01874 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01875 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01876 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01877 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01878 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01879 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01880 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01871 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01872 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01873 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01874 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01875 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01876 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01877 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01878 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01879 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01880 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 生命周期与冻结 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01881 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01882 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01883 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -1989,16 +1989,16 @@
 | SCALE-01898 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01899 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01900 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01901 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01902 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01903 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01904 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01905 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01906 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01907 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P1 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01908 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01909 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01910 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P2 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01901 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01902 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01903 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01904 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次4/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01905 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次5/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01906 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次6/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01907 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P1 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次7/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01908 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01909 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-01910 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01911 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01912 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01913 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2059,16 +2059,16 @@
 | SCALE-01968 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 主体风险与黑名单 · 交互 · 批次8/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01969 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 主体风险与黑名单 · 交互 · 批次9/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-01970 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A07 交互 | P2 | 前端 | PENDING | 主体与角色 · 主体风险与黑名单 · 交互 · 批次10/10 | database/ app/Domain/ app/Repository/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-01971 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01972 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01973 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P0 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01974 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01975 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01976 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01977 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P1 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01978 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01979 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01980 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01971 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次1/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01972 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次2/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01973 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P0 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次3/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01974 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次4/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01975 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次5/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01976 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次6/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01977 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P1 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次7/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01978 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01979 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-01980 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P2 | 测试 | DONE | 主体与角色 · 主体风险与黑名单 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01981 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01982 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01983 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2089,16 +2089,16 @@
 | SCALE-01998 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01999 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02000 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02001 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02002 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02003 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02004 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02005 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02006 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02007 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02008 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02009 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02010 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02001 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02002 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02003 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02004 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02005 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02006 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02007 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02008 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02009 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02010 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02011 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02012 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02013 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2160,15 +2160,15 @@
 | SCALE-02069 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 物料主表与编码 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02070 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 物料主表与编码 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02071 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02072 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02073 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02074 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02075 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02076 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02077 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02078 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02079 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02080 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02072 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02073 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02074 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02075 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02076 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02077 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02078 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02079 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02080 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 物料主表与编码 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02081 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02082 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02083 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2189,16 +2189,16 @@
 | SCALE-02098 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02099 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02100 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02101 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02102 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02103 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02104 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02105 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02106 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02107 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02108 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02109 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02110 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02101 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02102 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02103 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02104 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02105 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02106 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02107 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02108 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02109 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02110 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02111 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02112 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02113 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2259,16 +2259,16 @@
 | SCALE-02168 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 属性体系与模板 · 交互 · 批次8/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02169 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 属性体系与模板 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02170 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 属性体系与模板 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-02171 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02172 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02173 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02174 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02175 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02176 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02177 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02178 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02179 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02180 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02171 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02172 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02173 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02174 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02175 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02176 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02177 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02178 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02179 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02180 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 属性体系与模板 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02181 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02182 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02183 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2289,16 +2289,16 @@
 | SCALE-02198 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02199 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02200 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02201 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02202 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02203 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02204 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02205 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02206 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02207 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02208 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02209 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02210 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02201 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02202 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02203 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02204 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02205 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02206 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02207 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02208 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02209 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02210 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02211 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02212 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02213 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2360,15 +2360,15 @@
 | SCALE-02269 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 热属性索引 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02270 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 热属性索引 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02271 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02272 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02273 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02274 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02275 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02276 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02277 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02278 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02279 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02280 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02272 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02273 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02274 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02275 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02276 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02277 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02278 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02279 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02280 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 热属性索引 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02281 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02282 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02283 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2389,16 +2389,16 @@
 | SCALE-02298 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02299 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02300 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02301 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02302 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02303 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02304 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02305 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02306 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02307 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02308 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02309 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02310 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02301 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02302 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02303 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02304 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02305 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02306 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02307 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02308 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02309 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02310 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02311 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02312 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02313 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2459,16 +2459,16 @@
 | SCALE-02368 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 类目与品牌 · 交互 · 批次8/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02369 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 类目与品牌 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02370 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 类目与品牌 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-02371 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02372 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02373 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02374 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02375 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02376 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02377 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02378 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02379 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02380 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02371 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02372 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02373 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02374 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02375 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02376 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02377 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02378 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02379 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02380 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 类目与品牌 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02381 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02382 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02383 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2489,16 +2489,16 @@
 | SCALE-02398 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02399 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02400 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02401 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02402 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02403 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02404 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02405 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02406 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02407 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02408 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02409 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02410 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02401 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02402 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02403 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02404 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02405 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02406 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02407 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02408 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02409 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02410 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02411 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02412 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02413 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2559,16 +2559,16 @@
 | SCALE-02468 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 替代料与关联 · 交互 · 批次8/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02469 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 替代料与关联 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02470 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 替代料与关联 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-02471 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02472 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02473 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02474 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02475 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02476 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02477 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02478 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02479 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02480 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02471 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02472 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02473 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02474 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02475 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02476 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02477 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02478 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02479 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02480 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 替代料与关联 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02481 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02482 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02483 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2590,15 +2590,15 @@
 | SCALE-02499 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02500 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02501 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02502 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02503 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02504 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02505 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02506 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02507 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02508 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02509 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02510 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02502 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02503 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02504 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02505 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02506 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02507 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02508 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02509 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02510 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02511 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02512 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02513 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2662,13 +2662,13 @@
 | SCALE-02571 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02572 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02573 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02574 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02575 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02576 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02577 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02578 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02579 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02580 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02574 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02575 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02576 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02577 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02578 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02579 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02580 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02581 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02582 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02583 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2689,16 +2689,16 @@
 | SCALE-02598 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02599 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02600 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02601 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02602 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02603 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02604 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02605 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02606 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02607 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02608 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02609 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02610 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02601 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02602 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02603 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02604 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02605 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02606 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02607 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02608 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02609 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02610 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02611 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02612 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02613 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2760,15 +2760,15 @@
 | SCALE-02669 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 数据质量与校验 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02670 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 数据质量与校验 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02671 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02672 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02673 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02674 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02675 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02676 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02677 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02678 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02679 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02680 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02672 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02673 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02674 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02675 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02676 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02677 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02678 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02679 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02680 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 数据质量与校验 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02681 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02682 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02683 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2789,16 +2789,16 @@
 | SCALE-02698 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02699 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02700 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02701 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02702 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02703 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02704 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02705 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02706 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02707 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02708 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02709 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02710 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02701 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02702 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02703 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02704 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02705 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02706 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02707 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02708 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02709 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02710 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02711 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02712 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02713 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2860,15 +2860,15 @@
 | SCALE-02769 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 批量导入与对账 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02770 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 批量导入与对账 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02771 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02772 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02772 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02773 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02774 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02775 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02776 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02777 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02778 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02779 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02780 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02777 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02778 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02779 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02780 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02781 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02782 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02783 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2889,16 +2889,16 @@
 | SCALE-02798 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02799 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02800 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02801 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02802 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02803 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02804 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02805 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02806 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02807 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02808 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02809 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02810 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02801 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02802 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02803 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02804 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02805 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02806 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02807 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02808 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02809 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02810 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02811 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02812 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02813 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -2959,16 +2959,16 @@
 | SCALE-02868 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 冷热归档 · 交互 · 批次8/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02869 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 冷热归档 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02870 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 冷热归档 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-02871 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02872 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02873 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02874 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02875 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02876 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02877 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02878 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02879 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02880 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02871 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02872 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02873 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02874 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02875 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02876 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02877 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02878 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02879 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02880 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 冷热归档 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02881 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02882 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02883 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -2989,16 +2989,16 @@
 | SCALE-02898 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02899 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02900 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02901 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02902 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02903 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02904 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02905 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02906 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02907 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P1 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02908 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02909 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02910 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P2 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02901 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02902 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02903 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02904 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次4/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02905 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次5/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02906 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次6/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02907 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P1 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次7/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02908 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02909 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-02910 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02911 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02912 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02913 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3059,16 +3059,16 @@
 | SCALE-02968 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 物料搜索文档 · 交互 · 批次8/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02969 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 物料搜索文档 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02970 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 物料搜索文档 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-02971 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02972 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02973 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02974 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02975 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02976 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02977 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02978 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02979 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02980 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02971 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02972 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02973 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02974 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02975 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02976 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02977 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P1 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次7/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02978 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02979 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02980 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P2 | 测试 | DONE | 物料主数据 10M · 物料搜索文档 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02981 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02982 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-02983 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3090,15 +3090,15 @@
 | SCALE-02999 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03000 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03001 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03002 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03003 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03004 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03005 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03006 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03007 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03008 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03009 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03010 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03002 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03003 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03004 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03005 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03006 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03007 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03008 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03009 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03010 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03011 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03012 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03013 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3161,14 +3161,14 @@
 | SCALE-03070 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 索引构建 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03071 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03072 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03073 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03073 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03074 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03075 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03076 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03077 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03078 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03077 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03078 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03079 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03080 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03080 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03081 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03082 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03083 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3189,16 +3189,16 @@
 | SCALE-03098 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03099 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03100 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03101 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03102 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03103 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03104 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03105 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03106 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03107 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03108 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03109 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03110 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03101 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03102 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03103 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03104 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03105 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03106 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03107 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03108 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03109 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03110 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03111 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03112 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03113 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3259,16 +3259,16 @@
 | SCALE-03168 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 聚合与筛选 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03169 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 聚合与筛选 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03170 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 聚合与筛选 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03171 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03172 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03173 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03174 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03175 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03176 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03177 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03178 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03179 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03180 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03171 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03172 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03173 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03174 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03175 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03176 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03177 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03178 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03179 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03180 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 聚合与筛选 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03181 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03182 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03183 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3289,16 +3289,16 @@
 | SCALE-03198 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03199 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03200 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03201 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03202 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03203 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03204 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03205 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03206 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03207 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03208 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03209 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03210 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03201 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03202 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03203 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03204 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03205 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03206 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03207 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03208 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03209 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03210 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03211 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03212 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03213 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3359,16 +3359,16 @@
 | SCALE-03268 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 排序与召回 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03269 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 排序与召回 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03270 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 排序与召回 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03271 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03272 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03273 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03274 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03275 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03276 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03277 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03278 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03279 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03280 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03271 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03272 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03273 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03274 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03275 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03276 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03277 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03278 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03279 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03280 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 排序与召回 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03281 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03282 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03283 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3389,16 +3389,16 @@
 | SCALE-03298 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03299 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03300 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03301 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03302 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03303 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03304 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03305 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03306 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03307 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03308 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03309 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03310 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03301 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03302 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03303 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03304 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03305 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03306 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03307 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03308 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03309 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03310 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03311 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03312 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03313 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3459,16 +3459,16 @@
 | SCALE-03368 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03369 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03370 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03371 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03372 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03373 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03374 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03375 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03376 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03377 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03378 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03379 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03380 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03371 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03372 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03373 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03374 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03375 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03376 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03377 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03378 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03379 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03380 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03381 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03382 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03383 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3489,16 +3489,16 @@
 | SCALE-03398 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03399 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03400 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03401 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03402 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03403 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03404 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03405 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03406 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03407 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03408 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03409 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03410 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03401 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03402 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03403 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03404 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03405 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03406 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03407 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03408 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03409 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03410 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03411 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03412 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03413 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3560,15 +3560,15 @@
 | SCALE-03469 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03470 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03471 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03472 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03473 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03474 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03475 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03476 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03477 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03478 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03479 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03480 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03472 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03473 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03474 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03475 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03476 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03477 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03478 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03479 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03480 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03481 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03482 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03483 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3589,16 +3589,16 @@
 | SCALE-03498 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03499 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03500 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03501 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03502 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03503 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03504 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03505 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03506 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03507 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03508 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03509 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03510 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03501 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03502 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03503 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03504 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03505 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03506 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03507 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03508 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03509 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03510 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03511 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03512 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03513 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3659,16 +3659,16 @@
 | SCALE-03568 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 店铺与商品 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03569 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 店铺与商品 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03570 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 店铺与商品 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03571 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03572 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03573 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03574 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03575 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03576 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03577 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03578 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03579 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03580 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03571 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03572 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03573 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03574 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03575 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03576 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03577 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03578 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03579 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03580 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 店铺与商品 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03581 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03582 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03583 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3689,16 +3689,16 @@
 | SCALE-03598 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03599 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03600 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03601 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03602 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03603 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03604 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03605 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03606 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03607 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03608 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03609 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03610 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03601 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03602 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03603 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03604 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03605 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03606 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03607 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03608 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03609 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03610 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03611 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03612 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03613 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3759,16 +3759,16 @@
 | SCALE-03668 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · SEO 落地页 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03669 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · SEO 落地页 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03670 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · SEO 落地页 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03671 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03672 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03673 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03674 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03675 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03676 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03677 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03678 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03679 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03680 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03671 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03672 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03673 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03674 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03675 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03676 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03677 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03678 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03679 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03680 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · SEO 落地页 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03681 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03682 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03683 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3789,16 +3789,16 @@
 | SCALE-03698 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03699 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03700 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03701 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03702 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03703 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03704 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03705 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03706 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03707 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03708 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03709 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03710 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03701 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03702 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03703 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03704 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03705 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03706 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03707 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03708 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03709 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03710 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03711 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03712 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03713 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3860,15 +3860,15 @@
 | SCALE-03769 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索缓存 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03770 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索缓存 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03771 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03772 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03773 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03774 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03775 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03776 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03777 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03778 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03779 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03780 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03772 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03773 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03774 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03775 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03776 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03777 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03778 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03779 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03780 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 搜索缓存 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03781 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03782 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03783 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3889,16 +3889,16 @@
 | SCALE-03798 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03799 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03800 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03801 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03802 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03803 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03804 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03805 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03806 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03807 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03808 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03809 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03810 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03801 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03802 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03803 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03804 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03805 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03806 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03807 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03808 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03809 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03810 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03811 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03812 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03813 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -3961,14 +3961,14 @@
 | SCALE-03870 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索埋点 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03871 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03872 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03873 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03874 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03875 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03876 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03877 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03878 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03879 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03880 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03873 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03874 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03875 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03876 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03877 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03878 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03879 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03880 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03881 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03882 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03883 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -3989,16 +3989,16 @@
 | SCALE-03898 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03899 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03900 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03901 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03902 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03903 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03904 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03905 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03906 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03907 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P1 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03908 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03909 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03910 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P2 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03901 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03902 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03903 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03904 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03905 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03906 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03907 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P1 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03908 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03909 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-03910 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03911 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03912 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03913 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4059,16 +4059,16 @@
 | SCALE-03968 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 降级与兜底 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03969 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 降级与兜底 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03970 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 降级与兜底 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03971 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03971 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03972 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03973 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03974 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03975 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03976 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03977 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03978 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03979 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03980 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03973 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03974 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03975 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03976 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03977 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03978 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03979 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03980 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 降级与兜底 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03981 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03982 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-03983 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4089,16 +4089,16 @@
 | SCALE-03998 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03999 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04000 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04001 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04002 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04003 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04004 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04005 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04006 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04007 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04008 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04009 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04010 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04001 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04002 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04003 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04004 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04005 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04006 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04007 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04008 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04009 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04010 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04011 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04012 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04013 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4159,16 +4159,16 @@
 | SCALE-04068 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 采购需求 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04069 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 采购需求 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04070 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 采购需求 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04071 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04072 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04073 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04074 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04075 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04076 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04077 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04078 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04079 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04080 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04071 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04072 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04073 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04074 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04075 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04076 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04077 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04078 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04079 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04080 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 采购需求 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04081 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04082 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04083 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4189,16 +4189,16 @@
 | SCALE-04098 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04099 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04100 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04101 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04102 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04103 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04104 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04105 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04106 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04107 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04108 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04109 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04110 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04101 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04102 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04103 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04104 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04105 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04106 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04107 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04108 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04109 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04110 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04111 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04112 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04113 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4260,15 +4260,15 @@
 | SCALE-04169 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · RFQ 与报价 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04170 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · RFQ 与报价 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04171 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04172 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04173 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04174 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04175 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04176 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04177 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04178 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04179 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04180 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04172 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04173 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04174 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04175 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04176 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04177 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04178 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04179 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04180 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · RFQ 与报价 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04181 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04182 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04183 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4289,16 +4289,16 @@
 | SCALE-04198 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04199 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04200 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04201 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04202 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04203 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04204 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04205 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04206 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04207 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04208 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04209 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04210 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04201 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04202 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04203 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04204 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04205 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04206 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04207 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04208 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04209 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04210 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04211 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04212 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04213 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4360,15 +4360,15 @@
 | SCALE-04269 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 比价与选择 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04270 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 比价与选择 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04271 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04272 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04273 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04274 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04275 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04276 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04277 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04278 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04279 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04280 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04272 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04273 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04274 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04275 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04276 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04277 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04278 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04279 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04280 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04281 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04282 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04283 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4389,16 +4389,16 @@
 | SCALE-04298 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04299 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04300 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04301 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04302 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04303 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04304 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04305 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04306 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04307 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04308 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04309 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04310 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04301 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04302 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04303 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04304 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04305 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04306 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04307 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04308 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04309 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04310 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04311 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04312 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04313 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4459,16 +4459,16 @@
 | SCALE-04368 | 18 | S3 | M05 供需与交易 | F04 合同 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 合同 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04369 | 18 | S3 | M05 供需与交易 | F04 合同 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 合同 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04370 | 18 | S3 | M05 供需与交易 | F04 合同 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 合同 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04371 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04372 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04373 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04374 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04375 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04376 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04377 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04378 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04379 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04380 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04371 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04372 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04373 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04374 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04375 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04376 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04377 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04378 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04379 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04380 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 合同 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04381 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04382 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04383 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4489,16 +4489,16 @@
 | SCALE-04398 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04399 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04400 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04401 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04402 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04403 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04404 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04405 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04406 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04407 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04408 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04409 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04410 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04401 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04402 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04403 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04404 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04405 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04406 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04407 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04408 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04409 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04410 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04411 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04412 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04413 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4563,12 +4563,12 @@
 | SCALE-04472 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04473 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04474 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04475 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 订单 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04476 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 订单 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04477 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 订单 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04478 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 订单 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04479 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 订单 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04480 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 订单 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04475 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04476 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04477 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04478 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04479 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04480 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04481 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04482 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04483 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4589,16 +4589,16 @@
 | SCALE-04498 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04499 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04500 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04501 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04502 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04503 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04504 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04505 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04506 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04507 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04508 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04509 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04510 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04501 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04502 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04503 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04504 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04505 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04506 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04507 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04508 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04509 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04510 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04511 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04512 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04513 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4659,16 +4659,16 @@
 | SCALE-04568 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04569 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04570 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04571 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04572 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04573 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04574 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04575 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04576 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04577 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04578 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04579 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04580 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04571 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04572 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04573 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04574 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04575 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04576 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04577 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04578 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04579 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04580 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04581 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04582 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04583 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4689,16 +4689,16 @@
 | SCALE-04598 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04599 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04600 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04601 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04602 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04603 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04604 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04605 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04606 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04607 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04608 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04609 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04610 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04601 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04602 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04603 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04604 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04605 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04606 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04607 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04608 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04609 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04610 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04611 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04612 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04613 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4759,16 +4759,16 @@
 | SCALE-04668 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 结算分账 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04669 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 结算分账 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04670 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 结算分账 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04671 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04672 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04673 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04674 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04675 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04676 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04677 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04678 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04679 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04680 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04671 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04672 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04673 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04674 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04675 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04676 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04677 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04678 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04679 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04680 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 结算分账 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04681 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04682 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04683 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4789,16 +4789,16 @@
 | SCALE-04698 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04699 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04700 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04701 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04702 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04703 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04704 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04705 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04706 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04707 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04708 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04709 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04710 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04701 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04702 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04703 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04704 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04705 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04706 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04707 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04708 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04709 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04710 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04711 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04712 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04713 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4859,16 +4859,16 @@
 | SCALE-04768 | 20 | S3 | M05 供需与交易 | F08 售后 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 售后 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04769 | 20 | S3 | M05 供需与交易 | F08 售后 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 售后 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04770 | 20 | S3 | M05 供需与交易 | F08 售后 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 售后 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04771 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04772 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04773 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04774 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04775 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04776 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04777 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04778 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04779 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04780 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04771 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04772 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04773 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04774 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04775 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04776 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04777 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04778 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04779 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04780 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 售后 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04781 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04782 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04783 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4889,16 +4889,16 @@
 | SCALE-04798 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04799 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04800 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04801 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04802 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04803 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04804 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04805 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04806 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04807 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04808 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04809 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04810 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04801 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04802 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04803 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04804 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04805 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04806 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04807 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04808 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04809 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04810 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04811 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04812 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04813 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -4959,16 +4959,16 @@
 | SCALE-04868 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 信用与账期 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04869 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 信用与账期 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04870 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 信用与账期 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04871 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04872 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04873 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04874 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04875 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04876 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04877 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04878 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04879 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04880 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04871 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04872 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04873 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04874 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04875 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04876 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04877 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04878 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04879 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04880 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 信用与账期 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04881 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04882 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04883 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -4989,16 +4989,16 @@
 | SCALE-04898 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04899 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04900 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04901 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04902 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04903 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04904 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04905 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04906 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04907 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P1 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04908 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04909 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04910 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P2 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04901 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04902 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04903 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P0 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04904 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次4/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04905 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次5/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04906 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次6/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04907 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P1 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次7/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04908 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04909 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-04910 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04911 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04912 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04913 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5059,16 +5059,16 @@
 | SCALE-04968 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 交易风控 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04969 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 交易风控 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04970 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 交易风控 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04971 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04972 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04973 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04974 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04975 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04976 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04977 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04978 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04979 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04980 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04971 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04972 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04973 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04974 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04975 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次5/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04976 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次6/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04977 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P1 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次7/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04978 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04979 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04980 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P2 | 测试 | DONE | 供需与交易 · 交易风控 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04981 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04982 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-04983 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5089,16 +5089,16 @@
 | SCALE-04998 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04999 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05000 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05001 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05002 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05003 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05004 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05005 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05006 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05007 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05008 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05009 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05010 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05001 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05002 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05003 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05004 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05005 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05006 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05007 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05008 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05009 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05010 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05011 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05012 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05013 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5159,16 +5159,16 @@
 | SCALE-05068 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 多仓库存 · 交互 · 批次8/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05069 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 多仓库存 · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05070 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 多仓库存 · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-05071 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05072 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05073 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05074 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05075 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05076 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05077 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05078 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05079 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05080 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05071 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05072 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05073 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05074 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05075 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05076 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05077 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05078 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05079 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05080 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 多仓库存 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05081 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05082 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05083 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5189,16 +5189,16 @@
 | SCALE-05098 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05099 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05100 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05101 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05102 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05103 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05104 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05105 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05106 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05107 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05108 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05109 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05110 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05101 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05102 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05103 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05104 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05105 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05106 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05107 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05108 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05109 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05110 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05111 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05112 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05113 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5262,13 +5262,13 @@
 | SCALE-05171 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05172 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05173 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05174 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05175 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05176 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05177 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05178 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05179 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05180 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05174 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05175 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05176 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05177 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05178 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05179 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05180 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05181 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05182 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05183 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5289,16 +5289,16 @@
 | SCALE-05198 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05199 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05200 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05201 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05202 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05203 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05204 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05205 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05206 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05207 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05208 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05209 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05210 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05201 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05202 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05203 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05204 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05205 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05206 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05207 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05208 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05209 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05210 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05211 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05212 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05213 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5359,16 +5359,16 @@
 | SCALE-05268 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 批次与效期 · 交互 · 批次8/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05269 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 批次与效期 · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05270 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 批次与效期 · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-05271 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05272 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05273 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05274 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05275 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05276 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05277 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05278 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05279 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05280 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05271 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05272 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05273 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05274 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05275 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05276 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05277 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05278 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05279 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05280 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 批次与效期 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05281 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05282 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05283 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5389,16 +5389,16 @@
 | SCALE-05298 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05299 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05300 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05301 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05302 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05303 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05304 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05305 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05306 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05307 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05308 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05309 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05310 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05301 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05302 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05303 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05304 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05305 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05306 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05307 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05308 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05309 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05310 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05311 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05312 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05313 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5459,16 +5459,16 @@
 | SCALE-05368 | 22 | S3 | M06 库存与履约 | F04 调拨 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 调拨 · 交互 · 批次8/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05369 | 22 | S3 | M06 库存与履约 | F04 调拨 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 调拨 · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05370 | 22 | S3 | M06 库存与履约 | F04 调拨 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 调拨 · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-05371 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05372 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05373 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05374 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05375 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05376 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05377 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05378 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05379 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05380 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05371 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05372 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05373 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05374 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05375 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05376 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05377 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05378 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05379 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05380 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 调拨 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05381 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05382 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05383 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5489,16 +5489,16 @@
 | SCALE-05398 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05399 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05400 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05401 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05402 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05403 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05404 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05405 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05406 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05407 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05408 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05409 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05410 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05401 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05402 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05403 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05404 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05405 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05406 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05407 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05408 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05409 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05410 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05411 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05412 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05413 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5559,16 +5559,16 @@
 | SCALE-05468 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 履约计划 · 交互 · 批次8/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05469 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 履约计划 · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05470 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 履约计划 · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-05471 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05472 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05473 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05474 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05475 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05476 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05477 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05478 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05479 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05480 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05471 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05472 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05473 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05474 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05475 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05476 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05477 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05478 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05479 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05480 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 履约计划 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05481 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05482 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05483 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5589,16 +5589,16 @@
 | SCALE-05498 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05499 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05500 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05501 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05502 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05503 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05504 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05505 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05506 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05507 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05508 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05509 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05510 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05501 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05502 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05503 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05504 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05505 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05506 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05507 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05508 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05509 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05510 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05511 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05512 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05513 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5659,16 +5659,16 @@
 | SCALE-05568 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 物流轨迹 · 交互 · 批次8/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05569 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 物流轨迹 · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05570 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 物流轨迹 · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-05571 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05572 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05573 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05574 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05575 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05576 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05577 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05578 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05579 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05580 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05571 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05572 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05573 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05574 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05575 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05576 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05577 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05578 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05579 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05580 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 物流轨迹 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05581 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05582 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05583 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5689,16 +5689,16 @@
 | SCALE-05598 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05599 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05600 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05601 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05602 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05603 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05604 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05605 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05606 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05607 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05608 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05609 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05610 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05601 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05602 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05603 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05604 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05605 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05606 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05607 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05608 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05609 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05610 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05611 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05612 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05613 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5759,16 +5759,16 @@
 | SCALE-05668 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 逆向物流 · 交互 · 批次8/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05669 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 逆向物流 · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05670 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 逆向物流 · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-05671 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05672 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05673 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05674 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05675 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05676 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05677 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05678 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05679 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05680 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05671 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05672 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05673 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05674 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05675 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05676 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05677 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05678 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05679 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05680 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 逆向物流 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05681 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05682 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05683 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5789,16 +5789,16 @@
 | SCALE-05698 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05699 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05700 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05701 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05702 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05703 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05704 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05705 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05706 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05707 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05708 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05709 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05710 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05701 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05702 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05703 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05704 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05705 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05706 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05707 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05708 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05709 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05710 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05711 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05712 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05713 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5859,16 +5859,16 @@
 | SCALE-05768 | 24 | S3 | M06 库存与履约 | F08 盘点 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 盘点 · 交互 · 批次8/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05769 | 24 | S3 | M06 库存与履约 | F08 盘点 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 盘点 · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05770 | 24 | S3 | M06 库存与履约 | F08 盘点 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 盘点 · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-05771 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05772 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05773 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05774 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05775 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05776 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05777 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05778 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05779 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05780 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05771 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05772 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05773 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05774 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05775 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05776 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05777 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05778 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05779 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05780 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 盘点 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05781 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05782 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05783 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5889,16 +5889,16 @@
 | SCALE-05798 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05799 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05800 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05801 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05802 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05803 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05804 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05805 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05806 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05807 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05808 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05809 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05810 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05801 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05802 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05803 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05804 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05805 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05806 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05807 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05808 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05809 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05810 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05811 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05812 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05813 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -5960,15 +5960,15 @@
 | SCALE-05869 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 库存预警 · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05870 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 库存预警 · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05871 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05872 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05873 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05874 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05875 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05876 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05877 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05878 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05879 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05880 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05872 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05873 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05874 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05875 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05876 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05877 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05878 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05879 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05880 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 库存预警 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05881 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05882 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05883 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -5989,16 +5989,16 @@
 | SCALE-05898 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05899 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05900 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05901 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05902 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05903 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05904 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05905 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05906 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05907 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P1 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05908 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05909 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05910 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P2 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05901 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05902 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05903 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P0 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05904 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次4/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05905 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次5/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05906 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次6/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05907 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P1 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次7/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05908 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05909 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-05910 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05911 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05912 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05913 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6059,16 +6059,16 @@
 | SCALE-05968 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 履约SLA · 交互 · 批次8/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05969 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 履约SLA · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05970 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 履约SLA · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-05971 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05972 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05973 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05974 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05975 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05976 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05977 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05978 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05979 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05980 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05971 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05972 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05973 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05974 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05975 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05976 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次6/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05977 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P1 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次7/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05978 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05979 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05980 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P2 | 测试 | DONE | 库存与履约 · 履约SLA · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05981 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05982 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05983 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6089,16 +6089,16 @@
 | SCALE-05998 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05999 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06000 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06001 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06002 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06003 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06004 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06005 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06006 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06007 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06008 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06009 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06010 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06001 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06002 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06003 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06004 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06005 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06006 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06007 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06008 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06009 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06010 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06011 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06012 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06013 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6159,16 +6159,16 @@
 | SCALE-06068 | 25 | S4 | M07 网站与门户 | F01 首页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 首页 · 交互 · 批次8/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06069 | 25 | S4 | M07 网站与门户 | F01 首页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 首页 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06070 | 25 | S4 | M07 网站与门户 | F01 首页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 首页 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-06071 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06072 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06073 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06074 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06075 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06076 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06077 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06078 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06079 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06080 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06071 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06072 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06073 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06074 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06075 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06076 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06077 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06078 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06079 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06080 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 首页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06081 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06082 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06083 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6189,16 +6189,16 @@
 | SCALE-06098 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06099 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06100 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06101 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06102 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06103 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06104 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06105 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06106 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06107 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06108 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06109 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06110 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06101 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06102 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06103 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06104 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06105 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06106 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06107 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06108 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06109 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06110 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06111 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06112 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06113 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6259,16 +6259,16 @@
 | SCALE-06168 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 企业名录页 · 交互 · 批次8/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06169 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 企业名录页 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06170 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 企业名录页 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-06171 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06172 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06173 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06174 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06175 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06176 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06177 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06178 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06179 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06180 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06171 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06172 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06173 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06174 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06175 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06176 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06177 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06178 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06179 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06180 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 企业名录页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06181 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06182 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06183 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6289,16 +6289,16 @@
 | SCALE-06198 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06199 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06200 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06201 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06202 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06203 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06204 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06205 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06206 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06207 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06208 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06209 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06210 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06201 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06202 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06203 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06204 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06205 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06206 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06207 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06208 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06209 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06210 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06211 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06212 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06213 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6360,15 +6360,15 @@
 | SCALE-06269 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 企业详情页 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06270 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 企业详情页 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06271 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06272 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06273 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06274 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06275 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06276 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06277 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06278 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06279 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06280 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06272 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06273 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06274 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06275 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06276 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06277 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06278 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06279 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06280 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 企业详情页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06281 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06282 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06283 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6389,16 +6389,16 @@
 | SCALE-06298 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06299 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06300 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06301 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06302 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06303 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06304 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06305 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06306 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06307 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06308 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06309 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06310 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06301 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06302 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06303 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06304 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06305 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06306 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06307 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06308 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06309 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06310 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06311 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06312 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06313 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6459,16 +6459,16 @@
 | SCALE-06368 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 物料与品类页 · 交互 · 批次8/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06369 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 物料与品类页 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06370 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 物料与品类页 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-06371 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06372 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06373 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06374 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06375 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06376 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06377 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06378 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06379 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06380 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06371 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06372 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06373 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06374 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06375 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06376 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06377 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06378 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06379 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06380 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 物料与品类页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06381 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06382 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06383 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6489,16 +6489,16 @@
 | SCALE-06398 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06399 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06400 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06401 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06402 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06403 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06404 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06405 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06406 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06407 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06408 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06409 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06410 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06401 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06402 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06403 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06404 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06405 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06406 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06407 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06408 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06409 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06410 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06411 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06412 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06413 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6559,16 +6559,16 @@
 | SCALE-06468 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 店铺页 · 交互 · 批次8/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06469 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 店铺页 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06470 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 店铺页 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-06471 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06472 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06473 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06474 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06475 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06476 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06477 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06478 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06479 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06480 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06471 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06472 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06473 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06474 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06475 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06476 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06477 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06478 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06479 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06480 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 店铺页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06481 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06482 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06483 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6589,16 +6589,16 @@
 | SCALE-06498 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06499 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06500 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06501 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06502 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06503 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06504 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06505 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06506 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06507 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06508 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06509 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06510 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06501 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06502 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06503 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06504 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06505 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06506 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06507 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06508 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06509 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06510 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06511 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06512 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06513 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6661,14 +6661,14 @@
 | SCALE-06570 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 买家工作台 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06571 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06572 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06573 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06574 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06575 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06576 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06577 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06578 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06579 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06580 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06573 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06574 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06575 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06576 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06577 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06578 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06579 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06580 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06581 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06582 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06583 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6689,16 +6689,16 @@
 | SCALE-06598 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06599 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06600 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06601 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06602 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06603 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06604 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06605 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06606 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06607 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06608 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06609 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06610 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06601 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06602 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06603 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06604 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06605 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06606 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06607 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06608 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06609 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06610 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06611 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06612 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06613 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6759,16 +6759,16 @@
 | SCALE-06668 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 卖家工作台 · 交互 · 批次8/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06669 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 卖家工作台 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06670 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 卖家工作台 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-06671 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06672 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06673 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06674 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06675 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06676 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06677 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06678 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06679 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06680 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06671 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06672 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06673 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06674 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06675 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06676 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06677 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06678 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06679 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06680 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 卖家工作台 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06681 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06682 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06683 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6789,16 +6789,16 @@
 | SCALE-06698 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06699 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06700 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06701 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06702 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06703 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06704 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06705 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06706 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06707 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06708 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06709 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06710 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06701 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06702 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06703 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06704 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06705 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06706 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06707 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06708 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06709 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06710 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06711 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06712 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06713 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6859,16 +6859,16 @@
 | SCALE-06768 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 商家入驻 · 交互 · 批次8/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06769 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 商家入驻 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06770 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 商家入驻 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-06771 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06772 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06773 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06774 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06775 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06776 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06777 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06778 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06779 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06780 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06771 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06772 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06773 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06774 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06775 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06776 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06777 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06778 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06779 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06780 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 商家入驻 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06781 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06782 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06783 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6889,16 +6889,16 @@
 | SCALE-06798 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06799 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06800 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06801 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06802 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06803 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06804 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06805 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06806 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06807 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06808 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06809 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06810 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06801 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06802 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06803 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06804 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06805 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06806 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06807 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06808 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06809 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06810 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06811 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06812 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06813 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -6959,16 +6959,16 @@
 | SCALE-06868 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 运营后台 · 交互 · 批次8/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06869 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 运营后台 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06870 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 运营后台 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-06871 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06872 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06873 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06874 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06875 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06876 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06877 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06878 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06879 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06880 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06871 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06872 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06873 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06874 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06875 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06876 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06877 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06878 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06879 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06880 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 运营后台 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06881 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06882 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06883 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -6989,16 +6989,16 @@
 | SCALE-06898 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06899 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06900 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06901 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06902 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06903 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06904 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06905 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06906 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06907 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P1 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06908 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06909 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06910 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P2 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06901 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06902 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06903 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P0 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06904 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次4/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06905 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次5/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06906 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次6/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06907 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P1 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次7/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06908 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06909 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-06910 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06911 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06912 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06913 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7060,15 +7060,15 @@
 | SCALE-06969 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 移动端与无障碍 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06970 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 移动端与无障碍 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06971 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06972 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06973 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06974 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06975 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06976 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06977 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06978 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06979 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06980 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06972 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06973 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06974 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06975 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06976 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次6/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06977 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P1 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次7/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06978 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06979 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06980 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P2 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06981 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06982 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-06983 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7089,16 +7089,16 @@
 | SCALE-06998 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06999 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07000 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07001 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07002 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07003 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07004 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07005 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07006 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07007 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07008 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07009 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07010 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07001 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07002 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07003 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07004 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07005 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07006 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07007 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07008 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07009 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07010 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07011 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07012 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07013 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7159,16 +7159,16 @@
 | SCALE-07068 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 页面与边缘缓存 · 交互 · 批次8/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07069 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 页面与边缘缓存 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07070 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 页面与边缘缓存 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-07071 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07072 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07073 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07074 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07075 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07076 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07077 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07078 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07079 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07080 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07071 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07072 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07073 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07074 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07075 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07076 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07077 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07078 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07079 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07080 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07081 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07082 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07083 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7189,16 +7189,16 @@
 | SCALE-07098 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07099 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07100 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07101 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07102 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07103 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07104 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07105 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07106 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07107 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07108 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07109 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07110 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07101 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07102 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07103 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07104 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07105 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07106 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07107 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07108 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07109 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07110 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07111 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07112 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07113 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7260,15 +7260,15 @@
 | SCALE-07169 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 慢查询治理 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07170 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 慢查询治理 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07171 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07172 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07173 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07174 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07175 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07176 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07177 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07178 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07179 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07180 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07172 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07173 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07174 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07175 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07176 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07177 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07178 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07179 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07180 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07181 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07182 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07183 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7289,16 +7289,16 @@
 | SCALE-07198 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07199 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07200 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07201 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07202 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07203 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07204 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07205 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07206 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07207 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07208 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07209 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07210 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07201 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07202 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07203 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07204 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07205 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07206 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07207 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07208 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07209 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07210 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07211 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07212 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07213 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7360,15 +7360,15 @@
 | SCALE-07269 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 游标分页 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07270 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 游标分页 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07271 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07272 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07273 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07274 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07275 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07276 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07277 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07278 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07279 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07280 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07272 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07273 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07274 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07275 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07276 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07277 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07278 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07279 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07280 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 游标分页 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07281 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07282 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07283 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7389,16 +7389,16 @@
 | SCALE-07298 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07299 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07300 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07301 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07302 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07303 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07304 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07305 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07306 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07307 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07308 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07309 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07310 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07301 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07302 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07303 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07304 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07305 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07306 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07307 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07308 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07309 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07310 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07311 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07312 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07313 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7459,16 +7459,16 @@
 | SCALE-07368 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · Redis 热点 · 交互 · 批次8/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07369 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · Redis 热点 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07370 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · Redis 热点 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-07371 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07372 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07373 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07374 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07375 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07376 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07377 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07378 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07379 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07380 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07371 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07372 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07373 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07374 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07375 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07376 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07377 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07378 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07379 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07380 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · Redis 热点 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07381 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07382 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07383 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7489,16 +7489,16 @@
 | SCALE-07398 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07399 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07400 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07401 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07402 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07403 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07404 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07405 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07406 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07407 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07408 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07409 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07410 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07401 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07402 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07403 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07404 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07405 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07406 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07407 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07408 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07409 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07410 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07411 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07412 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07413 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7559,16 +7559,16 @@
 | SCALE-07468 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 异步与队列 · 交互 · 批次8/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07469 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 异步与队列 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07470 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 异步与队列 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-07471 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07472 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07473 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07474 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07475 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07476 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07477 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07478 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07479 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07480 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07471 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07472 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07473 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07474 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07475 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07476 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07477 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07478 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07479 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07480 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 异步与队列 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07481 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07482 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07483 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7589,16 +7589,16 @@
 | SCALE-07498 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07499 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07500 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07501 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07502 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07503 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07504 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07505 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07506 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07507 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07508 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07509 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07510 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07501 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07502 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07503 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07504 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07505 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07506 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07507 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07508 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07509 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07510 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07511 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07512 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07513 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7659,16 +7659,16 @@
 | SCALE-07568 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 限流与熔断 · 交互 · 批次8/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07569 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 限流与熔断 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07570 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 限流与熔断 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-07571 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07572 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07573 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07574 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07575 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07576 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07577 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07578 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07579 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07580 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07571 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07572 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07573 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07574 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07575 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07576 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07577 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07578 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07579 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07580 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 限流与熔断 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07581 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07582 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07583 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7689,16 +7689,16 @@
 | SCALE-07598 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07599 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07600 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07601 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07602 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07603 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07604 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07605 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07606 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07607 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07608 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07609 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07610 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07601 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07602 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07603 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07604 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07605 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07606 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07607 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07608 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07609 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07610 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07611 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07612 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07613 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7759,16 +7759,16 @@
 | SCALE-07668 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 批量接口 · 交互 · 批次8/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07669 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 批量接口 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07670 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 批量接口 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-07671 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07672 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07673 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07674 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07675 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07676 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07677 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07678 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07679 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07680 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07671 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07672 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07673 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07674 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07675 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07676 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07677 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07678 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07679 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07680 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 批量接口 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07681 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07682 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07683 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7789,16 +7789,16 @@
 | SCALE-07698 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07699 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07700 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07701 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07702 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07703 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07704 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07705 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07706 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07707 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07708 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07709 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07710 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07701 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07702 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07703 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07704 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07705 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07706 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07707 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07708 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07709 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07710 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07711 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07712 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07713 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7859,16 +7859,16 @@
 | SCALE-07768 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 连接池与读副本 · 交互 · 批次8/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07769 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 连接池与读副本 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07770 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 连接池与读副本 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-07771 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07772 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07773 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07774 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07775 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07776 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07777 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07778 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07779 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07780 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07771 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07772 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07773 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07774 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07775 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07776 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07777 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07778 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07779 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07780 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 连接池与读副本 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07781 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07782 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07783 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7889,16 +7889,16 @@
 | SCALE-07798 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07799 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07800 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07801 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07802 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07803 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07804 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07805 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07806 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07807 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07808 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07809 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07810 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07801 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07802 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07803 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07804 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07805 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07806 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07807 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07808 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07809 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07810 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07811 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07812 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07813 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -7959,16 +7959,16 @@
 | SCALE-07868 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 大促容量 · 交互 · 批次8/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07869 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 大促容量 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07870 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 大促容量 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-07871 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07872 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07873 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07874 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07875 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07876 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07877 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07878 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07879 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07880 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07871 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07872 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07873 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07874 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07875 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07876 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07877 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07878 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07879 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07880 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 大促容量 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07881 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07882 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07883 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -7989,16 +7989,16 @@
 | SCALE-07898 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07899 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07900 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07901 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07902 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07903 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07904 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07905 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07906 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07907 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P1 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07908 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07909 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07910 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P2 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07901 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07902 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07903 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P0 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07904 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次4/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07905 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次5/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07906 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次6/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07907 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P1 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次7/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07908 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07909 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-07910 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07911 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07912 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07913 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8059,16 +8059,16 @@
 | SCALE-07968 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 降级预案 · 交互 · 批次8/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07969 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 降级预案 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07970 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 降级预案 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-07971 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07972 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07973 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07974 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07975 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07976 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07977 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07978 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07979 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07980 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07971 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07972 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07973 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07974 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07975 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次5/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07976 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次6/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07977 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P1 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次7/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07978 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07979 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07980 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P2 | 测试 | DONE | 性能与缓存 · 降级预案 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07981 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07982 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07983 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8089,16 +8089,16 @@
 | SCALE-07998 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07999 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08000 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08001 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08002 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08003 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08004 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08005 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08006 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08007 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08008 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08009 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08010 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08001 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08002 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08003 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08004 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08005 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08006 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08007 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08008 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08009 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08010 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08011 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08012 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08013 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8159,16 +8159,16 @@
 | SCALE-08068 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 认证与授权 · 交互 · 批次8/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08069 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 认证与授权 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08070 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 认证与授权 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-08071 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08072 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08073 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08074 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08075 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08076 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08077 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08078 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08079 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08080 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08071 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08072 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08073 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08074 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08075 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08076 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08077 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08078 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08079 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08080 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 认证与授权 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08081 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08082 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08083 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8189,16 +8189,16 @@
 | SCALE-08098 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08099 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08100 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08101 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08102 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08103 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08104 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08105 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08106 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08107 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08108 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08109 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08110 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08101 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08102 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08103 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08104 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08105 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08106 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08107 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08108 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08109 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08110 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08111 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08112 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08113 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8259,16 +8259,16 @@
 | SCALE-08168 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 租户隔离 · 交互 · 批次8/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08169 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 租户隔离 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08170 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 租户隔离 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-08171 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08172 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08173 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08174 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08175 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08176 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08177 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08178 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08179 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08180 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08171 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08172 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08173 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08174 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08175 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08176 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08177 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08178 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08179 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08180 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 租户隔离 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08181 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08182 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08183 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8289,16 +8289,16 @@
 | SCALE-08198 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08199 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08200 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08201 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08202 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08203 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08204 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08205 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08206 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08207 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08208 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08209 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08210 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08201 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08202 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08203 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08204 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08205 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08206 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08207 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08208 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08209 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08210 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08211 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08212 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08213 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8360,15 +8360,15 @@
 | SCALE-08269 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 敏感数据与脱敏 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08270 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 敏感数据与脱敏 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08271 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08272 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08273 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08274 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08275 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08276 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08277 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08278 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08279 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08280 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08272 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08273 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08274 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08275 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08276 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08277 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08278 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08279 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08280 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08281 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08282 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08283 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8389,16 +8389,16 @@
 | SCALE-08298 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08299 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08300 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08301 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08302 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08303 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08304 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08305 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08306 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08307 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08308 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08309 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08310 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08301 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08302 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08303 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08304 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08305 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08306 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08307 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08308 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08309 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08310 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08311 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08312 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08313 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8459,16 +8459,16 @@
 | SCALE-08368 | 34 | S5 | M09 安全与合规 | F04 审计链 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 审计链 · 交互 · 批次8/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08369 | 34 | S5 | M09 安全与合规 | F04 审计链 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 审计链 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08370 | 34 | S5 | M09 安全与合规 | F04 审计链 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 审计链 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-08371 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08372 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08373 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08374 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08375 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08376 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08377 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08378 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08379 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08380 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08371 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08372 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08373 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08374 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08375 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08376 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08377 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08378 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08379 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08380 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 审计链 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08381 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08382 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08383 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8489,16 +8489,16 @@
 | SCALE-08398 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08399 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08400 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08401 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08402 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08403 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08404 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08405 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08406 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08407 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08408 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08409 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08410 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08401 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08402 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08403 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08404 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08405 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08406 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08407 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08408 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08409 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08410 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08411 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08412 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08413 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8559,16 +8559,16 @@
 | SCALE-08468 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 文件与上传 · 交互 · 批次8/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08469 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 文件与上传 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08470 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 文件与上传 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-08471 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08472 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08473 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08474 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08475 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08476 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08477 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08478 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08479 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08480 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08471 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08472 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08473 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08474 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08475 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08476 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08477 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08478 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08479 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08480 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 文件与上传 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08481 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08482 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08483 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8589,16 +8589,16 @@
 | SCALE-08498 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08499 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08500 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08501 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08502 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08503 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08504 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08505 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08506 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08507 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08508 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08509 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08510 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08501 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08502 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08503 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08504 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08505 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08506 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08507 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08508 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08509 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08510 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08511 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08512 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08513 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8659,16 +8659,16 @@
 | SCALE-08568 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · API 安全 · 交互 · 批次8/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08569 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · API 安全 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08570 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · API 安全 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-08571 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08572 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08573 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08574 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08575 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08576 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08577 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08578 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08579 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08580 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08571 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08572 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08573 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08574 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08575 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08576 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08577 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08578 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08579 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08580 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · API 安全 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08581 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08582 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08583 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8689,16 +8689,16 @@
 | SCALE-08598 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08599 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08600 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08601 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08602 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08603 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08604 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08605 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08606 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08607 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08608 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08609 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08610 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08601 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08602 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08603 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08604 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08605 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08606 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08607 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08608 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08609 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08610 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08611 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08612 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08613 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8760,15 +8760,15 @@
 | SCALE-08669 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 数据导出与合规 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08670 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 数据导出与合规 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08671 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08672 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08673 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08674 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08675 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08676 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08677 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08678 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08679 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08680 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08672 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08673 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08674 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08675 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08676 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08677 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08678 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08679 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08680 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 数据导出与合规 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08681 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08682 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08683 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8789,16 +8789,16 @@
 | SCALE-08698 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08699 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08700 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08701 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08702 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08703 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08704 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08705 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08706 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08707 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08708 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08709 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08710 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08701 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08702 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08703 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08704 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08705 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08706 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08707 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08708 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08709 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08710 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08711 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08712 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08713 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8859,16 +8859,16 @@
 | SCALE-08768 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 删除治理 · 交互 · 批次8/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08769 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 删除治理 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08770 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 删除治理 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-08771 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08772 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08773 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08774 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08775 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08776 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08777 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08778 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08779 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08780 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08771 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08772 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08773 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08774 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08775 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08776 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08777 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08778 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08779 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08780 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 删除治理 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08781 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08782 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08783 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8889,16 +8889,16 @@
 | SCALE-08798 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08799 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08800 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08801 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08802 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08803 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08804 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08805 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08806 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08807 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08808 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08809 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08810 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08801 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08802 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08803 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08804 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08805 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08806 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08807 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08808 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08809 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08810 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08811 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08812 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08813 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -8959,16 +8959,16 @@
 | SCALE-08868 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 密钥与依赖 · 交互 · 批次8/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08869 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 密钥与依赖 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08870 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 密钥与依赖 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-08871 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08872 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08873 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08874 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08875 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08876 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08877 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08878 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08879 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08880 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08871 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08872 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08873 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08874 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08875 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08876 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08877 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08878 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08879 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08880 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 密钥与依赖 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08881 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08882 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08883 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -8989,16 +8989,16 @@
 | SCALE-08898 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08899 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08900 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08901 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08902 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08903 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08904 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08905 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08906 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08907 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P1 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08908 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08909 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08910 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P2 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08901 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08902 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08903 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P0 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08904 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次4/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08905 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次5/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08906 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次6/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08907 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P1 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次7/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08908 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08909 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-08910 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08911 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08912 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08913 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9059,16 +9059,16 @@
 | SCALE-08968 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 渗透与修复 · 交互 · 批次8/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08969 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 渗透与修复 · 交互 · 批次9/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-08970 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A07 交互 | P2 | 前端 | PENDING | 安全与合规 · 渗透与修复 · 交互 · 批次10/10 | app/Security/ app/Storage/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-08971 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08972 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08973 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P0 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08974 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08975 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08976 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08977 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P1 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08978 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08979 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08980 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08971 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次1/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08972 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次2/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08973 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P0 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次3/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08974 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次4/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08975 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次5/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08976 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次6/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08977 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P1 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次7/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08978 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08979 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-08980 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P2 | 测试 | DONE | 安全与合规 · 渗透与修复 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08981 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08982 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-08983 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9089,16 +9089,16 @@
 | SCALE-08998 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08999 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09000 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09001 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09002 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09003 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09004 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09005 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09006 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09007 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09008 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09009 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09010 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09001 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09002 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09003 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09004 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09005 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09006 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09007 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09008 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09009 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09010 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09011 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09012 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09013 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9159,16 +9159,16 @@
 | SCALE-09068 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 指标体系 · 交互 · 批次8/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09069 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 指标体系 · 交互 · 批次9/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09070 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 指标体系 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-09071 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09072 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09073 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09074 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09075 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09076 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09077 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09078 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09079 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09080 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09071 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09072 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09073 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09074 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09075 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09076 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09077 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09078 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09079 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09080 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 指标体系 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09081 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09082 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09083 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9189,16 +9189,16 @@
 | SCALE-09098 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09099 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09100 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09101 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09102 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09103 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09104 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09105 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09106 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09107 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09108 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09109 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09110 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09101 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09102 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09103 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09104 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09105 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09106 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09107 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09108 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09109 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09110 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09111 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09112 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09113 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9259,16 +9259,16 @@
 | SCALE-09168 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 日志与追踪 · 交互 · 批次8/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09169 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 日志与追踪 · 交互 · 批次9/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09170 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 日志与追踪 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-09171 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09172 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09173 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09174 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09175 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09176 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09177 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09178 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09179 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09180 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09171 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09172 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09173 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09174 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09175 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09176 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09177 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09178 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09179 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09180 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 日志与追踪 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09181 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09182 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09183 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9289,16 +9289,16 @@
 | SCALE-09198 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09199 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09200 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09201 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09202 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09203 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09204 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09205 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09206 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09207 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09208 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09209 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09210 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09201 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09202 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09203 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09204 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09205 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09206 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09207 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09208 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09209 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09210 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09211 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09212 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09213 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9361,14 +9361,14 @@
 | SCALE-09270 | 38 | S6 | M10 可观测与交付 | F03 告警 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 告警 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09271 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09272 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09273 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09274 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09275 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09276 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09277 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09278 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09279 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09280 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09273 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09274 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09275 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09276 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09277 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09278 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09279 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09280 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 告警 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09281 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09282 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09283 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9389,16 +9389,16 @@
 | SCALE-09298 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09299 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09300 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09301 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09302 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09303 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09304 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09305 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09306 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09307 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09308 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09309 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09310 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09301 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09302 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09303 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09304 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09305 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09306 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09307 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09308 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09309 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09310 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09311 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09312 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09313 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9462,13 +9462,13 @@
 | SCALE-09371 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09372 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09373 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09374 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09375 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09376 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09377 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09378 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09379 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09380 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09374 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09375 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09376 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09377 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09378 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09379 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09380 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · SLO · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09381 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09382 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09383 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9489,16 +9489,16 @@
 | SCALE-09398 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09399 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09400 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09401 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09402 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09403 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09404 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09405 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09406 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09407 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09408 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09409 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09410 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09401 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09402 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09403 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09404 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09405 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09406 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09407 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09408 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09409 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09410 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09411 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09412 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09413 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9559,16 +9559,16 @@
 | SCALE-09468 | 38 | S6 | M10 可观测与交付 | F05 压测 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 压测 · 交互 · 批次8/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09469 | 38 | S6 | M10 可观测与交付 | F05 压测 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 压测 · 交互 · 批次9/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09470 | 38 | S6 | M10 可观测与交付 | F05 压测 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 压测 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-09471 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09472 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09473 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09474 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09475 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09476 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09477 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09478 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09479 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09480 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09471 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09472 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09473 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09474 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09475 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09476 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09477 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09478 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09479 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09480 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 压测 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09481 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09482 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09483 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9589,16 +9589,16 @@
 | SCALE-09498 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09499 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09500 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09501 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09502 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09503 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09504 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09505 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09506 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09507 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09508 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09509 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09510 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09501 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09502 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09503 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09504 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09505 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09506 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09507 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09508 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09509 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09510 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09511 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09512 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09513 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9660,15 +9660,15 @@
 | SCALE-09569 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 容量水位 · 交互 · 批次9/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09570 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 容量水位 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09571 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09572 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09573 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09574 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09575 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09576 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09577 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09578 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09579 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09580 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09572 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09573 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09574 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09575 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09576 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09577 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09578 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09579 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09580 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 容量水位 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09581 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09582 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09583 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9689,16 +9689,16 @@
 | SCALE-09598 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09599 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09600 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09601 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09602 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09603 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09604 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09605 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09606 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09607 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09608 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09609 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09610 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09601 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09602 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09603 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09604 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09605 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09606 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09607 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09608 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09609 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09610 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09611 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09612 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09613 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9759,16 +9759,16 @@
 | SCALE-09668 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 发布流水线 · 交互 · 批次8/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09669 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 发布流水线 · 交互 · 批次9/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09670 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 发布流水线 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-09671 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09672 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09673 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09674 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09675 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09676 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09677 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09678 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09679 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09680 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09671 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09672 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09673 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09674 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09675 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09676 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09677 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09678 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09679 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09680 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 发布流水线 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09681 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09682 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09683 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9789,16 +9789,16 @@
 | SCALE-09698 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09699 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09700 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09701 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09702 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09703 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09704 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09705 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09706 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09707 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09708 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09709 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09710 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09701 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09702 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09703 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09704 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09705 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09706 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09707 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09708 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09709 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09710 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09711 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09712 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09713 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9859,16 +9859,16 @@
 | SCALE-09768 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 回滚演练 · 交互 · 批次8/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09769 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 回滚演练 · 交互 · 批次9/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09770 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 回滚演练 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-09771 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09772 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09773 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09774 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09775 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09776 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09777 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09778 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09779 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09780 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09771 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09772 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09773 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09774 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09775 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09776 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09777 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09778 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09779 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09780 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 回滚演练 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09781 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09782 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09783 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9889,16 +9889,16 @@
 | SCALE-09798 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09799 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09800 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09801 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09802 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09803 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09804 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09805 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09806 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09807 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09808 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09809 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09810 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09801 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09802 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09803 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09804 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09805 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09806 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09807 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09808 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09809 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09810 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09811 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09812 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09813 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -9960,15 +9960,15 @@
 | SCALE-09869 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 备份恢复 · 交互 · 批次9/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09870 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 备份恢复 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09871 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09872 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09873 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09874 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09875 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09876 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09877 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09878 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09879 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09880 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09872 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09873 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09874 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09875 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09876 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09877 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09878 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09879 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09880 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09881 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09882 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09883 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9989,16 +9989,16 @@
 | SCALE-09898 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09899 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09900 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09901 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09902 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09903 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09904 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09905 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09906 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09907 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P1 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09908 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09909 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09910 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P2 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09901 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09902 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09903 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P0 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09904 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次4/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09905 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次5/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09906 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次6/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09907 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P1 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次7/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09908 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09909 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
+| SCALE-09910 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09911 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09912 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09913 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
@@ -10059,16 +10059,16 @@
 | SCALE-09968 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 成本优化 · 交互 · 批次8/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09969 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 成本优化 · 交互 · 批次9/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09970 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 成本优化 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-09971 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09972 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09973 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09974 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09975 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09976 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09977 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09978 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09979 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09980 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09971 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09972 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09973 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09974 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09975 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次5/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09976 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次6/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09977 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P1 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次7/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09978 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09979 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09980 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P2 | 测试 | DONE | 可观测与交付 · 成本优化 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09981 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09982 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09983 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |

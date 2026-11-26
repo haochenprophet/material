@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.36.0 — 2026-11-26
+
+### Scale Batch Docs/Design/Tests
+- 100 篇功能文档、100 篇设计说明、100 个功能冒烟测试（100/100 PASS）。
+- DONE 4,119 / 10,000（41.19%）；其中批量新增为文档/设计/测试制品，不冒充业务代码。
+- 无数据库执行/删除。
+
 ## 3.35.0 — 2026-11-26
 
 ### Remaining Wave Queue & Automation Executor

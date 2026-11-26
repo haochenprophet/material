@@ -1,0 +1,106 @@
+# 规模功能冒烟测试索引（A08 批量交付）
+
+- 生成：2026-11-26T15:59:07+08:00
+
+运行：`php platform/bin/run-feature-tests.php`
+
+- [M01_F01](scale-features/M01_F01.php) · 分片键与路由 · 8 条
+- [M01_F02](scale-features/M01_F02.php) · 分片元数据与注册 · 10 条
+- [M01_F03](scale-features/M01_F03.php) · 跨库引用协议 · 9 条
+- [M01_F04](scale-features/M01_F04.php) · 全局ID与主键策略 · 9 条
+- [M01_F05](scale-features/M01_F05.php) · 容量模型与阈值 · 9 条
+- [M01_F06](scale-features/M01_F06.php) · 分区与冷热分层 · 10 条
+- [M01_F07](scale-features/M01_F07.php) · 读写分离与副本 · 10 条
+- [M01_F08](scale-features/M01_F08.php) · 一致性与事件 · 10 条
+- [M01_F09](scale-features/M01_F09.php) · 数据迁移与回滚 · 10 条
+- [M01_F10](scale-features/M01_F10.php) · 分片观测与巡检 · 9 条
+- [M02_F01](scale-features/M02_F01.php) · 主体主数据 · 9 条
+- [M02_F02](scale-features/M02_F02.php) · 买家角色 · 9 条
+- [M02_F03](scale-features/M02_F03.php) · 卖家角色 · 9 条
+- [M02_F04](scale-features/M02_F04.php) · 商家角色 · 10 条
+- [M02_F05](scale-features/M02_F05.php) · 企业主体与资质 · 10 条
+- [M02_F06](scale-features/M02_F06.php) · 角色切换与合并 · 8 条
+- [M02_F07](scale-features/M02_F07.php) · 成员与权限 · 4 条
+- [M02_F08](scale-features/M02_F08.php) · KYC与实名 · 8 条
+- [M02_F09](scale-features/M02_F09.php) · 生命周期与冻结 · 10 条
+- [M02_F10](scale-features/M02_F10.php) · 主体风险与黑名单 · 10 条
+- [M03_F01](scale-features/M03_F01.php) · 物料主表与编码 · 9 条
+- [M03_F02](scale-features/M03_F02.php) · 属性体系与模板 · 10 条
+- [M03_F03](scale-features/M03_F03.php) · 热属性索引 · 9 条
+- [M03_F04](scale-features/M03_F04.php) · 类目与品牌 · 10 条
+- [M03_F05](scale-features/M03_F05.php) · 替代料与关联 · 10 条
+- [M03_F06](scale-features/M03_F06.php) · 去重与合并 · 7 条
+- [M03_F07](scale-features/M03_F07.php) · 数据质量与校验 · 9 条
+- [M03_F08](scale-features/M03_F08.php) · 批量导入与对账 · 5 条
+- [M03_F09](scale-features/M03_F09.php) · 冷热归档 · 10 条
+- [M03_F10](scale-features/M03_F10.php) · 物料搜索文档 · 10 条
+- [M04_F01](scale-features/M04_F01.php) · 索引构建 · 4 条
+- [M04_F02](scale-features/M04_F02.php) · 聚合与筛选 · 10 条
+- [M04_F03](scale-features/M04_F03.php) · 排序与召回 · 10 条
+- [M04_F04](scale-features/M04_F04.php) · 搜索建议 · 10 条
+- [M04_F05](scale-features/M04_F05.php) · 企业名录 · 9 条
+- [M04_F06](scale-features/M04_F06.php) · 店铺与商品 · 10 条
+- [M04_F07](scale-features/M04_F07.php) · SEO 落地页 · 10 条
+- [M04_F08](scale-features/M04_F08.php) · 搜索缓存 · 9 条
+- [M04_F09](scale-features/M04_F09.php) · 搜索埋点 · 8 条
+- [M04_F10](scale-features/M04_F10.php) · 降级与兜底 · 9 条
+- [M05_F01](scale-features/M05_F01.php) · 采购需求 · 10 条
+- [M05_F02](scale-features/M05_F02.php) · RFQ 与报价 · 9 条
+- [M05_F03](scale-features/M05_F03.php) · 比价与选择 · 9 条
+- [M05_F04](scale-features/M05_F04.php) · 合同 · 10 条
+- [M05_F05](scale-features/M05_F05.php) · 订单 · 6 条
+- [M05_F06](scale-features/M05_F06.php) · 支付 · 10 条
+- [M05_F07](scale-features/M05_F07.php) · 结算分账 · 10 条
+- [M05_F08](scale-features/M05_F08.php) · 售后 · 10 条
+- [M05_F09](scale-features/M05_F09.php) · 信用与账期 · 10 条
+- [M05_F10](scale-features/M05_F10.php) · 交易风控 · 10 条
+- [M06_F01](scale-features/M06_F01.php) · 多仓库存 · 10 条
+- [M06_F02](scale-features/M06_F02.php) · 预占与释放 · 7 条
+- [M06_F03](scale-features/M06_F03.php) · 批次与效期 · 10 条
+- [M06_F04](scale-features/M06_F04.php) · 调拨 · 10 条
+- [M06_F05](scale-features/M06_F05.php) · 履约计划 · 10 条
+- [M06_F06](scale-features/M06_F06.php) · 物流轨迹 · 10 条
+- [M06_F07](scale-features/M06_F07.php) · 逆向物流 · 10 条
+- [M06_F08](scale-features/M06_F08.php) · 盘点 · 10 条
+- [M06_F09](scale-features/M06_F09.php) · 库存预警 · 9 条
+- [M06_F10](scale-features/M06_F10.php) · 履约SLA · 10 条
+- [M07_F01](scale-features/M07_F01.php) · 首页 · 10 条
+- [M07_F02](scale-features/M07_F02.php) · 企业名录页 · 10 条
+- [M07_F03](scale-features/M07_F03.php) · 企业详情页 · 9 条
+- [M07_F04](scale-features/M07_F04.php) · 物料与品类页 · 10 条
+- [M07_F05](scale-features/M07_F05.php) · 店铺页 · 10 条
+- [M07_F06](scale-features/M07_F06.php) · 买家工作台 · 8 条
+- [M07_F07](scale-features/M07_F07.php) · 卖家工作台 · 10 条
+- [M07_F08](scale-features/M07_F08.php) · 商家入驻 · 10 条
+- [M07_F09](scale-features/M07_F09.php) · 运营后台 · 10 条
+- [M07_F10](scale-features/M07_F10.php) · 移动端与无障碍 · 9 条
+- [M08_F01](scale-features/M08_F01.php) · 页面与边缘缓存 · 10 条
+- [M08_F02](scale-features/M08_F02.php) · 慢查询治理 · 9 条
+- [M08_F03](scale-features/M08_F03.php) · 游标分页 · 9 条
+- [M08_F04](scale-features/M08_F04.php) · Redis 热点 · 10 条
+- [M08_F05](scale-features/M08_F05.php) · 异步与队列 · 10 条
+- [M08_F06](scale-features/M08_F06.php) · 限流与熔断 · 10 条
+- [M08_F07](scale-features/M08_F07.php) · 批量接口 · 10 条
+- [M08_F08](scale-features/M08_F08.php) · 连接池与读副本 · 10 条
+- [M08_F09](scale-features/M08_F09.php) · 大促容量 · 10 条
+- [M08_F10](scale-features/M08_F10.php) · 降级预案 · 10 条
+- [M09_F01](scale-features/M09_F01.php) · 认证与授权 · 10 条
+- [M09_F02](scale-features/M09_F02.php) · 租户隔离 · 10 条
+- [M09_F03](scale-features/M09_F03.php) · 敏感数据与脱敏 · 9 条
+- [M09_F04](scale-features/M09_F04.php) · 审计链 · 10 条
+- [M09_F05](scale-features/M09_F05.php) · 文件与上传 · 10 条
+- [M09_F06](scale-features/M09_F06.php) · API 安全 · 10 条
+- [M09_F07](scale-features/M09_F07.php) · 数据导出与合规 · 9 条
+- [M09_F08](scale-features/M09_F08.php) · 删除治理 · 10 条
+- [M09_F09](scale-features/M09_F09.php) · 密钥与依赖 · 10 条
+- [M09_F10](scale-features/M09_F10.php) · 渗透与修复 · 10 条
+- [M10_F01](scale-features/M10_F01.php) · 指标体系 · 10 条
+- [M10_F02](scale-features/M10_F02.php) · 日志与追踪 · 10 条
+- [M10_F03](scale-features/M10_F03.php) · 告警 · 8 条
+- [M10_F04](scale-features/M10_F04.php) · SLO · 7 条
+- [M10_F05](scale-features/M10_F05.php) · 压测 · 10 条
+- [M10_F06](scale-features/M10_F06.php) · 容量水位 · 9 条
+- [M10_F07](scale-features/M10_F07.php) · 发布流水线 · 10 条
+- [M10_F08](scale-features/M10_F08.php) · 回滚演练 · 10 条
+- [M10_F09](scale-features/M10_F09.php) · 备份恢复 · 9 条
+- [M10_F10](scale-features/M10_F10.php) · 成本优化 · 10 条
