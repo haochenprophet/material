@@ -96,6 +96,10 @@ $relaxed = $repo->search('连接器', ['category' => 'no-such-category']);
 sr_check('硬过滤零结果自动放宽', ($relaxed['relaxed'] ?? false) === true && $relaxed['total'] >= 1, json_encode(['relaxed' => $relaxed['relaxed'] ?? null, 'total' => $relaxed['total'] ?? null, 'items' => count($relaxed['items'] ?? [])], JSON_UNESCAPED_UNICODE));
 $strict = $repo->search('zzzz-no-such-part', ['category' => 'connector']);
 sr_check('无关键词不伪造放宽结果', $strict['total'] === 0 && ($strict['relaxed'] ?? false) === false);
+$stock = $repo->search('连接器', ['stock' => true]);
+sr_check('库存筛选只返回 listing', $stock['total'] >= 1 && array_reduce($stock['items'], static fn(bool $ok, array $it): bool => $ok && ($it['source'] ?? '') === 'listing', true), json_encode(array_column($stock['items'], 'source')));
+$grade = $repo->search('连接器', ['grade' => 'A']);
+sr_check('质检筛选只返回 listing', array_reduce($grade['items'], static fn(bool $ok, array $it): bool => $ok && ($it['source'] ?? '') === 'listing', true));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

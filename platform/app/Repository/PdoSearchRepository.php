@@ -79,6 +79,11 @@ final class PdoSearchRepository
                 return (string) ($item['meta']['category_key'] ?? '') === $categoryFilter;
             }));
         }
+        // 库存/质检是 listing 的可履约属性；文档与旧库没有这些字段，
+        // 不能让它们绕过筛选混入“有库存/A级质检”结果。
+        if (!empty($options['stock']) || (string) ($options['grade'] ?? '') !== '') {
+            $candidates = array_values(array_filter($candidates, static fn(array $item): bool => (string) ($item['source'] ?? '') === 'listing'));
+        }
 
         $facets = $this->buildFacets($candidates);
         $ranked = $this->rank($candidates, $parsed, $limit * 2);
