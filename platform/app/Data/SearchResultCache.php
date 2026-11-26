@@ -8,9 +8,11 @@ declare(strict_types=1);
 final class SearchResultCache
 {
     private FileSearchCache $cache;
+    private string $dir;
 
     public function __construct(string $dir)
     {
+        $this->dir = $dir;
         $this->cache = new FileSearchCache($dir);
     }
 
@@ -30,7 +32,34 @@ final class SearchResultCache
         } catch (Throwable $e) {
             AppLog::warning(__FILE__, $e);
         }
+        $lock = $this->lock($key);
+        if ($lock !== null) {
+            try {
+                // 双重检查：等锁期间其他请求可能已经回填缓存。
+                try {
+                    $hit = $this->cache->get($key);
+                    if (is_array($hit) && is_array($hit['value'] ?? null)) {
+                        return (array) $hit['value'];
+                    }
+                } catch (Throwable $e) {
+                    AppLog::warning(__FILE__, $e);
+                }
+                $result = $loader();
+                $this->store($key, $query, $result);
+                return $result;
+            } finally {
+                flock($lock, LOCK_UN);
+                fclose($lock);
+            }
+        }
         $result = $loader();
+        $this->store($key, $query, $result);
+        return $result;
+    }
+
+    /** @param array<string,mixed> $result */
+    private function store(string $key, array $query, array $result): void
+    {
         try {
             $ttl = SearchCachePolicy::ttlFor([
                 'results' => count((array) ($result['items'] ?? [])),
@@ -45,7 +74,27 @@ final class SearchResultCache
         } catch (Throwable $e) {
             AppLog::warning(__FILE__, $e);
         }
-        return $result;
+    }
+
+    /** @return resource|null */
+    private function lock(string $key)
+    {
+        try {
+            $dir = rtrim($this->dir, '/\\') . '/locks';
+            SafeIo::mkdir($dir);
+            $handle = fopen($dir . '/' . hash('sha256', $key) . '.lock', 'c');
+            if (!is_resource($handle)) {
+                return null;
+            }
+            if (!flock($handle, LOCK_EX | LOCK_NB)) {
+                fclose($handle);
+                return null;
+            }
+            return $handle;
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+            return null;
+        }
     }
 
     public static function rules(): array
