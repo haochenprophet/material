@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.13.0 — 2026-11-26
+
+### Payment Hardening
+- 054 payment_callback/reconciliation_item/ledger_voucher + refund/payout 审批字段。
+- 退款双人审批/执行/分账冲正/总账落库；放款审批；对账差异；渠道 SPI/沙箱签名。
+- 5000/100 本地基线：0 失败，162.06 rps，p95 724ms。
+
 ## 3.12.0 — 2026-11-26
 
 ### Payment Semantics & Scheme

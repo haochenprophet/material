@@ -63,3 +63,23 @@ p99 < 1500ms
 3. 真实登录态与下单链路压测（非仅 health）；
 4. 多机施压与监控；
 5. 明确不宣称未跑出的容量数字。
+
+
+## 追加压测（5000/100）
+
+`	ext
+Complete requests: 5000
+Failed: 0
+Time: 30.853s
+RPS: 162.06
+mean: 617ms
+p95: 724ms
+p99: 808ms
+` 
+
+
+## FPM/多机现状
+
+- 本机未安装 php-fpm / k6；仅有 php-cgi 与 ApacheBench。
+- 已提供 [php-fpm-pool.conf](deploy/php-fpm-pool.conf)、[nginx-material.conf](deploy/nginx-material.conf)、[k6-multi-scenario.js](deploy/k6-multi-scenario.js)。
+- 未执行 FPM/多机 k6；不能宣称生产并发。
