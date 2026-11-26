@@ -29,15 +29,16 @@ $pdo->exec('CREATE TABLE merchant_profile (id INTEGER PRIMARY KEY, store_id INT,
 $pdo->exec('CREATE TABLE merchant_credit (store_id INTEGER PRIMARY KEY, review_count INT, avg_rating REAL, score INT, grade TEXT, material_count INT, listed_count INT, verified_count INT, positive_rate REAL)');
 $pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY, part_number TEXT, name TEXT, deleted_at TEXT)');
 $pdo->exec('CREATE TABLE material_credit (material_id INTEGER PRIMARY KEY, score INT, grade TEXT, avg_rating REAL)');
-$pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY, store_id INT, material_id INT, title TEXT, price REAL, quantity REAL, grade TEXT, status TEXT, deleted_at TEXT)');
+$pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY, store_id INT, material_id INT, title TEXT, price REAL, quantity REAL, grade TEXT, status TEXT, deleted_at TEXT, expires_at TEXT)');
 $pdo->exec('CREATE TABLE material_attachment (id INTEGER PRIMARY KEY, material_id INT, type TEXT, path TEXT, is_primary INT, sort INT, deleted_at TEXT)');
 $pdo->exec("INSERT INTO store VALUES (1,'u1',1,'HQB','hqb','', '','active',4.8,12)");
 $pdo->exec("INSERT INTO merchant_profile VALUES (1,1,'HQB001','陈工','1','a@b.c','深圳','','', 'active')");
 $pdo->exec("INSERT INTO merchant_credit VALUES (1,8,4.5,73,'A',3,2,6,80)");
 $pdo->exec("INSERT INTO material VALUES (1,'TE-1','TE',NULL)");
 $pdo->exec("INSERT INTO material_credit VALUES (1,81,'AA',4.5)");
-$pdo->exec("INSERT INTO listing VALUES (1,1,1,'listed item',18.5,100,'A','listed',NULL)");
-$pdo->exec("INSERT INTO listing VALUES (2,1,1,'pending item',18.5,100,'A','pending_review',NULL)");
+$pdo->exec("INSERT INTO listing VALUES (1,1,1,'listed item',18.5,100,'A','listed',NULL,NULL)");
+$pdo->exec("INSERT INTO listing VALUES (2,1,1,'pending item',18.5,100,'A','pending_review',NULL,NULL)");
+$pdo->exec("INSERT INTO listing VALUES (3,1,1,'expired item',18.5,100,'A','listed',NULL,'2020-01-01 00:00:00')");
 $pdo->exec("INSERT INTO material_attachment VALUES (1,1,'image','/x.svg',1,0,NULL)");
 
 $repo = new PdoStoreRepository($pdo);

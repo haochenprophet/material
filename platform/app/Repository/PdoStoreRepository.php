@@ -16,7 +16,7 @@ final class PdoStoreRepository
         $where = $onlyActive ? "WHERE s.status='active'" : '';
         $sql = "SELECT s.*, mp.merchant_code, mp.contact_name, mp.phone, mp.address, mp.banner,
                        mc.score, mc.grade, mc.review_count, mc.avg_rating, mc.listed_count,
-                       (SELECT COUNT(*) FROM listing l WHERE l.store_id=s.id AND l.status='listed' AND l.deleted_at IS NULL) AS live_listings
+                       (SELECT COUNT(*) FROM listing l WHERE l.store_id=s.id AND l.status='listed' AND l.deleted_at IS NULL AND (l.expires_at IS NULL OR l.expires_at > CURRENT_TIMESTAMP)) AS live_listings
                 FROM store s
                 LEFT JOIN merchant_profile mp ON mp.store_id=s.id
                 LEFT JOIN merchant_credit mc ON mc.store_id=s.id
@@ -66,9 +66,10 @@ final class PdoStoreRepository
                 JOIN material m ON m.id=l.material_id
                 LEFT JOIN material_credit mc ON mc.material_id=m.id
                 WHERE l.store_id=? AND l.status='listed' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
+                  AND (l.expires_at IS NULL OR l.expires_at > ?)
                 ORDER BY l.id DESC";
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([$storeId]);
+        $stmt->execute([$storeId, date('Y-m-d H:i:s')]);
         return $stmt->fetchAll() ?: [];
     }
 
