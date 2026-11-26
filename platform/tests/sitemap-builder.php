@@ -22,4 +22,5 @@ $noDb=SitemapBuilder::productSitemap(null);
 sm_check('无数据库仍返回静态 sitemap',str_contains($noDb,'<urlset') && !str_contains($noDb,'/p/p1'));
 sm_check('不收录 noindex 的 /tasks',!str_contains($noDb,'<loc>/tasks</loc>'));
 sm_check('不收录私有库存/供应链页',!str_contains($noDb,'<loc>/inventory</loc>') && !str_contains($noDb,'<loc>/supply-chain</loc>'));
+sm_check('不收录登录型业务页',!str_contains($noDb,'<loc>/suppliers</loc>') && !str_contains($noDb,'<loc>/support</loc>'));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
