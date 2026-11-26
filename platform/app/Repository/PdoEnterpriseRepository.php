@@ -57,7 +57,15 @@ final class PdoEnterpriseRepository
         $existing = $stmt->fetchColumn();
         if ($existing !== false) { return (int) $existing; }
         $stmt = $this->pdo->prepare('INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,public_summary) VALUES (?,?,?,\'pending\',?,?,?,?)');
-        $stmt->execute([$code, $name, $type, $industry, $region, $scale, $summary]);
+        try {
+            $stmt->execute([$code, $name, $type, $industry, $region, $scale, $summary]);
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() === '23000') {
+                $existing = $this->findByCode($code);
+                if ($existing !== null) { return (int) $existing['id']; }
+            }
+            throw $e;
+        }
         SearchCacheInvalidator::search();
         return (int) $this->pdo->lastInsertId();
     }
