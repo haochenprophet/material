@@ -82,7 +82,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok($fallback());
                         return;
@@ -128,7 +128,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok($fallback());
                         return;
@@ -171,7 +171,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok(['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => ['total' => 0, 'by_event' => ['search_query' => 0, 'result_click' => 0, 'zero_result' => 0], 'unique_queries' => 0, 'zero_result_rate' => 0.0, 'click_through_rate' => 0.0], 'top_queries' => [], 'zero_results' => [], 'source' => 'demo', 'notice' => '搜索埋点表尚未就绪，返回空数据']);
                         return;
@@ -218,7 +218,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok(['mode' => 'db_fallback', 'primary_ok' => false, 'fallback' => 'db', 'status' => 'degraded', 'items' => [], 'source' => 'demo', 'notice' => '降级表尚未就绪']);
                         return;
@@ -256,7 +256,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok(['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => [], 'source' => 'demo', 'notice' => '采购表尚未就绪，返回空数据']);
                         return;
@@ -308,7 +308,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok($empty());
                         return;
@@ -380,7 +380,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok($empty());
                         return;
@@ -450,7 +450,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok($empty());
                         return;
@@ -510,7 +510,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok($empty());
                         return;
@@ -543,7 +543,7 @@ final class Api
                             (int) $status
                         );
                     }
-                } catch (Throwable) {
+                } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                     if ($method === 'GET') {
                         self::ok($empty());
                         return;
@@ -569,7 +569,7 @@ final class Api
                                 $terms[] = ['term' => (string) $term, 'hits' => 1, 'type' => 'index'];
                             }
                         }
-                    } catch (Throwable) {
+                    } catch (Throwable $e) { AppLog::warning(__FILE__, $e);
                         $terms = [];
                     }
                 }
