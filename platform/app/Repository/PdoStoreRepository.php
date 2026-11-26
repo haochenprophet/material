@@ -79,6 +79,7 @@ final class PdoStoreRepository
         }
         $stmt = $this->pdo->prepare('UPDATE store SET status=? WHERE id=?');
         $stmt->execute([$status, $storeId]);
+        if ($stmt->rowCount() > 0) { SearchCacheInvalidator::search(); }
         return $stmt->rowCount() > 0;
     }
 }
