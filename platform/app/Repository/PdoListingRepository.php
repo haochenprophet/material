@@ -14,10 +14,11 @@ final class PdoListingRepository implements MaterialRepository
     public function all(): array
     {
         $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days,
-                       m.part_number, m.description,
+                       m.part_number, m.description, b.name AS brand_name,
                        w.name AS warehouse_name, loc.code AS location_code
                 FROM listing l
                 JOIN material m ON m.id = l.material_id
+                LEFT JOIN brand b ON b.id = m.brand_id
                 LEFT JOIN warehouse w ON w.id = l.warehouse_id
                 LEFT JOIN location loc ON loc.id = l.location_id
                 WHERE l.status = \'listed\' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
@@ -36,10 +37,11 @@ final class PdoListingRepository implements MaterialRepository
             return null;
         }
         $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days,
-                       m.part_number, m.description,
+                       m.part_number, m.description, b.name AS brand_name,
                        w.name AS warehouse_name, loc.code AS location_code
                 FROM listing l
                 JOIN material m ON m.id = l.material_id
+                LEFT JOIN brand b ON b.id = m.brand_id
                 LEFT JOIN warehouse w ON w.id = l.warehouse_id
                 LEFT JOIN location loc ON loc.id = l.location_id
                 WHERE l.id = :id AND l.status = \'listed\' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
@@ -62,6 +64,7 @@ final class PdoListingRepository implements MaterialRepository
             'id' => 'p' . (string) $row['id'],
             'listing_id' => (int) $row['id'],
             'material_id' => (int) ($row['material_id'] ?? 0),
+            'brand_name' => trim((string) ($row['brand_name'] ?? '')),
             'store_id' => (int) ($row['store_id'] ?? 0),
             'title' => (string) ($row['title'] ?? $row['part_number'] ?? '物料'),
             'spec' => trim((string) ($row['part_number'] ?? '') . ' · ' . $grade . ' 级'),
