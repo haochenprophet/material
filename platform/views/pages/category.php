@@ -32,13 +32,28 @@ if (Database::configured()) {
         'sort' => (string) ($_GET['sort'] ?? 'recommended'),
     ], $perPage, ($page - 1) * $perPage);
 }
+$itemList = [];
+foreach (array_slice($offers, 0, 10) as $i => $offer) {
+    $listingId = (int) ($offer['listing_id'] ?? 0);
+    if ($listingId <= 0) { continue; }
+    $itemList[] = [
+        '@type' => 'ListItem',
+        'position' => $i + 1,
+        'url' => Cui::absoluteUrl('/p/p' . $listingId),
+        'name' => (string) ($offer['title'] ?? $offer['part_number'] ?? '物料'),
+    ];
+}
 $jsonLd = json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'CollectionPage',
     'name' => $meta['name'] . ' · ' . $meta['en'],
     'description' => $meta['tagline'] . '；' . $meta['description'],
     'url' => Cui::absoluteUrl('/category/' . $slug),
-    'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => (int) $stats['offers']],
+    'mainEntity' => [
+        '@type' => 'ItemList',
+        'numberOfItems' => (int) $stats['offers'],
+        'itemListElement' => $itemList,
+    ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 echo '<script type="application/ld+json" nonce="' . CuiHtml::e(Cui::cspNonce()) . '">' . $jsonLd . '</script>';
 $sub = (string) ($_GET['sub'] ?? '');

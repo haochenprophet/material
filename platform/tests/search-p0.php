@@ -38,6 +38,7 @@ p0_check('面包屑绝对 URL', str_contains($detail, "Cui::absoluteUrl((string)
 $category = (string) file_get_contents(PLATFORM_PATH . '/views/pages/category.php');
 $enterprise = (string) file_get_contents(PLATFORM_PATH . '/views/pages/enterprise-detail.php');
 p0_check('品类 schema 绝对 URL', str_contains($category, "Cui::absoluteUrl('/category/'"));
+p0_check('品类 ItemList 元素', str_contains($category, "'itemListElement' => \$itemList"));
 p0_check('企业 schema 绝对 URL', str_contains($enterprise, "Cui::absoluteUrl('/enterprises/'"));
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
 p0_check('品类分页 canonical', str_contains($router, "\$canonicalPath .= '?page=' . \$page"));
