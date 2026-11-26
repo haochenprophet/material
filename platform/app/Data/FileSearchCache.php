@@ -329,6 +329,7 @@ final class FileSearchCache
     {
         $limit = max(1, min(200, $limit));
         $deleted = 0;
+        $locksDeleted = 0;
         $candidates = 0;
         $bytes = 0;
         foreach ($this->entries($limit) as $entry) {
@@ -336,13 +337,19 @@ final class FileSearchCache
                 continue;
             }
             $candidates++;
-            $path = $this->pathFor((string) $entry['key']);
+            $key = (string) $entry['key'];
+            $path = $this->pathFor($key);
             $bytes += SafeIo::size($path);
-            if ($execute && SafeIo::unlink($path)) {
-                $deleted++;
+            if ($execute) {
+                if (SafeIo::unlink($path)) {
+                    $deleted++;
+                }
+                if (SafeIo::unlink($this->dir . '/locks/' . hash('sha256', $key) . '.lock')) {
+                    $locksDeleted++;
+                }
             }
         }
-        return ['candidates' => $candidates, 'deleted' => $deleted, 'bytes' => $bytes];
+        return ['candidates' => $candidates, 'deleted' => $deleted, 'locks_deleted' => $locksDeleted, 'bytes' => $bytes];
     }
 
     /** @param array{surface?:string,role?:string} $scope */
