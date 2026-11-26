@@ -8,6 +8,11 @@
 ALTER TABLE listing
   ADD INDEX idx_listing_search_filters (status, deleted_at, category_id, grade, quantity, id);
 
+-- 公开目录/搜索/详情统一使用 status + deleted_at + expires_at 生命周期条件；
+-- 该复合索引减少全表扫描，尤其适合大表上的 sitemap 与首屏查询。
+ALTER TABLE listing
+  ADD INDEX idx_listing_live_expiry (status, deleted_at, expires_at, id);
+
 -- 旧库按品类/子类分页，再按料号排序；已有 idx_legacy_cat_part，
 -- 此处仅保留评审占位，若现有索引执行计划已覆盖则不重复创建。
 -- ALTER TABLE legacy_part
