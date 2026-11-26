@@ -24,6 +24,12 @@ final class PdoStoreProductDirectoryRepository
     /** 幂等 upsert：按 (store_id, part_no) 命中则更新，否则插入。 */
     public function upsert(array $row): int
     {
+        return $this->upsertInternal($row);
+    }
+
+    /** @param bool|null $existed 批次调用时回传是否已存在，避免重复查询 */
+    private function upsertInternal(array $row, ?bool &$existed = null): int
+    {
         $storeId = (int) ($row['store_id'] ?? 0);
         $storeSlug = trim((string) ($row['store_slug'] ?? ''));
         $storeName = trim((string) ($row['store_name'] ?? ''));
@@ -48,6 +54,7 @@ final class PdoStoreProductDirectoryRepository
         if ($quantity < 0) { throw new InvalidArgumentException('库存不能为负'); }
 
         $existing = $this->findByPart($storeId, $partNo);
+        $existed = $existing !== null;
         if ($existing !== null) {
             $stmt = $this->pdo->prepare('UPDATE sc_store_product_directory SET store_slug=?,store_name=?,title=?,category=?,brand=?,price=?,quantity=?,grade=?,status=? WHERE id=?');
             $stmt->execute([$storeSlug, $storeName, $title, $category, $brand, $price, $quantity, $grade, $status, (int) $existing['id']]);
@@ -66,8 +73,8 @@ final class PdoStoreProductDirectoryRepository
         $updated = 0;
         foreach ($rows as $row) {
             if (!is_array($row)) { throw new InvalidArgumentException('批量数据必须为对象数组'); }
-            $existed = $this->findByPart((int) ($row['store_id'] ?? 0), trim((string) ($row['part_no'] ?? ''))) !== null;
-            $ids[] = $this->upsert($row);
+            $existed = false;
+            $ids[] = $this->upsertInternal($row, $existed);
             if ($existed) { $updated++; } else { $inserted++; }
         }
         return ['ids' => $ids, 'inserted' => $inserted, 'updated' => $updated];
