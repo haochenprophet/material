@@ -234,7 +234,9 @@ $opt = PricingEngine::optimizeLadder([
 
 后台行数据字段（`PricingEngine::tierEditorRows()`）：`range`（`1–9` / `1,000–4,999` / `10,000,000+`）、`price`、`price_input`（`18.50`）、`unit`（`元/个`）、`discount` / `discount_label`（`-14.6%`）、`source` / `source_label`（手工定价 / 继承上一档 / 默认同 10K / 按目标插值 / 毛利兜底 / 折扣封顶）、`note`、`input_name`（`tier_price[1000]`）、`is_anchor`。
 
-#### 接入补丁（`views/pages/seller.php`，由视图 owner 应用）
+#### 已接入：卖家提报页（`views/pages/seller.php`）
+
+卖家提报表单已改为标准 10 档模型：1–9 件使用「起售价」，10–10K 共 5 个锚点可编辑，10K 以上默认与 10K 同价；页面同时提供 MOQ、实时折扣与买家视角预览。提交时 `Router` 用 `PricingEngine::normalizeLadder()` 校验价格随数量单调不增，`PdoListingWriter` 写入 `listing.price_mode='tier'`、`listing.moq` 与 `listing_tier_price` 明细。
 
 ```php
 // 替换原静态 3 档 HTML
@@ -259,7 +261,7 @@ $tierHtml .= '</div>';
 // CuiCard::header('阶梯价', '按数量自动生效 · 10K 以上与 10K 同价') . $tierHtml
 ```
 
-> `views/pages/seller.php` 是共享视图文件，不在定价模块的写权限内，因此未直接修改；上述补丁可直接替换 `seller.php:66` 的静态 HTML。表单暂只增加 `name` 字段，真正落库需 `PdoListingWriter` / `listing_tier_price` 同步改造（另立任务）。
+> 视图层只负责表单与预览，价格规则（阶梯校验、10K 平价、折扣展示）全部由 `PricingEngine` 提供，避免前后端两套口径。
 
 ### 5.7 参考模型
 

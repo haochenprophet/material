@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.25.0 — 2026-11-26
+
+### Seller Tier Editor & Persistence
+- 卖家提报页改为 10 档阶梯价 + MOQ + 折扣 + 实时预览; 移除无效互动条。
+- Router/PdoListingWriter 写入 tier_price、moq、listing_tier_price。
+- listing-writer 22 PASS / pricing 148 PASS。
+
 ## 3.24.0 — 2026-11-26
 
 ### Agent Team Persistence & Pricing Optimizer

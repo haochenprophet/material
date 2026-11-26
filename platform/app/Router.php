@@ -1343,12 +1343,42 @@ final class CuiRouter
                 if ($storeId === null) {
                     throw new RuntimeException('没有可用的商家店铺');
                 }
+                $moq = max(1.0, (float) ($_POST['moq'] ?? 1));
+                $basePrice = (float) ($_POST['price'] ?? 0);
+                $tierAnchors = [];
+                if ($basePrice > 0) {
+                    $tierAnchors[] = ['min_qty' => 1, 'price' => $basePrice];
+                }
+                $tierRaw = $_POST['tier_price'] ?? [];
+                if (is_array($tierRaw)) {
+                    foreach ($tierRaw as $minQty => $tierPrice) {
+                        if (!is_numeric($minQty) || !is_numeric($tierPrice)) {
+                            continue;
+                        }
+                        $minQty = (float) $minQty;
+                        $tierPrice = (float) $tierPrice;
+                        if ($minQty <= 1 || $tierPrice <= 0) {
+                            continue;
+                        }
+                        $tierAnchors[] = ['min_qty' => $minQty, 'price' => $tierPrice];
+                    }
+                }
+                $tiers = [];
+                if (count($tierAnchors) > 1) {
+                    $ladder = PricingEngine::normalizeLadder(['rungs' => $tierAnchors, 'flat_after' => 10000]);
+                    $tiers = $ladder['rungs'];
+                    if ($basePrice <= 0) {
+                        $basePrice = (float) $tiers[0]['price'];
+                    }
+                }
                 $id = (new PdoListingWriter(Database::pdo()))->create([
                     'part_number' => (string) ($_POST['part_number'] ?? ''),
                     'title' => (string) ($_POST['title'] ?? ''),
                     'qty' => (float) ($_POST['qty'] ?? 0),
-                    'price' => (float) ($_POST['price'] ?? 0),
+                    'price' => $basePrice,
                     'spec' => (string) ($_POST['spec'] ?? ''),
+                    'moq' => $moq,
+                    'tiers' => $tiers,
                     'store_id' => $storeId,
                 ], (string) ($_POST['idempotency_key'] ?? ''));
                 Cui::flash('seller_result', '已提交审核，listing id=' . $id);
