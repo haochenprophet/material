@@ -24,6 +24,28 @@ final class SafeIo
         return self::write($path, $data, FILE_APPEND | LOCK_EX);
     }
 
+    /** 临时文件 + rename，避免并发读者看到半截 JSON/文本。 */
+    public static function writeAtomic(string $path, string $data): bool
+    {
+        $tmp = $path . '.tmp-' . bin2hex(random_bytes(4));
+        if (!self::write($tmp, $data, LOCK_EX)) {
+            return false;
+        }
+        if (rename($tmp, $path)) {
+            return true;
+        }
+        // Windows 下目标已存在时 rename 可能失败；退化为替换。
+        if (is_file($path)) {
+            self::unlink($path);
+            if (rename($tmp, $path)) {
+                return true;
+            }
+        }
+        self::unlink($tmp);
+        AppLog::warning($path, new RuntimeException('atomic rename failed'));
+        return false;
+    }
+
     public static function mkdir(string $dir, int $mode = 0775): bool
     {
         if (is_dir($dir)) { return true; }

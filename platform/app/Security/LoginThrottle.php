@@ -43,7 +43,7 @@ final class LoginThrottle
             }
             $state['failures'] = (int) ($state['failures'] ?? 0) + 1;
             $state['last_at'] = $now;
-            SafeIo::write($path, json_encode($state, JSON_UNESCAPED_UNICODE) . PHP_EOL, LOCK_EX);
+            SafeIo::writeAtomic($path, json_encode($state, JSON_UNESCAPED_UNICODE) . PHP_EOL);
         } finally {
             if (is_resource($handle)) {
                 flock($handle, LOCK_UN);

@@ -10,6 +10,7 @@ io_check('mkdir',SafeIo::mkdir($dir));
 $file=$dir.'/a.txt';
 io_check('write',SafeIo::write($file,'hello'));
 io_check('read',SafeIo::read($file)==='hello');
+io_check('atomic write',SafeIo::writeAtomic($file,'world')&&SafeIo::read($file)==='world');
 io_check('missing read',SafeIo::read($dir.'/missing.txt')===null);
 io_check('unlink',SafeIo::unlink($file)&&!is_file($file));
 io_check('unlink missing idempotent',SafeIo::unlink($file));
