@@ -173,6 +173,7 @@ $required = [
     'app/Data/ReverseLogisticsEngine.php',
     'app/Data/MultiWarehouseAllocator.php',
     'app/Data/FinancialStatementsEngine.php',
+    'app/Data/OrderLifecycleService.php',
     'app/Data/ProjectPortfolioEngine.php',
     'app/Data/KeyRotationEngine.php',
     'app/Data/UploadSecurityEngine.php',

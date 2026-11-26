@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.10.0 — 2026-11-26
+
+### Audit Remediation & Real Data Chain
+- OrderLifecycleService：下单/库存预占/支付/结算/取消，12 PASS。
+- 本地生产形态压测：1000 请求/50 并发，0 失败，163.27 rps，p95 399ms。
+- 新增 AUDIT-REMEDIATION / PRODUCTION-LOAD-TEST / k6 脚本。
+
 ## 3.9.0 — 2026-11-26
 
 ### Backlog Exhausted
