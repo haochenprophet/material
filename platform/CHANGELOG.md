@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.15.0 — 2026-11-26
+
+### 50k DB Capability Execution
+- 50,000 能力任务全部检查，31,059 done / 11,101 issue。
+- 分发给 schema/query/lifecycle 三个 agent + external 目录 agent。
+- 055 能力读模型/索引；056 增补索引与 ngram FULLTEXT；Outbox claim 优化。
+- 未执行删除、外键/CHECK/CASCADE、数据回填。
+
+## 3.14.0 — 2026-11-26
+
+### Database Capability Program
+- 50,000 条数据库能力任务账本与安全体检 worker。
+- 055 能力读模型/索引；对象 161。
+- 边界：issue 保留，不自动做破坏性 DDL。
+
 ## 3.13.0 — 2026-11-26
 
 ### Payment Hardening

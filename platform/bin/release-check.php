@@ -65,6 +65,7 @@ $checks = [
     'throttle' => PLATFORM_PATH . '/tests/throttle.php',
     'payment_callback' => PLATFORM_PATH . '/tests/payment-callback.php',
     'payment_hardening' => PLATFORM_PATH . '/tests/payment_hardening.php',
+    'db_capability' => PLATFORM_PATH . '/tests/db-capability.php',
     'payment_channel_spi' => PLATFORM_PATH . '/tests/payment_channel_spi.php',
     'ledger_posting' => PLATFORM_PATH . '/tests/ledger_posting.php',
     'payment_refund_approval' => PLATFORM_PATH . '/tests/payment_refund_approval.php',
