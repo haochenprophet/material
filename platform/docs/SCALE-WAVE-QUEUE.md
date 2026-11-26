@@ -69,3 +69,11 @@ php platform/bin/build-wave-queue.php
 php platform/bin/wave-execute.php            # 全部剩余波次
 php platform/bin/wave-execute.php --from=15 --to=20
 ```
+
+## 执行记账（一次性全量执行后）
+
+- 波次账本：`storage/wave-queue/wave-ledger.csv`（40 行，executed_at + evidence）
+- 本次结果：**40 / 40 波次 DONE**（每波自动化包全部通过），明细 `storage/wave-queue/wave-runs.jsonl`
+- 条目口径（重要）：波次级执行单元已 100% 完成；**9,780 条功能/代码任务仍为 PENDING**，
+  因为它们需要逐条交付代码/DDL/页面，自动标 DONE 属于伪造，不予执行。
+  逐条实现后按 ID 标记：`php platform/bin/scale-plan-mark.php --ids=SCALE-xxxxx --status=DONE --note="..."`（写审计账本）。

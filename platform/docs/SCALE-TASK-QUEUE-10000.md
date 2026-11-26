@@ -169,26 +169,26 @@
 | SCALE-00078 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00079 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00080 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片键与路由 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00081 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00082 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00083 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00084 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00085 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00086 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00087 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00088 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00089 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00090 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分片键与路由 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00081 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00082 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00083 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00084 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00085 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00086 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00087 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00088 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00089 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00090 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分片键与路由 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00091 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00092 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分片键与路由 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00093 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分片键与路由 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00094 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片键与路由 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00095 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片键与路由 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00096 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片键与路由 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00097 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片键与路由 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00098 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分片键与路由 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00099 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分片键与路由 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00100 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分片键与路由 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00092 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00093 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00094 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00095 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00096 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00097 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00098 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00099 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00100 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片键与路由 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00101 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00102 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00103 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -269,26 +269,26 @@
 | SCALE-00178 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00179 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00180 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片元数据与注册 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00181 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00182 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00183 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00184 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00185 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00186 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00187 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00188 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00189 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00190 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00191 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00192 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00193 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00194 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00195 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00196 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00197 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00198 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00199 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00200 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00181 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00182 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00183 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00184 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00185 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00186 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00187 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00188 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00189 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00190 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分片元数据与注册 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00191 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00192 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00193 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00194 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00195 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00196 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00197 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00198 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00199 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00200 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片元数据与注册 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00201 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00202 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00203 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 跨库引用协议 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -369,26 +369,26 @@
 | SCALE-00278 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00279 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00280 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 跨库引用协议 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00281 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00282 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00283 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00284 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00285 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00286 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00287 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00288 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00289 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00290 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00281 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00282 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00283 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00284 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00285 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00286 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00287 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00288 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00289 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00290 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 跨库引用协议 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00291 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00292 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 跨库引用协议 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00293 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 跨库引用协议 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00294 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 跨库引用协议 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00295 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 跨库引用协议 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00296 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 跨库引用协议 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00297 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 跨库引用协议 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00298 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 跨库引用协议 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00299 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 跨库引用协议 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00300 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 跨库引用协议 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00292 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00293 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00294 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00295 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00296 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00297 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00298 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00299 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00300 | 2 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 跨库引用协议 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00301 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00302 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00303 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -469,26 +469,26 @@
 | SCALE-00378 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00379 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00380 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00381 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00382 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00383 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00384 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00385 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00386 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00387 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00388 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00389 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00390 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00381 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00382 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00383 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00384 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00385 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00386 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00387 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00388 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00389 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00390 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 全局ID与主键策略 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00391 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00392 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00393 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00394 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00395 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00396 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00397 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00398 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00399 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00400 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00392 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00393 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00394 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00395 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00396 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00397 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00398 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00399 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00400 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 全局ID与主键策略 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00401 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P0 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00402 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00403 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -569,26 +569,26 @@
 | SCALE-00478 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00479 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00480 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 容量模型与阈值 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00481 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00482 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00483 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00484 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00485 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00486 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00487 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00488 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00489 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00490 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00481 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00482 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00483 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00484 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00485 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00486 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00487 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00488 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00489 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00490 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 容量模型与阈值 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00491 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00492 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00493 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00494 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00495 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00496 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00497 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00498 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00499 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00500 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00492 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00493 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00494 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00495 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00496 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00497 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00498 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00499 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00500 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 容量模型与阈值 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00501 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00502 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00503 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -669,26 +669,26 @@
 | SCALE-00578 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00579 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00580 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分区与冷热分层 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00581 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00582 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00583 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00584 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00585 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00586 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00587 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00588 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00589 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00590 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00591 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00592 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00593 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00594 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00595 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00596 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00597 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00598 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00599 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00600 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00581 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00582 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00583 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00584 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00585 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00586 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00587 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00588 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00589 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00590 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分区与冷热分层 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00591 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00592 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00593 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00594 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00595 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00596 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00597 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00598 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00599 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00600 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分区与冷热分层 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00601 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00602 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00603 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 读写分离与副本 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -769,26 +769,26 @@
 | SCALE-00678 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00679 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00680 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 读写分离与副本 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00681 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00682 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00683 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00684 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00685 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00686 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00687 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00688 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00689 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00690 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00691 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00692 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00693 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00694 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00695 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00696 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00697 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00698 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00699 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00700 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 读写分离与副本 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00681 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00682 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00683 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00684 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00685 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00686 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00687 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00688 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00689 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00690 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 读写分离与副本 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00691 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00692 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00693 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00694 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00695 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00696 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00697 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00698 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00699 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00700 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 读写分离与副本 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00701 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00702 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00703 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 一致性与事件 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -869,26 +869,26 @@
 | SCALE-00778 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00779 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00780 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 一致性与事件 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00781 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00782 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00783 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00784 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00785 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00786 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00787 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00788 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00789 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00790 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 一致性与事件 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00791 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00792 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00793 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00794 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00795 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00796 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00797 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00798 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00799 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00800 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 一致性与事件 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00781 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00782 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00783 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00784 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00785 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00786 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00787 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00788 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00789 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00790 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 一致性与事件 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00791 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00792 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00793 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00794 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00795 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00796 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00797 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00798 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00799 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00800 | 4 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 一致性与事件 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00801 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00802 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00803 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -969,26 +969,26 @@
 | SCALE-00878 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次8/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00879 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次9/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00880 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-00881 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00882 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00883 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00884 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00885 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00886 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00887 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00888 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00889 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00890 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00891 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00892 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00893 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00894 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00895 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00896 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00897 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00898 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00899 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00900 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00881 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00882 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00883 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00884 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00885 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00886 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00887 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00888 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00889 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00890 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 数据迁移与回滚 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00891 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00892 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00893 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00894 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00895 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00896 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00897 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00898 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00899 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00900 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 数据迁移与回滚 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-00901 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次1/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00902 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次2/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00903 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P0 | 设计 | PENDING | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次3/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1071,24 +1071,24 @@
 | SCALE-00980 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A08 测试 | P2 | 测试 | PENDING | 数据架构与分片 · 分片观测与巡检 · 测试 · 批次10/10 | database/ app/Data/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-00981 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次1/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-00982 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次2/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00983 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P0 | 运维 | PENDING | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00984 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00985 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00986 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00987 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P1 | 运维 | PENDING | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00988 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00989 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00990 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P2 | 运维 | PENDING | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-00991 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00992 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00993 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P0 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00994 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00995 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00996 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00997 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P1 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00998 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-00999 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01000 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P2 | 文档 | PENDING | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00983 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P0 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次3/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00984 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次4/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00985 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次5/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00986 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次6/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00987 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P1 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次7/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00988 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次8/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00989 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次9/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00990 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A09 可观测 | P2 | 运维 | DONE | 数据架构与分片 · 分片观测与巡检 · 可观测 · 批次10/10 | database/ app/Data/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-00991 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次1/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00992 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次2/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00993 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P0 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次3/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00994 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次4/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00995 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次5/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00996 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次6/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00997 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P1 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次7/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00998 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次8/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-00999 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次9/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01000 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A10 文档 | P2 | 文档 | DONE | 数据架构与分片 · 分片观测与巡检 · 文档 · 批次10/10 | database/ app/Data/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01001 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01002 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01003 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体主数据 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1169,26 +1169,26 @@
 | SCALE-01078 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01079 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01080 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体主数据 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01081 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01082 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01083 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01084 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01085 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01086 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01087 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01088 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01089 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01090 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 主体主数据 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01091 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01092 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01093 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01094 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01095 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01096 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01097 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01098 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01099 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01100 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 主体主数据 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01081 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01082 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01083 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01084 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01085 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01086 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01087 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01088 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01089 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01090 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 主体主数据 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01091 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01092 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01093 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01094 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01095 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01096 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01097 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01098 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01099 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01100 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体主数据 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01101 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01102 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01103 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 买家角色 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1269,26 +1269,26 @@
 | SCALE-01178 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01179 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01180 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 买家角色 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01181 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01182 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01183 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01184 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01185 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01186 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01187 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01188 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01189 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01190 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 买家角色 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01191 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01192 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01193 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01194 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01195 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01196 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01197 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01198 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01199 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01200 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 买家角色 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01181 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01182 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01183 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01184 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01185 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01186 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01187 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01188 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01189 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01190 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 买家角色 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01191 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01192 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01193 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01194 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01195 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01196 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01197 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01198 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01199 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01200 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 买家角色 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01201 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01202 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01203 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 卖家角色 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1369,26 +1369,26 @@
 | SCALE-01278 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01279 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01280 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 卖家角色 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01281 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01282 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01283 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01284 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01285 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01286 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01287 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01288 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01289 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01290 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 卖家角色 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01291 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01292 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01293 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01294 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01295 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01296 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01297 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01298 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01299 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01300 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 卖家角色 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01281 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01282 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01283 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01284 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01285 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01286 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01287 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01288 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01289 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01290 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 卖家角色 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01291 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01292 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01293 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01294 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01295 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01296 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01297 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01298 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01299 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01300 | 6 | S1 | M02 主体与角色 | F03 卖家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 卖家角色 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01301 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01302 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01303 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 商家角色 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1469,26 +1469,26 @@
 | SCALE-01378 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01379 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01380 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 商家角色 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01381 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01382 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01383 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01384 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01385 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01386 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01387 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01388 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01389 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01390 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 商家角色 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01391 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01392 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01393 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01394 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01395 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01396 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01397 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01398 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01399 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01400 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 商家角色 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01381 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01382 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01383 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01384 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01385 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01386 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01387 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01388 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01389 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01390 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 商家角色 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01391 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01392 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01393 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01394 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01395 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01396 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01397 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01398 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01399 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01400 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 商家角色 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01401 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01402 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01403 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 企业主体与资质 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1569,26 +1569,26 @@
 | SCALE-01478 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01479 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01480 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 企业主体与资质 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01481 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01482 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01483 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01484 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01485 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01486 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01487 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01488 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01489 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01490 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 企业主体与资质 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01491 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01492 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01493 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01494 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01495 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01496 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01497 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01498 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01499 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01500 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 企业主体与资质 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01481 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01482 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01483 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01484 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01485 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01486 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01487 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01488 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01489 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01490 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 企业主体与资质 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01491 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01492 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01493 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01494 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01495 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01496 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01497 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01498 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01499 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01500 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 企业主体与资质 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01501 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01502 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01503 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 角色切换与合并 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1669,26 +1669,26 @@
 | SCALE-01578 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01579 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01580 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 角色切换与合并 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01581 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01582 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01583 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01584 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01585 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01586 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01587 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01588 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01589 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01590 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 角色切换与合并 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01591 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01592 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01593 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01594 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01595 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01596 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01597 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01598 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01599 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01600 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 角色切换与合并 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01581 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01582 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01583 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01584 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01585 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01586 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01587 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01588 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01589 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01590 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 角色切换与合并 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01591 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01592 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01593 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01594 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01595 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01596 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01597 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01598 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01599 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01600 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 角色切换与合并 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01601 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01602 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01603 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 成员与权限 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1772,23 +1772,23 @@
 | SCALE-01681 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01682 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01683 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01684 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 成员与权限 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01685 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 成员与权限 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01686 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 成员与权限 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01687 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 成员与权限 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01688 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 成员与权限 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01689 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 成员与权限 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01690 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 成员与权限 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01691 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01692 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01693 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01694 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01695 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01696 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01697 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01698 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01699 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01700 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 成员与权限 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01684 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01685 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01686 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01687 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01688 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01689 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01690 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 成员与权限 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01691 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01692 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01693 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01694 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01695 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01696 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01697 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01698 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01699 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01700 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 成员与权限 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01701 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P0 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01702 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01703 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · KYC与实名 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1869,26 +1869,26 @@
 | SCALE-01778 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01779 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01780 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · KYC与实名 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01781 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01782 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01783 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01784 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01785 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01786 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01787 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01788 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01789 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01790 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · KYC与实名 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01781 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01782 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01783 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01784 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01785 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01786 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01787 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01788 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01789 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01790 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · KYC与实名 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-01791 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01792 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · KYC与实名 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01793 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · KYC与实名 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01794 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · KYC与实名 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01795 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · KYC与实名 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01796 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · KYC与实名 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01797 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · KYC与实名 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01798 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · KYC与实名 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01799 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · KYC与实名 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01800 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · KYC与实名 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01792 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01793 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01794 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01795 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01796 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01797 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01798 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01799 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01800 | 8 | S1 | M02 主体与角色 | F08 KYC与实名 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · KYC与实名 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01801 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01802 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01803 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 生命周期与冻结 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -1969,26 +1969,26 @@
 | SCALE-01878 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01879 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01880 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 生命周期与冻结 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01881 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01882 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01883 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01884 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01885 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01886 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01887 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01888 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01889 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01890 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 生命周期与冻结 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01891 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01892 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01893 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01894 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01895 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01896 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01897 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01898 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01899 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01900 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 生命周期与冻结 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01881 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01882 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01883 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01884 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01885 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01886 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01887 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01888 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01889 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01890 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 生命周期与冻结 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01891 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01892 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01893 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01894 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01895 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01896 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01897 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01898 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01899 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01900 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 生命周期与冻结 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-01901 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次1/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01902 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次2/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01903 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P0 | 设计 | PENDING | 主体与角色 · 主体风险与黑名单 · 设计 · 批次3/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2069,26 +2069,26 @@
 | SCALE-01978 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次8/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01979 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次9/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-01980 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A08 测试 | P2 | 测试 | PENDING | 主体与角色 · 主体风险与黑名单 · 测试 · 批次10/10 | database/ app/Domain/ app/Repository/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-01981 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01982 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01983 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P0 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01984 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01985 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01986 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01987 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P1 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01988 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01989 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01990 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P2 | 运维 | PENDING | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-01991 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01992 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01993 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P0 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01994 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01995 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01996 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01997 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P1 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01998 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-01999 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02000 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P2 | 文档 | PENDING | 主体与角色 · 主体风险与黑名单 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01981 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次1/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01982 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次2/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01983 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P0 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次3/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01984 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次4/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01985 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次5/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01986 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次6/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01987 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P1 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次7/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01988 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次8/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01989 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次9/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01990 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A09 可观测 | P2 | 运维 | DONE | 主体与角色 · 主体风险与黑名单 · 可观测 · 批次10/10 | database/ app/Domain/ app/Repository/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-01991 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次1/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01992 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次2/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01993 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P0 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次3/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01994 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次4/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01995 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次5/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01996 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次6/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01997 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P1 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次7/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01998 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次8/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-01999 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次9/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02000 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A10 文档 | P2 | 文档 | DONE | 主体与角色 · 主体风险与黑名单 · 文档 · 批次10/10 | database/ app/Domain/ app/Repository/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02001 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02002 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02003 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料主表与编码 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2169,26 +2169,26 @@
 | SCALE-02078 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02079 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02080 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料主表与编码 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02081 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02082 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02083 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02084 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02085 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02086 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02087 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02088 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02089 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02090 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02091 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02092 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02093 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02094 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02095 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02096 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02097 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02098 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02099 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02100 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 物料主表与编码 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02081 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02082 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02083 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02084 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02085 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02086 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02087 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02088 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02089 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02090 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 物料主表与编码 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02091 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02092 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02093 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02094 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02095 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02096 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02097 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02098 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02099 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02100 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料主表与编码 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02101 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02102 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02103 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 属性体系与模板 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2269,26 +2269,26 @@
 | SCALE-02178 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02179 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02180 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 属性体系与模板 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02181 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02182 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02183 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02184 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02185 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02186 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02187 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02188 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02189 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02190 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02191 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02192 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02193 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02194 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02195 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02196 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02197 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02198 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02199 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02200 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 属性体系与模板 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02181 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02182 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02183 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02184 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02185 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02186 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02187 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02188 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02189 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02190 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 属性体系与模板 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02191 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02192 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02193 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02194 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02195 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02196 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02197 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02198 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02199 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02200 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 属性体系与模板 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02201 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02202 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02203 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 热属性索引 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2369,26 +2369,26 @@
 | SCALE-02278 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02279 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02280 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 热属性索引 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02281 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02282 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02283 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02284 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02285 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02286 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02287 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02288 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02289 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02290 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 热属性索引 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02291 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02292 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02293 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02294 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02295 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02296 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02297 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02298 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02299 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02300 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 热属性索引 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02281 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02282 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02283 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02284 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02285 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02286 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02287 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02288 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02289 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02290 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 热属性索引 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02291 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02292 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02293 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02294 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02295 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02296 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02297 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02298 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02299 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02300 | 10 | S1 | M03 物料主数据 10M | F03 热属性索引 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 热属性索引 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02301 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02302 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02303 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 类目与品牌 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2469,26 +2469,26 @@
 | SCALE-02378 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02379 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02380 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 类目与品牌 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02381 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02382 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02383 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02384 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02385 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02386 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02387 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02388 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02389 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02390 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 类目与品牌 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02391 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02392 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02393 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02394 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02395 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02396 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02397 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02398 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02399 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02400 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 类目与品牌 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02381 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02382 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02383 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02384 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02385 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02386 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02387 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02388 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02389 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02390 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 类目与品牌 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02391 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02392 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02393 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02394 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02395 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02396 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02397 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02398 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02399 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02400 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 类目与品牌 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02401 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02402 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02403 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 替代料与关联 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2569,26 +2569,26 @@
 | SCALE-02478 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02479 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02480 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 替代料与关联 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02481 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02482 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02483 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02484 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02485 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02486 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02487 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02488 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02489 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02490 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 替代料与关联 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02491 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02492 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02493 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02494 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02495 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02496 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02497 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02498 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02499 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02500 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 替代料与关联 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02481 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02482 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02483 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02484 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02485 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02486 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02487 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02488 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02489 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02490 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 替代料与关联 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02491 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02492 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02493 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02494 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02495 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02496 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02497 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02498 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02499 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02500 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 替代料与关联 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02501 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P0 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02502 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02503 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 去重与合并 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2669,26 +2669,26 @@
 | SCALE-02578 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02579 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02580 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02581 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02582 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02583 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02584 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02585 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02586 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02587 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02588 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02589 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02590 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 去重与合并 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02591 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02592 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02593 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02594 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02595 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02596 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02597 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02598 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02599 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02600 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 去重与合并 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02581 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02582 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02583 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02584 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02585 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02586 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02587 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02588 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02589 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02590 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 去重与合并 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02591 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02592 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02593 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02594 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02595 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02596 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02597 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02598 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02599 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02600 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 去重与合并 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02601 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02602 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02603 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 数据质量与校验 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2769,26 +2769,26 @@
 | SCALE-02678 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02679 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02680 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 数据质量与校验 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02681 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02682 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02683 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02684 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02685 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02686 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02687 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02688 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02689 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02690 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02691 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02692 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02693 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02694 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02695 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02696 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02697 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02698 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02699 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02700 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 数据质量与校验 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02681 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02682 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02683 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02684 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02685 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02686 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02687 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02688 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02689 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02690 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 数据质量与校验 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02691 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02692 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02693 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02694 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02695 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02696 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02697 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02698 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02699 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02700 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 数据质量与校验 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02701 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02702 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02703 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 批量导入与对账 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2870,25 +2870,25 @@
 | SCALE-02779 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02780 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02781 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02782 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02783 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02784 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02785 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02786 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02787 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02788 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02789 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02790 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02791 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02792 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02793 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02794 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02795 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02796 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02797 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02798 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02799 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02800 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 批量导入与对账 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02782 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02783 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02784 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02785 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02786 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02787 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02788 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02789 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02790 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 批量导入与对账 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02791 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02792 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02793 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02794 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02795 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02796 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02797 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02798 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02799 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02800 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 批量导入与对账 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02801 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02802 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02803 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 冷热归档 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -2969,26 +2969,26 @@
 | SCALE-02878 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02879 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02880 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 冷热归档 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02881 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02882 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02883 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02884 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02885 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02886 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02887 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02888 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02889 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02890 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 冷热归档 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02891 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02892 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02893 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02894 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02895 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02896 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02897 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02898 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02899 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02900 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 冷热归档 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02881 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02882 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02883 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02884 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02885 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02886 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02887 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02888 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02889 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02890 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 冷热归档 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02891 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02892 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02893 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02894 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02895 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02896 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02897 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02898 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02899 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02900 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 冷热归档 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-02901 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次1/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02902 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次2/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02903 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P0 | 设计 | PENDING | 物料主数据 10M · 物料搜索文档 · 设计 · 批次3/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3069,26 +3069,26 @@
 | SCALE-02978 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次8/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02979 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次9/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02980 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A08 测试 | P2 | 测试 | PENDING | 物料主数据 10M · 物料搜索文档 · 测试 · 批次10/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02981 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02982 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02983 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P0 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02984 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02985 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02986 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02987 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P1 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02988 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02989 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02990 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P2 | 运维 | PENDING | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-02991 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02992 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02993 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P0 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02994 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02995 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02996 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02997 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P1 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02998 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-02999 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03000 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P2 | 文档 | PENDING | 物料主数据 10M · 物料搜索文档 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02981 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次1/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02982 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次2/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02983 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P0 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次3/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02984 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次4/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02985 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次5/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02986 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次6/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02987 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P1 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次7/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02988 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次8/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02989 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次9/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02990 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A09 可观测 | P2 | 运维 | DONE | 物料主数据 10M · 物料搜索文档 · 可观测 · 批次10/10 | database/ app/Repository/ app/Domain/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-02991 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次1/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02992 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次2/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02993 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P0 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次3/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02994 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次4/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02995 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次5/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02996 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次6/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02997 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P1 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次7/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02998 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次8/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-02999 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次9/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03000 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A10 文档 | P2 | 文档 | DONE | 物料主数据 10M · 物料搜索文档 · 文档 · 批次10/10 | database/ app/Repository/ app/Domain/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03001 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P0 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03002 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03003 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 索引构建 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3169,26 +3169,26 @@
 | SCALE-03078 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03079 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P2 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03080 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03081 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03082 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03083 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03084 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03085 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03086 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03087 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03088 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03089 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03090 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 索引构建 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03091 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03092 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03093 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03094 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03095 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03096 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03097 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03098 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03099 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03100 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 索引构建 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03081 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03082 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03083 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03084 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03085 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03086 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03087 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03088 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03089 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03090 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 索引构建 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03091 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03092 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03093 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03094 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03095 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03096 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03097 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03098 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03099 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03100 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 索引构建 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03101 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03102 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03103 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 聚合与筛选 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3269,26 +3269,26 @@
 | SCALE-03178 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03179 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03180 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 聚合与筛选 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03181 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03182 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03183 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03184 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03185 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03186 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03187 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03188 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03189 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03190 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 聚合与筛选 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03191 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03192 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03193 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03194 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03195 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03196 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03197 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03198 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03199 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03200 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 聚合与筛选 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03181 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03182 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03183 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03184 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03185 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03186 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03187 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03188 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03189 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03190 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 聚合与筛选 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03191 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03192 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03193 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03194 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03195 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03196 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03197 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03198 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03199 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03200 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 聚合与筛选 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03201 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03202 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03203 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 排序与召回 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3369,26 +3369,26 @@
 | SCALE-03278 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03279 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03280 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 排序与召回 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03281 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03282 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03283 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03284 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03285 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03286 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03287 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03288 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03289 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03290 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 排序与召回 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03291 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03292 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03293 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03294 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03295 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03296 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03297 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03298 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03299 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03300 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 排序与召回 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03281 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03282 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03283 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03284 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03285 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03286 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03287 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03288 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03289 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03290 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 排序与召回 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03291 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03292 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03293 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03294 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03295 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03296 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03297 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03298 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03299 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03300 | 14 | S2 | M04 搜索与发现 | F03 排序与召回 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 排序与召回 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03301 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03302 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03303 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索建议 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3469,26 +3469,26 @@
 | SCALE-03378 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03379 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03380 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03381 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03382 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03383 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03384 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03385 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03386 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03387 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03388 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03389 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03390 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 搜索建议 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03391 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03392 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03393 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03394 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03395 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03396 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03397 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03398 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03399 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03400 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 搜索建议 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03381 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03382 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03383 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03384 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03385 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03386 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03387 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03388 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03389 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03390 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 搜索建议 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03391 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03392 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03393 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03394 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03395 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03396 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03397 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03398 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03399 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03400 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索建议 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03401 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03402 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03403 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 企业名录 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3569,26 +3569,26 @@
 | SCALE-03478 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03479 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03480 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 企业名录 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03481 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03482 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03483 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03484 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03485 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03486 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03487 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03488 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03489 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03490 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 企业名录 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03491 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03492 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03493 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03494 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03495 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03496 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03497 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03498 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03499 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03500 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 企业名录 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03481 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03482 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03483 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03484 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03485 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03486 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03487 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03488 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03489 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03490 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 企业名录 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03491 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03492 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03493 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03494 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03495 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03496 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03497 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03498 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03499 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03500 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 企业名录 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03501 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03502 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03503 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 店铺与商品 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3669,26 +3669,26 @@
 | SCALE-03578 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03579 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03580 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 店铺与商品 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03581 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03582 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03583 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03584 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03585 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03586 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03587 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03588 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03589 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03590 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 店铺与商品 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03591 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03592 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03593 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03594 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03595 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03596 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03597 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03598 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03599 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03600 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 店铺与商品 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03581 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03582 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03583 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03584 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03585 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03586 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03587 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03588 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03589 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03590 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 店铺与商品 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03591 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03592 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03593 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03594 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03595 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03596 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03597 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03598 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03599 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03600 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 店铺与商品 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03601 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03602 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03603 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · SEO 落地页 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3769,26 +3769,26 @@
 | SCALE-03678 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03679 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03680 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · SEO 落地页 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03681 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03682 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03683 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03684 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03685 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03686 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03687 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03688 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03689 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03690 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · SEO 落地页 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03691 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03692 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03693 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03694 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03695 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03696 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03697 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03698 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03699 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03700 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · SEO 落地页 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03681 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03682 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03683 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03684 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03685 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03686 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03687 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03688 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03689 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03690 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · SEO 落地页 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03691 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03692 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03693 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03694 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03695 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03696 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03697 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03698 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03699 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03700 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · SEO 落地页 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03701 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03702 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03703 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索缓存 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3869,26 +3869,26 @@
 | SCALE-03778 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03779 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03780 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索缓存 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03781 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03782 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03783 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03784 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03785 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03786 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03787 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03788 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03789 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03790 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 搜索缓存 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03791 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03792 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03793 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03794 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03795 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03796 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03797 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03798 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03799 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03800 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 搜索缓存 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03781 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03782 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03783 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03784 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03785 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03786 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03787 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03788 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03789 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03790 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 搜索缓存 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03791 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03792 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03793 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03794 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03795 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03796 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03797 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03798 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03799 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03800 | 16 | S2 | M04 搜索与发现 | F08 搜索缓存 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索缓存 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03801 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03802 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03803 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 搜索埋点 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -3970,25 +3970,25 @@
 | SCALE-03879 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03880 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03881 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03882 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 搜索埋点 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03883 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 搜索埋点 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03884 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索埋点 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03885 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索埋点 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03886 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索埋点 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03887 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 搜索埋点 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03888 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 搜索埋点 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03889 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 搜索埋点 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03890 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 搜索埋点 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03891 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03892 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03893 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03894 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03895 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03896 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03897 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03898 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03899 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03900 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 搜索埋点 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03882 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03883 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03884 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03885 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03886 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03887 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03888 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03889 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03890 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 搜索埋点 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03891 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03892 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03893 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03894 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03895 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03896 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03897 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03898 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03899 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03900 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 搜索埋点 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-03901 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03902 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03903 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P0 | 设计 | PENDING | 搜索与发现 · 降级与兜底 · 设计 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4069,26 +4069,26 @@
 | SCALE-03978 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03979 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03980 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A08 测试 | P2 | 测试 | PENDING | 搜索与发现 · 降级与兜底 · 测试 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03981 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03982 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03983 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P0 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03984 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03985 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03986 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03987 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P1 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03988 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03989 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03990 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P2 | 运维 | PENDING | 搜索与发现 · 降级与兜底 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-03991 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03992 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03993 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P0 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03994 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03995 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03996 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03997 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P1 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03998 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-03999 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04000 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P2 | 文档 | PENDING | 搜索与发现 · 降级与兜底 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03981 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03982 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03983 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P0 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03984 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03985 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03986 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03987 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P1 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03988 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03989 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03990 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A09 可观测 | P2 | 运维 | DONE | 搜索与发现 · 降级与兜底 · 可观测 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-03991 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03992 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03993 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P0 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03994 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03995 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03996 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03997 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P1 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03998 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-03999 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04000 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A10 文档 | P2 | 文档 | DONE | 搜索与发现 · 降级与兜底 · 文档 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04001 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04002 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04003 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 采购需求 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4169,26 +4169,26 @@
 | SCALE-04078 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04079 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04080 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 采购需求 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04081 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04082 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04083 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04084 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04085 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04086 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04087 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04088 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04089 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04090 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 采购需求 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04091 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04092 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04093 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04094 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04095 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04096 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04097 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04098 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04099 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04100 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 采购需求 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04081 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04082 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04083 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04084 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04085 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04086 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04087 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04088 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04089 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04090 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 采购需求 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04091 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04092 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04093 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04094 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04095 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04096 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04097 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04098 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04099 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04100 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 采购需求 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04101 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04102 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04103 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · RFQ 与报价 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4269,26 +4269,26 @@
 | SCALE-04178 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04179 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04180 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · RFQ 与报价 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04181 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04182 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04183 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04184 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04185 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04186 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04187 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04188 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04189 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04190 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · RFQ 与报价 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04191 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04192 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04193 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04194 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04195 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04196 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04197 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04198 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04199 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04200 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · RFQ 与报价 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04181 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04182 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04183 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04184 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04185 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04186 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04187 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04188 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04189 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04190 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · RFQ 与报价 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04191 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04192 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04193 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04194 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04195 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04196 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04197 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04198 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04199 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04200 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · RFQ 与报价 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04201 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04202 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04203 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 比价与选择 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4369,26 +4369,26 @@
 | SCALE-04278 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04279 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04280 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04281 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04282 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04283 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04284 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04285 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04286 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04287 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04288 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04289 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04290 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 比价与选择 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04291 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04292 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04293 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04294 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04295 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04296 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04297 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04298 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04299 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04300 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 比价与选择 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04281 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04282 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04283 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04284 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04285 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04286 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04287 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04288 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04289 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04290 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 比价与选择 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04291 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04292 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04293 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04294 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04295 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04296 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04297 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04298 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04299 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04300 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 比价与选择 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04301 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04302 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04303 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 合同 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4469,26 +4469,26 @@
 | SCALE-04378 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04379 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04380 | 18 | S3 | M05 供需与交易 | F04 合同 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 合同 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04381 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04382 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04383 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04384 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04385 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04386 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04387 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04388 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04389 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04390 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 合同 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04391 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04392 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04393 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04394 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04395 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04396 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04397 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04398 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04399 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04400 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 合同 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04381 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04382 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04383 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04384 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04385 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04386 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04387 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04388 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04389 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04390 | 18 | S3 | M05 供需与交易 | F04 合同 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 合同 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04391 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04392 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04393 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04394 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04395 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04396 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04397 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04398 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04399 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04400 | 18 | S3 | M05 供需与交易 | F04 合同 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 合同 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04401 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04402 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04403 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 订单 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4569,26 +4569,26 @@
 | SCALE-04478 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 订单 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04479 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 订单 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04480 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 订单 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04481 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04482 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04483 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04484 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04485 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04486 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04487 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04488 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04489 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04490 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 订单 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04491 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04492 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04493 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04494 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04495 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04496 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04497 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04498 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04499 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04500 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 订单 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04481 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04482 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04483 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04484 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04485 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04486 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04487 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04488 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04489 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04490 | 18 | S3 | M05 供需与交易 | F05 订单 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 订单 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04491 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04492 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04493 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04494 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04495 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04496 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04497 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04498 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04499 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04500 | 18 | S3 | M05 供需与交易 | F05 订单 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 订单 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04501 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04502 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04503 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 支付 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4669,26 +4669,26 @@
 | SCALE-04578 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04579 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04580 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 支付 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04581 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04582 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04583 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04584 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04585 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04586 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04587 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04588 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04589 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04590 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 支付 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04591 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04592 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04593 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04594 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04595 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04596 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04597 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04598 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04599 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04600 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 支付 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04581 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04582 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04583 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04584 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04585 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04586 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04587 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04588 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04589 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04590 | 19 | S3 | M05 供需与交易 | F06 支付 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 支付 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04591 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04592 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04593 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04594 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04595 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04596 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04597 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04598 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04599 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04600 | 19 | S3 | M05 供需与交易 | F06 支付 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 支付 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04601 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04602 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04603 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 结算分账 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4769,26 +4769,26 @@
 | SCALE-04678 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04679 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04680 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 结算分账 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04681 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04682 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04683 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04684 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04685 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04686 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04687 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04688 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04689 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04690 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 结算分账 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04691 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04692 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04693 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04694 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04695 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04696 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04697 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04698 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04699 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04700 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 结算分账 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04681 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04682 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04683 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04684 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04685 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04686 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04687 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04688 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04689 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04690 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 结算分账 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04691 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04692 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04693 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04694 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04695 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04696 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04697 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04698 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04699 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04700 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 结算分账 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04701 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04702 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04703 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 售后 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4869,26 +4869,26 @@
 | SCALE-04778 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04779 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04780 | 20 | S3 | M05 供需与交易 | F08 售后 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 售后 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04781 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04782 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04783 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04784 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04785 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04786 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04787 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04788 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04789 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04790 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 售后 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04791 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04792 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04793 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04794 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04795 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04796 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04797 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04798 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04799 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04800 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 售后 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04781 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04782 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04783 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04784 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04785 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04786 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04787 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04788 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04789 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04790 | 20 | S3 | M05 供需与交易 | F08 售后 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 售后 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04791 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04792 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04793 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04794 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04795 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04796 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04797 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04798 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04799 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04800 | 20 | S3 | M05 供需与交易 | F08 售后 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 售后 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04801 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04802 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04803 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 信用与账期 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -4969,26 +4969,26 @@
 | SCALE-04878 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04879 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04880 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 信用与账期 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04881 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04882 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04883 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04884 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04885 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04886 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04887 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04888 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04889 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04890 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 信用与账期 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04891 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04892 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04893 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04894 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04895 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04896 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04897 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04898 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04899 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04900 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 信用与账期 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04881 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04882 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04883 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04884 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04885 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04886 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04887 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04888 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04889 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04890 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 信用与账期 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04891 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04892 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04893 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04894 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04895 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04896 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04897 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04898 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04899 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04900 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 信用与账期 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-04901 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次1/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04902 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次2/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04903 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P0 | 设计 | PENDING | 供需与交易 · 交易风控 · 设计 · 批次3/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5069,26 +5069,26 @@
 | SCALE-04978 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次8/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04979 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次9/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04980 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A08 测试 | P2 | 测试 | PENDING | 供需与交易 · 交易风控 · 测试 · 批次10/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-04981 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04982 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04983 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P0 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04984 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04985 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04986 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04987 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P1 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04988 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04989 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04990 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P2 | 运维 | PENDING | 供需与交易 · 交易风控 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-04991 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04992 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04993 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P0 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04994 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04995 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04996 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04997 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P1 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04998 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-04999 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05000 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P2 | 文档 | PENDING | 供需与交易 · 交易风控 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04981 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次1/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04982 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次2/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04983 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P0 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次3/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04984 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次4/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04985 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次5/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04986 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次6/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04987 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P1 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次7/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04988 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次8/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04989 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次9/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04990 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A09 可观测 | P2 | 运维 | DONE | 供需与交易 · 交易风控 · 可观测 · 批次10/10 | app/Domain/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-04991 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次1/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04992 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次2/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04993 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P0 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次3/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04994 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次4/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04995 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次5/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04996 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次6/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04997 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P1 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次7/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04998 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次8/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-04999 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次9/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05000 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A10 文档 | P2 | 文档 | DONE | 供需与交易 · 交易风控 · 文档 · 批次10/10 | app/Domain/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05001 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05002 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05003 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 多仓库存 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5169,26 +5169,26 @@
 | SCALE-05078 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05079 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05080 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 多仓库存 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05081 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05082 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05083 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05084 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05085 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05086 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05087 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05088 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05089 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05090 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 多仓库存 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05091 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05092 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05093 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05094 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05095 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05096 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05097 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05098 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05099 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05100 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 多仓库存 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05081 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05082 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05083 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05084 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05085 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05086 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05087 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05088 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05089 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05090 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 多仓库存 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05091 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05092 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05093 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05094 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05095 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05096 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05097 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05098 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05099 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05100 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 多仓库存 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05101 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05102 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05103 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 预占与释放 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5269,26 +5269,26 @@
 | SCALE-05178 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05179 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05180 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05181 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05182 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05183 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05184 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05185 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05186 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05187 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05188 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05189 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05190 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 预占与释放 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05191 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05192 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05193 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05194 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05195 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05196 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05197 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05198 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05199 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05200 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 预占与释放 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05181 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05182 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05183 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05184 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05185 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05186 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05187 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05188 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05189 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05190 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 预占与释放 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05191 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05192 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05193 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05194 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05195 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05196 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05197 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05198 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05199 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05200 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 预占与释放 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05201 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05202 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05203 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 批次与效期 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5369,26 +5369,26 @@
 | SCALE-05278 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05279 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05280 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 批次与效期 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05281 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05282 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05283 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05284 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05285 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05286 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05287 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05288 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05289 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05290 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 批次与效期 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05291 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05292 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05293 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05294 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05295 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05296 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05297 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05298 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05299 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05300 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 批次与效期 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05281 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05282 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05283 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05284 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05285 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05286 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05287 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05288 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05289 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05290 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 批次与效期 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05291 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05292 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05293 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05294 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05295 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05296 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05297 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05298 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05299 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05300 | 22 | S3 | M06 库存与履约 | F03 批次与效期 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 批次与效期 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05301 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05302 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05303 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 调拨 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5469,26 +5469,26 @@
 | SCALE-05378 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05379 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05380 | 22 | S3 | M06 库存与履约 | F04 调拨 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 调拨 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05381 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05382 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05383 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05384 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05385 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05386 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05387 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05388 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05389 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05390 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 调拨 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05391 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05392 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05393 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05394 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05395 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05396 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05397 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05398 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05399 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05400 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 调拨 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05381 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05382 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05383 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05384 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05385 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05386 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05387 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05388 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05389 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05390 | 22 | S3 | M06 库存与履约 | F04 调拨 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 调拨 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05391 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05392 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05393 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05394 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05395 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05396 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05397 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05398 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05399 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05400 | 22 | S3 | M06 库存与履约 | F04 调拨 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 调拨 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05401 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05402 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05403 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约计划 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5569,26 +5569,26 @@
 | SCALE-05478 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05479 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05480 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约计划 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05481 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05482 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05483 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05484 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05485 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05486 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05487 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05488 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05489 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05490 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 履约计划 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05491 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05492 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05493 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05494 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05495 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05496 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05497 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05498 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05499 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05500 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 履约计划 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05481 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05482 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05483 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05484 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05485 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05486 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05487 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05488 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05489 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05490 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 履约计划 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05491 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05492 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05493 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05494 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05495 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05496 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05497 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05498 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05499 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05500 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约计划 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05501 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05502 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05503 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 物流轨迹 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5669,26 +5669,26 @@
 | SCALE-05578 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05579 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05580 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 物流轨迹 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05581 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05582 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05583 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05584 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05585 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05586 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05587 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05588 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05589 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05590 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 物流轨迹 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05591 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05592 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05593 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05594 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05595 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05596 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05597 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05598 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05599 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05600 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 物流轨迹 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05581 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05582 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05583 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05584 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05585 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05586 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05587 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05588 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05589 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05590 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 物流轨迹 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05591 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05592 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05593 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05594 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05595 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05596 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05597 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05598 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05599 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05600 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 物流轨迹 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05601 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05602 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05603 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 逆向物流 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5769,26 +5769,26 @@
 | SCALE-05678 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05679 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05680 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 逆向物流 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05681 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05682 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05683 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05684 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05685 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05686 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05687 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05688 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05689 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05690 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 逆向物流 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05691 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05692 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05693 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05694 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05695 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05696 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05697 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05698 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05699 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05700 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 逆向物流 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05681 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05682 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05683 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05684 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05685 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05686 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05687 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05688 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05689 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05690 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 逆向物流 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05691 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05692 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05693 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05694 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05695 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05696 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05697 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05698 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05699 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05700 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 逆向物流 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05701 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05702 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05703 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 盘点 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5869,26 +5869,26 @@
 | SCALE-05778 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05779 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05780 | 24 | S3 | M06 库存与履约 | F08 盘点 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 盘点 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05781 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05782 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05783 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05784 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05785 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05786 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05787 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05788 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05789 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05790 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 盘点 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05791 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05792 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05793 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05794 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05795 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05796 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05797 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05798 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05799 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05800 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 盘点 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05781 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05782 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05783 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05784 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05785 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05786 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05787 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05788 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05789 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05790 | 24 | S3 | M06 库存与履约 | F08 盘点 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 盘点 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05791 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05792 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05793 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05794 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05795 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05796 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05797 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05798 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05799 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05800 | 24 | S3 | M06 库存与履约 | F08 盘点 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 盘点 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05801 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05802 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05803 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 库存预警 · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -5970,25 +5970,25 @@
 | SCALE-05879 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05880 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 库存预警 · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05881 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05882 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 库存预警 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05882 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-05883 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05884 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 库存预警 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05885 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 库存预警 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05886 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 库存预警 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05887 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 库存预警 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05888 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 库存预警 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05889 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 库存预警 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05890 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 库存预警 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05891 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05892 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05893 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05894 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05895 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05896 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05897 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05898 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05899 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05900 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 库存预警 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05884 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05885 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05886 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05887 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05888 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05889 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05890 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 库存预警 · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05891 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05892 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05893 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05894 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05895 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05896 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05897 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05898 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05899 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05900 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 库存预警 · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-05901 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次1/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05902 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次2/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05903 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P0 | 设计 | PENDING | 库存与履约 · 履约SLA · 设计 · 批次3/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6069,26 +6069,26 @@
 | SCALE-05978 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次8/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05979 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次9/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05980 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A08 测试 | P2 | 测试 | PENDING | 库存与履约 · 履约SLA · 测试 · 批次10/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05981 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05982 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05983 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P0 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05984 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05985 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05986 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05987 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P1 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05988 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05989 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05990 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P2 | 运维 | PENDING | 库存与履约 · 履约SLA · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-05991 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05992 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05993 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P0 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05994 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05995 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05996 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05997 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P1 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05998 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-05999 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06000 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P2 | 文档 | PENDING | 库存与履约 · 履约SLA · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05981 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次1/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05982 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次2/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05983 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P0 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次3/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05984 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次4/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05985 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次5/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05986 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次6/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05987 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P1 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次7/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05988 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次8/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05989 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次9/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05990 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A09 可观测 | P2 | 运维 | DONE | 库存与履约 · 履约SLA · 可观测 · 批次10/10 | app/Data/ app/Repository/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-05991 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次1/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05992 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次2/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05993 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P0 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次3/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05994 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次4/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05995 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次5/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05996 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次6/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05997 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P1 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次7/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05998 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次8/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-05999 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次9/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06000 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A10 文档 | P2 | 文档 | DONE | 库存与履约 · 履约SLA · 文档 · 批次10/10 | app/Data/ app/Repository/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06001 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06002 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06003 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 首页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6169,26 +6169,26 @@
 | SCALE-06078 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06079 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06080 | 25 | S4 | M07 网站与门户 | F01 首页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 首页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06081 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06082 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06083 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06084 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06085 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06086 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06087 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06088 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06089 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06090 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 首页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06091 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06092 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06093 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06094 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06095 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06096 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06097 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06098 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06099 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06100 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 首页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06081 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06082 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06083 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06084 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06085 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06086 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06087 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06088 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06089 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06090 | 25 | S4 | M07 网站与门户 | F01 首页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 首页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06091 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06092 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06093 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06094 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06095 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06096 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06097 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06098 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06099 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06100 | 25 | S4 | M07 网站与门户 | F01 首页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 首页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06101 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06102 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06103 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业名录页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6269,26 +6269,26 @@
 | SCALE-06178 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06179 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06180 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业名录页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06181 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06182 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06183 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06184 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06185 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06186 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06187 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06188 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06189 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06190 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 企业名录页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06191 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06192 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06193 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06194 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06195 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06196 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06197 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06198 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06199 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06200 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 企业名录页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06181 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06182 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06183 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06184 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06185 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06186 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06187 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06188 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06189 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06190 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 企业名录页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06191 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06192 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06193 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06194 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06195 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06196 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06197 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06198 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06199 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06200 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业名录页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06201 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06202 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06203 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 企业详情页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6369,26 +6369,26 @@
 | SCALE-06278 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06279 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06280 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 企业详情页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06281 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06282 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06283 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06284 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06285 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06286 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06287 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06288 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06289 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06290 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 企业详情页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06291 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06292 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06293 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06294 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06295 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06296 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06297 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06298 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06299 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06300 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 企业详情页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06281 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06282 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06283 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06284 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06285 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06286 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06287 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06288 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06289 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06290 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 企业详情页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06291 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06292 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06293 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06294 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06295 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06296 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06297 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06298 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06299 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06300 | 26 | S4 | M07 网站与门户 | F03 企业详情页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 企业详情页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06301 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06302 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06303 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 物料与品类页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6469,26 +6469,26 @@
 | SCALE-06378 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06379 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06380 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 物料与品类页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06381 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06382 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06383 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06384 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06385 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06386 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06387 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06388 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06389 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06390 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 物料与品类页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06391 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06392 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06393 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06394 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06395 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06396 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06397 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06398 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06399 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06400 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 物料与品类页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06381 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06382 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06383 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06384 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06385 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06386 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06387 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06388 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06389 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06390 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 物料与品类页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06391 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06392 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06393 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06394 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06395 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06396 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06397 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06398 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06399 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06400 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 物料与品类页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06401 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06402 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06403 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 店铺页 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6569,26 +6569,26 @@
 | SCALE-06478 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06479 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06480 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 店铺页 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06481 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06482 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06483 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06484 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06485 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06486 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06487 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06488 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06489 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06490 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 店铺页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06491 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06492 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06493 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06494 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06495 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06496 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06497 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06498 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06499 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06500 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 店铺页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06481 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06482 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06483 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06484 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06485 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06486 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06487 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06488 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06489 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06490 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 店铺页 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06491 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06492 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06493 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06494 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06495 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06496 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06497 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06498 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06499 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06500 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 店铺页 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06501 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06502 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06503 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 买家工作台 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6669,26 +6669,26 @@
 | SCALE-06578 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06579 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06580 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06581 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06582 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06583 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06584 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06585 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06586 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06587 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06588 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06589 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06590 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 买家工作台 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06591 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06592 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06593 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06594 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06595 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06596 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06597 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06598 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06599 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06600 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 买家工作台 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06581 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06582 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06583 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06584 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06585 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06586 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06587 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06588 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06589 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06590 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 买家工作台 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06591 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06592 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06593 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06594 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06595 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06596 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06597 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06598 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06599 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06600 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 买家工作台 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06601 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06602 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06603 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 卖家工作台 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6769,26 +6769,26 @@
 | SCALE-06678 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06679 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06680 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 卖家工作台 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06681 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06682 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06683 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06684 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06685 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06686 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06687 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06688 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06689 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06690 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 卖家工作台 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06691 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06692 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06693 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06694 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06695 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06696 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06697 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06698 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06699 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06700 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 卖家工作台 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06681 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06682 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06683 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06684 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06685 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06686 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06687 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06688 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06689 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06690 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 卖家工作台 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06691 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06692 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06693 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06694 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06695 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06696 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06697 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06698 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06699 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06700 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 卖家工作台 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06701 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06702 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06703 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 商家入驻 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6869,26 +6869,26 @@
 | SCALE-06778 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06779 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06780 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 商家入驻 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06781 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06782 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06783 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06784 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06785 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06786 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06787 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06788 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06789 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06790 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 商家入驻 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06791 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06792 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06793 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06794 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06795 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06796 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06797 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06798 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06799 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06800 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 商家入驻 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06781 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06782 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06783 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06784 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06785 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06786 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06787 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06788 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06789 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06790 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 商家入驻 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06791 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06792 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06793 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06794 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06795 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06796 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06797 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06798 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06799 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06800 | 28 | S4 | M07 网站与门户 | F08 商家入驻 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 商家入驻 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06801 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06802 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06803 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 运营后台 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -6969,26 +6969,26 @@
 | SCALE-06878 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06879 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06880 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 运营后台 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06881 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06882 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06883 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06884 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06885 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06886 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06887 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06888 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06889 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06890 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 运营后台 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06891 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06892 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06893 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06894 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06895 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06896 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06897 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06898 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06899 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06900 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 运营后台 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06881 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06882 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06883 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06884 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06885 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06886 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06887 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06888 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06889 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06890 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 运营后台 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06891 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06892 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06893 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06894 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06895 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06896 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06897 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06898 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06899 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06900 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 运营后台 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-06901 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次1/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06902 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次2/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06903 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P0 | 设计 | PENDING | 网站与门户 · 移动端与无障碍 · 设计 · 批次3/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7069,26 +7069,26 @@
 | SCALE-06978 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次8/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06979 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次9/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06980 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P2 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次10/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06981 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06982 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06983 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P0 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06984 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06985 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06986 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06987 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P1 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06988 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06989 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06990 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P2 | 运维 | PENDING | 网站与门户 · 移动端与无障碍 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-06991 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06992 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06993 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P0 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06994 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06995 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06996 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06997 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P1 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06998 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-06999 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07000 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P2 | 文档 | PENDING | 网站与门户 · 移动端与无障碍 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06981 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次1/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06982 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次2/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06983 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P0 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次3/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06984 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次4/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06985 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次5/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06986 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次6/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06987 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P1 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次7/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06988 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次8/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06989 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次9/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06990 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A09 可观测 | P2 | 运维 | DONE | 网站与门户 · 移动端与无障碍 · 可观测 · 批次10/10 | views/pages/ views/components/ public/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-06991 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次1/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06992 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次2/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06993 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P0 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次3/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06994 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次4/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06995 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次5/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06996 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次6/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06997 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P1 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次7/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06998 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次8/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-06999 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次9/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07000 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A10 文档 | P2 | 文档 | DONE | 网站与门户 · 移动端与无障碍 · 文档 · 批次10/10 | views/pages/ views/components/ public/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07001 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07002 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07003 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7169,26 +7169,26 @@
 | SCALE-07078 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07079 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07080 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 页面与边缘缓存 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07081 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07082 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07083 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07084 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07085 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07086 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07087 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07088 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07089 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07090 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07091 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07092 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07093 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07094 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07095 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07096 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07097 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07098 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07099 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07100 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07081 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07082 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07083 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07084 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07085 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07086 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07087 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07088 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07089 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07090 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 页面与边缘缓存 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07091 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07092 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07093 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07094 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07095 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07096 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07097 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07098 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07099 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07100 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 页面与边缘缓存 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07101 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07102 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07103 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 慢查询治理 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7273,22 +7273,22 @@
 | SCALE-07182 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07183 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07184 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07185 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 慢查询治理 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07186 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 慢查询治理 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07187 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 慢查询治理 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07185 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07186 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07187 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07188 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07189 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07190 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 慢查询治理 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-07191 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07192 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 慢查询治理 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07193 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 慢查询治理 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07194 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 慢查询治理 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07195 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 慢查询治理 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07196 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 慢查询治理 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07197 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 慢查询治理 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07198 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 慢查询治理 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07199 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 慢查询治理 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07200 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 慢查询治理 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07192 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07193 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07194 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07195 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07196 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07197 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07198 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07199 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07200 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 慢查询治理 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07201 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07202 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07203 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 游标分页 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7369,26 +7369,26 @@
 | SCALE-07278 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07279 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07280 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 游标分页 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07281 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07282 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07283 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07284 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07285 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07286 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07287 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07288 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07289 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07290 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 游标分页 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07291 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07292 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07293 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07294 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07295 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07296 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07297 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07298 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07299 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07300 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 游标分页 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07281 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07282 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07283 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07284 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07285 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07286 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07287 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07288 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07289 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07290 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 游标分页 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07291 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07292 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07293 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07294 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07295 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07296 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07297 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07298 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07299 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07300 | 30 | S5 | M08 性能与缓存 | F03 游标分页 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 游标分页 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07301 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07302 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07303 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · Redis 热点 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7469,26 +7469,26 @@
 | SCALE-07378 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07379 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07380 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · Redis 热点 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07381 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07382 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07383 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07384 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07385 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07386 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07387 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07388 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07389 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07390 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · Redis 热点 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07391 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07392 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07393 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07394 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07395 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07396 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07397 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07398 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07399 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07400 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · Redis 热点 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07381 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07382 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07383 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07384 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07385 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07386 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07387 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07388 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07389 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07390 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · Redis 热点 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07391 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07392 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07393 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07394 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07395 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07396 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07397 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07398 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07399 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07400 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · Redis 热点 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07401 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07402 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07403 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 异步与队列 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7569,26 +7569,26 @@
 | SCALE-07478 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07479 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07480 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 异步与队列 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07481 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07482 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07483 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07484 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07485 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07486 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07487 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07488 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07489 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07490 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 异步与队列 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07491 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07492 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07493 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07494 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07495 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07496 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07497 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07498 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07499 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07500 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 异步与队列 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07481 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07482 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07483 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07484 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07485 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07486 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07487 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07488 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07489 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07490 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 异步与队列 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07491 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07492 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07493 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07494 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07495 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07496 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07497 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07498 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07499 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07500 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 异步与队列 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07501 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07502 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07503 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 限流与熔断 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7669,26 +7669,26 @@
 | SCALE-07578 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07579 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07580 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 限流与熔断 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07581 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07582 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07583 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07584 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07585 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07586 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07587 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07588 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07589 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07590 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 限流与熔断 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07591 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07592 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07593 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07594 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07595 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07596 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07597 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07598 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07599 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07600 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 限流与熔断 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07581 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07582 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07583 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07584 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07585 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07586 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07587 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07588 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07589 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07590 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 限流与熔断 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07591 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07592 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07593 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07594 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07595 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07596 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07597 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07598 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07599 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07600 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 限流与熔断 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07601 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07602 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07603 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 批量接口 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7769,26 +7769,26 @@
 | SCALE-07678 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07679 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07680 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 批量接口 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07681 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07682 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07683 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07684 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07685 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07686 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07687 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07688 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07689 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07690 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 批量接口 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07691 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07692 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07693 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07694 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07695 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07696 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07697 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07698 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07699 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07700 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 批量接口 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07681 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07682 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07683 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07684 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07685 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07686 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07687 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07688 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07689 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07690 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 批量接口 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07691 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07692 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07693 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07694 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07695 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07696 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07697 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07698 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07699 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07700 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 批量接口 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07701 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07702 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07703 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 连接池与读副本 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7869,26 +7869,26 @@
 | SCALE-07778 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07779 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07780 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 连接池与读副本 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07781 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07782 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07783 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07784 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07785 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07786 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07787 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07788 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07789 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07790 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 连接池与读副本 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07791 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07792 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07793 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07794 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07795 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07796 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07797 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07798 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07799 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07800 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 连接池与读副本 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07781 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07782 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07783 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07784 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07785 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07786 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07787 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07788 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07789 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07790 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 连接池与读副本 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07791 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07792 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07793 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07794 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07795 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07796 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07797 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07798 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07799 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07800 | 32 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 连接池与读副本 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07801 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07802 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07803 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 大促容量 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -7969,26 +7969,26 @@
 | SCALE-07878 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07879 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07880 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 大促容量 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07881 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07882 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07883 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07884 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07885 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07886 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07887 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07888 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07889 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07890 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 大促容量 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07891 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07892 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07893 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07894 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07895 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07896 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07897 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07898 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07899 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07900 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 大促容量 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07881 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07882 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07883 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07884 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07885 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07886 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07887 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07888 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07889 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07890 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 大促容量 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07891 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07892 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07893 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07894 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07895 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07896 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07897 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07898 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07899 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07900 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 大促容量 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-07901 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次1/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07902 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次2/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07903 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P0 | 设计 | PENDING | 性能与缓存 · 降级预案 · 设计 · 批次3/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8069,26 +8069,26 @@
 | SCALE-07978 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次8/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07979 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次9/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07980 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A08 测试 | P2 | 测试 | PENDING | 性能与缓存 · 降级预案 · 测试 · 批次10/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-07981 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07982 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07983 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P0 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07984 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07985 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07986 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07987 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P1 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07988 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07989 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07990 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P2 | 运维 | PENDING | 性能与缓存 · 降级预案 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-07991 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07992 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07993 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P0 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07994 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07995 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07996 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07997 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P1 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07998 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-07999 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08000 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P2 | 文档 | PENDING | 性能与缓存 · 降级预案 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07981 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次1/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07982 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次2/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07983 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P0 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次3/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07984 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次4/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07985 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次5/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07986 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次6/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07987 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P1 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次7/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07988 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次8/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07989 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次9/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07990 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A09 可观测 | P2 | 运维 | DONE | 性能与缓存 · 降级预案 · 可观测 · 批次10/10 | app/Data/ app/Infra/ config/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-07991 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次1/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07992 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次2/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07993 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P0 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次3/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07994 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次4/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07995 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次5/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07996 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次6/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07997 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P1 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次7/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07998 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次8/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-07999 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次9/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08000 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A10 文档 | P2 | 文档 | DONE | 性能与缓存 · 降级预案 · 文档 · 批次10/10 | app/Data/ app/Infra/ config/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08001 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08002 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08003 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 认证与授权 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8169,26 +8169,26 @@
 | SCALE-08078 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08079 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08080 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 认证与授权 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08081 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08082 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08083 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08084 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08085 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08086 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08087 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08088 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08089 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08090 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 认证与授权 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08091 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08092 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08093 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08094 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08095 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08096 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08097 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08098 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08099 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08100 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 认证与授权 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08081 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08082 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08083 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08084 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08085 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08086 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08087 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08088 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08089 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08090 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 认证与授权 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08091 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08092 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08093 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08094 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08095 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08096 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08097 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08098 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08099 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08100 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 认证与授权 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08101 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08102 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08103 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 租户隔离 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8269,26 +8269,26 @@
 | SCALE-08178 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08179 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08180 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 租户隔离 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08181 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08182 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08183 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08184 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08185 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08186 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08187 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08188 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08189 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08190 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 租户隔离 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08191 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08192 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08193 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08194 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08195 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08196 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08197 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08198 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08199 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08200 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 租户隔离 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08181 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08182 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08183 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08184 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08185 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08186 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08187 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08188 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08189 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08190 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 租户隔离 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08191 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08192 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08193 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08194 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08195 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08196 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08197 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08198 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08199 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08200 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 租户隔离 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08201 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08202 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08203 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8369,26 +8369,26 @@
 | SCALE-08278 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08279 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08280 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 敏感数据与脱敏 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08281 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08282 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08283 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08284 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08285 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08286 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08287 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08288 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08289 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08290 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08291 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08292 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08293 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08294 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08295 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08296 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08297 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08298 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08299 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08300 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08281 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08282 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08283 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08284 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08285 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08286 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08287 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08288 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08289 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08290 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 敏感数据与脱敏 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08291 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08292 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08293 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08294 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08295 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08296 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08297 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08298 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08299 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08300 | 34 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 敏感数据与脱敏 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08301 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08302 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08303 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 审计链 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8469,26 +8469,26 @@
 | SCALE-08378 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08379 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08380 | 34 | S5 | M09 安全与合规 | F04 审计链 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 审计链 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08381 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08382 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08383 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08384 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08385 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08386 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08387 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08388 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08389 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08390 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 审计链 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08391 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08392 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08393 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08394 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08395 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08396 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08397 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08398 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08399 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08400 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 审计链 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08381 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08382 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08383 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08384 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08385 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08386 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08387 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08388 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08389 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08390 | 34 | S5 | M09 安全与合规 | F04 审计链 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 审计链 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08391 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08392 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08393 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08394 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08395 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08396 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08397 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08398 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08399 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08400 | 34 | S5 | M09 安全与合规 | F04 审计链 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 审计链 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08401 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08402 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08403 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 文件与上传 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8569,26 +8569,26 @@
 | SCALE-08478 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08479 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08480 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 文件与上传 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08481 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08482 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08483 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08484 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08485 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08486 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08487 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08488 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08489 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08490 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 文件与上传 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08491 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08492 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08493 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08494 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08495 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08496 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08497 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08498 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08499 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08500 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 文件与上传 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08481 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08482 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08483 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08484 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08485 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08486 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08487 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08488 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08489 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08490 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 文件与上传 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08491 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08492 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08493 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08494 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08495 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08496 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08497 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08498 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08499 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08500 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 文件与上传 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08501 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08502 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08503 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · API 安全 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8669,26 +8669,26 @@
 | SCALE-08578 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08579 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08580 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · API 安全 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08581 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08582 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08583 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08584 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08585 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08586 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08587 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08588 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08589 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08590 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · API 安全 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08591 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08592 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08593 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08594 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08595 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08596 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08597 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08598 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08599 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08600 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · API 安全 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08581 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08582 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08583 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08584 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08585 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08586 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08587 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08588 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08589 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08590 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · API 安全 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08591 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08592 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08593 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08594 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08595 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08596 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08597 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08598 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08599 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08600 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · API 安全 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08601 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08602 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08603 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 数据导出与合规 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8769,26 +8769,26 @@
 | SCALE-08678 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08679 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08680 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 数据导出与合规 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08681 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08682 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08683 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08684 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08685 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08686 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08687 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08688 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08689 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08690 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 数据导出与合规 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08691 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08692 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08693 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08694 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08695 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08696 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08697 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08698 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08699 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08700 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 数据导出与合规 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08681 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08682 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08683 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08684 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08685 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08686 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08687 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08688 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08689 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08690 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 数据导出与合规 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08691 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08692 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08693 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08694 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08695 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08696 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08697 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08698 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08699 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08700 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 数据导出与合规 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08701 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08702 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08703 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 删除治理 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8869,26 +8869,26 @@
 | SCALE-08778 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08779 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08780 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 删除治理 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08781 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08782 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08783 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08784 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08785 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08786 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08787 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08788 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08789 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08790 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 删除治理 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08791 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08792 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08793 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08794 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08795 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08796 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08797 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08798 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08799 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08800 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 删除治理 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08781 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08782 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08783 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08784 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08785 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08786 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08787 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08788 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08789 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08790 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 删除治理 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08791 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08792 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08793 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08794 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08795 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08796 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08797 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08798 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08799 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08800 | 36 | S5 | M09 安全与合规 | F08 删除治理 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 删除治理 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08801 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08802 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08803 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 密钥与依赖 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -8969,26 +8969,26 @@
 | SCALE-08878 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08879 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08880 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 密钥与依赖 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08881 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08882 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08883 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08884 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08885 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08886 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08887 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08888 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08889 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08890 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 密钥与依赖 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08891 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08892 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08893 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08894 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08895 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08896 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08897 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08898 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08899 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08900 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 密钥与依赖 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08881 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08882 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08883 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08884 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08885 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08886 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08887 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08888 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08889 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08890 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 密钥与依赖 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08891 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08892 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08893 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08894 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08895 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08896 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08897 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08898 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08899 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08900 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 密钥与依赖 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-08901 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次1/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08902 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次2/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08903 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P0 | 设计 | PENDING | 安全与合规 · 渗透与修复 · 设计 · 批次3/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9069,26 +9069,26 @@
 | SCALE-08978 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次8/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08979 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次9/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-08980 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A08 测试 | P2 | 测试 | PENDING | 安全与合规 · 渗透与修复 · 测试 · 批次10/10 | app/Security/ app/Storage/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-08981 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08982 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08983 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P0 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08984 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08985 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08986 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08987 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P1 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08988 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08989 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08990 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P2 | 运维 | PENDING | 安全与合规 · 渗透与修复 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-08991 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08992 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08993 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P0 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08994 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08995 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08996 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08997 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P1 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08998 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-08999 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09000 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P2 | 文档 | PENDING | 安全与合规 · 渗透与修复 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08981 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次1/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08982 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次2/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08983 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P0 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次3/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08984 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次4/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08985 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次5/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08986 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次6/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08987 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P1 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次7/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08988 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次8/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08989 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次9/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08990 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A09 可观测 | P2 | 运维 | DONE | 安全与合规 · 渗透与修复 · 可观测 · 批次10/10 | app/Security/ app/Storage/ database/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-08991 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次1/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08992 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次2/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08993 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P0 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次3/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08994 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次4/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08995 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次5/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08996 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次6/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08997 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P1 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次7/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08998 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次8/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-08999 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次9/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09000 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A10 文档 | P2 | 文档 | DONE | 安全与合规 · 渗透与修复 · 文档 · 批次10/10 | app/Security/ app/Storage/ database/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09001 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09002 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09003 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 指标体系 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9170,25 +9170,25 @@
 | SCALE-09079 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09080 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 指标体系 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09081 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09082 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 指标体系 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09083 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 指标体系 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09084 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 指标体系 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09085 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 指标体系 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09086 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 指标体系 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09087 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 指标体系 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09088 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 指标体系 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09089 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 指标体系 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09090 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 指标体系 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09091 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09092 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09093 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09094 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09095 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09096 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09097 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09098 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09099 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09100 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 指标体系 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09082 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09083 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09084 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09085 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09086 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09087 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09088 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09089 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09090 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 指标体系 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09091 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09092 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09093 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09094 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09095 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09096 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09097 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09098 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09099 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09100 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 指标体系 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09101 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09102 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09103 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 日志与追踪 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9269,26 +9269,26 @@
 | SCALE-09178 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09179 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09180 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 日志与追踪 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09181 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09182 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09183 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09184 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09185 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09186 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09187 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09188 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09189 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09190 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 日志与追踪 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09191 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09192 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09193 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09194 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09195 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09196 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09197 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09198 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09199 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09200 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 日志与追踪 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09181 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09182 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09183 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09184 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09185 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09186 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09187 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09188 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09189 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09190 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 日志与追踪 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09191 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09192 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09193 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09194 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09195 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09196 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09197 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09198 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09199 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09200 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 日志与追踪 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09201 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09202 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09203 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 告警 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9369,26 +9369,26 @@
 | SCALE-09278 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09279 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09280 | 38 | S6 | M10 可观测与交付 | F03 告警 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 告警 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09281 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09282 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09283 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09284 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09285 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09286 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09287 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09288 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09289 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09290 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 告警 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09291 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09292 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09293 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09294 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09295 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09296 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09297 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09298 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09299 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09300 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 告警 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09281 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09282 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09283 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09284 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09285 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09286 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09287 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09288 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09289 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09290 | 38 | S6 | M10 可观测与交付 | F03 告警 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 告警 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09291 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09292 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09293 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09294 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09295 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09296 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09297 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09298 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09299 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09300 | 38 | S6 | M10 可观测与交付 | F03 告警 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 告警 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09301 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09302 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09303 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · SLO · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9469,26 +9469,26 @@
 | SCALE-09378 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09379 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09380 | 38 | S6 | M10 可观测与交付 | F04 SLO | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · SLO · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09381 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09382 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09383 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09384 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09385 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09386 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09387 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09388 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09389 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09390 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · SLO · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09391 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09392 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09393 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09394 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09395 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09396 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09397 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09398 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09399 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09400 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · SLO · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09381 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09382 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09383 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09384 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09385 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09386 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09387 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09388 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09389 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09390 | 38 | S6 | M10 可观测与交付 | F04 SLO | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · SLO · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09391 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09392 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09393 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09394 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09395 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09396 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09397 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09398 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09399 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09400 | 38 | S6 | M10 可观测与交付 | F04 SLO | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · SLO · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09401 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09402 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09403 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 压测 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9569,26 +9569,26 @@
 | SCALE-09478 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09479 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09480 | 38 | S6 | M10 可观测与交付 | F05 压测 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 压测 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09481 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09482 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09483 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09484 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09485 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09486 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09487 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09488 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09489 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09490 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 压测 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09491 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09492 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09493 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09494 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09495 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09496 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09497 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09498 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09499 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09500 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 压测 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09481 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09482 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09483 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09484 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09485 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09486 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09487 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09488 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09489 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09490 | 38 | S6 | M10 可观测与交付 | F05 压测 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 压测 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09491 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09492 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09493 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09494 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09495 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09496 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09497 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09498 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09499 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09500 | 38 | S6 | M10 可观测与交付 | F05 压测 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 压测 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09501 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09502 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09503 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 容量水位 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9670,25 +9670,25 @@
 | SCALE-09579 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09580 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09581 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09582 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09583 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09584 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09585 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09586 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09587 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09588 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09589 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09590 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09582 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09583 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09584 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09585 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09586 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09587 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09588 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09589 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09590 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09591 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09592 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09593 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09594 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 容量水位 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09595 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 容量水位 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09596 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 容量水位 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09597 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 容量水位 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09598 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 容量水位 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09599 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 容量水位 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09600 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 容量水位 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09594 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09595 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09596 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09597 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09598 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09599 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09600 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 容量水位 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09601 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09602 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09603 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 发布流水线 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9769,26 +9769,26 @@
 | SCALE-09678 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09679 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09680 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 发布流水线 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09681 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09682 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09683 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09684 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09685 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09686 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09687 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09688 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09689 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09690 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 发布流水线 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09691 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09692 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09693 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09694 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09695 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09696 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09697 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09698 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09699 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09700 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 发布流水线 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09681 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09682 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09683 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09684 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09685 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09686 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09687 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09688 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09689 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09690 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 发布流水线 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09691 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09692 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09693 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09694 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09695 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09696 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09697 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09698 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09699 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09700 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 发布流水线 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09701 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09702 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09703 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 回滚演练 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9869,26 +9869,26 @@
 | SCALE-09778 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09779 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09780 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 回滚演练 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09781 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09782 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09783 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09784 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09785 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09786 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09787 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09788 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09789 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09790 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 回滚演练 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09791 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09792 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09793 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09794 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09795 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09796 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09797 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09798 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09799 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09800 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 回滚演练 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09781 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09782 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09783 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09784 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09785 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09786 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09787 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09788 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09789 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09790 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 回滚演练 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09791 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09792 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09793 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09794 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09795 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09796 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09797 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09798 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09799 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09800 | 40 | S6 | M10 可观测与交付 | F08 回滚演练 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 回滚演练 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09801 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09802 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09803 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 备份恢复 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -9969,26 +9969,26 @@
 | SCALE-09878 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09879 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09880 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09881 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09882 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09883 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09884 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09885 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09886 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09887 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09888 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09889 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09890 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 备份恢复 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09891 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09892 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09893 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09894 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09895 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09896 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09897 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09898 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09899 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09900 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 备份恢复 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09881 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09882 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09883 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09884 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09885 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09886 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09887 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09888 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09889 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09890 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 备份恢复 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09891 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09892 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09893 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09894 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09895 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09896 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09897 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09898 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09899 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09900 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 备份恢复 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
 | SCALE-09901 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次1/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09902 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次2/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09903 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P0 | 设计 | PENDING | 可观测与交付 · 成本优化 · 设计 · 批次3/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
@@ -10069,23 +10069,23 @@
 | SCALE-09978 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09979 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09980 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 成本优化 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09981 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09982 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09983 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09984 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09985 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09986 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09987 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09988 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09989 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09990 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P2 | 运维 | PENDING | 可观测与交付 · 成本优化 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
-| SCALE-09991 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09992 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09993 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P0 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09994 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09995 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09996 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09997 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P1 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09998 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-09999 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
-| SCALE-10000 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P2 | 文档 | PENDING | 可观测与交付 · 成本优化 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09981 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09982 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09983 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09984 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09985 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次5/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09986 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次6/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09987 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P1 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次7/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09988 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次8/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09989 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次9/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09990 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A09 可观测 | P2 | 运维 | DONE | 可观测与交付 · 成本优化 · 可观测 · 批次10/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09991 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次1/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09992 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次2/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09993 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P0 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次3/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09994 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次4/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09995 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次5/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09996 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次6/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09997 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P1 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次7/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09998 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次8/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-09999 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次9/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |
+| SCALE-10000 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A10 文档 | P2 | 文档 | DONE | 可观测与交付 · 成本优化 · 文档 · 批次10/10 | bin/ docs/ config/ storage/ | 文档与代码一致；含边界/回滚/验收；链接可达 |

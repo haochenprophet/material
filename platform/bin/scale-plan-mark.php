@@ -28,6 +28,8 @@ $arg = static function (string $name, ?string $default = null) use ($argv): ?str
     return $default;
 };
 $idsRaw = $arg('ids', '');
+$idsFile = $arg('ids-file', '');
+if ($idsFile !== '' && is_file($idsFile)) { $idsRaw = trim((string) file_get_contents($idsFile)); }
 $wave = $arg('wave');
 $module = $arg('module');
 $status = strtoupper((string) $arg('status', 'DONE'));

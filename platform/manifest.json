@@ -3,7 +3,7 @@
     "version": "3.35.0",
     "release": "git-ai-test-v3.35.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T15:55:53+08:00",
+    "generated_at": "2026-11-26T15:57:49+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1451,6 +1451,16 @@
             "sha256": "3ed374d857361eeba93b0b858c32805fcfb278867976ade8a2053ab0319bfd8b",
             "mtime": "2026-11-25T23:31:26+08:00"
         },
+        "bin/batch-docs-generator.php": {
+            "size": 5456,
+            "sha256": "980be953caeb4f24c506a56cf7c73ec2d2ca38e1f6f900d2b3fbfe6fef55d507",
+            "mtime": "2026-11-26T15:57:15+08:00"
+        },
+        "bin/batch-observability-generator.php": {
+            "size": 4301,
+            "sha256": "c7a273e90a5f874616377e25f11a8d305ac0e981e8081a24f86814bf99ad71dc",
+            "mtime": "2026-11-26T15:57:31+08:00"
+        },
         "bin/build-agent-team.php": {
             "size": 15994,
             "sha256": "0a05011e8e1bd5f155c0d7fbf6d38070d80ba6f4947e391040bc9a79cf1f7d9b",
@@ -1882,9 +1892,9 @@
             "mtime": "2026-11-25T22:07:42+08:00"
         },
         "bin/scale-plan-mark.php": {
-            "size": 4853,
-            "sha256": "7e75f5b327c3ae833f8ed4c5b1791cf457b3a7a5e41224d0bd5491ce60751c79",
-            "mtime": "2026-11-26T15:02:07+08:00"
+            "size": 4986,
+            "sha256": "3cb62d90ecae77cd987faf794bb44b3dd5e1b7630077bdedf41f68fd56b8c270",
+            "mtime": "2026-11-26T15:57:17+08:00"
         },
         "bin/scale-plan-status.php": {
             "size": 3902,
@@ -3251,6 +3261,61 @@
             "sha256": "f31e5662945fcb79d10d54bb04418259f0fab51cf6887581208e2d5b7440cc38",
             "mtime": "2026-11-25T21:45:53+08:00"
         },
+        "docs/OBSERVABILITY/INDEX.md": {
+            "size": 572,
+            "sha256": "945f5c588899dcc5bc4e294ce41950640bed9def35c473511736f801f937fc9d",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M01.md": {
+            "size": 11281,
+            "sha256": "9eb83ddb5ee493a68cba097c6723abcbef87eb6a95868e51c1f509b7dcdf7646",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M02.md": {
+            "size": 10782,
+            "sha256": "11c02334dc7a0cea617698a5c7b730e6fc2f79004a74507d0fc7ed9a96e4ddf6",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M03.md": {
+            "size": 11102,
+            "sha256": "40ed20b1d25b8950220fe40bed35577763322b7ab92e22e774ff0638820ae36e",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M04.md": {
+            "size": 10662,
+            "sha256": "76c7cef737799a7868ede00331e7ab878ba73cac399ebf6ea40936e22371edcd",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M05.md": {
+            "size": 10459,
+            "sha256": "e7337614055beb1b1891494b00712a390270f43a3526a59a462779f63caba820",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M06.md": {
+            "size": 10352,
+            "sha256": "83dd8c96d68a01fad0ee467919b60165f4cccc90acc30811da7ef88362aa75f7",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M07.md": {
+            "size": 10816,
+            "sha256": "e28c12fd9214a1590278a5d8a5a8d74731c5bef0cc6d82f6cd6b978a2c021455",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M08.md": {
+            "size": 10185,
+            "sha256": "748a70b3ee7f32132d345ae460e3caede035974e221a5405fffc6e717f254dbd",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M09.md": {
+            "size": 10882,
+            "sha256": "9d9d20d281355cd266568b8d735e062de551eb89a5fd60028b77048a2c264687",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
+        "docs/OBSERVABILITY/M10.md": {
+            "size": 10285,
+            "sha256": "9ae3e0d44ae4d3f231f1aca8e4483867c89ad63ba6b891f12315dd061dc62bc2",
+            "mtime": "2026-11-26T15:57:38+08:00"
+        },
         "docs/OFFSITE-BACKUP.md": {
             "size": 579,
             "sha256": "86664c39ccfb6605e77cbec65b0ec4326985d0e645851568707d7a4a53f53fd2",
@@ -3508,23 +3573,528 @@
         },
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1077,
-            "sha256": "c5925cee0f26452b3d4502b9d0de47762368b2f071b5a27ecb8930460ea68f41",
-            "mtime": "2026-11-26T15:55:02+08:00"
+            "sha256": "300b7b3018f32ad95319a1ba9a28067fb146aa6ec1f3bb18c9a7e36f38ff303e",
+            "mtime": "2026-11-26T15:56:54+08:00"
         },
         "docs/SCALE-DATA-ARCHITECTURE-100K-10M.md": {
             "size": 18935,
             "sha256": "7e4b0da7470972c72f4889dca0a1d6cec5ff99f912684c4e59662f01f3a49cd8",
             "mtime": "2026-11-26T15:51:53+08:00"
         },
+        "docs/SCALE-FEATURE-DOCS/INDEX.md": {
+            "size": 6077,
+            "sha256": "b7deefbd349c755b506fdb86f3a51ca9a7de7e666a09a211b1345633802f6135",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F01.md": {
+            "size": 1370,
+            "sha256": "22b992c19bb4a94abc85c02e5b18ab5e2920698c4718cd82de456df5363044e0",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F02.md": {
+            "size": 1463,
+            "sha256": "b6cfbee30685cae72881ac2492966044d55173ccbb56761db5520b00402b8d50",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F03.md": {
+            "size": 1370,
+            "sha256": "c1e6daf5d670c3ccb58bbebb5861300e3e13cdf36eaf2aac66b4e1d46fe1af91",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F04.md": {
+            "size": 1375,
+            "sha256": "c8869c82bce724a0a698ae323366603289d4c55739e3df8432d266c34a1d1b8e",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F05.md": {
+            "size": 1373,
+            "sha256": "68d5fe1fe0edb54e2f9c4d66c16fa108e13a2a72ee537fb67c8390591075126f",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F06.md": {
+            "size": 1460,
+            "sha256": "575833b4e690cce77651f87743c23a6f72d3fcc09619bda2e578706945c571aa",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F07.md": {
+            "size": 1460,
+            "sha256": "b762b38a30d245336f8a2584ea254f01a7e4b232df918e48ada1a30a64adc172",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F08.md": {
+            "size": 1457,
+            "sha256": "ff2b93b6ebe68a191c1f39b91c37db4fbd45ed86c15618a5d569507d31a49fe8",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F09.md": {
+            "size": 1460,
+            "sha256": "a341013423400dc80f22c2063a17628ab3b6053266473d37659e999479df4275",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M01/F10.md": {
+            "size": 1460,
+            "sha256": "1a1e277a7bbb2b40243bc8c607f524571920d98295d021f86c917e2d0f123e15",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F01.md": {
+            "size": 1432,
+            "sha256": "e5aad09dee71ee3bb29825cbfe19a4de3c70bedc4f3f93ec3795b1817c105ee7",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F02.md": {
+            "size": 1429,
+            "sha256": "d46cc35813ae6ae280dcd0f86db202de9a1c273d6e6f95daedcc47e647b0e219",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F03.md": {
+            "size": 1429,
+            "sha256": "bbabf416e0b60c02e47566a952e8295456e334c708a8c9e64438bbc3b8cf7083",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F04.md": {
+            "size": 1429,
+            "sha256": "f44604be7112d3a9fb1d43ee0267be5df82b620c5907bfe72c7d26b670bf7834",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F05.md": {
+            "size": 1438,
+            "sha256": "d249885d012196061c55b90c3f7fbb85273114afad985e216a557d947b845777",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F06.md": {
+            "size": 1438,
+            "sha256": "cdfe463001de94f61d88914a115862de0d19ec1e72a0846cc400b12169584859",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F07.md": {
+            "size": 1432,
+            "sha256": "b3f9e1bb61e69871b9ddd5ed7cbbe222e217d1175fe3ef53e6d8d556a1cc16e6",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F08.md": {
+            "size": 1342,
+            "sha256": "16091752682f58f690d5768f5980f289d1ef058a79f752e29752333125d2287e",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F09.md": {
+            "size": 1438,
+            "sha256": "ce915ff9592912f6b62771f97c57d94e82e0a258924c52802d340af544592ac2",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M02/F10.md": {
+            "size": 1441,
+            "sha256": "5eb222b763502eca8c6cdea79c2f7d376ffe37b263ce97d7ca510290e2a692e5",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F01.md": {
+            "size": 1455,
+            "sha256": "b56b4795093d13a6d301de45e15c8175f974aad06b76fe8c7198c8be0648fc90",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F02.md": {
+            "size": 1455,
+            "sha256": "91b6ee18c0068bca503837454df7fec7a0edf22394e726690e689136474637a9",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F03.md": {
+            "size": 1449,
+            "sha256": "77264356596c0e042b97ab1eabf81905e55ea531d8f7e0f75ec2462e01f8d2ee",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F04.md": {
+            "size": 1449,
+            "sha256": "b87d65ec6f96539d51b234a2a7e2aeacfb62b489bec9669abe7bfc9bccd943a7",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F05.md": {
+            "size": 1452,
+            "sha256": "4d40bd93f01b223e2c90b8da7fe6489a1832a7a1be75b6819843f3756f5618cd",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F06.md": {
+            "size": 1449,
+            "sha256": "d304e932272889a2efcbcdd117f71dd2c087a4bd1ca943b586794957f06d2324",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F07.md": {
+            "size": 1455,
+            "sha256": "e821432f9990986370b14a9244eb8a13a01dfd6f7a21b3c9a28f918cedc171a3",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F08.md": {
+            "size": 1455,
+            "sha256": "94dd40e114a4907a4e1f7782a22252e915b1f6305cbe46cac7073769b2914a13",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F09.md": {
+            "size": 1446,
+            "sha256": "f66f4a4d64faf4993358c9d34a3527cfeb00b1019340ec7acd5609d81d4db3e2",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M03/F10.md": {
+            "size": 1452,
+            "sha256": "add9d796044853182d14079595f49e8bfe26d3d7ef21b9bfaffcfe40f1fb222e",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F01.md": {
+            "size": 1435,
+            "sha256": "f2e73188a854230301705ced8aaf52e996a667aa932284fca880bd3a7363e612",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F02.md": {
+            "size": 1438,
+            "sha256": "7ae530e307cc5ed6fcde7807c1c39aec3302c75be68e6ec747d5d7ed811a9da9",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F03.md": {
+            "size": 1438,
+            "sha256": "caaf7b3e6cb0454677429e39b5c3674264405f1c98dd6c3de75cdeb9a90f6f2a",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F04.md": {
+            "size": 1435,
+            "sha256": "fa9584036961f142df1670ef70741dbf659c53be9207e0b701623fbdace0ad87",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F05.md": {
+            "size": 1435,
+            "sha256": "752a524ec814ff86429e38d3b3998ef157345eb8878c6567ecc5060b3e0ed7d7",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F06.md": {
+            "size": 1438,
+            "sha256": "b822866fc2af76e955707ad51d9d2d7e11e1c63799d66df57ab786b813d0610b",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F07.md": {
+            "size": 1436,
+            "sha256": "69602765c377c923c49dbe1779b273a4827e9a5d88c4f8d5cfdffbe1c57454b6",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F08.md": {
+            "size": 1435,
+            "sha256": "985469e7981c54cafca738956e09d87e2762fd567a06ae754848c849c8663cc9",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F09.md": {
+            "size": 1435,
+            "sha256": "1210a0c21e6a78b78cc3f01f547a11b62689cc1b11efdb1349d66b647df36f95",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M04/F10.md": {
+            "size": 1438,
+            "sha256": "be30dc18850fab2ffbf14983ebd11eff6165a48bd31448cd481c9195d355f785",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F01.md": {
+            "size": 1417,
+            "sha256": "e200d1d824b99b1b693d745996135c5937416f2b14dba384b4c3b02c495361a2",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F02.md": {
+            "size": 1418,
+            "sha256": "cbdd2020df76c3a23a45f7679101c1fc868a89e4b1f55615287def4f4db5b6d8",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F03.md": {
+            "size": 1420,
+            "sha256": "73a320a4bece3aedfd761c1feee9fa997893838211329678cf59421a50eea6bd",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F04.md": {
+            "size": 1411,
+            "sha256": "fca9d1a033768239f08f151d27ad6b953681b610d8abcddda5ce6814c05ee0c9",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F05.md": {
+            "size": 1411,
+            "sha256": "43ae4be6abfe96c90cefcf0c37866e533d01cc17220e9b8dc054b2b6936347f6",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F06.md": {
+            "size": 1411,
+            "sha256": "8e3b69342ace499eb8c04136c276fca84030af739290c9d27855332d5eec636e",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F07.md": {
+            "size": 1417,
+            "sha256": "72e4ac92095fb5e46fe25c99c0bad9ec9c76e1fd9b7086d4c511a3412a24b137",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F08.md": {
+            "size": 1411,
+            "sha256": "2e8a7ff22183c9d57e6c42c5c850cba13ab0a708e5a53281369ed46b041691aa",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F09.md": {
+            "size": 1420,
+            "sha256": "6f3ab01adf798edcaf5e4271ce9cf07b9689f9719e8f27234a0c52fcb02ec8e2",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M05/F10.md": {
+            "size": 1417,
+            "sha256": "52887e015919342a02be179c9e1cb794378f2e027a0cab116b00a7556c3fa109",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F01.md": {
+            "size": 1434,
+            "sha256": "73871e7a9dd254ca5128268d97ee8fdc3a166c31bca80abaf1cc78b1bc9fd4cb",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F02.md": {
+            "size": 1437,
+            "sha256": "b592ff52a856d0163e7c0aa60fdb624ae5656d8dc4eb3dc04bee1116e7853399",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F03.md": {
+            "size": 1437,
+            "sha256": "53649cdba44a754014b2b12c91fba847094cc8f1f7e32391d74a29805c79a6c9",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F04.md": {
+            "size": 1428,
+            "sha256": "e1d963251c6e9bb87abb0013af285bcb2c581a041946cc5a3130061ece08986e",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F05.md": {
+            "size": 1434,
+            "sha256": "4b954a114d3192d8f871e85bd0086942de526c82ec8f97e7656e7280988cfef3",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F06.md": {
+            "size": 1434,
+            "sha256": "e64bbd179dc3684da87abb93b5148dc3a6d013c1172c94c82e18e3ecbd05de76",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F07.md": {
+            "size": 1434,
+            "sha256": "829a7910485b8c8aecebe9754401ed5f51b23aac2ec8be6b7f2becf029bc9fc4",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F08.md": {
+            "size": 1428,
+            "sha256": "0cec579e60a03d0d87c0c1a00269264077d3ccfadef8487713ed67699d650129",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F09.md": {
+            "size": 1434,
+            "sha256": "de808cdc80ab6e39ebc862d81014dab5edee88b198c7e0b0bb7082175a523c7d",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M06/F10.md": {
+            "size": 1431,
+            "sha256": "7e44204b0dcc0b1f7167431e99c239afd70cbccc23ad38895b632b33679603de",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F01.md": {
+            "size": 1408,
+            "sha256": "6b036d744db8228fa6e4d14f66268f2a7de1ffe91179e253d93925463d03ecc6",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F02.md": {
+            "size": 1417,
+            "sha256": "9d2ddf7552e2fbd232d7665714b7c8d11643f16e9c35a20929faf18203b2149a",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F03.md": {
+            "size": 1417,
+            "sha256": "52b4f3379b40281a64dc087b67d8fe517b754fb8045834001083559dcc490ce5",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F04.md": {
+            "size": 1420,
+            "sha256": "6bc57eafb363d318ed50f67d98e980781aaa00471a15d8474a396f84546f1098",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F05.md": {
+            "size": 1411,
+            "sha256": "b26db9fb39e0c0ff406f03bc606a45f1f283cd9f81fcb2ff5bc6e7117505d53e",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F06.md": {
+            "size": 1417,
+            "sha256": "86de88c3c3be0906e7ee33b293a7eb31a284463e614275777231959f394c67a5",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F07.md": {
+            "size": 1417,
+            "sha256": "4da274306d911f495f291cd2c7a25e504995a5fc42903e05ad7ba2268f34a851",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F08.md": {
+            "size": 1414,
+            "sha256": "0d513c869c3f43f234e17563517693a22f0bd93e119692c29cb4f72229c82284",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F09.md": {
+            "size": 1414,
+            "sha256": "67bb5be604fa9229cfdfc6cb63832410c7510eb13fc9edb689c930623ab8377c",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M07/F10.md": {
+            "size": 1423,
+            "sha256": "7071d9fddfe93586d08f273cbecd0676a306f229236f0989a3d81898f61599f1",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F01.md": {
+            "size": 1431,
+            "sha256": "7f80759f7cd2d17603cb418d1e393458ff3372b174319e51b95d138874b09aa5",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F02.md": {
+            "size": 1338,
+            "sha256": "be5a20c74b56b14d3c053636d5855f25c4010b0c628204559e280d7121ab4076",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F03.md": {
+            "size": 1422,
+            "sha256": "c12c3b0539bfe2745c0eba37fde18e241f5587e335b55a42335619057e030813",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F04.md": {
+            "size": 1422,
+            "sha256": "b5ad0ce8f9cfab842d711f6def5912094bacd49f80f368e2a6247eca0f14c21f",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F05.md": {
+            "size": 1425,
+            "sha256": "ca0d0116a087912cbe04f82ec376da55cc58fc1405f967472a7b3d7fd64bc93e",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F06.md": {
+            "size": 1425,
+            "sha256": "7b617ba9144774273fdfe46c4aec580ba3aa9313852e2914a725bebb4896d52a",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F07.md": {
+            "size": 1422,
+            "sha256": "447ef8f602977ffb157a0a66f0a7835ead2ec37f1905468eba6e0d6eac844531",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F08.md": {
+            "size": 1431,
+            "sha256": "6d161d883c33571ce0383c804434568071d11a266f6a34f07d3b2921efba8380",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F09.md": {
+            "size": 1422,
+            "sha256": "6b23f9494439d53eb934f0ed55eb24e69446ee441bb481e3abc2723d6f4a9f1f",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M08/F10.md": {
+            "size": 1422,
+            "sha256": "d043e070842591007f766200c7b530790896629b0de32930df72dc62e2dbb152",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F01.md": {
+            "size": 1413,
+            "sha256": "bdabec359bf720f114412ba4cf5440512b3fcffa118ff9e256f9ea5c5b5d6ff6",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F02.md": {
+            "size": 1410,
+            "sha256": "99a9ad30aa2771406591446e8443f3664ea8c58cb13345fd60b8e3c8e885e1e1",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F03.md": {
+            "size": 1419,
+            "sha256": "f8dbc2140ea739e57fa2d6c8692c91ab54024cbe8f0a6033790c9e9092a021ff",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F04.md": {
+            "size": 1407,
+            "sha256": "6448e34622b970c2e3ee05ed146c671657f47dbe136901660e6f394d823ed463",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F05.md": {
+            "size": 1413,
+            "sha256": "3b8115457ed311be574a2a2296acda7a70461a308f9d4261f45b06c1a960cdf7",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F06.md": {
+            "size": 1408,
+            "sha256": "ec2aa0d89dd6df76d5d9271367b32461654a989b2f15d30352f22c337a8f9093",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F07.md": {
+            "size": 1419,
+            "sha256": "92754d4c53c9de73e11fcf63dd2dc91e427b89f1669d0f87952ce3ebee4341bc",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F08.md": {
+            "size": 1410,
+            "sha256": "5ce3b549d3fad8e0260c7fb061a6f820d02a0d65866598c9feee54b8d47f432d",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F09.md": {
+            "size": 1413,
+            "sha256": "9e82688eeeb16e6e5906ad936d1e8b9ee7d85bd00018fe14fd57b9a8d0bb5264",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M09/F10.md": {
+            "size": 1413,
+            "sha256": "0ed2115997f991d94c7f861b6929507aae4215f998535de75a6b2571c9a47355",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F01.md": {
+            "size": 1425,
+            "sha256": "09b66cc7f3689db07636a5788c226da0c84052a9eef78a93fca3d155540aded4",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F02.md": {
+            "size": 1428,
+            "sha256": "d48230de4746de36793e2f07069b9918787725d6fd4edc78d5f1ce3bf3c079ec",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F03.md": {
+            "size": 1419,
+            "sha256": "d5e4e15bc616cc20bd942809ce5a29b4daabf52b5404453f48f9b4f8df60515a",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F04.md": {
+            "size": 1416,
+            "sha256": "cd89711ffbd9c950f8bdd277511c02e2ee5ddb0055f7ab8340bed530789dd638",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F05.md": {
+            "size": 1419,
+            "sha256": "a94d94fafd55eeed276f78679c8c103d0e094ef8c01e38fe04c5052fe29177c9",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F06.md": {
+            "size": 1168,
+            "sha256": "59dcd476f0991f0a6eba9658fe8fe45c7c4a246b2f7a4a44315197c55d1b5bbd",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F07.md": {
+            "size": 1428,
+            "sha256": "a142416632bb29d4a4c57f2134576a00934fe62895600c089c9e3c6ecbbc4cc9",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F08.md": {
+            "size": 1425,
+            "sha256": "1e7653d5c7159e1541ccaa874a0d4d19bb5a045dd33bfd1319014072cee41907",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F09.md": {
+            "size": 1425,
+            "sha256": "1e04aef7c44a1c3f483c0512dd6e7622ce93485c9b95b6ded0e4aad40980594f",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
+        "docs/SCALE-FEATURE-DOCS/M10/F10.md": {
+            "size": 1425,
+            "sha256": "7bcb1c1c9d85e469ed8f3b8eac5101a2aba007bfb4d8036a3111b3e4fdbc3aec",
+            "mtime": "2026-11-26T15:57:18+08:00"
+        },
         "docs/SCALE-TASK-QUEUE-10000.md": {
-            "size": 2848530,
-            "sha256": "1b89b6ad91e20dd54edc2d263ea4159359b609b78fb413954653b22703f5198d",
-            "mtime": "2026-11-26T15:51:53+08:00"
+            "size": 2842611,
+            "sha256": "15da85977291acfe9b71d739e8e6aacfd0bde20f96c446dbaac5146721dd712a",
+            "mtime": "2026-11-26T15:57:39+08:00"
         },
         "docs/SCALE-WAVE-QUEUE.md": {
-            "size": 1686,
-            "sha256": "f218e7c6ef8d571aad9b5436d9c3d3ea6f2c2d80afd150f30f5c0cdb0ff4ac12",
-            "mtime": "2026-11-26T15:53:31+08:00"
+            "size": 2304,
+            "sha256": "920df9197423bef411fccc4d0b6450945875d809ba36064d8ae84f02247ce5c0",
+            "mtime": "2026-11-26T15:55:53+08:00"
         },
         "docs/SEARCH-ENGINE.md": {
             "size": 3594,
