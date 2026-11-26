@@ -71,6 +71,10 @@ $jsonLd = [
     'address' => ['@type' => 'PostalAddress', 'addressRegion' => (string) ($enterprise['region'] ?? '')],
     'identifier' => (string) $enterprise['code'],
 ];
+$logoPath = trim((string) ($enterprise['logo_path'] ?? ''));
+if ($logoPath !== '') {
+    $jsonLd['logo'] = Cui::absoluteUrl($logoPath);
+}
 echo '<script type="application/ld+json" nonce="' . CuiHtml::e(Cui::cspNonce()) . '">' . json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
 if ($metrics !== []) {
     $rows = [];
