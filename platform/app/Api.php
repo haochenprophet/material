@@ -19,7 +19,7 @@ final class Api
     public static function dispatch(string $method, string $path): void
     {
         try {
-            if ($path !== '/api/v1/health') {
+            if (!in_array($path, ['/api/v1/health', '/api/v1/payments/callback'], true)) {
                 try {
                     (new ApiAuth(Database::configured() ? Database::pdo() : null))->guard($method === 'GET' ? 'read' : 'write');
                 } catch (ApiAuthException $e) {
@@ -102,6 +102,43 @@ final class Api
             }
             if ($method === 'GET' && $path === '/api/v1/state') {
                 self::ok(StateMachine::all());
+                return;
+            }
+            if ($method === 'POST' && $path === '/api/v1/checkout') {
+                if (!Database::configured()) { self::fail('CONFIG_ERROR', '数据库未配置', 503); return; }
+                $body = self::body();
+                $items = $body['lines'] ?? null;
+                if (!is_array($items) || $items === []) { self::fail('VALIDATION_ERROR', 'lines 必须是非空数组', 422); return; }
+                try {
+                    $result = (new OrderLifecycleService(Database::pdo()))->placeOrder(
+                        (int) ($body['buyer_org_id'] ?? 0),
+                        isset($body['buyer_user_id']) ? (int) $body['buyer_user_id'] : null,
+                        (int) ($body['seller_org_id'] ?? 0),
+                        (int) ($body['warehouse_id'] ?? 0),
+                        $items,
+                        (string) ($body['channel'] ?? ''),
+                        (string) ($body['idempotency_key'] ?? '')
+                    );
+                    self::ok($result);
+                } catch (InvalidArgumentException $e) {
+                    self::fail('VALIDATION_ERROR', $e->getMessage(), 422);
+                } catch (RuntimeException $e) {
+                    self::fail('ORDER_REJECTED', $e->getMessage(), 409);
+                }
+                return;
+            }
+            if ($method === 'POST' && $path === '/api/v1/payments/callback') {
+                if (!Database::configured()) { self::fail('CONFIG_ERROR', '数据库未配置', 503); return; }
+                $body = self::body();
+                $signature = (string) ($_SERVER['HTTP_X_PAY_SIGNATURE'] ?? ($body['signature'] ?? ''));
+                try {
+                    $result = PaymentWebhookService::fromEnvironment(Database::pdo())->handle($body, $signature);
+                    self::ok($result);
+                } catch (InvalidArgumentException $e) {
+                    self::fail('VALIDATION_ERROR', $e->getMessage(), 422);
+                } catch (RuntimeException $e) {
+                    self::fail('CALLBACK_REJECTED', $e->getMessage(), 401);
+                }
                 return;
             }
             if ($method === 'POST' && $path === '/api/v1/orders') {

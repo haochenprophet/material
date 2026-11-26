@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.11.0 — 2026-11-26
+
+### Checkout & Payment Callback API
+- `/api/v1/checkout` 真实下单接入 OrderLifecycleService。
+- `/api/v1/payments/callback` HMAC/时间戳/金额/幂等校验，fail-closed。
+- 测试：order-lifecycle 12 PASS、payment-callback 9 PASS。
+
 ## 3.10.0 — 2026-11-26
 
 ### Audit Remediation & Real Data Chain

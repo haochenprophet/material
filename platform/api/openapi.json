@@ -33,6 +33,20 @@
     "/api/v1/orders": {
       "post": {"operationId": "createOrder", "responses": {"201": {"description": "created"}}}
     },
+    "/api/v1/checkout": {
+      "post": {
+        "operationId": "checkout",
+        "description": "真实下单：库存预占 + 订单 + 支付单，需 Bearer Token",
+        "responses": {"200": {"description": "order + payment"}, "409": {"description": "库存不足/状态拒绝"}}
+      }
+    },
+    "/api/v1/payments/callback": {
+      "post": {
+        "operationId": "paymentCallback",
+        "description": "渠道回调：HMAC-SHA256 签名 + 时间戳 + 金额/订单校验；不使用 Bearer",
+        "responses": {"200": {"description": "processed"}, "401": {"description": "签名/时间戳/金额拒绝"}}
+      }
+    },
     "/api/v1/orders/{id}": {
       "get": {
         "operationId": "getOrder",

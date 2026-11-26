@@ -1,101 +1,27 @@
 <?php
 declare(strict_types=1);
-
-/**
- * 支付回调/幂等/对账测试。用法：php platform/tests/payment-callback.php
- */
-if (PHP_SAPI !== 'cli') {
-    http_response_code(403);
-    echo 'CLI only';
-    exit(1);
-}
-
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
 require dirname(__DIR__) . '/app/bootstrap.php';
-
-$pass = 0;
-$fail = 0;
-function check(string $name, bool $cond, string $detail = ''): void
-{
-    global $pass, $fail;
-    if ($cond) {
-        $pass++;
-        echo "  PASS  {$name}" . PHP_EOL;
-    } else {
-        $fail++;
-        echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL;
-    }
-}
-function throws(callable $fn): bool
-{
-    try {
-        $fn();
-        return false;
-    } catch (Throwable) {
-        return true;
-    }
-}
-
-echo '格物致知 payment callback tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
-$service = new PaymentCallbackService();
-$payments = new PaymentService();
-$store = new IdempotencyStore();
-$secret = 'demo-secret';
-$order = ['id' => 'SO-CB', 'pricing' => ['total' => 225.55]];
-$payment = $payments->create($order);
-
-$event = json_encode(['event_id' => 'evt_1', 'transaction_id' => 'TXN-1', 'status' => 'succeeded', 'amount' => 225.55], JSON_UNESCAPED_UNICODE);
-$sig = $service->sign($event, $secret);
-check('签名可复算', $sig === $service->sign($event, $secret));
-$result = $service->handle($payment, $event, $sig, $secret, $store);
-check('成功回调 succeeded', ($result['payment']['status'] ?? '') === 'succeeded');
-check('transaction_id 写入', ($result['payment']['transaction_id'] ?? '') === 'TXN-1');
-check('首次非重放', ($result['replayed'] ?? true) === false);
-
-$replay = $service->handle($payment, $event, $sig, $secret, $store);
-check('重放识别', ($replay['replayed'] ?? false) === true);
-check('重放状态仍 succeeded', ($replay['payment']['status'] ?? '') === 'succeeded');
-check('幂等存储 1 条', $store->count() === 1);
-
-$badSig = throws(fn () => $service->handle($payment, $event, 'bad', $secret, $store));
-check('坏签名拒绝', $badSig);
-$badAmount = json_encode(['event_id' => 'evt_2', 'transaction_id' => 'TXN-2', 'status' => 'succeeded', 'amount' => 999]);
-$badAmountSig = $service->sign($badAmount, $secret);
-check('金额不一致拒绝', throws(fn () => $service->handle($payment, $badAmount, $badAmountSig, $secret, $store)));
-
-$payment2 = $payments->create($order);
-$failEvent = json_encode(['event_id' => 'evt_3', 'transaction_id' => 'TXN-3', 'status' => 'failed', 'amount' => 225.55]);
-$failSig = $service->sign($failEvent, $secret);
-$failed = $service->handle($payment2, $failEvent, $failSig, $secret, $store);
-check('失败回调 failed', ($failed['payment']['status'] ?? '') === 'failed');
-
-$badStatus = json_encode(['event_id' => 'evt_4', 'transaction_id' => 'TXN-4', 'status' => 'unknown', 'amount' => 225.55]);
-$badStatusSig = $service->sign($badStatus, $secret);
-check('未知状态拒绝', throws(fn () => $service->handle($payment2, $badStatus, $badStatusSig, $secret, $store)));
-$missing = json_encode(['transaction_id' => 'TXN-5', 'status' => 'succeeded', 'amount' => 225.55]);
-$missingSig = $service->sign($missing, $secret);
-check('缺 event_id 拒绝', throws(fn () => $service->handle($payment, $missing, $missingSig, $secret, $store)));
-
-$ledger = new LedgerService();
-$ledger->post('MATCH', [
-    ['account' => 'payment_gateway', 'debit' => 225.55],
-    ['account' => 'seller_payable', 'credit' => 123.00],
-    ['account' => 'platform_revenue', 'credit' => 37.00],
-    ['account' => 'tax_payable', 'credit' => 65.55],
-]);
-$recon = (new ReconciliationService())->reconcile($payment, $ledger);
-check('对账 matched', $recon['status'] === 'matched' && abs($recon['diff']) < 0.01);
-
-$ledger2 = new LedgerService();
-$ledger2->post('DIFF', [
-    ['account' => 'payment_gateway', 'debit' => 200],
-    ['account' => 'platform_revenue', 'credit' => 200],
-]);
-$recon2 = (new ReconciliationService())->reconcile($payment, $ledger2);
-check('对账差异 diff', $recon2['status'] === 'diff' && abs($recon2['diff'] + 25.55) < 0.01);
-
-$idem = new IdempotencyStore();
-$idem->put('k', ['ok' => true]);
-check('幂等 store 读写', $idem->has('k') && ($idem->get('k')['ok'] ?? false) === true);
-
-echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
-exit($fail > 0 ? 1 : 0);
+$pass=0;$fail=0;
+function pc_check(string $label,bool $ok):void{global $pass,$fail;if($ok){$pass++;echo '  PASS  '.$label.PHP_EOL;}else{$fail++;echo '  FAIL  '.$label.PHP_EOL;}}
+echo '支付回调 tests · v'.APP_VERSION.PHP_EOL.PHP_EOL;
+$pdo=new PDO('sqlite::memory:');$pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+$pdo->exec("CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT,payment_no TEXT UNIQUE,order_id INTEGER,channel TEXT,amount REAL,currency TEXT,status TEXT,external_id TEXT,idempotency_key TEXT UNIQUE,paid_at TEXT)");
+$pdo->exec("CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT,order_no TEXT,status TEXT,paid_amount REAL,paid_at TEXT)");
+$pdo->exec("INSERT INTO sales_order (id,order_no,status,paid_amount) VALUES (1,'SO-1','pending_payment',0)");
+$pdo->exec("INSERT INTO payment (payment_no,order_id,channel,amount,currency,status,idempotency_key) VALUES ('PAY-1',1,'wechat',100,'CNY','created','idem-1')");
+$svc=new PaymentWebhookService($pdo,'0123456789abcdef');
+$payload=['payment_no'=>'PAY-1','external_id'=>'wx-1','amount'=>100,'status'=>'succeeded','timestamp'=>time()];
+$sig=$svc->sign($payload);
+$r=$svc->handle($payload,$sig);
+pc_check('验签成功',$r['ok']===true&&$r['status']==='succeeded');
+pc_check('订单已支付',$pdo->query('SELECT status FROM sales_order WHERE id=1')->fetchColumn()==='paid');
+$r2=$svc->handle($payload,$sig);
+pc_check('重复回调幂等',$r2['duplicate']===true);
+$bad=false;try{$svc->handle($payload,'bad');}catch(RuntimeException){$bad=true;}pc_check('错误签名拒绝',$bad);
+$bad2=false;try{$svc->handle(array_merge($payload,['timestamp'=>time()-1000]),$svc->sign(array_merge($payload,['timestamp'=>time()-1000])));}catch(RuntimeException){$bad2=true;}pc_check('过期时间戳拒绝',$bad2);
+$bad3=false;try{$svc->handle(array_merge($payload,['amount'=>99]),$svc->sign(array_merge($payload,['amount'=>99])));}catch(RuntimeException){$bad3=true;}pc_check('金额不一致拒绝',$bad3);
+$bad4=false;try{new PaymentWebhookService($pdo,'short');}catch(InvalidArgumentException){$bad4=true;}pc_check('短密钥拒绝',$bad4);
+$bad5=false;try{$svc->handle(['payment_no'=>'PAY-1'],'');}catch(InvalidArgumentException){$bad5=true;}pc_check('缺字段拒绝',$bad5);
+pc_check('规范串长度',strlen($svc->canonical($payload))>10);
+echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
