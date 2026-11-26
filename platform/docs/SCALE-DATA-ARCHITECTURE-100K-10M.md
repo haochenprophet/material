@@ -245,8 +245,8 @@
 ### 6.2 验收标准
 
 1. `php platform/bin/verify.php` 通过（含 `/scale` 路由烟测）；
-2. 规模域测试合计 345 PASS（130 + 104 + 60 + 51）；
-3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 131 / PENDING ≤ 9869`；
+2. 规模域测试合计 434 PASS（130+104+60+51+39+50）；
+3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 160 / PENDING ≤ 9840`；`php platform/bin/ci-guards.php` 通过；
 4. 迁移 `061`–`064` 为纯 additive，可在 `mats_platform_rebuild_*` 空库重建；
 5. 未触碰生产库、未执行任何删除。
 
@@ -267,5 +267,5 @@
 - 队列：`docs/SCALE-TASK-QUEUE-10000.md`（10 模块 × 10 功能 × 10 动作 × 10 批次 = 10,000）
 - 机器可读：`storage/scale-plan-10000.csv`
 - 状态工具：`php platform/bin/scale-plan-status.php`、`php platform/bin/scale-plan-mark.php`
-- 已完成 131 条（Wave 0–4）即本文第 6.1–6.1e 节交付物；
+- 已完成 160 条（Wave 0–6）：主体/物料/搜索/交易/工作台/基础设施/通知/CI，详见 `SCALE-10000-EXECUTION-LOG.md` 2a–2f；
 - 执行记录：`docs/SCALE-10000-EXECUTION-LOG.md`。

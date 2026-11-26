@@ -283,6 +283,79 @@ $required = [
     'app/Domain/RestoreDrillPlan.php',
     'tests/wave4-workbench.php',
     'tests/wave4-scale.php',
+    'app/Domain/NotificationTemplate.php',
+    'app/Domain/KycReviewPageData.php',
+    'app/Domain/DedupReviewPageData.php',
+    'app/Domain/SearchCachePolicy.php',
+    'app/Data/OpenSearchClient.php',
+    'app/Domain/QuoteComparisonPageData.php',
+    'app/Data/AlertSink.php',
+    'views/pages/admin-kyc-review.php',
+    'views/pages/admin-dedup.php',
+    'views/pages/quote-compare.php',
+    'docs/ONCALL-RUNBOOK-SCALE.md',
+    'tests/wave5-pages.php',
+    'tests/wave5-ops.php',
+    'database/066_notification_outbox.sql',
+    'app/Data/NotificationQueue.php',
+    'app/Data/AlertNotifier.php',
+    'app/Data/MaterialImportRehearsal.php',
+    'app/Domain/MaterialMergePlan.php',
+    'app/Data/SearchPageData.php',
+    'app/Data/OrderShardGateway.php',
+    'app/Data/ReservationReleaseRunner.php',
+    'app/Data/CiGuardChecklist.php',
+    'bin/release-expired-reservations.php',
+    'bin/ci-guards.php',
+    'views/pages/ops-capacity.php',
+    'tests/wave6-notify.php',
+    'tests/wave6-scale.php',
+    'app/Data/NotificationWorker.php',
+    'app/Domain/InvitationStatusBoard.php',
+    'app/Data/RateLimitedFetcher.php',
+    'app/Data/ImportResumeGuard.php',
+    'app/Domain/SearchQualityEvaluator.php',
+    'app/Domain/SellerOrderReadModel.php',
+    'app/Data/InventoryAlertBatch.php',
+    'app/Data/QueryAuditReport.php',
+    'app/Data/CapacityReportBuilder.php',
+    'bin/inventory-alert-batch.php',
+    'bin/query-audit-report.php',
+    'bin/scale-capacity-report.php',
+    'tests/wave7-ops.php',
+    'app/Data/MailGateway.php',
+    'app/Data/NotificationDrill.php',
+    'app/Data/ImportLimitDrill.php',
+    'app/Domain/SearchQualityGate.php',
+    'app/Data/SellerOrderSyncConsumer.php',
+    'app/Domain/InventoryAlertPolicy.php',
+    'app/Data/QueryAuditTrend.php',
+    'app/Data/CapacityReportArchive.php',
+    'app/Domain/SloReleaseGate.php',
+    'tests/wave8-ops.php',
+    'app/Data/NotificationReceipt.php',
+    'app/Data/ImportRunGuard.php',
+    'app/Data/SearchPageProvider.php',
+    'app/Data/InventoryAlertNotifier.php',
+    'bin/release-gate.php',
+    'tests/wave9-ops.php',
+    'bin/notification-worker.php',
+    'bin/material-import-run.php',
+    'bin/search-quality-report.php',
+    'bin/inventory-alert-push.php',
+    'app/Domain/SellerOrderPageData.php',
+    'tests/wave10-ops.php',
+    'app/Data/NotificationBoard.php',
+    'app/Data/StagingSourceAdapter.php',
+    'app/Data/AlertGateLink.php',
+    'bin/query-audit-trend.php',
+    'views/pages/seller-orders.php',
+    'tests/wave11-ops.php',
+    'app/Data/StagingImportDrill.php',
+    'tests/wave12-ops.php',
+    'tests/wave13-ops.php',
+    'bin/query-audit-weekly.php',
+    'tests/wave14-ops.php',
     'bin/db-capability-seed.php',
     'bin/db-capability-worker.php',
     'bin/db-task-distribute.php',
@@ -624,6 +697,11 @@ $routes = [
     '/seller/settlements', '/ui', '/trace', '/login', '/shops', '/shop/hqb-industrial', '/admin/credits',
     '/scale',
     '/workbench',
+    '/admin/kyc-review',
+    '/admin/dedup',
+    '/quotes/compare',
+    '/ops/capacity',
+    '/seller/orders',
 ];
 Auth::logout();
 Auth::attempt('admin@demo', 'demo123') ? ok('admin 登录（路由烟测）') : bad('admin 登录（路由烟测）');
@@ -653,6 +731,19 @@ ob_start();
 CuiRouter::dispatch();
 $html404 = (string) ob_get_clean();
 str_contains($html404, '页面不存在') || str_contains($html404, '404') ? ok('route 404') : bad('route 404');
+
+// 5b. 慢查询规则巡检（静态样例，不连库）
+echo '[5b] 慢查询规则巡检' . PHP_EOL;
+$qaudit = QueryPlanRules::audit([
+    ['table' => 'material', 'type' => 'ref', 'key' => 'idx_status', 'rows' => 10, 'extra' => ''],
+    ['table' => 'listing', 'type' => 'ALL', 'key' => null, 'rows' => 100, 'extra' => 'Using where'],
+], 5);
+$qaudit['checked'] === 2 && $qaudit['ok'] === 1 && $qaudit['warn'] === 1
+    ? ok('慢查询规则分类', 'ok=1 warn=1')
+    : bad('慢查询规则分类', json_encode($qaudit));
+QueryPlanRules::thresholds()['rows_critical'] === 1_000_000
+    ? ok('慢查询阈值')
+    : bad('慢查询阈值');
 
 // API 只读路由（CLI 捕获 JSON）
 echo '[5b/7] API' . PHP_EOL;
