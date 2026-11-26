@@ -5,7 +5,7 @@ $commentAction = Cui::url('/comments?entity_type=' . rawurlencode((string) $enti
 $commentUser = Auth::user();
 $commentInitial = $commentUser !== null ? mb_substr((string) ($commentUser['name'] ?? '我'), 0, 1) : '';
 $commentTypeLabel = EntityInteractionService::typeLabel((string) $entityType);
-$commentLabel = (string) ($commentEntityLabel ?? $commentTypeLabel);
+$commentLabel = (string) ($commentEntityLabel ?? $entityLabel ?? $commentTypeLabel);
 $commentCountValue = (int) ($comments['count'] ?? 0);
 ?>
 <section class="comment-composer" aria-labelledby="comment-composer-title">
@@ -37,12 +37,35 @@ $commentCountValue = (int) ($comments['count'] ?? 0);
             <span id="comment-count" class="comment-count" aria-live="polite">0 / 2000</span>
           </div>
           <div class="comment-toolbar">
-            <details class="comment-tool">
-              <summary>😊 表情</summary>
-              <div class="comment-emoji-panel" role="group" aria-label="插入表情">
-                <?php foreach (['👍' => '赞', '🔥' => '热度', '😂' => '笑脸', '❤️' => '喜欢', '🎉' => '庆祝', '🤝' => '握手'] as $emoji => $label): ?>
-                  <button type="button" class="comment-emoji" data-emoji="<?= CuiHtml::e($emoji) ?>" aria-label="插入<?= CuiHtml::e($label) ?>"><?= CuiHtml::e($emoji) ?></button>
-                <?php endforeach; ?>
+            <details class="comment-tool comment-emoji-tool">
+              <summary>😊 表情 <span class="comment-tool-count"><?= EmojiCatalog::count() ?></span></summary>
+              <div class="comment-emoji-panel">
+                <div class="comment-emoji-head"><b>表情</b><span>共 <?= EmojiCatalog::count() ?> 个 · 点击插入光标位置</span></div>
+                <label class="sr-only" for="comment-emoji-search">搜索表情</label>
+                <input id="comment-emoji-search" class="input comment-emoji-search" type="search" placeholder="搜索：价格、物流、质量、感谢…" autocomplete="off" data-emoji-search>
+                <div class="comment-emoji-recent" data-emoji-recent hidden>
+                  <p class="comment-emoji-category">最近使用</p>
+                  <div class="comment-emoji-grid" data-emoji-recent-grid></div>
+                </div>
+                <div class="comment-emoji-tabs" role="tablist" aria-label="表情分类">
+                  <button type="button" class="comment-emoji-tab is-active" role="tab" aria-selected="true" data-emoji-tab="all">全部</button>
+                  <?php foreach (EmojiCatalog::categories() as $emojiKey => $emojiCategory): ?>
+                    <button type="button" class="comment-emoji-tab" role="tab" aria-selected="false" data-emoji-tab="<?= CuiHtml::e($emojiKey) ?>"><?= CuiHtml::e($emojiCategory['label']) ?></button>
+                  <?php endforeach; ?>
+                </div>
+                <div class="comment-emoji-groups" data-emoji-groups>
+                  <?php foreach (EmojiCatalog::categories() as $emojiKey => $emojiCategory): ?>
+                    <div class="comment-emoji-group" data-emoji-group="<?= CuiHtml::e($emojiKey) ?>">
+                      <p class="comment-emoji-category"><?= CuiHtml::e($emojiCategory['icon'] . ' ' . $emojiCategory['label']) ?></p>
+                      <div class="comment-emoji-grid">
+                        <?php foreach ($emojiCategory['items'] as $emoji): ?>
+                          <button type="button" class="comment-emoji" data-emoji="<?= CuiHtml::e($emoji['emoji']) ?>" data-label="<?= CuiHtml::e($emoji['label']) ?>" data-keywords="<?= CuiHtml::e($emoji['keywords']) ?>" aria-label="插入<?= CuiHtml::e($emoji['label']) ?>"><?= CuiHtml::e($emoji['emoji']) ?></button>
+                        <?php endforeach; ?>
+                      </div>
+                    </div>
+                  <?php endforeach; ?>
+                  <p class="comment-emoji-none" data-emoji-none hidden>没有匹配的表情，试试「价格」「物流」「质量」。</p>
+                </div>
               </div>
             </details>
             <details class="comment-tool comment-media-tool">

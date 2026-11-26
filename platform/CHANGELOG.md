@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.18.0 — 2026-11-26
+
+### Emoji Picker Expansion
+- 表情目录从 5 个扩展到 100+ 个，8 个分类、中文标签与搜索关键词。
+- 评论表情面板：分类 tabs、搜索、分组网格、点击插入光标、字符计数同步。
+- 新增 emoji-catalog / comment-composer 测试。
+
 ## 3.17.0 — 2026-11-26
 
 ### Comment Composer UX

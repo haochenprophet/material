@@ -88,6 +88,26 @@ require PLATFORM_PATH . '/views/components/comment-composer.php';
   if(t){ t.addEventListener('input',sync); sync();
     t.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){ e.preventDefault(); f.requestSubmit ? f.requestSubmit() : f.submit(); } });
   }
-  f.querySelectorAll('[data-emoji]').forEach(function(e){ e.addEventListener('click',function(){ if(!t) return; var start=t.selectionStart||t.value.length; var end=t.selectionEnd||start; t.value=t.value.slice(0,start)+e.dataset.emoji+t.value.slice(end); t.focus(); t.selectionStart=t.selectionEnd=start+e.dataset.emoji.length; sync(); }); });
+  var search=f.querySelector('[data-emoji-search]'), groups=f.querySelector('[data-emoji-groups]'), none=f.querySelector('[data-emoji-none]'), current='all';
+  var recentBox=f.querySelector('[data-emoji-recent]'), recentGrid=f.querySelector('[data-emoji-recent-grid]');
+  var recent=[];
+  try{ recent=JSON.parse(localStorage.getItem('comment-emoji-recent')||'[]'); if(!Array.isArray(recent)) recent=[]; }catch(err){ recent=[]; }
+  function bindEmoji(root){ if(!root) return; root.querySelectorAll('[data-emoji]').forEach(function(e){ e.addEventListener('click',function(){ insertEmoji(e.dataset.emoji||''); }); }); }
+  function insertEmoji(emoji){ if(!t||!emoji) return; var start=typeof t.selectionStart==='number'?t.selectionStart:t.value.length; var end=typeof t.selectionEnd==='number'?t.selectionEnd:start; t.value=t.value.slice(0,start)+emoji+t.value.slice(end); t.focus(); try{t.selectionStart=t.selectionEnd=start+emoji.length;}catch(err){} sync(); remember(emoji); }
+  function remember(emoji){ recent=[emoji].concat(recent.filter(function(x){return x!==emoji;})).slice(0,8); try{localStorage.setItem('comment-emoji-recent',JSON.stringify(recent));}catch(err){} renderRecent(); }
+  function renderRecent(){ if(!recentBox||!recentGrid) return; recentGrid.textContent=''; recent.forEach(function(emoji){ var b=document.createElement('button'); b.type='button'; b.className='comment-emoji'; b.setAttribute('data-emoji',emoji); b.setAttribute('aria-label','最近使用 '+emoji); b.textContent=emoji; recentGrid.appendChild(b); }); recentBox.hidden=recent.length===0; bindEmoji(recentGrid); }
+  function filter(){ if(!groups) return; var q=(search&&search.value||'').trim().toLowerCase(); var visible=0;
+    groups.querySelectorAll('[data-emoji-group]').forEach(function(g){ var cat=g.getAttribute('data-emoji-group'); var showCat=current==='all'||current===cat; var groupVisible=0;
+      g.querySelectorAll('[data-emoji]').forEach(function(b){ var hay=((b.getAttribute('data-label')||'')+' '+(b.getAttribute('data-keywords')||'')+' '+(b.dataset.emoji||'')).toLowerCase(); var show=showCat&&(!q||hay.indexOf(q)!==-1); b.hidden=!show; if(show){groupVisible++;visible++;} });
+      g.hidden=!groupVisible;
+    });
+    if(none) none.hidden=visible!==0;
+    if(recentBox) recentBox.hidden=q!==''||recent.length===0;
+  }
+  f.querySelectorAll('[data-emoji-tab]').forEach(function(tab){ tab.addEventListener('click',function(){ current=tab.getAttribute('data-emoji-tab')||'all'; f.querySelectorAll('[data-emoji-tab]').forEach(function(x){x.classList.toggle('is-active',x===tab);x.setAttribute('aria-selected',x===tab?'true':'false');}); filter(); }); });
+  if(search) search.addEventListener('input',filter);
+  bindEmoji(f.querySelector('[data-emoji-groups]'));
+  renderRecent();
+  var emojiTool=f.querySelector('.comment-emoji-tool'); if(emojiTool){ emojiTool.addEventListener('toggle',function(){ if(emojiTool.open&&search) setTimeout(function(){search.focus();},30); }); }
 })();
 </script>
