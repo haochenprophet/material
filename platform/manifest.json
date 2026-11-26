@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T22:05:19+08:00",
+    "generated_at": "2026-11-26T22:08:22+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1797,9 +1797,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Security/Auth.php": {
-            "size": 3606,
-            "sha256": "18ae8c4569f0b976c8785279e26fce5adf29636bbf6cc0c242774b9ea16cfe12",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 4222,
+            "sha256": "6075a4865dae62ef185b11e11d8bd85ed36792afb53363b7801a8928664af59c",
+            "mtime": "2026-11-26T22:08:08+08:00"
         },
         "app/Security/DatabaseDeleteGuard.php": {
             "size": 1239,
@@ -1807,9 +1807,9 @@
             "mtime": "2026-11-25T20:18:29+08:00"
         },
         "app/Security/LoginThrottle.php": {
-            "size": 2545,
-            "sha256": "9b228100a323f8df0c038c5a698595ab2914d5a93dda89788392f70070691aa5",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 2083,
+            "sha256": "33dc4920ccce48ae45f6c969a3bf4f692e4634dbbcc2f6303ed4e5ec020fb1cf",
+            "mtime": "2026-11-26T22:07:54+08:00"
         },
         "app/Security/MerchantContext.php": {
             "size": 1359,
@@ -2332,9 +2332,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 18342,
-            "sha256": "25c869eb8b8cd314f0e9d7ea4573a9c9a5c2f960dbad63d1e7fe44b454ed19cd",
-            "mtime": "2026-11-26T21:53:52+08:00"
+            "size": 18411,
+            "sha256": "b520744e169fe3f4a306a76abed3d41dad96fa0b2b33bf496ee3918a9a8a416f",
+            "mtime": "2026-11-26T22:08:15+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -2494,7 +2494,7 @@
         "bin/verify.php": {
             "size": 45516,
             "sha256": "76b8c2caafea5febbb15c313df8090e466be5974e6146aa50021f6c6fb6e99ea",
-            "mtime": "2026-11-26T21:31:01+08:00"
+            "mtime": "2026-11-26T22:08:15+08:00"
         },
         "bin/wave-execute.php": {
             "size": 3470,
@@ -3832,9 +3832,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 9410,
-            "sha256": "bcdbc54643c97368306e13cb099ca1c351aa35f8d23a01af4858e9768314f45c",
-            "mtime": "2026-11-26T22:05:19+08:00"
+            "size": 9597,
+            "sha256": "5260f622f8ce20f5f7fe0d6e9ab42da727d134f908a6fbc4f222bfd31fc6fa7d",
+            "mtime": "2026-11-26T22:08:15+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4759,7 +4759,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T22:02:53+08:00"
+            "mtime": "2026-11-26T22:05:46+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7115,6 +7115,11 @@
             "size": 1326,
             "sha256": "69e3e17caaa3ee9b6724a6d059887c717697b520097a9bd7fd0538799034d908",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/login-throttle.php": {
+            "size": 1006,
+            "sha256": "07c603bb61bf1c425d3be04038dd0e94665d666e548e84a6f93a28620588f45b",
+            "mtime": "2026-11-26T22:07:54+08:00"
         },
         "tests/logistics-rating.php": {
             "size": 2383,

@@ -24,6 +24,7 @@ $checks = [
     'api' => PLATFORM_PATH . '/tests/api.php',
     'db' => PLATFORM_PATH . '/tests/db.php',
     'auth' => PLATFORM_PATH . '/tests/auth.php',
+    'login_throttle' => PLATFORM_PATH . '/tests/login-throttle.php',
     'bom' => PLATFORM_PATH . '/tests/bom.php',
     'upload' => PLATFORM_PATH . '/tests/upload.php',
     'pdo' => PLATFORM_PATH . '/tests/pdo.php',

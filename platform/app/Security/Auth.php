@@ -8,6 +8,7 @@ declare(strict_types=1);
 final class Auth
 {
     private const DEMO_HASH = '$2y$12$FFJ/MRmox79HrNMdK37pKuZF0glhaUgCtNDNU7yGqW4hrteYh7M9y';
+    private const DUMMY_HASH = '$2y$12$cbyyJVWtkXqocOaLJx/w7eP/XSL.LZGuVD3jk9B3E4huZTIIXHOoS';
 
     /** @var array<string, array{name:string, role:string}> */
     private const USERS = [
@@ -20,12 +21,18 @@ final class Auth
 
     public static function attempt(string $account, string $password): bool
     {
+        $throttle = new LoginThrottle(STORAGE_PATH . '/cache/login');
+        $throttleKey = strtolower(trim($account)) . '|' . (string) ($_SERVER['REMOTE_ADDR'] ?? 'cli');
+        if ($throttle->blocked($throttleKey)) {
+            return false;
+        }
         if (self::source() === 'db') {
             if (!Database::configured()) {
                 throw new RuntimeException('AUTH_SOURCE=db 但 DB_USER 未配置');
             }
             $user = (new PdoAuthRepository(Database::pdo()))->attempt($account, $password);
             if ($user === null) {
+                $throttle->fail($throttleKey);
                 return false;
             }
             if (session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
@@ -37,12 +44,16 @@ final class Auth
                 'name' => $user['name'],
                 'role' => $user['role'],
             ];
+            $throttle->clear($throttleKey);
             return true;
         }
 
         $account = strtolower(trim($account));
         $user = self::USERS[$account] ?? null;
-        if ($user === null || !password_verify($password, self::DEMO_HASH)) {
+        $hash = $user !== null ? self::DEMO_HASH : self::DUMMY_HASH;
+        $verified = password_verify($password, $hash);
+        if ($user === null || !$verified) {
+            $throttle->fail($throttleKey);
             return false;
         }
         if (session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
@@ -54,6 +65,7 @@ final class Auth
             'name' => $user['name'],
             'role' => $user['role'],
         ];
+        $throttle->clear($throttleKey);
         return true;
     }
 

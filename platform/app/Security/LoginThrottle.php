@@ -2,69 +2,69 @@
 declare(strict_types=1);
 
 /**
- * 登录失败限流（会话级）。生产用 Redis/MySQL + IP/设备维度。
- * 规则：15 分钟内失败 5 次 → 锁定 15 分钟。
+ * 文件型登录失败限流：5 次 / 5 分钟，按 account+IP 隔离。
+ * 只读/写 storage/cache/login，不使用数据库；缓存故障时放行，避免锁死登录。
  */
 final class LoginThrottle
 {
-    public const MAX_FAILURES = 5;
-    public const WINDOW_SECONDS = 900;
-    public const LOCK_SECONDS = 900;
+    private const MAX_FAILURES = 5;
+    private const WINDOW_SECONDS = 300;
 
-    /** @return array{allowed:bool, retry_after:int, failures:int} */
-    public function check(string $account, ?int $now = null): array
+    public function __construct(private readonly string $dir)
     {
-        $now ??= time();
-        $state = $this->state($account);
-        if ($state['locked_until'] > $now) {
-            return ['allowed' => false, 'retry_after' => $state['locked_until'] - $now, 'failures' => $state['count']];
-        }
-        if ($state['first_at'] > 0 && $state['first_at'] + self::WINDOW_SECONDS <= $now) {
-            $this->clear($account);
-            return ['allowed' => true, 'retry_after' => 0, 'failures' => 0];
-        }
-        if ($state['count'] >= self::MAX_FAILURES) {
-            return ['allowed' => false, 'retry_after' => self::LOCK_SECONDS, 'failures' => $state['count']];
-        }
-        return ['allowed' => true, 'retry_after' => 0, 'failures' => $state['count']];
     }
 
-    public function failure(string $account, ?int $now = null): void
+    public function blocked(string $key): bool
     {
-        $now ??= time();
-        $state = $this->state($account);
-        if ($state['first_at'] === 0 || $state['first_at'] + self::WINDOW_SECONDS <= $now) {
-            $state = ['count' => 0, 'first_at' => $now, 'locked_until' => 0];
+        $state = $this->read($key);
+        if ($state === null) {
+            return false;
         }
-        $state['count']++;
-        if ($state['count'] >= self::MAX_FAILURES) {
-            $state['locked_until'] = $now + self::LOCK_SECONDS;
+        if (time() - (int) ($state['first_at'] ?? 0) >= self::WINDOW_SECONDS) {
+            return false;
         }
-        $_SESSION['_login_throttle'][$this->key($account)] = $state;
+        return (int) ($state['failures'] ?? 0) >= self::MAX_FAILURES;
     }
 
-    public function clear(string $account): void
+    public function fail(string $key): void
     {
-        unset($_SESSION['_login_throttle'][$this->key($account)]);
+        $state = $this->read($key);
+        $now = time();
+        if ($state === null || $now - (int) ($state['first_at'] ?? 0) >= self::WINDOW_SECONDS) {
+            $state = ['first_at' => $now, 'failures' => 0];
+        }
+        $state['failures'] = (int) ($state['failures'] ?? 0) + 1;
+        $state['last_at'] = $now;
+        SafeIo::mkdir($this->dir);
+        SafeIo::write($this->path($key), json_encode($state, JSON_UNESCAPED_UNICODE) . PHP_EOL, LOCK_EX);
     }
 
-    /** @return array{count:int, first_at:int, locked_until:int} */
-    private function state(string $account): array
+    public function clear(string $key): void
     {
-        $key = $this->key($account);
-        $state = $_SESSION['_login_throttle'][$key] ?? null;
-        if (!is_array($state)) {
-            return ['count' => 0, 'first_at' => 0, 'locked_until' => 0];
-        }
+        SafeIo::unlink($this->path($key));
+    }
+
+    public static function rules(): array
+    {
         return [
-            'count' => (int) ($state['count'] ?? 0),
-            'first_at' => (int) ($state['first_at'] ?? 0),
-            'locked_until' => (int) ($state['locked_until'] ?? 0),
+            '5 次失败 / 300 秒窗口，按 account+IP 隔离',
+            '文件缓存故障时放行，避免把全部登录锁死',
         ];
     }
 
-    private function key(string $account): string
+    /** @return array{first_at:int,failures:int,last_at?:int}|null */
+    private function read(string $key): ?array
     {
-        return hash('sha256', strtolower(trim($account)));
+        $raw = SafeIo::read($this->path($key));
+        if ($raw === null || $raw === '') {
+            return null;
+        }
+        $data = json_decode($raw, true);
+        return is_array($data) ? $data : null;
+    }
+
+    private function path(string $key): string
+    {
+        return rtrim($this->dir, '/\\') . '/' . hash('sha256', $key) . '.json';
     }
 }
