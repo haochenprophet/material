@@ -4,9 +4,12 @@
 
 ```json
 {
+  "provider": "wechat",
+  "event_id": "evt-20261126-001",
   "payment_no": "PAY-...",
   "external_id": "wx-...",
   "amount": 1130.0000,
+  "currency": "CNY",
   "status": "succeeded",
   "timestamp": 1790000000
 }
@@ -15,7 +18,8 @@
 签名：
 
 ```text
-canonical = payment_no + "\n" + external_id + "\n" + amount(4dp) + "\n" + status + "\n" + timestamp
+canonical = provider + "\n" + event_id + "\n" + payment_no + "\n" + external_id + "\n"
+          + amount(4dp) + "\n" + status + "\n" + timestamp
 signature = HMAC-SHA256(canonical, PAYMENT_CALLBACK_SECRET)
 ```
 
@@ -29,8 +33,10 @@ X-Pay-Signature: <hex>
 
 - 密钥必须配置（未配置 fail closed）；
 - 时间戳 ±300 秒；
-- 金额与支付单一致；
+- 金额 = 支付单金额 = 订单总额；
+- 币种与订单一致；
 - 支付单存在；
+- `(provider,event_id)` 唯一，重复事件不重复记账；
 - 成功回调只允许 created/processing；
 - 重复成功回调返回 `duplicate:true`；
 - 失败回调不删除订单。
@@ -43,4 +49,4 @@ $env:PAYMENT_CALLBACK_SECRET='至少16字符'
 
 ## 边界
 
-未接真实支付宝/微信证书验签；当前为共享密钥 HMAC 基线，生产应使用渠道公钥/证书 + 时间戳/nonce 防重放 + IP 白名单。
+未接支付宝/微信真实证书验签；当前是 HMAC 基线与 sandbox adapter。生产应使用渠道证书/公钥 + nonce + IP 白名单 + body 上限，并将原始报文落 `payment_callback`。
