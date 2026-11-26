@@ -1,0 +1,245 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * 企业名录仓储（M04 F05）：sc_enterprise 的幂等写入 + keyset 游标分页 + 分面/汇总。
+ *
+ * 约定：
+ * - 列表禁用 LIMIT OFFSET 深分页，统一走 CursorPaginator（id DESC）；
+ * - upsert 以 code 为业务唯一键，重复写入返回同一 id（幂等）；
+ * - 非法参数抛 InvalidArgumentException，由领域服务转结构化错误。
+ */
+final class PdoEnterpriseDirectoryRepository
+{
+    private const TYPES = ['buyer', 'seller', 'both'];
+    private const SCALES = ['micro', 'small', 'medium', 'large', 'key'];
+    private const STATUSES = ['pending', 'active', 'paused', 'closed'];
+    private const CREDIT_LEVELS = ['new', 'A', 'B', 'C', 'D'];
+    private const MAX_LIMIT = 100;
+
+    private const SELECT_COLUMNS = 'id,code,name,enterprise_type,status,industry,region,scale,employee_count,credit_level,public_summary,logo_path';
+
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    /** 幂等 upsert：按 code 命中则更新，否则插入；返回企业 id。 */
+    public function upsert(array $row): int
+    {
+        $code = trim((string) ($row['code'] ?? ''));
+        $name = trim((string) ($row['name'] ?? ''));
+        if ($code === '' || $name === '') {
+            throw new InvalidArgumentException('企业编码/名称不能为空');
+        }
+        if (mb_strlen($code) > 64 || mb_strlen($name) > 200) {
+            throw new InvalidArgumentException('企业编码/名称超长');
+        }
+        $type = (string) ($row['enterprise_type'] ?? 'both');
+        $scale = (string) ($row['scale'] ?? 'small');
+        $status = (string) ($row['status'] ?? 'active');
+        $credit = (string) ($row['credit_level'] ?? 'new');
+        if (!in_array($type, self::TYPES, true)) { throw new InvalidArgumentException('企业类型非法'); }
+        if (!in_array($scale, self::SCALES, true)) { throw new InvalidArgumentException('企业规模非法'); }
+        if (!in_array($status, self::STATUSES, true)) { throw new InvalidArgumentException('企业状态非法'); }
+        if (!in_array($credit, self::CREDIT_LEVELS, true)) { throw new InvalidArgumentException('信用等级非法'); }
+        $industry = trim((string) ($row['industry'] ?? ''));
+        $region = trim((string) ($row['region'] ?? ''));
+        $summary = trim((string) ($row['public_summary'] ?? ''));
+        $logo = trim((string) ($row['logo_path'] ?? ''));
+        $employees = max(0, (int) ($row['employee_count'] ?? 0));
+        if (mb_strlen($industry) > 120 || mb_strlen($region) > 120) { throw new InvalidArgumentException('行业/地区超长'); }
+        if (mb_strlen($summary) > 1000) { $summary = mb_substr($summary, 0, 1000); }
+        if (mb_strlen($logo) > 255) { $logo = mb_substr($logo, 0, 255); }
+
+        $existing = $this->findByCode($code);
+        if ($existing !== null) {
+            $stmt = $this->pdo->prepare('UPDATE sc_enterprise SET name=?,enterprise_type=?,status=?,industry=?,region=?,scale=?,employee_count=?,credit_level=?,public_summary=?,logo_path=? WHERE id=?');
+            $stmt->execute([$name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo, (int) $existing['id']]);
+            return (int) $existing['id'];
+        }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,employee_count,credit_level,public_summary,logo_path) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
+        $stmt->execute([$code, $name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    /** 批量 upsert，返回写入统计（幂等：重复行不产生新行）。 */
+    public function upsertBatch(array $rows): array
+    {
+        $ids = [];
+        $inserted = 0;
+        $updated = 0;
+        foreach ($rows as $row) {
+            if (!is_array($row)) { throw new InvalidArgumentException('批量数据必须为对象数组'); }
+            $existed = $this->findByCode(trim((string) ($row['code'] ?? ''))) !== null;
+            $id = $this->upsert($row);
+            $ids[] = $id;
+            if ($existed) { $updated++; } else { $inserted++; }
+        }
+        return ['ids' => $ids, 'inserted' => $inserted, 'updated' => $updated];
+    }
+
+    /** @return array<string,mixed>|null */
+    public function findById(int $id, bool $onlyActive = true): ?array
+    {
+        if ($id <= 0) { throw new InvalidArgumentException('企业 ID 非法'); }
+        $sql = 'SELECT ' . self::SELECT_COLUMNS . ' FROM sc_enterprise WHERE id=?';
+        if ($onlyActive) { $sql .= " AND status='active'"; }
+        $stmt = $this->pdo->prepare($sql . ' LIMIT 1');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return is_array($row) ? $row : null;
+    }
+
+    /** @return array<string,mixed>|null */
+    public function findByCode(string $code): ?array
+    {
+        $code = trim($code);
+        if ($code === '') { throw new InvalidArgumentException('企业编码不能为空'); }
+        $stmt = $this->pdo->prepare('SELECT ' . self::SELECT_COLUMNS . ' FROM sc_enterprise WHERE code=? LIMIT 1');
+        $stmt->execute([$code]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return is_array($row) ? $row : null;
+    }
+
+    /**
+     * 游标分页列表。
+     * @return array{items:array<int,array<string,mixed>>,next_cursor:?string,limit:int}
+     */
+    public function list(array $filters = [], ?string $cursor = null, int $limit = 24): array
+    {
+        $limit = max(1, min(self::MAX_LIMIT, $limit));
+        [$where, $args] = $this->where($filters);
+        $hasCursor = false;
+        if ($cursor !== null && $cursor !== '') {
+            $decoded = CursorPaginator::decode($cursor);
+            if ($decoded === null || !ctype_digit((string) $decoded['id'])) {
+                throw new InvalidArgumentException('游标非法');
+            }
+            $where[] = 'id<?';
+            $args[] = (int) $decoded['id'];
+            $hasCursor = true;
+        }
+        $sql = 'SELECT ' . self::SELECT_COLUMNS . ' FROM sc_enterprise WHERE ' . implode(' AND ', $where) . ' ORDER BY id DESC LIMIT ' . ($limit + 1);
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($args);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $result = CursorPaginator::paginate($rows, $limit, 'desc');
+        return ['items' => $result['items'], 'next_cursor' => $result['next_cursor'], 'limit' => $limit, 'cursor_applied' => $hasCursor];
+    }
+
+    public function count(array $filters = []): int
+    {
+        [$where, $args] = $this->where($filters);
+        $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM sc_enterprise WHERE ' . implode(' AND ', $where));
+        $stmt->execute($args);
+        return (int) $stmt->fetchColumn();
+    }
+
+    /** @return array{industries:array<int,array{value:string,count:int}>,regions:array<int,array{value:string,count:int}>,types:array<int,array{value:string,count:int}>,scales:array<int,array{value:string,count:int}>} */
+    public function facets(array $filters = []): array
+    {
+        [$where, $args] = $this->where($filters);
+        $base = 'SELECT %s AS value, COUNT(*) AS cnt FROM sc_enterprise WHERE ' . implode(' AND ', $where) . ' AND %s IS NOT NULL AND %s<>\'\' GROUP BY %s ORDER BY cnt DESC, value ASC LIMIT 12';
+        $query = function (string $column) use ($base, $args): array {
+            $sql = sprintf($base, $column, $column, $column, $column);
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute($args);
+            $out = [];
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $out[] = ['value' => (string) $row['value'], 'count' => (int) $row['cnt']];
+            }
+            return $out;
+        };
+        return [
+            'industries' => $query('industry'),
+            'regions' => $query('region'),
+            'types' => $query('enterprise_type'),
+            'scales' => $query('scale'),
+        ];
+    }
+
+    /** @return array{total:int,active:int,buyers:int,sellers:int} */
+    public function summary(): array
+    {
+        return [
+            'total' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_enterprise')->fetchColumn(),
+            'active' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active'")->fetchColumn(),
+            'buyers' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active' AND enterprise_type='buyer'")->fetchColumn(),
+            'sellers' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active' AND enterprise_type='seller'")->fetchColumn(),
+        ];
+    }
+
+    /** @return array<int,array{value:string,count:int}> */
+    public function byScale(): array
+    {
+        $stmt = $this->pdo->query("SELECT scale AS value, COUNT(*) AS count FROM sc_enterprise WHERE status='active' GROUP BY scale ORDER BY count DESC, scale ASC");
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = ['value' => (string) $row['value'], 'count' => (int) $row['count']];
+        }
+        return $out;
+    }
+
+    public function setStatus(int $id, string $status): bool
+    {
+        if ($id <= 0) { throw new InvalidArgumentException('企业 ID 非法'); }
+        if (!in_array($status, self::STATUSES, true)) { throw new InvalidArgumentException('企业状态非法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_enterprise SET status=? WHERE id=?');
+        $stmt->execute([$status, $id]);
+        return $stmt->rowCount() > 0;
+    }
+
+    /** @return array{0:array<int,string>,1:array<int,mixed>} */
+    private function where(array $filters): array
+    {
+        $where = [];
+        $args = [];
+        $status = (string) ($filters['status'] ?? 'active');
+        if ($status !== '' && $status !== 'all') {
+            if (!in_array($status, self::STATUSES, true)) { throw new InvalidArgumentException('企业状态非法'); }
+            $where[] = 'status=?';
+            $args[] = $status;
+        }
+        $type = (string) ($filters['type'] ?? '');
+        if ($type !== '') {
+            if (!in_array($type, self::TYPES, true)) { throw new InvalidArgumentException('企业类型非法'); }
+            $where[] = 'enterprise_type=?';
+            $args[] = $type;
+        }
+        $scale = (string) ($filters['scale'] ?? '');
+        if ($scale !== '') {
+            if (!in_array($scale, self::SCALES, true)) { throw new InvalidArgumentException('企业规模非法'); }
+            $where[] = 'scale=?';
+            $args[] = $scale;
+        }
+        $industry = trim((string) ($filters['industry'] ?? ''));
+        if ($industry !== '') {
+            $where[] = 'industry=?';
+            $args[] = $industry;
+        }
+        $region = trim((string) ($filters['region'] ?? ''));
+        if ($region !== '') {
+            $where[] = 'region=?';
+            $args[] = $region;
+        }
+        $q = trim((string) ($filters['q'] ?? ''));
+        if ($q !== '') {
+            if (mb_strlen($q) > 60) { throw new InvalidArgumentException('关键词超长'); }
+            $where[] = '(name LIKE ? OR public_summary LIKE ? OR industry LIKE ?)';
+            $like = '%' . $q . '%';
+            array_push($args, $like, $like, $like);
+        }
+        if ($where === []) { $where[] = '1=1'; }
+        return [$where, $args];
+    }
+
+    public static function rules(): array
+    {
+        return [
+            'upsert 以 code 为业务唯一键，重复写入幂等返回同一 id',
+            '列表采用 keyset 游标（id DESC），禁止 LIMIT OFFSET 深分页',
+            '非法参数（类型/规模/状态/游标/关键词）抛 InvalidArgumentException',
+            '只读查询 + 幂等写入；不提供物理删除方法',
+        ];
+    }
+}

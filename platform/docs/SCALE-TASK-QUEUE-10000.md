@@ -3440,26 +3440,26 @@
 | SCALE-03349 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A05 API | P2 | 后端 | PENDING | 搜索与发现 · 搜索建议 · API · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-03350 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A05 API | P2 | 后端 | PENDING | 搜索与发现 · 搜索建议 · API · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-03351 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P0 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03352 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P0 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03353 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P0 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03354 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03355 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03356 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03357 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03358 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P2 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03359 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P2 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03360 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P2 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 页面 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03361 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P0 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03362 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P0 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03363 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P0 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03364 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P1 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03365 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P1 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03366 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P1 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03367 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P1 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03368 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03369 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03370 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索建议 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03371 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03352 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P0 | 前端 | DONE | 搜索与发现 · 搜索建议 · 页面 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03353 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P0 | 前端 | DONE | 搜索与发现 · 搜索建议 · 页面 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03354 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P1 | 前端 | DONE | 搜索与发现 · 搜索建议 · 页面 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03355 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P1 | 前端 | DONE | 搜索与发现 · 搜索建议 · 页面 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03356 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P1 | 前端 | DONE | 搜索与发现 · 搜索建议 · 页面 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03357 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P1 | 前端 | DONE | 搜索与发现 · 搜索建议 · 页面 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03358 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P2 | 前端 | DONE | 搜索与发现 · 搜索建议 · 页面 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03359 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P2 | 前端 | DONE | 搜索与发现 · 搜索建议 · 页面 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03360 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A06 页面 | P2 | 前端 | DONE | 搜索与发现 · 搜索建议 · 页面 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03361 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P0 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03362 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P0 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03363 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P0 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03364 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P1 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03365 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P1 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03366 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P1 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03367 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P1 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03368 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P2 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03369 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P2 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03370 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A07 交互 | P2 | 前端 | DONE | 搜索与发现 · 搜索建议 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03371 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索建议 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03372 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03373 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03374 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 搜索建议 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -3510,55 +3510,55 @@
 | SCALE-03419 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03420 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03421 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03422 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03423 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03424 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03425 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03426 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03427 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03428 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P2 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03429 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P2 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03430 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P2 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03431 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03432 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03433 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03434 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03435 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03436 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03437 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03438 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P2 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03439 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P2 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03440 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P2 | 后端 | PENDING | 搜索与发现 · 企业名录 · 服务 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03441 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03442 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03443 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03444 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03445 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03446 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03447 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P1 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03448 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P2 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03449 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P2 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03450 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P2 | 后端 | PENDING | 搜索与发现 · 企业名录 · API · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03422 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03423 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03424 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03425 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03426 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03427 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03428 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P2 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03429 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P2 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03430 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P2 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03431 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03432 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03433 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03434 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03435 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03436 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03437 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03438 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P2 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03439 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P2 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03440 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A04 服务 | P2 | 后端 | DONE | 搜索与发现 · 企业名录 · 服务 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03441 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03442 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03443 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03444 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03445 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03446 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03447 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P1 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03448 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P2 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03449 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P2 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03450 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A05 API | P2 | 后端 | DONE | 搜索与发现 · 企业名录 · API · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-03451 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P0 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03452 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P0 | 前端 | PENDING | 搜索与发现 · 企业名录 · 页面 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03453 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P0 | 前端 | PENDING | 搜索与发现 · 企业名录 · 页面 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03454 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 企业名录 · 页面 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03455 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 企业名录 · 页面 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03456 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 企业名录 · 页面 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03457 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 企业名录 · 页面 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03458 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P2 | 前端 | PENDING | 搜索与发现 · 企业名录 · 页面 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03459 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P2 | 前端 | PENDING | 搜索与发现 · 企业名录 · 页面 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03460 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P2 | 前端 | PENDING | 搜索与发现 · 企业名录 · 页面 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03461 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P0 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03462 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P0 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03463 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P0 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03464 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P1 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03465 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P1 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03466 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P1 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03467 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P1 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03468 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03469 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03470 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 企业名录 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03452 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P0 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03453 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P0 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03454 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P1 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03455 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P1 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03456 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P1 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03457 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P1 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03458 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P2 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03459 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P2 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03460 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A06 页面 | P2 | 前端 | DONE | 搜索与发现 · 企业名录 · 页面 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03461 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P0 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03462 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P0 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03463 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P0 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03464 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P1 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03465 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P1 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03466 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P1 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03467 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P1 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03468 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P2 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03469 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P2 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-03470 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A07 交互 | P2 | 前端 | DONE | 搜索与发现 · 企业名录 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03471 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03472 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03473 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 企业名录 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |

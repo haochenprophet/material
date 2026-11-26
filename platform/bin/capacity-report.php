@@ -17,6 +17,10 @@ $mem = (string) ini_get('memory_limit');
 $memBytes = (int) $mem * 1024 * 1024;
 $add('php_memory', $mem, '256M+', $memBytes >= 256 * 1024 * 1024 ? 'pass' : 'warn', 'peak=' . round(memory_get_peak_usage(true) / 1048576, 2) . 'MB');
 
+if (!Database::configured()) {
+    // 数据库未配置时仍输出 db_size 维度（skip），保证容量水位报表结构稳定
+    $add('db_size', 'n/a', '1GB/10GB', 'warn', 'database not configured (skip)');
+}
 if (Database::configured()) {
     try {
         $pdo = Database::pdo();

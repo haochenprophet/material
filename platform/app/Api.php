@@ -39,6 +39,57 @@ final class Api
                 ]);
                 return;
             }
+            if ($method === 'GET' && $path === '/api/v1/search/suggest') {
+                $rawPrefix = trim((string) ($_GET['q'] ?? ''));
+                if (mb_strlen($rawPrefix) > SearchSuggestionPageData::MAX_PREFIX_LENGTH) {
+                    self::fail('INVALID_PREFIX', 'q 最长 ' . SearchSuggestionPageData::MAX_PREFIX_LENGTH . ' 个字符', 422);
+                    return;
+                }
+                $limit = max(1, min(SearchSuggestionPageData::MAX_ITEMS, (int) ($_GET['limit'] ?? SearchSuggestionPageData::MAX_ITEMS)));
+                $terms = [];
+                $source = Database::configured() ? 'search_index' : 'demo_terms';
+                if (Database::configured()) {
+                    try {
+                        $repo = new PdoSearchIndexRepository(Database::pdo());
+                        foreach ($repo->suggest($rawPrefix, $limit) as $term) {
+                            if ($term !== '') {
+                                $terms[] = ['term' => (string) $term, 'hits' => 1, 'type' => 'index'];
+                            }
+                        }
+                    } catch (Throwable) {
+                        $terms = [];
+                    }
+                }
+                if ($terms === []) {
+                    $terms = SearchSuggestionPageData::defaultTerms();
+                    $source = Database::configured() ? 'fallback_terms' : 'demo_terms';
+                }
+                self::ok(SearchSuggestionPageData::apiPayload($terms, $rawPrefix, $limit, $source));
+                return;
+            }
+            if ($path === '/api/v1/directory/enterprises' || preg_match('#^/api/v1/directory/enterprises/\d+$#', $path) === 1) {
+                if (!Database::configured()) {
+                    if ($method === 'GET' && $path === '/api/v1/directory/enterprises') {
+                        self::ok(['items' => [], 'count' => 0, 'total' => 0, 'next_cursor' => null, 'has_more' => false, 'facets' => [], 'source' => 'demo']);
+                        return;
+                    }
+                    self::fail('CONFIG_ERROR', '数据库未配置', 503);
+                    return;
+                }
+                try {
+                    $requestBody = $method === 'POST' ? self::body() : [];
+                    $directoryApi = new EnterpriseDirectoryApi(new EnterpriseDirectoryService(new PdoEnterpriseDirectoryRepository(Database::pdo())));
+                    [$status, $payload] = $directoryApi->handle($method, $path, $_GET, $requestBody);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } else {
+                        self::fail((string) ($payload['error']['code'] ?? 'INTERNAL'), (string) ($payload['error']['message'] ?? '服务异常'), $status);
+                    }
+                } catch (Throwable $e) {
+                    self::fail('DIRECTORY_ERROR', '企业名录服务异常', 503);
+                }
+                return;
+            }
             if ($method === 'GET' && $path === '/api/v1/search') {
                 $q = trim((string) ($_GET['q'] ?? ''));
                 $type = (string) ($_GET['type'] ?? 'all');

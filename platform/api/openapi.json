@@ -29,6 +29,86 @@
         "responses": {"200": {"description": "query + items + facets + next_cursor"}, "401": {"description": "缺少或无效 Bearer Token"}}
       }
     },
+    "/api/v1/directory/enterprises": {
+      "get": {
+        "operationId": "listDirectoryEnterprises",
+        "description": "企业名录列表：游标分页 + 行业/地区/类型/规模分面；仅返回 active 企业",
+        "parameters": [
+          {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 60}},
+          {"name": "type", "in": "query", "schema": {"type": "string", "enum": ["buyer", "seller", "both"]}},
+          {"name": "industry", "in": "query", "schema": {"type": "string"}},
+          {"name": "region", "in": "query", "schema": {"type": "string"}},
+          {"name": "scale", "in": "query", "schema": {"type": "string", "enum": ["micro", "small", "medium", "large", "key"]}},
+          {"name": "status", "in": "query", "schema": {"type": "string", "enum": ["active", "pending", "paused", "closed", "all"], "default": "active"}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 24}}
+        ],
+        "responses": {
+          "200": {"description": "items + count + total + next_cursor + facets"},
+          "401": {"description": "缺少或无效 Bearer Token"},
+          "422": {"description": "invalid_request 参数非法"},
+          "429": {"description": "超过 token 限流窗口"},
+          "503": {"description": "directory_unavailable 数据暂不可用"}
+        }
+      },
+      "post": {
+        "operationId": "upsertDirectoryEnterprise",
+        "description": "企业幂等 upsert：code 为业务唯一键；新建 201，重复写入 200 且返回同一 id",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {
+            "type": "object",
+            "required": ["code", "name"],
+            "properties": {
+              "code": {"type": "string", "maxLength": 64},
+              "name": {"type": "string", "maxLength": 200},
+              "enterprise_type": {"type": "string", "enum": ["buyer", "seller", "both"]},
+              "status": {"type": "string", "enum": ["pending", "active", "paused", "closed"]},
+              "industry": {"type": "string"}, "region": {"type": "string"},
+              "scale": {"type": "string", "enum": ["micro", "small", "medium", "large", "key"]},
+              "employee_count": {"type": "integer", "minimum": 0},
+              "credit_level": {"type": "string", "enum": ["new", "A", "B", "C", "D"]},
+              "public_summary": {"type": "string", "maxLength": 1000},
+              "logo_path": {"type": "string", "maxLength": 255}
+            }
+          }}}
+        },
+        "responses": {
+          "201": {"description": "created 新建"},
+          "200": {"description": "created=false 幂等重复写入"},
+          "401": {"description": "缺少或无效 Bearer Token"},
+          "422": {"description": "invalid_request 参数非法"},
+          "503": {"description": "directory_unavailable 数据暂不可用"}
+        }
+      }
+    },
+    "/api/v1/directory/enterprises/{id}": {
+      "get": {
+        "operationId": "getDirectoryEnterprise",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer", "minimum": 1}}],
+        "responses": {
+          "200": {"description": "企业公开详情"},
+          "404": {"description": "not_found 企业不存在或未公开"},
+          "422": {"description": "invalid_request 参数非法"}
+        }
+      }
+    },
+    "/api/v1/search/suggest": {
+      "get": {
+        "operationId": "searchSuggest",
+        "description": "搜索建议：索引前缀匹配 + 热度排序；最多 8 条，空前缀返回空列表，索引不可用时降级内置热词表",
+        "parameters": [
+          {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 40}, "description": "前缀（≤40 字符）"},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 8, "default": 8}}
+        ],
+        "responses": {
+          "200": {"description": "query + items + total + empty + mode + source"},
+          "401": {"description": "缺少或无效 Bearer Token"},
+          "422": {"description": "INVALID_PREFIX 前缀超长"},
+          "429": {"description": "超过 token 限流窗口"}
+        }
+      }
+    },
     "/api/v1/categories": {
       "get": {"operationId": "listCategories", "responses": {"200": {"description": "category list"}}}
     },

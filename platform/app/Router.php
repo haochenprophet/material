@@ -17,6 +17,7 @@ final class CuiRouter
         $this->routes = [
             '/' => ['view' => 'home', 'layout' => ['title' => '首页', 'active' => 'home']],
             '/search' => ['view' => 'search', 'layout' => ['title' => '寻料 / 搜索', 'active' => 'search']],
+            '/search/suggest' => ['view' => 'search-suggest', 'layout' => ['title' => '搜索建议', 'active' => 'search']],
             '/category/{slug}' => ['view' => 'category', 'layout' => ['title' => '物料品类', 'active' => 'search']],
             '/category/{slug}/parts' => ['view' => 'legacy-parts', 'layout' => ['title' => '旧库样本', 'active' => 'search']],
             '/p/{id}' => ['view' => 'detail', 'layout' => ['title' => '物料详情', 'active' => 'search']],
