@@ -25,6 +25,17 @@ final class SearchQueryParser
         'the', 'a', 'an', 'of', 'for', 'and', 'or', 'to', 'in', 'on', 'with', 'is', 'are',
     ];
 
+    /** 单位、封装、品牌归一：查询与物料字段使用同一写法。 */
+    private const ALIASES = [
+        '欧姆' => 'ohm', '欧' => 'ohm', 'ω' => 'ohm', 'Ω' => 'ohm',
+        '微法' => 'uf', 'μf' => 'uf', 'µf' => 'uf', 'uf' => 'uf',
+        '纳法' => 'nf', '皮法' => 'pf', '毫亨' => 'mh', '毫欧' => 'mohm',
+        '0603' => '1608', '0402' => '1005', '0805' => '2012', '1206' => '3216',
+        'ti' => '德州仪器', '德州仪器' => 'ti',
+        'murata' => '村田', '村田' => 'murata',
+        'yageo' => '国巨', '国巨' => 'yageo',
+    ];
+
     /**
      * @return array{raw:string,normalized:string,tokens:list<string>,cjk:list<string>,ascii:list<string>,phrases:list<string>,boolean:string,like:string,short:bool,empty:bool}
      */
@@ -94,6 +105,11 @@ final class SearchQueryParser
         if ($text === '') {
             return [];
         }
+        // 数字+单位：10Ω / 1uF / 10kΩ 拆成数字与单位，避免单位被正则丢弃。
+        $text = str_replace(['μ', 'µ'], 'u', $text);
+        $text = str_replace(['Ω', 'ω'], ' ohm ', $text);
+        $text = preg_replace('/(?<=\d)(mohm|kohm|ohm|uf|nf|pf|mh)\b/u', ' $1 ', $text) ?? $text;
+        $text = preg_replace('/(?<=\d)\s*(ohm|欧姆|欧)\b/u', ' ohm ', $text) ?? $text;
         $out = [];
         $seen = [];
         $add = static function (string $token) use (&$out, &$seen): void {
@@ -141,7 +157,18 @@ final class SearchQueryParser
         $out = array_values(array_filter($out, static function (string $token): bool {
             return !(in_array($token, self::STOPWORDS, true) && mb_strlen($token) <= 3);
         }));
-        return $out;
+        // 单位/封装/品牌别名扩展：扩展只增加召回候选，不改变精确词本身。
+        $expanded = [];
+        foreach ($out as $token) {
+            $expanded[] = $token;
+            if (count($expanded) >= self::MAX_TOKENS) { break; }
+            $lower = mb_strtolower($token, 'UTF-8');
+            $alias = self::ALIASES[$token] ?? self::ALIASES[$lower] ?? '';
+            if ($alias !== '' && $alias !== $token) {
+                $expanded[] = $alias;
+            }
+        }
+        return array_slice(array_values(array_unique($expanded)), 0, self::MAX_TOKENS);
     }
 
     public function booleanQuery(string $text): string

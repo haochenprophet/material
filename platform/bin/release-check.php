@@ -112,6 +112,7 @@ $checks = [
     'wave14_ops' => PLATFORM_PATH . '/tests/wave14-ops.php',
     'scale_features' => PLATFORM_PATH . '/tests/run-feature-tests.php',
     'batch_products' => PLATFORM_PATH . '/tests/batch-products.php',
+    'search_p0' => PLATFORM_PATH . '/tests/search-p0.php',
     'batch6_shard' => PLATFORM_PATH . '/tests/batch6-shard.php',
     'batch7_ops' => PLATFORM_PATH . '/tests/batch7-ops.php',
     'batch8_ops' => PLATFORM_PATH . '/tests/batch8-ops.php',

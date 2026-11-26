@@ -21,6 +21,9 @@ final class CuiLayout
         $variant = (string) ($o['variant'] ?? 'buyer');
         $layout = (string) ($o['layout'] ?? 'app');
         $description = (string) ($o['description'] ?? '格物致知 · 分布式物料管理与交易平台');
+        $path = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
+        $robots = (string) ($o['robots'] ?? self::robotsForPath($path));
+        $canonical = (string) ($o['canonical'] ?? Cui::url($path));
 
         self::$layout = $layout;
         self::$variant = $variant;
@@ -34,9 +37,8 @@ final class CuiLayout
         echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
         echo '<meta name="theme-color" content="' . CuiHtml::e(CuiTheme::themeColor()) . '">';
         echo '<meta name="description" content="' . CuiHtml::e($description) . '">';
-        $canonical = Cui::url((string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/'));
         echo '<link rel="canonical" href="' . CuiHtml::e($canonical) . '">';
-        echo '<meta name="robots" content="index,follow">';
+        echo '<meta name="robots" content="' . CuiHtml::e($robots) . '">';
         echo '<meta property="og:type" content="website">';
         echo '<meta property="og:site_name" content="' . CuiHtml::e(APP_NAME) . '">';
         echo '<meta property="og:title" content="' . CuiHtml::e($title) . '">';
@@ -85,5 +87,18 @@ final class CuiLayout
         echo '<script src="' . CuiHtml::e(Cui::asset('js/commerce.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/pwa.js')) . '" defer></script>';
         echo '</body></html>';
+    }
+
+    /** 公开页默认可索引；内部搜索和私有工作台不进入 Google 索引。 */
+    public static function robotsForPath(string $path): string
+    {
+        $path = '/' . ltrim($path, '/');
+        if (preg_match('#^/search(?:/|$)#', $path) === 1) {
+            return 'noindex,follow';
+        }
+        if (preg_match('#^/(admin|account|buyer|seller|orders|finance|messages|files|tasks|checkout|payment|login|register|settings|trace)(?:/|$)#', $path) === 1) {
+            return 'noindex,nofollow';
+        }
+        return 'index,follow';
     }
 }

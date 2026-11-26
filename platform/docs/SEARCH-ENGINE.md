@@ -1,7 +1,7 @@
 # 搜索系统（查询理解 + BM25 排序 + 多源召回）
 
 > 版本：v3（2026-11-26）；对应方案目录：`docs/SEARCH-OPTIMIZATION-2000.md`（2000 条）。
-> 2026 Google 搜索体系与外部 SEO/站内搜索结合方案：`docs/GOOGLE-SEARCH-OPTIMIZATION-2026.md`；项目基线：`docs/PROJECT-CONTEXT-SNAPSHOT-2026-11-26.md`。
+> 2026 Google 搜索体系与外部 SEO/站内搜索结合方案：`docs/GOOGLE-SEARCH-OPTIMIZATION-2026.md`；项目基线：`docs/PROJECT-CONTEXT-SNAPSHOT-2026-11-26.md`；200 条代码任务：`docs/SEARCH-CODE-TASKS-200.md`。
 
 ## 1. 组件
 

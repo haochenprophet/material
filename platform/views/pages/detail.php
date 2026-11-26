@@ -6,6 +6,51 @@ if (CatalogRepositoryFactory::source() === 'db') {
     $dbProduct = CatalogRepositoryFactory::make()->find((string) ($id ?? ''));
 }
 $d = $dbProduct !== null ? (new CatalogDetailPresenter())->present($dbProduct) : DemoData::detail();
+$productJsonLd = null;
+if ($dbProduct !== null && Database::configured()) {
+    $ldUrl = Cui::url('/p/p' . (int) ($dbProduct['listing_id'] ?? 0));
+    $price = isset($dbProduct['price']) && is_numeric($dbProduct['price']) ? (float) $dbProduct['price'] : null;
+    $productJsonLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Product',
+        'name' => (string) ($d['title'] ?? $dbProduct['title'] ?? '物料'),
+        'description' => (string) ($dbProduct['description'] ?? $dbProduct['title'] ?? ''),
+        'url' => $ldUrl,
+    ];
+    $partNumber = trim((string) ($dbProduct['part_number'] ?? ''));
+    if ($partNumber !== '') {
+        $productJsonLd['sku'] = $partNumber;
+        $productJsonLd['mpn'] = $partNumber;
+    }
+    $brandName = trim((string) ($dbProduct['brand_name'] ?? ''));
+    if ($brandName !== '') {
+        $productJsonLd['brand'] = ['@type' => 'Brand', 'name' => $brandName];
+    }
+    if ($price !== null && $price > 0) {
+        $productJsonLd['offers'] = [
+            '@type' => 'Offer',
+            'url' => $ldUrl,
+            'priceCurrency' => (string) ($dbProduct['currency'] ?? 'CNY'),
+            'price' => number_format($price, 2, '.', ''),
+            'availability' => ((float) ($dbProduct['quantity'] ?? 0) > 0) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            'itemCondition' => 'https://schema.org/UsedCondition',
+            'seller' => ['@type' => 'Organization', 'name' => (string) ($dbProduct['store_name'] ?? $d['seller'] ?? '商家')],
+        ];
+    }
+    $breadcrumb = null;
+    $crumbs = [];
+    $position = 1;
+    foreach ((array) ($d['crumbs'] ?? []) as $crumb) {
+        if (!is_array($crumb) || empty($crumb['label'])) { continue; }
+        $item = ['@type' => 'ListItem', 'position' => $position++, 'name' => (string) $crumb['label']];
+        if (!empty($crumb['href'])) { $item['item'] = Cui::url((string) $crumb['href']); }
+        $crumbs[] = $item;
+    }
+    if ($crumbs !== []) {
+        $breadcrumb = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $crumbs];
+    }
+}
+
 $images = [];
 $prov = null;
 $comments = [];
@@ -62,6 +107,10 @@ if (Database::configured()) {
     try { $commentCount = (new PdoCommentRepository(Database::pdo()))->count('material', $commentEntityId); } catch (Throwable) {}
 }
 echo CuiBreadcrumb::render($d['crumbs']);
+if ($productJsonLd !== null) {
+    $schema = $breadcrumb !== null ? [$productJsonLd, $breadcrumb] : $productJsonLd;
+    echo '<script type="application/ld+json" nonce="' . CuiHtml::e(Cui::cspNonce()) . '">' . json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
+}
 echo CuiPageHeader::render([
     'title' => $d['title'],
     'subtitle' => '检测报告随货 · 30 天质保 · 寄售/撮合均可开票',
