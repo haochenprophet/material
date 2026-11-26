@@ -5,6 +5,10 @@ echo CuiPageHeader::render([
     'subtitle' => '所有页面由这些 PHP UI class 输出；改组件即改全站。',
     'actions' => [CuiButton::render(['label' => '查看版本/回溯', 'href' => '/trace'])],
 ]);
+$interactionType = 'ui';
+$interactionId = 'ui-kit';
+$interactionReturn = '/ui';
+require PLATFORM_PATH . '/views/components/interaction-bar.php';
 
 echo '<div class="ui-section">';
 echo CuiCard::render(CuiCard::header('按钮 Button', '主/次/幽灵/危险/小/块级') .

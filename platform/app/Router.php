@@ -113,6 +113,65 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/interactions/state' && $method === 'GET') {
+            if (!Database::configured()) { Cui::json(['ok' => false, 'error' => '数据库未配置'], 503); return; }
+            try {
+                $state = (new EntityInteractionService(Database::pdo()))->state(
+                    (string) ($_GET['entity_type'] ?? ''),
+                    (string) ($_GET['entity_id'] ?? ''),
+                    Auth::check() ? (int) (Auth::id() ?? 0) : 0
+                );
+                Cui::json(['ok' => true] + $state);
+            } catch (InvalidArgumentException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 422); }
+            catch (RuntimeException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 404); }
+            return;
+        }
+
+        if (($path === '/interactions/toggle' || $path === '/interactions/share') && $method === 'POST') {
+            $accept = str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                if ($accept) { Cui::json(['ok' => false, 'error' => 'CSRF 校验失败'], 403); } else { http_response_code(403); }
+                return;
+            }
+            $return = (string) ($_POST['return'] ?? '/');
+            if (!str_starts_with($return, '/') || str_starts_with($return, '//')) { $return = '/'; }
+            if (!Auth::check()) {
+                if ($accept) { Cui::json(['ok' => false, 'error' => '请先登录', 'login' => Cui::url('/login?next=' . rawurlencode($return))], 401); }
+                else { header('Location: ' . Cui::url('/login?next=' . rawurlencode($return))); }
+                return;
+            }
+            if (!Database::configured()) {
+                if ($accept) { Cui::json(['ok' => false, 'error' => '数据库未配置'], 503); } else { http_response_code(503); }
+                return;
+            }
+            try {
+                $service = new EntityInteractionService(Database::pdo());
+                $uid = (int) (Auth::id() ?? 0);
+                $type = (string) ($_POST['entity_type'] ?? '');
+                $id = (string) ($_POST['entity_id'] ?? '');
+                if ($path === '/interactions/share') {
+                    $result = $service->share($type, $id, $uid, (string) ($_POST['channel'] ?? 'link'));
+                    $shareUrl = Cui::url($return) . (str_contains($return, '?') ? '&' : '?') . 'share=' . $result['token'];
+                    if ($accept) { Cui::json(['ok' => true] + $result + ['url' => $shareUrl]); return; }
+                    Cui::flash('interaction_share', $shareUrl);
+                    Cui::flash('interaction_notice', '转发链接已生成');
+                } else {
+                    $desired = array_key_exists('active', $_POST) ? (bool) filter_var($_POST['active'], FILTER_VALIDATE_BOOLEAN) : null;
+                    $result = $desired === null
+                        ? $service->toggle($type, $id, $uid, (string) ($_POST['action'] ?? ''))
+                        : $service->set($type, $id, $uid, (string) ($_POST['action'] ?? ''), $desired);
+                    if ($accept) { Cui::json(['ok' => true] + $result); return; }
+                    Cui::flash('interaction_notice', $result['active'] ? '已' . ($result['action'] === 'like' ? '点赞' : '收藏') : '已取消');
+                }
+            } catch (Throwable $e) {
+                if ($accept) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 422); return; }
+                Cui::flash('interaction_error', $e->getMessage());
+            }
+            header('Location: ' . Cui::url($return));
+            return;
+        }
+
         if (preg_match('#^/projects/(\d+)/demand$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
@@ -449,24 +508,31 @@ final class CuiRouter
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
             if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/comments')); return; }
-            $entityType = (string) ($_GET['entity_type'] ?? 'material');
-            $entityId = (string) ($_GET['entity_id'] ?? '');
+            $entityType = strtolower(trim((string) ($_GET['entity_type'] ?? '')));
+            $entityId = trim((string) ($_GET['entity_id'] ?? ''));
             try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $service = new EntityInteractionService(Database::pdo());
+                [$entityType, $entityId] = $service->normalize($entityType, $entityId);
                 $repo = new PdoCommentRepository(Database::pdo());
                 $uid = (int) (Auth::user()['id'] ?? 0);
                 $action = (string) ($_POST['action'] ?? 'add');
                 if ($action === 'like') {
-                    $repo->like((int) ($_POST['comment_id'] ?? 0), $uid);
+                    $commentId = (int) ($_POST['comment_id'] ?? 0);
+                    $check = Database::pdo()->prepare("SELECT entity_type,entity_id FROM sc_comment WHERE id=? AND status='visible'");
+                    $check->execute([$commentId]);
+                    $row = $check->fetch(PDO::FETCH_ASSOC);
+                    if (!is_array($row) || (string) $row['entity_type'] !== $entityType || (string) $row['entity_id'] !== $entityId) { throw new RuntimeException('评论不属于当前对象'); }
+                    $repo->like($commentId, $uid);
                 } elseif ($action === 'reply') {
-                    $parentId = (int) ($_POST['parent_id'] ?? 0);
-                    $repo->add($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', [], $parentId);
+                    $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', [], (int) ($_POST['parent_id'] ?? 0), ((string) ($_POST['client_token'] ?? '')) ?: null);
                     Cui::flash('comment_notice', '回复已发布');
                 } else {
                     $mediaType = (string) ($_POST['media_type'] ?? '');
                     $mediaUrl = trim((string) ($_POST['media_url'] ?? ''));
                     $media = ($mediaType !== '' && $mediaUrl !== '') ? [['type' => $mediaType, 'url' => $mediaUrl]] : [];
                     $contentType = $media === [] ? 'text' : $mediaType;
-                    $repo->add($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), $contentType, $media);
+                    $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), $contentType, $media, 0, ((string) ($_POST['client_token'] ?? '')) ?: null);
                     Cui::flash('comment_notice', '评论已发布');
                 }
             } catch (Throwable $e) { Cui::flash('comment_error', $e->getMessage()); }

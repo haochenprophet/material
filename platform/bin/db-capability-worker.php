@@ -25,10 +25,25 @@ foreach ($tableList as $tRow) {
         if (!isset($idxRows[$name])) { $idxRows[$name] = ['name' => $name, 'non_unique' => (int) $i['non_unique'], 'columns' => []]; }
         $idxRows[$name]['columns'][] = $i['column_name'];
     }
-    $fks = $pdo->prepare("SELECT constraint_name AS name,delete_rule AS delete_rule FROM information_schema.referential_constraints WHERE constraint_schema=DATABASE() AND table_name=?");
+    $fks = $pdo->prepare(
+        "SELECT rc.constraint_name AS name, rc.delete_rule AS delete_rule, kcu.column_name AS column_name, kcu.referenced_table_name AS referenced_table
+         FROM information_schema.referential_constraints rc
+         JOIN information_schema.key_column_usage kcu
+           ON kcu.constraint_schema=rc.constraint_schema AND kcu.constraint_name=rc.constraint_name AND kcu.table_name=rc.table_name
+         WHERE rc.constraint_schema=DATABASE() AND rc.table_name=?
+         ORDER BY rc.constraint_name, kcu.ordinal_position"
+    );
     $fks->execute([$t]);
+    $fkRows = [];
+    foreach ($fks->fetchAll(PDO::FETCH_ASSOC) ?: [] as $f) {
+        $fn = (string) $f['name'];
+        if (!isset($fkRows[$fn])) {
+            $fkRows[$fn] = ['name' => $fn, 'delete_rule' => (string) $f['delete_rule'], 'columns' => [], 'referenced_table' => (string) ($f['referenced_table'] ?? '')];
+        }
+        $fkRows[$fn]['columns'][] = (string) $f['column_name'];
+    }
     $checks = (int) $pdo->query("SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema=DATABASE() AND table_name=" . $pdo->quote($t) . " AND constraint_type='CHECK'")->fetchColumn();
-    $meta[$t] = ['name' => $t, 'engine' => (string) ($ti['engine'] ?? ''), 'collation' => (string) ($ti['collation'] ?? ''), 'rows' => (int) ($ti['table_rows'] ?? 0), 'comment' => (string) ($ti['comment'] ?? ''), 'columns' => $cols->fetchAll(PDO::FETCH_ASSOC) ?: [], 'indexes' => array_values($idxRows), 'foreign_keys' => $fks->fetchAll(PDO::FETCH_ASSOC) ?: [], 'checks' => $checks, 'definer' => ''];
+    $meta[$t] = ['name' => $t, 'engine' => (string) ($ti['engine'] ?? ''), 'collation' => (string) ($ti['collation'] ?? ''), 'rows' => (int) ($ti['table_rows'] ?? 0), 'comment' => (string) ($ti['comment'] ?? ''), 'columns' => $cols->fetchAll(PDO::FETCH_ASSOC) ?: [], 'indexes' => array_values($idxRows), 'foreign_keys' => array_values($fkRows), 'checks' => $checks, 'definer' => ''];
 }
 $rows = $pdo->prepare("SELECT id,task_no,database_name,table_name,capability,surface,priority FROM sc_db_optimization_task WHERE status='pending' ORDER BY id LIMIT {$limit}");
 $rows->execute();

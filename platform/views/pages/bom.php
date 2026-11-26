@@ -20,6 +20,10 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '帮助', 'variant' => 'ghost']),
     ],
 ]);
+$interactionType = 'bom';
+$interactionId = 'demo-bom';
+$interactionReturn = '/bom';
+require PLATFORM_PATH . '/views/components/interaction-bar.php';
 
 echo '<div class="bom-workflow">';
 echo '<div class="bom-workflow-copy"><span class="pill">BOM WORKFLOW</span><h2>上传 BOM，开始配单</h2><p>CSV / Excel → 自动匹配库存、商家与替代料 → 报价单</p></div>';

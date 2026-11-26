@@ -12,6 +12,10 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '去下单', 'icon' => 'card', 'href' => '/orders/SO-20261124-0081', 'attrs' => ['class' => 'btn-bom']]),
     ],
 ]);
+$interactionType = 'bom';
+$interactionId = (string) ($id ?? $q['id']);
+$interactionReturn = '/bom/' . rawurlencode((string) ($id ?? ''));
+require PLATFORM_PATH . '/views/components/interaction-bar.php';
 
 echo CuiCard::render('<div class="stats">' . CuiStat::render($q['matched'], '可报价行') . CuiStat::render($q['lead'], '预计交期') . CuiStat::render($q['total'], '预计总价') . '</div>');
 echo CuiCard::render(CuiCard::header('报价明细', '含检测/履约/运费') . CuiTable::render(

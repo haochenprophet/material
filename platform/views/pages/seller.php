@@ -39,6 +39,12 @@ echo CuiPageHeader::render([
     'subtitle' => '草稿自动保存 · 提交后 4 小时内审核 · 质检 72 小时',
     'actions' => [CuiButton::render(['label' => '联系买家', 'icon' => 'chat', 'href' => '/messages?contact=buyer', 'variant' => 'primary']), CuiButton::render(['label' => '卖家服务', 'icon' => 'chat', 'href' => '/support']), CuiButton::render(['label' => '消息中心', 'icon' => 'chat', 'href' => '/messages']), CuiButton::render(['label' => '财务总览', 'icon' => 'card', 'href' => '/finance?as=seller']), CuiButton::render(['label' => '预览', 'icon' => 'search'])],
 ]);
+if ($sellerOrg !== null || Auth::check()) {
+    $interactionType = 'seller';
+    $interactionId = (string) ($sellerOrg ?? Auth::id());
+    $interactionReturn = '/seller';
+    require PLATFORM_PATH . '/views/components/interaction-bar.php';
+}
 
 echo CuiCard::render(CuiStepper::render($steps));
 if (is_array($sellerFinance)) {

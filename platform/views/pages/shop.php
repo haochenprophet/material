@@ -29,6 +29,10 @@ echo '<div class="shop-hero">';
 echo '<div><div class="eyebrow-dark">商家商城 · ' . CuiHtml::e((string) ($store['merchant_code'] ?? '未认证')) . '</div><h1>' . CuiHtml::e((string) $store['name']) . '</h1><p class="muted">' . CuiHtml::e((string) ($store['profile_description'] ?? $store['description'] ?? '')) . '</p><div class="shop-stats"><span>★ ' . number_format($rating, 1) . '</span><span>' . (int) ($store['review_count'] ?? 0) . ' 条点评</span><span>' . count($listings) . ' 件在售</span></div></div>';
 echo '<div class="credit-box"><div class="credit-grade credit-' . CuiHtml::e(strtolower($grade)) . '">' . CuiHtml::e($grade) . '</div><div><b>信用分 ' . $score . ' / 100</b><p class="small muted">由全部商品点评聚合，类似芝麻信用</p></div></div>';
 echo '</div>';
+$interactionType = 'store';
+$interactionId = (string) $store['id'];
+$interactionReturn = '/shop/' . rawurlencode((string) ($slug ?? ''));
+require PLATFORM_PATH . '/views/components/interaction-bar.php';
 
 if ($historySpark !== '') {
     echo CuiCard::render(CuiCard::header('商家信用趋势', '最近 10 次重算') . $historySpark);

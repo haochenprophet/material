@@ -8,11 +8,19 @@ final class PdoCommentRepository
     {
     }
 
-    public function add(string $entityType, string $entityId, int $userId, string $body, string $contentType = 'text', array $media = [], int $parentId = 0): int
+    public function add(string $entityType, string $entityId, int $userId, string $body, string $contentType = 'text', array $media = [], int $parentId = 0, ?string $clientToken = null): int
     {
         $entityType = trim($entityType);
         $entityId = trim($entityId);
         if ($entityType === '' || $entityId === '' || $userId < 1) { throw new InvalidArgumentException('评论对象/用户非法'); }
+        $clientToken = $clientToken !== null ? trim($clientToken) : null;
+        if ($clientToken !== null && !preg_match('/^[A-Za-z0-9:_-]{8,64}$/', $clientToken)) { throw new InvalidArgumentException('评论幂等键非法'); }
+        if ($clientToken !== null) {
+            $stmt = $this->pdo->prepare('SELECT id FROM sc_comment WHERE entity_type=? AND entity_id=? AND user_id=? AND client_token=? LIMIT 1');
+            $stmt->execute([$entityType, $entityId, $userId, $clientToken]);
+            $existing = $stmt->fetchColumn();
+            if ($existing !== false) { return (int) $existing; }
+        }
         if (!in_array($contentType, ['text', 'image', 'video', 'emoji', 'mixed'], true)) { throw new InvalidArgumentException('内容类型非法'); }
         $body = trim($body);
         if ($body === '' && $media === []) { throw new InvalidArgumentException('评论内容不能为空'); }
@@ -33,8 +41,17 @@ final class PdoCommentRepository
         }
         $this->pdo->beginTransaction();
         try {
-            $stmt = $this->pdo->prepare('INSERT INTO sc_comment (entity_type,entity_id,parent_id,user_id,body,content_type,media_json,status) VALUES (?,?,?,?,?,?,?,\'visible\')');
-            $stmt->execute([$entityType, $entityId, $parentId, $userId, $body, $contentType, $clean === [] ? null : json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]);
+            $stmt = $this->pdo->prepare('INSERT INTO sc_comment (entity_type,entity_id,parent_id,user_id,body,content_type,media_json,client_token,status) VALUES (?,?,?,?,?,?,?,?,\'visible\')');
+            try { $stmt->execute([$entityType, $entityId, $parentId, $userId, $body, $contentType, $clean === [] ? null : json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $clientToken]); }
+            catch (PDOException $e) {
+                if ($clientToken !== null && (string) $e->getCode() === '23000') {
+                    $dup = $this->pdo->prepare('SELECT id FROM sc_comment WHERE entity_type=? AND entity_id=? AND user_id=? AND client_token=? LIMIT 1');
+                    $dup->execute([$entityType, $entityId, $userId, $clientToken]);
+                    $existing = $dup->fetchColumn();
+                    if ($existing !== false) { $this->pdo->commit(); return (int) $existing; }
+                }
+                throw $e;
+            }
             $id = (int) $this->pdo->lastInsertId();
             if ($parentId > 0) {
                 $stmt = $this->pdo->prepare('UPDATE sc_comment SET reply_count=reply_count+1 WHERE id=?');

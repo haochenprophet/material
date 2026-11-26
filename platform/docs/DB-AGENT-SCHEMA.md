@@ -640,3 +640,22 @@ WHERE TABLE_SCHEMA='mats_platform_next2' AND TABLE_TYPE='BASE TABLE'
 | 日期 | 变更 |
 |---|---|
 | 2026-11-26 | 首版：只读盘点 + 去重 + 分级 + 可执行方案；未修改数据库、未修改其他文件 |
+| 2026-11-26 11:20 | **已执行**：3 张登记表、账本自然唯一键、31 条 CHECK、14 条外键；16 个外键预备索引与 2 个唯一键由并行任务先行落地；账本覆盖补全至 54,060；执行报告见 [DB-OPTIMIZATION-EXECUTION-2026-11-26.md](DB-OPTIMIZATION-EXECUTION-2026-11-26.md) |
+
+---
+
+## 9. 执行结果（2026-11-26 11:20，与 §4 方案对照）
+
+| §4 方案项 | 状态 | 证据 |
+|---|---|---|
+| P0-1 `sc_db_schema_finding` + 回填 | **已执行** | 687 行（含 4 条 coverage） |
+| P0-2 `sc_db_cascade_guard` + 81 条分级 | **已执行** | 81 行：高 12 / 中 17 / 低 52 |
+| P0-3 覆盖缺口登记 | **已执行并闭环** | 账本补全至 54,060，0 pending，coverage 缺口 0 |
+| P1-1 16 个外键预备索引 | **已完成（并行任务先行）** | `information_schema` 中 16 个 `idx_schema_*` 已存在，本轮判重跳过 |
+| P1-2 2 个唯一键 | **已完成（并行任务先行）** | `uk_listing_media_path`、`uk_payment_split_acct` 已存在 |
+| 不可自动执行项（CHECK/FK/注释/字符集/CASCADE 改向） | 部分**已按新授权执行**：31 条 CHECK、14 条外键 | `sc_db_schema_change` 47 条，含逐条回滚 SQL |
+| 明确保留：CASCADE 改向、`lot_id` 哨兵外键、字符集/注释/改名 | **未执行** | 见执行报告 §4 |
+
+执行后实时能力报告（`php bin/db-capability-report.php`，20 项能力全库扫描）：**527 个 issue 单元**，其中本域：CASCADE 71、外键 39、CHECK 45（→执行后剩余）、注释 5、命名 3、唯一键 2、字符集 1；租户/时间列/软删/审计等属其它 agent 域（363 个单元，需评审）。
+
+回滚：`SELECT change_no, object_name, rollback_sql FROM sc_db_schema_change;`（删除类 DDL 需按 `DATABASE-DELETE-POLICY.md` 人工确认）。

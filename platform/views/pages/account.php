@@ -19,6 +19,12 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '服务与支持', 'icon' => 'file', 'href' => '/service']),
     ],
 ]);
+if (Auth::check()) {
+    $interactionType = 'buyer';
+    $interactionId = (string) (Auth::id() ?? 0);
+    $interactionReturn = '/account';
+    require PLATFORM_PATH . '/views/components/interaction-bar.php';
+}
 
 echo '<div class="kpis account-kpis">';
 echo CuiKpi::render('128', 'BOM 行', '+12 本周');

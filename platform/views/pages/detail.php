@@ -57,18 +57,25 @@ if ($dbProduct === null && (($id ?? 'p1') !== 'p1')) {
 }
 
 $commentCount = 0;
+$commentEntityId = (string) ($dbProduct['material_id'] ?? $d['id']);
 if (Database::configured()) {
-    try { $commentCount = (new PdoCommentRepository(Database::pdo()))->count('material', (string) $d['id']); } catch (Throwable) {}
+    try { $commentCount = (new PdoCommentRepository(Database::pdo()))->count('material', $commentEntityId); } catch (Throwable) {}
 }
 echo CuiBreadcrumb::render($d['crumbs']);
 echo CuiPageHeader::render([
     'title' => $d['title'],
     'subtitle' => '检测报告随货 · 30 天质保 · 寄售/撮合均可开票',
     'actions' => [
-        CuiButton::render(['label' => '评论 ' . $commentCount, 'icon' => 'chat', 'href' => '/comments?entity_type=material&entity_id=' . rawurlencode((string) $d['id'])]),
+        CuiButton::render(['label' => '评论 ' . $commentCount, 'icon' => 'chat', 'href' => '/comments?entity_type=material&entity_id=' . rawurlencode($commentEntityId)]),
         CuiButton::render(['label' => '分享', 'icon' => 'share', 'data' => ['action' => 'toast', 'toast' => '已复制分享链接']]),
     ],
 ]);
+if (($dbProduct['material_id'] ?? 0) > 0) {
+    $interactionType = 'material';
+    $interactionId = (string) $dbProduct['material_id'];
+    $interactionReturn = '/p/' . (int) ($dbProduct['listing_id'] ?? 0);
+    require PLATFORM_PATH . '/views/components/interaction-bar.php';
+}
 
 $badges = '';
 foreach ($d['badges'] as $b) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.16.0 — 2026-11-26
+
+### Universal Interactions
+- 店铺/买家/卖家/企业/物料/BOM/UI 物件的收藏、评论、点赞、转发。
+- 057 sc_entity_like/sc_entity_favorite/sc_share_event。\n- 目标状态幂等点赞/收藏、互动组件、CSRF/登录/实体校验、转载限频与分享 token。\n- 评论 client_token 幂等；点赞/收藏目标状态幂等。\n- 抖音互动研究文档与 24 项互动测试。
+- 互动组件、CSRF/登录/实体校验、转载限频与分享 token。\n- 评论 client_token 幂等；点赞/收藏目标状态幂等。\n- 抖音互动研究文档与 24 项互动测试。
+
 ## 3.15.0 — 2026-11-26
 
 ### 50k DB Capability Execution

@@ -76,3 +76,12 @@ reconciliation_item(status, biz_date)
 - 发现项会保留为 `issue`，不会自动做破坏性 DDL；
 - 删除/删除索引/CASCADE/CASCADE 清理仍需人工确认；
 - 外部数据库 dump（`E:\patent-sys\database` 等）只做只读盘点，不导入生产。
+
+## 2026-11-26 11:20 覆盖补全与约束加固（已执行）
+
+- **账本补全**：`php bin/db-capability-seed.php --missing` 补生成 4,060 个单元（8 张从未审计表 + `store` 缺口 + 新增表），worker 复检后 **54,060 / 54,060 已检查、0 pending、3,180 表-能力单元、11,628 issue 行**（含 3 张审计工具表不参与审计）；
+- **执行器**：`php bin/db-schema-apply.php`（幂等；重复执行 applied=[]；变更与回滚 SQL 写入 `sc_db_schema_change`）；
+- **实时报告**：`php bin/db-capability-report.php [--all|--markdown]`，直接扫描 live schema，按 (表,能力,发现) 去重，不按 17 个 surface 重复计数；
+- **引擎升级**：`DatabaseCapabilityEngine` v2 —— 外键改判“悬空 `*_id` 列”、唯一键识别复合主键、CHECK 仅对金额/数量域要求、命名同时校验列名保留字；
+- **已落地约束**：+31 CHECK（总 45）、+14 外键（总 174）、账本 `uk_task_natural`；
+- 详细清单与未执行边界见 [DB-OPTIMIZATION-EXECUTION-2026-11-26.md](DB-OPTIMIZATION-EXECUTION-2026-11-26.md)。

@@ -31,6 +31,10 @@ echo CuiPageHeader::render([
     'meta' => CuiBadge::render((string) $enterprise['status'], 'ok'),
     'actions' => [CuiButton::render(['label' => $contactLabel, 'icon' => 'chat', 'href' => $contactHref, 'variant' => 'primary']), CuiButton::render(['label' => '返回名录', 'href' => '/enterprises'])],
 ]);
+$interactionType = 'enterprise';
+$interactionId = (string) $id;
+$interactionReturn = '/enterprises/' . (int) $id;
+require PLATFORM_PATH . '/views/components/interaction-bar.php';
 echo '<div class="kpis"><div class="kpi"><b>' . CuiHtml::e((string) $enterprise['scale']) . '</b><span>企业规模</span><em>' . (int) $enterprise['employee_count'] . ' 人</em></div><div class="kpi"><b>' . CuiHtml::e((string) $enterprise['credit_level']) . '</b><span>信用等级</span><em>平台评级</em></div><div class="kpi"><b>' . CuiHtml::e((string) ($enterprise['region'] ?? '—')) . '</b><span>地区</span><em>公开</em></div><div class="kpi"><b>' . count($metrics) . '</b><span>指标快照</span><em>近30天</em></div></div>';
 echo '<section class="service-panel"><div class="section-head"><h3>企业简介</h3><span>公开资料</span></div><p>' . CuiHtml::e((string) ($enterprise['public_summary'] ?? '暂无简介')) . '</p></section>';
 $jsonLd = [
