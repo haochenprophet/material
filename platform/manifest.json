@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T20:00:06+08:00",
+    "generated_at": "2026-11-26T20:09:16+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -4196,6 +4196,11 @@
             "sha256": "12ae66ef1ecf5b3a7b1f3e621fa6f59285370e9566ddb75a3ecb690401912da8",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
+        "docs/GOOGLE-SEARCH-OPTIMIZATION-2026.md": {
+            "size": 28604,
+            "sha256": "6e62fa114a769e8041d8429e72f4e2b67a2a0b29b074d5cf3230d9add0ae3dc1",
+            "mtime": "2026-11-26T20:08:59+08:00"
+        },
         "docs/HOT-COLD-TIERING.md": {
             "size": 631,
             "sha256": "3a70c5ecbc3b2896281b9d24d891123747beb52915b137142fcf40ad8c5b0637",
@@ -4520,6 +4525,11 @@
             "size": 1755,
             "sha256": "c39cf89338972177ace215c34630c8f50d5019ed6ba525416cc714eed2e73504",
             "mtime": "2026-11-26T09:57:16+08:00"
+        },
+        "docs/PROJECT-CONTEXT-SNAPSHOT-2026-11-26.md": {
+            "size": 7361,
+            "sha256": "b3ad48db2e4762cc60c5eeea4a8da46950c6dbec7ad7a7858288d3e87dd63a2e",
+            "mtime": "2026-11-26T20:08:16+08:00"
         },
         "docs/PROJECT-PORTFOLIO.md": {
             "size": 469,
@@ -5727,9 +5737,9 @@
             "mtime": "2026-11-26T18:05:01+08:00"
         },
         "docs/SEARCH-ENGINE.md": {
-            "size": 3594,
-            "sha256": "8e15ed82cb9d6da8994389da0cf0221cae1991bf7dd4b88b404b174097154bad",
-            "mtime": "2026-11-26T12:11:01+08:00"
+            "size": 3769,
+            "sha256": "6de5a33f8490310683be7d58c792eedb28e8a09202cee18f27273ffca57564e9",
+            "mtime": "2026-11-26T20:09:09+08:00"
         },
         "docs/SEARCH-INDEX-EXPORT.md": {
             "size": 22446,
