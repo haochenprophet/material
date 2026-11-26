@@ -19,14 +19,30 @@ $notice = '';
 if (Database::configured()) {
     try {
         $repo = new PdoSearchRepository(Database::pdo());
-        $result = $repo->search($q, [
+        $searchOptions = [
             'type' => $type,
             'cursor' => $cursor,
             'stock' => $stockFilter === 'in',
             'grade' => $gradeFilter,
             'category' => $categoryFilter,
             'limit' => 24,
-        ]);
+        ];
+        $load = static fn(): array => $repo->search($q, $searchOptions);
+        if ($cursor === '') {
+            $result = (new SearchResultCache(STORAGE_PATH . '/cache/search'))->remember([
+                'q' => $q,
+                'filters' => array_filter([
+                    'type' => $type,
+                    'stock' => $stockFilter,
+                    'grade' => $gradeFilter,
+                    'category' => $categoryFilter,
+                ], static fn($v): bool => $v !== '' && $v !== 'all'),
+                'surface' => 'search',
+                'role' => 'public',
+            ], $load);
+        } else {
+            $result = $load();
+        }
         foreach ($result['items'] as $item) {
             if (($item['source'] ?? '') === 'listing') {
                 $productCards[] = $repo->toProductCard($item);

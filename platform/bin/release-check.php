@@ -115,6 +115,7 @@ $checks = [
     'search_p0' => PLATFORM_PATH . '/tests/search-p0.php',
     'app_log' => PLATFORM_PATH . '/tests/app-log.php',
     'search_eval' => PLATFORM_PATH . '/tests/search-eval.php',
+    'search_result_cache' => PLATFORM_PATH . '/tests/search-result-cache.php',
     'sitemap_builder' => PLATFORM_PATH . '/tests/sitemap-builder.php',
     'safe_io' => PLATFORM_PATH . '/tests/safe-io.php',
     'code_audit_allowlist' => PLATFORM_PATH . '/tests/code-audit-allowlist.php',
