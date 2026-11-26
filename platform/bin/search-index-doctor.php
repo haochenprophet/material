@@ -17,6 +17,9 @@ $pdo = Database::pdo();
 $driver = (string) $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
 $tables = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
 $out = ['ok' => true, 'driver' => $driver, 'tables' => [], 'fulltext' => false, 'row_count' => 0, 'sources' => [], 'suggested_ddl' => [], 'notes' => []];
+if (!in_array('sc_search_event', $tables, true)) {
+    $out['notes'][] = 'sc_search_event 不存在：搜索埋点/零结果分析将降级为空数据';
+}
 
 if (!in_array('sc_search_index', $tables, true)) {
     $out['ok'] = false;
