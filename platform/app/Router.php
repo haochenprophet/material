@@ -1981,6 +1981,21 @@ final class CuiRouter
                 $data['meta'] = $category;
                 $route['layout']['title'] = $category['name'] . ' · ' . $category['en'];
                 $route['layout']['description'] = $category['name'] . '品类：' . $category['tagline'] . '。旧库约 ' . number_format((int) $category['count']) . ' 条样本，按商家、价格、交期、参数筛选。';
+                $page = max(1, (int) ($_GET['page'] ?? 1));
+                $hasFilters = (string) ($_GET['sub'] ?? '') !== ''
+                    || (string) ($_GET['merchant'] ?? '') !== ''
+                    || (string) ($_GET['min_price'] ?? '') !== ''
+                    || (string) ($_GET['max_price'] ?? '') !== ''
+                    || (string) ($_GET['lead'] ?? '') !== ''
+                    || (string) ($_GET['sort'] ?? '') !== '';
+                $canonicalPath = '/category/' . rawurlencode((string) ($params['slug'] ?? ''));
+                if ($page > 1) {
+                    $canonicalPath .= '?page=' . $page;
+                }
+                $route['layout']['canonical'] = Cui::absoluteUrl($canonicalPath);
+                if ($hasFilters) {
+                    $route['layout']['robots'] = 'noindex,follow';
+                }
                 if (($route['view'] ?? '') === 'legacy-parts') {
                     header('X-Robots-Tag: noindex, follow');
                 }

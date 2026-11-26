@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T21:25:21+08:00",
+    "generated_at": "2026-11-26T21:27:22+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1767,9 +1767,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 205712,
-            "sha256": "4ecf1ff55a2ed3eb8f02180846fd74a659529dc8dbdf4d48ea97d9db8de22aed",
-            "mtime": "2026-11-26T21:09:57+08:00"
+            "size": 206564,
+            "sha256": "03cef3207d94fcce90b0c14db0dc65c7ce3c445f6e5c97892cb9343a57dba74b",
+            "mtime": "2026-11-26T21:27:03+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -3817,9 +3817,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 6801,
-            "sha256": "6bea0a65bd827988ac738604a1c41a16ede1627a7ebfdf1631e336ddb3bef50a",
-            "mtime": "2026-11-26T21:25:21+08:00"
+            "size": 6955,
+            "sha256": "8028b79303125da8a9a734989677fa818357c064274ce102b459df2eebe48250",
+            "mtime": "2026-11-26T21:27:21+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4744,7 +4744,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T21:24:12+08:00"
+            "mtime": "2026-11-26T21:25:47+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7937,9 +7937,9 @@
             "mtime": "2026-11-26T12:11:01+08:00"
         },
         "tests/search-p0.php": {
-            "size": 5746,
-            "sha256": "5b7dfbcfdecc130dfe2b37a755ec47875b944198af7d23168f3b841a79f8bbeb",
-            "mtime": "2026-11-26T21:25:14+08:00"
+            "size": 5952,
+            "sha256": "94d08a6532e8035b8914b7df0f267f2a836a59bdad1692208c16421fa3139c1f",
+            "mtime": "2026-11-26T21:27:15+08:00"
         },
         "tests/search-query-parser.php": {
             "size": 2813,

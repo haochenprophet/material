@@ -33,6 +33,8 @@ $enterprise = (string) file_get_contents(PLATFORM_PATH . '/views/pages/enterpris
 p0_check('品类 schema 绝对 URL', str_contains($category, "Cui::absoluteUrl('/category/'"));
 p0_check('企业 schema 绝对 URL', str_contains($enterprise, "Cui::absoluteUrl('/enterprises/'"));
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
+p0_check('品类分页 canonical', str_contains($router, "\$canonicalPath .= '?page=' . \$page"));
+p0_check('品类筛选 noindex', str_contains($router, "\$route['layout']['robots'] = 'noindex,follow'"));
 $sitemapBuilder = (string) file_get_contents(PLATFORM_PATH . '/app/Data/SitemapBuilder.php');
 p0_check('sitemap 不含 /search', !str_contains($sitemapBuilder, "'/search'"));
 p0_check('sitemap 不含私有 /tasks', !str_contains($sitemapBuilder, "'/tasks'"));
