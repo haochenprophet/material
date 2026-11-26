@@ -59,6 +59,8 @@ require_once FRAMEWORK_PATH . '/CuiTheme.php';
 require_once FRAMEWORK_PATH . '/CuiIcon.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
     session_name($config['session']['name']);
     session_set_cookie_params([
         'lifetime' => 0,
