@@ -58,6 +58,7 @@ final class PdoEnterpriseRepository
         if ($existing !== false) { return (int) $existing; }
         $stmt = $this->pdo->prepare('INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,public_summary) VALUES (?,?,?,\'pending\',?,?,?,?)');
         $stmt->execute([$code, $name, $type, $industry, $region, $scale, $summary]);
+        SearchCacheInvalidator::search();
         return (int) $this->pdo->lastInsertId();
     }
 
@@ -66,6 +67,7 @@ final class PdoEnterpriseRepository
         if (!in_array($status, ['pending', 'active', 'paused', 'closed'], true)) { throw new InvalidArgumentException('企业状态非法'); }
         $stmt = $this->pdo->prepare('UPDATE sc_enterprise SET status=? WHERE id=?');
         $stmt->execute([$status, $id]);
+        SearchCacheInvalidator::search();
     }
 
     /** @return array<string,mixed>|null */

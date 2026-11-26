@@ -55,10 +55,12 @@ final class PdoEnterpriseDirectoryRepository
         if ($existing !== null) {
             $stmt = $this->pdo->prepare('UPDATE sc_enterprise SET name=?,enterprise_type=?,status=?,industry=?,region=?,scale=?,employee_count=?,credit_level=?,public_summary=?,logo_path=? WHERE id=?');
             $stmt->execute([$name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo, (int) $existing['id']]);
+            SearchCacheInvalidator::search();
             return (int) $existing['id'];
         }
         $stmt = $this->pdo->prepare('INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,employee_count,credit_level,public_summary,logo_path) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
         $stmt->execute([$code, $name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo]);
+        SearchCacheInvalidator::search();
         return (int) $this->pdo->lastInsertId();
     }
 
@@ -186,6 +188,7 @@ final class PdoEnterpriseDirectoryRepository
         if (!in_array($status, self::STATUSES, true)) { throw new InvalidArgumentException('企业状态非法'); }
         $stmt = $this->pdo->prepare('UPDATE sc_enterprise SET status=? WHERE id=?');
         $stmt->execute([$status, $id]);
+        if ($stmt->rowCount() > 0) { SearchCacheInvalidator::search(); }
         return $stmt->rowCount() > 0;
     }
 
