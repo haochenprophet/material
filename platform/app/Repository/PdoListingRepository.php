@@ -15,6 +15,7 @@ final class PdoListingRepository implements MaterialRepository
     {
         $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days,
                        m.part_number, m.description, b.name AS brand_name,
+                       (SELECT ma.path FROM material_attachment ma WHERE ma.material_id=m.id AND ma.type=\'image\' AND ma.deleted_at IS NULL ORDER BY ma.is_primary DESC, ma.sort ASC, ma.id ASC LIMIT 1) AS image_path,
                        w.name AS warehouse_name, loc.code AS location_code
                 FROM listing l
                 JOIN material m ON m.id = l.material_id
@@ -38,6 +39,7 @@ final class PdoListingRepository implements MaterialRepository
         }
         $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days,
                        m.part_number, m.description, b.name AS brand_name,
+                       (SELECT ma.path FROM material_attachment ma WHERE ma.material_id=m.id AND ma.type=\'image\' AND ma.deleted_at IS NULL ORDER BY ma.is_primary DESC, ma.sort ASC, ma.id ASC LIMIT 1) AS image_path,
                        w.name AS warehouse_name, loc.code AS location_code
                 FROM listing l
                 JOIN material m ON m.id = l.material_id
@@ -65,6 +67,7 @@ final class PdoListingRepository implements MaterialRepository
             'listing_id' => (int) $row['id'],
             'material_id' => (int) ($row['material_id'] ?? 0),
             'brand_name' => trim((string) ($row['brand_name'] ?? '')),
+            'image_path' => trim((string) ($row['image_path'] ?? '')),
             'store_id' => (int) ($row['store_id'] ?? 0),
             'title' => (string) ($row['title'] ?? $row['part_number'] ?? '物料'),
             'spec' => trim((string) ($row['part_number'] ?? '') . ' · ' . $grade . ' 级'),

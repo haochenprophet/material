@@ -30,6 +30,10 @@ if ($dbProduct !== null && Database::configured()) {
     if ($brandName !== '') {
         $productJsonLd['brand'] = ['@type' => 'Brand', 'name' => $brandName];
     }
+    $imagePath = trim((string) ($dbProduct['image_path'] ?? ''));
+    if ($imagePath !== '') {
+        $productJsonLd['image'] = Cui::absoluteUrl($imagePath);
+    }
     if ($price !== null && $price > 0) {
         $condition = strtolower(trim((string) ($dbProduct['item_condition'] ?? $dbProduct['condition'] ?? '')));
         $conditionMap = [
