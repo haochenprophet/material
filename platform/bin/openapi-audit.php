@@ -21,6 +21,8 @@ foreach ([
     'RollbackDrillApi',
     'PurchaseRequirementApi',
     'RfqQuoteApi',
+    'ContractApi',
+    'OrderLifecycleApi',
 ] as $class) {
     if (!class_exists($class) || !method_exists($class, 'routes')) {
         continue;

@@ -728,6 +728,23 @@ $required = [
     'tests/batch18-rfq-quote.php',
     'tests/batch18-price-comparison.php',
     'tests/batch18-degradation-interaction.php',
+    'database/075_contract.sql',
+    'app/Repository/PdoContractRepository.php',
+    'app/Domain/ContractService.php',
+    'app/Data/ContractApi.php',
+    'app/Data/ContractPageData.php',
+    'views/pages/buyer-contracts.php',
+    'docs/CONTRACT.md',
+    'tests/batch19-contract.php',
+    'database/076_order_lifecycle.sql',
+    'app/Repository/PdoOrderLifecycleRepository.php',
+    'app/Domain/TradeOrderLifecycleService.php',
+    'app/Data/OrderLifecycleApi.php',
+    'docs/ORDER-LIFECYCLE.md',
+    'tests/batch19-order.php',
+    'app/Data/BuyerComparisonPageData.php',
+    'views/pages/buyer-comparisons.php',
+    'tests/batch19-price-comparison-page.php',
 ];
 foreach ($required as $rel) {
     // release 分支（无 tests/seed 资产）跳过测试与演示种子文件；ai-test 分支仍完整检查。
@@ -819,6 +836,14 @@ foreach ([
     'PdoPriceComparisonRepository',
     'PriceComparisonService',
     'DegradationRefreshPolicy',
+    'PdoContractRepository',
+    'ContractService',
+    'ContractApi',
+    'ContractPageData',
+    'PdoOrderLifecycleRepository',
+    'TradeOrderLifecycleService',
+    'OrderLifecycleApi',
+    'BuyerComparisonPageData',
 ] as $class) {
     class_exists($class) ? ok('class ' . $class) : bad('class ' . $class);
 }
@@ -853,6 +878,8 @@ $routes = [
     '/admin/rollback-drill',
     '/buyer/requirements',
     '/buyer/rfqs',
+    '/buyer/comparisons',
+    '/buyer/contracts',
 ];
 Auth::logout();
 Auth::attempt('admin@demo', 'demo123') ? ok('admin 登录（路由烟测）') : bad('admin 登录（路由烟测）');
@@ -898,7 +925,7 @@ QueryPlanRules::thresholds()['rows_critical'] === 1_000_000
 
 // API 只读路由（CLI 捕获 JSON）
 echo '[5b/7] API' . PHP_EOL;
-$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback', '/api/v1/ops/release-pipeline/status', '/api/v1/ops/release-pipeline/summary', '/api/v1/ops/release-pipeline/stages', '/api/v1/ops/release-pipeline/gates', '/api/v1/ops/release-pipeline/runs', '/api/v1/ops/rollback-drills', '/api/v1/ops/rollback-drills/summary', '/api/v1/procurement/requirements', '/api/v1/procurement/requirements/summary', '/api/v1/procurement/rfqs', '/api/v1/procurement/rfqs/summary', '/api/v1/procurement/comparisons', '/api/v1/procurement/comparisons/summary'];
+$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback', '/api/v1/ops/release-pipeline/status', '/api/v1/ops/release-pipeline/summary', '/api/v1/ops/release-pipeline/stages', '/api/v1/ops/release-pipeline/gates', '/api/v1/ops/release-pipeline/runs', '/api/v1/ops/rollback-drills', '/api/v1/ops/rollback-drills/summary', '/api/v1/procurement/requirements', '/api/v1/procurement/requirements/summary', '/api/v1/procurement/rfqs', '/api/v1/procurement/rfqs/summary', '/api/v1/procurement/comparisons', '/api/v1/procurement/comparisons/summary', '/api/v1/contracts', '/api/v1/contracts/summary', '/api/v1/trade/orders', '/api/v1/trade/orders/summary'];
 foreach ($apiRoutes as $path) {
     ob_start();
     Api::dispatch('GET', $path);

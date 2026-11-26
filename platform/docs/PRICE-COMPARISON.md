@@ -1,7 +1,8 @@
 # 比价与选择（M05 F03）
 
 同一 RFQ 下多份供应商报价的横向比价、授标建议与快照留痕。对应批次 18 的
-**3 条任务**（仓储 3）。
+**3 条任务**（仓储 3）；批次 19 追加**比价与选择**的仓储/服务/API/页面/交互任务
+（`tests/batch19-price-comparison-page.php`）。
 
 ## 分层
 
@@ -12,6 +13,21 @@
 | 计算 | `app/Data/RfqEngine.php`（既有） | 综合得分、行级最优价、拆单单授选择、未中标原因 |
 | 领域 | `app/Domain/PriceComparisonService.php` | 读 RFQ/报价 → 引擎计算 → 落快照 → 回写报价与 RFQ 状态 |
 | API | `app/Data/RfqQuoteApi.php` | `/{rfq_no}/comparison`、`/{rfq_no}/award`、`/comparisons*` |
+| 页面 | `app/Data/BuyerComparisonPageData.php` + `views/pages/buyer-comparisons.php` | `/buyer/comparisons` 四态、Tab、排名与授标详情 |
+| 交互 | `public/assets/js/app.js` 的 `initBuyerComparisons()` + `app-extra.css` 的 `cmp-*` | Tab 键盘、加载更多、刷新 KPI、r 重算 / a 授标、390px |
+
+### 页面端点（页面内 JSON，鉴权同当前登录会话）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/buyer/comparisons/rows.json` | 快照行（`cursor`/`limit`），表未就绪时 200 空数据 |
+| GET | `/buyer/comparisons/summary.json` | 汇总 + KPI，表未就绪时 200 空数据 |
+| POST | `/buyer/comparisons/recompare` | 按 `rfq_no` + `award_mode` 重新比价（CSRF） |
+| POST | `/buyer/comparisons/award` | 按 `rfq_no` + `award_mode` 授标（CSRF） |
+
+页面打开 `/buyer/comparisons?rfq_no=RFQ-...` 时展示该 RFQ 最近一次快照的排名与授标明细；
+所有 GET 在 `sc_price_comparison` 表不存在（061+ 迁移未执行）时返回 200 空数据而不是 503。
+
 
 ## 表结构
 

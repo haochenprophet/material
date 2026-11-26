@@ -46,6 +46,8 @@ final class CuiRouter
             '/quotes/compare' => ['view' => 'quote-compare', 'layout' => ['title' => '询价比价', 'active' => 'buyer']],
             '/buyer/requirements' => ['view' => 'buyer-purchase-requirements', 'permission' => 'quote.create', 'layout' => ['title' => '采购需求', 'active' => 'buyer']],
             '/buyer/rfqs' => ['view' => 'buyer-rfq-quotes', 'permission' => 'quote.create', 'layout' => ['title' => 'RFQ 与报价', 'active' => 'buyer']],
+            '/buyer/comparisons' => ['view' => 'buyer-comparisons', 'permission' => 'quote.create', 'layout' => ['title' => '比价与选择', 'active' => 'buyer']],
+            '/buyer/contracts' => ['view' => 'buyer-contracts', 'permission' => 'quote.create', 'layout' => ['title' => '合同', 'active' => 'buyer']],
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
@@ -213,6 +215,18 @@ final class CuiRouter
             }
             if ($method === 'POST') {
                 self::procurementAction($path);
+                return;
+            }
+        }
+
+        // ---- M05 比价与选择 / 合同 页面 JSON 与表单动作 ----
+        if (str_starts_with($path, '/buyer/comparisons') || str_starts_with($path, '/buyer/contracts')) {
+            if (str_ends_with($path, '.json') && $method === 'GET') {
+                self::tradeJson($path);
+                return;
+            }
+            if ($method === 'POST') {
+                self::tradeAction($path);
                 return;
             }
         }
@@ -1967,6 +1981,14 @@ final class CuiRouter
                 $data['model'] = self::rfqQuoteModel();
                 $route['layout']['description'] = 'RFQ 与报价：供应商报价经 RfqEngine 校验，横向比价并给出可审计授标建议。';
             }
+            if (($route['view'] ?? '') === 'buyer-comparisons') {
+                $data['model'] = self::comparisonModel();
+                $route['layout']['description'] = '比价与选择：RFQ 报价横向比价快照、有效报价排名与自动/整单/拆单授标结果。';
+            }
+            if (($route['view'] ?? '') === 'buyer-contracts') {
+                $data['model'] = self::contractModel();
+                $route['layout']['description'] = '合同：起草 → 提交签署 → 签署 → 生效 → 完成/终止的状态机，金额与事件全程留痕。';
+            }
             CuiPage::render((string) $route['view'], $data, (array) ($route['layout'] ?? []));
             return;
         }
@@ -2378,6 +2400,325 @@ final class CuiRouter
             throw ProcurementException::invalid('至少需要 1 行报价明细');
         }
         return $out;
+    }
+
+    /**
+     * 比价与选择页面模型（M05 比价与选择）：快照列表 + 最近一次快照详情；异常一律四态之一。
+     *
+     * @return array<string,mixed>
+     */
+    private static function comparisonModel(): array
+    {
+        $query = self::cleanQuery();
+        if (($query['status'] ?? '') === 'all') {
+            unset($query['status']);
+        }
+        $rfqNo = strtoupper(trim((string) ($query['rfq_no'] ?? '')));
+        if (!Database::configured()) {
+            $dashboard = BuyerComparisonPageData::demoDashboard();
+            $detail = null;
+            if ($rfqNo !== '') {
+                foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                    if (is_array($item) && (string) ($item['rfq_no'] ?? '') === $rfqNo) {
+                        $detail = ['rfq_no' => $rfqNo, 'snapshot' => $item];
+                        break;
+                    }
+                }
+            }
+            return BuyerComparisonPageData::build($dashboard, $query, ['source' => 'demo', 'detail' => $detail]);
+        }
+        try {
+            $pdo = Database::pdo();
+            $service = new PriceComparisonService(new PdoRfqQuoteRepository($pdo), new PdoPriceComparisonRepository($pdo));
+            $limit = max(1, min(100, (int) ($query['limit'] ?? BuyerComparisonPageData::PAGE_SIZE)));
+            $cursor = trim((string) ($query['cursor'] ?? ''));
+            $dashboard = $service->list($query, $cursor === '' ? null : $cursor, $limit);
+            $detail = null;
+            if ($rfqNo !== '') {
+                $latest = $service->latest($rfqNo);
+                if (($latest['found'] ?? false) === true) {
+                    $detail = ['rfq_no' => (string) ($latest['rfq_no'] ?? $rfqNo), 'snapshot' => $latest['snapshot']];
+                }
+            }
+            return BuyerComparisonPageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+            ]);
+        } catch (ProcurementException $e) {
+            return BuyerComparisonPageData::build(BuyerComparisonPageData::emptyDashboard(), $query, [
+                'state' => BuyerComparisonPageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return BuyerComparisonPageData::build(BuyerComparisonPageData::emptyDashboard(), $query, [
+                'state' => BuyerComparisonPageData::STATE_ERROR,
+                'error' => '比价服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * 合同页面模型（M05 合同）：列表 + 详情 + 事件；异常一律四态之一，不外泄异常文本。
+     *
+     * @return array<string,mixed>
+     */
+    private static function contractModel(): array
+    {
+        $query = self::cleanQuery();
+        if (($query['status'] ?? '') === 'all') {
+            unset($query['status']);
+        }
+        $contractNo = strtoupper(trim((string) ($query['contract_no'] ?? '')));
+        if (!Database::configured()) {
+            $dashboard = ContractPageData::demoDashboard();
+            $detail = null;
+            if ($contractNo !== '') {
+                foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                    if (is_array($item) && (string) ($item['contract_no'] ?? '') === $contractNo) {
+                        $service = new ContractService();
+                        $detail = [
+                            'contract' => $item,
+                            'events' => [],
+                            'event_count' => 0,
+                            'available_actions' => ContractService::availableActions($item),
+                            'source' => 'demo',
+                        ];
+                        $detail['contract'] = $service->decorate($item);
+                        break;
+                    }
+                }
+            }
+            return ContractPageData::build($dashboard, $query, ['source' => 'demo', 'detail' => $detail]);
+        }
+        try {
+            $service = new ContractService(new PdoContractRepository(Database::pdo()));
+            $limit = max(1, min(100, (int) ($query['limit'] ?? ContractPageData::PAGE_SIZE)));
+            $cursor = trim((string) ($query['cursor'] ?? ''));
+            $dashboard = $service->dashboard($query, $cursor === '' ? null : $cursor, $limit);
+            $detail = null;
+            if ($contractNo !== '') {
+                $result = $service->safeDetail($contractNo);
+                if ($result['ok']) {
+                    $detail = (array) $result['data'];
+                }
+            }
+            return ContractPageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+            ]);
+        } catch (ProcurementException $e) {
+            return ContractPageData::build(ContractPageData::emptyDashboard(), $query, [
+                'state' => ContractPageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return ContractPageData::build(ContractPageData::emptyDashboard(), $query, [
+                'state' => ContractPageData::STATE_ERROR,
+                'error' => '合同服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * 比价 / 合同页面 JSON 端点：GET /buyer/{comparisons,contracts}/(rows|summary).json。
+     * 表未就绪或仓储异常时返回 200 空数据（页面降级而不是 503）。
+     */
+    private static function tradeJson(string $path): void
+    {
+        if (!Auth::can('quote.create')) {
+            Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            return;
+        }
+        $isContracts = str_starts_with($path, '/buyer/contracts');
+        $isSummary = str_ends_with($path, 'summary.json');
+        if (!Database::configured()) {
+            if ($isContracts) {
+                $service = new ContractService();
+                $data = $isSummary ? $service->summary() : ContractPageData::demoDashboard();
+            } else {
+                $service = new PriceComparisonService();
+                $data = $isSummary ? $service->summary() : BuyerComparisonPageData::demoDashboard();
+            }
+            Cui::json(['ok' => true, 'data' => $data + ['source' => 'demo']]);
+            return;
+        }
+        try {
+            $pdo = Database::pdo();
+            if ($isContracts) {
+                $service = new ContractService(new PdoContractRepository($pdo));
+                $result = $isSummary ? $service->safeSummary() : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+            } else {
+                $service = new PriceComparisonService(new PdoRfqQuoteRepository($pdo), new PdoPriceComparisonRepository($pdo));
+                $result = $isSummary ? $service->safeSummary() : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+            }
+            if (!$result['ok']) {
+                $empty = $isContracts ? self::contractEmptyData() : self::comparisonEmptyData();
+                Cui::json(['ok' => true, 'data' => $empty + ['notice' => '数据表尚未就绪，返回空数据']]);
+                return;
+            }
+            Cui::json(['ok' => true, 'data' => $result['data']]);
+        } catch (Throwable) {
+            $empty = $isContracts ? self::contractEmptyData() : self::comparisonEmptyData();
+            Cui::json(['ok' => true, 'data' => $empty + ['notice' => '数据表尚未就绪，返回空数据']]);
+        }
+    }
+
+    /**
+     * 比价 / 合同表单动作（POST + CSRF）：全部 POST/Redirect/GET，失败写错误提示（不泄漏 SQL）。
+     */
+    private static function tradeAction(string $path): void
+    {
+        $accept = str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
+        $isContracts = str_starts_with($path, '/buyer/contracts');
+        $back = $isContracts ? '/buyer/contracts' : '/buyer/comparisons';
+        $flashPrefix = $isContracts ? 'contract' : 'comparison';
+        if (!Auth::can('quote.create')) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            } else {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode($path)));
+            }
+            return;
+        }
+        $token = $_POST['_csrf'] ?? '';
+        if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'csrf_failed', 'message' => 'CSRF 校验失败']], 403);
+            } else {
+                Cui::flash($flashPrefix . '_error', '表单已过期，请刷新后重试');
+                header('Location: ' . Cui::url($back));
+            }
+            return;
+        }
+        $actor = (string) (Auth::user()['name'] ?? 'system');
+        $buyerId = (int) (Auth::id() ?? 0);
+        $message = '';
+        $error = null;
+        $redirect = $back;
+        try {
+            if (!Database::configured()) {
+                throw ProcurementException::unavailable('数据库未配置，动作不可用');
+            }
+            $pdo = Database::pdo();
+            if ($isContracts) {
+                $service = new ContractService(new PdoContractRepository($pdo));
+                if ($path === '/buyer/contracts/create') {
+                    $result = $service->create([
+                        'buyer_id' => $buyerId,
+                        'title' => (string) ($_POST['title'] ?? ''),
+                        'seller_name' => (string) ($_POST['seller_name'] ?? ''),
+                        'seller_code' => (string) ($_POST['seller_code'] ?? ''),
+                        'category' => (string) ($_POST['category'] ?? ''),
+                        'amount' => (string) ($_POST['amount'] ?? '0'),
+                        'currency' => (string) ($_POST['currency'] ?? 'CNY'),
+                        'sign_mode' => (string) ($_POST['sign_mode'] ?? 'online'),
+                        'source_no' => (string) ($_POST['source_no'] ?? ''),
+                        'start_date' => (string) ($_POST['start_date'] ?? ''),
+                        'end_date' => (string) ($_POST['end_date'] ?? ''),
+                        'owner' => (string) ($_POST['owner'] ?? $actor),
+                        'note' => (string) ($_POST['note'] ?? ''),
+                        'actor' => $actor,
+                    ]);
+                    $message = $result['created'] ? '合同已创建：' . $result['contract']['contract_no'] : '合同已存在（幂等）：' . $result['contract']['contract_no'];
+                    $redirect = '/buyer/contracts?contract_no=' . rawurlencode((string) $result['contract']['contract_no']);
+                } elseif ($path === '/buyer/contracts/action') {
+                    $contractNo = strtoupper(trim((string) ($_POST['contract_no'] ?? '')));
+                    $result = $service->transition($contractNo, (string) ($_POST['action'] ?? ''), $actor);
+                    $message = '合同 ' . $contractNo . '：' . $result['from_status'] . ' → ' . $result['to_status'];
+                    $redirect = '/buyer/contracts?contract_no=' . rawurlencode($contractNo);
+                } else {
+                    throw ProcurementException::notFound('未知合同动作');
+                }
+            } else {
+                $service = new PriceComparisonService(new PdoRfqQuoteRepository($pdo), new PdoPriceComparisonRepository($pdo));
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $awardMode = (string) ($_POST['award_mode'] ?? 'auto');
+                if ($path === '/buyer/comparisons/recompare') {
+                    $result = $service->compare($rfqNo, ['award_mode' => $awardMode]);
+                    $message = '比价完成：有效报价 ' . (int) $result['summary']['eligible_count'] . ' 份，综合最优 ' . (string) $result['summary']['best_overall'];
+                    $redirect = '/buyer/comparisons?rfq_no=' . rawurlencode($rfqNo);
+                } elseif ($path === '/buyer/comparisons/award') {
+                    $result = $service->award($rfqNo, ['award_mode' => $awardMode, 'actor' => $actor]);
+                    $message = $result['awarded']
+                        ? '授标完成（' . $result['mode'] . '）：合计 ¥' . number_format((float) ($result['totals']['total'] ?? 0), 2)
+                        : '未授标：' . (string) ($result['award']['notice'] ?? '无有效报价');
+                    $redirect = '/buyer/comparisons?rfq_no=' . rawurlencode($rfqNo);
+                } else {
+                    throw ProcurementException::notFound('未知比价动作');
+                }
+            }
+        } catch (ProcurementException $e) {
+            $error = $e->getMessage();
+        } catch (Throwable) {
+            $error = '动作执行失败，请稍后重试';
+        }
+        if ($accept) {
+            if ($error !== null) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'trade_action_failed', 'message' => $error]], 422);
+            } else {
+                Cui::json(['ok' => true, 'data' => ['message' => $message, 'redirect' => Cui::url($redirect)]]);
+            }
+            return;
+        }
+        if ($error !== null) {
+            Cui::flash($flashPrefix . '_error', $error);
+        } else {
+            Cui::flash($flashPrefix . '_notice', $message);
+        }
+        header('Location: ' . Cui::url($redirect));
+    }
+
+    /** @return array<string,mixed> */
+    private static function comparisonEmptyData(): array
+    {
+        $summary = BuyerComparisonPageData::defaultSummary();
+        return [
+            'items' => [],
+            'count' => 0,
+            'next_cursor' => null,
+            'has_more' => false,
+            'limit' => BuyerComparisonPageData::PAGE_SIZE,
+            'cursor_applied' => false,
+            'summary' => $summary,
+            'kpis' => PriceComparisonService::kpis($summary),
+            'source' => 'empty',
+            'generated_at' => date('c'),
+        ];
+    }
+
+    /** @return array<string,mixed> */
+    private static function contractEmptyData(): array
+    {
+        $summary = ContractPageData::defaultSummary();
+        return [
+            'items' => [],
+            'count' => 0,
+            'next_cursor' => null,
+            'has_more' => false,
+            'limit' => ContractPageData::PAGE_SIZE,
+            'cursor_applied' => false,
+            'summary' => $summary,
+            'kpis' => ContractService::kpis($summary),
+            'source' => 'empty',
+            'generated_at' => date('c'),
+        ];
+    }
+
+    /**
+     * 过滤查询参数（只保留标量且非空）。
+     *
+     * @return array<string,string>
+     */
+    private static function cleanQuery(): array
+    {
+        return array_filter(array_map(
+            static fn (mixed $v): string => is_scalar($v) ? trim((string) $v) : '',
+            $_GET
+        ), static fn (string $v): bool => $v !== '');
     }
 
     /** @param array<string,mixed> $query */

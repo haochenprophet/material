@@ -265,6 +265,58 @@ final class Api
                 }
                 return;
             }
+            // ---- M05 合同 / 订单生命周期 ----
+            if (str_starts_with($path, '/api/v1/contracts') || str_starts_with($path, '/api/v1/trade/orders')) {
+                $isContract = str_starts_with($path, '/api/v1/contracts');
+                $empty = static function () use ($isContract): array {
+                    if ($isContract) {
+                        $summary = [
+                            'total' => 0,
+                            'by_status' => array_fill_keys(ContractService::STATUSES, 0),
+                            'by_sign_mode' => ['online' => 0, 'seal' => 0],
+                            'amount_total' => 0.0,
+                            'active_amount' => 0.0,
+                        ];
+                        return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => $summary, 'kpis' => ContractService::kpis($summary), 'source' => 'demo', 'notice' => '合同表尚未就绪，返回空数据'];
+                    }
+                    $summary = [
+                        'total' => 0,
+                        'by_status' => array_fill_keys(TradeOrderLifecycleService::STATUSES, 0),
+                        'amount_total' => 0.0,
+                        'paid_amount' => 0.0,
+                        'open_amount' => 0.0,
+                    ];
+                    return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => $summary, 'kpis' => TradeOrderLifecycleService::kpis($summary), 'source' => 'demo', 'notice' => '订单表尚未就绪，返回空数据'];
+                };
+                try {
+                    $pdo = Database::configured() ? Database::pdo() : null;
+                    if ($isContract) {
+                        $api = new ContractApi(new ContractService($pdo instanceof PDO ? new PdoContractRepository($pdo) : null));
+                    } else {
+                        $api = new OrderLifecycleApi(new TradeOrderLifecycleService($pdo instanceof PDO ? new PdoOrderLifecycleRepository($pdo) : null));
+                    }
+                    $body = $method === 'POST' ? self::body() : [];
+                    [$status, $payload] = $api->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        self::ok($empty());
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'TRADE_ERROR'),
+                            (string) ($payload['error']['message'] ?? '合同/订单服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok($empty());
+                        return;
+                    }
+                    self::fail('TRADE_ERROR', '合同/订单服务异常', 503);
+                }
+                return;
+            }
             if ($method === 'GET' && $path === '/api/v1/search/suggest') {
                 $rawPrefix = trim((string) ($_GET['q'] ?? ''));
                 if (mb_strlen($rawPrefix) > SearchSuggestionPageData::MAX_PREFIX_LENGTH) {
@@ -491,7 +543,7 @@ final class Api
                 $items = $body['lines'] ?? null;
                 if (!is_array($items) || $items === []) { self::fail('VALIDATION_ERROR', 'lines 必须是非空数组', 422); return; }
                 try {
-                    $result = (new OrderLifecycleService(Database::pdo()))->placeOrder(
+                    $result = (new TradeOrderLifecycleService(Database::pdo()))->placeOrder(
                         (int) ($body['buyer_org_id'] ?? 0),
                         isset($body['buyer_user_id']) ? (int) $body['buyer_user_id'] : null,
                         (int) ($body['seller_org_id'] ?? 0),
