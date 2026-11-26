@@ -88,7 +88,7 @@ GET/POST /comments?entity_type=&entity_id=         评论社区
 非法类型、非法 ID、不存在对象、未登录、空评论、超长评论拒绝
 真实物料收藏
 软状态（无物理删除）
-20 PASS / 0 FAIL
+31 PASS / 0 FAIL
 ```
 
 页面烟测：

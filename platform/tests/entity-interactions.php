@@ -66,4 +66,8 @@ $off=$s->set('ui','ui-card-1',7,'favorite',false);
 ei_check('目标状态取消',$off['active']===false&&$off['counts']['favorite']===0);
 $off2=$s->set('ui','ui-card-1',7,'favorite',false);
 ei_check('取消幂等',$off2['counts']['favorite']===0);
+foreach (['store'=>'1','buyer'=>'7','seller'=>'3','enterprise'=>'6','material'=>'5','bom'=>'9','ui'=>'ui-other'] as $t => $i) {
+    $st = $s->state($t, $i, 7);
+    ei_check('实体解析 ' . $t, $st['entity_type'] === $t && $st['entity_id'] === $i);
+}
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
