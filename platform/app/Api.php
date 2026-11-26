@@ -888,6 +888,8 @@ final class Api
                 return;
             }
             self::fail('NOT_FOUND', '接口不存在', 404);
+        } catch (ApiException $e) {
+            self::fail($e->status === 413 ? 'PAYLOAD_TOO_LARGE' : 'VALIDATION_ERROR', $e->getMessage(), $e->status);
         } catch (Throwable $e) {
             self::fail('INTERNAL', APP_DEBUG ? $e->getMessage() : '服务异常', 500);
         }
@@ -899,13 +901,21 @@ final class Api
         if (self::$testBody !== null) {
             return self::$testBody;
         }
-        $raw = (string) file_get_contents('php://input');
+        $max = 1_048_576;
+        $declared = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
+        if ($declared > $max) {
+            throw new ApiException(413, '请求体超过 1MB');
+        }
+        $raw = (string) file_get_contents('php://input', false, null, 0, $max + 1);
+        if (strlen($raw) > $max) {
+            throw new ApiException(413, '请求体超过 1MB');
+        }
         if ($raw === '') {
             return $_POST;
         }
         $data = json_decode($raw, true);
         if (!is_array($data)) {
-            throw new InvalidArgumentException('请求体必须是 JSON 对象');
+            throw new ApiException(422, '请求体必须是 JSON 对象');
         }
         return $data;
     }
