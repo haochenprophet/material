@@ -26,6 +26,7 @@ $_SERVER['HTTP_HOST'] = 'example.test';
 p0_check('canonical 绝对 URL', Cui::absoluteUrl('/search') === 'http://example.test/search');
 $_SERVER['HTTP_HOST'] = 'evil.test"><script>';
 p0_check('Host 头注入拒绝', Cui::absoluteUrl('/search') === '/search');
+p0_check('站内跳转反斜杠拒绝', Cui::safeInternalPath('/\\evil.test') === '/' && Cui::safeInternalPath('//evil.test') === '/' && Cui::safeInternalPath('/search?q=1') === '/search?q=1');
 $_SERVER['HTTP_HOST'] = 'example.test';
 if ($oldHost === null) { unset($_SERVER['HTTP_HOST']); } else { $_SERVER['HTTP_HOST'] = $oldHost; }
 p0_check('商品 JSON-LD 使用绝对 URL', str_contains($detail, "Cui::absoluteUrl('/p/p'"));

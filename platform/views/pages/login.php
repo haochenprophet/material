@@ -4,7 +4,7 @@ $flash = Cui::flash('login');
 $error = Cui::flash('login_error');
 $user = Auth::user();
 $authSource = Auth::source();
-$next = (string) ($_GET['next'] ?? '/');
+$next = Cui::safeInternalPath((string) ($_GET['next'] ?? '/'));
 if (!str_starts_with($next, '/') || str_starts_with($next, '//')) {
     $next = '/';
 }

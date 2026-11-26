@@ -157,7 +157,7 @@ final class CuiRouter
                 if ($accept) { Cui::json(['ok' => false, 'error' => 'CSRF 校验失败'], 403); } else { http_response_code(403); }
                 return;
             }
-            $return = (string) ($_POST['return'] ?? '/');
+            $return = Cui::safeInternalPath((string) ($_POST['return'] ?? '/'));
             if (!str_starts_with($return, '/') || str_starts_with($return, '//')) { $return = '/'; }
             if (!Auth::check()) {
                 if ($accept) { Cui::json(['ok' => false, 'error' => '请先登录', 'login' => Cui::url('/login?next=' . rawurlencode($return))], 401); }
@@ -1909,7 +1909,7 @@ final class CuiRouter
             }
             if (Auth::attempt($account, $password)) {
                 $throttle->clear($account);
-                $next = (string) ($_POST['next'] ?? '/');
+                $next = Cui::safeInternalPath((string) ($_POST['next'] ?? '/'));
                 if (!str_starts_with($next, '/') || str_starts_with($next, '//')) {
                     $next = '/';
                 }

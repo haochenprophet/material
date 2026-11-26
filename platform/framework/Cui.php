@@ -43,6 +43,18 @@ final class Cui
         return ($https ? 'https://' : 'http://') . $host . $url;
     }
 
+    /** 仅允许站内绝对路径，拒绝协议相对、反斜杠、控制字符与 CRLF。 */
+    public static function safeInternalPath(string $path, string $fallback = '/'): string
+    {
+        if ($path === '' || $path[0] !== '/' || str_starts_with($path, '//') || str_contains($path, '\\')) {
+            return $fallback;
+        }
+        if (preg_match('/[\x00-\x1F\x7F]/', $path) === 1) {
+            return $fallback;
+        }
+        return $path;
+    }
+
     public static function asset(string $path): string
     {
         return self::url('/assets/' . ltrim($path, '/')) . '?v=' . rawurlencode(APP_VERSION);
