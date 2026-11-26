@@ -91,7 +91,7 @@ final class PdoSearchRepository
         }
 
         $facets = $this->buildFacets($candidates);
-        $ranked = $this->rank($candidates, $parsed, $limit * 2);
+        $ranked = $this->rank($candidates, $parsed, count($candidates));
         $relaxed = false;
         $hasHardFilters = (string) ($options['category'] ?? '') !== ''
             || !empty($options['stock'])
@@ -108,7 +108,7 @@ final class PdoSearchRepository
             if ($relaxedCandidates !== []) {
                 $candidates = $relaxedCandidates;
                 $facets = $this->buildFacets($candidates);
-                $ranked = $this->rank($candidates, $parsed, $limit * 2);
+                $ranked = $this->rank($candidates, $parsed, count($candidates));
                 $relaxed = $ranked !== [];
             }
         }

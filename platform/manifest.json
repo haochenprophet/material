@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T22:32:59+08:00",
+    "generated_at": "2026-11-26T22:35:51+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1712,9 +1712,9 @@
             "mtime": "2026-11-26T16:59:41+08:00"
         },
         "app/Repository/PdoSearchRepository.php": {
-            "size": 29437,
-            "sha256": "f93779e34e74292b833a3cf681edf6d7f19fcf9115e79237c5d616e61965cc7a",
-            "mtime": "2026-11-26T21:41:08+08:00"
+            "size": 29453,
+            "sha256": "d3a2b50561575e2e43f8db1ee9708dc22ffe83e3db33470b435d4f610d1ab3b6",
+            "mtime": "2026-11-26T22:35:34+08:00"
         },
         "app/Repository/PdoSellerListingRepository.php": {
             "size": 2569,
@@ -3837,9 +3837,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 10917,
-            "sha256": "6a3d86cb6749215a3f503ca235aabe387827f3b6fba867e588fd34fda0c98cfb",
-            "mtime": "2026-11-26T22:32:58+08:00"
+            "size": 11068,
+            "sha256": "6b217d35c2374c139a63d91a9a6c63138dc257acc2b99b74d8b91a5a0cd0160d",
+            "mtime": "2026-11-26T22:35:51+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4764,7 +4764,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T22:30:47+08:00"
+            "mtime": "2026-11-26T22:33:25+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7997,9 +7997,9 @@
             "mtime": "2026-11-26T12:11:01+08:00"
         },
         "tests/search-repository.php": {
-            "size": 7605,
-            "sha256": "393b827265c29ae410a74eb1cfe34ad7e8f5d298226120e326cb30355c4f380f",
-            "mtime": "2026-11-26T21:18:44+08:00"
+            "size": 7742,
+            "sha256": "418dcba9f1698b1178886b896bc6521972dbc259d457555263914e1d84315cee",
+            "mtime": "2026-11-26T22:35:45+08:00"
         },
         "tests/search-result-cache.php": {
             "size": 1607,

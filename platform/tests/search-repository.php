@@ -78,6 +78,8 @@ sr_check('非法游标回退首页', $badCursor['items'][0]['id'] === $page1['it
 $changedFilter = $repo->search('连接器', ['limit' => 1, 'cursor' => (string) $page1['next_cursor'], 'type' => 'doc']);
 $pageDoc = $repo->search('连接器', ['limit' => 1, 'type' => 'doc']);
 sr_check('筛选变化使游标失效', $changedFilter['items'] !== [] && $changedFilter['items'][0]['id'] === $pageDoc['items'][0]['id']);
+$broad = $repo->search('', ['limit' => 1]);
+sr_check('总数覆盖全部候选', $broad['total'] > 2 && $broad['next_cursor'] !== null);
 
 $empty = $repo->search('');
 sr_check('空查询返回推荐', $empty['total'] >= 1 && $empty['query']['raw'] === '');
