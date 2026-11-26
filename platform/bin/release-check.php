@@ -111,6 +111,7 @@ $checks = [
     'wave13_ops' => PLATFORM_PATH . '/tests/wave13-ops.php',
     'wave14_ops' => PLATFORM_PATH . '/tests/wave14-ops.php',
     'scale_features' => PLATFORM_PATH . '/tests/run-feature-tests.php',
+    'batch_products' => PLATFORM_PATH . '/tests/batch-products.php',
     'finance_summary' => PLATFORM_PATH . '/tests/finance-summary.php',
     'outbox' => PLATFORM_PATH . '/tests/outbox.php',
     'idempotent_consumer' => PLATFORM_PATH . '/tests/idempotent-consumer.php',

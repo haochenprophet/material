@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.37.0 — 2026-11-26
+
+### Scale Batch #5 DDL Review
+- 100 份 additive DDL 评审稿，全部 NOT EXECUTED。
+- batch-products 9 PASS；DONE 5,104/10,000（51.04%）。
+- 批量完成物为文档/设计/测试/DDL 评审，不冒充业务代码。
+
 ## 3.36.0 — 2026-11-26
 
 ### Scale Batch Docs/Design/Tests

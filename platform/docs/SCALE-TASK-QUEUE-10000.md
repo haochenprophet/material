@@ -100,15 +100,15 @@
 | SCALE-00009 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00010 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片键与路由 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00011 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00012 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00013 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00014 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00015 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00016 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00017 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00018 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00019 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00020 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分片键与路由 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00012 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00013 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00014 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00015 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00016 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00017 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00018 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00019 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00020 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分片键与路由 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00021 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A03 仓储 | P0 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00022 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A03 仓储 | P0 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00023 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -200,15 +200,15 @@
 | SCALE-00109 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00110 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片元数据与注册 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00111 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00112 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00113 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00114 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00115 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00116 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00117 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00118 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00119 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00120 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分片元数据与注册 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00112 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00113 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00114 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00115 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00116 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00117 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00118 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00119 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00120 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分片元数据与注册 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00121 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分片元数据与注册 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00122 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分片元数据与注册 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00123 | 1 | S1 | M01 数据架构与分片 | F02 分片元数据与注册 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分片元数据与注册 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -300,15 +300,15 @@
 | SCALE-00209 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00210 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 跨库引用协议 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00211 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00212 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00213 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00214 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00215 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00216 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00217 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00218 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00219 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00220 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 跨库引用协议 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00212 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00213 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00214 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00215 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00216 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00217 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00218 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00219 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00220 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 跨库引用协议 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00221 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 跨库引用协议 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00222 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 跨库引用协议 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00223 | 1 | S1 | M01 数据架构与分片 | F03 跨库引用协议 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 跨库引用协议 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -399,16 +399,16 @@
 | SCALE-00308 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00309 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00310 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 全局ID与主键策略 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00311 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00312 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00313 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00314 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00315 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00316 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00317 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00318 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00319 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00320 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00311 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00312 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00313 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00314 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00315 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00316 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00317 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00318 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00319 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00320 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 全局ID与主键策略 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00321 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00322 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00323 | 2 | S1 | M01 数据架构与分片 | F04 全局ID与主键策略 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 全局ID与主键策略 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -499,16 +499,16 @@
 | SCALE-00408 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00409 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00410 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 容量模型与阈值 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00411 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00412 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00413 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00414 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00415 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00416 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00417 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00418 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00419 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00420 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 容量模型与阈值 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00411 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00412 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00413 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00414 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00415 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00416 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00417 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00418 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00419 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00420 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 容量模型与阈值 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00421 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 容量模型与阈值 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00422 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 容量模型与阈值 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00423 | 2 | S1 | M01 数据架构与分片 | F05 容量模型与阈值 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 容量模型与阈值 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -600,15 +600,15 @@
 | SCALE-00509 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00510 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分区与冷热分层 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00511 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00512 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00513 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00514 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00515 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00516 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00517 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00518 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00519 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00520 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分区与冷热分层 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00512 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00513 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00514 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00515 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00516 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00517 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00518 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00519 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00520 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分区与冷热分层 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00521 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分区与冷热分层 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00522 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分区与冷热分层 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00523 | 3 | S1 | M01 数据架构与分片 | F06 分区与冷热分层 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分区与冷热分层 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -699,16 +699,16 @@
 | SCALE-00608 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00609 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00610 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 读写分离与副本 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00611 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00612 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00613 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00614 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00615 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00616 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00617 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00618 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00619 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00620 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 读写分离与副本 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00611 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00612 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00613 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00614 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00615 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00616 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00617 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00618 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00619 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00620 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 读写分离与副本 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00621 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 读写分离与副本 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00622 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 读写分离与副本 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00623 | 3 | S1 | M01 数据架构与分片 | F07 读写分离与副本 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 读写分离与副本 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -799,16 +799,16 @@
 | SCALE-00708 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00709 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00710 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 一致性与事件 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00711 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00712 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00713 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00714 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00715 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00716 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00717 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00718 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00719 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00720 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 一致性与事件 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00711 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00712 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00713 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00714 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00715 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00716 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00717 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00718 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00719 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00720 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 一致性与事件 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00721 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 一致性与事件 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00722 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 一致性与事件 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00723 | 3 | S1 | M01 数据架构与分片 | F08 一致性与事件 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 一致性与事件 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -899,16 +899,16 @@
 | SCALE-00808 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00809 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00810 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 数据迁移与回滚 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00811 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00812 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00813 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00814 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00815 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00816 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00817 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00818 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00819 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00820 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00811 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00812 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00813 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00814 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00815 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00816 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00817 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00818 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00819 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00820 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 数据迁移与回滚 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00821 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00822 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00823 | 4 | S1 | M01 数据架构与分片 | F09 数据迁移与回滚 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 数据迁移与回滚 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -999,16 +999,16 @@
 | SCALE-00908 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次8/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00909 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次9/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-00910 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A01 设计 | P2 | 设计 | DONE | 数据架构与分片 · 分片观测与巡检 · 设计 · 批次10/10 | database/ app/Data/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-00911 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00912 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00913 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P0 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00914 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00915 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00916 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00917 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P1 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00918 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00919 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-00920 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P2 | 数据 | PENDING | 数据架构与分片 · 分片观测与巡检 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00911 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次1/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00912 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次2/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00913 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P0 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次3/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00914 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次4/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00915 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次5/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00916 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次6/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00917 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P1 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次7/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00918 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次8/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00919 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次9/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-00920 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A02 DDL | P2 | 数据 | DONE | 数据架构与分片 · 分片观测与巡检 · DDL · 批次10/10 | database/ app/Data/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-00921 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分片观测与巡检 · 仓储 · 批次1/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00922 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分片观测与巡检 · 仓储 · 批次2/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-00923 | 4 | S1 | M01 数据架构与分片 | F10 分片观测与巡检 | A03 仓储 | P0 | 后端 | PENDING | 数据架构与分片 · 分片观测与巡检 · 仓储 · 批次3/10 | database/ app/Data/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1099,16 +1099,16 @@
 | SCALE-01008 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01009 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01010 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体主数据 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01011 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01012 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01013 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01014 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01015 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01016 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01017 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01018 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01019 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01020 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 主体主数据 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01011 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01012 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01013 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01014 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01015 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01016 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01017 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01018 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01019 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01020 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 主体主数据 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01021 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A03 仓储 | P0 | 后端 | DONE | 主体与角色 · 主体主数据 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01022 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 主体主数据 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01023 | 5 | S1 | M02 主体与角色 | F01 主体主数据 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 主体主数据 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1200,15 +1200,15 @@
 | SCALE-01109 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01110 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 买家角色 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01111 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01112 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01113 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01114 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01115 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01116 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01117 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01118 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01119 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01120 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 买家角色 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01112 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01113 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01114 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01115 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01116 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01117 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01118 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01119 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01120 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 买家角色 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01121 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A03 仓储 | P0 | 后端 | DONE | 主体与角色 · 买家角色 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01122 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 买家角色 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01123 | 5 | S1 | M02 主体与角色 | F02 买家角色 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 买家角色 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1300,15 +1300,15 @@
 | SCALE-01209 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01210 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 卖家角色 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01211 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01212 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01213 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01214 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01215 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01216 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01217 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01218 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01219 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01220 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 卖家角色 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01212 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01213 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01214 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01215 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01216 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01217 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01218 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01219 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01220 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 卖家角色 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01221 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A03 仓储 | P0 | 后端 | DONE | 主体与角色 · 卖家角色 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01222 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 卖家角色 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01223 | 5 | S1 | M02 主体与角色 | F03 卖家角色 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 卖家角色 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1400,15 +1400,15 @@
 | SCALE-01309 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01310 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 商家角色 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01311 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01312 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01313 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01314 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01315 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01316 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01317 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01318 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01319 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01320 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 商家角色 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01312 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01313 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01314 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01315 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01316 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01317 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01318 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01319 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01320 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 商家角色 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01321 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 商家角色 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01322 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 商家角色 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01323 | 6 | S1 | M02 主体与角色 | F04 商家角色 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 商家角色 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1500,15 +1500,15 @@
 | SCALE-01409 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01410 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 企业主体与资质 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01411 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01412 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01413 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01414 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01415 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01416 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01417 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01418 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01419 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01420 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 企业主体与资质 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01412 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01413 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01414 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01415 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01416 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01417 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01418 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01419 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01420 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 企业主体与资质 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01421 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 企业主体与资质 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01422 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 企业主体与资质 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01423 | 6 | S1 | M02 主体与角色 | F05 企业主体与资质 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 企业主体与资质 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1599,16 +1599,16 @@
 | SCALE-01508 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01509 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01510 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 角色切换与合并 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01511 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01512 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01513 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01514 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01515 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01516 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01517 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01518 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01519 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01520 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 角色切换与合并 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01511 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01512 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01513 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01514 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01515 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01516 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01517 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01518 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01519 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01520 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 角色切换与合并 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01521 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 角色切换与合并 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01522 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 角色切换与合并 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01523 | 7 | S1 | M02 主体与角色 | F06 角色切换与合并 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 角色切换与合并 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1701,14 +1701,14 @@
 | SCALE-01610 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 成员与权限 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01611 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01612 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01613 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 成员与权限 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01614 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 成员与权限 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01615 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 成员与权限 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01616 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 成员与权限 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01617 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 成员与权限 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01618 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 成员与权限 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01619 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 成员与权限 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01620 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 成员与权限 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01613 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01614 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01615 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01616 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01617 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01618 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01619 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01620 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 成员与权限 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01621 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A03 仓储 | P0 | 后端 | DONE | 主体与角色 · 成员与权限 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01622 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 成员与权限 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01623 | 7 | S1 | M02 主体与角色 | F07 成员与权限 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 成员与权限 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1800,15 +1800,15 @@
 | SCALE-01709 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01710 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · KYC与实名 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01711 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01712 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01713 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01714 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01715 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01716 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01717 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01718 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01719 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01720 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · KYC与实名 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01712 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01713 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01714 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01715 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01716 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01717 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01718 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01719 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01720 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · KYC与实名 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01721 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · KYC与实名 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01722 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · KYC与实名 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01723 | 7 | S1 | M02 主体与角色 | F08 KYC与实名 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · KYC与实名 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1899,16 +1899,16 @@
 | SCALE-01808 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01809 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01810 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 生命周期与冻结 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01811 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01812 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01813 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01814 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01815 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01816 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01817 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01818 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01819 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01820 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 生命周期与冻结 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01811 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01812 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01813 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01814 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01815 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01816 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01817 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01818 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01819 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01820 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 生命周期与冻结 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01821 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 生命周期与冻结 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01822 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 生命周期与冻结 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01823 | 8 | S1 | M02 主体与角色 | F09 生命周期与冻结 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 生命周期与冻结 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -1999,16 +1999,16 @@
 | SCALE-01908 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次8/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01909 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次9/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-01910 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A01 设计 | P2 | 设计 | DONE | 主体与角色 · 主体风险与黑名单 · 设计 · 批次10/10 | database/ app/Domain/ app/Repository/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-01911 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01912 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01913 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P0 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01914 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01915 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01916 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01917 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P1 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01918 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01919 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-01920 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P2 | 数据 | PENDING | 主体与角色 · 主体风险与黑名单 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01911 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次1/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01912 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次2/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01913 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P0 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次3/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01914 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次4/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01915 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次5/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01916 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次6/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01917 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P1 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次7/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01918 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次8/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01919 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次9/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-01920 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A02 DDL | P2 | 数据 | DONE | 主体与角色 · 主体风险与黑名单 · DDL · 批次10/10 | database/ app/Domain/ app/Repository/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-01921 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 主体风险与黑名单 · 仓储 · 批次1/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01922 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 主体风险与黑名单 · 仓储 · 批次2/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-01923 | 8 | S1 | M02 主体与角色 | F10 主体风险与黑名单 | A03 仓储 | P0 | 后端 | PENDING | 主体与角色 · 主体风险与黑名单 · 仓储 · 批次3/10 | database/ app/Domain/ app/Repository/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2099,16 +2099,16 @@
 | SCALE-02008 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02009 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02010 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料主表与编码 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02011 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02012 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02013 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02014 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02015 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02016 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02017 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02018 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02019 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02020 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 物料主表与编码 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02011 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02012 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02013 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02014 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02015 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02016 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02017 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02018 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02019 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02020 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 物料主表与编码 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02021 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A03 仓储 | P0 | 后端 | DONE | 物料主数据 10M · 物料主表与编码 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02022 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 物料主表与编码 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02023 | 9 | S1 | M03 物料主数据 10M | F01 物料主表与编码 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 物料主表与编码 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2199,16 +2199,16 @@
 | SCALE-02108 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02109 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02110 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 属性体系与模板 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02111 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02112 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02113 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02114 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02115 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02116 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02117 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02118 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02119 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02120 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 属性体系与模板 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02111 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02112 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02113 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02114 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02115 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02116 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02117 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02118 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02119 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02120 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 属性体系与模板 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02121 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 属性体系与模板 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02122 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 属性体系与模板 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02123 | 9 | S1 | M03 物料主数据 10M | F02 属性体系与模板 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 属性体系与模板 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2300,15 +2300,15 @@
 | SCALE-02209 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02210 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 热属性索引 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02211 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02212 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02213 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02214 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02215 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02216 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02217 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02218 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02219 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02220 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 热属性索引 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02212 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02213 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02214 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02215 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02216 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02217 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02218 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02219 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02220 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 热属性索引 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02221 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A03 仓储 | P0 | 后端 | DONE | 物料主数据 10M · 热属性索引 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02222 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 热属性索引 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02223 | 9 | S1 | M03 物料主数据 10M | F03 热属性索引 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 热属性索引 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2399,16 +2399,16 @@
 | SCALE-02308 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02309 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02310 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 类目与品牌 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02311 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02312 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02313 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02314 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02315 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02316 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02317 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02318 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02319 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02320 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 类目与品牌 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02311 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02312 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02313 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02314 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02315 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02316 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02317 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02318 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02319 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02320 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 类目与品牌 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02321 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 类目与品牌 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02322 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 类目与品牌 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02323 | 10 | S1 | M03 物料主数据 10M | F04 类目与品牌 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 类目与品牌 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2499,16 +2499,16 @@
 | SCALE-02408 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02409 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02410 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 替代料与关联 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02411 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02412 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02413 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02414 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02415 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02416 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02417 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02418 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02419 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02420 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 替代料与关联 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02411 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02412 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02413 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02414 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02415 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02416 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02417 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02418 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02419 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02420 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 替代料与关联 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02421 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 替代料与关联 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02422 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 替代料与关联 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02423 | 10 | S1 | M03 物料主数据 10M | F05 替代料与关联 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 替代料与关联 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2599,16 +2599,16 @@
 | SCALE-02508 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02509 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02510 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 去重与合并 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02511 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02512 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02513 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02514 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02515 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02516 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02517 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02518 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02519 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02520 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02511 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02512 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02513 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02514 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02515 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02516 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02517 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02518 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02519 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02520 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 去重与合并 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02521 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P0 | 后端 | DONE | 物料主数据 10M · 去重与合并 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02522 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02523 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2700,15 +2700,15 @@
 | SCALE-02609 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02610 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 数据质量与校验 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02611 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02612 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02613 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02614 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02615 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02616 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02617 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02618 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02619 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02620 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 数据质量与校验 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02612 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02613 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02614 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02615 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02616 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02617 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02618 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02619 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02620 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 数据质量与校验 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02621 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 数据质量与校验 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02622 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 数据质量与校验 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02623 | 11 | S1 | M03 物料主数据 10M | F07 数据质量与校验 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 数据质量与校验 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2800,15 +2800,15 @@
 | SCALE-02709 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02710 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 批量导入与对账 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02711 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02712 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02713 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02714 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02715 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02716 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02717 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02718 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02719 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02720 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 批量导入与对账 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02712 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02713 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02714 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02715 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02716 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02717 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02718 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02719 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02720 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 批量导入与对账 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02721 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A03 仓储 | P0 | 后端 | DONE | 物料主数据 10M · 批量导入与对账 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02722 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 批量导入与对账 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02723 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 批量导入与对账 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2900,15 +2900,15 @@
 | SCALE-02809 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02810 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 冷热归档 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02811 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02812 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02813 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02814 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02815 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02816 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02817 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02818 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02819 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02820 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 冷热归档 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02812 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02813 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02814 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02815 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02816 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02817 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02818 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02819 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02820 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 冷热归档 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02821 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 冷热归档 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02822 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 冷热归档 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02823 | 12 | S1 | M03 物料主数据 10M | F09 冷热归档 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 冷热归档 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2999,16 +2999,16 @@
 | SCALE-02908 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次8/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02909 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次9/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-02910 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A01 设计 | P2 | 设计 | DONE | 物料主数据 10M · 物料搜索文档 · 设计 · 批次10/10 | database/ app/Repository/ app/Domain/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-02911 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02912 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02913 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P0 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02914 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02915 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02916 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02917 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P1 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02918 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02919 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02920 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 物料搜索文档 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02911 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次1/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02912 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次2/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02913 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P0 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次3/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02914 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次4/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02915 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次5/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02916 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次6/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02917 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P1 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次7/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02918 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02919 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-02920 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A02 DDL | P2 | 数据 | DONE | 物料主数据 10M · 物料搜索文档 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02921 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 物料搜索文档 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02922 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 物料搜索文档 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02923 | 12 | S1 | M03 物料主数据 10M | F10 物料搜索文档 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 物料搜索文档 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3099,16 +3099,16 @@
 | SCALE-03008 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03009 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03010 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 索引构建 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03011 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03012 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03013 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03014 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03015 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03016 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03017 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03018 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03019 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03020 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 索引构建 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03011 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03012 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03013 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03014 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03015 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03016 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03017 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03018 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03019 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03020 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 索引构建 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03021 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A03 仓储 | P0 | 后端 | DONE | 搜索与发现 · 索引构建 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03022 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 索引构建 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03023 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 索引构建 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3199,16 +3199,16 @@
 | SCALE-03108 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03109 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03110 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 聚合与筛选 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03111 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03112 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03113 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03114 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03115 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03116 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03117 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03118 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03119 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03120 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 聚合与筛选 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03111 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03112 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03113 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03114 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03115 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03116 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03117 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03118 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03119 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03120 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 聚合与筛选 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03121 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 聚合与筛选 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03122 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 聚合与筛选 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03123 | 13 | S2 | M04 搜索与发现 | F02 聚合与筛选 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 聚合与筛选 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3299,16 +3299,16 @@
 | SCALE-03208 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03209 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03210 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 排序与召回 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03211 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03212 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03213 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03214 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03215 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03216 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03217 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03218 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03219 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03220 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 排序与召回 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03211 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03212 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03213 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03214 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03215 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03216 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03217 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03218 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03219 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03220 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 排序与召回 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03221 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 排序与召回 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03222 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 排序与召回 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03223 | 13 | S2 | M04 搜索与发现 | F03 排序与召回 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 排序与召回 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3399,16 +3399,16 @@
 | SCALE-03308 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03309 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03310 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索建议 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03311 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03312 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03313 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03314 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03315 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03316 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03317 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03318 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03319 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03320 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 搜索建议 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03311 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03312 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03313 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03314 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03315 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03316 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03317 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03318 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03319 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03320 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 搜索建议 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03321 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 搜索建议 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03322 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 搜索建议 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03323 | 14 | S2 | M04 搜索与发现 | F04 搜索建议 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 搜索建议 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3499,16 +3499,16 @@
 | SCALE-03408 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03409 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03410 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 企业名录 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03411 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03412 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03413 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03414 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03415 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03416 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03417 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03418 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03419 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03420 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 企业名录 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03411 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03412 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03413 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03414 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03415 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03416 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03417 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03418 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03419 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03420 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 企业名录 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03421 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P0 | 后端 | DONE | 搜索与发现 · 企业名录 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03422 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03423 | 14 | S2 | M04 搜索与发现 | F05 企业名录 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 企业名录 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3599,16 +3599,16 @@
 | SCALE-03508 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03509 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03510 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 店铺与商品 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03511 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03512 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03513 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03514 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03515 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03516 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03517 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03518 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03519 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03520 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 店铺与商品 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03511 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03512 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03513 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03514 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03515 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03516 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03517 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03518 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03519 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03520 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03521 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03522 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03523 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3699,16 +3699,16 @@
 | SCALE-03608 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03609 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03610 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · SEO 落地页 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03611 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03612 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03613 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03614 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03615 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03616 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03617 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03618 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03619 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03620 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · SEO 落地页 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03611 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03612 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03613 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03614 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03615 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03616 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03617 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03618 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03619 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03620 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · SEO 落地页 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03621 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · SEO 落地页 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03622 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · SEO 落地页 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03623 | 15 | S2 | M04 搜索与发现 | F07 SEO 落地页 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · SEO 落地页 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3799,16 +3799,16 @@
 | SCALE-03708 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03709 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03710 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索缓存 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03711 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03712 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03713 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03714 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03715 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03716 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03717 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03718 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03719 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03720 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 搜索缓存 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03711 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03712 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03713 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03714 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03715 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03716 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03717 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03718 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03719 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03720 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 搜索缓存 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03721 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 搜索缓存 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03722 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 搜索缓存 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03723 | 15 | S2 | M04 搜索与发现 | F08 搜索缓存 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 搜索缓存 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3899,16 +3899,16 @@
 | SCALE-03808 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03809 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03810 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 搜索埋点 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03811 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03812 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03813 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03814 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03815 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03816 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03817 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03818 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03819 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03820 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 搜索埋点 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03811 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03812 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03813 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03814 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03815 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03816 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03817 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03818 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03819 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03820 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 搜索埋点 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03821 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03822 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03823 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -3999,16 +3999,16 @@
 | SCALE-03908 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03909 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-03910 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A01 设计 | P2 | 设计 | DONE | 搜索与发现 · 降级与兜底 · 设计 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-03911 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03912 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03913 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P0 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03914 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03915 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03916 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03917 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P1 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03918 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03919 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03920 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P2 | 数据 | PENDING | 搜索与发现 · 降级与兜底 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03911 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03912 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03913 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P0 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03914 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03915 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03916 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03917 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P1 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03918 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03919 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-03920 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 降级与兜底 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03921 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 降级与兜底 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03922 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 降级与兜底 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03923 | 16 | S2 | M04 搜索与发现 | F10 降级与兜底 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 降级与兜底 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4099,16 +4099,16 @@
 | SCALE-04008 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04009 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04010 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 采购需求 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04011 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04012 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04013 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04014 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04015 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04016 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04017 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04018 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04019 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04020 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 采购需求 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04011 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04012 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04013 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04014 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04015 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04016 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04017 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04018 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04019 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04020 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 采购需求 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04021 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 采购需求 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04022 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 采购需求 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04023 | 17 | S3 | M05 供需与交易 | F01 采购需求 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 采购需求 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4199,16 +4199,16 @@
 | SCALE-04108 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04109 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04110 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · RFQ 与报价 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04111 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04112 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04113 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04114 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04115 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04116 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04117 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04118 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04119 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04120 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · RFQ 与报价 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04111 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04112 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04113 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04114 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04115 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04116 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04117 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04118 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04119 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04120 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · RFQ 与报价 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04121 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · RFQ 与报价 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04122 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · RFQ 与报价 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04123 | 17 | S3 | M05 供需与交易 | F02 RFQ 与报价 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · RFQ 与报价 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4299,16 +4299,16 @@
 | SCALE-04208 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04209 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04210 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 比价与选择 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04211 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04212 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04213 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04214 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04215 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04216 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04217 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04218 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04219 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04220 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 比价与选择 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04211 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04212 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04213 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04214 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04215 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04216 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04217 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04218 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04219 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04220 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 比价与选择 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04221 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 比价与选择 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04222 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 比价与选择 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04223 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 比价与选择 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4399,16 +4399,16 @@
 | SCALE-04308 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04309 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04310 | 18 | S3 | M05 供需与交易 | F04 合同 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 合同 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04311 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04312 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04313 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04314 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04315 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04316 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04317 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04318 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04319 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04320 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 合同 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04311 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04312 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04313 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04314 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04315 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04316 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04317 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04318 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04319 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04320 | 18 | S3 | M05 供需与交易 | F04 合同 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 合同 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04321 | 18 | S3 | M05 供需与交易 | F04 合同 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 合同 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04322 | 18 | S3 | M05 供需与交易 | F04 合同 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 合同 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04323 | 18 | S3 | M05 供需与交易 | F04 合同 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 合同 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4499,16 +4499,16 @@
 | SCALE-04408 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04409 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04410 | 18 | S3 | M05 供需与交易 | F05 订单 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 订单 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04411 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04412 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04413 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04414 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04415 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04416 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04417 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04418 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04419 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04420 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 订单 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04411 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04412 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04413 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04414 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04415 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04416 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04417 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04418 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04419 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04420 | 18 | S3 | M05 供需与交易 | F05 订单 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 订单 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04421 | 18 | S3 | M05 供需与交易 | F05 订单 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 订单 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04422 | 18 | S3 | M05 供需与交易 | F05 订单 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 订单 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04423 | 18 | S3 | M05 供需与交易 | F05 订单 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 订单 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4599,16 +4599,16 @@
 | SCALE-04508 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04509 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04510 | 19 | S3 | M05 供需与交易 | F06 支付 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 支付 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04511 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04512 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04513 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04514 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04515 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04516 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04517 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04518 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04519 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04520 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 支付 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04511 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04512 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04513 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04514 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04515 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04516 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04517 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04518 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04519 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04520 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04521 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04522 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04523 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4699,16 +4699,16 @@
 | SCALE-04608 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04609 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04610 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 结算分账 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04611 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04612 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04613 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04614 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04615 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04616 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04617 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04618 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04619 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04620 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 结算分账 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04611 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04612 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04613 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04614 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04615 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04616 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04617 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04618 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04619 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04620 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04621 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04622 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04623 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4799,16 +4799,16 @@
 | SCALE-04708 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04709 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04710 | 19 | S3 | M05 供需与交易 | F08 售后 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 售后 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04711 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04712 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04713 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04714 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04715 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04716 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04717 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04718 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04719 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04720 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 售后 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04711 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04712 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04713 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04714 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04715 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04716 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04717 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04718 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04719 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04720 | 19 | S3 | M05 供需与交易 | F08 售后 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 售后 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04721 | 19 | S3 | M05 供需与交易 | F08 售后 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 售后 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04722 | 19 | S3 | M05 供需与交易 | F08 售后 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 售后 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04723 | 19 | S3 | M05 供需与交易 | F08 售后 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 售后 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4899,16 +4899,16 @@
 | SCALE-04808 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04809 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04810 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 信用与账期 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04811 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04812 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04813 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04814 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04815 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04816 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04817 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04818 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04819 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04820 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 信用与账期 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04811 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04812 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04813 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04814 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04815 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04816 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04817 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04818 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04819 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04820 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 信用与账期 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04821 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 信用与账期 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04822 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 信用与账期 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04823 | 20 | S3 | M05 供需与交易 | F09 信用与账期 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 信用与账期 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -4999,16 +4999,16 @@
 | SCALE-04908 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次8/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04909 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次9/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-04910 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A01 设计 | P2 | 设计 | DONE | 供需与交易 · 交易风控 · 设计 · 批次10/10 | app/Domain/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-04911 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04912 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04913 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P0 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04914 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04915 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04916 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04917 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P1 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04918 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04919 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04920 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P2 | 数据 | PENDING | 供需与交易 · 交易风控 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04911 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次1/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04912 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次2/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04913 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P0 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次3/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04914 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次4/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04915 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次5/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04916 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次6/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04917 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P1 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次7/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04918 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04919 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-04920 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 交易风控 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04921 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 交易风控 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04922 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 交易风控 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04923 | 20 | S3 | M05 供需与交易 | F10 交易风控 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 交易风控 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5099,16 +5099,16 @@
 | SCALE-05008 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05009 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05010 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 多仓库存 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05011 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05012 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05013 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05014 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05015 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05016 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05017 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05018 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05019 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05020 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 多仓库存 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05011 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05012 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05013 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05014 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05015 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05016 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05017 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05018 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05019 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05020 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 多仓库存 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05021 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 多仓库存 · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05022 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 多仓库存 · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05023 | 21 | S3 | M06 库存与履约 | F01 多仓库存 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 多仓库存 · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5199,16 +5199,16 @@
 | SCALE-05108 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05109 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05110 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 预占与释放 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05111 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05112 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05113 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05114 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05115 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05116 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05117 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05118 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05119 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05120 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 预占与释放 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05111 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05112 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05113 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05114 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05115 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05116 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05117 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05118 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05119 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05120 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 预占与释放 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05121 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 预占与释放 · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05122 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 预占与释放 · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05123 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 预占与释放 · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5299,16 +5299,16 @@
 | SCALE-05208 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05209 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05210 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 批次与效期 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05211 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05212 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05213 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05214 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05215 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05216 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05217 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05218 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05219 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05220 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 批次与效期 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05211 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05212 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05213 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05214 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05215 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05216 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05217 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05218 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05219 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05220 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 批次与效期 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05221 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 批次与效期 · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05222 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 批次与效期 · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05223 | 21 | S3 | M06 库存与履约 | F03 批次与效期 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 批次与效期 · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5399,16 +5399,16 @@
 | SCALE-05308 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05309 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05310 | 22 | S3 | M06 库存与履约 | F04 调拨 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 调拨 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05311 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05312 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05313 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05314 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05315 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05316 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05317 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05318 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05319 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05320 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 调拨 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05311 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05312 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05313 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05314 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05315 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05316 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05317 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05318 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05319 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05320 | 22 | S3 | M06 库存与履约 | F04 调拨 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 调拨 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05321 | 22 | S3 | M06 库存与履约 | F04 调拨 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 调拨 · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05322 | 22 | S3 | M06 库存与履约 | F04 调拨 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 调拨 · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05323 | 22 | S3 | M06 库存与履约 | F04 调拨 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 调拨 · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5499,16 +5499,16 @@
 | SCALE-05408 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05409 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05410 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约计划 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05411 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05412 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05413 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05414 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05415 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05416 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05417 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05418 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05419 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05420 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 履约计划 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05411 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05412 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05413 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05414 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05415 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05416 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05417 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05418 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05419 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05420 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 履约计划 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05421 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 履约计划 · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05422 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 履约计划 · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05423 | 22 | S3 | M06 库存与履约 | F05 履约计划 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 履约计划 · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5599,16 +5599,16 @@
 | SCALE-05508 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05509 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05510 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 物流轨迹 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05511 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05512 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05513 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05514 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05515 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05516 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05517 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05518 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05519 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05520 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 物流轨迹 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05511 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05512 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05513 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05514 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05515 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05516 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05517 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05518 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05519 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05520 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 物流轨迹 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05521 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 物流轨迹 · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05522 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 物流轨迹 · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05523 | 23 | S3 | M06 库存与履约 | F06 物流轨迹 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 物流轨迹 · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5699,16 +5699,16 @@
 | SCALE-05608 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05609 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05610 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 逆向物流 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05611 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05612 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05613 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05614 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05615 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05616 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05617 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05618 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05619 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05620 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 逆向物流 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05611 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05612 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05613 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05614 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05615 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05616 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05617 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05618 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05619 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05620 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 逆向物流 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05621 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 逆向物流 · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05622 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 逆向物流 · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05623 | 23 | S3 | M06 库存与履约 | F07 逆向物流 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 逆向物流 · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5799,16 +5799,16 @@
 | SCALE-05708 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05709 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05710 | 23 | S3 | M06 库存与履约 | F08 盘点 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 盘点 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05711 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05712 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05713 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05714 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05715 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05716 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05717 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05718 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05719 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05720 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 盘点 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05711 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05712 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05713 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05714 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05715 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05716 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05717 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05718 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05719 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05720 | 23 | S3 | M06 库存与履约 | F08 盘点 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 盘点 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05721 | 23 | S3 | M06 库存与履约 | F08 盘点 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 盘点 · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05722 | 23 | S3 | M06 库存与履约 | F08 盘点 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 盘点 · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05723 | 23 | S3 | M06 库存与履约 | F08 盘点 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 盘点 · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5899,16 +5899,16 @@
 | SCALE-05808 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05809 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05810 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 库存预警 · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05811 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05812 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05813 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05814 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05815 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05816 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05817 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05818 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05819 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05820 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 库存预警 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05811 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05812 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05813 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05814 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05815 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05816 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05817 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05818 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05819 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05820 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 库存预警 · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05821 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 库存预警 · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05822 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 库存预警 · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05823 | 24 | S3 | M06 库存与履约 | F09 库存预警 | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 库存预警 · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -5999,16 +5999,16 @@
 | SCALE-05908 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次8/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05909 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次9/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-05910 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A01 设计 | P2 | 设计 | DONE | 库存与履约 · 履约SLA · 设计 · 批次10/10 | app/Data/ app/Repository/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-05911 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05912 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05913 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P0 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05914 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05915 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05916 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05917 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P1 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05918 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05919 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-05920 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P2 | 数据 | PENDING | 库存与履约 · 履约SLA · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05911 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次1/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05912 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次2/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05913 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P0 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次3/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05914 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次4/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05915 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次5/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05916 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次6/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05917 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P1 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次7/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05918 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次8/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05919 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次9/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-05920 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A02 DDL | P2 | 数据 | DONE | 库存与履约 · 履约SLA · DDL · 批次10/10 | app/Data/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-05921 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 履约SLA · 仓储 · 批次1/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05922 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 履约SLA · 仓储 · 批次2/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05923 | 24 | S3 | M06 库存与履约 | F10 履约SLA | A03 仓储 | P0 | 后端 | PENDING | 库存与履约 · 履约SLA · 仓储 · 批次3/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6099,16 +6099,16 @@
 | SCALE-06008 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06009 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06010 | 25 | S4 | M07 网站与门户 | F01 首页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 首页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06011 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06012 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06013 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06014 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06015 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06016 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06017 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06018 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06019 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06020 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 首页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06011 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06012 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06013 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06014 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06015 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06016 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06017 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06018 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06019 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06020 | 25 | S4 | M07 网站与门户 | F01 首页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 首页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06021 | 25 | S4 | M07 网站与门户 | F01 首页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 首页 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06022 | 25 | S4 | M07 网站与门户 | F01 首页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 首页 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06023 | 25 | S4 | M07 网站与门户 | F01 首页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 首页 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6199,16 +6199,16 @@
 | SCALE-06108 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06109 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06110 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业名录页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06111 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06112 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06113 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06114 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06115 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06116 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06117 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06118 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06119 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06120 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 企业名录页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06111 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06112 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06113 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06114 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06115 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06116 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06117 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06118 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06119 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06120 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 企业名录页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06121 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 企业名录页 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06122 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 企业名录页 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06123 | 25 | S4 | M07 网站与门户 | F02 企业名录页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 企业名录页 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6299,16 +6299,16 @@
 | SCALE-06208 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06209 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06210 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 企业详情页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06211 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06212 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06213 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06214 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06215 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06216 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06217 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06218 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06219 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06220 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 企业详情页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06211 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06212 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06213 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06214 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06215 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06216 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06217 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06218 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06219 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06220 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 企业详情页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06221 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 企业详情页 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06222 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 企业详情页 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06223 | 25 | S4 | M07 网站与门户 | F03 企业详情页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 企业详情页 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6399,16 +6399,16 @@
 | SCALE-06308 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06309 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06310 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 物料与品类页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06311 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06312 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06313 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06314 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06315 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06316 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06317 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06318 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06319 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06320 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 物料与品类页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06311 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06312 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06313 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06314 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06315 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06316 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06317 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06318 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06319 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06320 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 物料与品类页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06321 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 物料与品类页 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06322 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 物料与品类页 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06323 | 26 | S4 | M07 网站与门户 | F04 物料与品类页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 物料与品类页 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6499,16 +6499,16 @@
 | SCALE-06408 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06409 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06410 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 店铺页 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06411 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06412 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06413 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06414 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06415 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06416 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06417 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06418 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06419 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06420 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 店铺页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06411 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06412 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06413 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06414 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06415 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06416 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06417 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06418 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06419 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06420 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 店铺页 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06421 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 店铺页 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06422 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 店铺页 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06423 | 26 | S4 | M07 网站与门户 | F05 店铺页 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 店铺页 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6599,16 +6599,16 @@
 | SCALE-06508 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06509 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06510 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 买家工作台 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06511 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06512 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06513 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06514 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06515 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06516 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06517 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06518 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06519 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06520 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 买家工作台 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06511 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06512 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06513 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06514 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06515 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06516 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06517 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06518 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06519 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06520 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 买家工作台 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06521 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 买家工作台 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06522 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 买家工作台 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06523 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 买家工作台 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6699,16 +6699,16 @@
 | SCALE-06608 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06609 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06610 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 卖家工作台 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06611 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06612 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06613 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06614 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06615 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06616 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06617 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06618 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06619 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06620 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 卖家工作台 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06611 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06612 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06613 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06614 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06615 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06616 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06617 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06618 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06619 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06620 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 卖家工作台 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06621 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 卖家工作台 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06622 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 卖家工作台 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06623 | 27 | S4 | M07 网站与门户 | F07 卖家工作台 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 卖家工作台 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6799,16 +6799,16 @@
 | SCALE-06708 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06709 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06710 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 商家入驻 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06711 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06712 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06713 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06714 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06715 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06716 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06717 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06718 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06719 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06720 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 商家入驻 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06711 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06712 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06713 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06714 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06715 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06716 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06717 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06718 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06719 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06720 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 商家入驻 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06721 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 商家入驻 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06722 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 商家入驻 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06723 | 27 | S4 | M07 网站与门户 | F08 商家入驻 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 商家入驻 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6899,16 +6899,16 @@
 | SCALE-06808 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06809 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06810 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 运营后台 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06811 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06812 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06813 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06814 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06815 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06816 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06817 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06818 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06819 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06820 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 运营后台 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06811 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06812 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06813 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06814 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06815 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06816 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06817 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06818 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06819 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06820 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 运营后台 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06821 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 运营后台 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06822 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 运营后台 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06823 | 28 | S4 | M07 网站与门户 | F09 运营后台 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 运营后台 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -6999,16 +6999,16 @@
 | SCALE-06908 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次8/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06909 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次9/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-06910 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A01 设计 | P2 | 设计 | DONE | 网站与门户 · 移动端与无障碍 · 设计 · 批次10/10 | views/pages/ views/components/ public/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-06911 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06912 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06913 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P0 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06914 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06915 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06916 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06917 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P1 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06918 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06919 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-06920 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P2 | 数据 | PENDING | 网站与门户 · 移动端与无障碍 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06911 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次1/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06912 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次2/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06913 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P0 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次3/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06914 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次4/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06915 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次5/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06916 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次6/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06917 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P1 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次7/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06918 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次8/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06919 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次9/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-06920 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A02 DDL | P2 | 数据 | DONE | 网站与门户 · 移动端与无障碍 · DDL · 批次10/10 | views/pages/ views/components/ public/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-06921 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 仓储 · 批次1/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06922 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 仓储 · 批次2/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06923 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A03 仓储 | P0 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 仓储 · 批次3/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7099,16 +7099,16 @@
 | SCALE-07008 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07009 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07010 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 页面与边缘缓存 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07011 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07012 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07013 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07014 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07015 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07016 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07017 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07018 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07019 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07020 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 页面与边缘缓存 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07011 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07012 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07013 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07014 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07015 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07016 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07017 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07018 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07019 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07020 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 页面与边缘缓存 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07021 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 页面与边缘缓存 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07022 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 页面与边缘缓存 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07023 | 29 | S5 | M08 性能与缓存 | F01 页面与边缘缓存 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 页面与边缘缓存 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7199,16 +7199,16 @@
 | SCALE-07108 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07109 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07110 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 慢查询治理 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07111 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07112 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07113 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07114 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07115 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07116 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07117 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07118 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07119 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07120 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 慢查询治理 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07111 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07112 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07113 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07114 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07115 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07116 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07117 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07118 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07119 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07120 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 慢查询治理 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07121 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07122 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07123 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7299,16 +7299,16 @@
 | SCALE-07208 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07209 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07210 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 游标分页 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07211 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07212 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07213 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07214 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07215 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07216 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07217 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07218 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07219 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07220 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 游标分页 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07211 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07212 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07213 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07214 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07215 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07216 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07217 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07218 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07219 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07220 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 游标分页 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07221 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 游标分页 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07222 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 游标分页 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07223 | 29 | S5 | M08 性能与缓存 | F03 游标分页 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 游标分页 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7399,16 +7399,16 @@
 | SCALE-07308 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07309 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07310 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · Redis 热点 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07311 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07312 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07313 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07314 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07315 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07316 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07317 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07318 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07319 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07320 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · Redis 热点 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07311 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07312 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07313 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07314 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07315 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07316 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07317 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07318 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07319 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07320 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · Redis 热点 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07321 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · Redis 热点 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07322 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · Redis 热点 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07323 | 30 | S5 | M08 性能与缓存 | F04 Redis 热点 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · Redis 热点 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7499,16 +7499,16 @@
 | SCALE-07408 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07409 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07410 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 异步与队列 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07411 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07412 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07413 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07414 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07415 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07416 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07417 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07418 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07419 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07420 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 异步与队列 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07411 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07412 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07413 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07414 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07415 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07416 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07417 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07418 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07419 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07420 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 异步与队列 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07421 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 异步与队列 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07422 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 异步与队列 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07423 | 30 | S5 | M08 性能与缓存 | F05 异步与队列 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 异步与队列 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7599,16 +7599,16 @@
 | SCALE-07508 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07509 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07510 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 限流与熔断 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07511 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07512 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07513 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07514 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07515 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07516 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07517 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07518 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07519 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07520 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 限流与熔断 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07511 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07512 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07513 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07514 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07515 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07516 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07517 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07518 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07519 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07520 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 限流与熔断 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07521 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 限流与熔断 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07522 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 限流与熔断 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07523 | 31 | S5 | M08 性能与缓存 | F06 限流与熔断 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 限流与熔断 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7699,16 +7699,16 @@
 | SCALE-07608 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07609 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07610 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 批量接口 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07611 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07612 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07613 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07614 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07615 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07616 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07617 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07618 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07619 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07620 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 批量接口 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07611 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07612 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07613 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07614 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07615 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07616 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07617 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07618 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07619 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07620 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 批量接口 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07621 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 批量接口 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07622 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 批量接口 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07623 | 31 | S5 | M08 性能与缓存 | F07 批量接口 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 批量接口 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7799,16 +7799,16 @@
 | SCALE-07708 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07709 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07710 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 连接池与读副本 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07711 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07712 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07713 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07714 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07715 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07716 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07717 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07718 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07719 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07720 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 连接池与读副本 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07711 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07712 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07713 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07714 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07715 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07716 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07717 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07718 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07719 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07720 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 连接池与读副本 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07721 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 连接池与读副本 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07722 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 连接池与读副本 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07723 | 31 | S5 | M08 性能与缓存 | F08 连接池与读副本 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 连接池与读副本 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7899,16 +7899,16 @@
 | SCALE-07808 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07809 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07810 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 大促容量 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07811 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07812 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07813 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07814 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07815 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07816 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07817 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07818 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07819 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07820 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 大促容量 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07811 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07812 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07813 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07814 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07815 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07816 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07817 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07818 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07819 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07820 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 大促容量 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07821 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 大促容量 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07822 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 大促容量 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07823 | 32 | S5 | M08 性能与缓存 | F09 大促容量 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 大促容量 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -7999,16 +7999,16 @@
 | SCALE-07908 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次8/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07909 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次9/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-07910 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A01 设计 | P2 | 设计 | DONE | 性能与缓存 · 降级预案 · 设计 · 批次10/10 | app/Data/ app/Infra/ config/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-07911 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07912 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07913 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P0 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07914 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07915 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07916 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07917 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P1 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07918 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07919 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-07920 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P2 | 数据 | PENDING | 性能与缓存 · 降级预案 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07911 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次1/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07912 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次2/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07913 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P0 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次3/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07914 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次4/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07915 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次5/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07916 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次6/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07917 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P1 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次7/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07918 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次8/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07919 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次9/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-07920 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A02 DDL | P2 | 数据 | DONE | 性能与缓存 · 降级预案 · DDL · 批次10/10 | app/Data/ app/Infra/ config/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-07921 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 降级预案 · 仓储 · 批次1/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07922 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 降级预案 · 仓储 · 批次2/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07923 | 32 | S5 | M08 性能与缓存 | F10 降级预案 | A03 仓储 | P0 | 后端 | PENDING | 性能与缓存 · 降级预案 · 仓储 · 批次3/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8099,16 +8099,16 @@
 | SCALE-08008 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08009 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08010 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 认证与授权 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08011 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08012 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08013 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08014 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08015 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08016 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08017 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08018 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08019 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08020 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 认证与授权 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08011 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08012 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08013 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08014 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08015 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08016 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08017 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08018 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08019 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08020 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 认证与授权 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08021 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 认证与授权 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08022 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 认证与授权 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08023 | 33 | S5 | M09 安全与合规 | F01 认证与授权 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 认证与授权 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8199,16 +8199,16 @@
 | SCALE-08108 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08109 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08110 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 租户隔离 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08111 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08112 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08113 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08114 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08115 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08116 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08117 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08118 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08119 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08120 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 租户隔离 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08111 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08112 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08113 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08114 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08115 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08116 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08117 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08118 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08119 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08120 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 租户隔离 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08121 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 租户隔离 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08122 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 租户隔离 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08123 | 33 | S5 | M09 安全与合规 | F02 租户隔离 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 租户隔离 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8299,16 +8299,16 @@
 | SCALE-08208 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08209 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08210 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 敏感数据与脱敏 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08211 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08212 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08213 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08214 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08215 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08216 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08217 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08218 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08219 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08220 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 敏感数据与脱敏 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08211 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08212 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08213 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08214 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08215 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08216 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08217 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08218 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08219 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08220 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 敏感数据与脱敏 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08221 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 敏感数据与脱敏 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08222 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 敏感数据与脱敏 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08223 | 33 | S5 | M09 安全与合规 | F03 敏感数据与脱敏 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 敏感数据与脱敏 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8399,16 +8399,16 @@
 | SCALE-08308 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08309 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08310 | 34 | S5 | M09 安全与合规 | F04 审计链 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 审计链 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08311 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08312 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08313 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08314 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08315 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08316 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08317 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08318 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08319 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08320 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 审计链 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08311 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08312 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08313 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08314 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08315 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08316 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08317 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08318 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08319 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08320 | 34 | S5 | M09 安全与合规 | F04 审计链 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 审计链 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08321 | 34 | S5 | M09 安全与合规 | F04 审计链 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 审计链 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08322 | 34 | S5 | M09 安全与合规 | F04 审计链 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 审计链 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08323 | 34 | S5 | M09 安全与合规 | F04 审计链 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 审计链 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8499,16 +8499,16 @@
 | SCALE-08408 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08409 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08410 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 文件与上传 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08411 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08412 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08413 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08414 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08415 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08416 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08417 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08418 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08419 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08420 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 文件与上传 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08411 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08412 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08413 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08414 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08415 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08416 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08417 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08418 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08419 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08420 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 文件与上传 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08421 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 文件与上传 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08422 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 文件与上传 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08423 | 34 | S5 | M09 安全与合规 | F05 文件与上传 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 文件与上传 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8599,16 +8599,16 @@
 | SCALE-08508 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08509 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08510 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · API 安全 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08511 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08512 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08513 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08514 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08515 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08516 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08517 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08518 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08519 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08520 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · API 安全 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08511 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08512 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08513 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08514 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08515 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08516 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08517 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08518 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08519 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08520 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · API 安全 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08521 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · API 安全 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08522 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · API 安全 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08523 | 35 | S5 | M09 安全与合规 | F06 API 安全 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · API 安全 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8699,16 +8699,16 @@
 | SCALE-08608 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08609 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08610 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 数据导出与合规 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08611 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08612 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08613 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08614 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08615 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08616 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08617 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08618 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08619 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08620 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 数据导出与合规 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08611 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08612 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08613 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08614 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08615 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08616 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08617 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08618 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08619 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08620 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 数据导出与合规 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08621 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 数据导出与合规 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08622 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 数据导出与合规 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08623 | 35 | S5 | M09 安全与合规 | F07 数据导出与合规 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 数据导出与合规 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8799,16 +8799,16 @@
 | SCALE-08708 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08709 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08710 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 删除治理 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08711 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08712 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08713 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08714 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08715 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08716 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08717 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08718 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08719 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08720 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 删除治理 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08711 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08712 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08713 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08714 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08715 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08716 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08717 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08718 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08719 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08720 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 删除治理 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08721 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 删除治理 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08722 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 删除治理 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08723 | 35 | S5 | M09 安全与合规 | F08 删除治理 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 删除治理 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8899,16 +8899,16 @@
 | SCALE-08808 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08809 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08810 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 密钥与依赖 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08811 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08812 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08813 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08814 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08815 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08816 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08817 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08818 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08819 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08820 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 密钥与依赖 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08811 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08812 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08813 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08814 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08815 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08816 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08817 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08818 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08819 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08820 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 密钥与依赖 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08821 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 密钥与依赖 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08822 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 密钥与依赖 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08823 | 36 | S5 | M09 安全与合规 | F09 密钥与依赖 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 密钥与依赖 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -8999,16 +8999,16 @@
 | SCALE-08908 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次8/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08909 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次9/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-08910 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A01 设计 | P2 | 设计 | DONE | 安全与合规 · 渗透与修复 · 设计 · 批次10/10 | app/Security/ app/Storage/ database/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-08911 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08912 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08913 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P0 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08914 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08915 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08916 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08917 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P1 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08918 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08919 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-08920 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P2 | 数据 | PENDING | 安全与合规 · 渗透与修复 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08911 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次1/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08912 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次2/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08913 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P0 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次3/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08914 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次4/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08915 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次5/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08916 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次6/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08917 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P1 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次7/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08918 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次8/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08919 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次9/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-08920 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A02 DDL | P2 | 数据 | DONE | 安全与合规 · 渗透与修复 · DDL · 批次10/10 | app/Security/ app/Storage/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-08921 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 渗透与修复 · 仓储 · 批次1/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08922 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 渗透与修复 · 仓储 · 批次2/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-08923 | 36 | S5 | M09 安全与合规 | F10 渗透与修复 | A03 仓储 | P0 | 后端 | PENDING | 安全与合规 · 渗透与修复 · 仓储 · 批次3/10 | app/Security/ app/Storage/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9099,16 +9099,16 @@
 | SCALE-09008 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09009 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09010 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 指标体系 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09011 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09012 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09013 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09014 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09015 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09016 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09017 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09018 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09019 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09020 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 指标体系 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09011 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09012 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09013 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09014 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09015 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09016 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09017 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09018 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09019 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09020 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 指标体系 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09021 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 指标体系 · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09022 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 指标体系 · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09023 | 37 | S6 | M10 可观测与交付 | F01 指标体系 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 指标体系 · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9199,16 +9199,16 @@
 | SCALE-09108 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09109 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09110 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 日志与追踪 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09111 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09112 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09113 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09114 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09115 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09116 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09117 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09118 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09119 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09120 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 日志与追踪 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09111 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09112 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09113 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09114 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09115 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09116 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09117 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09118 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09119 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09120 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 日志与追踪 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09121 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 日志与追踪 · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09122 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 日志与追踪 · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09123 | 37 | S6 | M10 可观测与交付 | F02 日志与追踪 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 日志与追踪 · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9299,16 +9299,16 @@
 | SCALE-09208 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09209 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09210 | 37 | S6 | M10 可观测与交付 | F03 告警 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 告警 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09211 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09212 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09213 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09214 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09215 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09216 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09217 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09218 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09219 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09220 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 告警 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09211 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09212 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09213 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09214 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09215 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09216 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09217 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09218 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09219 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09220 | 37 | S6 | M10 可观测与交付 | F03 告警 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 告警 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09221 | 37 | S6 | M10 可观测与交付 | F03 告警 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 告警 · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09222 | 37 | S6 | M10 可观测与交付 | F03 告警 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 告警 · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09223 | 37 | S6 | M10 可观测与交付 | F03 告警 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 告警 · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9399,16 +9399,16 @@
 | SCALE-09308 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09309 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09310 | 38 | S6 | M10 可观测与交付 | F04 SLO | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · SLO · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09311 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09312 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09313 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09314 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09315 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09316 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09317 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09318 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09319 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09320 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · SLO · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09311 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09312 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09313 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09314 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09315 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09316 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09317 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09318 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09319 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09320 | 38 | S6 | M10 可观测与交付 | F04 SLO | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · SLO · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09321 | 38 | S6 | M10 可观测与交付 | F04 SLO | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · SLO · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09322 | 38 | S6 | M10 可观测与交付 | F04 SLO | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · SLO · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09323 | 38 | S6 | M10 可观测与交付 | F04 SLO | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · SLO · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9499,16 +9499,16 @@
 | SCALE-09408 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09409 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09410 | 38 | S6 | M10 可观测与交付 | F05 压测 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 压测 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09411 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09412 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09413 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09414 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09415 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09416 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09417 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09418 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09419 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09420 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 压测 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09411 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09412 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09413 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09414 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09415 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09416 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09417 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09418 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09419 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09420 | 38 | S6 | M10 可观测与交付 | F05 压测 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 压测 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09421 | 38 | S6 | M10 可观测与交付 | F05 压测 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 压测 · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09422 | 38 | S6 | M10 可观测与交付 | F05 压测 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 压测 · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09423 | 38 | S6 | M10 可观测与交付 | F05 压测 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 压测 · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9599,16 +9599,16 @@
 | SCALE-09508 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09509 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09510 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 容量水位 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09511 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09512 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09513 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09514 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09515 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09516 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09517 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09518 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09519 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09520 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 容量水位 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09511 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09512 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09513 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09514 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09515 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09516 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09517 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09518 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09519 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09520 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 容量水位 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09521 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 容量水位 · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09522 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 容量水位 · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09523 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 容量水位 · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9699,16 +9699,16 @@
 | SCALE-09608 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09609 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09610 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 发布流水线 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09611 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09612 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09613 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09614 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09615 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09616 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09617 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09618 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09619 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09620 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 发布流水线 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09611 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09612 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09613 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09614 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09615 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09616 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09617 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09618 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09619 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09620 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 发布流水线 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09621 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 发布流水线 · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09622 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 发布流水线 · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09623 | 39 | S6 | M10 可观测与交付 | F07 发布流水线 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 发布流水线 · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9799,16 +9799,16 @@
 | SCALE-09708 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09709 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09710 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 回滚演练 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09711 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09712 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09713 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09714 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09715 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09716 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09717 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09718 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09719 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09720 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 回滚演练 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09711 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09712 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09713 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09714 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09715 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09716 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09717 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09718 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09719 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09720 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 回滚演练 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09721 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 回滚演练 · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09722 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 回滚演练 · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09723 | 39 | S6 | M10 可观测与交付 | F08 回滚演练 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 回滚演练 · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9899,16 +9899,16 @@
 | SCALE-09808 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09809 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09810 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 备份恢复 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09811 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09812 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09813 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09814 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09815 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09816 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09817 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09818 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09819 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09820 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 备份恢复 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09811 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09812 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09813 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09814 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09815 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09816 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09817 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09818 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09819 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09820 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 备份恢复 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09821 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09822 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09823 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -9999,16 +9999,16 @@
 | SCALE-09908 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次8/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09909 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次9/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
 | SCALE-09910 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A01 设计 | P2 | 设计 | DONE | 可观测与交付 · 成本优化 · 设计 · 批次10/10 | bin/ docs/ config/ storage/ | 产出设计说明与边界：数据流、表/字段、索引、失败与降级；评审记录入 docs |
-| SCALE-09911 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09912 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09913 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P0 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09914 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09915 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09916 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09917 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P1 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09918 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09919 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-09920 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P2 | 数据 | PENDING | 可观测与交付 · 成本优化 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09911 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次1/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09912 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次2/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09913 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P0 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次3/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09914 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次4/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09915 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次5/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09916 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次6/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09917 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P1 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次7/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09918 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次8/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09919 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次9/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
+| SCALE-09920 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A02 DDL | P2 | 数据 | DONE | 可观测与交付 · 成本优化 · DDL · 批次10/10 | bin/ docs/ config/ storage/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-09921 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 成本优化 · 仓储 · 批次1/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09922 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 成本优化 · 仓储 · 批次2/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09923 | 40 | S6 | M10 可观测与交付 | F10 成本优化 | A03 仓储 | P0 | 后端 | PENDING | 可观测与交付 · 成本优化 · 仓储 · 批次3/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
