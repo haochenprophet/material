@@ -16,10 +16,17 @@ final class PdoStoreRepository
         $where = $onlyActive ? "WHERE s.status='active'" : '';
         $sql = "SELECT s.*, mp.merchant_code, mp.contact_name, mp.phone, mp.address, mp.banner,
                        mc.score, mc.grade, mc.review_count, mc.avg_rating, mc.listed_count,
-                       (SELECT COUNT(*) FROM listing l WHERE l.store_id=s.id AND l.status='listed' AND l.deleted_at IS NULL AND (l.expires_at IS NULL OR l.expires_at > CURRENT_TIMESTAMP)) AS live_listings
+                       COALESCE(lc.live_listings, 0) AS live_listings
                 FROM store s
                 LEFT JOIN merchant_profile mp ON mp.store_id=s.id
                 LEFT JOIN merchant_credit mc ON mc.store_id=s.id
+                LEFT JOIN (
+                    SELECT store_id, COUNT(*) AS live_listings
+                    FROM listing
+                    WHERE status='listed' AND deleted_at IS NULL
+                      AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)
+                    GROUP BY store_id
+                ) lc ON lc.store_id=s.id
                 {$where}
                 ORDER BY COALESCE(mc.score,0) DESC, s.id ASC";
         return $this->pdo->query($sql)->fetchAll() ?: [];
