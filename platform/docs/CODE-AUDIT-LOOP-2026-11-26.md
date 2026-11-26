@@ -70,7 +70,7 @@ catch (Throwable $e) {
 | ID | 优先级 | 问题 | 落点 | 验收 |
 |---|---|---|---|---|
 | F-003 | P0 | robots.txt Sitemap 仍是 127.0.0.1 | `public/robots.txt` / `bin/render-robots.php` | **DONE**：生成 https://material.example.com/sitemap.xml，seo 11 PASS |
-| F-004 | P0 | `sc_search_index` 无 FULLTEXT 且为空 | `database/review/083...` + backfill | 评审后执行并验证 |
+| F-004 | P0 | `sc_search_index` 无 FULLTEXT 且为空 | `search-index-doctor.php` + 083 评审稿 | **PARTIAL**：只读体检 status=needs_review；fulltext=no、0 行；待人工 DDL |
 | F-005 | P0 | 搜索零结果无系统放宽容错 | `PdoSearchRepository` / `search.php` | **DONE**：品类过滤全源一致性 + 硬过滤零结果放宽；search-repository 19 PASS |
 | F-006 | P1 | 页面空 catch 吞掉 DB 错误 | 13 个 views | **DONE**：AppLog 记录结构化警告，视图/路由 15 处替换；app-log 4 PASS |
 | F-007 | P1 | 搜索无 NDGG/零结果基线 | `SearchEvaluator` + `bin/search-eval.php` | **DONE**：19 条代理查询，NDCG@10=0.8934、MRR=0.8947、零结果率=10.53% |
