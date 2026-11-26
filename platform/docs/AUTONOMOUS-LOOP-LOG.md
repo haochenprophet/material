@@ -554,3 +554,12 @@
 - 审计加固剩余30项与已上线能力重复，全部回填。
 - 总任务 2250，DONE 2250，PENDING 0，Backlog 耗尽。
 - 最终验证：verify/ release-check / DB live / 安全审计全部通过。
+
+## 2026-11-26 09:00 — 定时停止
+
+- 触发：计划停止提醒（2026-11-26 09:00 Asia/Shanghai）。
+- Backlog：总 2,250，DONE 2,250，SKIPPED 0，PENDING 0。
+- 最终验证：`ai-test verify.php` 610 PASS / 0 FAIL；`ai verify.php` 557 PASS / 0 FAIL；`release-check.php` READY；数据库 154 对象。
+- 最终版本/标签：`ai-test-v3.9.0`、`ai-v3.9.0`；`ai-test` commit `1f69628`，`ai` commit `0e96cca`。
+- 安全边界：未执行任何数据库删除；远程 Git push 不可用，本地 commit/tag 保留。
+- 停止动作：不再读取新任务、不再创建任务、不再安排新的自主循环。
