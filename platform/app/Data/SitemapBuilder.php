@@ -13,8 +13,11 @@ final class SitemapBuilder
         $lastmod = [];
         if ($pdo !== null) {
             try {
-                $stmt = $pdo->query("SELECT id, updated_at FROM listing WHERE status='listed' AND deleted_at IS NULL ORDER BY id LIMIT 50000");
+                $stmt = $pdo->query("SELECT id, updated_at, expires_at FROM listing WHERE status='listed' AND deleted_at IS NULL ORDER BY id LIMIT 50000");
                 foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                    if (!empty($row['expires_at']) && strtotime((string) $row['expires_at']) !== false && strtotime((string) $row['expires_at']) <= time()) {
+                        continue;
+                    }
                     $url = '/p/p' . (string) (int) $row['id'];
                     $urls[] = $url;
                     if (!empty($row['updated_at'])) { $lastmod[$url] = (string) $row['updated_at']; }
