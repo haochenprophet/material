@@ -46,6 +46,8 @@ msg_check('软删除消息',$deleted);
 $repo->setMemberState($d1,1,['pinned'=>1,'muted'=>1]);
 $conv=array_values(array_filter($repo->conversations(1),fn($c)=>(int)$c['id']===$d1))[0];
 msg_check('会话置顶/免打扰',$repo->isMember($d1,1));
+$badState=false;try{$repo->setMemberState($d1,1,['muted=1,role=\'admin\''=>1]);}catch(InvalidArgumentException){$badState=true;}
+msg_check('非法动态列拒绝',$badState);
 $repo->leave($g,3);
 msg_check('离开群组',count($repo->conversations(3))===0);
 msg_check('统计状态',array_sum($repo->stats($d1,1))>=2);

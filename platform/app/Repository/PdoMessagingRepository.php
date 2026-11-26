@@ -154,8 +154,13 @@ final class PdoMessagingRepository
         if (!$this->isMember($conversationId, $userId)) { throw new RuntimeException('非会话成员'); }
         $allowed = ['muted', 'pinned', 'archived'];
         foreach ($flags as $k => $v) {
-            if (!in_array($k, $allowed, true)) { throw new InvalidArgumentException('非法会话设置'); }
-            $stmt = $this->pdo->prepare("UPDATE sc_conversation_member SET {$k}=? WHERE conversation_id=? AND user_id=?");
+            $sql = match ($k) {
+                'muted' => 'UPDATE sc_conversation_member SET muted=? WHERE conversation_id=? AND user_id=?',
+                'pinned' => 'UPDATE sc_conversation_member SET pinned=? WHERE conversation_id=? AND user_id=?',
+                'archived' => 'UPDATE sc_conversation_member SET archived=? WHERE conversation_id=? AND user_id=?',
+                default => throw new InvalidArgumentException('非法会话设置'),
+            };
+            $stmt = $this->pdo->prepare($sql);
             $stmt->execute([(int) (bool) $v, $conversationId, $userId]);
         }
     }

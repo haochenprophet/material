@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T20:54:36+08:00",
+    "generated_at": "2026-11-26T20:56:18+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1582,9 +1582,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Repository/PdoMessagingRepository.php": {
-            "size": 11902,
-            "sha256": "d67be9aff1135de6cc5dcdd024c1ff74dc4529dd6fbea6784da6e2a0a6cc32d7",
-            "mtime": "2026-11-25T21:44:01+08:00"
+            "size": 12187,
+            "sha256": "921c5c14b77a0c8950a910db9afb2a34a6545d9c806c7cfc2c90a797ac342970",
+            "mtime": "2026-11-26T20:56:11+08:00"
         },
         "app/Repository/PdoMultiWarehouseRepository.php": {
             "size": 23873,
@@ -3812,9 +3812,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 5044,
-            "sha256": "1d170a91862e7f52b319e2c6379abe165b56045b35e885fe8b9853a890449d32",
-            "mtime": "2026-11-26T20:54:36+08:00"
+            "size": 5114,
+            "sha256": "2d0a8407d95c33a9063c783e26e266f875e7d6c455f748d73ed7039792341455",
+            "mtime": "2026-11-26T20:56:17+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4739,7 +4739,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T20:53:15+08:00"
+            "mtime": "2026-11-26T20:55:02+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7112,9 +7112,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/messaging.php": {
-            "size": 4116,
-            "sha256": "a115f96cfd3ba65322a6178eeda243de4ea233c1e4f9f0d96a7036c3adc8bfd6",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 4291,
+            "sha256": "d41ec285926b047e1694b73293a9196e65a24f92dd9656a100decefb02c09410",
+            "mtime": "2026-11-26T20:56:11+08:00"
         },
         "tests/metrics-registry.php": {
             "size": 1482,
