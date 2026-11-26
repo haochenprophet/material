@@ -66,7 +66,7 @@ final class PdoCommentRepository
     public function list(string $entityType, string $entityId, int $afterId = 0, int $limit = 20, int $userId = 0, int $parentId = 0): array
     {
         $limit = max(1, min(50, $limit));
-        $sql = "SELECT c.*, (SELECT COUNT(*) FROM sc_comment_like l WHERE l.comment_id=c.id AND l.user_id=?) AS liked FROM sc_comment c WHERE c.entity_type=? AND c.entity_id=? AND c.status='visible' AND c.parent_id=? AND c.id>? ORDER BY c.id ASC LIMIT " . ($limit + 1);
+        $sql = "SELECT c.*, (lk.id IS NOT NULL) AS liked FROM sc_comment c LEFT JOIN sc_comment_like lk ON lk.comment_id=c.id AND lk.user_id=? WHERE c.entity_type=? AND c.entity_id=? AND c.status='visible' AND c.parent_id=? AND c.id>? ORDER BY c.id ASC LIMIT " . ($limit + 1);
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$userId, $entityType, $entityId, $parentId, max(0, $afterId)]);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
@@ -84,7 +84,7 @@ final class PdoCommentRepository
     /** @return array<int,array<string,mixed>> */
     public function replies(int $commentId, int $userId = 0, int $limit = 50): array
     {
-        $stmt = $this->pdo->prepare("SELECT c.*, (SELECT COUNT(*) FROM sc_comment_like l WHERE l.comment_id=c.id AND l.user_id=?) AS liked FROM sc_comment c WHERE c.parent_id=? AND c.status='visible' ORDER BY c.id ASC LIMIT " . max(1, min(100, $limit)));
+        $stmt = $this->pdo->prepare("SELECT c.*, (lk.id IS NOT NULL) AS liked FROM sc_comment c LEFT JOIN sc_comment_like lk ON lk.comment_id=c.id AND lk.user_id=? WHERE c.parent_id=? AND c.status='visible' ORDER BY c.id ASC LIMIT " . max(1, min(100, $limit)));
         $stmt->execute([$userId, $commentId]);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
         foreach ($rows as &$r) { $r['media'] = $r['media_json'] !== null ? (json_decode((string) $r['media_json'], true) ?: []) : []; unset($r['media_json']); $r['liked'] = (int) $r['liked'] > 0; }
@@ -120,7 +120,7 @@ final class PdoCommentRepository
         $where = "c.entity_type=? AND c.entity_id=? AND c.status='visible' AND c.parent_id=?";
         $args = [$userId, $entityType, $entityId, $parentId];
         if ($beforeId > 0) { $where .= ' AND c.id<?'; $args[] = $beforeId; }
-        $sql = "SELECT c.*, (SELECT COUNT(*) FROM sc_comment_like l WHERE l.comment_id=c.id AND l.user_id=?) AS liked FROM sc_comment c WHERE {$where} ORDER BY c.id DESC LIMIT " . ($limit + 1);
+        $sql = "SELECT c.*, (lk.id IS NOT NULL) AS liked FROM sc_comment c LEFT JOIN sc_comment_like lk ON lk.comment_id=c.id AND lk.user_id=? WHERE {$where} ORDER BY c.id DESC LIMIT " . ($limit + 1);
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($args);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];

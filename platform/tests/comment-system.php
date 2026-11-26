@@ -6,7 +6,7 @@ $pass=0;$fail=0;
 function cmt_check(string $label,bool $ok):void{global $pass,$fail;if($ok){$pass++;echo '  PASS  '.$label.PHP_EOL;}else{$fail++;echo '  FAIL  '.$label.PHP_EOL;}}
 echo '通用评论 tests · v'.APP_VERSION.PHP_EOL.PHP_EOL;
 $pdo=new PDO('sqlite::memory:');$pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-$pdo->exec("CREATE TABLE sc_comment (id INTEGER PRIMARY KEY AUTOINCREMENT,entity_type TEXT,entity_id TEXT,parent_id INTEGER DEFAULT 0,user_id INTEGER,body TEXT,content_type TEXT,media_json TEXT,like_count INTEGER DEFAULT 0,reply_count INTEGER DEFAULT 0,status TEXT DEFAULT 'visible',created_at TEXT,updated_at TEXT)");
+$pdo->exec("CREATE TABLE sc_comment (id INTEGER PRIMARY KEY AUTOINCREMENT,entity_type TEXT,entity_id TEXT,parent_id INTEGER DEFAULT 0,user_id INTEGER,body TEXT,content_type TEXT,media_json TEXT,like_count INTEGER DEFAULT 0,reply_count INTEGER DEFAULT 0,status TEXT DEFAULT 'visible',created_at TEXT,updated_at TEXT,client_token TEXT)");
 $pdo->exec("CREATE TABLE sc_comment_like (id INTEGER PRIMARY KEY AUTOINCREMENT,comment_id INTEGER,user_id INTEGER,created_at TEXT,UNIQUE(comment_id,user_id))");
 $r=new PdoCommentRepository($pdo);
 $c1=$r->add('material','p1',1,'这个料不错 👍');

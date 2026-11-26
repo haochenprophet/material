@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-27T00:35:20+08:00",
+    "generated_at": "2026-11-27T00:38:09+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1467,9 +1467,9 @@
             "mtime": "2026-11-26T23:30:39+08:00"
         },
         "app/Repository/PdoCommentRepository.php": {
-            "size": 9140,
-            "sha256": "35cdc2821cda49ab2e2edffafd0f9efdf6e68d3c2228d23d3f83027ef8df6316",
-            "mtime": "2026-11-26T11:56:43+08:00"
+            "size": 9161,
+            "sha256": "9214f2bbc10a3fab1489c3e55c998d48fe3a9a5ed1123daad96a3c5c1e315967",
+            "mtime": "2026-11-27T00:37:47+08:00"
         },
         "app/Repository/PdoCommerceRepository.php": {
             "size": 3774,
@@ -3842,9 +3842,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 16813,
-            "sha256": "be514ff7be0e1382d175411da538365494df1cfede88fb4a6994f9e2dd6f1d11",
-            "mtime": "2026-11-27T00:35:20+08:00"
+            "size": 16954,
+            "sha256": "fc8c35365bba6e89651f3ffcfc892c993a91fd0efd3e45465be8633938d71e8d",
+            "mtime": "2026-11-27T00:38:09+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4769,7 +4769,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-27T00:32:59+08:00"
+            "mtime": "2026-11-27T00:35:48+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6877,9 +6877,9 @@
             "mtime": "2026-11-26T11:56:43+08:00"
         },
         "tests/comment-system.php": {
-            "size": 2684,
-            "sha256": "16ccf6f86b37e2364f95263e939a3c7f5e9cf03da6188869eaeaf8689d8ac935",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 2702,
+            "sha256": "d8dc03692171c05bb3e93605072695368c830bb98fea02e6fe2a0691c7c76698",
+            "mtime": "2026-11-27T00:38:04+08:00"
         },
         "tests/comment-tree.php": {
             "size": 2910,
