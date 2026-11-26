@@ -11,7 +11,7 @@
 | 运行测试 | `php material/platform/tests/pricing-engine.php` |
 | 运行环境 | PHP 8.4、`declare(strict_types=1)`、无 Composer 依赖 |
 | 数据依赖 | 纯数组入参；**不访问数据库、不调用外部汇率服务** |
-| 当前测试 | **118 PASS / 0 FAIL** |
+| 当前测试 | **148 PASS / 0 FAIL** |
 
 设计原则：
 
@@ -189,7 +189,79 @@ $entry = PricingEngine::ladderToEntry($ladder, [
 | `flat_anchor_inherited` | 告警 | 10K 锚点未显式定价，靠前一档继承 |
 | `uncovered_low_qty` | 告警 | 首档 > 1，存在无阶梯价的低量区间 |
 
-### 5.6 参考模型
+### 5.6 阶梯报价优化器（后台 3 档 → 标准 10 档）
+
+现有 `views/pages/seller.php` 的阶梯价表单是静态 3 档（1–9 / 10–99 / 100+）。`PricingEngine::optimizeLadder()` 把任意合法阶梯优化成标准 10 档，并输出后台行数据与变更清单：
+
+```php
+$opt = PricingEngine::optimizeLadder([
+    ['min_qty' => 1,   'price' => 18.50],
+    ['min_qty' => 10,  'price' => 17.20],
+    ['min_qty' => 100, 'price' => 15.80],
+]);
+// $opt['ladder']  优化后的 10 档阶梯
+// $opt['rows']    后台行：区间 / 价格 / 折扣 / 来源
+// $opt['changes'] 变更清单（extended / flat_after / raised_to_margin_floor …）
+// $opt['summary'] 首档价 / 最大折扣 / 毛利底线价 / 目标价
+```
+
+优化规则：
+
+| 输入情况 | 优化动作 |
+| --- | --- |
+| 只有少数断点（如 3 档） | 扩展为标准 10 档；缺失档位按前一档继承（**不凭空新增让利**） |
+| 10K 之后无定价 | 默认与 10K 同价 |
+| 给出 `target_price_at_flat_after` | 在最后一个显式锚点与 10K 目标价之间按**对数数量几何插值** |
+| 给出 `cost` + `min_margin` | 低于毛利底线最低售价的档位抬到 `cost/(1-min_margin)`（向上取整） |
+| 给出 `max_discount` | 低于首档 ×(1-max_discount) 的档位抬到封顶价 |
+| 断点总价低于上一断点总价 | 抬到安全价（买更多总价不低于上一档） |
+| 相邻档降幅 > `max_step_discount`（默认 15%） | 告警；`clamp_steps=true` 时自动收紧 |
+| 断点非标准 | 首档非 1 或含非标准断点时保留自定义断点 |
+
+截图三档的优化结果：
+
+```text
+1–9            18.50   基准价
+10–99          17.20   -7.0%
+100–999        15.80   -14.6%
+1,000–4,999    15.80   继承上一档
+5,000–9,999    15.80   继承上一档
+10,000–99,999  15.80   继承上一档
+100,000+       15.80   默认同 10K（其后各档相同）
+```
+
+若运营给出 10K 目标价（如 14.80），则自动插值：1K → 15.29、5K → 14.95、10K → 14.80，10K 之后仍为 14.80。
+
+后台行数据字段（`PricingEngine::tierEditorRows()`）：`range`（`1–9` / `1,000–4,999` / `10,000,000+`）、`price`、`price_input`（`18.50`）、`unit`（`元/个`）、`discount` / `discount_label`（`-14.6%`）、`source` / `source_label`（手工定价 / 继承上一档 / 默认同 10K / 按目标插值 / 毛利兜底 / 折扣封顶）、`note`、`input_name`（`tier_price[1000]`）、`is_anchor`。
+
+#### 接入补丁（`views/pages/seller.php`，由视图 owner 应用）
+
+```php
+// 替换原静态 3 档 HTML
+$tierRows = PricingEngine::tierEditorRows(
+    PricingEngine::optimizeLadder([
+        ['min_qty' => 1,   'price' => 18.50],
+        ['min_qty' => 10,  'price' => 17.20],
+        ['min_qty' => 100, 'price' => 15.80],
+    ])['ladder']
+);
+$tierHtml = '<div class="tier-editor">';
+foreach ($tierRows as $row) {
+    $tierHtml .= '<div class="tier-row">'
+        . '<span>' . CuiHtml::e($row['range']) . '</span>'
+        . '<input class="input" name="' . CuiHtml::e($row['input_name']) . '"'
+        . ' value="' . CuiHtml::e($row['price_input']) . '" inputmode="decimal">'
+        . '<span>' . CuiHtml::e($row['unit']) . '</span>'
+        . '<em class="tier-discount">' . CuiHtml::e($row['discount_label']) . '</em>'
+        . '</div>';
+}
+$tierHtml .= '</div>';
+// CuiCard::header('阶梯价', '按数量自动生效 · 10K 以上与 10K 同价') . $tierHtml
+```
+
+> `views/pages/seller.php` 是共享视图文件，不在定价模块的写权限内，因此未直接修改；上述补丁可直接替换 `seller.php:66` 的静态 HTML。表单暂只增加 `name` 字段，真正落库需 `PdoListingWriter` / `listing_tier_price` 同步改造（另立任务）。
+
+### 5.7 参考模型
 
 量价阶梯的建模与治理参考了以下公开研究与行业实践（外部资料，仅作为模型依据）：
 
@@ -453,7 +525,7 @@ status         = ok
 
 ## 15. 测试覆盖
 
-命令：`php material/platform/tests/pricing-engine.php`，**118 PASS / 0 FAIL**，覆盖：
+命令：`php material/platform/tests/pricing-engine.php`，**148 PASS / 0 FAIL**，覆盖：
 
 | 分组 | 数量 | 覆盖点 |
 | --- | --- | --- |
@@ -467,6 +539,7 @@ status         = ok
 | 税费与舍入 | 10 | 默认 13%、自定义 6%、half_up/half_even/up/down、3 位精度、非法模式、策略透传 |
 | 整单聚合 | 9 | 小计/税额/合计、拒绝行不计金额、审批汇总、行号与原因码 |
 | 量价阶梯 | 53 | 标准 10 档、10K 后默认平价、标签/数量键导入、缺档继承、校验与告警、tiers/条目导入桥、价格簿集成、累进口径 |
+| 阶梯优化 | 30 | 3 档→10 档、区间/折扣/来源行数据、目标价插值、毛利兜底、折扣封顶、降幅告警与收紧、倒挂修复、自定义断点、非法输入容错 |
 
 ## 16. 边界与未做事项
 
@@ -477,6 +550,8 @@ status         = ok
 - 量价阶梯**不单独建表**：作为价格簿条目字段（`ladder` / 派生 `tiers`）保存，落库、版本与生效期由导入脚本和价格簿条目负责；本引擎不写数据库。
 - `incremental` 累进口径只用于成本测算与拆单比价，`priceLine()` 会拒绝 `incremental` 条目。
 - 10K 后默认平价可通过显式覆盖后段档位放开；不支持公式定价、市场指数联动、阶梯区间插值或促销叠加。
+- 阶梯优化器只做**数据与配置建议**，不写数据库、不改视图；目标曲线插值必须由运营显式给出 10K 目标价，未给时一律按前一档继承，避免系统擅自加深折扣。
+- `incremental` 模式不参与优化（优化器只输出 all-units 阶梯）。
 - 汇率为**调用方注入的快照**，引擎不维护汇率历史、不做币种精度差异（如 JPY 0 位小数）。
 - 未实现：客户协议价的**审批生效链**（引擎只标记 `needs_approval`，审批流由业务侧落地）、阶梯价的**区间上限**、促销/活动叠加、批量凑单、关税与出口退税。
 - `service_fee` / `shipping` / 质检费等附加项不在本引擎范围（见 `Pricing::quote()`）。

@@ -68,6 +68,30 @@ function throws(callable $fn): bool
     }
 }
 
+/** @param array<string, mixed> $result */
+function hasChange(array $result, string $code): bool
+{
+    foreach (($result['changes'] ?? []) as $change) {
+        if (($change['code'] ?? '') === $code) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/** @param array<string, mixed> $result */
+function hasWarning(array $result, string $code): bool
+{
+    foreach (($result['warnings'] ?? []) as $warning) {
+        if (($warning['code'] ?? '') === $code) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 /** @return array<string, mixed> 固定价格簿夹具 */
 function pricingBook(): array
 {
@@ -540,6 +564,87 @@ $ladderEngineI = new PricingEngine(['base_currency' => 'CNY', 'entries' => [
     PricingEngine::ladderToEntry($ladderInc, ['sku' => 'LADDER-I', 'cost' => 9.0]),
 ]]);
 check('价格簿不支持 incremental 模式', throws(static fn () => $ladderEngineI->priceLine(['sku' => 'LADDER-I', 'qty' => 2000], null, opts())));
+
+// ---------------------------------------------------------------------------
+echo PHP_EOL . '[11] 阶梯报价优化（3 档 → 标准 10 档）' . PHP_EOL;
+$screenshotTiers = [
+    ['min_qty' => 1, 'price' => 18.50],
+    ['min_qty' => 10, 'price' => 17.20],
+    ['min_qty' => 100, 'price' => 15.80],
+];
+$opt = PricingEngine::optimizeLadder($screenshotTiers);
+check('优化成功且扩展为标准 10 档', $opt['ok'] === true && count($opt['rows']) === 10
+    && count($opt['ladder']['rungs']) === 10, implode(',', $opt['errors']));
+check('区间文案与截图一致（1–9 / 10–99 / 100–999）', $opt['rows'][0]['range'] === '1–9'
+    && $opt['rows'][1]['range'] === '10–99' && $opt['rows'][2]['range'] === '100–999');
+check('大数区间使用千分位（1,000–4,999）', $opt['rows'][3]['range'] === '1,000–4,999');
+check('末档区间 10,000,000+', $opt['rows'][9]['range'] === '10,000,000+');
+check('三档原价保留（18.50 / 17.20 / 15.80）', eq($opt['rows'][0]['price'], 18.5)
+    && eq($opt['rows'][1]['price'], 17.2) && eq($opt['rows'][2]['price'], 15.8));
+check('1K / 5K / 10K 缺档按上一档继承', $opt['rows'][3]['source'] === 'inherited'
+    && eq($opt['rows'][3]['price'], 15.8) && $opt['rows'][5]['source'] === 'inherited');
+check('10K 之后默认与 10K 同价', eq($opt['rows'][6]['price'], 15.8)
+    && eq($opt['rows'][9]['price'], 15.8) && $opt['rows'][6]['source'] === 'default_flat');
+check('优化后最大折扣 14.59%', eq((float) $opt['summary']['max_discount'], 0.1459));
+check('变更清单含扩展与 10K 平价', hasChange($opt, PricingEngine::OPT_CHANGE_EXTENDED)
+    && hasChange($opt, PricingEngine::OPT_CHANGE_FLAT_AFTER));
+check('正常阶梯无降幅告警', $opt['warnings'] === []);
+check('优化后阶梯通过校验', PricingEngine::validateLadder($opt['ladder'])['ok'] === true);
+check('后台行数据：价格输入格式 18.50', $opt['rows'][0]['price_input'] === '18.50');
+check('后台行数据：折扣标签 -14.6%', $opt['rows'][2]['discount_label'] === '-14.6%');
+check('后台行数据：默认平价来源标签', $opt['rows'][6]['source_label'] === '默认同 10K');
+check('后台行数据：表单字段名', $opt['rows'][3]['input_name'] === 'tier_price[1000]');
+
+$optTarget = PricingEngine::optimizeLadder($screenshotTiers, ['target_price_at_flat_after' => 14.80]);
+check('给定 10K 目标价后 1K 档插值 15.29', eq($optTarget['rows'][3]['price'], 15.29),
+    'price=' . var_export($optTarget['rows'][3]['price'], true));
+check('5K 档插值 14.95', eq($optTarget['rows'][4]['price'], 14.95),
+    'price=' . var_export($optTarget['rows'][4]['price'], true));
+check('10K 档采用目标价 14.80', eq($optTarget['rows'][5]['price'], 14.8)
+    && $optTarget['rows'][5]['source'] === 'target');
+check('目标价后 100K+ 仍与 10K 同价', eq($optTarget['rows'][9]['price'], 14.8));
+check('目标曲线最大折扣 20%', eq((float) $optTarget['summary']['max_discount'], 0.2));
+
+$optFloor = PricingEngine::optimizeLadder($screenshotTiers, ['cost' => 14.5, 'min_margin' => 0.10]);
+check('毛利底线抬价（15.80 → 16.12）', eq($optFloor['rows'][2]['price'], 16.12)
+    && eq($optFloor['rows'][9]['price'], 16.12), 'price=' . var_export($optFloor['rows'][2]['price'], true));
+check('变更清单含毛利兜底', hasChange($optFloor, PricingEngine::OPT_CHANGE_RAISED_FLOOR));
+
+$optCap = PricingEngine::optimizeLadder($screenshotTiers, ['max_discount' => 0.10]);
+check('最大折扣封顶（15.80 → 16.65）', eq($optCap['rows'][2]['price'], 16.65)
+    && hasChange($optCap, PricingEngine::OPT_CHANGE_CAPPED_DISCOUNT));
+
+$steepTiers = [
+    ['min_qty' => 1, 'price' => 18.50],
+    ['min_qty' => 10, 'price' => 17.20],
+    ['min_qty' => 100, 'price' => 12.00],
+];
+$optStep = PricingEngine::optimizeLadder($steepTiers, ['max_discount' => 1.0]);
+check('相邻降幅过大给出告警', hasWarning($optStep, PricingEngine::OPT_CHANGE_STEP_OVER_THRESHOLD));
+$optClamp = PricingEngine::optimizeLadder($steepTiers, ['max_discount' => 1.0, 'clamp_steps' => true]);
+check('clamp_steps 自动收紧（12.00 → 14.62）', eq($optClamp['rows'][2]['price'], 14.62)
+    && hasChange($optClamp, PricingEngine::OPT_CHANGE_STEP_CLAMPED), 'price=' . var_export($optClamp['rows'][2]['price'], true));
+check('收紧后 10K 之后仍平价（14.62）', eq($optClamp['rows'][9]['price'], 14.62));
+
+$optInv = PricingEngine::optimizeLadder([
+    ['min_qty' => 1, 'price' => 10.0],
+    ['min_qty' => 10, 'price' => 10.0],
+    ['min_qty' => 100, 'price' => 0.50],
+], ['standard' => false, 'max_discount' => 1.0]);
+check('断点总价倒挂修复（0.50 → 1.00）', eq($optInv['rows'][2]['price'], 1.0)
+    && hasChange($optInv, PricingEngine::OPT_CHANGE_RAISED_ABSOLUTE_INVERSION), 'price=' . var_export($optInv['rows'][2]['price'], true));
+
+$optCustom = PricingEngine::optimizeLadder([
+    ['min_qty' => 1, 'price' => 18.5],
+    ['min_qty' => 10, 'price' => 17.2],
+    ['min_qty' => 250, 'price' => 16.0],
+]);
+check('非标准断点保留自定义', count($optCustom['rows']) === 3
+    && hasChange($optCustom, PricingEngine::OPT_CHANGE_CUSTOM_BREAKS));
+check('非法阶梯返回 errors 而不抛异常', PricingEngine::optimizeLadder([['min_qty' => 1, 'price' => null]])['ok'] === false);
+
+$rowsAlt = PricingEngine::tierEditorRows($opt['ladder'], ['unit' => '元/件', 'name_prefix' => 'price']);
+check('行数据单位 / 字段名可配置', $rowsAlt[0]['unit'] === '元/件' && $rowsAlt[0]['input_name'] === 'price[1]');
 
 // ---------------------------------------------------------------------------
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

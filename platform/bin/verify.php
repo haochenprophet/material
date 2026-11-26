@@ -216,6 +216,8 @@ $required = [
     'bin/db-capability-seed.php',
     'bin/db-capability-worker.php',
     'bin/db-task-distribute.php',
+    'bin/agent-team-boot.php',
+    'config/agent-team.json',
     'database/055_db_capability.sql',
     'database/056_db_capability_indexes.sql',
     'app/Repository/PdoTaskRepository.php',

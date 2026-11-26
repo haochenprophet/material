@@ -70,6 +70,7 @@ $checks = [
     'emoji_catalog' => PLATFORM_PATH . '/tests/emoji-catalog.php',
     'comment_composer' => PLATFORM_PATH . '/tests/comment-composer.php',
     'comment_pagination_5000' => PLATFORM_PATH . '/tests/comment-pagination-5000.php',
+    'agent_team_registry' => PLATFORM_PATH . '/tests/agent-team-registry.php',
     'payment_channel_spi' => PLATFORM_PATH . '/tests/payment-channel-spi.php',
     'ledger_posting' => PLATFORM_PATH . '/tests/ledger-posting.php',
     'payment_refund_approval' => PLATFORM_PATH . '/tests/payment-refund-approval.php',

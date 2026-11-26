@@ -7,3 +7,7 @@
 - 删除前必须提供：目标库表、WHERE 条件、影响行数、备份路径、SQL、回滚方案，并等待用户明确确认。
 - 未确认时保持默认拒绝；禁止用“任务队列/自动化”绕过确认。
 - 详情：`docs/DATABASE-DELETE-POLICY.md`。
+
+# 团队启动
+
+子 Agent 不得自动启动全团队；根 Agent 的启动协议见工作区根目录 AGENTS.md 与 docs/AGENT-TEAM-BOOT.md。

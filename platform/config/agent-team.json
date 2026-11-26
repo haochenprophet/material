@@ -1,0 +1,666 @@
+{
+    "schema": 1,
+    "saved_at": "2026-11-26T14:08:41+08:00",
+    "timezone": "Asia/Shanghai",
+    "workspace": "E:/patent-sys",
+    "project": "格物致知 material platform",
+    "default_model": {
+        "provider": "deepseek-account",
+        "model": "deepseek-flash",
+        "reasoning_effort": "high"
+    },
+    "auto_load": true,
+    "functions": [
+        "read",
+        "write",
+        "edit",
+        "glob",
+        "grep",
+        "pwsh",
+        "subagent",
+        "subagent_fork",
+        "workflow",
+        "web_search",
+        "web_fetch",
+        "create_goal",
+        "schedule_create",
+        "team_task_create",
+        "plugin_manager",
+        "cordis_inspect_list",
+        "cordis_inspect_query"
+    ],
+    "launch_policy": {
+        "trigger": "每次新的开发/优化任务开始时，或用户说“启动所有智能体”",
+        "root_only": true,
+        "child_must_not_spawn": true,
+        "waves": 6,
+        "wait_for_children": true,
+        "before_spawn": "运行 php material/platform/bin/agent-team-boot.php --validate",
+        "after_spawn": "按 agent-team-boot 的计划分配任务，收集结果后统一验证"
+    },
+    "safety": {
+        "database_delete_requires_human": true,
+        "no_destructive_sql": true,
+        "no_raw_secret_in_registry": true
+    },
+    "agents": [
+        {
+            "name": "market-research",
+            "title": "电子物料市场与竞品调研",
+            "category": "research",
+            "status": "inactive",
+            "mission": "持续研究电子物料 B2B 市场、竞品与买家采购行为，为产品路线提供证据。",
+            "outputs": [
+                "material/platform/docs/"
+            ],
+            "tests": [],
+            "scope": "docs/market",
+            "capsule": "material/platform/docs/agents/market-research.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 market-research（电子物料市场与竞品调研），负责：持续研究电子物料 B2B 市场、竞品与买家采购行为，为产品路线提供证据。。开始前读取 `material/platform/docs/agents/market-research.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "compliance-research",
+            "title": "平台合规与交易结构调研",
+            "category": "research",
+            "status": "inactive",
+            "mission": "研究平台交易、支付、发票、数据合规边界，输出可执行合规清单。",
+            "outputs": [
+                "material/platform/docs/SECURITY-COMPLIANCE.md",
+                "material/platform/docs/RISK-REGISTER.md"
+            ],
+            "tests": [],
+            "scope": "docs/compliance",
+            "capsule": "material/platform/docs/agents/compliance-research.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 compliance-research（平台合规与交易结构调研），负责：研究平台交易、支付、发票、数据合规边界，输出可执行合规清单。。开始前读取 `material/platform/docs/agents/compliance-research.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "supply-auditor",
+            "title": "供应链缺口审计",
+            "category": "audit",
+            "status": "inactive",
+            "mission": "审计供应链、采购、库存、报价链路的功能缺口。",
+            "outputs": [
+                "material/platform/docs/ARCHITECTURE-AUDIT.md"
+            ],
+            "tests": [],
+            "scope": "audit/supply",
+            "capsule": "material/platform/docs/agents/supply-auditor.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 supply-auditor（供应链缺口审计），负责：审计供应链、采购、库存、报价链路的功能缺口。。开始前读取 `material/platform/docs/agents/supply-auditor.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "test-architect",
+            "title": "供应链测试规划",
+            "category": "quality",
+            "status": "inactive",
+            "mission": "设计供应链域测试矩阵、验收标准与回归路径。",
+            "outputs": [
+                "material/platform/docs/TEST-MATRIX.md"
+            ],
+            "tests": [
+                "material/platform/bin/verify.php"
+            ],
+            "scope": "tests/supply",
+            "capsule": "material/platform/docs/agents/test-architect.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 test-architect（供应链测试规划），负责：设计供应链域测试矩阵、验收标准与回归路径。。开始前读取 `material/platform/docs/agents/test-architect.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "payment-dev",
+            "title": "支付系统支付/对账模块",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现支付、结算、对账与资金语义的持久化能力。",
+            "outputs": [
+                "material/platform/docs/PAYMENT-SCHEME.md",
+                "material/platform/docs/PAYMENT-HARDENING.md"
+            ],
+            "tests": [
+                "material/platform/tests/payment-callback.php",
+                "material/platform/tests/payment-refund-approval.php",
+                "material/platform/tests/payment-hardening.php"
+            ],
+            "scope": "app/Data/Payment*,app/Repository/PdoPayment*,tests/payment-*",
+            "capsule": "material/platform/docs/agents/payment-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 payment-dev（支付系统支付/对账模块），负责：实现支付、结算、对账与资金语义的持久化能力。。开始前读取 `material/platform/docs/agents/payment-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "logistics-dev",
+            "title": "物流轨迹与 SLA 模块",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现物流轨迹、承运商、签收与 SLA 能力。",
+            "outputs": [],
+            "tests": [],
+            "scope": "app/Data/*Logistics*,app/Repository/*Shipment*",
+            "capsule": "material/platform/docs/agents/logistics-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 logistics-dev（物流轨迹与 SLA 模块），负责：实现物流轨迹、承运商、签收与 SLA 能力。。开始前读取 `material/platform/docs/agents/logistics-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "project-task-dev",
+            "title": "项目与任务管理系统模块",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现项目、任务、依赖、里程碑与任务日志。",
+            "outputs": [],
+            "tests": [
+                "material/platform/tests/task-management.php"
+            ],
+            "scope": "app/Data/*Task*,app/Repository/PdoTask*",
+            "capsule": "material/platform/docs/agents/project-task-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 project-task-dev（项目与任务管理系统模块），负责：实现项目、任务、依赖、里程碑与任务日志。。开始前读取 `material/platform/docs/agents/project-task-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "pricing-dev",
+            "title": "价格管理系统模块",
+            "category": "dev",
+            "status": "running",
+            "mission": "维护量价阶梯、报价、折扣、毛利与价格实验。",
+            "outputs": [
+                "material/platform/docs/PRICING-SYSTEM.md"
+            ],
+            "tests": [
+                "material/platform/tests/pricing-engine.php"
+            ],
+            "scope": "app/Data/PricingEngine.php,docs/PRICING-SYSTEM.md",
+            "capsule": "material/platform/docs/agents/pricing-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 pricing-dev（价格管理系统模块），负责：维护量价阶梯、报价、折扣、毛利与价格实验。。开始前读取 `material/platform/docs/agents/pricing-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "warehouse-dev",
+            "title": "分布式仓库分配模块",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现多仓分配、库存预占、调拨与仓库优先级。",
+            "outputs": [],
+            "tests": [
+                "material/platform/tests/warehouse-allocator.php"
+            ],
+            "scope": "app/Data/*Warehouse*,app/Repository/*Inventory*",
+            "capsule": "material/platform/docs/agents/warehouse-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 warehouse-dev（分布式仓库分配模块），负责：实现多仓分配、库存预占、调拨与仓库优先级。。开始前读取 `material/platform/docs/agents/warehouse-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "credit-dev",
+            "title": "信用账期与 AR 账龄引擎",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现信用评分、账期、AR 账龄、逾期与额度冻结。",
+            "outputs": [],
+            "tests": [
+                "material/platform/tests/credit-terms.php"
+            ],
+            "scope": "app/Data/CreditTermsEngine.php,app/Repository/PdoCredit*",
+            "capsule": "material/platform/docs/agents/credit-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 credit-dev（信用账期与 AR 账龄引擎），负责：实现信用评分、账期、AR 账龄、逾期与额度冻结。。开始前读取 `material/platform/docs/agents/credit-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "aftersales-dev",
+            "title": "履约售后 RMA 引擎",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现 RMA、退款、换货、责任归属与售后状态机。",
+            "outputs": [],
+            "tests": [
+                "material/platform/tests/refund-engine.php"
+            ],
+            "scope": "app/Data/AfterSalesService.php,app/Data/RefundEngine.php",
+            "capsule": "material/platform/docs/agents/aftersales-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 aftersales-dev（履约售后 RMA 引擎），负责：实现 RMA、退款、换货、责任归属与售后状态机。。开始前读取 `material/platform/docs/agents/aftersales-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "finance-dev",
+            "title": "复式总账与财务报表引擎",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现复式记账、试算平衡、财务报表与关账。",
+            "outputs": [
+                "material/platform/docs/PAYMENT-SCHEME.md"
+            ],
+            "tests": [
+                "material/platform/tests/financial-statements.php",
+                "material/platform/tests/ledger-posting.php"
+            ],
+            "scope": "app/Data/GeneralLedger.php,app/Data/FinancialStatementsEngine.php,app/Repository/PdoLedgerRepository.php",
+            "capsule": "material/platform/docs/agents/finance-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 finance-dev（复式总账与财务报表引擎），负责：实现复式记账、试算平衡、财务报表与关账。。开始前读取 `material/platform/docs/agents/finance-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "inventory-cost-dev",
+            "title": "库存计价 FIFO/加权平均",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现库存成本层、FIFO/加权平均、成本调整与结转。",
+            "outputs": [],
+            "tests": [],
+            "scope": "app/Data/InventoryValuation.php",
+            "capsule": "material/platform/docs/agents/inventory-cost-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 inventory-cost-dev（库存计价 FIFO/加权平均），负责：实现库存成本层、FIFO/加权平均、成本调整与结转。。开始前读取 `material/platform/docs/agents/inventory-cost-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "invoice-tax-dev",
+            "title": "发票税务引擎",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现发票、税额、红冲与税务合规校验。",
+            "outputs": [],
+            "tests": [],
+            "scope": "app/Data/InvoiceTaxEngine.php",
+            "capsule": "material/platform/docs/agents/invoice-tax-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 invoice-tax-dev（发票税务引擎），负责：实现发票、税额、红冲与税务合规校验。。开始前读取 `material/platform/docs/agents/invoice-tax-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "search-export-dev",
+            "title": "企业搜索索引导出器",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现搜索索引、导出、批量重建与检索质量评测。",
+            "outputs": [
+                "material/platform/docs/SEARCH-OPTIMIZATION-2000.md"
+            ],
+            "tests": [
+                "material/platform/tests/search-index-persistence.php",
+                "material/platform/tests/search-optimization-2000.php"
+            ],
+            "scope": "app/Data/Search*,app/Repository/PdoSearch*",
+            "capsule": "material/platform/docs/agents/search-export-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 search-export-dev（企业搜索索引导出器），负责：实现搜索索引、导出、批量重建与检索质量评测。。开始前读取 `material/platform/docs/agents/search-export-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "rfq-dev",
+            "title": "采购 RFQ 询价引擎",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现询价、比价、报价单、授标与合同衔接。",
+            "outputs": [],
+            "tests": [],
+            "scope": "app/Data/RfqEngine.php",
+            "capsule": "material/platform/docs/agents/rfq-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 rfq-dev（采购 RFQ 询价引擎），负责：实现询价、比价、报价单、授标与合同衔接。。开始前读取 `material/platform/docs/agents/rfq-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "tiering-dev",
+            "title": "买卖家分层权益引擎",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现买家/卖家分层、权益、成长与差异化服务。",
+            "outputs": [],
+            "tests": [],
+            "scope": "app/Data/PartyTiering.php",
+            "capsule": "material/platform/docs/agents/tiering-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 tiering-dev（买卖家分层权益引擎），负责：实现买家/卖家分层、权益、成长与差异化服务。。开始前读取 `material/platform/docs/agents/tiering-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "supplier-dev",
+            "title": "供应商准入资格引擎",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "实现供应商准入、资质、评分、风险与淘汰。",
+            "outputs": [],
+            "tests": [],
+            "scope": "app/Data/SupplierQualification.php",
+            "capsule": "material/platform/docs/agents/supplier-dev.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 supplier-dev（供应商准入资格引擎），负责：实现供应商准入、资质、评分、风险与淘汰。。开始前读取 `material/platform/docs/agents/supplier-dev.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "buyer-seller-research",
+            "title": "买家卖家服务市场调研",
+            "category": "research",
+            "status": "inactive",
+            "mission": "研究买家/卖家服务市场、需求分层与服务包设计。",
+            "outputs": [],
+            "tests": [],
+            "scope": "docs/research",
+            "capsule": "material/platform/docs/agents/buyer-seller-research.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 buyer-seller-research（买家卖家服务市场调研），负责：研究买家/卖家服务市场、需求分层与服务包设计。。开始前读取 `material/platform/docs/agents/buyer-seller-research.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "merchant-enterprise-research",
+            "title": "商家企业服务市场调研",
+            "category": "research",
+            "status": "inactive",
+            "mission": "研究商家/企业采购数字化服务与商业模式。",
+            "outputs": [],
+            "tests": [],
+            "scope": "docs/research",
+            "capsule": "material/platform/docs/agents/merchant-enterprise-research.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 merchant-enterprise-research（商家企业服务市场调研），负责：研究商家/企业采购数字化服务与商业模式。。开始前读取 `material/platform/docs/agents/merchant-enterprise-research.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "arch-auditor",
+            "title": "代码架构全面审计",
+            "category": "audit",
+            "status": "inactive",
+            "mission": "审计分层、可达性、路由鉴权、可靠性与技术债。",
+            "outputs": [
+                "material/platform/docs/ARCHITECTURE-AUDIT.md"
+            ],
+            "tests": [],
+            "scope": "audit/architecture",
+            "capsule": "material/platform/docs/agents/arch-auditor.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 arch-auditor（代码架构全面审计），负责：审计分层、可达性、路由鉴权、可靠性与技术债。。开始前读取 `material/platform/docs/agents/arch-auditor.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "db-auditor",
+            "title": "数据库结构全面审计",
+            "category": "audit",
+            "status": "inactive",
+            "mission": "审计表/索引/约束/迁移/删除风险与数据一致性。",
+            "outputs": [
+                "material/platform/docs/DATABASE-AUDIT.md"
+            ],
+            "tests": [
+                "material/platform/tests/db-live.php"
+            ],
+            "scope": "audit/database",
+            "capsule": "material/platform/docs/agents/db-auditor.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 db-auditor（数据库结构全面审计），负责：审计表/索引/约束/迁移/删除风险与数据一致性。。开始前读取 `material/platform/docs/agents/db-auditor.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "biz-auditor",
+            "title": "商业模型全面审计",
+            "category": "audit",
+            "status": "inactive",
+            "mission": "审计交易、结算、收费、增长与商业闭环缺口。",
+            "outputs": [
+                "material/platform/docs/BUSINESS-MODEL-AUDIT.md"
+            ],
+            "tests": [],
+            "scope": "audit/business",
+            "capsule": "material/platform/docs/agents/biz-auditor.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 biz-auditor（商业模型全面审计），负责：审计交易、结算、收费、增长与商业闭环缺口。。开始前读取 `material/platform/docs/agents/biz-auditor.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "payment-architect",
+            "title": "支付体系方案推演",
+            "category": "research",
+            "status": "inactive",
+            "mission": "推演支付方式、分账、结算、退款、对账与状态机。",
+            "outputs": [
+                "material/platform/docs/PAYMENT-SCHEME.md",
+                "material/platform/docs/PAYMENT-SECURITY-REVIEW.md"
+            ],
+            "tests": [],
+            "scope": "docs/payment",
+            "capsule": "material/platform/docs/agents/payment-architect.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 payment-architect（支付体系方案推演），负责：推演支付方式、分账、结算、退款、对账与状态机。。开始前读取 `material/platform/docs/agents/payment-architect.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "payment-security",
+            "title": "支付安全与对账审计",
+            "category": "audit",
+            "status": "inactive",
+            "mission": "审计支付回调、退款、清结算、对账与合规边界。",
+            "outputs": [
+                "material/platform/docs/PAYMENT-SECURITY-REVIEW.md"
+            ],
+            "tests": [
+                "material/platform/tests/payment-callback.php"
+            ],
+            "scope": "audit/payment",
+            "capsule": "material/platform/docs/agents/payment-security.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 payment-security（支付安全与对账审计），负责：审计支付回调、退款、清结算、对账与合规边界。。开始前读取 `material/platform/docs/agents/payment-security.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "db-schema-agent",
+            "title": "Schema/约束域 Agent",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "维护数据库 schema 发现台账、约束、索引与删除风险登记。",
+            "outputs": [
+                "material/platform/docs/DB-AGENT-SCHEMA.md",
+                "material/platform/database/059_schema_constraint_hardening.sql"
+            ],
+            "tests": [
+                "material/platform/tests/db-capability.php",
+                "material/platform/tests/db-live.php"
+            ],
+            "scope": "database/,app/Data/DatabaseMetadata.php",
+            "capsule": "material/platform/docs/agents/db-schema-agent.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 db-schema-agent（Schema/约束域 Agent），负责：维护数据库 schema 发现台账、约束、索引与删除风险登记。。开始前读取 `material/platform/docs/agents/db-schema-agent.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "db-query-agent",
+            "title": "查询/索引/搜索 Agent",
+            "category": "dev",
+            "status": "inactive",
+            "mission": "优化查询、索引、分页、搜索召回与排序。",
+            "outputs": [
+                "material/platform/docs/DB-AGENT-QUERY.md",
+                "material/platform/docs/SEARCH-OPTIMIZATION-2000.md"
+            ],
+            "tests": [
+                "material/platform/tests/search-query-parser.php",
+                "material/platform/tests/search-repository.php",
+                "material/platform/tests/comment-pagination-5000.php"
+            ],
+            "scope": "app/Data/Search*,app/Repository/PdoSearch*,app/Repository/PdoCommentRepository.php",
+            "capsule": "material/platform/docs/agents/db-query-agent.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 db-query-agent（查询/索引/搜索 Agent），负责：优化查询、索引、分页、搜索召回与排序。。开始前读取 `material/platform/docs/agents/db-query-agent.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "db-external-agent",
+            "title": "外部数据库目录/集成 Agent",
+            "category": "research",
+            "status": "inactive",
+            "mission": "盘点外部 SQL dump 并给出只读映射、影子库和导入门禁。",
+            "outputs": [
+                "material/platform/docs/DB-AGENT-EXTERNAL.md"
+            ],
+            "tests": [],
+            "scope": "docs/external-data",
+            "capsule": "material/platform/docs/agents/db-external-agent.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 db-external-agent（外部数据库目录/集成 Agent），负责：盘点外部 SQL dump 并给出只读映射、影子库和导入门禁。。开始前读取 `material/platform/docs/agents/db-external-agent.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "db-lifecycle-agent",
+            "title": "数据生命周期/租户安全 Agent",
+            "category": "audit",
+            "status": "inactive",
+            "mission": "审计租户隔离、软删、审计列、保留与归档。",
+            "outputs": [
+                "material/platform/docs/DB-AGENT-LIFECYCLE.md"
+            ],
+            "tests": [],
+            "scope": "audit/lifecycle",
+            "capsule": "material/platform/docs/agents/db-lifecycle-agent.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 db-lifecycle-agent（数据生命周期/租户安全 Agent），负责：审计租户隔离、软删、审计列、保留与归档。。开始前读取 `material/platform/docs/agents/db-lifecycle-agent.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        },
+        {
+            "name": "douyin-research",
+            "title": "抖音互动与网站优化研究 Agent",
+            "category": "research",
+            "status": "inactive",
+            "mission": "研究互动产品、网站全站优化，输出大规模优化矩阵与落地钩子。",
+            "outputs": [
+                "material/platform/docs/SOCIAL-INTERACTION-RESEARCH.md",
+                "material/platform/docs/WEBSITE-OPTIMIZATION-50000.md",
+                "material/platform/docs/SEARCH-OPTIMIZATION-2000.md"
+            ],
+            "tests": [
+                "material/platform/tests/website-optimization-50000.php"
+            ],
+            "scope": "docs/research",
+            "capsule": "material/platform/docs/agents/douyin-research.md",
+            "model": {
+                "provider": "deepseek-account",
+                "model": "deepseek-flash",
+                "reasoning_effort": "high"
+            },
+            "auto_load": true,
+            "spawn_prompt": "你是 douyin-research（抖音互动与网站优化研究 Agent），负责：研究互动产品、网站全站优化，输出大规模优化矩阵与落地钩子。。开始前读取 `material/platform/docs/agents/douyin-research.md` 与 `material/platform/config/agent-team.json`；只修改你的 scope_hint，不执行任何数据库删除；以测试/代码/文档证据交付，完成后回传路径与验证结果。"
+        }
+    ]
+}

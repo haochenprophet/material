@@ -66,6 +66,17 @@ final class PricingEngine
     public const LADDER_ISSUE_UNCOVERED_LOW_QTY = 'uncovered_low_qty';
     public const LADDER_ISSUE_IGNORED_PRICE_KEY = 'ignored_price_key';
 
+    // ---- 阶梯优化变更码 ----
+    public const OPT_CHANGE_EXTENDED = 'extended';
+    public const OPT_CHANGE_INTERPOLATED = 'interpolated';
+    public const OPT_CHANGE_FLAT_AFTER = 'flat_after';
+    public const OPT_CHANGE_RAISED_FLOOR = 'raised_to_margin_floor';
+    public const OPT_CHANGE_CAPPED_DISCOUNT = 'capped_max_discount';
+    public const OPT_CHANGE_RAISED_ABSOLUTE_INVERSION = 'raised_absolute_inversion';
+    public const OPT_CHANGE_STEP_OVER_THRESHOLD = 'step_over_threshold';
+    public const OPT_CHANGE_STEP_CLAMPED = 'step_clamped';
+    public const OPT_CHANGE_CUSTOM_BREAKS = 'kept_custom_breaks';
+
     /**
      * @param array<string, mixed> $book 默认价格簿，可在调用时用 $book 参数覆盖
      */
@@ -945,6 +956,420 @@ final class PricingEngine
         return ['ok' => true, 'errors' => [], 'warnings' => $normalized['issues'], 'ladder' => $normalized];
     }
 
+    /**
+     * 阶梯报价优化：从任意合法阶梯（例如后台常见的 1–9 / 10–99 / 100+ 三档）
+     * 生成标准 10 档优化阶梯 + 后台行数据 + 变更清单。
+     *
+     * 默认策略（不凭空新增让利）：
+     * - 缺失档位按前一档继承；超过 flat_after（默认 10K）的档位与 10K 同价；
+     * - 给出 `target_price_at_flat_after` 时，在最后一个显式锚点与该目标价之间按「对数数量」几何插值；
+     * - 毛利底线（cost + min_margin）与最大折扣（max_discount）会兜底抬价；
+     * - 断点总价倒挂（买更多总价更低）会被抬到安全价；
+     * - 相邻档降幅超过 max_step_discount 时告警，`clamp_steps=true` 时自动收紧。
+     *
+     * @param array<string, mixed> $ladder
+     * @param array<string, mixed> $options standard/flat_after/target_price_at_flat_after/cost/min_margin/
+     *        max_discount/max_step_discount/clamp_steps/rounding/scale/unit
+     * @return array<string, mixed>
+     */
+    public static function optimizeLadder(array $ladder, array $options = []): array
+    {
+        $rounding = (string) ($options['rounding'] ?? self::ROUND_HALF_UP);
+        self::assertRoundingMode($rounding);
+        $scale = self::normalizeScale($options['scale'] ?? 2);
+        $flatAfter = (float) ($options['flat_after'] ?? self::LADDER_FLAT_AFTER);
+        $maxStep = (float) ($options['max_step_discount'] ?? 0.15);
+        if ($maxStep < 0.0 || $maxStep > 1.0) {
+            throw new InvalidArgumentException('max_step_discount 必须在 [0,1] 之间');
+        }
+        $clampSteps = (bool) ($options['clamp_steps'] ?? false);
+        $maxDiscount = (float) ($options['max_discount'] ?? 0.35);
+        if ($maxDiscount < 0.0 || $maxDiscount > 1.0) {
+            throw new InvalidArgumentException('max_discount 必须在 [0,1] 之间');
+        }
+        $minMarginRaw = $options['min_margin'] ?? self::DEFAULT_MIN_MARGIN;
+        if (!is_numeric($minMarginRaw) || (float) $minMarginRaw < 0.0 || (float) $minMarginRaw >= 1.0) {
+            throw new InvalidArgumentException('min_margin 必须在 [0,1) 之间');
+        }
+        $minMargin = (float) $minMarginRaw;
+        $costRaw = $options['cost'] ?? null;
+        if ($costRaw !== null && (!is_numeric($costRaw) || (float) $costRaw < 0.0)) {
+            throw new InvalidArgumentException('cost 不能为负数');
+        }
+        $cost = $costRaw === null ? null : (float) $costRaw;
+        $targetRaw = $options['target_price_at_flat_after'] ?? null;
+        if ($targetRaw !== null && (!is_numeric($targetRaw) || (float) $targetRaw <= 0.0)) {
+            throw new InvalidArgumentException('target_price_at_flat_after 必须为大于 0 的数字');
+        }
+        $targetPrice = $targetRaw === null ? null : (float) $targetRaw;
+        $unit = (string) ($options['unit'] ?? '元/个');
+        $standardWanted = (bool) ($options['standard'] ?? true);
+
+        try {
+            $input = self::normalizeLadder($ladder);
+        } catch (InvalidArgumentException $e) {
+            return self::optimizeFailure($e->getMessage());
+        }
+
+        $explicit = [];
+        foreach ($input['rungs'] as $rung) {
+            if ($rung['source'] === 'explicit') {
+                $explicit[] = ['q' => (float) $rung['min_qty'], 'p' => (float) $rung['price']];
+            }
+        }
+        if ($explicit === []) {
+            return self::optimizeFailure('量价阶梯至少需要一个显式价格');
+        }
+
+        $standardBreaks = array_map(static fn (int|float $v): float => (float) $v, self::LADDER_BREAKS);
+        $useStandard = $standardWanted && abs((float) $input['breaks'][0] - 1.0) < 1e-9;
+        if ($useStandard) {
+            foreach ($input['breaks'] as $break) {
+                $matched = false;
+                foreach ($standardBreaks as $standardBreak) {
+                    if (abs((float) $break - $standardBreak) < 1e-9) {
+                        $matched = true;
+                        break;
+                    }
+                }
+                if (!$matched) {
+                    $useStandard = false;
+                    break;
+                }
+            }
+        }
+        $breaks = $useStandard
+            ? $standardBreaks
+            : array_map(static fn (int|float $v): float => (float) $v, $input['breaks']);
+
+        $changes = [];
+        if ($standardWanted && !$useStandard) {
+            $changes[] = [
+                'code' => self::OPT_CHANGE_CUSTOM_BREAKS,
+                'min_qty' => $breaks[0],
+                'from' => null,
+                'to' => null,
+                'message' => '断点不在标准 10 档内，保留自定义 ' . count($breaks) . ' 档',
+            ];
+        }
+
+        $rows = [];
+        foreach ($breaks as $minQty) {
+            $price = null;
+            $source = 'missing';
+            foreach ($explicit as $anchor) {
+                if (abs($anchor['q'] - $minQty) < 1e-9) {
+                    $price = $anchor['p'];
+                    $source = 'explicit';
+                    break;
+                }
+            }
+            $rows[] = ['min_qty' => $minQty, 'price' => $price, 'source' => $source];
+        }
+
+        $flatIndex = 0;
+        foreach ($rows as $index => $row) {
+            if ($row['min_qty'] <= $flatAfter + 1e-9) {
+                $flatIndex = $index;
+            }
+        }
+
+        // 1) 填充缺失档位：显式锚点间几何插值 / 继承前一档 / 10K 目标价
+        $lastPrice = null;
+        foreach ($rows as $index => $row) {
+            if ($row['price'] !== null) {
+                $lastPrice = $row['price'];
+                continue;
+            }
+            if ($row['min_qty'] > $flatAfter + 1e-9) {
+                continue;
+            }
+            if ($targetPrice !== null && abs($row['min_qty'] - $rows[$flatIndex]['min_qty']) < 1e-9) {
+                $rows[$index]['price'] = self::roundMoney($targetPrice, $rounding, $scale);
+                $rows[$index]['source'] = 'target';
+                $changes[] = [
+                    'code' => self::OPT_CHANGE_INTERPOLATED,
+                    'min_qty' => $row['min_qty'],
+                    'from' => null,
+                    'to' => $rows[$index]['price'],
+                    'message' => self::formatBreakQty($row['min_qty']) . ' 档采用目标价 '
+                        . self::formatQty($rows[$index]['price']),
+                ];
+                $lastPrice = $rows[$index]['price'];
+                continue;
+            }
+            $lower = null;
+            $upper = null;
+            foreach ($explicit as $anchor) {
+                if ($anchor['q'] < $row['min_qty'] - 1e-9 && ($lower === null || $anchor['q'] > $lower['q'])) {
+                    $lower = $anchor;
+                }
+                if ($anchor['q'] > $row['min_qty'] + 1e-9 && ($upper === null || $anchor['q'] < $upper['q'])) {
+                    $upper = $anchor;
+                }
+            }
+            if ($targetPrice !== null && ($upper === null || $upper['q'] > $rows[$flatIndex]['min_qty'])) {
+                $upper = ['q' => $rows[$flatIndex]['min_qty'], 'p' => $targetPrice];
+            }
+            if ($lower !== null && $upper !== null && $upper['q'] > $lower['q'] + 1e-9) {
+                $rows[$index]['price'] = self::roundMoney(
+                    self::interpolateLadderPrice($lower['p'], $lower['q'], $upper['p'], $upper['q'], $row['min_qty']),
+                    $rounding,
+                    $scale
+                );
+                $rows[$index]['source'] = 'interpolated';
+                $changes[] = [
+                    'code' => self::OPT_CHANGE_INTERPOLATED,
+                    'min_qty' => $row['min_qty'],
+                    'from' => null,
+                    'to' => $rows[$index]['price'],
+                    'message' => '在 ' . self::formatBreakQty($lower['q']) . ' 与 ' . self::formatBreakQty($upper['q'])
+                        . ' 之间插值',
+                ];
+            } else {
+                $rows[$index]['price'] = $lastPrice;
+                $rows[$index]['source'] = 'inherited';
+                $changes[] = [
+                    'code' => self::OPT_CHANGE_EXTENDED,
+                    'min_qty' => $row['min_qty'],
+                    'from' => null,
+                    'to' => $rows[$index]['price'],
+                    'message' => '补齐 ' . self::formatBreakQty($row['min_qty']) . ' 档，按前一档继承（不新增让利）',
+                ];
+            }
+            $lastPrice = $rows[$index]['price'];
+        }
+
+        // 2) 10K 之后默认与 10K 同价
+        $flatPrice = $rows[$flatIndex]['price'];
+        if ($flatPrice === null) {
+            return self::optimizeFailure('10K 档及以下至少需要一个有效价格');
+        }
+        $flatChangeAdded = false;
+        foreach ($rows as $index => $row) {
+            if ($row['min_qty'] <= $flatAfter + 1e-9 || $row['source'] === 'explicit') {
+                continue;
+            }
+            $rows[$index]['price'] = $flatPrice;
+            $rows[$index]['source'] = 'default_flat';
+            if (!$flatChangeAdded) {
+                $changes[] = [
+                    'code' => self::OPT_CHANGE_FLAT_AFTER,
+                    'min_qty' => $row['min_qty'],
+                    'from' => null,
+                    'to' => $flatPrice,
+                    'message' => self::formatBreakQty($flatAfter) . ' 之后默认与 '
+                        . self::formatBreakQty($flatAfter) . ' 同价',
+                ];
+                $flatChangeAdded = true;
+            }
+        }
+
+        // 3) 毛利底线 / 最大折扣兜底
+        $firstPrice = (float) $rows[0]['price'];
+        $floorPrice = $cost === null
+            ? null
+            : self::roundMoney($cost / (1.0 - $minMargin), self::ROUND_UP, $scale);
+        $capPrice = self::roundMoney($firstPrice * (1.0 - $maxDiscount), self::ROUND_UP, $scale);
+        $minAllowed = max($floorPrice ?? 0.0, $capPrice);
+        if ($minAllowed > 0.0) {
+            $useFloor = $floorPrice !== null && $floorPrice >= $capPrice - 1e-9;
+            foreach ($rows as $index => $row) {
+                if ($row['price'] >= $minAllowed - 1e-9) {
+                    continue;
+                }
+                $before = $row['price'];
+                $rows[$index]['price'] = self::roundMoney($minAllowed, $rounding, $scale);
+                $rows[$index]['source'] = $useFloor ? 'floor' : 'capped';
+                $changes[] = [
+                    'code' => $useFloor ? self::OPT_CHANGE_RAISED_FLOOR : self::OPT_CHANGE_CAPPED_DISCOUNT,
+                    'min_qty' => $row['min_qty'],
+                    'from' => $before,
+                    'to' => $rows[$index]['price'],
+                    'message' => ($useFloor ? '低于毛利底线最低售价 ' : '低于最大折扣允许的最低售价 ')
+                        . self::formatQty($rows[$index]['price']),
+                ];
+            }
+        }
+
+        // 4) 断点总价倒挂：断点总价低于上一断点总价 → 抬到安全价
+        for ($i = 1, $count = count($rows); $i < $count; $i++) {
+            $prev = $rows[$i - 1];
+            $current = $rows[$i];
+            if ($current['source'] === 'inherited' || $current['source'] === 'default_flat') {
+                continue;
+            }
+            $prevTotal = $prev['min_qty'] * $prev['price'];
+            if ($current['min_qty'] * $current['price'] < $prevTotal - 1e-9) {
+                $safe = self::roundMoney($prevTotal / $current['min_qty'], self::ROUND_UP, $scale);
+                $changes[] = [
+                    'code' => self::OPT_CHANGE_RAISED_ABSOLUTE_INVERSION,
+                    'min_qty' => $current['min_qty'],
+                    'from' => $current['price'],
+                    'to' => $safe,
+                    'message' => '断点总价低于上一断点总价，抬至安全价 ' . self::formatQty($safe),
+                ];
+                $rows[$i]['price'] = $safe;
+                $rows[$i]['source'] = 'inversion_fix';
+            }
+        }
+
+        // 5) 相邻档降幅检查 / 可选收紧
+        $warnings = [];
+        for ($i = 1, $count = count($rows); $i < $count; $i++) {
+            $prev = $rows[$i - 1];
+            $current = $rows[$i];
+            if ($prev['price'] <= 0.0) {
+                continue;
+            }
+            $stepDiscount = ($prev['price'] - $current['price']) / $prev['price'];
+            if ($stepDiscount <= $maxStep + 1e-9) {
+                continue;
+            }
+            if (in_array($current['source'], ['inherited', 'default_flat'], true)) {
+                continue;
+            }
+            if ($clampSteps
+                && !in_array($current['source'], ['inherited', 'default_flat'], true)
+            ) {
+                $safe = self::roundMoney($prev['price'] * (1.0 - $maxStep), self::ROUND_UP, $scale);
+                if ($current['price'] < $safe) {
+                    $changes[] = [
+                        'code' => self::OPT_CHANGE_STEP_CLAMPED,
+                        'min_qty' => $current['min_qty'],
+                        'from' => $current['price'],
+                        'to' => $safe,
+                        'message' => '降幅 ' . self::percent($stepDiscount) . ' 超过 '
+                            . self::percent($maxStep) . '，收紧至 ' . self::formatQty($safe),
+                    ];
+                    $rows[$i]['price'] = $safe;
+                    $rows[$i]['source'] = 'step_clamped';
+                }
+            } else {
+                $warnings[] = [
+                    'code' => self::OPT_CHANGE_STEP_OVER_THRESHOLD,
+                    'min_qty' => $current['min_qty'],
+                    'message' => '断点 ' . self::formatBreakQty($current['min_qty']) . ' 降幅 '
+                        . self::percent($stepDiscount) . ' 超过阈值 ' . self::percent($maxStep),
+                ];
+            }
+        }
+
+        // 6) 派生档位回填：继承档跟随上一档，10K 后跟随 10K 价
+        for ($i = 1, $count = count($rows); $i < $count; $i++) {
+            if ($rows[$i]['source'] === 'inherited') {
+                $rows[$i]['price'] = $rows[$i - 1]['price'];
+            }
+        }
+        $flatPrice = $rows[$flatIndex]['price'];
+        foreach ($rows as $index => $row) {
+            if ($row['min_qty'] <= $flatAfter + 1e-9 || $row['source'] === 'explicit') {
+                continue;
+            }
+            $rows[$index]['price'] = $flatPrice;
+            $rows[$index]['source'] = 'default_flat';
+        }
+        for ($i = 1, $count = count($rows); $i < $count; $i++) {
+            if ($rows[$i]['price'] > $rows[$i - 1]['price'] + 1e-9) {
+                $rows[$i]['price'] = $rows[$i - 1]['price'];
+                $rows[$i]['source'] = 'inherited';
+            }
+        }
+
+        $finalRungs = array_map(
+            static fn (array $row): array => ['min_qty' => $row['min_qty'], 'price' => $row['price']],
+            $rows
+        );
+        $normalized = self::normalizeLadder([
+            'rungs' => $finalRungs,
+            'flat_after' => $flatAfter,
+            'max_step_discount' => $maxStep,
+        ]);
+        foreach ($normalized['rungs'] as $index => &$rung) {
+            $rung['source'] = $rows[$index]['source'] === 'missing' ? 'explicit' : $rows[$index]['source'];
+        }
+        unset($rung);
+
+        $prices = array_map(static fn (array $rung): float => (float) $rung['price'], $normalized['rungs']);
+        $first = (float) $prices[0];
+        $lowest = min($prices);
+        $summary = [
+            'rung_count' => count($prices),
+            'first_price' => $first,
+            'lowest_price' => $lowest,
+            'max_discount' => $first > 0.0 ? round(($first - $lowest) / $first, 4) : 0.0,
+            'flat_after' => $flatAfter,
+            'unit' => $unit,
+            'cost_base' => $cost === null ? null : self::roundMoney($cost, $rounding, $scale),
+            'min_margin' => $minMargin,
+            'floor_price' => $floorPrice,
+            'max_discount_cap_price' => $capPrice,
+            'target_price_at_flat_after' => $targetPrice,
+            'change_count' => count($changes),
+            'warning_count' => count($warnings),
+        ];
+
+        return [
+            'ok' => true,
+            'errors' => [],
+            'warnings' => $warnings,
+            'ladder' => $normalized,
+            'rows' => self::tierEditorRows($normalized, [
+                'unit' => $unit,
+                'rounding' => $rounding,
+                'scale' => $scale,
+            ]),
+            'changes' => $changes,
+            'summary' => $summary,
+        ];
+    }
+
+    /**
+     * 后台阶梯价编辑行数据（视图层可直接渲染）。
+     *
+     * 每行提供：区间文案（1–9 / 10–99 / 1,000–4,999 / 10,000,000+）、价格、单位、
+     * 相对首档折扣、价格来源、提示文案、表单字段名，便于把静态 3 档表单升级为标准 10 档。
+     *
+     * @param array<string, mixed> $ladder
+     * @param array<string, mixed> $options unit / name_prefix / rounding / scale
+     * @return array<int, array<string, mixed>>
+     */
+    public static function tierEditorRows(array $ladder, array $options = []): array
+    {
+        $ladder = self::normalizeLadder($ladder);
+        $unit = (string) ($options['unit'] ?? '元/个');
+        $prefix = (string) ($options['name_prefix'] ?? 'tier_price');
+        $rounding = (string) ($options['rounding'] ?? self::ROUND_HALF_UP);
+        self::assertRoundingMode($rounding);
+        $scale = self::normalizeScale($options['scale'] ?? 2);
+
+        $first = (float) $ladder['rungs'][0]['price'];
+        $rows = [];
+        foreach ($ladder['rungs'] as $rung) {
+            $price = (float) $rung['price'];
+            $discount = $first > 0.0 ? max(0.0, ($first - $price) / $first) : 0.0;
+            $source = (string) $rung['source'];
+            $rows[] = [
+                'min_qty' => (float) $rung['min_qty'],
+                'max_qty' => $rung['max_qty'],
+                'range' => self::ladderRangeLabel((float) $rung['min_qty'], $rung['max_qty']),
+                'label' => $rung['label'],
+                'price' => $price,
+                'price_input' => number_format($price, $scale, '.', ''),
+                'unit' => $unit,
+                'discount' => round($discount, 4),
+                'discount_label' => $discount > 0.0 ? '-' . number_format($discount * 100, 1) . '%' : '基准价',
+                'source' => $source,
+                'source_label' => self::ladderSourceLabel($source),
+                'note' => self::ladderSourceNote($source),
+                'input_name' => $prefix . '[' . (int) round((float) $rung['min_qty']) . ']',
+                'is_anchor' => $source === 'explicit',
+            ];
+        }
+
+        return $rows;
+    }
+
     // ------------------------------------------------------------------
     // 内部实现
     // ------------------------------------------------------------------
@@ -1222,6 +1647,89 @@ final class PricingEngine
         }
 
         return $best;
+    }
+
+    /** @return array<string, mixed> */
+    private static function optimizeFailure(string $message): array
+    {
+        return [
+            'ok' => false,
+            'errors' => [$message],
+            'warnings' => [],
+            'ladder' => null,
+            'rows' => [],
+            'changes' => [],
+            'summary' => [],
+        ];
+    }
+
+    /** 对数数量上的几何插值：数量越接近高档，价格越接近高档价。 */
+    private static function interpolateLadderPrice(
+        float $lowPrice,
+        float $lowQty,
+        float $highPrice,
+        float $highQty,
+        float $qty
+    ): float {
+        if ($lowQty <= 0.0 || $highQty <= $lowQty) {
+            return $lowPrice;
+        }
+        if ($qty <= $lowQty) {
+            return $lowPrice;
+        }
+        if ($qty >= $highQty) {
+            return $highPrice;
+        }
+        $t = (log($qty) - log($lowQty)) / (log($highQty) - log($lowQty));
+
+        return exp(log($lowPrice) + $t * (log($highPrice) - log($lowPrice)));
+    }
+
+    /** 视图友好区间：1–9 / 10–99 / 1,000–4,999 / 10,000,000+。 */
+    private static function ladderRangeLabel(float $minQty, ?float $maxQty): string
+    {
+        $format = static function (float $value): string {
+            return $value >= 1000.0
+                ? number_format($value, 0, '.', ',')
+                : number_format($value, 0, '.', '');
+        };
+        if ($maxQty === null) {
+            return $format($minQty) . '+';
+        }
+
+        return $format($minQty) . '–' . $format($maxQty - 1.0);
+    }
+
+    private static function ladderSourceLabel(string $source): string
+    {
+        return match ($source) {
+            'explicit' => '手工定价',
+            'inherited' => '继承上一档',
+            'default_flat' => '默认同 10K',
+            'interpolated' => '按目标插值',
+            'target' => '10K 目标价',
+            'floor' => '毛利兜底',
+            'capped' => '折扣封顶',
+            'inversion_fix' => '反倒挂修正',
+            'step_clamped' => '降幅收紧',
+            default => '自动生成',
+        };
+    }
+
+    private static function ladderSourceNote(string $source): string
+    {
+        return match ($source) {
+            'explicit' => '手工填写的锚点价',
+            'inherited' => '未单独定价，沿用上一档',
+            'default_flat' => '10K 之后默认与 10K 同价',
+            'interpolated' => '在锚点之间按数量几何插值',
+            'target' => '采用给定的 10K 目标价',
+            'floor' => '低于毛利底线，已抬到最低售价',
+            'capped' => '超过最大折扣，已抬到允许最低价',
+            'inversion_fix' => '原价会导致买多总价更低，已修正',
+            'step_clamped' => '相邻降幅过大，已收紧',
+            default => '',
+        };
     }
 
     /** @param array<string, mixed> $ladder */

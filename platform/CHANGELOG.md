@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.24.0 — 2026-11-26
+
+### Agent Team Persistence & Pricing Optimizer
+- 30 个 Agent 的注册表、上下文胶囊、DSH profile 备份与自动启动协议。
+- `agent-team-boot.php` 分批计划、校验与根 Agent 自动加载。
+- 量价阶梯 10 档优化器与 148 条 pricing tests。
+
 ## 3.23.0 — 2026-11-26
 
 ### Search Engine & Optimization Catalog
