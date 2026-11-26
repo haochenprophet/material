@@ -64,17 +64,20 @@ final class SitemapBuilder
     }
 
     /** sitemap 索引：页面、商品分片、企业。 */
-    public static function sitemapIndex(?PDO $pdo): string
+    public static function sitemapIndex(?PDO $pdo, int $perPage = 50000): string
     {
+        $perPage = max(1, min(50000, $perPage));
         $count = 0;
         if ($pdo !== null) {
             try {
-                $count = (int) $pdo->query("SELECT COUNT(*) FROM listing WHERE status='listed' AND deleted_at IS NULL")->fetchColumn();
+                $stmt = $pdo->prepare("SELECT COUNT(*) FROM listing WHERE status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > ?)");
+                $stmt->execute([date('Y-m-d H:i:s')]);
+                $count = (int) $stmt->fetchColumn();
             } catch (Throwable $e) {
                 AppLog::warning(__FILE__, $e);
             }
         }
-        $chunks = max(1, (int) ceil($count / 50000));
+        $chunks = max(1, (int) ceil($count / $perPage));
         $entries = ['/sitemaps/pages.xml'];
         for ($i = 1; $i <= $chunks; $i++) { $entries[] = '/sitemaps/products-' . $i . '.xml'; }
         $entries[] = '/enterprises/sitemap.xml';

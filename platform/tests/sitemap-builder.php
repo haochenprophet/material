@@ -29,6 +29,8 @@ $chunk=SitemapBuilder::productChunk($pdo,1,1);
 sm_check('商品分片分页',str_contains($chunk,'/p/p1')&&!str_contains($chunk,'/p/p4'));
 $index=SitemapBuilder::sitemapIndex($pdo);
 sm_check('sitemap index',str_contains($index,'<sitemapindex')&&str_contains($index,'/sitemaps/pages.xml')&&str_contains($index,'/sitemaps/products-1.xml'));
+$indexSmall=SitemapBuilder::sitemapIndex($pdo,1);
+sm_check('索引按有效商品分片',str_contains($indexSmall,'/sitemaps/products-2.xml')&&!str_contains($indexSmall,'/sitemaps/products-3.xml'));
 $noDb=SitemapBuilder::productSitemap(null);
 sm_check('无数据库仍返回静态 sitemap',str_contains($noDb,'<urlset') && !str_contains($noDb,'/p/p1'));
 sm_check('不收录 noindex 的 /tasks',!str_contains($noDb,'<loc>/tasks</loc>'));
