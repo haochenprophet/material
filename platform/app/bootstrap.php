@@ -84,7 +84,7 @@ header('X-Frame-Options: SAMEORIGIN');
 header('X-Permitted-Cross-Domain-Policies: none');
 header('Permissions-Policy: camera=(self), microphone=(), geolocation=()');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-" . $cspNonce . "'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-" . $cspNonce . "'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
 if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
     header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
 }
