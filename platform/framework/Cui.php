@@ -34,7 +34,8 @@ final class Cui
             return $url;
         }
         $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
-        if ($host === '') {
+        // Host 头只能作为严格校验后的 URL 主机，防止 Host header 注入 canonical/sitemap/JSON-LD。
+        if ($host === '' || preg_match('/^[A-Za-z0-9.-]+(?::[0-9]{1,5})?$/', $host) !== 1) {
             return $url;
         }
         $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')

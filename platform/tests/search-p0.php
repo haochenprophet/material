@@ -24,6 +24,9 @@ p0_check('商品 BreadcrumbList', str_contains($detail, "'@type' => 'BreadcrumbL
 $oldHost = $_SERVER['HTTP_HOST'] ?? null;
 $_SERVER['HTTP_HOST'] = 'example.test';
 p0_check('canonical 绝对 URL', Cui::absoluteUrl('/search') === 'http://example.test/search');
+$_SERVER['HTTP_HOST'] = 'evil.test"><script>';
+p0_check('Host 头注入拒绝', Cui::absoluteUrl('/search') === '/search');
+$_SERVER['HTTP_HOST'] = 'example.test';
 if ($oldHost === null) { unset($_SERVER['HTTP_HOST']); } else { $_SERVER['HTTP_HOST'] = $oldHost; }
 p0_check('商品 JSON-LD 使用绝对 URL', str_contains($detail, "Cui::absoluteUrl('/p/p'"));
 p0_check('商品成色映射', str_contains($detail, "'new' => 'NewCondition'") && str_contains($detail, "'refurb' => 'RefurbishedCondition'"));
