@@ -63,13 +63,22 @@ final class OrderLifecycleService
         $this->pdo->beginTransaction();
         try {
             $lock = $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
-            $stmt = $this->pdo->prepare("SELECT order_id,amount,status FROM payment WHERE payment_no=?{$lock}");
+            $stmt = $this->pdo->prepare("SELECT order_id,amount,currency,status FROM payment WHERE payment_no=?{$lock}");
             $stmt->execute([$paymentNo]);
             $p = $stmt->fetch(PDO::FETCH_ASSOC);
             if (!is_array($p)) { throw new RuntimeException('支付单不存在'); }
+            $order = $this->pdo->prepare('SELECT total,currency,status FROM sales_order WHERE id=?');
+            $order->execute([(int) $p['order_id']]);
+            $o = $order->fetch(PDO::FETCH_ASSOC);
+            if (!is_array($o)) { throw new RuntimeException('订单不存在'); }
+            if (abs((float) $o['total'] - (float) $p['amount']) > 0.0001) { throw new RuntimeException('支付金额与订单不一致'); }
+            if ((string) $o['currency'] !== (string) $p['currency']) { throw new RuntimeException('支付币种与订单不一致'); }
+            if (!in_array((string) $o['status'], ['pending_payment', 'paid'], true)) { throw new RuntimeException('订单状态不可收款'); }
             if ((string) $p['status'] === 'succeeded') { $this->pdo->commit(); return ['payment_no' => $paymentNo, 'status' => 'succeeded', 'duplicate' => true]; }
             $this->pdo->prepare("UPDATE payment SET status='succeeded',external_id=?,paid_at=CURRENT_TIMESTAMP WHERE payment_no=?")->execute([$externalId, $paymentNo]);
-            $this->pdo->prepare("UPDATE sales_order SET status='paid',paid_amount=?,paid_at=CURRENT_TIMESTAMP WHERE id=?")->execute([(float) $p['amount'], (int) $p['order_id']]);
+            $up = $this->pdo->prepare("UPDATE sales_order SET status='paid',paid_amount=?,paid_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending_payment'");
+            $up->execute([(float) $p['amount'], (int) $p['order_id']]);
+            if ($up->rowCount() === 0 && (string) $o['status'] !== 'paid') { throw new RuntimeException('订单状态已变化'); }
             $this->pdo->commit();
             return ['payment_no' => $paymentNo, 'status' => 'succeeded', 'duplicate' => false];
         } catch (Throwable $e) {
@@ -110,7 +119,7 @@ final class OrderLifecycleService
             $stmt->execute([$orderNo]);
             $o = $stmt->fetch(PDO::FETCH_ASSOC);
             if (!is_array($o)) { throw new RuntimeException('订单不存在'); }
-            if (!in_array((string) $o['status'], ['pending_payment', 'paid'], true)) { throw new RuntimeException('当前状态不可取消'); }
+            if (!in_array((string) $o['status'], ['pending_payment'], true)) { throw new RuntimeException('仅待支付订单可取消'); }
             $rows = $this->pdo->prepare("SELECT id,material_id,warehouse_id,lot_id,qty FROM stock_reservation WHERE ref_type='order' AND ref_id=? AND status='active'");
             $rows->execute([$orderNo]);
             foreach ($rows->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) {

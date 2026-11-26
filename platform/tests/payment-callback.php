@@ -7,8 +7,8 @@ function pc_check(string $label,bool $ok):void{global $pass,$fail;if($ok){$pass+
 echo '支付回调 tests · v'.APP_VERSION.PHP_EOL.PHP_EOL;
 $pdo=new PDO('sqlite::memory:');$pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 $pdo->exec("CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT,payment_no TEXT UNIQUE,order_id INTEGER,channel TEXT,amount REAL,currency TEXT,status TEXT,external_id TEXT,idempotency_key TEXT UNIQUE,paid_at TEXT)");
-$pdo->exec("CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT,order_no TEXT,status TEXT,paid_amount REAL,paid_at TEXT)");
-$pdo->exec("INSERT INTO sales_order (id,order_no,status,paid_amount) VALUES (1,'SO-1','pending_payment',0)");
+$pdo->exec("CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT,order_no TEXT,status TEXT,total REAL DEFAULT 100,currency TEXT DEFAULT 'CNY',paid_amount REAL,paid_at TEXT)");
+$pdo->exec("INSERT INTO sales_order (id,order_no,status,total,currency,paid_amount) VALUES (1,'SO-1','pending_payment',100,'CNY',0)");
 $pdo->exec("INSERT INTO payment (payment_no,order_id,channel,amount,currency,status,idempotency_key) VALUES ('PAY-1',1,'wechat',100,'CNY','created','idem-1')");
 $svc=new PaymentWebhookService($pdo,'0123456789abcdef');
 $payload=['payment_no'=>'PAY-1','external_id'=>'wx-1','amount'=>100,'status'=>'succeeded','timestamp'=>time()];

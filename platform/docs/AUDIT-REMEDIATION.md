@@ -86,3 +86,14 @@ p95 399ms / p99 412ms
 3. 生产 PHP-FPM/Nginx + k6 多机压测；
 4. 历史迁移纳入 ledger、索引清理逐项人工确认；
 5. 将 RfqEngine/InvoiceTaxEngine/AfterSalesService/GeneralLedger 等接入请求链路。
+
+
+## 七、支付专项整改（本轮）
+
+- 新增 OrderLifecycleService 真实链路（下单→库存预占→支付→结算→取消）。
+- 新增 /api/v1/checkout 与 /api/v1/payments/callback。
+- 回调增加 HMAC、时间戳、金额/订单/币种校验、幂等；未配置密钥 fail closed。
+- 退款改为只累加 efunded_amount，不再改写支付原额。
+- 结算负净额不再被 max(0) 抹平；状态流转受控。
+- 修复 RefundEngine 重复累加历史退款。
+- 遗留：退款单/双人复核、回调事件落库、渠道证书验签、结算冻结、payout、渠道账单对账、总账落库、真实渠道接入。

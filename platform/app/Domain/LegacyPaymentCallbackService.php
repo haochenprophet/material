@@ -5,7 +5,7 @@ declare(strict_types=1);
  * 支付回调：HMAC 验签 → 事件解析 → 金额校验 → 幂等 → 状态流转。
  * 不接真实支付机构；生产需时间戳/重放窗口/IP 白名单/证书验签。
  */
-final class PaymentCallbackService
+final class LegacyPaymentCallbackService
 {
     public function sign(string $payload, string $secret): string
     {

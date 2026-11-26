@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.12.0 — 2026-11-26
+
+### Payment Semantics & Scheme
+- 053 payment refunded_amount/version；退款不再改写支付原额。
+- 结算负净额保留、状态流转受控、RefundEngine 累计修复。
+- 新增 PAYMENT-SCHEME 方案；回调/下单链路校验订单金额/币种。
+
 ## 3.11.0 — 2026-11-26
 
 ### Checkout & Payment Callback API

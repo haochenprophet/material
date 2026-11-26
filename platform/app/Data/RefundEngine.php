@@ -14,7 +14,9 @@ final class RefundEngine
         if ($orderTotal <= 0 || $amount <= 0 || $amount > $orderTotal) { throw new InvalidArgumentException('退款金额非法'); }
         if (trim($reason) === '') { throw new InvalidArgumentException('退款原因不能为空'); }
         $state = $this->orders[$orderId] ?? ['refunded' => 0.0, 'keys' => []];
-        foreach ($priorRefunds as $key => $value) { $state['keys'][(string) $key] = (float) $value; $state['refunded'] += (float) $value; }
+        if (!isset($this->orders[$orderId])) {
+            foreach ($priorRefunds as $key => $value) { $state['keys'][(string) $key] = (float) $value; $state['refunded'] += (float) $value; }
+        }
         if (isset($state['keys'][$idempotencyKey])) {
             return ['order_id' => $orderId, 'amount' => $state['keys'][$idempotencyKey], 'duplicate' => true, 'remaining' => round($orderTotal - $state['refunded'], 2), 'cumulative' => round($state['refunded'], 2)];
         }
