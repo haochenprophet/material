@@ -69,7 +69,7 @@ catch (Throwable $e) {
 
 | ID | 优先级 | 问题 | 落点 | 验收 |
 |---|---|---|---|---|
-| F-003 | P0 | robots.txt Sitemap 仍是 127.0.0.1 | `public/robots.txt` / 部署配置 | 生产域名/可配置 |
+| F-003 | P0 | robots.txt Sitemap 仍是 127.0.0.1 | `public/robots.txt` / `bin/render-robots.php` | **DONE**：生成 https://material.example.com/sitemap.xml，seo 11 PASS |
 | F-004 | P0 | `sc_search_index` 无 FULLTEXT 且为空 | `database/review/083...` + backfill | 评审后执行并验证 |
 | F-005 | P0 | 搜索零结果无系统放宽容错 | `PdoSearchRepository` / `search.php` | 零结果率下降，有测试 |
 | F-006 | P1 | 页面空 catch 吞掉 DB 错误 | 13 个 views | 记录日志/降级提示 |

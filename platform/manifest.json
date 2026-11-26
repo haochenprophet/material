@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T20:31:58+08:00",
+    "generated_at": "2026-11-26T20:36:13+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2326,6 +2326,11 @@
             "sha256": "27e47efeade8882fed74de81d31cab7fe0374e281321586d37707431ccc6bb5b",
             "mtime": "2026-11-26T15:51:53+08:00"
         },
+        "bin/render-robots.php": {
+            "size": 959,
+            "sha256": "d823e4b0b583bbdb9cb565d8b4c8bdf5b72a48855a07c7c0519fc8d6b0aadadf",
+            "mtime": "2026-11-26T20:36:07+08:00"
+        },
         "bin/rollback-plan.php": {
             "size": 1961,
             "sha256": "b70ccb381b2511b66b442cb2e25a26c69cd2cd3459c41cb7773aad8324fcc122",
@@ -3787,9 +3792,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 4260,
-            "sha256": "fe3333a7573465c5cf7edf1da13ad80139d8b31a565c0b0f31a416ab66f4df74",
-            "mtime": "2026-11-26T20:31:47+08:00"
+            "size": 4321,
+            "sha256": "6253d88ec5c874213b4aac965d2bba5b28f970b8741a410ed2df37f4e874f7cf",
+            "mtime": "2026-11-26T20:36:11+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4714,7 +4719,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T20:27:35+08:00"
+            "mtime": "2026-11-26T20:32:24+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6427,9 +6432,9 @@
             "mtime": "2026-11-25T22:20:26+08:00"
         },
         "public/robots.txt": {
-            "size": 100,
-            "sha256": "914d3f51e0d934c47b26d917cefe98bdfb69d975131e924c73d03a36e9c98211",
-            "mtime": "2026-11-25T22:22:54+08:00"
+            "size": 107,
+            "sha256": "b212b957d314a6bfcc62d911272fb40565b051928315b480401c7bedd30aa50c",
+            "mtime": "2026-11-26T20:36:08+08:00"
         },
         "public/router.php": {
             "size": 406,
@@ -7927,9 +7932,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/seo.php": {
-            "size": 1535,
-            "sha256": "706c9e63b39bb905824f89c4600c2eaadbb5ffe80565bbf2d1b45feef1d1c614",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 1667,
+            "sha256": "9e770d8bc877ef58cc325353f22fd6f5d9e3042757e0553f7f211e02f574eaa6",
+            "mtime": "2026-11-26T20:36:07+08:00"
         },
         "tests/service-ticket.php": {
             "size": 2396,
