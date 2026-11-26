@@ -27,6 +27,8 @@ if ((string) $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'mysql') {
     exit(0);
 }
 $stats = ['listing' => 0, 'material' => 0, 'enterprise' => 0, 'written' => 0, 'skipped' => 0];
+$own = $execute && !$pdo->inTransaction();
+if ($own) { $pdo->beginTransaction(); }
 
 $upsert = static function (string $type, string $id, string $title, string $body, array $tags) use ($pdo, $execute, &$stats): void {
     $title = trim($title);
@@ -44,7 +46,8 @@ $upsert = static function (string $type, string $id, string $title, string $body
 $listing = $pdo->query("SELECT l.id, l.title, l.description, l.grade, m.part_number, m.name
     FROM listing l LEFT JOIN material m ON m.id = l.material_id
     WHERE l.status='listed' AND l.deleted_at IS NULL ORDER BY l.id LIMIT {$limit}");
-foreach ($listing->fetchAll(PDO::FETCH_ASSOC) as $r) {
+try {
+    foreach ($listing->fetchAll(PDO::FETCH_ASSOC) as $r) {
     $upsert('listing', (string) $r['id'], (string) ($r['title'] ?: $r['name']),
         trim(implode(' ', array_filter([(string) $r['description'], (string) $r['part_number'], (string) $r['name']]))),
         [(string) $r['grade'], (string) $r['part_number']]);
@@ -60,11 +63,17 @@ foreach ($material->fetchAll(PDO::FETCH_ASSOC) as $r) {
 
 $enterprise = $pdo->query("SELECT id, name, industry, public_summary FROM sc_enterprise
     WHERE status='active' ORDER BY id LIMIT {$limit}");
-foreach ($enterprise->fetchAll(PDO::FETCH_ASSOC) as $r) {
+    foreach ($enterprise->fetchAll(PDO::FETCH_ASSOC) as $r) {
     $upsert('enterprise', (string) $r['id'], (string) $r['name'],
         trim(implode(' ', array_filter([(string) $r['public_summary'], (string) $r['industry']]))),
         [(string) $r['industry']]);
+    }
+    if ($own) { $pdo->commit(); }
+} catch (Throwable $e) {
+    if ($own && $pdo->inTransaction()) { $pdo->rollBack(); }
+    throw $e;
 }
+if ($execute && $stats['written'] > 0) { SearchCacheInvalidator::search(); }
 
 echo ($execute ? 'EXECUTE' : 'DRY-RUN') . ' search index backfill' . PHP_EOL;
 echo 'listing=' . $stats['listing'] . ' material=' . $stats['material'] . ' enterprise=' . $stats['enterprise']

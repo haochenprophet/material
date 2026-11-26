@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T23:07:41+08:00",
+    "generated_at": "2026-11-26T23:10:29+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2417,9 +2417,9 @@
             "mtime": "2026-11-26T20:42:22+08:00"
         },
         "bin/search-index-backfill.php": {
-            "size": 3529,
-            "sha256": "92a44a9492e41a85cf83fd8b690a1e30dd80c15a0bb9d5fa769b96d1ce6b2d0c",
-            "mtime": "2026-11-26T20:19:34+08:00"
+            "size": 3843,
+            "sha256": "a1c90a1905bb476bd32cc027ec522e6078a16e46c375a4f74a0e957acea983d7",
+            "mtime": "2026-11-26T23:10:22+08:00"
         },
         "bin/search-index-doctor.php": {
             "size": 3798,
@@ -3842,9 +3842,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 12923,
-            "sha256": "af81b23685e45952e2f21884550d5e22325f4cc09242cb66a8ebc686610e1982",
-            "mtime": "2026-11-26T23:07:41+08:00"
+            "size": 13099,
+            "sha256": "9c6218da1467cbaac527fc8a937a369f7ed24617890ec3c722863aef349ff623",
+            "mtime": "2026-11-26T23:10:28+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4769,7 +4769,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T23:05:34+08:00"
+            "mtime": "2026-11-26T23:08:09+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
