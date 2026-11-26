@@ -27,6 +27,8 @@ $pages=SitemapBuilder::pageSitemap();
 sm_check('页面 sitemap 含品类',str_contains($pages,'<urlset')&&substr_count($pages,'/category/')===24);
 $chunk=SitemapBuilder::productChunk($pdo,1,1);
 sm_check('商品分片分页',str_contains($chunk,'/p/p1')&&!str_contains($chunk,'/p/p4'));
+$chunk2=SitemapBuilder::productChunk($pdo,2,1);
+sm_check('分片跳过过期商品',str_contains($chunk2,'/p/p4')&&!str_contains($chunk2,'/p/p3'));
 $index=SitemapBuilder::sitemapIndex($pdo);
 sm_check('sitemap index',str_contains($index,'<sitemapindex')&&str_contains($index,'/sitemaps/pages.xml')&&str_contains($index,'/sitemaps/products-1.xml'));
 $indexSmall=SitemapBuilder::sitemapIndex($pdo,1);
