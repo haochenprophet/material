@@ -76,7 +76,9 @@ final class PdoCreditRepository
         $stmt = $this->pdo->prepare("SELECT * FROM material_review WHERE material_id=? AND status='visible'");
         $stmt->execute([$materialId]);
         $reviews = $stmt->fetchAll() ?: [];
-        $grade = (string) ($this->pdo->query("SELECT COALESCE(MAX(grade),'NA') FROM listing WHERE material_id=" . $materialId . " AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)")->fetchColumn() ?: 'NA');
+        $gradeStmt = $this->pdo->prepare("SELECT COALESCE(MAX(grade),'NA') FROM listing WHERE material_id=? AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)");
+        $gradeStmt->execute([$materialId]);
+        $grade = (string) ($gradeStmt->fetchColumn() ?: 'NA');
         $credit = $this->scoring->material($reviews, ['grade' => $grade]);
         $before = $this->material($materialId);
         $this->upsertMaterial($materialId, $credit);
@@ -100,13 +102,22 @@ final class PdoCreditRepository
         $store = $this->pdo->prepare('SELECT * FROM store WHERE id=?');
         $store->execute([$storeId]);
         $s = $store->fetch() ?: [];
-        $listed = (int) ($this->pdo->query('SELECT COUNT(*) FROM listing WHERE store_id=' . $storeId . " AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)")->fetchColumn() ?: 0);
-        $materialsCount = (int) ($this->pdo->query('SELECT COUNT(DISTINCT material_id) FROM listing WHERE store_id=' . $storeId . " AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)")->fetchColumn() ?: 0);
-        $reviews = (int) ($this->pdo->query('SELECT COUNT(*) FROM material_review WHERE store_id=' . $storeId . " AND status='visible'")->fetchColumn() ?: 0);
-        $verified = (int) ($this->pdo->query('SELECT COUNT(*) FROM material_review WHERE store_id=' . $storeId . " AND status='visible' AND verified_purchase=1")->fetchColumn() ?: 0);
-        $avg = (float) ($this->pdo->query('SELECT COALESCE(AVG(rating),0) FROM material_review WHERE store_id=' . $storeId . " AND status='visible'")->fetchColumn() ?: 0);
-        $positive = (int) ($this->pdo->query('SELECT COUNT(*) FROM material_review WHERE store_id=' . $storeId . " AND status='visible' AND rating>=4")->fetchColumn() ?: 0);
-        $verifiedOrg = (int) ($this->pdo->query('SELECT COUNT(*) FROM org WHERE id=' . (int) ($s['org_id'] ?? 0) . " AND status='active'")->fetchColumn() ?: 0) === 1;
+        $listedStmt = $this->pdo->prepare("SELECT COUNT(*) FROM listing WHERE store_id=? AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)");
+        $listedStmt->execute([$storeId]);
+        $listed = (int) ($listedStmt->fetchColumn() ?: 0);
+        $materialsStmt = $this->pdo->prepare("SELECT COUNT(DISTINCT material_id) FROM listing WHERE store_id=? AND status='listed' AND deleted_at IS NULL AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)");
+        $materialsStmt->execute([$storeId]);
+        $materialsCount = (int) ($materialsStmt->fetchColumn() ?: 0);
+        $reviewStats = $this->pdo->prepare("SELECT COUNT(*) reviews, COALESCE(SUM(verified_purchase=1),0) verified, COALESCE(AVG(rating),0) avg_rating, COALESCE(SUM(rating>=4),0) positive FROM material_review WHERE store_id=? AND status='visible'");
+        $reviewStats->execute([$storeId]);
+        $rs = $reviewStats->fetch() ?: [];
+        $reviews = (int) ($rs['reviews'] ?? 0);
+        $verified = (int) ($rs['verified'] ?? 0);
+        $avg = (float) ($rs['avg_rating'] ?? 0);
+        $positive = (int) ($rs['positive'] ?? 0);
+        $orgStmt = $this->pdo->prepare("SELECT COUNT(*) FROM org WHERE id=? AND status='active'");
+        $orgStmt->execute([(int) ($s['org_id'] ?? 0)]);
+        $verifiedOrg = (int) $orgStmt->fetchColumn() === 1;
         $credit = $this->scoring->merchant($materials, [
             'store_rating' => (float) ($s['rating'] ?? 0),
             'listed_count' => $listed,
