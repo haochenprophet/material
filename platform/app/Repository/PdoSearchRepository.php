@@ -271,11 +271,14 @@ final class PdoSearchRepository
         $ngram = $this->hasNgram('listing');
         $boolean = (string) ($parsed['boolean'] ?? '');
         $like = $this->parser->likePattern((string) $parsed['normalized']);
+        $partPrefix = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], (string) $parsed['normalized']) . '%';
         if ($boolean !== '' && $ngram) {
-            $where[] = '(MATCH(l.title,l.description) AGAINST (? IN BOOLEAN MODE) OR m.part_number LIKE ? OR m.name LIKE ?)';
+            // 有 FULLTEXT 时不再用前后通配 LIKE 扫描全表：
+            // 标题/描述走 MATCH，料号保留“精确 + 前缀”命中（可使用普通索引）。
+            $where[] = '(MATCH(l.title,l.description) AGAINST (? IN BOOLEAN MODE) OR m.part_number = ? OR m.part_number LIKE ?)';
             $args[] = $boolean;
-            $args[] = $like;
-            $args[] = $like;
+            $args[] = (string) $parsed['normalized'];
+            $args[] = $partPrefix;
         } else {
             $where[] = '(l.title LIKE ? OR l.description LIKE ? OR m.part_number LIKE ? OR m.name LIKE ?)';
             array_push($args, $like, $like, $like, $like);
