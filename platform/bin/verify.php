@@ -259,6 +259,18 @@ $required = [
     'tests/material-quality.php',
     'tests/search-scale.php',
     'tests/party-invitation.php',
+    'app/Domain/PartyRoleActivationService.php',
+    'app/Repository/PdoMaterialPartitionPlanRepository.php',
+    'app/Data/SearchSyncService.php',
+    'app/Domain/SearchDegradationPolicy.php',
+    'app/Domain/RfqShardPolicy.php',
+    'app/Domain/InventoryReservationGuard.php',
+    'app/Domain/RoleWorkbench.php',
+    'app/Domain/ExportGuard.php',
+    'app/Domain/CapacityAlertRules.php',
+    'views/pages/workbench.php',
+    'tests/party-activation.php',
+    'tests/wave3-ops.php',
     'bin/db-capability-seed.php',
     'bin/db-capability-worker.php',
     'bin/db-task-distribute.php',
@@ -599,6 +611,7 @@ $routes = [
     '/qc/QC-20261124-018', '/ops/pick/P-1024', '/pda', '/admin/orders',
     '/seller/settlements', '/ui', '/trace', '/login', '/shops', '/shop/hqb-industrial', '/admin/credits',
     '/scale',
+    '/workbench',
 ];
 Auth::logout();
 Auth::attempt('admin@demo', 'demo123') ? ok('admin 登录（路由烟测）') : bad('admin 登录（路由烟测）');

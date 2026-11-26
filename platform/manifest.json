@@ -1,9 +1,9 @@
 {
     "app": "格物致知 MaterialGrid",
-    "version": "3.28.0",
-    "release": "git-ai-test-v3.28.0",
+    "version": "3.29.0",
+    "release": "git-ai-test-v3.29.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T15:06:55+08:00",
+    "generated_at": "2026-11-26T15:12:35+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -22,9 +22,9 @@
             "mtime": "2026-11-26T14:09:50+08:00"
         },
         "CHANGELOG.md": {
-            "size": 65952,
-            "sha256": "f8f577734b52d9ff32abedcdffcb30f23b78ffe0675894f06bc08a638e861e9d",
-            "mtime": "2026-11-26T15:06:46+08:00"
+            "size": 66221,
+            "sha256": "3f80e871798b2c5fa9d2db1e3cc5b1ebc110c9cf6da663340dc078beaac5385a",
+            "mtime": "2026-11-26T15:12:34+08:00"
         },
         "README.md": {
             "size": 2934,
@@ -33,8 +33,8 @@
         },
         "VERSION": {
             "size": 8,
-            "sha256": "e29a903324fdb71cc60fde217e3c1a3390ca9b87af9a7853c4276e032bf55237",
-            "mtime": "2026-11-26T15:06:46+08:00"
+            "sha256": "98b4c7c07d93e53c4ac92ed8b957f1393f1a734db54a4a31d19a8905514680dc",
+            "mtime": "2026-11-26T15:12:34+08:00"
         },
         "api/openapi.json": {
             "size": 4610,
@@ -139,7 +139,7 @@
         "app/Data/CrossShardJoinPlan.php": {
             "size": 4822,
             "sha256": "f0100b26cbcb20ed2a2abf0c4d0a49704aafd4537e02d8de39cab16cdefcfda9",
-            "mtime": "2026-11-26T15:04:19+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "app/Data/DataConsistencyChecker.php": {
             "size": 3127,
@@ -236,6 +236,11 @@
             "sha256": "329ef7c6dda01152e93ccc8b75b2526b3eddf5c0c79b4ec2e16efdf8f8a1f76b",
             "mtime": "2026-11-25T22:45:21+08:00"
         },
+        "app/Data/MaterialImportPipeline.php": {
+            "size": 2705,
+            "sha256": "1e3e90d13a3036a0a52421176a488ca5e781a25182ef937f42fdb1fd0291009a",
+            "mtime": "2026-11-26T15:12:05+08:00"
+        },
         "app/Data/MaterialImportPlanner.php": {
             "size": 3038,
             "sha256": "8eae01d9f369c901fa72ee2ca9216f69e5d0df4801a1157156a64950aa4edd0c",
@@ -244,7 +249,7 @@
         "app/Data/MaterialImportSession.php": {
             "size": 3434,
             "sha256": "e61dbc184638e00dd077e30a96711168c4235ef2376fe165ad091ac363b26551",
-            "mtime": "2026-11-26T15:04:37+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "app/Data/MetricsRegistry.php": {
             "size": 3164,
@@ -371,6 +376,11 @@
             "sha256": "2d56318584bb657115d52b00be9b671ba5a109dc4cd8f35c5475028951a286eb",
             "mtime": "2026-11-26T09:38:39+08:00"
         },
+        "app/Data/ReservationBatchPlanner.php": {
+            "size": 2282,
+            "sha256": "5e81a943de8e26d0c81384198652747e8ecb1f02253542cae3af69bf121545aa",
+            "mtime": "2026-11-26T15:12:20+08:00"
+        },
         "app/Data/RevenueEngine.php": {
             "size": 2071,
             "sha256": "395684d9fa6a7f9054fcd81e083b4acdecbb70f82dcae7d8a0ff9e0f331af58f",
@@ -401,6 +411,11 @@
             "sha256": "e4921a0087f1f0d22f643c0f13eeec69e1b60ddf318d7306a1729a943b2b1df4",
             "mtime": "2026-11-26T15:02:07+08:00"
         },
+        "app/Data/SearchBulkSender.php": {
+            "size": 3027,
+            "sha256": "ce081147ee161ecc79c924318c20495de2d3d9d9f02c514c2f638ae0fef3bd32",
+            "mtime": "2026-11-26T15:12:13+08:00"
+        },
         "app/Data/SearchOptimization2000.php": {
             "size": 36758,
             "sha256": "9bba532b518a2361f52ef1a0f540902246f22a94228bef400694eac0742c2a29",
@@ -420,6 +435,11 @@
             "size": 3401,
             "sha256": "791ebb7a69ed30497bffdb30ffafe7b1dbb7c912d0de911a9ee557a6b19ccfb2",
             "mtime": "2026-11-26T15:02:07+08:00"
+        },
+        "app/Data/SearchSyncService.php": {
+            "size": 2784,
+            "sha256": "8929349208b26ebc27bffc614a6e590e729a27b3c127980a8ffb6b0a08ce1197",
+            "mtime": "2026-11-26T15:09:18+08:00"
         },
         "app/Data/SecretBox.php": {
             "size": 1778,
@@ -531,6 +551,11 @@
             "sha256": "2346b8bc5670c2322d5593d6f3a9342e0e8290553dc8cf6eb7e2f460fffc2a42",
             "mtime": "2026-11-25T19:11:43+08:00"
         },
+        "app/Domain/CapacityAlertRules.php": {
+            "size": 3147,
+            "sha256": "7eb950dbe3432380025eaf7c8eae03d828f8f53babe7b9c63e4e65c85c621447",
+            "mtime": "2026-11-26T15:08:18+08:00"
+        },
         "app/Domain/CatalogDetailPresenter.php": {
             "size": 1729,
             "sha256": "0478f9742c439cdb4201d3104411d9e72cfa55b4ddd1c97db817900454252daa",
@@ -564,7 +589,12 @@
         "app/Domain/EnterpriseKycService.php": {
             "size": 5351,
             "sha256": "9bef74b67b01ff928fd124110db763e7cb147a8fb99b82c15e5b492f13c1edc1",
-            "mtime": "2026-11-26T15:03:11+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
+        },
+        "app/Domain/ExportGuard.php": {
+            "size": 2933,
+            "sha256": "1b16e1a2a3255d3b8701dc432a4c62331df71ea32551c1abe860cd4409c90c23",
+            "mtime": "2026-11-26T15:08:11+08:00"
         },
         "app/Domain/FacetAggregator.php": {
             "size": 3428,
@@ -585,6 +615,11 @@
             "size": 729,
             "sha256": "533fc44f03fe8b749028925c2d7131e6f1bcf3dfea9e4e13eae3d07b4e65af5e",
             "mtime": "2026-11-25T10:50:22+08:00"
+        },
+        "app/Domain/InventoryReservationGuard.php": {
+            "size": 3159,
+            "sha256": "367bc5df0cc15bc1bc3ee9e199a8088bb2afb4023f59d86fae4bdc3d33d11246",
+            "mtime": "2026-11-26T15:09:25+08:00"
         },
         "app/Domain/LedgerService.php": {
             "size": 3178,
@@ -615,6 +650,11 @@
             "size": 3446,
             "sha256": "05149994bd179d445e6b1655bf030a147eea3c4f977c06322a740513a0f3da28",
             "mtime": "2026-11-26T15:02:07+08:00"
+        },
+        "app/Domain/MaterialDedupReviewService.php": {
+            "size": 2398,
+            "sha256": "291184453c2ace515563ddc05b7ed1f8c0107df7b6e317c2c0684c442f287bed",
+            "mtime": "2026-11-26T15:11:57+08:00"
         },
         "app/Domain/MaterialMasterService.php": {
             "size": 508,
@@ -661,6 +701,11 @@
             "sha256": "84febe09b32d371518aac821c697ec29a93786fd48c90709ec569b31ce6f5ff5",
             "mtime": "2026-11-26T14:47:24+08:00"
         },
+        "app/Domain/PartyRoleActivationService.php": {
+            "size": 4850,
+            "sha256": "9db1b08f8c14b5d644df72cebfeebbb77e4b67f7e53076c709430a7017709e08",
+            "mtime": "2026-11-26T15:09:13+08:00"
+        },
         "app/Domain/PaymentService.php": {
             "size": 2767,
             "sha256": "c9df165b7ce79211170ebd8f73cb90307bca19a5ab8c6e5231ef59db52faf8af",
@@ -669,7 +714,7 @@
         "app/Domain/PiiMasker.php": {
             "size": 3540,
             "sha256": "a4c1969cb8b524d47a5795101626146e274fa1c31e1ea53f8c8fc880b8e89e67",
-            "mtime": "2026-11-26T15:04:01+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "app/Domain/Pricing.php": {
             "size": 2937,
@@ -686,10 +731,35 @@
             "sha256": "f259c400f9be48fc220d7cf3d19088d1f797b7a5dff0e583eb2ee0391489759f",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
+        "app/Domain/RfqQuoteReadModel.php": {
+            "size": 3263,
+            "sha256": "e5d1675969f637857c9f56ddb5df6beaae2046d10d6b71b35c8b7d736f80400c",
+            "mtime": "2026-11-26T15:12:20+08:00"
+        },
+        "app/Domain/RfqShardPolicy.php": {
+            "size": 2725,
+            "sha256": "0dad056a8a5f6f4219f6c671f667086760629d2d28ac58ac9471423c323cc32b",
+            "mtime": "2026-11-26T15:09:25+08:00"
+        },
+        "app/Domain/RoleWorkbench.php": {
+            "size": 4026,
+            "sha256": "c7506ccec182d65875ad6c4957f81f7e1bef44988c114285adf7ae9e924a8c8b",
+            "mtime": "2026-11-26T15:08:11+08:00"
+        },
+        "app/Domain/SearchDegradationPolicy.php": {
+            "size": 2269,
+            "sha256": "52f58857fe0f60fb43770d75245ede5ceef9a655b9d9e42cab0dbdb6c68113bf",
+            "mtime": "2026-11-26T15:09:18+08:00"
+        },
         "app/Domain/SearchDocBuilder.php": {
             "size": 4432,
             "sha256": "d8628b88be9f5536484aab6179b20b2e9ba7d7dc45aa292c79226bb6df4f5d5b",
             "mtime": "2026-11-26T15:02:07+08:00"
+        },
+        "app/Domain/SearchEventLogger.php": {
+            "size": 2697,
+            "sha256": "6349f170f4a05f918763742480f784ecd30749ebf5ca9c96bd0bf956efe7fae6",
+            "mtime": "2026-11-26T15:12:13+08:00"
         },
         "app/Domain/SearchSuggestionBuilder.php": {
             "size": 2415,
@@ -725,6 +795,16 @@
             "size": 6786,
             "sha256": "5490ff1890171132395f83a32a43dfeba96ba1c7a8a8e3c26299ff104ca4cc96",
             "mtime": "2026-11-25T19:08:42+08:00"
+        },
+        "app/Domain/ViewportBudget.php": {
+            "size": 2457,
+            "sha256": "bfec4f980982019495a9fa2819cfa4b5d0fe3ed81fed6fb19461f8d372941e90",
+            "mtime": "2026-11-26T15:11:51+08:00"
+        },
+        "app/Domain/WorkbenchPageData.php": {
+            "size": 2479,
+            "sha256": "64dc361556c98cea05b87364ffc59941e2db0a4124e2e4392efa47ab7c8f35bb",
+            "mtime": "2026-11-26T15:11:51+08:00"
         },
         "app/Infra/Database.php": {
             "size": 1033,
@@ -886,15 +966,20 @@
             "sha256": "939e0221ec3eacd53b84ad6b7e30f9c06a19635a9758307472e0b85808a62fb1",
             "mtime": "2026-11-25T19:16:20+08:00"
         },
+        "app/Repository/PdoMaterialPartitionPlanRepository.php": {
+            "size": 3491,
+            "sha256": "07e53ec1df1fb7d5a3e21b4c163cd0851be618921063f1bb23dc482892294553",
+            "mtime": "2026-11-26T15:09:47+08:00"
+        },
         "app/Repository/PdoMaterialRepository.php": {
             "size": 1751,
             "sha256": "1700dfee0112bc9ae92339091167ca34d1e3db2d6c384132c30f530caee22db7",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Repository/PdoMaterialScaleRepository.php": {
-            "size": 7287,
-            "sha256": "fa684c3466b05a6d9230ce24a04225263169b659132d7fc74aeaf0d150436ef1",
-            "mtime": "2026-11-26T15:02:07+08:00"
+            "size": 9013,
+            "sha256": "a7925a3b0daad5e731ce677446b26a50114a26182d11d6b7af22bf58028f9ddc",
+            "mtime": "2026-11-26T15:12:05+08:00"
         },
         "app/Repository/PdoMerchantKycRepository.php": {
             "size": 3456,
@@ -1012,9 +1097,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 91052,
-            "sha256": "a0233bd9ed62175ed6e6bce6e1eaba5eca6072ed76e6ccf942cd8cb77e489569",
-            "mtime": "2026-11-26T14:47:24+08:00"
+            "size": 91172,
+            "sha256": "bb99d45eeb87f54b9a05ffa3d9c361627af2b570965bfd19a63d799f599625ff",
+            "mtime": "2026-11-26T15:08:27+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -1229,7 +1314,7 @@
         "bin/check-cross-shard-sql.php": {
             "size": 2906,
             "sha256": "9fc8bd1f25c2130e673988f99ce62aa060e9df8f85b8d1cd728fe4cd0aa68270",
-            "mtime": "2026-11-26T15:04:39+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "bin/checkpoint.php": {
             "size": 8323,
@@ -1487,9 +1572,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 13904,
-            "sha256": "f0c30c7ff71899521343275dabbe2033f670351a531e063f5f3f33b4ec437ce7",
-            "mtime": "2026-11-26T15:06:45+08:00"
+            "size": 14036,
+            "sha256": "056c7146c97af7987008798e7f07985d951b289e8fa0a3511b151fe2553a7f7d",
+            "mtime": "2026-11-26T15:12:34+08:00"
         },
         "bin/rollback-plan.php": {
             "size": 1961,
@@ -1497,9 +1582,9 @@
             "mtime": "2026-11-25T22:25:07+08:00"
         },
         "bin/run-domain-tests.php": {
-            "size": 1843,
-            "sha256": "a7340dfb5ba79d7eace5ddb54062b0fa6c89ecbd57f0147a06263d073d23e652",
-            "mtime": "2026-11-26T15:05:00+08:00"
+            "size": 1990,
+            "sha256": "2e27330c41e972182edfcf6f8d60ba8c52723d196b6bbd41ed46f415815685db",
+            "mtime": "2026-11-26T15:10:20+08:00"
         },
         "bin/runbook.php": {
             "size": 1288,
@@ -1509,7 +1594,7 @@
         "bin/scale-metrics.php": {
             "size": 3073,
             "sha256": "2fae178b41255ca42d528a587fc6127c9a60447ef87c978879b0f2dcaa8827d6",
-            "mtime": "2026-11-26T15:02:18+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "bin/scale-model.php": {
             "size": 2038,
@@ -1602,9 +1687,9 @@
             "mtime": "2026-11-25T15:08:48+08:00"
         },
         "bin/verify.php": {
-            "size": 29770,
-            "sha256": "4713d90fe95f28654c993e62fd87e385d9125e5ae24c8892eab40f57cd9b50bf",
-            "mtime": "2026-11-26T15:05:00+08:00"
+            "size": 30272,
+            "sha256": "8f27a4c15578b5c7277c7136f26e827e52b99bc1eace0ab7ee3c08fb2ddbe571",
+            "mtime": "2026-11-26T15:10:29+08:00"
         },
         "bin/website-optimization.php": {
             "size": 5727,
@@ -2323,8 +2408,8 @@
         },
         "docs/CLOSURE-REPORT.md": {
             "size": 10064,
-            "sha256": "b3fc9b3e73294d2258b8ef713f8976e1dc1140acf8be00591e0c50d4496d93b9",
-            "mtime": "2026-11-26T15:06:46+08:00"
+            "sha256": "1fe6da838593779a65005d5349f6b4677f4bd27e6e086ab6ad7c03c32d7c93f2",
+            "mtime": "2026-11-26T15:12:34+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -3117,19 +3202,19 @@
             "mtime": "2026-11-25T22:27:58+08:00"
         },
         "docs/SCALE-10000-EXECUTION-LOG.md": {
-            "size": 11474,
-            "sha256": "4a688fe147af9fec40a3039d634855b0a53b84a1305e0acacdad5fce1714aa6d",
-            "mtime": "2026-11-26T15:05:15+08:00"
+            "size": 13078,
+            "sha256": "05d84881957da58a7b521988201c84997d73ea36143fe8a66fd926ae8475c54d",
+            "mtime": "2026-11-26T15:10:43+08:00"
         },
         "docs/SCALE-DATA-ARCHITECTURE-100K-10M.md": {
-            "size": 16448,
-            "sha256": "473b58a1ca52f0f88a63a4321f384e8b05a63746a8d511ceb0a4120d57924bfa",
-            "mtime": "2026-11-26T15:05:22+08:00"
+            "size": 17558,
+            "sha256": "39bf20dfbdaf4a96821a08487c91129d305906b4b6b6d73154f9dc0812b8f506",
+            "mtime": "2026-11-26T15:10:49+08:00"
         },
         "docs/SCALE-TASK-QUEUE-10000.md": {
-            "size": 2848920,
-            "sha256": "fa87b006c74cf1c5817f1a3ac8d3dd63d27212b97cbcdb7cf408c4182f3db155",
-            "mtime": "2026-11-26T15:04:57+08:00"
+            "size": 2848866,
+            "sha256": "bc1c7b37753aa8fa4967f9c4a807906f3df057d72dc632e6c9704b7c9941334a",
+            "mtime": "2026-11-26T15:10:35+08:00"
         },
         "docs/SEARCH-ENGINE.md": {
             "size": 3594,
@@ -3288,8 +3373,8 @@
         },
         "docs/TEST-MATRIX.md": {
             "size": 4848,
-            "sha256": "5da735b1b753ef1f0064f371f7a5de166f469d2fc98404caff211407afc83d89",
-            "mtime": "2026-11-26T15:06:46+08:00"
+            "sha256": "e7d76db300bb27c30e8e329a7f40e7d906fbaf016ecf98a672859462fdb39afb",
+            "mtime": "2026-11-26T15:12:34+08:00"
         },
         "docs/TRACEABILITY.md": {
             "size": 14392,
@@ -4229,7 +4314,7 @@
         "tests/material-quality.php": {
             "size": 4560,
             "sha256": "35d8ce0433678e789abcbc77ae23be7de4cffe786170b06521e12944078da31b",
-            "mtime": "2026-11-26T15:02:32+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "tests/material-scale-ops.php": {
             "size": 6866,
@@ -4311,10 +4396,15 @@
             "sha256": "79d2da9fc6cb4e5326b092d2739ddd412ea2ca86fd85496aa84e3683e0d11c52",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/party-activation.php": {
+            "size": 6072,
+            "sha256": "e3ca031a64bc60c514141f478f2605a7dd2b6e68946abbdfde9a662d6da80df2",
+            "mtime": "2026-11-26T15:10:06+08:00"
+        },
         "tests/party-invitation.php": {
             "size": 7366,
             "sha256": "391993cfd68a4e2ce97f1098014b2c897c688ba45afa03e4fad590b6d3c29dd1",
-            "mtime": "2026-11-26T15:04:41+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "tests/party-scale.php": {
             "size": 11206,
@@ -4524,7 +4614,7 @@
         "tests/scale-infra.php": {
             "size": 5782,
             "sha256": "6cd78dbd79fb5aa0bb095d7dda6b1a778f3b9361294acb2a18e3592b651cad50",
-            "mtime": "2026-11-26T15:04:01+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "tests/search-index-persistence.php": {
             "size": 1999,
@@ -4554,7 +4644,7 @@
         "tests/search-scale.php": {
             "size": 4710,
             "sha256": "931bb6033620f413416e2ee8b69b1b88825bc64b546061363a85549c94bb707f",
-            "mtime": "2026-11-26T15:02:32+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "tests/search-sync.php": {
             "size": 4773,
@@ -4706,6 +4796,11 @@
             "sha256": "7ca4ee94a011fbcf23e9316d9dbd4c5e43b614c1f3ea34b92910770fb1fae04f",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/wave3-ops.php": {
+            "size": 8273,
+            "sha256": "916e8a192ee499ea2bdf271bbec071579cedd93e2100dae74cd3bc9cd1a9cbf4",
+            "mtime": "2026-11-26T15:09:50+08:00"
+        },
         "tests/website-optimization-50000.php": {
             "size": 7214,
             "sha256": "2ebff929f4743563ccae96f701db8a2b6be3e1a806f55ca3eae2f2683ac87077",
@@ -4829,7 +4924,7 @@
         "views/pages/enterprise-detail.php": {
             "size": 5157,
             "sha256": "a40c0915cff803f464e1f75c8a383778d917a7705d4acb05d88e5beb563268ac",
-            "mtime": "2026-11-26T15:02:50+08:00"
+            "mtime": "2026-11-26T15:08:04+08:00"
         },
         "views/pages/enterprise-followup.php": {
             "size": 5424,
@@ -5020,6 +5115,11 @@
             "size": 3226,
             "sha256": "ae8de7004ef5a326ed1a0d4952c03309a2b055e4ba20640099da713414472900",
             "mtime": "2026-11-26T11:15:16+08:00"
+        },
+        "views/pages/workbench.php": {
+            "size": 1845,
+            "sha256": "7d8fd957e8635862e4fac02e1de04f36d44f3d134a5512f2e755098b280fbc91",
+            "mtime": "2026-11-26T15:08:18+08:00"
         }
     }
 }

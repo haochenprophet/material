@@ -137,6 +137,39 @@ final class PdoMaterialScaleRepository
         return $st->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 
+    /** 记录去重候选（幂等：同 key + 同 pair 只记一次） */
+    public function recordDedupCandidate(string $key, int $materialId, int $matchedMaterialId, float $score = 100.0): bool
+    {
+        $st = $this->pdo->prepare('SELECT id FROM sc_material_dedup_candidate WHERE dedup_key = ? AND material_id = ? AND matched_material_id = ? LIMIT 1');
+        $st->execute([$key, $materialId, $matchedMaterialId]);
+        if ($st->fetchColumn() !== false) {
+            return false;
+        }
+        $ins = $this->pdo->prepare('INSERT INTO sc_material_dedup_candidate (dedup_key, material_id, matched_material_id, score, status) VALUES (?,?,?,?,\'open\')');
+        $ins->execute([$key, $materialId, $matchedMaterialId, $score]);
+        return true;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function openDedupCandidates(int $limit = 50): array
+    {
+        $limit = max(1, min(500, $limit));
+        $st = $this->pdo->prepare('SELECT * FROM sc_material_dedup_candidate WHERE status = \'open\' ORDER BY id DESC LIMIT ' . $limit);
+        $st->execute();
+        return $st->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    /** 复核结论：只改 open 状态，已决策不覆盖 */
+    public function decideDedupCandidate(int $id, string $decision, string $note = ''): bool
+    {
+        if (!in_array($decision, ['merged', 'dismissed'], true)) {
+            throw new InvalidArgumentException('非法复核结论：' . $decision);
+        }
+        $st = $this->pdo->prepare('UPDATE sc_material_dedup_candidate SET status = ?, updated_at = ? WHERE id = ? AND status = \'open\'');
+        $st->execute([$decision, date('Y-m-d H:i:s'), $id]);
+        return $st->rowCount() > 0;
+    }
+
     /** 质量汇总（按规则/严重度计数） */
     public function issueSummary(): array
     {

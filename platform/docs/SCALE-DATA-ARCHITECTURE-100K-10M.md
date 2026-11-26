@@ -212,11 +212,25 @@
 | 企业详情 360 | `views/pages/enterprise-detail.php` | 角色/KYC/成员/双角色区块 |
 | 测试 | `tests/scale-infra.php` 34 / `material-quality.php` 20 / `search-scale.php` 21 / `party-invitation.php` 29 | **合计 234 PASS** |
 
+### 6.1d Wave 3 追加交付（编排 / 分区账本 / 同步与降级 / 预占 / 工作台 / 合规 / 告警）
+
+| 能力 | 代码 | 验证 |
+|---|---|---|
+| 邀请→角色开通编排 | `app/Domain/PartyRoleActivationService.php` | KYC 门槛 + 访问策略 + 审计；KYC 审核队列 |
+| 分区计划账本 | `app/Repository/PdoMaterialPartitionPlanRepository.php` | 计划落库/覆盖校验/applied 标记（不执行 DDL） |
+| 搜索同步与降级 | `app/Data/SearchSyncService.php`、`app/Domain/SearchDegradationPolicy.php` | 重试/退避/4xx 不重试；缓存/DB/纯筛选降级 |
+| RFQ 分片 | `app/Domain/RfqShardPolicy.php` | 需求按买家、报价按供应商；跨分片 outbox 读模型 |
+| 库存预占 | `app/Domain/InventoryReservationGuard.php` | 预占键/可用量/过期续期/负库存防护 |
+| 角色工作台 | `app/Domain/RoleWorkbench.php` + `/workbench` | 4 角色 × 5 模块，角色切换 |
+| 导出合规 | `app/Domain/ExportGuard.php` | 行数/用途/禁止列/审批/脱敏 |
+| 容量告警 | `app/Domain/CapacityAlertRules.php` | 分片行数/磁盘/队列阻塞，critical 优先 |
+| 测试 | `tests/party-activation.php` 19 / `wave3-ops.php` 41 | **合计 294 PASS** |
+
 ### 6.2 验收标准
 
 1. `php platform/bin/verify.php` 通过（含 `/scale` 路由烟测）；
-2. 规模域测试合计 234 PASS（party-scale 50 / enterprise-360 30 / material-scale-ops 29 / search-sync 21 / scale-infra 34 / material-quality 20 / search-scale 21 / party-invitation 29）；
-3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 90 / PENDING ≤ 9910`；
+2. 规模域测试合计 294 PASS（Wave0–1 130 + Wave2 104 + Wave3 60）；
+3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 108 / PENDING ≤ 9892`；
 4. 迁移 `061`–`064` 为纯 additive，可在 `mats_platform_rebuild_*` 空库重建；
 5. 未触碰生产库、未执行任何删除。
 
@@ -237,5 +251,5 @@
 - 队列：`docs/SCALE-TASK-QUEUE-10000.md`（10 模块 × 10 功能 × 10 动作 × 10 批次 = 10,000）
 - 机器可读：`storage/scale-plan-10000.csv`
 - 状态工具：`php platform/bin/scale-plan-status.php`、`php platform/bin/scale-plan-mark.php`
-- 已完成 90 条（Wave 0 38 + Wave 1 26 + Wave 2 26）即本文第 6.1/6.1b/6.1c 节交付物；
+- 已完成 108 条（Wave 0 38 + Wave 1 26 + Wave 2 26 + Wave 3 18）即本文第 6.1–6.1d 节交付物；
 - 执行记录：`docs/SCALE-10000-EXECUTION-LOG.md`。

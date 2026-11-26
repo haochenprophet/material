@@ -22,6 +22,8 @@ $modules = [
     'material-quality' => '物料质量与导入会话',
     'search-scale' => '搜索分面/建议/bulk',
     'scale-infra' => '哈希环/游标/订单分片/脱敏/SLO',
+    'party-activation' => '邀请→角色开通编排',
+    'wave3-ops' => '分区计划/搜索同步/降级/RFQ/预占/工作台/导出/告警',
 ];
 $failed = 0;
 $ran = 0;
