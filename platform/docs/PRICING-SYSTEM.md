@@ -11,7 +11,7 @@
 | 运行测试 | `php material/platform/tests/pricing-engine.php` |
 | 运行环境 | PHP 8.4、`declare(strict_types=1)`、无 Composer 依赖 |
 | 数据依赖 | 纯数组入参；**不访问数据库、不调用外部汇率服务** |
-| 当前测试 | **65 PASS / 0 FAIL** |
+| 当前测试 | **118 PASS / 0 FAIL** |
 
 设计原则：
 
@@ -85,7 +85,7 @@ $book = [
 
 ## 4. 价格组合与折扣叠加
 
-单行价格的合成顺序（每一步都记录在明细里）：
+单行价格的合成顺序（每一步都记录在明细里）。若条目定义了 `ladder`，先由量价阶梯解析出原价与档位（见第 5 节），再进入下列流程：
 
 ```text
 1. 原价 list_price（折算到基准币种）
@@ -109,7 +109,97 @@ $book = [
 | `increment` | `qty` 不是 `increment` 整数倍 → `qty_step_mismatch`，拒绝 |
 | 缺省 | `moq` 默认 1、`increment` 默认不校验 |
 
-## 5. 成本与毛利
+## 5. 量价阶梯（标准 10 档精细量价模型）
+
+物料类目（连接器、被动件、结构件等）的采购量经常跨几个数量级（打样 1 件 → 量产 10000K），单一 `tiers` 列表不足以表达「断点 + 缺口 + 顶档」的精细规则。本引擎内置一套**标准 10 档量价阶梯**，同时支持任意自定义断点，并可一键导入价格簿。
+
+### 5.1 标准档位
+
+| 档位 | 数量区间 | 标签 | 说明 |
+| --- | --- | --- | --- |
+| 1 | `[1, 10)` | `1-10` | 打样 / 小批 |
+| 2 | `[10, 100)` | `10-100` | 小批 |
+| 3 | `[100, 1K)` | `100-1K` | 中批 |
+| 4 | `[1K, 5K)` | `1K-5K` | 量产起步 |
+| 5 | `[5K, 10K)` | `5K-10K` | 量产 |
+| 6 | `[10K, 100K)` | `10K-100K` | 批量基准（10K 锚点） |
+| 7 | `[100K, 1000K)` | `100K-1000K` | 默认与 10K 同价 |
+| 8 | `[1000K, 5000K)` | `1000K-5000K` | 默认与 10K 同价 |
+| 9 | `[5000K, 10000K)` | `5000K-10000K` | 默认与 10K 同价 |
+| 10 | `[10000K, +∞)` | `10000K+` | 默认与 10K 同价 |
+
+区间为**半开区间** `[min_qty, max_qty)`，连续覆盖、无空洞；末档开放（无上限）。数量标签统一用 `K` 记法（`1000K` = 1M），与业务口语一致。
+
+### 5.2 10K 之后默认与 10K 相等
+
+- 调用方只需给出 1–10K 的前 6 档价格，**100K / 1000K / 5000K / 10000K 四档默认继承 10K 档价格**（`source = default_flat`），避免「越买越便宜」的无界让利。
+- 若确需给超大单更深折扣，可显式覆盖任意后段档位（`source = explicit`）；未给出的后段档位继续按前一档继承。
+- 中间档位留空（`null`）时按**前一档**继承（`source = inherited`），不会凭空放大折扣；若 10K 锚点本身缺失，会给出 `flat_anchor_inherited` 告警。
+
+### 5.3 两种量价口径
+
+| 口径 | 常量 | 规则 | 用途 |
+| --- | --- | --- | --- |
+| 整单档价（all-units） | `LADDER_MODE_ALL_UNITS` | 整单所有数量取所在档的单价 | 对外报价（默认；`priceLine()` 只支持此口径） |
+| 累进档价（incremental） | `LADDER_MODE_INCREMENTAL` | 按 `(上一断点, 本断点]` 分段累加，每段用该档价 | 采购成本测算 / 拆单比价（独立调用 `ladderPrice()`） |
+
+示例（档价 18.50 / 18.20 / 17.80…）：
+
+```text
+200 件 all-units  ：200 × 17.80 = 3560.00
+200 件 incremental：10×18.50 + 90×18.20 + 100×17.80 = 3603.00（平均 18.02）
+```
+
+> all-units 让整单享受档位价，因此总额 ≤ 同数量下的 incremental；incremental 更接近「边际成本」，只用于测算，不进入 `quote_line`。
+
+### 5.4 导入流程（进入系统）
+
+```php
+// 1) 标准 10 档：只填到 10K，其余默认与 10K 同价
+$ladder = PricingEngine::standardLadder([18.50, 18.20, 17.80, 17.20, 16.60, 16.20]);
+
+// 2) 也支持数量键 / 标签键导入，或显式覆盖 100K 以上档位
+$ladder = PricingEngine::standardLadder(['1-10' => 18.50, '10K' => 16.20, '100K' => 16.00]);
+$ladder = PricingEngine::standardLadder([18.50, 18.20, 17.80, 17.20, 16.60, 16.20, 16.00, 15.80, 15.50, 15.20]);
+
+// 3) 导入前预检：返回 errors / warnings，不抛异常
+$check = PricingEngine::validateLadder($ladder);
+
+// 4) 转成价格簿条目，直接放入 $book['entries']
+$entry = PricingEngine::ladderToEntry($ladder, [
+    'sku' => 'TE-170364-1',
+    'supplier_id' => 'S001',
+    'currency' => 'CNY',
+    'cost' => 12.00,
+    'min_margin' => 0.12,
+]);
+```
+
+导入后的条目同时带 `ladder`（原始定义，便于回显/审计）与 `tiers`（派生档位，兼容既有价格簿读取）；`list_price` 自动取首档价，`moq` 取首档起点。存量 `tiers` 可用 `PricingEngine::ladderFromTiers($tiers)` 无损反向迁移（保留原断点，不吸附标准 10 档）。
+
+### 5.5 精细管理规则（校验与告警）
+
+| 规则 | 级别 | 说明 |
+| --- | --- | --- |
+| 断点必须 > 0、唯一、可自动排序 | 硬错误（抛异常） | 防止重复档 / 0 档 |
+| 首档必须定价 | 硬错误 | 否则无法给出任何报价 |
+| 价格随数量单调不增 | 硬错误 | 量大价高直接拒绝 |
+| `total_price_inversion` | 告警 | 断点处「买更多反而更便宜」（all-units 固有锯齿，需人工确认让利是否失控） |
+| `steep_discount` | 告警 | 相邻档折扣超过 `max_step_discount`（默认 50%） |
+| `flat_anchor_inherited` | 告警 | 10K 锚点未显式定价，靠前一档继承 |
+| `uncovered_low_qty` | 告警 | 首档 > 1，存在无阶梯价的低量区间 |
+
+### 5.6 参考模型
+
+量价阶梯的建模与治理参考了以下公开研究与行业实践（外部资料，仅作为模型依据）：
+
+- [All-units vs incremental 阈值折扣比较（Journal of Revenue and Pricing Management, Springer）](https://link.springer.com/article/10.1057/s41272-016-0060-2#1)
+- [多断点数量折扣排程：all-unit 还是 incremental（Taylor & Francis）](https://www.tandfonline.com/doi/abs/10.1080/0740817X.2011.568038#1)
+- [含 all-units / incremental 的 EOQ 价格断点模型（Springer 章节）](https://link.springer.com/chapter/10.1007/978-3-319-65696-0_4#1)
+- [B2B volume discount 的档位与门槛规则实践（ChannelDock）](https://channeldock.com/zh-cn/blogs/b2b-volume-discounts-wholesale-portal/)
+- [Tiered pricing / volume rule 的 Min-Max 区间与开放顶档（Spree Commerce）](https://spreecommerce.org/tiered-pricing/)
+
+## 6. 成本与毛利
 
 成本取值优先级（统一折算为基准币种）：
 
@@ -143,7 +233,7 @@ $book = [
 售价 9.25                 → 毛利率 -29.73% → needs_approval（below_margin_floor）
 ```
 
-## 6. 汇率
+## 7. 汇率
 
 约定：`fx[币种]` 表示 **1 单位该币种 = X 单位基准币种**。
 
@@ -158,7 +248,7 @@ CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
 - 条目币种或报价币种不在 `fx` 表中 → `unsupported_currency`，**拒绝**（不会静默按 1:1 处理）。
 - 换算只发生在**输出前最后一步**；折扣率、毛利、审批判断全部在基准币种完成，避免汇率舍入影响审批边界。
 
-## 7. 税费
+## 8. 税费
 
 - 本引擎输出的 `unit_price` / `amount` 均为**未税价**，税额单独计算。
 - 行税额：`tax = round(amount × tax_rate)`；整单税额 = 各行税额之和（与发票逐行计税一致）。
@@ -166,7 +256,7 @@ CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
 - 税率来源优先级：`line.tax_rate` > `options.tax_rate` > 默认 `0.13`（增值税 13%）。
 - 税率必须落在 `[0, 1]`，否则抛 `InvalidArgumentException`（配置错误，不是业务拒绝）。
 
-## 8. 舍入策略
+## 9. 舍入策略
 
 `roundMoney($value, $mode = 'half_up', $scale = 2)`，`scale` 允许 0–6：
 
@@ -187,7 +277,7 @@ CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
 
 未知模式或越界精度 → `InvalidArgumentException`。
 
-## 9. 审批与拒绝边界
+## 10. 审批与拒绝边界
 
 `status` 三态：`ok`（可直接报价）、`needs_approval`（需审批）、`rejected`（拒绝，不可报价）。
 
@@ -196,6 +286,7 @@ CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
 | `missing_sku` | reject | 行缺少 `sku` | 拒绝 |
 | `invalid_qty` | reject | `qty` 非数字或 ≤ 0 | 拒绝 |
 | `no_price` | reject | 无可用价格簿条目 / 条目缺有效 `list_price` | 拒绝 |
+| `below_ladder_min` | reject | 数量低于量价阶梯首档 | 拒绝 |
 | `below_moq` | reject | `qty < moq` | 拒绝 |
 | `qty_step_mismatch` | reject | `qty` 非 `increment` 整数倍 | 拒绝 |
 | `unsupported_currency` | reject | 条目币种或报价币种无汇率 | 拒绝 |
@@ -213,7 +304,7 @@ CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
 - `needs_approval` 行的 `ok` 仍为 `true`（价格已算出，可继续走审批流）；`rejected` 行 `ok = false` 且金额清零。
 - 多个审批原因会**全部**列出，不短路（方便审批人一次看到所有问题）。
 
-## 10. 输出明细
+## 11. 输出明细
 
 `priceLine()` 输出（`quote()` 的 `lines[]` 同构）：
 
@@ -226,6 +317,7 @@ CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
 | `entry_key` / `entry_type` / `entry_currency` | 命中的价格簿条目及其角色、币种 |
 | `list_price` / `list_price_base` | 原价（报价币种 / 基准币种） |
 | `tier` | 命中的阶梯 `{min_qty, price}`（报价币种），未命中为 `null` |
+| `ladder` | 命中的量价阶梯档位 `{label, min_qty, max_qty, mode}`；未使用阶梯为 `null` |
 | `customer_tier_discount` / `quantity_discount` | 等级折扣率 / 数量折扣率（0–1） |
 | `discount_rate` | 相对原价的总折扣率（0–1，4 位小数） |
 | `override_price` / `override_applied` | 手工改价及是否生效 |
@@ -257,7 +349,7 @@ CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
 - 全部 `ok` → 整单 `ok`。
 - 整单币种以 `options.currency`（默认基准币种）为准，逐行统一传入，避免多币种混算。
 
-## 11. 与 `quote` / `quote_line` 的映射
+## 12. 与 `quote` / `quote_line` 的映射
 
 目标表：`database/generated/mats_platform_next2/004_bom_trade.sql` 中的 `quote` / `quote_line`（BOM 报价单）。
 
@@ -284,7 +376,7 @@ CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
 | `tax_rate` | `lines[].tax_rate × 100` | 表中为 `DECIMAL(5,2)` 百分数（默认 `13.00`） |
 | `amount` | `lines[].amount` | `qty × unit_price` |
 | `status` | 定价 `ok`/`needs_approval` → `available`；`rejected` 行不落库 | `substitute` / `shortage` 由 BOM 匹配结果决定，非本引擎 |
-| `note` | `reasons[].message` 摘要 | 拒绝/审批原因留痕 |
+| `note` | `reasons[].message` 摘要 + 阶梯档位（如 `1K-5K`） | 拒绝/审批原因与档位留痕 |
 | `material_id` / `listing_id` / `bom_line_id` | 调用方按 `sku` 解析 | 引擎不查库 |
 | `quote_id` | 调用方 | 外键 |
 
@@ -299,7 +391,7 @@ CNY → USD ：金额 ÷ fx['USD']              （710 CNY ÷ 7.1 = 100 USD）
 | `quantity` | 调用方需求量（校验 `moq` / `increment`） |
 | `note` | 命中阶梯档位 / 折扣说明 |
 
-## 12. 与现有计价类的关系
+## 13. 与现有计价类的关系
 
 | 类 | 职责 | 与本引擎关系 |
 | --- | --- | --- |
@@ -315,7 +407,7 @@ Pricing::quote()        →  含税 total（服务费/物流/质检等附加项�
 若需要一张单据同时包含两者：先算商品行 → 再算附加费 → 在明确税基后统一计税，避免对已含税金额二次计税。
 ```
 
-## 13. 用法示例
+## 14. 用法示例
 
 ```php
 require 'material/platform/app/bootstrap.php';
@@ -334,6 +426,15 @@ $quote = $engine->quote([
     ['sku' => 'TIER-SKU', 'qty' => 1000],
     ['sku' => 'CUST-SKU', 'qty' => 1, 'customer_tier' => 'B'],
 ], null, ['date' => '2026-11-25']);
+
+// 量价阶梯：导入价格簿 → 按档报价
+$ladder = PricingEngine::standardLadder([18.50, 18.20, 17.80, 17.20, 16.60, 16.20]);
+$book['entries'][] = PricingEngine::ladderToEntry($ladder, [
+    'sku' => 'TE-170364-1',
+    'currency' => 'CNY',
+    'cost' => 12.00,
+]);
+$rung = PricingEngine::ladderPrice($ladder, 120000); // 100K 档默认 = 10K 价（16.20）
 ```
 
 单个价格簿条目（原价 18.50、成本 12.00、1000 起 16.90）在 `qty = 1200` 时的输出概要：
@@ -350,9 +451,9 @@ min_margin     = 0.10      min_price_base = 13.33
 status         = ok
 ```
 
-## 14. 测试覆盖
+## 15. 测试覆盖
 
-命令：`php material/platform/tests/pricing-engine.php`，**65 PASS / 0 FAIL**，覆盖：
+命令：`php material/platform/tests/pricing-engine.php`，**118 PASS / 0 FAIL**，覆盖：
 
 | 分组 | 数量 | 覆盖点 |
 | --- | --- | --- |
@@ -365,10 +466,17 @@ status         = ok
 | 汇率 | 8 | 双向换算、`fxRate`、条目币种折算、报价币种输出、两种无汇率拒绝 |
 | 税费与舍入 | 10 | 默认 13%、自定义 6%、half_up/half_even/up/down、3 位精度、非法模式、策略透传 |
 | 整单聚合 | 9 | 小计/税额/合计、拒绝行不计金额、审批汇总、行号与原因码 |
+| 量价阶梯 | 53 | 标准 10 档、10K 后默认平价、标签/数量键导入、缺档继承、校验与告警、tiers/条目导入桥、价格簿集成、累进口径 |
 
-## 15. 边界与未做事项
+## 16. 边界与未做事项
 
 - 只支持**单一基准币种**；多币种价格簿必须先在 `fx` 中登记汇率，否则拒绝。
+- 标准 10 档量价阶梯是**模板而非强制**：自定义断点、存量 `tiers` 均可继续使用。
+- 阶梯档位**不自动对齐包装规格**（整箱/整卷）：需要 `moq` / `increment` 配合约束。
+- 档位之间**不做插值**（离散档价），数量落入某档即按该档整单计价。
+- 量价阶梯**不单独建表**：作为价格簿条目字段（`ladder` / 派生 `tiers`）保存，落库、版本与生效期由导入脚本和价格簿条目负责；本引擎不写数据库。
+- `incremental` 累进口径只用于成本测算与拆单比价，`priceLine()` 会拒绝 `incremental` 条目。
+- 10K 后默认平价可通过显式覆盖后段档位放开；不支持公式定价、市场指数联动、阶梯区间插值或促销叠加。
 - 汇率为**调用方注入的快照**，引擎不维护汇率历史、不做币种精度差异（如 JPY 0 位小数）。
 - 未实现：客户协议价的**审批生效链**（引擎只标记 `needs_approval`，审批流由业务侧落地）、阶梯价的**区间上限**、促销/活动叠加、批量凑单、关税与出口退税。
 - `service_fee` / `shipping` / 质检费等附加项不在本引擎范围（见 `Pricing::quote()`）。

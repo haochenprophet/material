@@ -7,45 +7,87 @@ $comments = ['items' => [], 'next' => 0, 'count' => 0];
 $uid = Auth::check() ? (int) (Auth::user()['id'] ?? 0) : 0;
 $service = null;
 $invalid = '';
+$entityLabel = '';
 if ($entityId !== '' && Database::configured()) {
     try {
         $service = new EntityInteractionService(Database::pdo());
         [$entityType, $entityId] = $service->normalize($entityType, $entityId);
+        $entityLabel = $service->entityLabel($entityType, $entityId);
         $comments = $service->comments($entityType, $entityId, $after, 20, $uid);
     } catch (Throwable $e) { $invalid = $e->getMessage(); }
 }
 $notice = Cui::flash('comment_notice'); $error = Cui::flash('comment_error') ?? ($invalid !== '' ? $invalid : null);
-echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'评论']]);
-echo CuiPageHeader::render(['title'=>'评论社区','subtitle'=>'文字、图片、视频、表情；支持无限分页、回复、点赞与软删除。','actions'=>[CuiButton::render(['label'=>'返回物料','href'=>'/search'])]]);
-if ($notice !== null) { echo '<div class="alert alert-ok">'.CuiHtml::e($notice).'</div>'; }
-if ($error !== null) { echo '<div class="alert alert-error">'.CuiHtml::e($error).'</div>'; }
-if ($entityId === '' || $invalid !== '') { echo '<section class="service-panel"><p class="hint">'.($invalid !== '' ? CuiHtml::e($invalid) : '缺少评论对象。请从物料/店铺/企业/BOM 等页面进入评论。').'</p></section>'; return; }
-echo '<section class="service-panel"><div class="section-head"><h3>发表评论</h3><span>'.CuiHtml::e(EntityInteractionService::typeLabel($entityType)).' · '.CuiHtml::e($entityId).'</span></div>';
-if (!Auth::check()) { echo '<p class="hint">登录后可评论。<a href="'.Cui::url('/login?next=' . rawurlencode('/comments?entity_type='.$entityType.'&entity_id='.$entityId)).'">去登录</a></p>'; } else {
-    echo '<form method="post" action="'.Cui::url('/comments?entity_type='.rawurlencode($entityType).'&entity_id='.rawurlencode($entityId)).'" class="cat-filter">'.Cui::csrfField().'<input type="hidden" name="action" value="add"><input type="hidden" name="client_token" value="'.bin2hex(random_bytes(16)).'">';
-    echo '<div class="filter-group"><span>内容</span><textarea class="input" name="body" rows="3" maxlength="5000" placeholder="说点什么…"></textarea></div>';
-    echo '<div class="filter-group"><span>媒体类型</span><select class="input" name="media_type"><option value="">无</option><option value="image">图片</option><option value="video">视频</option></select></div>';
-    echo '<div class="filter-group"><span>媒体 URL</span><input class="input" name="media_url" placeholder="https://..."></div>';
-    echo '<div class="filter-group"><span>表情</span><span class="cat-filter"><a href="#" data-emoji="👍">👍</a> <a href="#" data-emoji="🔥">🔥</a> <a href="#" data-emoji="😂">😂</a> <a href="#" data-emoji="❤️">❤️</a> <a href="#" data-emoji="🎉">🎉</a></span></div>';
-    echo '<div class="filter-actions">'.CuiButton::render(['label'=>'发布评论','variant'=>'primary','type'=>'submit']).'</div></form>';
+$backMap = ['store' => '/shops', 'material' => '/search', 'enterprise' => '/enterprises/' . (int) $entityId, 'buyer' => '/account', 'seller' => '/seller', 'bom' => '/bom', 'ui' => '/ui'];
+$backHref = $backMap[$entityType] ?? '/search';
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '评论社区']]);
+echo CuiPageHeader::render([
+    'title' => '评论社区',
+    'subtitle' => '围绕「' . ($entityLabel !== '' ? $entityLabel : EntityInteractionService::typeLabel($entityType)) . '」的文字、图片、视频、表情讨论；支持回复、点赞与分页。',
+    'actions' => [CuiButton::render(['label' => '返回', 'href' => $backHref])],
+]);
+if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
+if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($error) . '</div>'; }
+if ($entityId === '' || $invalid !== '') {
+    echo '<section class="comment-empty"><div class="comment-empty-icon" aria-hidden="true">💬</div><h2>无法打开评论</h2><p>' . ($invalid !== '' ? CuiHtml::e($invalid) : '缺少评论对象，请从物料、店铺、企业或 BOM 页面进入。') . '</p><a class="btn" href="/search">去找物料</a></section>';
+    return;
 }
-echo '</section>';
-echo '<section class="service-panel"><div class="section-head"><h3>最新评论</h3><span>'.$comments['count'].' 条</span></div>';
-if ($comments['items'] === []) { echo '<p class="hint">还没有评论，来抢沙发。</p>'; } else {
-    foreach ($comments['items'] as $c) {
-        echo '<article class="comment-card"><div class="comment-head"><b>用户 #'.(int)$c['user_id'].'</b><span>'.CuiHtml::e((string)$c['created_at']).'</span></div>';
-        echo '<div class="comment-body">'.nl2br(CuiHtml::e((string)$c['body'])).'</div>';
-        if (($c['media'] ?? []) !== []) { echo '<div class="comment-media">'; foreach (($c['media'] ?? []) as $m) { if (($m['type'] ?? '') === 'image') { echo '<img src="'.CuiHtml::e((string)$m['url']).'" alt="评论图片" loading="lazy">'; } else { echo '<video controls preload="metadata" src="'.CuiHtml::e((string)$m['url']).'"></video>'; } } echo '</div>'; }
-        echo '<div class="comment-actions"><form method="post" action="'.Cui::url('/comments?entity_type='.rawurlencode($entityType).'&entity_id='.rawurlencode($entityId)).'" style="display:inline">'.Cui::csrfField().'<input type="hidden" name="action" value="like"><input type="hidden" name="comment_id" value="'.(int)$c['id'].'"><button class="btn btn-sm" type="submit">'.($c['liked'] ? '♥ 已赞' : '♡ 点赞').' '. (int)$c['like_count'].'</button></form>';
-        echo '<form method="post" action="'.Cui::url('/comments?entity_type='.rawurlencode($entityType).'&entity_id='.rawurlencode($entityId)).'" class="comment-reply-form">'.Cui::csrfField().'<input type="hidden" name="action" value="reply"><input type="hidden" name="parent_id" value="'.(int)$c['id'].'"><input type="hidden" name="client_token" value="'.bin2hex(random_bytes(16)).'"><input class="input" name="body" maxlength="2000" required placeholder="回复这条评论…"><button class="btn btn-sm" type="submit">回复</button></form></div>';
-        $replies = Database::configured() ? (new PdoCommentRepository(Database::pdo()))->replies((int)$c['id'], $uid) : [];
-        if ($replies !== []) { echo '<div class="comment-replies">'; foreach ($replies as $rep) { echo '<div class="comment-reply"><b>用户 #'.(int)$rep['user_id'].'</b> '.CuiHtml::e((string)$rep['body']).'</div>'; } echo '</div>'; }
-        echo '</article>';
-    }
-    if ($comments['next'] > 0) { echo '<p><a class="btn" href="'.Cui::url('/comments?entity_type='.rawurlencode($entityType).'&entity_id='.rawurlencode($entityId).'&after='.$comments['next']).'">下一页</a></p>'; }
-}
-echo '</section>';
+$commentEntityLabel = $entityLabel;
+require PLATFORM_PATH . '/views/components/comment-composer.php';
 ?>
+<section class="comment-thread" aria-labelledby="comment-thread-title">
+  <div class="comment-thread-head">
+    <div><h2 id="comment-thread-title">全部评论</h2><p><?= (int) $comments['count'] ?> 条当前页可见评论 · 按时间排序</p></div>
+    <span class="comment-thread-object"><?= CuiHtml::e(EntityInteractionService::typeLabel($entityType)) ?> · <?= CuiHtml::e($entityLabel) ?></span>
+  </div>
+  <?php if ($comments['items'] === []): ?>
+    <div class="comment-empty comment-empty-soft"><div class="comment-empty-icon" aria-hidden="true">✎</div><h3>还没有评论</h3><p>成为第一个分享体验的人，帮其他采购者少走弯路。</p></div>
+  <?php else: ?>
+    <?php foreach ($comments['items'] as $c): ?>
+      <article class="comment-item" id="comment-<?= (int) $c['id'] ?>">
+        <div class="comment-avatar" aria-hidden="true">用</div>
+        <div class="comment-item-main">
+          <div class="comment-item-head"><b>用户 #<?= (int) $c['user_id'] ?></b><time datetime="<?= CuiHtml::e((string) $c['created_at']) ?>"><?= CuiHtml::e((string) $c['created_at']) ?></time><?php if ((int) ($c['like_count'] ?? 0) > 0): ?><span class="comment-badge">有用 <?= (int) $c['like_count'] ?></span><?php endif; ?></div>
+          <div class="comment-body"><?= nl2br(CuiHtml::e((string) $c['body'])) ?></div>
+          <?php if (($c['media'] ?? []) !== []): ?>
+            <div class="comment-media">
+              <?php foreach (($c['media'] ?? []) as $m): ?>
+                <?php if (($m['type'] ?? '') === 'image'): ?><a href="<?= CuiHtml::e((string) $m['url']) ?>" target="_blank" rel="noopener noreferrer"><img src="<?= CuiHtml::e((string) $m['url']) ?>" alt="评论图片" loading="lazy"></a><?php else: ?><video controls preload="metadata" src="<?= CuiHtml::e((string) $m['url']) ?>"></video><?php endif; ?>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+          <div class="comment-actions">
+            <form method="post" action="<?= CuiHtml::e(Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId))) ?>">
+              <?= Cui::csrfField() ?><input type="hidden" name="action" value="like"><input type="hidden" name="comment_id" value="<?= (int) $c['id'] ?>">
+              <button class="comment-action" type="submit" aria-label="点赞此评论，当前 <?= (int) $c['like_count'] ?> 次"><?= $c['liked'] ? '♥ 已赞' : '♡ 点赞' ?> <span><?= (int) $c['like_count'] ?></span></button>
+            </form>
+            <details class="comment-reply-wrap">
+              <summary class="comment-action">回复</summary>
+              <form method="post" action="<?= CuiHtml::e(Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId))) ?>" class="comment-reply-form">
+                <?= Cui::csrfField() ?><input type="hidden" name="action" value="reply"><input type="hidden" name="parent_id" value="<?= (int) $c['id'] ?>"><input type="hidden" name="client_token" value="<?= bin2hex(random_bytes(16)) ?>">
+                <label class="sr-only" for="reply-<?= (int) $c['id'] ?>">回复内容</label><input id="reply-<?= (int) $c['id'] ?>" class="input" name="body" maxlength="2000" required placeholder="回复这条评论…"><button class="btn btn-sm" type="submit">发布回复</button>
+              </form>
+            </details>
+          </div>
+          <?php $replies = Database::configured() ? (new PdoCommentRepository(Database::pdo()))->replies((int) $c['id'], $uid) : []; ?>
+          <?php if ($replies !== []): ?>
+            <div class="comment-replies">
+              <?php foreach ($replies as $rep): ?><div class="comment-reply"><b>用户 #<?= (int) $rep['user_id'] ?></b><span><?= CuiHtml::e((string) $rep['body']) ?></span></div><?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+        </div>
+      </article>
+    <?php endforeach; ?>
+  <?php endif; ?>
+  <?php if ((int) $comments['next'] > 0): ?><div class="comment-more"><a class="btn" href="<?= CuiHtml::e(Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId) . '&after=' . (int) $comments['next'])) ?>">加载更早的评论</a></div><?php endif; ?>
+</section>
 <script nonce="<?= CuiHtml::e(Cui::cspNonce()) ?>">
-document.querySelectorAll('[data-emoji]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector('textarea[name=body]');if(t){t.value+=el.dataset.emoji;t.focus();}});});
+(function(){
+  var f=document.querySelector('[data-comment-form]'); if(!f) return;
+  var t=f.querySelector('textarea[name=body]'), c=f.querySelector('#comment-count'), btn=f.querySelector('.comment-submit');
+  function sync(){ if(!t||!c) return; c.textContent=t.value.length+' / 2000'; c.classList.toggle('is-near', t.value.length>1800); }
+  if(t){ t.addEventListener('input',sync); sync();
+    t.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){ e.preventDefault(); f.requestSubmit ? f.requestSubmit() : f.submit(); } });
+  }
+  f.querySelectorAll('[data-emoji]').forEach(function(e){ e.addEventListener('click',function(){ if(!t) return; var start=t.selectionStart||t.value.length; var end=t.selectionEnd||start; t.value=t.value.slice(0,start)+e.dataset.emoji+t.value.slice(end); t.focus(); t.selectionStart=t.selectionEnd=start+e.dataset.emoji.length; sync(); }); });
+})();
 </script>

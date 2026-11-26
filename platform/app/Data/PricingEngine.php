@@ -15,7 +15,9 @@ declare(strict_types=1);
  * - 报价币种 quote currency：客户看到的未税单价币种，最后一步换算并按策略舍入；
  * - fx 汇率表：1 单位该币种 = X 单位基准币种（如 USD => 7.1 表示 1 USD = 7.1 CNY）；
  * - 价格簿条目 list_price / tier.price / cost 均为「条目币种」；line.cost_base 为基准币种；
- * - 输出单价为未税价，税额单独给出（与 quote_line.tax_rate / quote.tax 对齐）。
+ * - 输出单价为未税价，税额单独给出（与 quote_line.tax_rate / quote.tax 对齐）；
+ * - 量价阶梯：标准 10 档（1-10 … 10000K+），支持 all-units / incremental 两种口径，
+ *   10K 之后未显式定价的档位默认与 10K 档同价，可导入为价格簿 tiers / 条目。
  */
 final class PricingEngine
 {
@@ -38,6 +40,7 @@ final class PricingEngine
     public const REASON_QTY_STEP_MISMATCH = 'qty_step_mismatch';
     public const REASON_UNSUPPORTED_CURRENCY = 'unsupported_currency';
     public const REASON_INVALID_OVERRIDE = 'invalid_override';
+    public const REASON_BELOW_LADDER_MIN = 'below_ladder_min';
 
     // ---- 审批原因 ----
     public const REASON_MANUAL_OVERRIDE = 'manual_override';
@@ -48,6 +51,20 @@ final class PricingEngine
     public const DEFAULT_TAX_RATE = 0.13;
     public const DEFAULT_MIN_MARGIN = 0.10;
     public const DEFAULT_MAX_DISCOUNT = 0.20;
+
+    // ---- 量价阶梯（price break ladder） ----
+    public const LADDER_MODE_ALL_UNITS = 'all_units';
+    public const LADDER_MODE_INCREMENTAL = 'incremental';
+    public const LADDER_FLAT_AFTER = 10000;
+    /** 标准 10 档断点：1-10 / 10-100 / 100-1K / 1K-5K / 5K-10K / 10K-100K / 100K-1000K / 1000K-5000K / 5000K-10000K / 10000K+ */
+    public const LADDER_BREAKS = [1, 10, 100, 1000, 5000, 10000, 100000, 1000000, 5000000, 10000000];
+
+    // ---- 量价阶梯校验告警码 ----
+    public const LADDER_ISSUE_TOTAL_INVERSION = 'total_price_inversion';
+    public const LADDER_ISSUE_STEEP_DISCOUNT = 'steep_discount';
+    public const LADDER_ISSUE_FLAT_ANCHOR_INHERITED = 'flat_anchor_inherited';
+    public const LADDER_ISSUE_UNCOVERED_LOW_QTY = 'uncovered_low_qty';
+    public const LADDER_ISSUE_IGNORED_PRICE_KEY = 'ignored_price_key';
 
     /**
      * @param array<string, mixed> $book 默认价格簿，可在调用时用 $book 参数覆盖
@@ -107,6 +124,7 @@ final class PricingEngine
             'list_price' => null,
             'list_price_base' => null,
             'tier' => null,
+            'ladder' => null,
             'customer_tier_discount' => 0.0,
             'quantity_discount' => 0.0,
             'discount_rate' => 0.0,
@@ -162,6 +180,33 @@ final class PricingEngine
                 self::REASON_UNSUPPORTED_CURRENCY,
                 '价格簿币种 ' . $entryCurrency . ' 不在汇率表中'
             );
+        }
+
+        // 1.5 量价阶梯（可选）：条目定义 ladder 时，由阶梯提供原价与阶梯档
+        if (isset($entry['ladder']) && is_array($entry['ladder']) && $entry['ladder'] !== []) {
+            $ladder = self::normalizeLadder($entry['ladder']);
+            if ($ladder['mode'] !== self::LADDER_MODE_ALL_UNITS) {
+                throw new InvalidArgumentException(
+                    '价格簿 ladder 仅支持 all_units 模式；incremental 请使用 PricingEngine::ladderPrice() 测算'
+                );
+            }
+            $entry['list_price'] = (float) $ladder['rungs'][0]['price'];
+            $entry['tiers'] = self::ladderToTiers($ladder);
+            $ladderRung = self::findLadderRung($ladder, $qty);
+            if ($ladderRung === null) {
+                return $this->rejectLine(
+                    $detail,
+                    self::REASON_BELOW_LADDER_MIN,
+                    '数量 ' . self::formatQty($qty) . ' 低于量价阶梯首档 '
+                    . self::formatQty((float) $ladder['rungs'][0]['min_qty'])
+                );
+            }
+            $detail['ladder'] = [
+                'label' => $ladderRung['label'],
+                'min_qty' => $ladderRung['min_qty'],
+                'max_qty' => $ladderRung['max_qty'],
+                'mode' => self::LADDER_MODE_ALL_UNITS,
+            ];
         }
 
         $listPriceEntry = (float) ($entry['list_price'] ?? 0);
@@ -462,6 +507,445 @@ final class PricingEngine
     }
 
     // ------------------------------------------------------------------
+    // 量价阶梯（price break ladder）
+    // ------------------------------------------------------------------
+
+    /**
+     * 标准 10 档量价阶梯模板（价格为 null，供后台表单 / 导入模板预置）。
+     *
+     * 档位：1-10 / 10-100 / 100-1K / 1K-5K / 5K-10K / 10K-100K /
+     *       100K-1000K / 1000K-5000K / 5000K-10000K / 10000K+
+     *
+     * @param array<string, mixed> $options breaks / flat_after / mode
+     * @return array<string, mixed>
+     */
+    public static function standardLadderTemplate(array $options = []): array
+    {
+        $breaks = self::ladderBreaks($options['breaks'] ?? self::LADDER_BREAKS);
+        $flatAfter = (float) ($options['flat_after'] ?? self::LADDER_FLAT_AFTER);
+        $mode = (string) ($options['mode'] ?? self::LADDER_MODE_ALL_UNITS);
+        self::assertLadderMode($mode);
+
+        $rungs = [];
+        $count = count($breaks);
+        foreach ($breaks as $index => $minQty) {
+            $maxQty = $index + 1 < $count ? $breaks[$index + 1] : null;
+            $rungs[] = [
+                'index' => $index,
+                'min_qty' => (float) $minQty,
+                'max_qty' => $maxQty === null ? null : (float) $maxQty,
+                'label' => self::ladderLabel((float) $minQty, $maxQty === null ? null : (float) $maxQty),
+                'price' => null,
+                'source' => 'missing',
+            ];
+        }
+
+        return [
+            'normalized' => false,
+            'mode' => $mode,
+            'flat_after' => $flatAfter,
+            'breaks' => $breaks,
+            'rungs' => $rungs,
+            'issues' => [],
+        ];
+    }
+
+    /**
+     * 用标准 10 档断点构建并归一化量价阶梯。
+     *
+     * $prices 支持四种写法：
+     * - 列表：`[18.5, 18.2, ...]`（按档位顺序，可少于 10 档，其余自动继承）
+     * - 数量键：`[1 => 18.5, 10 => 18.2, 1000 => 17.2]`
+     * - 标签键：`['1-10' => 18.5, '10K' => 16.2, '1000K' => 15.8]`
+     * - 显式 null：该档留空，参与自动继承
+     *
+     * 未定价档位规则：低于 flat_after（默认 10000）按前一档继承；
+     * 超过 flat_after 的档位默认与 10K 档相等（source = `default_flat`）。
+     *
+     * @param array<int|string, int|float|string|null> $prices
+     * @param array<string, mixed> $options breaks / flat_after / mode / max_step_discount
+     * @return array<string, mixed>
+     */
+    public static function standardLadder(array $prices = [], array $options = []): array
+    {
+        $template = self::standardLadderTemplate($options);
+        $breaks = $template['breaks'];
+
+        if (count($prices) > count($breaks)) {
+            throw new InvalidArgumentException(
+                '量价阶梯价格数量超过档数：' . count($prices) . ' > ' . count($breaks)
+            );
+        }
+
+        $issues = [];
+        $priceMap = [];
+        if (array_is_list($prices)) {
+            foreach ($prices as $index => $price) {
+                if ($price === null) {
+                    continue;
+                }
+                if (!is_numeric($price) || (float) $price <= 0.0) {
+                    throw new InvalidArgumentException('量价阶梯价格必须为大于 0 的数字');
+                }
+                $priceMap[(int) $breaks[$index]] = (float) $price;
+            }
+        } else {
+            foreach ($prices as $key => $price) {
+                if ($price === null) {
+                    continue;
+                }
+                $minQty = self::resolveLadderPriceKey($key, $template['rungs']);
+                if ($minQty === null) {
+                    $issues[] = self::ladderIssue(
+                        self::LADDER_ISSUE_IGNORED_PRICE_KEY,
+                        '无法识别的档位键：' . (string) $key
+                    );
+                    continue;
+                }
+                if (!is_numeric($price) || (float) $price <= 0.0) {
+                    throw new InvalidArgumentException('量价阶梯价格必须为大于 0 的数字');
+                }
+                $priceMap[(int) $minQty] = (float) $price;
+            }
+        }
+
+        $rungs = [];
+        foreach ($template['rungs'] as $rung) {
+            $rungs[] = [
+                'min_qty' => (float) $rung['min_qty'],
+                'price' => $priceMap[(int) $rung['min_qty']] ?? null,
+            ];
+        }
+
+        return self::normalizeLadder([
+            'mode' => $template['mode'],
+            'flat_after' => $template['flat_after'],
+            'max_step_discount' => (float) ($options['max_step_discount'] ?? 0.5),
+            'rungs' => $rungs,
+            'issues' => $issues,
+        ]);
+    }
+
+    /**
+     * 归一化量价阶梯：排序断点、补齐缺失价格、生成档位标签、检查单调性并输出告警。
+     *
+     * 硬错误（抛 InvalidArgumentException）：断点非正/重复、首档无价格、价格非正、价格随数量上升。
+     * 软告警（写入 issues）：买多反而更便宜、相邻折扣过陡、10K 锚点靠继承、首档未覆盖低量。
+     *
+     * @param array<string, mixed> $ladder
+     * @return array<string, mixed>
+     */
+    public static function normalizeLadder(array $ladder): array
+    {
+        if (($ladder['normalized'] ?? false) === true && isset($ladder['rungs'], $ladder['breaks'])) {
+            return $ladder;
+        }
+
+        $issues = [];
+        if (isset($ladder['issues']) && is_array($ladder['issues'])) {
+            foreach ($ladder['issues'] as $issue) {
+                if (is_array($issue)) {
+                    $issues[] = $issue;
+                }
+            }
+        }
+
+        $rawRungs = $ladder['rungs'] ?? null;
+        if ($rawRungs === null && array_is_list($ladder) && $ladder !== [] && is_array($ladder[0])) {
+            $rawRungs = $ladder;
+        }
+        if (!is_array($rawRungs) || $rawRungs === []) {
+            throw new InvalidArgumentException('量价阶梯缺少 rungs');
+        }
+
+        $mode = (string) ($ladder['mode'] ?? self::LADDER_MODE_ALL_UNITS);
+        self::assertLadderMode($mode);
+        $flatAfter = (float) ($ladder['flat_after'] ?? self::LADDER_FLAT_AFTER);
+        $maxStep = (float) ($ladder['max_step_discount'] ?? 0.5);
+
+        $rows = [];
+        foreach ($rawRungs as $raw) {
+            if (!is_array($raw)) {
+                throw new InvalidArgumentException('量价阶梯档位必须是数组');
+            }
+            $minQty = $raw['min_qty'] ?? ($raw['qty'] ?? null);
+            if (!is_numeric($minQty) || (float) $minQty <= 0.0) {
+                throw new InvalidArgumentException('量价阶梯断点必须为大于 0 的数字');
+            }
+            $price = $raw['price'] ?? null;
+            if ($price !== null && (!is_numeric($price) || (float) $price <= 0.0)) {
+                throw new InvalidArgumentException('量价阶梯价格必须为大于 0 的数字，未定价请留空（null）');
+            }
+            $rows[] = [
+                'min_qty' => (float) $minQty,
+                'price' => $price === null ? null : (float) $price,
+            ];
+        }
+
+        usort($rows, static fn (array $a, array $b): int => $a['min_qty'] <=> $b['min_qty']);
+        $rowCount = count($rows);
+        for ($i = 1; $i < $rowCount; $i++) {
+            if (abs($rows[$i]['min_qty'] - $rows[$i - 1]['min_qty']) < 1e-9) {
+                throw new InvalidArgumentException('量价阶梯断点重复：' . self::formatQty($rows[$i]['min_qty']));
+            }
+        }
+
+        $rungs = [];
+        $lastPrice = null;
+        foreach ($rows as $i => $row) {
+            $source = 'explicit';
+            $price = $row['price'];
+            if ($price === null) {
+                if ($lastPrice === null) {
+                    throw new InvalidArgumentException('量价阶梯首档必须给出价格');
+                }
+                $price = $lastPrice;
+                $source = $row['min_qty'] > $flatAfter + 1e-9 ? 'default_flat' : 'inherited';
+            }
+            $lastPrice = $price;
+            $maxQty = $i + 1 < $rowCount ? $rows[$i + 1]['min_qty'] : null;
+            $rungs[] = [
+                'index' => $i,
+                'min_qty' => $row['min_qty'],
+                'max_qty' => $maxQty,
+                'label' => self::ladderLabel($row['min_qty'], $maxQty),
+                'price' => $price,
+                'source' => $source,
+            ];
+        }
+
+        for ($i = 1, $count = count($rungs); $i < $count; $i++) {
+            if ($rungs[$i]['price'] > $rungs[$i - 1]['price'] + 1e-9) {
+                throw new InvalidArgumentException(
+                    '量价阶梯价格必须随数量单调不增：'
+                    . self::ladderLabel($rungs[$i - 1]['min_qty'], $rungs[$i]['min_qty'])
+                );
+            }
+        }
+
+        foreach ($rungs as $rung) {
+            if (abs($rung['min_qty'] - $flatAfter) < 1e-9 && $rung['source'] === 'inherited') {
+                $issues[] = self::ladderIssue(
+                    self::LADDER_ISSUE_FLAT_ANCHOR_INHERITED,
+                    self::formatQty($flatAfter) . ' 锚点档位未显式定价，已按前一档继承'
+                );
+            }
+        }
+        if ($rungs[0]['min_qty'] > 1.0 + 1e-9) {
+            $issues[] = self::ladderIssue(
+                self::LADDER_ISSUE_UNCOVERED_LOW_QTY,
+                '首档从 ' . self::formatQty($rungs[0]['min_qty']) . ' 起，以下数量没有阶梯价'
+            );
+        }
+
+        for ($i = 1, $count = count($rungs); $i < $count; $i++) {
+            $prev = $rungs[$i - 1];
+            $cur = $rungs[$i];
+            $belowQty = max(0.0, $cur['min_qty'] - 1.0);
+            if ($belowQty > 0.0 && $cur['min_qty'] * $cur['price'] < $belowQty * $prev['price'] - 1e-9) {
+                $issues[] = self::ladderIssue(
+                    self::LADDER_ISSUE_TOTAL_INVERSION,
+                    '断点 ' . self::formatQty($cur['min_qty']) . ' 处买更多反而更便宜：'
+                    . self::formatQty($cur['min_qty']) . '×' . self::formatQty($cur['price'])
+                    . ' < ' . self::formatQty($belowQty) . '×' . self::formatQty($prev['price'])
+                );
+            }
+            if ($prev['price'] > 0.0) {
+                $stepDiscount = ($prev['price'] - $cur['price']) / $prev['price'];
+                if ($stepDiscount > $maxStep + 1e-9) {
+                    $issues[] = self::ladderIssue(
+                        self::LADDER_ISSUE_STEEP_DISCOUNT,
+                        '断点 ' . self::formatQty($cur['min_qty']) . ' 相邻折扣 '
+                        . self::percent($stepDiscount) . ' 超过 ' . self::percent($maxStep)
+                    );
+                }
+            }
+        }
+
+        return [
+            'normalized' => true,
+            'mode' => $mode,
+            'flat_after' => $flatAfter,
+            'max_step_discount' => $maxStep,
+            'breaks' => array_map(static fn (array $rung): float => $rung['min_qty'], $rungs),
+            'rungs' => $rungs,
+            'issues' => $issues,
+        ];
+    }
+
+    /**
+     * 按量价阶梯报价。
+     *
+     * - `all_units`（默认，对外报价）：整单取数量所在档位单价；
+     * - `incremental`（累进分段，成本测算）：按 (上一断点, 本断点] 分段累计。
+     *
+     * 数量低于首档返回 `found = false`、`reason = below_ladder_min`（业务未命中，不抛异常）；
+     * 数量非法/模式未知/阶梯结构非法才抛 InvalidArgumentException。
+     *
+     * @param array<string, mixed> $ladder
+     * @return array<string, mixed>
+     */
+    public static function ladderPrice(array $ladder, int|float $qty, ?string $mode = null): array
+    {
+        $ladder = self::normalizeLadder($ladder);
+        if (!is_numeric($qty) || (float) $qty <= 0.0) {
+            throw new InvalidArgumentException('数量必须为大于 0 的数字');
+        }
+        $qty = (float) $qty;
+        $mode = $mode ?? (string) $ladder['mode'];
+        self::assertLadderMode($mode);
+
+        $rounding = (string) ($ladder['rounding'] ?? self::ROUND_HALF_UP);
+        $scale = self::normalizeScale($ladder['scale'] ?? 2);
+        $firstPrice = (float) $ladder['rungs'][0]['price'];
+        $rung = self::findLadderRung($ladder, $qty);
+
+        if ($rung === null) {
+            return [
+                'found' => false,
+                'reason' => self::REASON_BELOW_LADDER_MIN,
+                'qty' => $qty,
+                'mode' => $mode,
+                'currency' => $ladder['currency'] ?? null,
+                'unit_price' => null,
+                'marginal_price' => null,
+                'total' => null,
+                'discount_rate' => null,
+                'savings' => null,
+                'rung' => null,
+                'next_break' => null,
+            ];
+        }
+
+        if ($mode === self::LADDER_MODE_ALL_UNITS) {
+            $unitPrice = self::roundMoney((float) $rung['price'], $rounding, $scale);
+            $total = self::roundMoney($qty * $unitPrice, $rounding, $scale);
+            $marginalPrice = $unitPrice;
+        } else {
+            $totalRaw = 0.0;
+            $lower = 0.0;
+            foreach ($ladder['rungs'] as $row) {
+                $upper = $row['max_qty'] === null ? $qty : min($qty, (float) $row['max_qty']);
+                $units = $upper - $lower;
+                if ($units > 0.0) {
+                    $totalRaw += $units * (float) $row['price'];
+                }
+                $lower = $row['max_qty'] === null ? $qty : (float) $row['max_qty'];
+                if ($row['max_qty'] !== null && (float) $row['max_qty'] >= $qty - 1e-9) {
+                    break;
+                }
+            }
+            $total = self::roundMoney($totalRaw, $rounding, $scale);
+            $unitPrice = self::roundMoney($totalRaw / $qty, $rounding, $scale);
+            $marginalPrice = self::roundMoney((float) $rung['price'], $rounding, $scale);
+        }
+
+        $discountRate = $firstPrice > 0.0
+            ? max(0.0, round(($firstPrice - $unitPrice) / $firstPrice, 4))
+            : 0.0;
+        $nextRung = $ladder['rungs'][$rung['index'] + 1] ?? null;
+
+        return [
+            'found' => true,
+            'reason' => null,
+            'qty' => $qty,
+            'mode' => $mode,
+            'currency' => $ladder['currency'] ?? null,
+            'unit_price' => $unitPrice,
+            'marginal_price' => $marginalPrice,
+            'total' => $total,
+            'discount_rate' => $discountRate,
+            'savings' => self::roundMoney($qty * ($firstPrice - $unitPrice), $rounding, $scale),
+            'rung' => $rung,
+            'next_break' => $nextRung === null ? null : [
+                'min_qty' => $nextRung['min_qty'],
+                'label' => $nextRung['label'],
+                'unit_price' => self::roundMoney((float) $nextRung['price'], $rounding, $scale),
+            ],
+        ];
+    }
+
+    /**
+     * 量价阶梯 → 价格簿 tiers（保持断点，供 priceLine 复用既有折扣/毛利/审批逻辑）。
+     *
+     * @param array<string, mixed> $ladder
+     * @return array<int, array{min_qty: float, price: float}>
+     */
+    public static function ladderToTiers(array $ladder): array
+    {
+        $ladder = self::normalizeLadder($ladder);
+        $tiers = [];
+        foreach ($ladder['rungs'] as $rung) {
+            $tiers[] = ['min_qty' => (float) $rung['min_qty'], 'price' => (float) $rung['price']];
+        }
+
+        return $tiers;
+    }
+
+    /**
+     * 价格簿 tiers → 量价阶梯（保留原有断点，不吸附标准 10 档，便于存量数据迁移）。
+     *
+     * @param array<int, array<string, mixed>> $tiers
+     * @return array<string, mixed>
+     */
+    public static function ladderFromTiers(array $tiers): array
+    {
+        $rungs = [];
+        foreach ($tiers as $tier) {
+            if (!is_array($tier)) {
+                continue;
+            }
+            $rungs[] = [
+                'min_qty' => $tier['min_qty'] ?? ($tier['qty'] ?? null),
+                'price' => $tier['price'] ?? null,
+            ];
+        }
+
+        return self::normalizeLadder(['rungs' => $rungs]);
+    }
+
+    /**
+     * 量价阶梯 → 价格簿条目（导入桥）。生成的条目可直接放入 `$book['entries']`，
+     * 也可以被导入脚本落成价格簿记录。
+     *
+     * @param array<string, mixed> $ladder
+     * @param array<string, mixed> $entry sku / supplier_id / customer_id / currency / cost / moq … 覆盖项
+     * @return array<string, mixed>
+     */
+    public static function ladderToEntry(array $ladder, array $entry = []): array
+    {
+        $ladder = self::normalizeLadder($ladder);
+        $first = $ladder['rungs'][0];
+        $defaults = [
+            'type' => 'standard',
+            'currency' => 'CNY',
+            'list_price' => (float) $first['price'],
+            'moq' => (float) $first['min_qty'],
+            'tiers' => self::ladderToTiers($ladder),
+            'ladder' => $ladder,
+        ];
+
+        return array_replace($defaults, $entry);
+    }
+
+    /**
+     * 校验量价阶梯配置（不抛异常，供后台表单 / 导入预检）。
+     *
+     * @param array<string, mixed> $ladder
+     * @return array{ok: bool, errors: list<string>, warnings: list<array{code: string, message: string}>, ladder: array<string, mixed>|null}
+     */
+    public static function validateLadder(array $ladder): array
+    {
+        try {
+            $normalized = self::normalizeLadder($ladder);
+        } catch (InvalidArgumentException $e) {
+            return ['ok' => false, 'errors' => [$e->getMessage()], 'warnings' => [], 'ladder' => null];
+        }
+
+        return ['ok' => true, 'errors' => [], 'warnings' => $normalized['issues'], 'ladder' => $normalized];
+    }
+
+    // ------------------------------------------------------------------
     // 内部实现
     // ------------------------------------------------------------------
 
@@ -738,6 +1222,121 @@ final class PricingEngine
         }
 
         return $best;
+    }
+
+    /** @param array<string, mixed> $ladder */
+    private static function findLadderRung(array $ladder, float $qty): ?array
+    {
+        $found = null;
+        foreach ($ladder['rungs'] as $rung) {
+            if ((float) $rung['min_qty'] <= $qty + 1e-9) {
+                $found = $rung;
+            } else {
+                break;
+            }
+        }
+
+        return $found;
+    }
+
+    /** @return list<float> */
+    private static function ladderBreaks(mixed $breaks): array
+    {
+        if (!is_array($breaks) || $breaks === []) {
+            throw new InvalidArgumentException('量价阶梯断点不能为空');
+        }
+        $values = [];
+        foreach ($breaks as $break) {
+            if (!is_numeric($break) || (float) $break <= 0.0) {
+                throw new InvalidArgumentException('量价阶梯断点必须为大于 0 的数字');
+            }
+            $values[] = (float) $break;
+        }
+        sort($values);
+        $count = count($values);
+        for ($i = 1; $i < $count; $i++) {
+            if (abs($values[$i] - $values[$i - 1]) < 1e-9) {
+                throw new InvalidArgumentException('量价阶梯断点重复：' . self::formatQty($values[$i]));
+            }
+        }
+
+        return $values;
+    }
+
+    private static function assertLadderMode(string $mode): void
+    {
+        if (!in_array($mode, [self::LADDER_MODE_ALL_UNITS, self::LADDER_MODE_INCREMENTAL], true)) {
+            throw new InvalidArgumentException('未知量价模式：' . $mode);
+        }
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $rungs
+     */
+    private static function resolveLadderPriceKey(int|string $key, array $rungs): ?float
+    {
+        $text = trim((string) $key);
+        foreach ($rungs as $rung) {
+            if (strcasecmp($text, (string) $rung['label']) === 0) {
+                return (float) $rung['min_qty'];
+            }
+        }
+        $qty = self::parseLadderQtyKey($text);
+        if ($qty === null) {
+            return null;
+        }
+        foreach ($rungs as $rung) {
+            if (abs((float) $rung['min_qty'] - $qty) < 1e-9) {
+                return (float) $rung['min_qty'];
+            }
+        }
+
+        return null;
+    }
+
+    private static function parseLadderQtyKey(string $key): ?float
+    {
+        $key = strtoupper(trim($key));
+        if ($key === '') {
+            return null;
+        }
+        if (is_numeric($key)) {
+            return (float) $key;
+        }
+        if (preg_match('/^(\d+(?:\.\d+)?)\s*([KMB])$/', $key, $matches) === 1) {
+            $factor = match ($matches[2]) {
+                'K' => 1000.0,
+                'M' => 1000000.0,
+                default => 1000000000.0,
+            };
+
+            return (float) $matches[1] * $factor;
+        }
+
+        return null;
+    }
+
+    private static function ladderLabel(float $minQty, ?float $maxQty): string
+    {
+        return self::formatBreakQty($minQty) . ($maxQty === null ? '+' : '-' . self::formatBreakQty($maxQty));
+    }
+
+    private static function formatBreakQty(float $value): string
+    {
+        if ($value >= 1000.0) {
+            $thousands = $value / 1000.0;
+            if (abs($thousands - round($thousands)) < 1e-9) {
+                return (string) (int) round($thousands) . 'K';
+            }
+        }
+
+        return self::formatQty($value);
+    }
+
+    /** @return array{code: string, message: string} */
+    private static function ladderIssue(string $code, string $message): array
+    {
+        return ['code' => $code, 'message' => $message];
     }
 
     /**

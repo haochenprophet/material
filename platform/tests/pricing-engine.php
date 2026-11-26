@@ -58,6 +58,16 @@ function reasonCodes(array $detail): string
     return $codes === [] ? '(none)' : implode(',', $codes);
 }
 
+function throws(callable $fn): bool
+{
+    try {
+        $fn();
+        return false;
+    } catch (Throwable) {
+        return true;
+    }
+}
+
 /** @return array<string, mixed> 固定价格簿夹具 */
 function pricingBook(): array
 {
@@ -384,6 +394,152 @@ check('整单含审批行 → needs_approval', $quote['status'] === PricingEngin
 check('整单审批原因带行号 1', ($quote['reasons'][0]['line_no'] ?? 0) === 1
     && ($quote['reasons'][0]['code'] ?? '') === PricingEngine::REASON_BELOW_MARGIN_FLOOR, 'reasons=' . reasonCodes($quote));
 check('整单仍可继续走审批流程（ok=true）', $quote['ok'] === true);
+
+// ---------------------------------------------------------------------------
+echo PHP_EOL . '[10] 量价阶梯（标准 10 档 / 10K 后默认平价）' . PHP_EOL;
+$ladder = PricingEngine::standardLadder([18.5, 18.2, 17.8, 17.2, 16.6, 16.2]);
+check('标准 10 档断点 1 → 10000K+', count($ladder['rungs']) === 10
+    && $ladder['breaks'][0] === 1.0 && $ladder['breaks'][9] === 10000000.0);
+check('档位标签与需求一致', implode('|', array_column($ladder['rungs'], 'label'))
+    === '1-10|10-100|100-1K|1K-5K|5K-10K|10K-100K|100K-1000K|1000K-5000K|5000K-10000K|10000K+');
+check('10K 档标签与价格（16.20）', $ladder['rungs'][5]['label'] === '10K-100K'
+    && eq((float) $ladder['rungs'][5]['price'], 16.2));
+$flatPrices = [];
+for ($i = 6; $i < 10; $i++) {
+    $flatPrices[] = (float) $ladder['rungs'][$i]['price'];
+}
+check('10K 以后默认等于 10K（16.20×4）', $flatPrices === [16.2, 16.2, 16.2, 16.2], implode(',', $flatPrices));
+check('10K 以后来源标记 default_flat', array_column(array_slice($ladder['rungs'], 6), 'source') === ['default_flat', 'default_flat', 'default_flat', 'default_flat']);
+check('显式档位来源标记 explicit', $ladder['rungs'][0]['source'] === 'explicit' && $ladder['rungs'][5]['source'] === 'explicit');
+
+$d = PricingEngine::ladderPrice($ladder, 5);
+check('1-10 档：5 × 18.50 = 92.50', $d['found'] === true && $d['rung']['label'] === '1-10'
+    && eq($d['unit_price'], 18.5) && eq($d['total'], 92.5), 'unit=' . var_export($d['unit_price'], true));
+$d = PricingEngine::ladderPrice($ladder, 10);
+check('10 件进入 10-100 档（18.20）', $d['rung']['label'] === '10-100' && eq($d['unit_price'], 18.2) && eq($d['total'], 182.0));
+$d = PricingEngine::ladderPrice($ladder, 100);
+check('100 件进入 100-1K 档（17.80）', $d['rung']['label'] === '100-1K' && eq($d['unit_price'], 17.8));
+$d = PricingEngine::ladderPrice($ladder, 1000);
+check('1K 件进入 1K-5K 档（17.20）', $d['rung']['label'] === '1K-5K' && eq($d['unit_price'], 17.2));
+$d = PricingEngine::ladderPrice($ladder, 5000);
+check('5K 件进入 5K-10K 档（16.60）', $d['rung']['label'] === '5K-10K' && eq($d['unit_price'], 16.6));
+$d = PricingEngine::ladderPrice($ladder, 10000);
+check('10K 件进入 10K-100K 档（16.20）', $d['rung']['label'] === '10K-100K' && eq($d['unit_price'], 16.2));
+$d = PricingEngine::ladderPrice($ladder, 100000);
+check('100K 件默认=10K 价（16.20）', $d['rung']['label'] === '100K-1000K' && eq($d['unit_price'], 16.2));
+$d = PricingEngine::ladderPrice($ladder, 1000000);
+check('1000K 件默认=10K 价（16.20）', $d['rung']['label'] === '1000K-5000K' && eq($d['unit_price'], 16.2));
+$d = PricingEngine::ladderPrice($ladder, 5000000);
+check('5000K 件默认=10K 价（16.20）', $d['rung']['label'] === '5000K-10000K' && eq($d['unit_price'], 16.2));
+$d = PricingEngine::ladderPrice($ladder, 10000000);
+check('10000K 档默认=10K 价（16.20）', $d['rung']['label'] === '10000K+' && eq($d['unit_price'], 16.2));
+$d = PricingEngine::ladderPrice($ladder, 50000000);
+check('超过 10000K 仍用末档（16.20）', $d['rung']['label'] === '10000K+' && eq($d['unit_price'], 16.2));
+$d = PricingEngine::ladderPrice($ladder, 10000);
+check('阶梯折扣率相对首档（12.43%）', eq($d['discount_rate'], round((18.5 - 16.2) / 18.5, 4)));
+$d = PricingEngine::ladderPrice($ladder, 5);
+check('下一断点提示（10 件 / 18.20）', eq((float) $d['next_break']['min_qty'], 10.0)
+    && eq((float) $d['next_break']['unit_price'], 18.2));
+$d = PricingEngine::ladderPrice($ladder, 10000000);
+check('末档无下一断点', $d['next_break'] === null);
+
+$overridden = PricingEngine::standardLadder([18.5, 18.2, 17.8, 17.2, 16.6, 16.2, 16.0, 15.8, 15.5, 15.2]);
+check('10K 后可显式覆盖阶梯价', eq((float) $overridden['rungs'][6]['price'], 16.0)
+    && $overridden['rungs'][6]['source'] === 'explicit' && eq((float) $overridden['rungs'][9]['price'], 15.2));
+$keyed = PricingEngine::standardLadder(['1-10' => 18.5, '10K' => 16.2]);
+check('标签键 / 数量简写导入', eq((float) $keyed['rungs'][0]['price'], 18.5) && eq((float) $keyed['rungs'][5]['price'], 16.2));
+$partial = PricingEngine::standardLadder([1 => 18.5, 10 => 18.2, 100 => 17.8]);
+check('缺档按前一档继承', eq((float) $partial['rungs'][2]['price'], 17.8)
+    && eq((float) $partial['rungs'][3]['price'], 17.8) && $partial['rungs'][3]['source'] === 'inherited');
+check('继承后 10K 及以后同价', eq((float) $partial['rungs'][5]['price'], 17.8) && eq((float) $partial['rungs'][9]['price'], 17.8));
+check('10K 锚点靠继承给出告警', in_array(
+    PricingEngine::LADDER_ISSUE_FLAT_ANCHOR_INHERITED,
+    array_column(PricingEngine::validateLadder($partial)['warnings'], 'code'),
+    true
+));
+$template = PricingEngine::standardLadderTemplate();
+check('标准模板 10 档待填价', count($template['rungs']) === 10
+    && $template['rungs'][0]['price'] === null && $template['normalized'] === false);
+
+$custom = PricingEngine::normalizeLadder(['rungs' => [
+    ['min_qty' => 1000, 'price' => 4.5],
+    ['min_qty' => 100, 'price' => 5.0],
+]]);
+check('乱序自定义断点自动排序', count($custom['rungs']) === 2 && eq($custom['rungs'][0]['min_qty'], 100.0));
+check('自定义断点标签（100-1K）', $custom['rungs'][0]['label'] === '100-1K');
+
+$tiers = PricingEngine::ladderToTiers($ladder);
+check('阶梯转 tiers（10 条，与原价一致）', count($tiers) === 10
+    && eq($tiers[0]['min_qty'], 1.0) && eq($tiers[0]['price'], 18.5) && eq($tiers[9]['price'], 16.2));
+$fromTiers = PricingEngine::ladderFromTiers([['min_qty' => 100, 'price' => 5.0], ['min_qty' => 1000, 'price' => 4.5]]);
+check('tiers 反向量价阶梯', count($fromTiers['rungs']) === 2 && eq((float) $fromTiers['rungs'][1]['price'], 4.5));
+$entry = PricingEngine::ladderToEntry($ladder, ['sku' => 'LADDER-SKU', 'type' => 'standard', 'currency' => 'CNY', 'cost' => 9.0]);
+check('阶梯转价格簿条目', eq((float) $entry['list_price'], 18.5) && count($entry['tiers']) === 10
+    && eq((float) $entry['moq'], 1.0) && isset($entry['ladder']));
+check('阶梯条目可放入价格簿', $entry['sku'] === 'LADDER-SKU' && $entry['cost'] === 9.0);
+
+$ladderEntry = PricingEngine::ladderToEntry($ladder, ['sku' => 'LADDER-SKU', 'type' => 'standard', 'currency' => 'CNY', 'cost' => 9.0]);
+$ladderBook = ['base_currency' => 'CNY', 'fx' => ['USD' => 7.1], 'entries' => [$ladderEntry]];
+$ladderEngine = new PricingEngine($ladderBook);
+$d = $ladderEngine->priceLine(['sku' => 'LADDER-SKU', 'qty' => 1200], null, opts());
+check('价格簿量价阶梯：1200 件走 1K-5K 档（17.20）', eq($d['unit_price'], 17.2)
+    && $d['status'] === PricingEngine::STATUS_OK, reasonCodes($d));
+check('明细带阶梯档位标签', ($d['ladder']['label'] ?? '') === '1K-5K'
+    && eq((float) ($d['ladder']['min_qty'] ?? 0), 1000.0));
+$d = $ladderEngine->priceLine(['sku' => 'LADDER-SKU', 'qty' => 6000], null, opts());
+check('6000 件走 5K-10K 档（16.60）', eq($d['unit_price'], 16.6));
+$d = $ladderEngine->priceLine(['sku' => 'LADDER-SKU', 'qty' => 120000], null, opts());
+check('120K 件默认=10K 价（16.20）', eq($d['unit_price'], 16.2) && $d['ladder']['label'] === '100K-1000K');
+$d = $ladderEngine->priceLine(['sku' => 'LADDER-SKU', 'qty' => 10000000], null, opts());
+check('10000K 件默认=10K 价（16.20）', eq($d['unit_price'], 16.2) && $d['ladder']['label'] === '10000K+');
+$d = $ladderEngine->priceLine(['sku' => 'LADDER-SKU', 'qty' => 0.5], null, opts());
+check('低于首档拒绝 below_ladder_min', $d['status'] === PricingEngine::STATUS_REJECTED
+    && hasReason($d, PricingEngine::REASON_BELOW_LADDER_MIN), reasonCodes($d));
+
+$ladderEntryA = PricingEngine::ladderToEntry($ladder, ['sku' => 'LADDER-A', 'cost' => 9.0, 'customer_tiers' => ['A' => 0.10]]);
+$ladderEngineA = new PricingEngine(['base_currency' => 'CNY', 'entries' => [$ladderEntryA]]);
+$d = $ladderEngineA->priceLine(['sku' => 'LADDER-A', 'qty' => 1200, 'customer_tier' => 'A'], null, opts());
+check('阶梯价叠加客户等级折扣（17.20 × 0.9 = 15.48）', eq($d['unit_price'], 15.48), 'unit=' . var_export($d['unit_price'], true));
+
+$ladderEntryM = PricingEngine::ladderToEntry($ladder, ['sku' => 'LADDER-M', 'cost' => 17.0, 'min_margin' => 0.10, 'max_discount' => 0.90]);
+$ladderEngineM = new PricingEngine(['base_currency' => 'CNY', 'entries' => [$ladderEntryM]]);
+$d = $ladderEngineM->priceLine(['sku' => 'LADDER-M', 'qty' => 1200], null, opts());
+check('阶梯价触发毛利底线审批', $d['status'] === PricingEngine::STATUS_NEEDS_APPROVAL
+    && hasReason($d, PricingEngine::REASON_BELOW_MARGIN_FLOOR), reasonCodes($d));
+
+$d = PricingEngine::ladderPrice($ladder, 200, PricingEngine::LADDER_MODE_INCREMENTAL);
+check('累进计价 200 件总额 3603.00', eq($d['total'], 3603.0), 'total=' . var_export($d['total'], true));
+check('累进平均单价 18.02 / 边际 17.80', eq($d['unit_price'], 18.02) && eq($d['marginal_price'], 17.8));
+$allUnits = PricingEngine::ladderPrice($ladder, 200);
+check('整单计价 200 件 3560.00 低于累进', eq($allUnits['total'], 3560.0) && $allUnits['total'] < $d['total']);
+
+$d = PricingEngine::ladderPrice($custom, 50);
+check('低于首档 ladderPrice 未命中', $d['found'] === false && $d['reason'] === PricingEngine::REASON_BELOW_LADDER_MIN);
+check('非法数量抛异常', throws(static fn () => PricingEngine::ladderPrice($ladder, 0)));
+check('首档无价格抛异常', throws(static fn () => PricingEngine::normalizeLadder(['rungs' => [['min_qty' => 1, 'price' => null]]])));
+check('断点重复抛异常', throws(static fn () => PricingEngine::normalizeLadder(['rungs' => [['min_qty' => 1, 'price' => 5.0], ['min_qty' => 1, 'price' => 4.0]]])));
+check('价格随数量上升抛异常', throws(static fn () => PricingEngine::normalizeLadder(['rungs' => [['min_qty' => 1, 'price' => 5.0], ['min_qty' => 10, 'price' => 6.0]]])));
+check('validateLadder 拒绝涨价阶梯', (static function (): bool {
+    $result = PricingEngine::validateLadder(['rungs' => [['min_qty' => 1, 'price' => 5.0], ['min_qty' => 10, 'price' => 6.0]]]);
+    return $result['ok'] === false && $result['errors'] !== [];
+})());
+check('买多更便宜告警', in_array(
+    PricingEngine::LADDER_ISSUE_TOTAL_INVERSION,
+    array_column(PricingEngine::validateLadder(['rungs' => [['min_qty' => 1, 'price' => 100], ['min_qty' => 10, 'price' => 50]]])['warnings'], 'code'),
+    true
+));
+check('首档未覆盖低量告警', in_array(
+    PricingEngine::LADDER_ISSUE_UNCOVERED_LOW_QTY,
+    array_column(PricingEngine::validateLadder($custom)['warnings'], 'code'),
+    true
+));
+check('价格数量超过档数抛异常', throws(static fn () => PricingEngine::standardLadder([18.5, 18.2, 17.8, 17.2, 16.6, 16.2, 16.0, 15.8, 15.5, 15.2, 15.0])));
+
+$ladderInc = PricingEngine::standardLadder([18.5, 18.2, 17.8, 17.2, 16.6, 16.2], ['mode' => PricingEngine::LADDER_MODE_INCREMENTAL]);
+$ladderEngineI = new PricingEngine(['base_currency' => 'CNY', 'entries' => [
+    PricingEngine::ladderToEntry($ladderInc, ['sku' => 'LADDER-I', 'cost' => 9.0]),
+]]);
+check('价格簿不支持 incremental 模式', throws(static fn () => $ladderEngineI->priceLine(['sku' => 'LADDER-I', 'qty' => 2000], null, opts())));
 
 // ---------------------------------------------------------------------------
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

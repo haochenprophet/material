@@ -66,6 +66,24 @@ final class EntityInteractionService
         return false;
     }
 
+    public function entityLabel(string $type, string $id): string
+    {
+        try {
+            [$type, $id] = $this->normalize($type, $id);
+            if ($type === 'store') { $s = $this->pdo->prepare('SELECT name FROM store WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn(); return $v !== false ? (string) $v : '店铺'; }
+            if ($type === 'material') { $s = $this->pdo->prepare('SELECT name FROM material WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn(); return $v !== false ? (string) $v : '物料'; }
+            if ($type === 'enterprise') { $s = $this->pdo->prepare('SELECT name FROM sc_enterprise WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn(); return $v !== false ? (string) $v : '企业'; }
+            if ($type === 'buyer') { $s = $this->pdo->prepare('SELECT display_name FROM user WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn(); return $v !== false ? (string) $v : '买家'; }
+            if ($type === 'seller') {
+                $s = $this->pdo->prepare('SELECT name FROM organization WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn();
+                if ($v !== false) { return (string) $v; }
+                $s = $this->pdo->prepare('SELECT display_name FROM user WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn(); return $v !== false ? (string) $v : '卖家';
+            }
+            if ($type === 'bom') { return 'BOM ' . $id; }
+        } catch (Throwable) {}
+        return self::typeLabel($type);
+    }
+
     public function state(string $type, string $id, int $userId = 0): array
     {
         [$type, $id] = $this->normalize($type, $id);
