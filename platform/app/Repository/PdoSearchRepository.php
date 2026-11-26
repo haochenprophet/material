@@ -47,7 +47,12 @@ final class PdoSearchRepository
         $started = microtime(true);
         $parsed = $this->parser->parse($q);
         $limit = max(1, min(50, (int) ($options['limit'] ?? 24)));
-        $hash = md5($parsed['normalized']);
+        $hash = md5($parsed['normalized'] . '|' . json_encode([
+            'type' => (string) ($options['type'] ?? 'all'),
+            'category' => (string) ($options['category'] ?? ''),
+            'stock' => !empty($options['stock']),
+            'grade' => (string) ($options['grade'] ?? ''),
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         $offset = $this->decodeCursor((string) ($options['cursor'] ?? ''), $hash);
         $type = (string) ($options['type'] ?? 'all');
         $recall = max(30, $limit * 3);

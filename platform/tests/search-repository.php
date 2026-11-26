@@ -75,6 +75,9 @@ $page2 = $repo->search('连接器', ['limit' => 1, 'cursor' => (string) $page1['
 sr_check('第二页可达', $page2['items'] !== [] && $page2['items'][0]['id'] !== $page1['items'][0]['id'], (string) ($page2['items'][0]['id'] ?? ''));
 $badCursor = $repo->search('连接器', ['limit' => 1, 'cursor' => 'not-a-valid-cursor']);
 sr_check('非法游标回退首页', $badCursor['items'][0]['id'] === $page1['items'][0]['id']);
+$changedFilter = $repo->search('连接器', ['limit' => 1, 'cursor' => (string) $page1['next_cursor'], 'type' => 'doc']);
+$pageDoc = $repo->search('连接器', ['limit' => 1, 'type' => 'doc']);
+sr_check('筛选变化使游标失效', $changedFilter['items'] !== [] && $changedFilter['items'][0]['id'] === $pageDoc['items'][0]['id']);
 
 $empty = $repo->search('');
 sr_check('空查询返回推荐', $empty['total'] >= 1 && $empty['query']['raw'] === '');
