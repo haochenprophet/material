@@ -107,7 +107,7 @@ final class FileSearchCache
         }
         $target = $this->pathFor($key);
         $tmp = $target . '.' . bin2hex(random_bytes(4)) . '.tmp';
-        if (file_put_contents($tmp, $encoded) === false) {
+        if (!SafeIo::write($tmp, $encoded, LOCK_EX)) {
             throw new RuntimeException('缓存写入失败');
         }
         if (!rename($tmp, $target)) {
@@ -164,7 +164,7 @@ final class FileSearchCache
         $invalidations = $this->invalidations();
         $invalidations[$prefix] = $now;
         $encoded = json_encode($invalidations, JSON_UNESCAPED_UNICODE);
-        if (!is_string($encoded) || file_put_contents($this->dir . '/_invalidations.json', $encoded) === false) {
+        if (!is_string($encoded) || !SafeIo::write($this->dir . '/_invalidations.json', $encoded)) {
             throw new RuntimeException('失效标记写入失败');
         }
         $surface = self::surfaceOfPrefix($prefix);

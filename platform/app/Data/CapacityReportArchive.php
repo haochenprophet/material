@@ -29,7 +29,7 @@ final class CapacityReportArchive
         $archive = $this->base();
         $path = $archive . '/' . $month . '.json';
         $overwritten = is_file($path);
-        file_put_contents($path, json_encode($report, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);
+        SafeIo::write($path, json_encode($report, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);
         $index = $archive . '/index.json';
         $entries = [];
         if (is_file($index)) {
@@ -38,7 +38,7 @@ final class CapacityReportArchive
         }
         $entries[$month] = ['file' => $month . '.json', 'health' => (string) ($report['health'] ?? 'unknown'), 'archived_at' => date('c')];
         ksort($entries);
-        file_put_contents($index, json_encode(['months' => $entries], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . PHP_EOL);
+        SafeIo::write($index, json_encode(['months' => $entries], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . PHP_EOL);
         return ['path' => $path, 'index' => $index, 'month' => $month, 'overwritten' => $overwritten];
     }
 

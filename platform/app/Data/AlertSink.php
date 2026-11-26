@@ -48,7 +48,7 @@ final class AlertSink
                 'message' => (string) ($a['message'] ?? ''),
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             if ($line !== false) {
-                file_put_contents($file, $line . "\n", FILE_APPEND | LOCK_EX);
+                SafeIo::append($file, $line . "\n");
                 $written++;
                 $recent[$key] = true;
             }

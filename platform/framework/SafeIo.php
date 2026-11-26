@@ -19,6 +19,11 @@ final class SafeIo
         return $ok !== false;
     }
 
+    public static function append(string $path, string $data): bool
+    {
+        return self::write($path, $data, FILE_APPEND | LOCK_EX);
+    }
+
     public static function mkdir(string $dir, int $mode = 0775): bool
     {
         if (is_dir($dir)) { return true; }

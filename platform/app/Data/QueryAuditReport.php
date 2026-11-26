@@ -18,17 +18,21 @@ final class QueryAuditReport
         }
         $audit = QueryPlanRules::audit($plans, 20);
         $jsonPath = rtrim($dir, '/\\') . '/query-audit-report.json';
-        file_put_contents($jsonPath, json_encode([
+        if (!SafeIo::write($jsonPath, json_encode([
             'generated_at' => date('c'),
             'thresholds' => QueryPlanRules::thresholds(),
             'audit' => $audit,
-        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL)) {
+            throw new RuntimeException('无法写入巡检报告：' . $jsonPath);
+        }
         $mdPath = rtrim($dir, '/\\') . '/query-audit-report.md';
         $lines = ['# 慢查询巡检报告', '', '- 生成：' . date('c'), '- 扫描：' . $audit['checked'] . ' 条', '- 结论：ok=' . $audit['ok'] . ' warn=' . $audit['warn'] . ' critical=' . $audit['critical'], '', '| 表 | type | key | rows | codes | level |', '|---|---|---|---:|---|---|'];
         foreach ($audit['top'] as $t) {
             $lines[] = '| ' . $t['table'] . ' | ' . $t['type'] . ' | ' . ($t['key'] ?? '-') . ' | ' . $t['rows'] . ' | ' . implode(',', $t['codes']) . ' | ' . $t['level'] . ' |';
         }
-        file_put_contents($mdPath, implode("\n", $lines) . "\n");
+        if (!SafeIo::write($mdPath, implode("\n", $lines) . "\n")) {
+            throw new RuntimeException('无法写入巡检报告：' . $mdPath);
+        }
         return ['audit' => $audit, 'json_path' => $jsonPath, 'md_path' => $mdPath];
     }
 
