@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.35.0 — 2026-11-26
+
+### Remaining Wave Queue & Automation Executor
+- 9,780 条剩余任务导出为 40 波队列（remaining-waves.csv）。
+- 一次性只读/演练执行器 wave-execute.php；不伪造 DONE。
+- 全站 810 PASS、CI 守卫 5/5、发布门禁 ALLOW；DONE 仍为 220。
+
 ## 3.34.0 — 2026-11-26
 
 ### Scale Wave 7–14

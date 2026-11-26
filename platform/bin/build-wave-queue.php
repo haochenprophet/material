@@ -15,7 +15,7 @@ if (!is_file($csv)) {
     fwrite(STDERR, '缺少计划队列，先运行 build-scale-plan-10000.php' . PHP_EOL);
     exit(1);
 }
-$minWave = (int) (getenv('WAVE_FROM') ?: 15);
+$minWave = (int) (getenv('WAVE_FROM') ?: 1);
 $dir = STORAGE_PATH . '/wave-queue';
 if (!is_dir($dir)) {
     @mkdir($dir, 0777, true);

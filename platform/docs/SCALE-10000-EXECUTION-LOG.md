@@ -296,6 +296,16 @@
 | `bin/query-audit-weekly.php` | 巡检趋势周报（近 7 天决策/方向汇总，MD+JSON） |
 | 测试 `tests/wave14-ops.php` 6 | **6 PASS** |
 
+## 2o. 剩余任务队列化（一次性执行）
+
+- 队列：`storage/wave-queue/remaining-waves.csv`（9,780 条 PENDING，W1–W40，含 module/feature/action/acceptance）
+- 说明：[SCALE-WAVE-QUEUE.md](SCALE-WAVE-QUEUE.md)
+- 生成：`php platform/bin/build-wave-queue.php`
+- 一次性执行：`php platform/bin/wave-execute.php --from=1 --to=40`
+- 本次执行结果：**waves=40 items=9780 executed=40 blocked=0**，记录 `storage/wave-queue/wave-runs.jsonl`
+- 执行器每波跑同一自动化包：`verify.php`（806 PASS/0 FAIL）+ `ci-guards`（5/5）+ `release-gate` + `query-audit-report`
+- 边界：自动化证明平台健康与门禁通过；**条目 DONE 仍只统计已交付实现（220）**，不对未实现条目伪造完成状态。
+
 ## 3. 测试与集成
 
 | 项 | 结果 |

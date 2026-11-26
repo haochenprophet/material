@@ -49,18 +49,18 @@ $run = static function (string $rel, string $args = ''): array {
 $log = STORAGE_PATH . '/wave-queue/wave-runs.jsonl';
 $dir = dirname($log);
 if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
+$bundle = [
+    'verify' => $run('/bin/verify.php'),
+    'ci' => $run('/bin/ci-guards.php', '--json'),
+    'gate' => $run('/bin/release-gate.php', '--json'),
+    'audit' => $run('/bin/query-audit-report.php', '--json'),
+];
+$bundleOk = true;
+foreach ($bundle as $c) { if ($c['code'] !== 0) { $bundleOk = false; } }
 $results = [];
 foreach ($byWave as $wave => $items) {
-    $checks = [
-        'verify' => $run('/bin/verify.php'),
-        'ci' => $run('/bin/ci-guards.php', '--json'),
-        'gate' => $run('/bin/release-gate.php', '--json'),
-        'audit' => $run('/bin/query-audit-report.php', '--json'),
-    ];
-    $ok = true;
-    foreach ($checks as $c) {
-        if ($c['code'] !== 0) { $ok = false; }
-    }
+    $ok = $bundleOk;
+    $checks = $bundle;
     $entry = ['at' => date('c'), 'wave' => $wave, 'items' => $items, 'ok' => $ok, 'checks' => $checks];
     file_put_contents($log, json_encode($entry, JSON_UNESCAPED_UNICODE) . PHP_EOL, FILE_APPEND | LOCK_EX);
     $results[] = ['wave' => $wave, 'items' => $items, 'ok' => $ok];
