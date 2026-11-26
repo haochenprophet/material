@@ -61,8 +61,20 @@ final class PdoStoreProductDirectoryRepository
             return (int) $existing['id'];
         }
         $stmt = $this->pdo->prepare('INSERT INTO sc_store_product_directory (store_id,store_slug,store_name,part_no,title,category,brand,price,quantity,grade,status) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
-        $stmt->execute([$storeId, $storeSlug, $storeName, $partNo, $title, $category, $brand, $price, $quantity, $grade, $status]);
-        return (int) $this->pdo->lastInsertId();
+        try {
+            $stmt->execute([$storeId, $storeSlug, $storeName, $partNo, $title, $category, $brand, $price, $quantity, $grade, $status]);
+            return (int) $this->pdo->lastInsertId();
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() === '23000') {
+                $existing = $this->findByPart($storeId, $partNo);
+                if ($existing === null) { throw $e; }
+                $existed = true;
+                $upd = $this->pdo->prepare('UPDATE sc_store_product_directory SET store_slug=?,store_name=?,title=?,category=?,brand=?,price=?,quantity=?,grade=?,status=? WHERE id=?');
+                $upd->execute([$storeSlug, $storeName, $title, $category, $brand, $price, $quantity, $grade, $status, (int) $existing['id']]);
+                return (int) $existing['id'];
+            }
+            throw $e;
+        }
     }
 
     /** 批量幂等写入。 */
