@@ -24,7 +24,7 @@ final class PdoEnterpriseDirectoryRepository
     }
 
     /** 幂等 upsert：按 code 命中则更新，否则插入；返回企业 id。 */
-    public function upsert(array $row): int
+    public function upsert(array $row, bool $invalidate = true): int
     {
         $code = trim((string) ($row['code'] ?? ''));
         $name = trim((string) ($row['name'] ?? ''));
@@ -55,12 +55,12 @@ final class PdoEnterpriseDirectoryRepository
         if ($existing !== null) {
             $stmt = $this->pdo->prepare('UPDATE sc_enterprise SET name=?,enterprise_type=?,status=?,industry=?,region=?,scale=?,employee_count=?,credit_level=?,public_summary=?,logo_path=? WHERE id=?');
             $stmt->execute([$name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo, (int) $existing['id']]);
-            SearchCacheInvalidator::search();
+            if ($invalidate) { SearchCacheInvalidator::search(); }
             return (int) $existing['id'];
         }
         $stmt = $this->pdo->prepare('INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,employee_count,credit_level,public_summary,logo_path) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
         $stmt->execute([$code, $name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo]);
-        SearchCacheInvalidator::search();
+        if ($invalidate) { SearchCacheInvalidator::search(); }
         return (int) $this->pdo->lastInsertId();
     }
 
@@ -73,10 +73,11 @@ final class PdoEnterpriseDirectoryRepository
         foreach ($rows as $row) {
             if (!is_array($row)) { throw new InvalidArgumentException('批量数据必须为对象数组'); }
             $existed = $this->findByCode(trim((string) ($row['code'] ?? ''))) !== null;
-            $id = $this->upsert($row);
+            $id = $this->upsert($row, false);
             $ids[] = $id;
             if ($existed) { $updated++; } else { $inserted++; }
         }
+        if ($inserted + $updated > 0) { SearchCacheInvalidator::search(); }
         return ['ids' => $ids, 'inserted' => $inserted, 'updated' => $updated];
     }
 
