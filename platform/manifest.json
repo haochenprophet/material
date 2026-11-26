@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T21:37:44+08:00",
+    "generated_at": "2026-11-26T21:39:35+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2332,9 +2332,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 18180,
-            "sha256": "b8452272b299df8350f776933c62ad1ad1bec5cafd84505fdda2a708d2992ec8",
-            "mtime": "2026-11-26T21:31:01+08:00"
+            "size": 18271,
+            "sha256": "e3ee5f355a1cf7768d09795ac7f95ee5d0b935d642b11f958ff95651aa7418a1",
+            "mtime": "2026-11-26T21:39:25+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -3030,6 +3030,11 @@
             "size": 565,
             "sha256": "1f2d617c89beb617c6f90c285eff03c135db04675f5c476e98e976fab1ef76fd",
             "mtime": "2026-11-26T20:19:34+08:00"
+        },
+        "database/review/084_search_query_indexes.sql": {
+            "size": 932,
+            "sha256": "87abe7b7666dcdf71d66a7a155eb289b58fa6b1086ead866baccb126758c7369",
+            "mtime": "2026-11-26T21:39:20+08:00"
         },
         "database/review/INDEX.md": {
             "size": 5487,
@@ -3827,9 +3832,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 7889,
-            "sha256": "db2b494ba4b5b05d764316320fde576933b9cc97d4c6b48c33d5e21a52adbbe9",
-            "mtime": "2026-11-26T21:37:44+08:00"
+            "size": 8047,
+            "sha256": "a8523b6926ec48a403a9c827d1481f2162c440ced75673e9e37a23ed9e9680c2",
+            "mtime": "2026-11-26T21:39:25+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4754,7 +4759,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T21:36:25+08:00"
+            "mtime": "2026-11-26T21:38:11+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7955,6 +7960,11 @@
             "size": 5952,
             "sha256": "94d08a6532e8035b8914b7df0f267f2a836a59bdad1692208c16421fa3139c1f",
             "mtime": "2026-11-26T21:27:15+08:00"
+        },
+        "tests/search-query-index-review.php": {
+            "size": 1132,
+            "sha256": "7f777a21237e7c87126c1f07c458fd47968b2969f4983678f407eb29a426e39f",
+            "mtime": "2026-11-26T21:39:33+08:00"
         },
         "tests/search-query-parser.php": {
             "size": 2813,
