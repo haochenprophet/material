@@ -39,6 +39,78 @@ final class Api
                 ]);
                 return;
             }
+            if ($method === 'GET' && $path === '/api/v1/search') {
+                $q = trim((string) ($_GET['q'] ?? ''));
+                $type = (string) ($_GET['type'] ?? 'all');
+                if (!in_array($type, ['all', 'listing', 'doc', 'legacy', 'enterprise'], true)) {
+                    $type = 'all';
+                }
+                $options = [
+                    'limit' => max(1, min(50, (int) ($_GET['limit'] ?? 20))),
+                    'cursor' => (string) ($_GET['cursor'] ?? ''),
+                    'type' => $type,
+                    'category' => (string) ($_GET['category'] ?? ''),
+                    'stock' => (string) ($_GET['stock'] ?? '') === 'in',
+                    'grade' => (string) ($_GET['grade'] ?? ''),
+                    'industry' => (string) ($_GET['industry'] ?? ''),
+                    'region' => (string) ($_GET['region'] ?? ''),
+                    'entity_type' => (string) ($_GET['entity_type'] ?? ''),
+                ];
+                if (Database::configured()) {
+                    $repository = new PdoSearchRepository(Database::pdo());
+                    $result = $repository->search($q, $options);
+                    self::ok([
+                        'query' => $result['query'],
+                        'total' => $result['total'],
+                        'items' => $result['items'],
+                        'facets' => $result['facets'],
+                        'next_cursor' => $result['next_cursor'],
+                        'has_more' => $result['has_more'],
+                        'took_ms' => $result['took_ms'],
+                        'source' => 'db',
+                    ]);
+                    return;
+                }
+                // 演示模式：内存 BM25（无数据库时仍返回可排序结果）
+                $engine = new SearchRankingEngine();
+                $demoDocs = [];
+                $demoProducts = DemoData::products();
+                foreach ($demoProducts as $product) {
+                    $demoDocs[] = [
+                        'id' => (string) $product['id'],
+                        'title' => (string) $product['title'],
+                        'body' => (string) ($product['spec'] ?? ''),
+                        'tags' => [(string) ($product['badge'] ?? '')],
+                        'meta' => ['price' => (string) ($product['price'] ?? '')],
+                    ];
+                }
+                $engine->indexDocs('demo', $demoDocs);
+                $ranked = $engine->search('demo', $q, [], (int) $options['limit']);
+                $items = [];
+                foreach ($ranked as $row) {
+                    $items[] = [
+                        'id' => 'demo:' . $row['id'],
+                        'source' => 'demo',
+                        'type' => 'material',
+                        'title' => (string) $row['title'],
+                        'url' => '/p/p' . $row['id'],
+                        'snippet' => (string) $row['snippet'],
+                        'score' => (float) $row['score'],
+                        'meta' => (array) $row['meta'],
+                    ];
+                }
+                self::ok([
+                    'query' => ['raw' => $q, 'tokens' => $engine->tokenize($q)],
+                    'total' => count($items),
+                    'items' => $items,
+                    'facets' => ['source' => ['demo' => count($items)]],
+                    'next_cursor' => null,
+                    'has_more' => false,
+                    'took_ms' => 0.0,
+                    'source' => 'demo',
+                ]);
+                return;
+            }
             if ($method === 'GET' && preg_match('#^/api/v1/categories/([^/]+)/parts$#', $path, $m)) {
                 $key = rawurldecode($m[1]);
                 $meta = MaterialCategory::find($key);

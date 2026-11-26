@@ -54,6 +54,11 @@
 | `php platform/tests/migration-runner.php` | 10 | 目标库重写/BOM |
 | `php platform/tests/e2e.php` | 17 | 8091 真实 HTTP |
 | `php platform/tests/credit.php` | 9 | 物料/商家信用公式 |
+| `php platform/tests/search-query-parser.php` | 15 | 归一化/分词/纠错/高亮 |
+| `php platform/tests/search-ranking.php` | 23 | BM25/RRF/纠错/分面/高亮 |
+| `php platform/tests/search-repository.php` | 17 | 多源召回/游标/过滤（SQLite） |
+| `php platform/tests/search-index-persistence.php` | 13 | 索引 upsert/搜索/隐藏 |
+| `php platform/tests/search-optimization-2000.php` | 23 | 2000 条搜索方案完整性 |
 
 ## 2. 需要 DB_USER
 
@@ -66,11 +71,11 @@
 
 ## 3. 总览
 
-- 测试文件：51
-- `release-check.php`：166 项（162 离线 + 4 DB live）
-- 离线套件：48 个
+- 测试文件：56
+- `release-check.php`：约 171 项（含 5 个搜索测试）
+- 离线套件：53 个
 - live：4 个（设置 `DB_USER` 时）
-- 断言总数：约 328（各套件 PASS 相加，不含重复的 verify 子检查）
+- 断言总数：约 420（各套件 PASS 相加，不含重复的 verify 子检查）
 
 ## 4. 一键
 

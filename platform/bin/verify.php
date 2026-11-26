@@ -162,6 +162,13 @@ $required = [
     'app/Data/DataWarehouseEngine.php',
     'app/Data/DataWarehouseEtlEngine.php',
     'app/Data/SearchRankingEngine.php',
+    'app/Data/SearchQueryParser.php',
+    'app/Data/SearchOptimization2000.php',
+    'app/Repository/PdoSearchRepository.php',
+    'bin/search-optimization.php',
+    'tests/search-query-parser.php',
+    'tests/search-repository.php',
+    'tests/search-optimization-2000.php',
     'app/Data/RecommendationEngine.php',
     'app/Data/OpsAssistantEngine.php',
     'app/Data/SupportAssistantEngine.php',
@@ -521,7 +528,7 @@ $phpCount > 0 ? ok('扫描 PHP 文件', (string) $phpCount) : bad('扫描 PHP �
 
 // 4. 类与组件
 echo '[4/7] 类与组件' . PHP_EOL;
-$classes = ['Cui', 'CuiHtml', 'CuiTheme', 'CuiIcon', 'CuiLayout', 'CuiPage', 'CuiHeader', 'CuiSidebar', 'CuiBottomNav', 'CuiButton', 'CuiBadge', 'CuiCard', 'CuiStat', 'CuiChips', 'CuiBreadcrumb', 'CuiPageHeader', 'CuiField', 'CuiTable', 'CuiEmpty', 'CuiProductCard', 'CuiMatchCard', 'CuiStepper', 'CuiUploader', 'CuiQcItem', 'CuiKpi', 'CuiRouter', 'DemoData', 'StateMachine', 'Pricing', 'BomMatcher', 'Api', 'Database', 'MaterialRepository', 'DemoMaterialRepository', 'Auth', 'Rbac', 'BomCsvParser', 'Storage', 'LocalStorage', 'BomUploadService', 'CuiFileDrop', 'PdoMaterialRepository', 'PdoListingRepository', 'PdoListingWriter', 'PdoListingReview', 'PdoSellerListingRepository', 'CatalogRepositoryFactory', 'OrderService', 'SettlementService', 'OrderStore', 'OrderPresenter', 'CatalogDetailPresenter', 'PaymentService', 'LedgerService', 'OrderRepository', 'PdoOrderRepository', 'LegacyPaymentCallbackService', 'IdempotencyStore', 'ReconciliationService', 'SqlMigrationInspector', 'MigrationRunner', 'PdoAuthRepository', 'LoginThrottle', 'CreditScoring', 'PdoReviewRepository', 'PdoCreditRepository', 'PdoStoreRepository', 'PdoCommerceRepository', 'ReviewPolicy', 'CreditHistory', 'PdoMerchantKycRepository', 'ImageStorage', 'LocalImageStorage', 'ImageUploadService', 'PdoMaterialImageRepository', 'MerchantContext', 'FieldMapping', 'PdoSandboxPaymentRepository', 'CommissionCalculator', 'PdoCommissionRuleRepository', 'MaterialCategory', 'PdoCategoryCatalogRepository', 'LegacyPartClassifier', 'PdoLegacyPartRepository', 'ApiAuth', 'ApiRateLimiter', 'ApiTokenRepository', 'ApiAuthException', 'PdoSupplyChainRepository', 'SupplyChainService', 'PdoBuyerCrmRepository', 'BuyerCrmService', 'PdoSupplierRepository', 'SupplierService', 'PdoMaterialMasterRepository', 'MaterialMasterService', 'ReadWriteRouter', 'ShardRouter', 'CircuitBreaker', 'DataConsistencyChecker', 'ArchivePlanner', 'VersionedCache', 'DataTierPlanner', 'PaymentReconciliation', 'ShipmentTracker', 'ProjectTaskBoard', 'PricingEngine', 'WarehouseAllocator', 'CreditTermsEngine', 'AfterSalesService', 'GeneralLedger', 'EnterpriseSearchIndexer', 'InventoryValuation', 'InvoiceTaxEngine', 'AnalyticsSnapshot', 'SubscriptionEngine', 'RfqEngine', 'SupplierQualification', 'PartyTiering', 'PdoEnterpriseMaterialRepository', 'PdoMessagingRepository', 'ApiGateway', 'MetricsRegistry', 'DegradationManager', 'AuditTrail', 'AccessControl', 'TenantGuard', 'SecretBox', 'PdoSupplyFollowupRepository', 'BackpressureQueue', 'InventoryForecastEngine', 'PdoInventoryForecastRepository', 'CostModel', 'PdoServiceTicketRepository', 'PdoPresenceRepository', 'PdoCommentRepository', 'LocalFileStorage', 'PdoFileRepository', 'TaskPlanner', 'PdoTaskRepository', 'RevenueEngine', 'AdAuctionEngine', 'DataSubscriptionEngine', 'ChannelRevenueEngine', 'PricingExperimentEngine', 'DataWarehouseEngine', 'SearchRankingEngine', 'RecommendationEngine', 'OpsAssistantEngine', 'SupportAssistantEngine', 'SmartSelectionEngine', 'SupplierRiskEngine', 'PaymentGatewayRouter', 'RefundEngine', 'PaymentSecurityEngine', 'LogisticsRatingEngine', 'CarrierGateway', 'ReverseLogisticsEngine', 'MultiWarehouseAllocator', 'FinancialStatementsEngine', 'ProjectPortfolioEngine', 'KeyRotationEngine', 'UploadSecurityEngine', 'AuditChainEngine', 'TenantIsolationEngine', 'PermissionMatrixEngine', 'RealtimeGateway', 'PresenceCache', 'PasswordRotationEngine', 'AlertEngine', 'DatabaseCapabilityEngine', 'EntityInteractionService', 'EmojiCatalog'];
+$classes = ['Cui', 'CuiHtml', 'CuiTheme', 'CuiIcon', 'CuiLayout', 'CuiPage', 'CuiHeader', 'CuiSidebar', 'CuiBottomNav', 'CuiButton', 'CuiBadge', 'CuiCard', 'CuiStat', 'CuiChips', 'CuiBreadcrumb', 'CuiPageHeader', 'CuiField', 'CuiTable', 'CuiEmpty', 'CuiProductCard', 'CuiMatchCard', 'CuiStepper', 'CuiUploader', 'CuiQcItem', 'CuiKpi', 'CuiRouter', 'DemoData', 'StateMachine', 'Pricing', 'BomMatcher', 'Api', 'Database', 'MaterialRepository', 'DemoMaterialRepository', 'Auth', 'Rbac', 'BomCsvParser', 'Storage', 'LocalStorage', 'BomUploadService', 'CuiFileDrop', 'PdoMaterialRepository', 'PdoListingRepository', 'PdoListingWriter', 'PdoListingReview', 'PdoSellerListingRepository', 'CatalogRepositoryFactory', 'OrderService', 'SettlementService', 'OrderStore', 'OrderPresenter', 'CatalogDetailPresenter', 'PaymentService', 'LedgerService', 'OrderRepository', 'PdoOrderRepository', 'LegacyPaymentCallbackService', 'IdempotencyStore', 'ReconciliationService', 'SqlMigrationInspector', 'MigrationRunner', 'PdoAuthRepository', 'LoginThrottle', 'CreditScoring', 'PdoReviewRepository', 'PdoCreditRepository', 'PdoStoreRepository', 'PdoCommerceRepository', 'ReviewPolicy', 'CreditHistory', 'PdoMerchantKycRepository', 'ImageStorage', 'LocalImageStorage', 'ImageUploadService', 'PdoMaterialImageRepository', 'MerchantContext', 'FieldMapping', 'PdoSandboxPaymentRepository', 'CommissionCalculator', 'PdoCommissionRuleRepository', 'MaterialCategory', 'PdoCategoryCatalogRepository', 'LegacyPartClassifier', 'PdoLegacyPartRepository', 'ApiAuth', 'ApiRateLimiter', 'ApiTokenRepository', 'ApiAuthException', 'PdoSupplyChainRepository', 'SupplyChainService', 'PdoBuyerCrmRepository', 'BuyerCrmService', 'PdoSupplierRepository', 'SupplierService', 'PdoMaterialMasterRepository', 'MaterialMasterService', 'ReadWriteRouter', 'ShardRouter', 'CircuitBreaker', 'DataConsistencyChecker', 'ArchivePlanner', 'VersionedCache', 'DataTierPlanner', 'PaymentReconciliation', 'ShipmentTracker', 'ProjectTaskBoard', 'PricingEngine', 'WarehouseAllocator', 'CreditTermsEngine', 'AfterSalesService', 'GeneralLedger', 'EnterpriseSearchIndexer', 'InventoryValuation', 'InvoiceTaxEngine', 'AnalyticsSnapshot', 'SubscriptionEngine', 'RfqEngine', 'SupplierQualification', 'PartyTiering', 'PdoEnterpriseMaterialRepository', 'PdoMessagingRepository', 'ApiGateway', 'MetricsRegistry', 'DegradationManager', 'AuditTrail', 'AccessControl', 'TenantGuard', 'SecretBox', 'PdoSupplyFollowupRepository', 'BackpressureQueue', 'InventoryForecastEngine', 'PdoInventoryForecastRepository', 'CostModel', 'PdoServiceTicketRepository', 'PdoPresenceRepository', 'PdoCommentRepository', 'LocalFileStorage', 'PdoFileRepository', 'TaskPlanner', 'PdoTaskRepository', 'RevenueEngine', 'AdAuctionEngine', 'DataSubscriptionEngine', 'ChannelRevenueEngine', 'PricingExperimentEngine', 'DataWarehouseEngine', 'SearchRankingEngine', 'RecommendationEngine', 'OpsAssistantEngine', 'SupportAssistantEngine', 'SmartSelectionEngine', 'SupplierRiskEngine', 'PaymentGatewayRouter', 'RefundEngine', 'PaymentSecurityEngine', 'LogisticsRatingEngine', 'CarrierGateway', 'ReverseLogisticsEngine', 'MultiWarehouseAllocator', 'FinancialStatementsEngine', 'ProjectPortfolioEngine', 'KeyRotationEngine', 'UploadSecurityEngine', 'AuditChainEngine', 'TenantIsolationEngine', 'PermissionMatrixEngine', 'RealtimeGateway', 'PresenceCache', 'PasswordRotationEngine', 'AlertEngine', 'DatabaseCapabilityEngine', 'EntityInteractionService', 'EmojiCatalog', 'SearchQueryParser', 'PdoSearchRepository', 'SearchOptimization2000'];
 foreach ($classes as $class) {
     $exists = in_array($class, ['MaterialRepository', 'Storage', 'ImageStorage', 'OrderRepository'], true) ? interface_exists($class) : class_exists($class);
     $exists ? ok('class ' . $class) : bad('class ' . $class);
@@ -584,11 +591,20 @@ foreach ($apiRoutes as $path) {
     $good = is_array($json) && ($json['error'] ?? null) === null && isset($json['meta']['request_id']);
     $good ? ok('api ' . $path, strlen($raw) . ' bytes') : bad('api ' . $path, $raw);
 }
+// 搜索 API（演示模式或真实库均可）
+$_GET = ['q' => '连接器', 'limit' => '5'];
+ob_start();
+Api::dispatch('GET', '/api/v1/search');
+$searchRaw = (string) ob_get_clean();
+$_GET = [];
+$searchJson = json_decode($searchRaw, true);
+is_array($searchJson) && ($searchJson['error'] ?? null) === null && isset($searchJson['data']['items'])
+    ? ok('api /api/v1/search', strlen($searchRaw) . ' bytes')
+    : bad('api /api/v1/search', $searchRaw);
 Api::withBody([
     'lines' => [['qty' => 10, 'unit' => 18.50]],
     'options' => ['qc_fee' => 20, 'fulfillment_fee' => 10, 'shipping' => 5, 'service_rate' => 0.03, 'tax_rate' => 0.13],
-]);
-ob_start();
+]);ob_start();
 Api::dispatch('POST', '/api/v1/quotes');
 $quoteRaw = (string) ob_get_clean();
 $quoteJson = json_decode($quoteRaw, true);

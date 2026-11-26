@@ -64,15 +64,15 @@ $checks = [
     'auth_db' => PLATFORM_PATH . '/tests/auth-db.php',
     'throttle' => PLATFORM_PATH . '/tests/throttle.php',
     'payment_callback' => PLATFORM_PATH . '/tests/payment-callback.php',
-    'payment_hardening' => PLATFORM_PATH . '/tests/payment_hardening.php',
+    'payment_hardening' => PLATFORM_PATH . '/tests/payment-hardening.php',
     'db_capability' => PLATFORM_PATH . '/tests/db-capability.php',
     'entity_interactions' => PLATFORM_PATH . '/tests/entity-interactions.php',
     'emoji_catalog' => PLATFORM_PATH . '/tests/emoji-catalog.php',
     'comment_composer' => PLATFORM_PATH . '/tests/comment-composer.php',
     'comment_pagination_5000' => PLATFORM_PATH . '/tests/comment-pagination-5000.php',
-    'payment_channel_spi' => PLATFORM_PATH . '/tests/payment_channel_spi.php',
-    'ledger_posting' => PLATFORM_PATH . '/tests/ledger_posting.php',
-    'payment_refund_approval' => PLATFORM_PATH . '/tests/payment_refund_approval.php',
+    'payment_channel_spi' => PLATFORM_PATH . '/tests/payment-channel-spi.php',
+    'ledger_posting' => PLATFORM_PATH . '/tests/ledger-posting.php',
+    'payment_refund_approval' => PLATFORM_PATH . '/tests/payment-refund-approval.php',
     'migration' => PLATFORM_PATH . '/tests/migration.php',
     'migration_runner' => PLATFORM_PATH . '/tests/migration-runner.php',
     'e2e' => PLATFORM_PATH . '/tests/e2e.php',
@@ -95,6 +95,11 @@ $checks = [
     'circuit_breaker' => PLATFORM_PATH . '/tests/circuit-breaker.php',
     'data_consistency' => PLATFORM_PATH . '/tests/data-consistency.php',
     'query_audit' => PLATFORM_PATH . '/tests/query-audit.php',
+    'search_parser' => PLATFORM_PATH . '/tests/search-query-parser.php',
+    'search_ranking' => PLATFORM_PATH . '/tests/search-ranking.php',
+    'search_repository' => PLATFORM_PATH . '/tests/search-repository.php',
+    'search_index' => PLATFORM_PATH . '/tests/search-index-persistence.php',
+    'search_optimization_2000' => PLATFORM_PATH . '/tests/search-optimization-2000.php',
     'archive_planner' => PLATFORM_PATH . '/tests/archive-planner.php',
     'versioned_cache' => PLATFORM_PATH . '/tests/versioned-cache.php',
     'tier_planner' => PLATFORM_PATH . '/tests/tier-planner.php',
@@ -132,7 +137,6 @@ $checks = [
     'channel_revenue' => PLATFORM_PATH . '/tests/channel-revenue.php',
     'pricing_experiment' => PLATFORM_PATH . '/tests/pricing-experiment.php',
     'data_warehouse' => PLATFORM_PATH . '/tests/data-warehouse.php',
-    'search_ranking' => PLATFORM_PATH . '/tests/search-ranking.php',
     'recommendation' => PLATFORM_PATH . '/tests/recommendation.php',
     'ops_assistant' => PLATFORM_PATH . '/tests/ops-assistant.php',
     'support_assistant' => PLATFORM_PATH . '/tests/support-assistant.php',
@@ -196,13 +200,13 @@ if ((string) getenv('DB_USER') !== '') {
 $failed = [];
 foreach ($checks as $name => $script) {
     if (!is_file($script)) {
-        echo str_pad($name, 20) . 'SKIP  release 分支无测试资产' . PHP_EOL;
+        echo str_pad($name, 24) . 'SKIP' . PHP_EOL;
         continue;
     }
     $output = [];
     $code = 0;
     exec($php . ' ' . escapeshellarg($script) . ' 2>&1', $output, $code);
-    echo str_pad($name, 20) . ($code === 0 ? 'PASS' : 'FAIL') . '  ' . end($output) . PHP_EOL;
+    echo str_pad($name, 24) . ($code === 0 ? 'PASS' : 'FAIL') . '  ' . end($output) . PHP_EOL;
     if ($code !== 0) {
         $failed[] = $name;
     }

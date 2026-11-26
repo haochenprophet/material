@@ -10,6 +10,25 @@
     "/api/v1/health": {
       "get": {"operationId": "health", "responses": {"200": {"description": "OK"}}}
     },
+    "/api/v1/search": {
+      "get": {
+        "operationId": "search",
+        "description": "多源搜索：listing/material + 旧库料号 + 企业 + 站内索引；BM25 排序 + 分面 + 游标翻页",
+        "parameters": [
+          {"name": "q", "in": "query", "schema": {"type": "string"}, "description": "查询词（中文/型号/料号/企业）"},
+          {"name": "type", "in": "query", "schema": {"type": "string", "enum": ["all", "listing", "doc", "legacy", "enterprise"]}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 50, "default": 20}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}, "description": "上一页返回的 next_cursor"},
+          {"name": "category", "in": "query", "schema": {"type": "string"}},
+          {"name": "stock", "in": "query", "schema": {"type": "string", "enum": ["in"]}},
+          {"name": "grade", "in": "query", "schema": {"type": "string"}},
+          {"name": "entity_type", "in": "query", "schema": {"type": "string"}},
+          {"name": "industry", "in": "query", "schema": {"type": "string"}},
+          {"name": "region", "in": "query", "schema": {"type": "string"}}
+        ],
+        "responses": {"200": {"description": "query + items + facets + next_cursor"}, "401": {"description": "缺少或无效 Bearer Token"}}
+      }
+    },
     "/api/v1/categories": {
       "get": {"operationId": "listCategories", "responses": {"200": {"description": "category list"}}}
     },

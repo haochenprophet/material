@@ -1,56 +1,132 @@
 <?php
 declare(strict_types=1);
 /** @var string $q */
-$q = trim((string) ($q ?? ''));
-$products = CatalogRepositoryFactory::make()->all();
-if ($q !== '') {
-    $products = array_values(array_filter($products, static function (array $p) use ($q): bool {
-        return mb_stripos($p['title'] . ' ' . $p['spec'], $q) !== false;
-    }));
+$q = trim((string) ($q ?? ($_GET['q'] ?? '')));
+$type = (string) ($_GET['type'] ?? 'all');
+if (!in_array($type, ['all', 'listing', 'doc', 'legacy', 'enterprise'], true)) {
+    $type = 'all';
 }
+$cursor = (string) ($_GET['cursor'] ?? '');
 $stockFilter = (string) ($_GET['stock'] ?? '');
 $gradeFilter = (string) ($_GET['grade'] ?? '');
-$locationFilter = (string) ($_GET['location'] ?? '');
-$sort = (string) ($_GET['sort'] ?? '');
-if ($stockFilter === 'in') {
-    $products = array_values(array_filter($products, static fn(array $p): bool => (int) preg_replace('/\D+/', '', (string) ($p['stock'] ?? '0')) > 0));
+$categoryFilter = (string) ($_GET['category'] ?? '');
+
+$result = null;
+$productCards = [];
+$docItems = [];
+$facets = [];
+$notice = '';
+if (Database::configured()) {
+    try {
+        $repo = new PdoSearchRepository(Database::pdo());
+        $result = $repo->search($q, [
+            'type' => $type,
+            'cursor' => $cursor,
+            'stock' => $stockFilter === 'in',
+            'grade' => $gradeFilter,
+            'category' => $categoryFilter,
+            'limit' => 24,
+        ]);
+        foreach ($result['items'] as $item) {
+            if (($item['source'] ?? '') === 'listing') {
+                $productCards[] = $repo->toProductCard($item);
+            } else {
+                $docItems[] = $item;
+            }
+        }
+        $facets = $result['facets']['source'] ?? [];
+    } catch (Throwable) {
+        $notice = '数据库搜索暂不可用，已切换为演示目录。';
+        $result = null;
+    }
 }
-if ($gradeFilter !== '') {
-    $products = array_values(array_filter($products, static fn(array $p): bool => mb_stripos((string) ($p['badge'] ?? ''), $gradeFilter) !== false));
+if ($result === null) {
+    // 演示模式：内存 BM25 排序（无数据库时仍可体验相关性排序）
+    $engine = new SearchRankingEngine();
+    $docs = [];
+    $demo = CatalogRepositoryFactory::make()->all();
+    foreach ($demo as $p) {
+        $docs[] = [
+            'id' => (string) $p['id'],
+            'title' => (string) $p['title'],
+            'body' => (string) ($p['spec'] ?? '') . ' ' . (string) ($p['location'] ?? ''),
+            'tags' => [(string) ($p['badge'] ?? '')],
+            'meta' => ['source' => 'demo'],
+        ];
+    }
+    $engine->indexDocs('demo', $docs);
+    $ranked = $engine->search('demo', $q, [], 24);
+    $byId = [];
+    foreach ($demo as $p) {
+        $byId[(string) $p['id']] = $p;
+    }
+    foreach ($ranked as $row) {
+        if (isset($byId[(string) $row['id']])) {
+            $productCards[] = $byId[(string) $row['id']];
+        }
+    }
+    $result = [
+        'query' => ['raw' => $q, 'normalized' => $q, 'tokens' => $engine->tokenize($q)],
+        'items' => [],
+        'facets' => ['source' => ['demo' => count($productCards)]],
+        'total' => count($productCards),
+        'limit' => 24,
+        'has_more' => false,
+        'next_cursor' => null,
+        'suggestions' => [],
+        'took_ms' => 0.0,
+        'bounded' => true,
+    ];
+    $facets = ['demo' => count($productCards)];
 }
-if ($locationFilter !== '') {
-    $products = array_values(array_filter($products, static fn(array $p): bool => mb_stripos((string) ($p['location'] ?? ''), $locationFilter) !== false));
-}
-if ($sort === 'price_asc') {
-    usort($products, static function (array $a, array $b): int {
-        $pa = (float) preg_replace('/[^0-9.]/', '', (string) ($a['price'] ?? '0'));
-        $pb = (float) preg_replace('/[^0-9.]/', '', (string) ($b['price'] ?? '0'));
-        return $pa <=> $pb;
-    });
-}
+
 $categoryHits = MaterialCategory::search($q);
-$legacyHits = [];
-if ($q !== '' && Database::configured()) {
-    $legacyHits = (new PdoLegacyPartRepository(Database::pdo()))->searchAll($q, 12);
-}
+$baseQuery = static function (array $overrides = []) use ($q, $type, $stockFilter, $gradeFilter, $categoryFilter): string {
+    $params = array_filter([
+        'q' => $q,
+        'type' => $type !== 'all' ? $type : '',
+        'stock' => $stockFilter,
+        'grade' => $gradeFilter,
+        'category' => $categoryFilter,
+    ], static fn($v): bool => $v !== '' && $v !== null);
+    foreach ($overrides as $k => $v) {
+        if ($v === '' || $v === null) {
+            unset($params[$k]);
+        } else {
+            $params[$k] = $v;
+        }
+    }
+    return $params === [] ? '' : '?' . http_build_query($params);
+};
+$sourceLabels = ['listing' => '在售物料', 'legacy' => '旧库料号', 'enterprise' => '企业', 'doc' => '站内索引', 'demo' => '演示目录'];
+$total = (int) ($result['total'] ?? 0);
+$took = (float) ($result['took_ms'] ?? 0.0);
+$queryInfo = (array) ($result['query'] ?? []);
+$tokens = (array) ($queryInfo['tokens'] ?? []);
 
 echo CuiBreadcrumb::render([
     ['label' => '首页', 'href' => '/'],
     ['label' => '寻料 / 搜索'],
 ]);
-
 echo CuiPageHeader::render([
     'title' => $q !== '' ? '搜索：' . $q : '全部物料',
-    'subtitle' => '共 ' . count($products) . ' 条在售结果' . (count($legacyHits) > 0 ? ' + ' . count($legacyHits) . ' 条旧库料号' : '') . '；按价格/库存/质检/交期筛选。',
+    'subtitle' => $q !== '' 
+        ? '候选 ' . number_format($total) . ' 条（BM25 相关性排序，多源召回，有界候选池）；' . (count($tokens) > 0 ? '检索词：' . implode(' / ', array_slice($tokens, 0, 8)) : '') . ($took > 0 ? '；' . $took . ' ms' : '')
+        : '输入型号、料号、品牌、参数或品类；支持中文 2-gram、型号分段、拼写容错与多源结果合并。',
     'actions' => [
-        CuiButton::render(['label' => '筛选', 'icon' => 'filter', 'data' => ['action' => 'toast', 'toast' => '筛选用底部抽屉；演示版仅展示交互入口']]),
+        CuiButton::render(['label' => '筛选', 'icon' => 'filter', 'data' => ['action' => 'toast', 'toast' => '筛选使用底部抽屉；支持类型/库存/等级/品类']]),
     ],
 ]);
+if ($notice !== '') {
+    echo '<div class="alert alert-warn">' . CuiHtml::e($notice) . '</div>';
+}
 
 echo '<form class="filter-bar" action="' . Cui::url('/search') . '" method="get">';
-echo '<input class="input" type="search" name="q" value="' . CuiHtml::e($q) . '" placeholder="型号 / 品牌 / 封装 / 参数" aria-label="搜索">';
+echo '<input class="input" type="search" name="q" value="' . CuiHtml::e($q) . '" placeholder="型号 / 料号 / 品牌 / 封装 / 参数 / 企业" aria-label="搜索">';
+echo '<input type="hidden" name="type" value="' . CuiHtml::e($type) . '">';
 echo CuiButton::render(['label' => '搜索', 'variant' => 'primary', 'type' => 'submit']);
 echo '</form>';
+
 echo '<div class="bom-quick">';
 echo '<div class="bom-quick-copy"><b>BOM 配单</b><span>上传 CSV / Excel，自动匹配库存、商家与替代料</span></div>';
 echo '<div class="bom-quick-actions">' . CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]) . CuiButton::render(['label' => '开始配单', 'icon' => 'scan', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom-ghost']]) . '</div>';
@@ -64,35 +140,66 @@ if ($categoryHits !== []) {
     }
     echo '</div></div>';
 }
-if ($legacyHits !== []) {
-    echo '<div class="card legacy-search"><div class="section-head"><h3>旧库料号</h3><span>Greatwall CIS 原始数据</span></div><div class="legacy-hit-list">';
-    foreach ($legacyHits as $hit) {
-        $catMeta = MaterialCategory::find((string) $hit['category_key']);
-        $catName = $catMeta['name'] ?? (string) $hit['category_key'];
-        echo '<a href="' . Cui::url('/category/' . rawurlencode((string) $hit['category_key']) . '/parts?q=' . rawurlencode($q)) . '"><code>' . CuiHtml::e((string) $hit['part_number']) . '</code><span>' . CuiHtml::e((string) $hit['component_name']) . '</span><em>' . CuiHtml::e((string) $catName) . '</em></a>';
+
+$chips = [];
+$facetTotal = (int) ($facets['listing'] ?? 0) + (int) ($facets['legacy'] ?? 0) + (int) ($facets['enterprise'] ?? 0) + (int) ($facets['doc'] ?? 0) + (int) ($facets['demo'] ?? 0);
+$chips[] = ['label' => '全部 ' . $facetTotal, 'href' => Cui::url('/search' . $baseQuery(['type' => ''])), 'active' => $type === 'all'];
+foreach ($sourceLabels as $key => $label) {
+    if ($key === 'demo' && !isset($facets['demo'])) {
+        continue;
     }
-    echo '</div></div>';
+    if (!isset($facets[$key])) {
+        continue;
+    }
+    $chips[] = ['label' => $label . ' ' . (int) $facets[$key], 'href' => Cui::url('/search' . $baseQuery(['type' => $key === 'doc' ? 'doc' : $key])), 'active' => $type === ($key === 'doc' ? 'doc' : $key)];
+}
+$chips[] = ['label' => '有库存', 'href' => Cui::url('/search' . $baseQuery(['stock' => $stockFilter === 'in' ? '' : 'in'])), 'active' => $stockFilter === 'in'];
+$chips[] = ['label' => 'A 级质检', 'href' => Cui::url('/search' . $baseQuery(['grade' => $gradeFilter === 'A' ? '' : 'A'])), 'active' => $gradeFilter === 'A'];
+if ($chips !== []) {
+    echo CuiChips::render($chips);
 }
 
-$base = '/search?q=' . rawurlencode($q);
-echo CuiChips::render([
-    ['label' => '全部', 'href' => $base, 'active' => $stockFilter === '' && $gradeFilter === '' && $locationFilter === '' && $sort === ''],
-    ['label' => '有库存', 'href' => $base . '&stock=in', 'active' => $stockFilter === 'in'],
-    ['label' => 'A 级质检', 'href' => $base . '&grade=A', 'active' => $gradeFilter === 'A'],
-    ['label' => '深圳现货', 'href' => $base . '&location=' . rawurlencode('深圳'), 'active' => $locationFilter === '深圳'],
-    ['label' => '价格从低到高', 'href' => $base . '&sort=price_asc', 'active' => $sort === 'price_asc'],
-]);
-
-if ($products === []) {
-    if ($legacyHits !== []) {
-        echo '<div class="card search-fallback"><span class="pill">旧库可继续查</span><h3>在售目录暂无匹配</h3><p>旧库找到 ' . count($legacyHits) . ' 条相近料号，可继续按原厂型号核对。</p><a class="btn btn-bom" href="' . Cui::url('/category/resistor/parts?q=' . rawurlencode($q)) . '">' . Cui::icon('file') . '<span>查看旧库料号</span></a></div>';
+$suggestions = (array) ($result['suggestions'] ?? []);
+if ($q !== '' && $total === 0) {
+    if ($suggestions !== []) {
+        echo '<div class="card search-fallback"><span class="pill">你是不是想搜</span><h3>没有直接命中，试试这些</h3><p>';
+        foreach ($suggestions as $suggestion) {
+            echo '<a class="link" href="' . Cui::url('/search?q=' . rawurlencode((string) $suggestion)) . '">' . CuiHtml::e((string) $suggestion) . '</a> ';
+        }
+        echo '</p></div>';
     } else {
-        echo CuiEmpty::render('没有找到匹配物料', '换个型号/品牌，或上传 BOM 让我们帮你找。', CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]));
+        echo CuiEmpty::render('没有找到匹配物料', '换个型号/品牌/参数，或上传 BOM 让我们帮你找。', CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom']));
     }
-} else {
+}
+
+if ($productCards !== []) {
+    echo '<div class="section-head"><h3>在售物料</h3><span>' . count($productCards) . ' 条 · BM25 排序</span></div>';
     echo '<div class="product-grid">';
-    foreach ($products as $p) {
+    foreach ($productCards as $p) {
         echo CuiProductCard::render($p);
     }
     echo '</div>';
+}
+
+if ($docItems !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h3>其他来源</h3><span>' . count($docItems) . ' 条（旧库料号 / 企业 / 站内索引）</span></div>';
+    echo '<div class="legacy-hit-list">';
+    foreach ($docItems as $item) {
+        $source = (string) ($item['source'] ?? '');
+        $label = $sourceLabels[$source] ?? $source;
+        $highlight = (string) ($item['highlight'] ?? '');
+        $snippet = $highlight !== '' ? $highlight : CuiHtml::e((string) ($item['snippet'] ?? ''));
+        echo '<a href="' . Cui::url((string) ($item['url'] ?? '/search')) . '">'
+            . '<span class="badge">' . CuiHtml::e($label) . '</span>'
+            . '<code>' . CuiHtml::e((string) ($item['title'] ?? '')) . '</code>'
+            . '<span>' . $snippet . '</span>'
+            . (isset($item['typo']) ? '<em>拼写容错</em>' : '')
+            . '</a>';
+    }
+    echo '</div></section>';
+}
+
+if ($result['next_cursor'] !== null) {
+    $next = Cui::url('/search' . $baseQuery(['cursor' => (string) $result['next_cursor']]));
+    echo '<p style="margin:18px 0"><a class="btn btn-sm" href="' . $next . '">下一页 →</a></p>';
 }

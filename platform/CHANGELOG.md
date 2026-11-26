@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.23.0 — 2026-11-26
+
+### Search Engine & Optimization Catalog
+- BM25/ngram/RRF search parser, ranking and five-source repository; `/api/v1/search` and faceted `/search`.
+- 2,000 search optimization entries and tests.
+- verify 652 / release 170.
+
 ## 3.22.0 — 2026-11-26
 
 ### Comment Pagination Fix
