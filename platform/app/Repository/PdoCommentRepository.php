@@ -113,6 +113,28 @@ final class PdoCommentRepository
         $stmt->execute([$commentId]);
     }
 
+    /** Latest-first page, with an older cursor for prepend-free append pagination. */
+    public function listThread(string $entityType, string $entityId, int $beforeId = 0, int $limit = 20, int $userId = 0, int $parentId = 0): array
+    {
+        $limit = max(1, min(50, $limit));
+        $where = "c.entity_type=? AND c.entity_id=? AND c.status='visible' AND c.parent_id=?";
+        $args = [$userId, $entityType, $entityId, $parentId];
+        if ($beforeId > 0) { $where .= ' AND c.id<?'; $args[] = $beforeId; }
+        $sql = "SELECT c.*, (SELECT COUNT(*) FROM sc_comment_like l WHERE l.comment_id=c.id AND l.user_id=?) AS liked FROM sc_comment c WHERE {$where} ORDER BY c.id DESC LIMIT " . ($limit + 1);
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($args);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $hasMore = count($rows) > $limit;
+        if ($hasMore) { array_pop($rows); }
+        $rows = array_reverse($rows);
+        foreach ($rows as &$r) { $r['media'] = $r['media_json'] !== null ? (json_decode((string) $r['media_json'], true) ?: []) : []; unset($r['media_json']); $r['liked'] = (int) $r['liked'] > 0; }
+        unset($r);
+        $next = $hasMore && $rows !== [] ? (int) $rows[0]['id'] : 0;
+        $count = $this->pdo->prepare("SELECT COUNT(*) FROM sc_comment WHERE entity_type=? AND entity_id=? AND status='visible' AND parent_id=?");
+        $count->execute([$entityType, $entityId, $parentId]);
+        return ['items' => $rows, 'next' => $next, 'count' => count($rows), 'total' => (int) $count->fetchColumn(), 'has_more' => $hasMore];
+    }
+
     public function count(string $entityType, string $entityId): int
     {
         $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM sc_comment WHERE entity_type=? AND entity_id=? AND status='visible'");

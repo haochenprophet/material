@@ -172,6 +172,24 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/comments/older' && $method === 'GET') {
+            if (!Database::configured()) { http_response_code(503); echo '数据库未配置'; return; }
+            try {
+                $entityType = (string) ($_GET['entity_type'] ?? '');
+                $entityId = (string) ($_GET['entity_id'] ?? '');
+                $before = max(0, (int) ($_GET['before'] ?? 0));
+                $service = new EntityInteractionService(Database::pdo());
+                [$entityType, $entityId] = $service->normalize($entityType, $entityId);
+                $comments = $service->commentsThread($entityType, $entityId, $before, 20, Auth::check() ? (int) (Auth::id() ?? 0) : 0);
+                header('Content-Type: text/html; charset=UTF-8');
+                header('X-Comment-Next: ' . (int) $comments['next']);
+                header('X-Comment-Total: ' . (int) $comments['total']);
+                $uid = Auth::check() ? (int) (Auth::id() ?? 0) : 0;
+                require PLATFORM_PATH . '/views/components/comment-items.php';
+            } catch (Throwable $e) { http_response_code(404); echo '评论对象不存在'; }
+            return;
+        }
+
         if (preg_match('#^/projects/(\d+)/demand$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {

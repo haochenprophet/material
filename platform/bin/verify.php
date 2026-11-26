@@ -201,6 +201,7 @@ $required = [
     'views/components/comment-composer.php',
     'views/components/reply-composer.php',
     'views/components/emoji-dialog.php',
+    'views/components/comment-items.php',
     'database/057_entity_interactions.sql',
     'database/058_schema_audit_registries.sql',
     'database/059_schema_constraint_hardening.sql',

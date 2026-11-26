@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.22.0 — 2026-11-26
+
+### Comment Pagination Fix
+- 修复加载更早评论后当前历史消失：改为 before 游标 + /comments/older 片段追加。
+- 首屏最新优先、共享评论项模板、总数与最后页按钮修正。
+- 新增 5000 分页用例与 102,994 断言；回复/表情/媒体在追加项中仍可用。
+
 ## 3.21.0 — 2026-11-26
 
 ### Emoji Selection Preview & Reply Polish

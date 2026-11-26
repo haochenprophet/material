@@ -69,6 +69,7 @@ $checks = [
     'entity_interactions' => PLATFORM_PATH . '/tests/entity-interactions.php',
     'emoji_catalog' => PLATFORM_PATH . '/tests/emoji-catalog.php',
     'comment_composer' => PLATFORM_PATH . '/tests/comment-composer.php',
+    'comment_pagination_5000' => PLATFORM_PATH . '/tests/comment-pagination-5000.php',
     'payment_channel_spi' => PLATFORM_PATH . '/tests/payment_channel_spi.php',
     'ledger_posting' => PLATFORM_PATH . '/tests/ledger_posting.php',
     'payment_refund_approval' => PLATFORM_PATH . '/tests/payment_refund_approval.php',
