@@ -247,6 +247,8 @@ final class Api
                     [$status, $payload] = $api->handle($method, $path, $_GET, $body);
                     if (($payload['error'] ?? null) === null) {
                         self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        self::ok(['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => [], 'source' => 'demo', 'notice' => '采购表尚未就绪，返回空数据']);
                     } else {
                         self::fail(
                             (string) ($payload['error']['code'] ?? 'PROCUREMENT_ERROR'),
@@ -255,6 +257,10 @@ final class Api
                         );
                     }
                 } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok(['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => [], 'source' => 'demo', 'notice' => '采购表尚未就绪，返回空数据']);
+                        return;
+                    }
                     self::fail('PROCUREMENT_ERROR', '采购服务异常', 503);
                 }
                 return;
