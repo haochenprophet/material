@@ -227,6 +227,38 @@ final class Api
                 }
                 return;
             }
+            // ---- M05 F01/F02/F03 采购需求 / RFQ 报价 / 比价授标 ----
+            if (str_starts_with($path, '/api/v1/procurement/')) {
+                try {
+                    $pdo = Database::configured() ? Database::pdo() : null;
+                    $body = $method === 'POST' ? self::body() : [];
+                    if (str_starts_with($path, '/api/v1/procurement/requirements')) {
+                        $api = new PurchaseRequirementApi(new PurchaseRequirementService(
+                            $pdo instanceof PDO ? new PdoPurchaseRequirementRepository($pdo) : null
+                        ));
+                    } else {
+                        $rfqRepo = $pdo instanceof PDO ? new PdoRfqQuoteRepository($pdo) : null;
+                        $comparisonRepo = $pdo instanceof PDO ? new PdoPriceComparisonRepository($pdo) : null;
+                        $api = new RfqQuoteApi(
+                            new RfqQuoteService($rfqRepo),
+                            new PriceComparisonService($rfqRepo, $comparisonRepo)
+                        );
+                    }
+                    [$status, $payload] = $api->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'PROCUREMENT_ERROR'),
+                            (string) ($payload['error']['message'] ?? '采购服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    self::fail('PROCUREMENT_ERROR', '采购服务异常', 503);
+                }
+                return;
+            }
             if ($method === 'GET' && $path === '/api/v1/search/suggest') {
                 $rawPrefix = trim((string) ($_GET['q'] ?? ''));
                 if (mb_strlen($rawPrefix) > SearchSuggestionPageData::MAX_PREFIX_LENGTH) {

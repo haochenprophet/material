@@ -704,6 +704,30 @@ $required = [
     'views/pages/admin-rollback-drill.php',
     'docs/ROLLBACK-DRILL.md',
     'tests/batch45-rollback-drill.php',
+    'database/072_purchase_requirement.sql',
+    'app/Domain/ProcurementException.php',
+    'app/Repository/PdoPurchaseRequirementRepository.php',
+    'app/Domain/PurchaseRequirementService.php',
+    'app/Data/PurchaseRequirementApi.php',
+    'app/Data/PurchaseRequirementPageData.php',
+    'views/pages/buyer-purchase-requirements.php',
+    'database/073_rfq_quote.sql',
+    'app/Repository/PdoRfqQuoteRepository.php',
+    'app/Domain/RfqQuoteService.php',
+    'app/Data/RfqQuoteApi.php',
+    'app/Data/RfqQuotePageData.php',
+    'views/pages/buyer-rfq-quotes.php',
+    'database/074_price_comparison.sql',
+    'app/Repository/PdoPriceComparisonRepository.php',
+    'app/Domain/PriceComparisonService.php',
+    'app/Domain/DegradationRefreshPolicy.php',
+    'docs/PURCHASE-REQUIREMENT.md',
+    'docs/RFQ-QUOTE.md',
+    'docs/PRICE-COMPARISON.md',
+    'tests/batch18-purchase-requirement.php',
+    'tests/batch18-rfq-quote.php',
+    'tests/batch18-price-comparison.php',
+    'tests/batch18-degradation-interaction.php',
 ];
 foreach ($required as $rel) {
     // release 分支（无 tests/seed 资产）跳过测试与演示种子文件；ai-test 分支仍完整检查。
@@ -782,6 +806,22 @@ foreach ([
 ] as $class) {
     class_exists($class) ? ok('class ' . $class) : bad('class ' . $class);
 }
+foreach ([
+    'ProcurementException',
+    'PdoPurchaseRequirementRepository',
+    'PurchaseRequirementService',
+    'PurchaseRequirementApi',
+    'PurchaseRequirementPageData',
+    'PdoRfqQuoteRepository',
+    'RfqQuoteService',
+    'RfqQuoteApi',
+    'RfqQuotePageData',
+    'PdoPriceComparisonRepository',
+    'PriceComparisonService',
+    'DegradationRefreshPolicy',
+] as $class) {
+    class_exists($class) ? ok('class ' . $class) : bad('class ' . $class);
+}
 
 $button = CuiButton::render(['label' => '测试', 'variant' => 'primary', 'icon' => 'upload']);
 str_contains($button, '<button') && str_contains($button, 'btn-primary') && str_contains($button, '<svg') ? ok('CuiButton 输出') : bad('CuiButton 输出', $button);
@@ -811,6 +851,8 @@ $routes = [
     '/admin/search-cache',
     '/admin/release-pipeline',
     '/admin/rollback-drill',
+    '/buyer/requirements',
+    '/buyer/rfqs',
 ];
 Auth::logout();
 Auth::attempt('admin@demo', 'demo123') ? ok('admin 登录（路由烟测）') : bad('admin 登录（路由烟测）');
@@ -856,7 +898,7 @@ QueryPlanRules::thresholds()['rows_critical'] === 1_000_000
 
 // API 只读路由（CLI 捕获 JSON）
 echo '[5b/7] API' . PHP_EOL;
-$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback', '/api/v1/ops/release-pipeline/status', '/api/v1/ops/release-pipeline/summary', '/api/v1/ops/release-pipeline/stages', '/api/v1/ops/release-pipeline/gates', '/api/v1/ops/release-pipeline/runs', '/api/v1/ops/rollback-drills', '/api/v1/ops/rollback-drills/summary'];
+$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback', '/api/v1/ops/release-pipeline/status', '/api/v1/ops/release-pipeline/summary', '/api/v1/ops/release-pipeline/stages', '/api/v1/ops/release-pipeline/gates', '/api/v1/ops/release-pipeline/runs', '/api/v1/ops/rollback-drills', '/api/v1/ops/rollback-drills/summary', '/api/v1/procurement/requirements', '/api/v1/procurement/requirements/summary', '/api/v1/procurement/rfqs', '/api/v1/procurement/rfqs/summary', '/api/v1/procurement/comparisons', '/api/v1/procurement/comparisons/summary'];
 foreach ($apiRoutes as $path) {
     ob_start();
     Api::dispatch('GET', $path);

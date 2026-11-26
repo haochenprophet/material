@@ -44,6 +44,8 @@ final class CuiRouter
             '/admin/dedup' => ['view' => 'admin-dedup', 'permission' => 'admin.view', 'layout' => ['title' => '物料去重复核', 'active' => 'admin-review', 'variant' => 'admin']],
             '/ops/capacity' => ['view' => 'ops-capacity', 'permission' => 'admin.view', 'layout' => ['title' => '容量水位', 'active' => 'admin', 'variant' => 'admin']],
             '/quotes/compare' => ['view' => 'quote-compare', 'layout' => ['title' => '询价比价', 'active' => 'buyer']],
+            '/buyer/requirements' => ['view' => 'buyer-purchase-requirements', 'permission' => 'quote.create', 'layout' => ['title' => '采购需求', 'active' => 'buyer']],
+            '/buyer/rfqs' => ['view' => 'buyer-rfq-quotes', 'permission' => 'quote.create', 'layout' => ['title' => 'RFQ 与报价', 'active' => 'buyer']],
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
@@ -201,6 +203,18 @@ final class CuiRouter
                 require PLATFORM_PATH . '/views/components/comment-items.php';
             } catch (Throwable $e) { http_response_code(404); echo '评论对象不存在'; }
             return;
+        }
+
+        // ---- M05 F01/F02/F03 采购需求 / RFQ 报价 / 比价授标 JSON 与表单动作 ----
+        if ((str_starts_with($path, '/buyer/requirements') || str_starts_with($path, '/buyer/rfqs'))) {
+            if (str_ends_with($path, '.json') && $method === 'GET') {
+                self::procurementJson($path);
+                return;
+            }
+            if ($method === 'POST') {
+                self::procurementAction($path);
+                return;
+            }
         }
 
         // ---- M04 F09/F10/F08 搜索埋点 / 降级与兜底 / 搜索缓存 运维面板 JSON 与表单 ----
@@ -1944,6 +1958,15 @@ final class CuiRouter
                     header('Cache-Control: public, max-age=60');
                 }
             }
+            if (($route['view'] ?? '') === 'buyer-purchase-requirements') {
+                $data['model'] = self::purchaseRequirementModel();
+                $data['model']['layout'] = $data['model']['layout'] ?? [];
+                $route['layout']['description'] = '采购需求：录入 → 提交审批 → 寻源 → 授标的状态机，游标分页与完整事件留痕。';
+            }
+            if (($route['view'] ?? '') === 'buyer-rfq-quotes') {
+                $data['model'] = self::rfqQuoteModel();
+                $route['layout']['description'] = 'RFQ 与报价：供应商报价经 RfqEngine 校验，横向比价并给出可审计授标建议。';
+            }
             CuiPage::render((string) $route['view'], $data, (array) ($route['layout'] ?? []));
             return;
         }
@@ -1986,6 +2009,407 @@ final class CuiRouter
             'filters_only' => ['search_ok' => false, 'cache_ok' => false, 'db_ok' => false],
             default => [],
         };
+    }
+
+    /**
+     * 采购需求页面模型（M05 F01）：有库走仓储，无库走演示数据；异常一律四态之一，不外泄异常文本。
+     *
+     * @return array<string,mixed>
+     */
+    private static function purchaseRequirementModel(): array
+    {
+        $query = array_filter(array_map(
+            static fn (mixed $v): string => is_scalar($v) ? trim((string) $v) : '',
+            $_GET
+        ), static fn (string $v): bool => $v !== '');
+        $detail = null;
+        if (!Database::configured()) {
+            $dashboard = PurchaseRequirementPageData::demoDashboard();
+            $reqNo = (string) ($query['req_no'] ?? '');
+            if ($reqNo !== '') {
+                foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                    if (is_array($item) && (string) ($item['req_no'] ?? '') === strtoupper($reqNo)) {
+                        $detail = ['requirement' => $item, 'events' => self::demoRequirementEvents((string) $item['req_no'], (string) $item['status']), 'available_actions' => (array) ($item['available_actions'] ?? [])];
+                        break;
+                    }
+                }
+            }
+            return PurchaseRequirementPageData::build($dashboard, $query, ['source' => 'demo', 'detail' => $detail]);
+        }
+        try {
+            $service = new PurchaseRequirementService(new PdoPurchaseRequirementRepository(Database::pdo()));
+            $limit = (int) ($query['limit'] ?? PurchaseRequirementPageData::PAGE_SIZE);
+            $cursor = (string) ($query['cursor'] ?? '');
+            $dashboard = $service->dashboard($query, $cursor === '' ? null : $cursor, max(1, min(100, $limit)));
+            $reqNo = (string) ($query['req_no'] ?? '');
+            if ($reqNo !== '') {
+                $result = $service->safeDetail($reqNo);
+                if ($result['ok']) {
+                    $detail = (array) $result['data'];
+                }
+            }
+            return PurchaseRequirementPageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+                'state' => (string) ($detail === null && $dashboard['count'] === 0 && (string) ($query['q'] ?? '') !== '' ? PurchaseRequirementPageData::STATE_EMPTY : ''),
+            ]);
+        } catch (ProcurementException $e) {
+            return PurchaseRequirementPageData::build(PurchaseRequirementPageData::emptyDashboard(), $query, [
+                'state' => PurchaseRequirementPageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return PurchaseRequirementPageData::build(PurchaseRequirementPageData::emptyDashboard(), $query, [
+                'state' => PurchaseRequirementPageData::STATE_ERROR,
+                'error' => '采购需求服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * RFQ 页面模型（M05 F02）：列表 + 详情 + 最近比价快照。
+     *
+     * @return array<string,mixed>
+     */
+    private static function rfqQuoteModel(): array
+    {
+        $query = array_filter(array_map(
+            static fn (mixed $v): string => is_scalar($v) ? trim((string) $v) : '',
+            $_GET
+        ), static fn (string $v): bool => $v !== '');
+        if (!Database::configured()) {
+            $dashboard = RfqQuotePageData::demoDashboard();
+            $list = RfqQuotePageData::demoDetail();
+            $rfqNo = strtoupper((string) ($query['rfq_no'] ?? ''));
+            $inList = false;
+            foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                if (is_array($item) && (string) ($item['rfq_no'] ?? '') === $rfqNo) {
+                    $inList = true;
+                    break;
+                }
+            }
+            if ($rfqNo === '' || $inList) {
+                $list['rfq']['rfq_no'] = $rfqNo !== '' ? $rfqNo : (string) $list['rfq']['rfq_no'];
+            }
+            return RfqQuotePageData::build($dashboard, $query, ['source' => 'demo', 'detail' => $list]);
+        }
+        try {
+            $pdo = Database::pdo();
+            $rfqRepo = new PdoRfqQuoteRepository($pdo);
+            $rfqService = new RfqQuoteService($rfqRepo);
+            $comparisonService = new PriceComparisonService($rfqRepo, new PdoPriceComparisonRepository($pdo));
+            $limit = (int) ($query['limit'] ?? RfqQuotePageData::PAGE_SIZE);
+            $cursor = (string) ($query['cursor'] ?? '');
+            $dashboard = $rfqService->dashboard($query, $cursor === '' ? null : $cursor, max(1, min(100, $limit)));
+            $detail = null;
+            $comparison = null;
+            $latest = null;
+            $rfqNo = strtoupper((string) ($query['rfq_no'] ?? ''));
+            if ($rfqNo !== '') {
+                $detailResult = $rfqService->safeDetail($rfqNo);
+                if ($detailResult['ok']) {
+                    $detail = (array) $detailResult['data'];
+                }
+                $latestResult = $comparisonService->safeLatest($rfqNo);
+                if ($latestResult['ok']) {
+                    $latest = (array) $latestResult['data'];
+                }
+            }
+            return RfqQuotePageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+                'comparison' => $comparison,
+                'latest' => $latest,
+            ]);
+        } catch (ProcurementException $e) {
+            return RfqQuotePageData::build(RfqQuotePageData::emptyDashboard(), $query, [
+                'state' => RfqQuotePageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return RfqQuotePageData::build(RfqQuotePageData::emptyDashboard(), $query, [
+                'state' => RfqQuotePageData::STATE_ERROR,
+                'error' => 'RFQ 服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * 采购相关 JSON 端点：GET /buyer/{requirements,rfqs}/(rows|summary).json
+     */
+    private static function procurementJson(string $path): void
+    {
+        if (!Auth::can('quote.create')) {
+            Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            return;
+        }
+        $isRequirements = str_starts_with($path, '/buyer/requirements');
+        if (!Database::configured()) {
+            if ($isRequirements) {
+                $data = str_ends_with($path, 'summary.json')
+                    ? (new PurchaseRequirementService())->summary()
+                    : PurchaseRequirementPageData::demoDashboard();
+            } else {
+                $data = str_ends_with($path, 'summary.json')
+                    ? (new RfqQuoteService())->summary()
+                    : RfqQuotePageData::demoDashboard();
+            }
+            Cui::json(['ok' => true, 'data' => $data + ['source' => 'demo']]);
+            return;
+        }
+        try {
+            $pdo = Database::pdo();
+            if ($isRequirements) {
+                $service = new PurchaseRequirementService(new PdoPurchaseRequirementRepository($pdo));
+                $result = str_ends_with($path, 'summary.json')
+                    ? $service->safeSummary($_GET)
+                    : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+            } else {
+                $rfqRepo = new PdoRfqQuoteRepository($pdo);
+                $service = new RfqQuoteService($rfqRepo);
+                $result = str_ends_with($path, 'summary.json')
+                    ? $service->safeSummary()
+                    : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+            }
+            if (!$result['ok']) {
+                Cui::json(['ok' => false, 'error' => $result['error']], (int) ($result['error']['status'] ?? 503));
+                return;
+            }
+            Cui::json(['ok' => true, 'data' => $result['data']]);
+        } catch (Throwable) {
+            Cui::json(['ok' => false, 'error' => ['code' => 'procurement_unavailable', 'message' => '采购服务异常']], 503);
+        }
+    }
+
+    /**
+     * 采购相关表单动作（POST + CSRF）：创建/流转/建单/报价/截止/比价/授标。
+     * 全部 POST/Redirect/GET：成功写 flash 提示并跳回列表或详情，失败写错误提示（不泄漏 SQL）。
+     */
+    private static function procurementAction(string $path): void
+    {
+        $accept = str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
+        $back = str_starts_with($path, '/buyer/rfqs') ? '/buyer/rfqs' : '/buyer/requirements';
+        if (!Auth::can('quote.create')) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            } else {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode($path)));
+            }
+            return;
+        }
+        $token = $_POST['_csrf'] ?? '';
+        if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'csrf_failed', 'message' => 'CSRF 校验失败']], 403);
+            } else {
+                Cui::flash(str_starts_with($path, '/buyer/rfqs') ? 'rfq_error' : 'requirement_error', '表单已过期，请刷新后重试');
+                header('Location: ' . Cui::url($back));
+            }
+            return;
+        }
+        $actor = (string) (Auth::user()['name'] ?? 'system');
+        $buyerId = (int) (Auth::id() ?? 0);
+        $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+        $reqNo = strtoupper(trim((string) ($_POST['req_no'] ?? '')));
+        $message = '';
+        $error = null;
+        $redirect = $back;
+        try {
+            if (!Database::configured()) {
+                throw ProcurementException::unavailable('数据库未配置，采购动作不可用');
+            }
+            $pdo = Database::pdo();
+            if ($path === '/buyer/requirements/create') {
+                $service = new PurchaseRequirementService(new PdoPurchaseRequirementRepository($pdo));
+                $result = $service->create([
+                    'buyer_id' => $buyerId,
+                    'title' => (string) ($_POST['title'] ?? ''),
+                    'category' => (string) ($_POST['category'] ?? ''),
+                    'qty' => (string) ($_POST['qty'] ?? '0'),
+                    'unit' => (string) ($_POST['unit'] ?? '件'),
+                    'target_price' => (string) ($_POST['target_price'] ?? '0'),
+                    'currency' => (string) ($_POST['currency'] ?? 'CNY'),
+                    'priority' => (string) ($_POST['priority'] ?? 'normal'),
+                    'deadline' => (string) ($_POST['deadline'] ?? ''),
+                    'need_date' => (string) ($_POST['need_date'] ?? ''),
+                    'owner' => (string) ($_POST['owner'] ?? $actor),
+                    'note' => (string) ($_POST['note'] ?? ''),
+                    'actor' => $actor,
+                ]);
+                $message = $result['created'] ? '需求已创建：' . $result['requirement']['req_no'] : '需求已存在（幂等）：' . $result['requirement']['req_no'];
+                $redirect = '/buyer/requirements?req_no=' . rawurlencode((string) $result['requirement']['req_no']);
+            } elseif ($path === '/buyer/requirements/transition') {
+                $service = new PurchaseRequirementService(new PdoPurchaseRequirementRepository($pdo));
+                $result = $service->transition($reqNo, (string) ($_POST['action'] ?? ''), $actor);
+                $message = '需求 ' . $reqNo . '：' . $result['to_status'] . '（' . $result['from_status'] . ' → ' . $result['to_status'] . '）';
+                $redirect = '/buyer/requirements?req_no=' . rawurlencode($reqNo);
+            } elseif ($path === '/buyer/rfqs/create') {
+                $rfqService = new RfqQuoteService(new PdoRfqQuoteRepository($pdo));
+                $supplierCodes = array_values(array_filter(array_map('trim', explode(',', (string) ($_POST['supplier_codes'] ?? '')))));
+                $lines = self::parseRfqLines((string) ($_POST['lines'] ?? ''));
+                $result = $rfqService->createRfq([
+                    'buyer_id' => $buyerId,
+                    'title' => (string) ($_POST['title'] ?? ''),
+                    'requirement_no' => (string) ($_POST['requirement_no'] ?? ''),
+                    'currency' => (string) ($_POST['currency'] ?? 'CNY'),
+                    'deadline' => (string) ($_POST['deadline'] ?? ''),
+                    'supplier_codes' => $supplierCodes,
+                    'lines' => $lines,
+                ]);
+                $message = $result['created'] ? 'RFQ 已创建：' . $result['rfq']['rfq_no'] . '（邀约 ' . (int) $result['invited_count'] . ' 家）' : 'RFQ 已存在（幂等）：' . $result['rfq']['rfq_no'];
+                $redirect = '/buyer/rfqs?rfq_no=' . rawurlencode((string) $result['rfq']['rfq_no']);
+            } elseif ($path === '/buyer/rfqs/quote') {
+                $rfqService = new RfqQuoteService(new PdoRfqQuoteRepository($pdo));
+                $result = $rfqService->submitQuote([
+                    'rfq_no' => $rfqNo,
+                    'quote_no' => (string) ($_POST['quote_no'] ?? ''),
+                    'supplier_code' => (string) ($_POST['supplier_code'] ?? ''),
+                    'supplier_name' => (string) ($_POST['supplier_name'] ?? ''),
+                    'tax_rate' => (string) ($_POST['tax_rate'] ?? '0'),
+                    'payment_days' => (string) ($_POST['payment_days'] ?? '0'),
+                    'lines' => self::parseQuoteLines((string) ($_POST['lines'] ?? '')),
+                ]);
+                $message = '报价 ' . $result['quote']['quote_no'] . ' 已提交：' . ($result['validation']['valid'] ? '有效' : '无效') . '，含税合计 ¥' . number_format((float) $result['validation']['total'], 2);
+                $redirect = '/buyer/rfqs?rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/buyer/rfqs/close') {
+                $rfqService = new RfqQuoteService(new PdoRfqQuoteRepository($pdo));
+                $result = $rfqService->closeRfq($rfqNo);
+                $message = 'RFQ ' . $rfqNo . ' 已截止：按时 ' . count((array) $result['accepted_quote_codes']) . ' 份，越期 ' . count((array) $result['late_quote_codes']) . ' 份';
+                $redirect = '/buyer/rfqs?rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/buyer/rfqs/compare') {
+                $rfqRepo = new PdoRfqQuoteRepository($pdo);
+                $comparisonService = new PriceComparisonService($rfqRepo, new PdoPriceComparisonRepository($pdo));
+                $result = $comparisonService->compare($rfqNo, ['award_mode' => (string) ($_POST['award_mode'] ?? 'auto')]);
+                $message = '比价完成：有效报价 ' . (int) $result['summary']['eligible_count'] . ' 份，综合最优 ' . (string) $result['summary']['best_overall'];
+                $redirect = '/buyer/rfqs?rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/buyer/rfqs/award') {
+                $rfqRepo = new PdoRfqQuoteRepository($pdo);
+                $comparisonService = new PriceComparisonService($rfqRepo, new PdoPriceComparisonRepository($pdo));
+                $result = $comparisonService->award($rfqNo, ['award_mode' => (string) ($_POST['award_mode'] ?? 'auto')]);
+                $message = $result['awarded']
+                    ? '授标完成（' . $result['mode'] . '）：合计 ¥' . number_format((float) ($result['totals']['total'] ?? 0), 2)
+                    : '未授标：' . (string) ($result['award']['notice'] ?? '无有效报价');
+                $redirect = '/buyer/rfqs?rfq_no=' . rawurlencode($rfqNo);
+            } else {
+                throw ProcurementException::notFound('未知采购动作');
+            }
+        } catch (ProcurementException $e) {
+            $error = $e->getMessage();
+        } catch (Throwable) {
+            $error = '采购动作执行失败，请稍后重试';
+        }
+        if ($accept) {
+            if ($error !== null) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'procurement_action_failed', 'message' => $error]], 422);
+            } else {
+                Cui::json(['ok' => true, 'data' => ['message' => $message, 'redirect' => Cui::url($redirect)]]);
+            }
+            return;
+        }
+        if ($error !== null) {
+            Cui::flash(str_starts_with($path, '/buyer/rfqs') ? 'rfq_error' : 'requirement_error', $error);
+        } else {
+            Cui::flash(str_starts_with($path, '/buyer/rfqs') ? 'rfq_notice' : 'requirement_notice', $message);
+        }
+        header('Location: ' . Cui::url($redirect));
+    }
+
+    /**
+     * 解析 RFQ 需求行文本：每行「行号|物料编码|数量|目标单价[|名称|单位]」。
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    public static function parseRfqLines(string $raw): array
+    {
+        $out = [];
+        foreach (preg_split('/\r\n|\r|\n/', $raw) ?: [] as $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#')) {
+                continue;
+            }
+            $parts = array_map('trim', explode('|', $line));
+            if (count($parts) < 4) {
+                throw ProcurementException::invalid('需求行格式非法（需 行号|物料编码|数量|目标单价）：' . $line);
+            }
+            $out[] = [
+                'line_no' => (int) $parts[0],
+                'material_part' => (string) $parts[1],
+                'quantity' => (float) $parts[2],
+                'target_price' => (float) $parts[3],
+                'material_name' => (string) ($parts[4] ?? ''),
+                'unit' => (string) ($parts[5] ?? '个'),
+            ];
+        }
+        if ($out === []) {
+            throw ProcurementException::invalid('至少需要 1 行需求');
+        }
+        return $out;
+    }
+
+    /**
+     * 解析报价行文本：每行「行号|物料编码|单价|交期天|MOQ」或「行号|物料编码|数量|单价|交期天|MOQ」。
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    public static function parseQuoteLines(string $raw): array
+    {
+        $out = [];
+        foreach (preg_split('/\r\n|\r|\n/', $raw) ?: [] as $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#')) {
+                continue;
+            }
+            $parts = array_map('trim', explode('|', $line));
+            $count = count($parts);
+            if ($count >= 6) {
+                $row = ['line_no' => (int) $parts[0], 'material_part' => (string) $parts[1], 'quantity' => (float) $parts[2], 'unit_price' => (float) $parts[3], 'lead_days' => (int) $parts[4], 'moq' => (float) $parts[5]];
+            } elseif ($count >= 5) {
+                $row = ['line_no' => (int) $parts[0], 'material_part' => (string) $parts[1], 'unit_price' => (float) $parts[2], 'lead_days' => (int) $parts[3], 'moq' => (float) $parts[4]];
+            } else {
+                throw ProcurementException::invalid('报价行格式非法（需 行号|物料编码|单价|交期|MOQ）：' . $line);
+            }
+            $out[] = $row;
+        }
+        if ($out === []) {
+            throw ProcurementException::invalid('至少需要 1 行报价明细');
+        }
+        return $out;
+    }
+
+    /** @param array<string,mixed> $query */
+    private static function queryString(array $query, string $key): ?string
+    {
+        $value = trim((string) ($query[$key] ?? ''));
+        return $value === '' ? null : $value;
+    }
+
+    /** @param array<string,mixed> $query */
+    private static function queryInt(array $query, string $key, int $default): int
+    {
+        $value = (int) ($query[$key] ?? $default);
+        return max(1, min(100, $value));
+    }
+
+    /**
+     * 演示需求事件（无数据库时让详情页结构完整）。
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    private static function demoRequirementEvents(string $reqNo, string $status): array
+    {
+        $now = time();
+        $events = [
+            ['id' => 2, 'event_type' => 'submitted', 'message' => '提交审批：草稿 → 待审批', 'actor' => '李采购', 'occurred_at' => date('Y-m-d H:i:s', $now - 3600)],
+            ['id' => 1, 'event_type' => 'created', 'message' => '需求已创建', 'actor' => '李采购', 'occurred_at' => date('Y-m-d H:i:s', $now - 7200)],
+        ];
+        if (in_array($status, ['draft'], true)) {
+            return [['id' => 1, 'event_type' => 'created', 'message' => '需求已创建', 'actor' => '李采购', 'occurred_at' => date('Y-m-d H:i:s', $now - 7200)]];
+        }
+        return $events;
     }
 
     /** @return array{files:int, generated_at:string|null} */

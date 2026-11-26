@@ -116,6 +116,18 @@ echo '<div class="degradation-toolbar">'
     . '<a class="link" data-degradation-clear-preview href="' . Cui::url('/admin/search-degradation') . '"' . ($model['preview'] === null ? ' hidden' : '') . '>清除预览</a>'
     . '<p class="sr-only" id="' . CuiHtml::e($model['aria']['live']) . '" data-degradation-live aria-live="polite" aria-atomic="true"></p></div>';
 
+echo '<div class="deg-auto" data-degradation-autorefresh'
+    . ' data-degradation-backoff="' . CuiHtml::e(implode(',', DegradationRefreshPolicy::BACKOFF_SECONDS)) . '"'
+    . ' data-degradation-max-attempts="' . DegradationRefreshPolicy::MAX_ATTEMPTS . '"'
+    . ' data-degradation-min-delay="' . DegradationRefreshPolicy::MIN_DELAY_SECONDS . '"'
+    . ' data-degradation-max-delay="' . DegradationRefreshPolicy::MAX_DELAY_SECONDS . '">'
+    . '<button class="btn btn-sm" id="degradation-auto-toggle" type="button" data-degradation-auto-toggle aria-pressed="true">暂停自动刷新</button>'
+    . '<button class="btn btn-sm btn-ghost" id="degradation-retry" type="button" data-degradation-retry>立即重试</button>'
+    . '<span class="deg-auto-status" data-degradation-auto-status role="status">自动刷新已开启</span>'
+    . '<span class="hint" data-degradation-shortcuts>A 自动刷新 · T 立即重试 · r 刷新状态</span>'
+    . '</div>';
+echo '<div class="alert alert-warn" data-degradation-offline role="alert" hidden>网络已断开：已暂停自动刷新，恢复联网后会自动继续。</div>';
+
 echo '<div class="degradation-health" data-degradation-health>';
 foreach ([['search', '主搜索', $model['health']['search_ok']], ['cache', '结果缓存', $model['health']['cache_ok']], ['db', '数据库', $model['health']['db_ok']]] as [$key, $label, $ok]) {
     echo '<div class="degradation-health-card" data-health="' . CuiHtml::e($key) . '" data-ok="' . ($ok ? 'true' : 'false') . '">'
@@ -148,7 +160,7 @@ echo '</form>';
 if ($model['state'] === SearchDegradationPageData::STATE_EMPTY) {
     echo CuiEmpty::render('暂无快照与探针', (string) $model['notice_text'], CuiButton::render(['label' => '返回运营后台', 'href' => '/admin/orders']));
 }
-echo '<table class="table degradation-table" data-degradation-snapshots' . ($model['snapshot_rows'] === [] ? ' hidden' : '') . '>';
+echo '<table class="table degradation-table" id="degradation-snapshots" data-degradation-snapshots' . ($model['snapshot_rows'] === [] ? ' hidden' : '') . '>';
 echo '<caption class="sr-only">最近可用结果快照（cache_key 幂等，过期只标记不删除）</caption>';
 echo '<thead><tr><th scope="col">快照键</th><th scope="col">查询词</th><th scope="col">模式</th><th scope="col">结果数</th><th scope="col">过期时间</th></tr></thead><tbody data-degradation-snapshot-body>';
 foreach ($model['snapshot_rows'] as $row) {
