@@ -21,9 +21,12 @@ final class PdoListingRepository implements MaterialRepository
                 LEFT JOIN warehouse w ON w.id = l.warehouse_id
                 LEFT JOIN location loc ON loc.id = l.location_id
                 WHERE l.status = \'listed\' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
+                  AND (l.expires_at IS NULL OR l.expires_at > ?)
                   AND m.category_key IS NULL
                 ORDER BY l.id DESC';
-        return array_map([$this, 'map'], $this->pdo->query($sql)->fetchAll() ?: []);
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([date('Y-m-d H:i:s')]);
+        return array_map([$this, 'map'], $stmt->fetchAll() ?: []);
     }
 
     public function find(string $id): ?array
@@ -40,9 +43,10 @@ final class PdoListingRepository implements MaterialRepository
                 LEFT JOIN warehouse w ON w.id = l.warehouse_id
                 LEFT JOIN location loc ON loc.id = l.location_id
                 WHERE l.id = :id AND l.status = \'listed\' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
+                  AND (l.expires_at IS NULL OR l.expires_at > :now)
                 LIMIT 1';
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute(['id' => (int) $id]);
+        $stmt->execute(['id' => (int) $id, 'now' => date('Y-m-d H:i:s')]);
         $row = $stmt->fetch();
         return is_array($row) ? $this->map($row) : null;
     }

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T23:25:21+08:00",
+    "generated_at": "2026-11-26T23:28:04+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1552,9 +1552,9 @@
             "mtime": "2026-11-26T12:11:01+08:00"
         },
         "app/Repository/PdoListingRepository.php": {
-            "size": 3198,
-            "sha256": "3b7ee2d1bd081dbcd7fd0e94dfcbd399cb4f29a75bccbcc7f8119c11c39ad1cd",
-            "mtime": "2026-11-25T11:32:14+08:00"
+            "size": 3433,
+            "sha256": "66f876e49cf3b203b4b246be7c8b57b777d4c90b7a16b8b130eb9b0404fcd932",
+            "mtime": "2026-11-26T23:27:54+08:00"
         },
         "app/Repository/PdoListingReview.php": {
             "size": 3288,
@@ -3842,9 +3842,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 13378,
-            "sha256": "1acea5d0901362f5feaee07ba3f7584344b8314a6d17f622cf72d7df2d3cd74b",
-            "mtime": "2026-11-26T23:25:21+08:00"
+            "size": 13520,
+            "sha256": "fd6cdad99ab7e7a80cd2fa53f330dd54890117a7dbf34b574ba54c107c006643",
+            "mtime": "2026-11-26T23:28:04+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4769,7 +4769,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T23:22:56+08:00"
+            "mtime": "2026-11-26T23:25:49+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7112,9 +7112,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/listing-repo.php": {
-            "size": 2759,
-            "sha256": "750dc57bf3b8a71b274c0c29e2bf0b615d95f942aff70466c67a2641fdfe2168",
-            "mtime": "2026-11-26T12:11:01+08:00"
+            "size": 2981,
+            "sha256": "441cf0cad17ba4493289dd9e3deea01d9a0f3af9a36430f1c475774cc93f77e7",
+            "mtime": "2026-11-26T23:27:59+08:00"
         },
         "tests/listing-review.php": {
             "size": 3110,
