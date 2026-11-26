@@ -15,4 +15,5 @@ pa_check('Auth 检查',isset($r['checks'])&&in_array('auth_checks',array_column(
 pa_check('敏感路由',isset($r['sensitive_routes'])&&count($r['sensitive_routes'])>=5);
 pa_check('分析页已加保护',str_contains((string)file_get_contents(PLATFORM_PATH.'/views/pages/analytics.php'),'Auth::check'));
 pa_check('无危险命令',!str_contains((string)$out,'DROP DATABASE')&&!str_contains((string)$out,'DELETE FROM'));
+pa_check('内部架构页需管理员',str_contains((string)file_get_contents(PLATFORM_PATH.'/app/Router.php'),"permission' => 'admin.view', 'layout' => ['title' => '规模架构与容量'"));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

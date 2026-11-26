@@ -76,7 +76,7 @@ final class CuiRouter
             '/suppliers' => ['view' => 'suppliers', 'layout' => ['title' => '供应商', 'active' => 'seller']],
             '/materials' => ['view' => 'materials', 'layout' => ['title' => '物料主数据', 'active' => 'catalog']],
             '/enterprises' => ['view' => 'enterprises', 'layout' => ['title' => '企业名录', 'active' => 'enterprise']],
-            '/scale' => ['view' => 'scale', 'layout' => ['title' => '规模架构与容量', 'active' => 'developers']],
+            '/scale' => ['view' => 'scale', 'permission' => 'admin.view', 'layout' => ['title' => '规模架构与容量', 'active' => 'developers']],
             '/workbench' => ['view' => 'workbench', 'layout' => ['title' => '角色工作台', 'active' => 'account']],
             '/enterprises/{id}' => ['view' => 'enterprise-detail', 'layout' => ['title' => '企业详情', 'active' => 'enterprise']],
             '/finance' => ['view' => 'finance', 'layout' => ['title' => '运营财务', 'active' => 'account']],
