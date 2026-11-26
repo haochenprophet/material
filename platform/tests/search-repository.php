@@ -27,18 +27,20 @@ $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec("CREATE TABLE material (id INTEGER PRIMARY KEY, part_number TEXT, name TEXT, description TEXT, category_key TEXT, deleted_at TEXT)");
 $pdo->exec("CREATE TABLE store (id INTEGER PRIMARY KEY, name TEXT, slug TEXT, rating REAL)");
-$pdo->exec("CREATE TABLE listing (id INTEGER PRIMARY KEY, material_id INTEGER, store_id INTEGER, title TEXT, description TEXT, grade TEXT, price REAL, currency TEXT, quantity REAL, lead_time_days INTEGER, status TEXT, deleted_at TEXT, created_at TEXT, updated_at TEXT)");
+$pdo->exec("CREATE TABLE listing (id INTEGER PRIMARY KEY, material_id INTEGER, store_id INTEGER, title TEXT, description TEXT, grade TEXT, price REAL, currency TEXT, quantity REAL, lead_time_days INTEGER, status TEXT, deleted_at TEXT, created_at TEXT, updated_at TEXT, expires_at TEXT)");
 $pdo->exec("CREATE TABLE legacy_part (id INTEGER PRIMARY KEY, part_number TEXT, greatwall_number TEXT, component_name TEXT, description TEXT, value TEXT, category_key TEXT, subcategory_key TEXT, part_type TEXT, package_type TEXT)");
 $pdo->exec("CREATE TABLE sc_enterprise (id INTEGER PRIMARY KEY, code TEXT, name TEXT, enterprise_type TEXT, industry TEXT, region TEXT, public_summary TEXT, status TEXT, updated_at TEXT)");
 $pdo->exec("CREATE TABLE sc_search_index (id INTEGER PRIMARY KEY, entity_type TEXT, entity_id TEXT, title TEXT, body TEXT, tags TEXT, status TEXT, updated_at TEXT)");
 
 $pdo->exec("INSERT INTO material (id,part_number,name,description,category_key,deleted_at) VALUES
   (1,'TE-170364-1','TE 连接器','4Pin 2.54mm 直插连接器','connector',NULL),
-  (2,'STM32F103C8T6','STM32 MCU','LQFP48 微控制器','mcu',NULL)");
+  (2,'STM32F103C8T6','STM32 MCU','LQFP48 微控制器','mcu',NULL),
+  (3,'EXP-1','过期连接器','已过期连接器','connector',NULL)");
 $pdo->exec("INSERT INTO store (id,name,slug,rating) VALUES (1,'华强工业','hqb-industrial',4.8)");
-$pdo->exec("INSERT INTO listing (id,material_id,store_id,title,description,grade,price,currency,quantity,lead_time_days,status,deleted_at,created_at,updated_at) VALUES
-  (1,1,1,'TE 连接器','4Pin 直插 现货 连接器','A',18.5,'CNY',100,3,'listed',NULL,'2026-11-01 10:00:00','2026-11-20 10:00:00'),
-  (2,2,1,'STM32 最小系统板','LQFP48 开发板','B',36.0,'CNY',20,7,'listed',NULL,'2026-10-01 10:00:00','2026-10-02 10:00:00')");
+$pdo->exec("INSERT INTO listing (id,material_id,store_id,title,description,grade,price,currency,quantity,lead_time_days,status,deleted_at,created_at,updated_at,expires_at) VALUES
+  (1,1,1,'TE 连接器','4Pin 直插 现货 连接器','A',18.5,'CNY',100,3,'listed',NULL,'2026-11-01 10:00:00','2026-11-20 10:00:00',NULL),
+  (2,2,1,'STM32 最小系统板','LQFP48 开发板','B',36.0,'CNY',20,7,'listed',NULL,'2026-10-01 10:00:00','2026-10-02 10:00:00',NULL),
+  (3,3,1,'过期连接器','EXPIRED 连接器','A',1.0,'CNY',10,1,'listed',NULL,'2026-01-01 10:00:00','2026-01-01 10:00:00','2020-01-01 00:00:00')");
 $pdo->exec("INSERT INTO legacy_part (id,part_number,greatwall_number,component_name,description,value,category_key,subcategory_key,part_type,package_type) VALUES
   (1,'RES-10K-0402',NULL,'贴片电阻','10K 1% 0402','10K','resistor','chip','passive','0402')");
 $pdo->exec("INSERT INTO sc_enterprise (id,code,name,enterprise_type,industry,region,public_summary,status,updated_at) VALUES
@@ -59,6 +61,8 @@ sr_check('URL 可跳转', str_starts_with((string) $result['items'][0]['url'], '
 
 $exact = $repo->search('TE-170');
 sr_check('料号精确召回', ($exact['facets']['source']['listing'] ?? 0) >= 1);
+$expired = $repo->search('过期连接器');
+sr_check('排除过期 listing', ($expired['facets']['source']['listing'] ?? 0) === 0);
 
 $legacy = $repo->search('电阻', ['type' => 'legacy']);
 sr_check('类型过滤 legacy', $legacy['total'] >= 1 && ($legacy['items'][0]['source'] ?? '') === 'legacy', (string) ($legacy['items'][0]['source'] ?? ''));

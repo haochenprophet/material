@@ -256,8 +256,9 @@ final class PdoSearchRepository
         $sql = "SELECT {$this->listingSelect()}
                 FROM listing l JOIN material m ON m.id=l.material_id LEFT JOIN store s ON s.id=l.store_id
                 WHERE l.status='listed' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
+                  AND (l.expires_at IS NULL OR l.expires_at > ?)
                 ORDER BY l.id DESC LIMIT {$limit}";
-        return $this->mapListingRows($this->fetch($sql, []));
+        return $this->mapListingRows($this->fetch($sql, [date('Y-m-d H:i:s')]));
     }
 
     /** @param array<string,mixed> $parsed @param array<string,mixed> $options @return array<int,array<string,mixed>> */
@@ -266,8 +267,8 @@ final class PdoSearchRepository
         if (!$this->hasTable('listing')) {
             return [];
         }
-        $where = ["l.status='listed'", 'l.deleted_at IS NULL', 'm.deleted_at IS NULL'];
-        $args = [];
+        $where = ["l.status='listed'", 'l.deleted_at IS NULL', 'm.deleted_at IS NULL', '(l.expires_at IS NULL OR l.expires_at > ?)'];
+        $args = [date('Y-m-d H:i:s')];
         $ngram = $this->hasNgram('listing');
         $boolean = (string) ($parsed['boolean'] ?? '');
         $like = $this->parser->likePattern((string) $parsed['normalized']);
