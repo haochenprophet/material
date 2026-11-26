@@ -43,6 +43,10 @@ check('healthcheck 存在', is_file(PLATFORM_PATH . '/bin/healthcheck.php') && s
 check('备份脚本存在', is_file(PLATFORM_PATH . '/bin/db-backup.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/bin/db-backup.php'), '--execute'));
 check('备份仅 mats_platform', str_contains((string) file_get_contents(PLATFORM_PATH . '/bin/db-backup.php'), 'mats_platform_'));
 check('备份目录可写', is_dir(STORAGE_PATH) && is_writable(STORAGE_PATH));
+$prod = (string) file_get_contents(PLATFORM_PATH . '/deploy/nginx-material.conf');
+check('生产配置静态缓存', str_contains($prod, 'location /assets/') && str_contains($prod, 'Cache-Control "public, immutable"'));
+check('生产配置 storage deny', str_contains($prod, 'location ^~ /storage/') && str_contains($prod, 'deny all'));
+check('生产配置隐藏文件拒绝', str_contains($prod, 'location ~ /\\.(?!well-known)'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);

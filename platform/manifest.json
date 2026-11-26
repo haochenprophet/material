@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T21:10:04+08:00",
+    "generated_at": "2026-11-26T21:11:52+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -3542,9 +3542,9 @@
             "mtime": "2026-11-26T09:57:16+08:00"
         },
         "deploy/nginx-material.conf": {
-            "size": 1008,
-            "sha256": "4e250fb1e81e6daa1de0eb0b28fc51a028d49c25a59290e1d39a1697d1f63030",
-            "mtime": "2026-11-26T09:57:16+08:00"
+            "size": 1462,
+            "sha256": "6de1930c226d77e80274ec098e96cae715ded91af5844b992424014ca72fabad",
+            "mtime": "2026-11-26T21:11:46+08:00"
         },
         "deploy/nginx.conf.example": {
             "size": 1781,
@@ -3817,9 +3817,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 5344,
-            "sha256": "71d44d97343a69dedc039f7a19953c58143199dcc40c504312df08e52f54c652",
-            "mtime": "2026-11-26T21:10:03+08:00"
+            "size": 5521,
+            "sha256": "1249a4fd04f6fd3bc5a3c9bb4f8ff3a11588bec10541d8528ab939b501ab7b47",
+            "mtime": "2026-11-26T21:11:51+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4744,7 +4744,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T21:08:24+08:00"
+            "mtime": "2026-11-26T21:10:30+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6937,9 +6937,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/deploy.php": {
-            "size": 2174,
-            "sha256": "29083945a96a21afb833ab9ce0e1ab258cc48221d464d69728251f3d6b54a2c2",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 2606,
+            "sha256": "6fc5e4551eaeb53518d319446b105d546f68513a9a676fd857f55d54ef6f04d2",
+            "mtime": "2026-11-26T21:11:46+08:00"
         },
         "tests/e2e.php": {
             "size": 6161,
