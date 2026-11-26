@@ -116,6 +116,7 @@ $checks = [
     'app_log' => PLATFORM_PATH . '/tests/app-log.php',
     'search_eval' => PLATFORM_PATH . '/tests/search-eval.php',
     'sitemap_builder' => PLATFORM_PATH . '/tests/sitemap-builder.php',
+    'safe_io' => PLATFORM_PATH . '/tests/safe-io.php',
     'batch6_shard' => PLATFORM_PATH . '/tests/batch6-shard.php',
     'batch7_ops' => PLATFORM_PATH . '/tests/batch7-ops.php',
     'batch8_ops' => PLATFORM_PATH . '/tests/batch8-ops.php',

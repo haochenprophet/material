@@ -10,7 +10,7 @@ final class VersionedCache
     public function __construct(string $dir, ?callable $clock = null)
     {
         $this->dir = rtrim($dir, '/\\');
-        if (!is_dir($this->dir) && !mkdir($this->dir, 0775, true) && !is_dir($this->dir)) {
+        if (!is_dir($this->dir) && !SafeIo::mkdir($this->dir) && !is_dir($this->dir)) {
             throw new RuntimeException('cache dir 不可创建');
         }
         $this->clock = $clock !== null ? Closure::fromCallable($clock) : static fn(): int => time();
@@ -22,7 +22,8 @@ final class VersionedCache
         $version = $this->version($key);
         $path = $this->path($key);
         if (is_file($path)) {
-            $data = json_decode((string) file_get_contents($path), true);
+            $raw = SafeIo::read($path);
+            $data = $raw !== null ? json_decode($raw, true) : null;
             if (is_array($data) && ($data['version'] ?? '') === $version && (int) ($data['expires'] ?? 0) > ($this->clock)()) {
                 return $data['value'] ?? null;
             }
@@ -43,14 +44,14 @@ final class VersionedCache
         if (!is_file($path)) {
             $this->write($path, ['token' => bin2hex(random_bytes(8)), 'updated' => ($this->clock)()]);
         }
-        $data = json_decode((string) file_get_contents($path), true);
+        $data = json_decode((string) SafeIo::read($path), true);
         return is_array($data) ? (string) ($data['token'] ?? '') : '';
     }
 
     public function forget(string $key): void
     {
         $path = $this->path($key);
-        if (is_file($path)) { @unlink($path); }
+        if (is_file($path)) { SafeIo::unlink($path); }
     }
 
     private function path(string $key): string
@@ -66,9 +67,9 @@ final class VersionedCache
     private function write(string $path, array $data): void
     {
         $tmp = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';
-        if (file_put_contents($tmp, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX) === false) {
+        if (!SafeIo::write($tmp, (string) json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX)) {
             throw new RuntimeException('cache 写入失败');
         }
-        if (!rename($tmp, $path)) { @unlink($tmp); throw new RuntimeException('cache 原子替换失败'); }
+        if (!rename($tmp, $path)) { SafeIo::unlink($tmp); throw new RuntimeException('cache 原子替换失败'); }
     }
 }

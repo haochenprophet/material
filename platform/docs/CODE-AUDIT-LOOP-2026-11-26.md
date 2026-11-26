@@ -75,7 +75,7 @@ catch (Throwable $e) {
 | F-006 | P1 | 页面空 catch 吞掉 DB 错误 | 13 个 views | **DONE**：AppLog 记录结构化警告，视图/路由 15 处替换；app-log 4 PASS |
 | F-007 | P1 | 搜索无 NDGG/零结果基线 | `SearchEvaluator` + `bin/search-eval.php` | **DONE**：19 条代理查询，NDCG@10=0.8934、MRR=0.8947、零结果率=10.53% |
 | F-008 | P1 | Router 207KB 单体 | `SitemapBuilder` 抽取 | **PARTIAL**：sitemap 逻辑已抽取，sitemap-builder 9 PASS |
-| F-009 | P1 | 30 处 @ I/O 抑制 | `app/Data/*` | 显式错误处理 |
+| F-009 | P1 | 30 处 @ I/O 抑制 | `SafeIo` + `VersionedCache` | **PARTIAL**：缓存写入/读取/失效改显式 I/O；safe-io 6 PASS |
 | F-010 | P2 | RfqEngine/InvoiceTaxEngine 大文件 | `app/Data` | 拆分后测试全绿 |
 | F-011 | P2 | SQL 动态表/列审计缺测试 | `tests/` | 白名单测试 |
 | F-012 | P2 | 危险函数误报无可执行审计白名单 | `bin/code-audit.php` | 误报标注/规则配置 |
