@@ -324,6 +324,27 @@ final class FileSearchCache
         return $out;
     }
 
+    /** 清理已过期/已失效条目（仅缓存文件，不涉及数据库）。 */
+    public function pruneExpired(int $limit = 200, bool $execute = true): array
+    {
+        $limit = max(1, min(200, $limit));
+        $deleted = 0;
+        $candidates = 0;
+        $bytes = 0;
+        foreach ($this->entries($limit) as $entry) {
+            if (!$entry['expired'] && !$entry['invalidated']) {
+                continue;
+            }
+            $candidates++;
+            $path = $this->pathFor((string) $entry['key']);
+            $bytes += SafeIo::size($path);
+            if ($execute && SafeIo::unlink($path)) {
+                $deleted++;
+            }
+        }
+        return ['candidates' => $candidates, 'deleted' => $deleted, 'bytes' => $bytes];
+    }
+
     /** @param array{surface?:string,role?:string} $scope */
     private function isInvalidated(string $key, int $storedAt, array $scope = []): bool
     {

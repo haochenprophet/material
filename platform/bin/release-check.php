@@ -119,6 +119,7 @@ $checks = [
     'search_eval' => PLATFORM_PATH . '/tests/search-eval.php',
     'search_result_cache' => PLATFORM_PATH . '/tests/search-result-cache.php',
     'search_cache_invalidation' => PLATFORM_PATH . '/tests/search-cache-invalidation.php',
+    'search_cache_prune' => PLATFORM_PATH . '/tests/search-cache-prune.php',
     'search_query_index_review' => PLATFORM_PATH . '/tests/search-query-index-review.php',
     'sitemap_builder' => PLATFORM_PATH . '/tests/sitemap-builder.php',
     'safe_io' => PLATFORM_PATH . '/tests/safe-io.php',
