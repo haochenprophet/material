@@ -79,7 +79,7 @@ catch (Throwable $e) {
 | F-010 | P2 | RfqEngine/InvoiceTaxEngine 大文件 | `app/Data` | **DEFERRED**：拆分风险高，先做职责边界分析，不强行拆 |
 | F-013 | P1 | sitemap 收录 noindex 页面 | `SitemapBuilder` | **DONE**：移除私有 `/tasks`；sitemap-builder 10 PASS |`n| F-014 | P1 | 库存/质检筛选被非 listing 源绕过 | `PdoSearchRepository` | **DONE**：stock/grade 只保留 listing；search-repository 21 PASS |
 | F-011 | P2 | SQL 动态表/列审计缺测试 | `PdoMessagingRepository` | **DONE**：动态列改为 match 选择固定 SQL；messaging 20 PASS |
-| F-012 | P2 | 危险函数误报无可执行审计白名单 | `bin/code-audit.php` | 误报标注/规则配置 |
+| F-012 | P2 | 危险函数误报无可执行审计白名单 | `config/code-audit-allowlist.php` | **DONE**：白名单 34 项；审计 critical/high 归零，allowlist 6 PASS |
 
 ## 4. 自动循环规则
 

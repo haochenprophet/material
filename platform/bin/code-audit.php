@@ -61,13 +61,28 @@ foreach ($classes as $class => $where) {
     }
 }
 usort($findings, static fn(array $a, array $b): int => ['critical' => 0, 'high' => 1, 'medium' => 2, 'low' => 3][$a['severity']] <=> ['critical' => 0, 'high' => 1, 'medium' => 2, 'low' => 3][$b['severity']] ?: strcmp($a['file'], $b['file']));
-$report = ['generated_at' => date('c'), 'version' => trim((string) file_get_contents($root . '/VERSION')), 'stats' => $stats, 'findings' => $findings];
+$allowlistFile = $root . '/config/code-audit-allowlist.php';
+$allowlist = is_file($allowlistFile) ? (array) require $allowlistFile : [];
+$strict = in_array('--strict', $argv, true);
+$accepted = 0;
+if (!$strict && $allowlist !== []) {
+    foreach ($findings as &$finding) {
+        $reason = $allowlist[$finding['file']][$finding['code']] ?? null;
+        if (is_string($reason) && $reason !== '') {
+            $finding['severity'] = 'accepted';
+            $finding['allow_reason'] = $reason;
+            $accepted++;
+        }
+    }
+    unset($finding);
+}
+$report = ['generated_at' => date('c'), 'version' => trim((string) file_get_contents($root . '/VERSION')), 'stats' => $stats + ['accepted' => $accepted], 'findings' => $findings];
 $outDir = $root . '/storage/audit';
 if (!is_dir($outDir)) { @mkdir($outDir, 0775, true); }
 file_put_contents($outDir . '/code-audit-latest.json', json_encode($report, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);
 if (in_array('--json', $argv, true)) { echo json_encode($report, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL; exit(0); }
-echo 'code audit · files=' . $stats['files'] . ' lint_fail=' . $stats['lint_fail'] . ' findings=' . count($findings) . PHP_EOL;
-foreach (['critical', 'high', 'medium', 'low'] as $sev) {
+echo 'code audit · files=' . $stats['files'] . ' lint_fail=' . $stats['lint_fail'] . ' findings=' . count($findings) . ' accepted=' . $accepted . PHP_EOL;
+foreach (['critical', 'high', 'medium', 'low', 'accepted'] as $sev) {
     $count = count(array_filter($findings, static fn(array $f): bool => $f['severity'] === $sev));
     echo '  ' . $sev . '=' . $count . PHP_EOL;
 }
