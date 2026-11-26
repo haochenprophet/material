@@ -11,6 +11,7 @@ p0_check('后台 noindex,nofollow', CuiLayout::robotsForPath('/admin/orders') ==
 p0_check('库存/供应链控制台 noindex', CuiLayout::robotsForPath('/inventory') === 'noindex,nofollow' && CuiLayout::robotsForPath('/supply-chain') === 'noindex,nofollow');
 p0_check('登录型业务页 noindex', CuiLayout::robotsForPath('/customers') === 'noindex,nofollow' && CuiLayout::robotsForPath('/suppliers') === 'noindex,nofollow' && CuiLayout::robotsForPath('/support') === 'noindex,nofollow');
 p0_check('工作台 noindex', CuiLayout::robotsForPath('/workbench') === 'noindex,nofollow');
+p0_check('物料主数据/架构页 noindex', CuiLayout::robotsForPath('/materials') === 'noindex,nofollow' && CuiLayout::robotsForPath('/scale') === 'noindex,nofollow');
 p0_check('首页可索引', CuiLayout::robotsForPath('/') === 'index,follow');
 p0_check('商品详情可索引', CuiLayout::robotsForPath('/p/p14') === 'index,follow');
 
