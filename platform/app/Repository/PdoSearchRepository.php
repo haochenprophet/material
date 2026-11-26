@@ -544,8 +544,9 @@ final class PdoSearchRepository
         if ($this->hasTable('listing')) {
             $sql = "SELECT l.title FROM listing l JOIN material m ON m.id=l.material_id
                     WHERE l.status='listed' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
+                      AND (l.expires_at IS NULL OR l.expires_at > ?)
                       AND (m.part_number LIKE ? OR l.title LIKE ?) ORDER BY l.id DESC LIMIT 6";
-            foreach ($this->fetch($sql, [$pattern, $pattern]) as $row) {
+            foreach ($this->fetch($sql, [date('Y-m-d H:i:s'), $pattern, $pattern]) as $row) {
                 $out[] = (string) ($row['title'] ?? '');
             }
         }

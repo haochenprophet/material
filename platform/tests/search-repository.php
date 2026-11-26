@@ -72,6 +72,8 @@ sr_check('企业召回', $enterprise['total'] >= 1 && ($enterprise['items'][0]['
 
 $suggest = $repo->suggest('TE');
 sr_check('前缀建议', in_array('TE 连接器', $suggest, true), implode(',', $suggest));
+$expiredSuggest = $repo->suggest('过期');
+sr_check('建议排除过期', !in_array('过期连接器', $expiredSuggest, true), implode(',', $expiredSuggest));
 
 $page1 = $repo->search('连接器', ['limit' => 1]);
 sr_check('第一页游标', $page1['has_more'] === true && $page1['next_cursor'] !== null);
