@@ -20,4 +20,5 @@ sm_check('排除 paused',!str_contains($product,'/p/p2</loc>'));
 sm_check('商品 lastmod',str_contains($product,'<lastmod>'));
 $noDb=SitemapBuilder::productSitemap(null);
 sm_check('无数据库仍返回静态 sitemap',str_contains($noDb,'<urlset') && !str_contains($noDb,'/p/p1'));
+sm_check('不收录 noindex 的 /tasks',!str_contains($noDb,'<loc>/tasks</loc>'));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

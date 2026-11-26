@@ -25,6 +25,7 @@ p0_check('商品 JSON-LD 使用绝对 URL', str_contains($detail, "Cui::absolute
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
 $sitemapBuilder = (string) file_get_contents(PLATFORM_PATH . '/app/Data/SitemapBuilder.php');
 p0_check('sitemap 不含 /search', !str_contains($sitemapBuilder, "'/search'"));
+p0_check('sitemap 不含私有 /tasks', !str_contains($sitemapBuilder, "'/tasks'"));
 p0_check('sitemap 商品 SQL', str_contains($sitemapBuilder, "status='listed'") && str_contains($sitemapBuilder, "'/p/p'"));
 p0_check('sitemap lastmod', str_contains($sitemapBuilder, '<lastmod>'));
 p0_check('sitemap 单一主路由', substr_count($router, "if (\$path === '/sitemap.xml')") === 1);
