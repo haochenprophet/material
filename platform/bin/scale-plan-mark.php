@@ -45,7 +45,7 @@ if (!is_file($CSV)) {
 }
 
 $target = [];
-foreach (array_filter(array_map('trim', explode(',', $idsRaw))) as $id) {
+foreach (array_filter(array_map('trim', preg_split('/[\s,]+/', $idsRaw) ?: [])) as $id) {
     if (!preg_match('/^SCALE-\d{5}$/', $id)) {
         fwrite(STDERR, '非法任务 ID：' . $id . PHP_EOL);
         exit(1);

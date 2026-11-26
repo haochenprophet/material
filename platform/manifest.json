@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T19:49:48+08:00",
+    "generated_at": "2026-11-26T19:59:50+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2352,9 +2352,9 @@
             "mtime": "2026-11-25T22:07:42+08:00"
         },
         "bin/scale-plan-mark.php": {
-            "size": 4986,
-            "sha256": "3cb62d90ecae77cd987faf794bb44b3dd5e1b7630077bdedf41f68fd56b8c270",
-            "mtime": "2026-11-26T16:02:04+08:00"
+            "size": 5002,
+            "sha256": "54885ee7ef0bb2ca65aa36149df4d4ad5d400573f134cc0279fdd1917308ebba",
+            "mtime": "2026-11-26T19:59:39+08:00"
         },
         "bin/scale-plan-status.php": {
             "size": 3902,
@@ -4679,7 +4679,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T19:49:44+08:00"
+            "mtime": "2026-11-26T19:50:27+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -5703,8 +5703,8 @@
         },
         "docs/SCALE-TASK-QUEUE-10000.md": {
             "size": 2831100,
-            "sha256": "f46112cd9cb6aa41b585cde83ee2066398109bfed9df28339078981796273da6",
-            "mtime": "2026-11-26T19:49:44+08:00"
+            "sha256": "2abc20140a2a30bcc00ab23873b8ec0ed112ea15934791707e6101fcc59d90aa",
+            "mtime": "2026-11-26T19:59:40+08:00"
         },
         "docs/SCALE-WAVE-QUEUE.md": {
             "size": 2304,
