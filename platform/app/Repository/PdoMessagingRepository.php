@@ -25,6 +25,15 @@ final class PdoMessagingRepository
             $this->addMember($id, $userB, 'member');
             $this->pdo->commit();
             return $id;
+        } catch (PDOException $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            if ((string) $e->getCode() === '23000') {
+                $stmt = $this->pdo->prepare('SELECT id FROM sc_conversation WHERE direct_key=?');
+                $stmt->execute([$key]);
+                $existing = $stmt->fetchColumn();
+                if ($existing !== false) { return (int) $existing; }
+            }
+            throw $e;
         } catch (Throwable $e) {
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             throw $e;
