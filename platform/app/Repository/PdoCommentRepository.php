@@ -98,7 +98,12 @@ final class PdoCommentRepository
         $stmt->execute([$commentId, $userId]);
         if ($stmt->fetchColumn() !== false) { return; }
         $stmt = $this->pdo->prepare('INSERT INTO sc_comment_like (comment_id,user_id) VALUES (?,?)');
-        $stmt->execute([$commentId, $userId]);
+        try {
+            $stmt->execute([$commentId, $userId]);
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() === '23000') { return; }
+            throw $e;
+        }
         $stmt = $this->pdo->prepare('UPDATE sc_comment SET like_count=like_count+1 WHERE id=?');
         $stmt->execute([$commentId]);
     }
