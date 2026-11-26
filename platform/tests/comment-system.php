@@ -23,7 +23,10 @@ $top=$r->list('material','p1',0,10,1);cmt_check('回复计数',$r->list('materia
 cmt_check('回复列表',count($r->replies($c1,1))===1);
 $r->like($c1,2);$r->like($c1,2);$row=$r->list('material','p1',0,10,2)['items'][0];cmt_check('点赞幂等',$row['like_count']===1&&$row['liked']===true);
 cmt_check('评论计数',$r->count('material','p1')===4);
-$r->softDelete($c1,1);cmt_check('软删除',$r->count('material','p1')===3);
+$r->softDelete($reply,4);
+$parent=$r->list('material','p1',0,10,1)['items'][0];
+cmt_check('删除回复回减计数',(int)$parent['reply_count']===0);
+$r->softDelete($c1,1);cmt_check('软删除',$r->count('material','p1')===2);
 $bad=false;try{$r->add('material','p1',1,'');}catch(InvalidArgumentException){$bad=true;}cmt_check('空评论拒绝',$bad);
 $bad2=false;try{$r->add('material','p1',1,'x','image',[['type'=>'image','url'=>'javascript:alert(1)']]);}catch(InvalidArgumentException){$bad2=true;}cmt_check('非法媒体拒绝',$bad2);
 $bad3=false;try{$r->add('material','p1',1,'x','text',[],999);}catch(RuntimeException){$bad3=true;}cmt_check('非法父评论拒绝',$bad3);

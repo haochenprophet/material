@@ -105,12 +105,26 @@ final class PdoCommentRepository
 
     public function softDelete(int $commentId, int $userId): void
     {
-        $stmt = $this->pdo->prepare('SELECT user_id,status FROM sc_comment WHERE id=?');
+        $stmt = $this->pdo->prepare('SELECT user_id,status,parent_id FROM sc_comment WHERE id=?');
         $stmt->execute([$commentId]);
         $r = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!is_array($r) || (int) $r['user_id'] !== $userId) { throw new RuntimeException('只能删除自己的评论'); }
-        $stmt = $this->pdo->prepare("UPDATE sc_comment SET status='deleted',body='[评论已删除]',media_json=NULL WHERE id=?");
-        $stmt->execute([$commentId]);
+        if ((string) $r['status'] === 'deleted') { return; }
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
+        try {
+            $stmt = $this->pdo->prepare("UPDATE sc_comment SET status='deleted',body='[评论已删除]',media_json=NULL WHERE id=?");
+            $stmt->execute([$commentId]);
+            $parentId = (int) ($r['parent_id'] ?? 0);
+            if ($parentId > 0) {
+                $upd = $this->pdo->prepare('UPDATE sc_comment SET reply_count=CASE WHEN reply_count>0 THEN reply_count-1 ELSE 0 END WHERE id=?');
+                $upd->execute([$parentId]);
+            }
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
     }
 
     /** Latest-first page, with an older cursor for prepend-free append pagination. */
