@@ -513,10 +513,279 @@
   }
 
 
+  function initAfterSales() {
+    var root = document.querySelector('[data-after-sales]');
+    if (!root) return;
+    var live = document.querySelector('[data-after-sales-live]');
+    var tbody = root.querySelector('[data-after-sales-body]');
+    var table = root.querySelector('[data-after-sales-table]');
+    var more = root.querySelector('[data-after-sales-more]');
+    var moreFallback = root.querySelector('[data-after-sales-more-fallback]');
+    var refreshBtn = root.querySelector('[data-after-sales-refresh]');
+    var rowsEndpoint = root.getAttribute('data-after-sales-rows-endpoint') || '/buyer/after-sales/rows.json';
+    var summaryEndpoint = root.getAttribute('data-after-sales-summary-endpoint') || '/buyer/after-sales/summary.json';
+    var results = root.querySelector('[data-after-sales-results]');
+    var skeleton = root.querySelector('[data-after-sales-skeleton]');
+
+    function announce(message) {
+      if (live) live.textContent = message;
+    }
+
+    function setBusy(on) {
+      if (skeleton) skeleton.hidden = !on;
+      if (results) results.setAttribute('aria-busy', on ? 'true' : 'false');
+    }
+
+    function appendRows(items) {
+      if (!tbody) return;
+      items.forEach(function (item) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-after-sales-row', '');
+        tr.setAttribute('tabindex', '-1');
+        tr.appendChild(codeCell('售后编号', item.case_no || ''));
+        tr.appendChild(cell('订单', item.order_no || '—'));
+        tr.appendChild(cell('供应商', item.seller_name || ''));
+        tr.appendChild(cell('类型', item.type_label || ''));
+        tr.appendChild(cell('原因', item.reason_label || ''));
+        tr.appendChild(cell('金额', item.amount_display || '¥0.00'));
+        tr.appendChild(cell('已退款', item.refunded_display || '¥0.00'));
+        tr.appendChild(cell('状态', item.status_label || ''));
+        tr.appendChild(cell('优先级', item.priority_label || ''));
+        tr.appendChild(cell('创建时间', item.created_at || ''));
+        tr.appendChild(linkCell('操作', item.detail_url || '#', '查看'));
+        tbody.appendChild(tr);
+      });
+      if (table) table.hidden = false;
+    }
+
+    if (more) {
+      more.addEventListener('click', function () {
+        var nextUrl = more.getAttribute('data-next-url') || '';
+        var cursor = cursorOf(nextUrl);
+        more.disabled = true;
+        setBusy(true);
+        announce('正在加载更多售后工单');
+        fetch(rowsEndpoint + (cursor ? '?cursor=' + encodeURIComponent(cursor) : '?limit=20'), {
+          headers: { Accept: 'application/json' },
+          credentials: 'same-origin'
+        })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '加载失败');
+            var data = payload.data || {};
+            appendRows(data.items || []);
+            var next = data.next_cursor || '';
+            setBusy(false);
+            more.disabled = false;
+            if (next) {
+              var base = nextUrl.split('?')[0] || '/buyer/after-sales';
+              more.setAttribute('data-next-url', base + '?cursor=' + encodeURIComponent(next));
+              announce('已加载 ' + (data.items || []).length + ' 条售后工单，仍有更多');
+            } else {
+              more.hidden = true;
+              announce('已加载全部售后工单');
+            }
+          })
+          .catch(function (error) {
+            setBusy(false);
+            more.disabled = false;
+            if (moreFallback) moreFallback.hidden = false;
+            announce('加载更多失败：' + error.message + '（可点击无脚本链接重试）');
+          });
+      });
+    }
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function () {
+        refreshBtn.disabled = true;
+        announce('正在刷新售后汇总');
+        fetch(summaryEndpoint, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '刷新失败');
+            var data = payload.data || {};
+            (data.kpis || []).forEach(function (kpi) {
+              var el = root.parentNode ? root.parentNode.querySelector('[data-kpi="' + kpi.key + '"] b') : null;
+              if (el) el.textContent = kpi.value;
+            });
+            refreshBtn.disabled = false;
+            announce('售后汇总已刷新（通知 dry-run）');
+          })
+          .catch(function (error) {
+            refreshBtn.disabled = false;
+            announce('刷新售后汇总失败：' + error.message);
+          });
+      });
+    }
+
+    initStatusTabs('[data-after-sales-status-tab]', '/buyer/after-sales');
+    initCreateShortcut('[data-after-sales-create-form]');
+    initAsyncForms('[data-after-sales-create-form], [data-after-sales-actions] form', '[data-after-sales-form-error]', live);
+
+    document.addEventListener('keydown', function (e) {
+      if (!root.isConnected || isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'r') {
+        var reviewForm = document.querySelector('[data-after-sales-form="review"]');
+        if (reviewForm) {
+          e.preventDefault();
+          reviewForm.requestSubmit ? reviewForm.requestSubmit() : reviewForm.submit();
+        }
+      } else if (e.key === 'a') {
+        var approveForm = document.querySelector('[data-after-sales-form="approve"]');
+        if (approveForm) {
+          e.preventDefault();
+          approveForm.requestSubmit ? approveForm.requestSubmit() : approveForm.submit();
+        }
+      } else if (e.key === 'f') {
+        var refundForm = document.querySelector('[data-after-sales-form="refund"]');
+        if (refundForm) {
+          e.preventDefault();
+          refundForm.requestSubmit ? refundForm.requestSubmit() : refundForm.submit();
+        }
+      } else if (e.key === 'Escape' && document.querySelector('[data-after-sales-detail]')) {
+        e.preventDefault();
+        window.location.href = '/buyer/after-sales';
+      }
+    });
+  }
+
+  function initSettlements() {
+    var root = document.querySelector('[data-settlements]');
+    if (!root) return;
+    var live = document.querySelector('[data-settlement-live]');
+    var tbody = root.querySelector('[data-settlement-body]');
+    var table = root.querySelector('[data-settlement-table]');
+    var more = root.querySelector('[data-settlement-more]');
+    var moreFallback = root.querySelector('[data-settlement-more-fallback]');
+    var refreshBtn = root.querySelector('[data-settlement-refresh]');
+    var rowsEndpoint = root.getAttribute('data-settlement-rows-endpoint') || '/finance/settlements/rows.json';
+    var summaryEndpoint = root.getAttribute('data-settlement-summary-endpoint') || '/finance/settlements/summary.json';
+    var results = root.querySelector('[data-settlement-results]');
+    var skeleton = root.querySelector('[data-settlement-skeleton]');
+
+    function announce(message) {
+      if (live) live.textContent = message;
+    }
+
+    function setBusy(on) {
+      if (skeleton) skeleton.hidden = !on;
+      if (results) results.setAttribute('aria-busy', on ? 'true' : 'false');
+    }
+
+    function appendRows(items) {
+      if (!tbody) return;
+      items.forEach(function (item) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-settlement-row', '');
+        tr.setAttribute('tabindex', '-1');
+        tr.appendChild(codeCell('结算编号', item.plan_no || ''));
+        tr.appendChild(cell('订单', item.order_no || '—'));
+        tr.appendChild(cell('卖家', item.seller_name || ''));
+        tr.appendChild(cell('结算总额', item.gross_display || '¥0.00'));
+        tr.appendChild(cell('佣金', item.commission_display || '¥0.00'));
+        tr.appendChild(cell('卖家净额', item.net_display || '¥0.00'));
+        tr.appendChild(cell('状态', item.status_label || ''));
+        tr.appendChild(cell('周期', item.cycle || ''));
+        tr.appendChild(cell('创建时间', item.created_at || ''));
+        tr.appendChild(linkCell('操作', item.detail_url || '#', '查看'));
+        tbody.appendChild(tr);
+      });
+      if (table) table.hidden = false;
+    }
+
+    if (more) {
+      more.addEventListener('click', function () {
+        var nextUrl = more.getAttribute('data-next-url') || '';
+        var cursor = cursorOf(nextUrl);
+        more.disabled = true;
+        setBusy(true);
+        announce('正在加载更多结算计划');
+        fetch(rowsEndpoint + (cursor ? '?cursor=' + encodeURIComponent(cursor) : '?limit=20'), {
+          headers: { Accept: 'application/json' },
+          credentials: 'same-origin'
+        })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '加载失败');
+            var data = payload.data || {};
+            appendRows(data.items || []);
+            var next = data.next_cursor || '';
+            setBusy(false);
+            more.disabled = false;
+            if (next) {
+              var base = nextUrl.split('?')[0] || '/finance/settlements';
+              more.setAttribute('data-next-url', base + '?cursor=' + encodeURIComponent(next));
+              announce('已加载 ' + (data.items || []).length + ' 个结算计划，仍有更多');
+            } else {
+              more.hidden = true;
+              announce('已加载全部结算计划');
+            }
+          })
+          .catch(function (error) {
+            setBusy(false);
+            more.disabled = false;
+            if (moreFallback) moreFallback.hidden = false;
+            announce('加载更多失败：' + error.message + '（可点击无脚本链接重试）');
+          });
+      });
+    }
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function () {
+        refreshBtn.disabled = true;
+        announce('正在刷新结算汇总');
+        fetch(summaryEndpoint, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '刷新失败');
+            var data = payload.data || {};
+            (data.kpis || []).forEach(function (kpi) {
+              var el = root.parentNode ? root.parentNode.querySelector('[data-kpi="' + kpi.key + '"] b') : null;
+              if (el) el.textContent = kpi.value;
+            });
+            refreshBtn.disabled = false;
+            announce('结算汇总已刷新（放款通知 dry-run）');
+          })
+          .catch(function (error) {
+            refreshBtn.disabled = false;
+            announce('刷新结算汇总失败：' + error.message);
+          });
+      });
+    }
+
+    initStatusTabs('[data-settlement-status-tab]', '/finance/settlements');
+    initCreateShortcut('[data-settlement-create-form]');
+    initAsyncForms('[data-settlement-create-form], [data-settlement-actions] form', '[data-settlement-form-error]', live);
+
+    document.addEventListener('keydown', function (e) {
+      if (!root.isConnected || isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+      var map = {
+        s: 'submit',
+        a: 'approve',
+        r: 'release',
+        c: 'cancel'
+      };
+      var action = map[e.key];
+      if (action) {
+        var form = document.querySelector('[data-settlement-form="' + action + '"]');
+        if (form) {
+          e.preventDefault();
+          form.requestSubmit ? form.requestSubmit() : form.submit();
+        }
+      } else if (e.key === 'Escape' && document.querySelector('[data-settlement-detail]')) {
+        e.preventDefault();
+        window.location.href = '/finance/settlements';
+      }
+    });
+  }
+
+
   ready(function () {
     initBuyerComparisons();
     initContracts();
     initOrders();
     initPayments();
+    initAfterSales();
+    initSettlements();
   });
 })();

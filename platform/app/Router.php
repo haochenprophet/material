@@ -50,6 +50,8 @@ final class CuiRouter
             '/buyer/contracts' => ['view' => 'buyer-contracts', 'permission' => 'quote.create', 'layout' => ['title' => '合同', 'active' => 'buyer']],
             '/buyer/orders' => ['view' => 'buyer-orders', 'permission' => 'quote.create', 'layout' => ['title' => '订单', 'active' => 'buyer']],
             '/buyer/payments' => ['view' => 'buyer-payments', 'permission' => 'quote.create', 'layout' => ['title' => '支付', 'active' => 'buyer']],
+            '/buyer/after-sales' => ['view' => 'buyer-after-sales', 'permission' => 'quote.create', 'layout' => ['title' => '售后', 'active' => 'buyer']],
+            '/finance/settlements' => ['view' => 'finance-settlements', 'permission' => 'settlement.view', 'layout' => ['title' => '结算分账', 'active' => 'account']],
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
@@ -241,6 +243,18 @@ final class CuiRouter
             }
             if ($method === 'POST') {
                 self::tradeLifecycleAction($path);
+                return;
+            }
+        }
+
+        // ---- M05 售后 / 结算分账 页面 JSON 与表单动作 ----
+        if (str_starts_with($path, '/buyer/after-sales') || str_starts_with($path, '/finance/settlements')) {
+            if (str_ends_with($path, '.json') && $method === 'GET') {
+                self::serviceDeskJson($path);
+                return;
+            }
+            if ($method === 'POST') {
+                self::serviceDeskAction($path);
                 return;
             }
         }
@@ -2011,6 +2025,14 @@ final class CuiRouter
                 $data['model'] = self::paymentModel();
                 $route['layout']['description'] = '支付：支付意图 → 预授权 → 扣款 → 退款/取消，渠道通知 dry-run，资金动作留痕。';
             }
+            if (($route['view'] ?? '') === 'buyer-after-sales') {
+                $data['model'] = self::afterSalesModel();
+                $route['layout']['description'] = '售后：申请 → 受理审核 → 通过/拒绝 → 退款 → 关闭的状态机，退款金额与事件全程留痕，通知 dry-run。';
+            }
+            if (($route['view'] ?? '') === 'finance-settlements') {
+                $data['model'] = self::settlementModel();
+                $route['layout']['description'] = '结算分账：结算计划 → 提交复核 → 复核通过 → 放款/取消，金额公式与事件全程留痕。';
+            }
             CuiPage::render((string) $route['view'], $data, (array) ($route['layout'] ?? []));
             return;
         }
@@ -3041,6 +3063,319 @@ final class CuiRouter
             'cursor_applied' => false,
             'summary' => $summary,
             'kpis' => PaymentIntentService::kpis($summary),
+            'source' => 'empty',
+            'generated_at' => date('c'),
+        ];
+    }
+
+    /**
+     * 售后页面模型（M05 售后）：列表 + 详情 + 事件；异常一律四态之一。
+     *
+     * @return array<string,mixed>
+     */
+    private static function afterSalesModel(): array
+    {
+        $query = self::cleanQuery();
+        if (($query['status'] ?? '') === 'all') {
+            unset($query['status']);
+        }
+        $caseNo = strtoupper(trim((string) ($query['case_no'] ?? '')));
+        if (!Database::configured()) {
+            $dashboard = AfterSalesPageData::demoDashboard();
+            $detail = null;
+            if ($caseNo !== '') {
+                foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                    if (is_array($item) && (string) ($item['case_no'] ?? '') === $caseNo) {
+                        $detail = ['case' => $item, 'events' => [], 'event_count' => 0, 'available_actions' => AfterSalesCaseService::availableActions($item), 'source' => 'demo'];
+                        break;
+                    }
+                }
+            }
+            return AfterSalesPageData::build($dashboard, $query, ['source' => 'demo', 'detail' => $detail]);
+        }
+        try {
+            $service = new AfterSalesCaseService(new PdoAfterSalesCaseRepository(Database::pdo()));
+            $limit = max(1, min(100, (int) ($query['limit'] ?? AfterSalesPageData::PAGE_SIZE)));
+            $cursor = trim((string) ($query['cursor'] ?? ''));
+            $dashboard = $service->list($query, $cursor === '' ? null : $cursor, $limit);
+            $detail = null;
+            if ($caseNo !== '') {
+                $result = $service->safeDetail($caseNo);
+                if ($result['ok']) {
+                    $detail = (array) $result['data'];
+                }
+            }
+            return AfterSalesPageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+            ]);
+        } catch (ProcurementException $e) {
+            return AfterSalesPageData::build(AfterSalesPageData::emptyDashboard(), $query, [
+                'state' => AfterSalesPageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return AfterSalesPageData::build(AfterSalesPageData::emptyDashboard(), $query, [
+                'state' => AfterSalesPageData::STATE_ERROR,
+                'error' => '售后服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * 结算分账页面模型（M05 结算分账）：列表 + 详情 + 事件 + 对账；异常一律四态之一。
+     *
+     * @return array<string,mixed>
+     */
+    private static function settlementModel(): array
+    {
+        $query = self::cleanQuery();
+        if (($query['status'] ?? '') === 'all') {
+            unset($query['status']);
+        }
+        $planNo = strtoupper(trim((string) ($query['plan_no'] ?? '')));
+        if (!Database::configured()) {
+            $dashboard = SettlementPageData::demoDashboard();
+            $detail = null;
+            if ($planNo !== '') {
+                foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                    if (is_array($item) && (string) ($item['plan_no'] ?? '') === $planNo) {
+                        $detail = ['plan' => $item, 'events' => [], 'event_count' => 0, 'available_actions' => SettlementPlanService::availableActions($item), 'source' => 'demo'];
+                        break;
+                    }
+                }
+            }
+            $demoService = new SettlementPlanService();
+            return SettlementPageData::build($dashboard, $query, [
+                'source' => 'demo',
+                'detail' => $detail,
+                'reconciliation' => $demoService->reconciliation(),
+            ]);
+        }
+        try {
+            $service = new SettlementPlanService(new PdoSettlementPlanRepository(Database::pdo()));
+            $limit = max(1, min(100, (int) ($query['limit'] ?? SettlementPageData::PAGE_SIZE)));
+            $cursor = trim((string) ($query['cursor'] ?? ''));
+            $dashboard = $service->list($query, $cursor === '' ? null : $cursor, $limit);
+            $detail = null;
+            if ($planNo !== '') {
+                $result = $service->safeDetail($planNo);
+                if ($result['ok']) {
+                    $detail = (array) $result['data'];
+                }
+            }
+            $reconciliation = null;
+            $reconcileResult = $service->safeReconciliation();
+            if ($reconcileResult['ok']) {
+                $reconciliation = (array) $reconcileResult['data'];
+            }
+            return SettlementPageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+                'reconciliation' => $reconciliation,
+            ]);
+        } catch (ProcurementException $e) {
+            return SettlementPageData::build(SettlementPageData::emptyDashboard(), $query, [
+                'state' => SettlementPageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return SettlementPageData::build(SettlementPageData::emptyDashboard(), $query, [
+                'state' => SettlementPageData::STATE_ERROR,
+                'error' => '结算服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * 售后 / 结算页面 JSON 端点：GET /buyer/after-sales/(rows|summary).json、
+     * GET /finance/settlements/(rows|summary).json。
+     * 表未就绪或仓储异常时返回 200 空数据（页面降级而不是 503）。
+     */
+    private static function serviceDeskJson(string $path): void
+    {
+        $isAfterSales = str_starts_with($path, '/buyer/after-sales');
+        if (!Auth::can($isAfterSales ? 'quote.create' : 'settlement.view')) {
+            Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            return;
+        }
+        $isSummary = str_ends_with($path, 'summary.json');
+        if (!Database::configured()) {
+            if ($isAfterSales) {
+                $service = new AfterSalesCaseService();
+                $data = $isSummary ? $service->summary() : AfterSalesPageData::demoDashboard();
+            } else {
+                $service = new SettlementPlanService();
+                $data = $isSummary ? $service->summary() : SettlementPageData::demoDashboard();
+            }
+            Cui::json(['ok' => true, 'data' => $data + ['source' => 'demo']]);
+            return;
+        }
+        try {
+            $pdo = Database::pdo();
+            if ($isAfterSales) {
+                $service = new AfterSalesCaseService(new PdoAfterSalesCaseRepository($pdo));
+                $result = $isSummary ? $service->safeSummary() : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+                $empty = self::afterSalesEmptyData();
+            } else {
+                $service = new SettlementPlanService(new PdoSettlementPlanRepository($pdo));
+                $result = $isSummary ? $service->safeSummary() : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+                $empty = self::settlementEmptyData();
+            }
+            if (!$result['ok']) {
+                Cui::json(['ok' => true, 'data' => $empty + ['notice' => '数据表尚未就绪，返回空数据']]);
+                return;
+            }
+            Cui::json(['ok' => true, 'data' => $result['data']]);
+        } catch (Throwable) {
+            $empty = $isAfterSales ? self::afterSalesEmptyData() : self::settlementEmptyData();
+            Cui::json(['ok' => true, 'data' => $empty + ['notice' => '数据表尚未就绪，返回空数据']]);
+        }
+    }
+
+    /**
+     * 售后 / 结算表单动作（POST + CSRF）：全部 POST/Redirect/GET，失败写错误提示（不泄漏 SQL）。
+     */
+    private static function serviceDeskAction(string $path): void
+    {
+        $accept = str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
+        $isAfterSales = str_starts_with($path, '/buyer/after-sales');
+        $back = $isAfterSales ? '/buyer/after-sales' : '/finance/settlements';
+        $flashPrefix = $isAfterSales ? 'after_sales' : 'settlement';
+        $permission = $isAfterSales ? 'quote.create' : 'settlement.view';
+        if (!Auth::can($permission)) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            } else {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode($path)));
+            }
+            return;
+        }
+        $token = $_POST['_csrf'] ?? '';
+        if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'csrf_failed', 'message' => 'CSRF 校验失败']], 403);
+            } else {
+                Cui::flash($flashPrefix . '_error', '表单已过期，请刷新后重试');
+                header('Location: ' . Cui::url($back));
+            }
+            return;
+        }
+        $actor = (string) (Auth::user()['name'] ?? 'system');
+        $buyerId = (int) (Auth::id() ?? 0);
+        $message = '';
+        $error = null;
+        $redirect = $back;
+        try {
+            if (!Database::configured()) {
+                throw ProcurementException::unavailable('数据库未配置，动作不可用');
+            }
+            $pdo = Database::pdo();
+            if ($isAfterSales) {
+                $service = new AfterSalesCaseService(new PdoAfterSalesCaseRepository($pdo));
+                if ($path === '/buyer/after-sales/create') {
+                    $result = $service->create([
+                        'buyer_id' => $buyerId,
+                        'order_no' => (string) ($_POST['order_no'] ?? ''),
+                        'type' => (string) ($_POST['type'] ?? 'refund'),
+                        'reason_code' => (string) ($_POST['reason_code'] ?? 'other'),
+                        'reason' => (string) ($_POST['reason'] ?? ''),
+                        'priority' => (string) ($_POST['priority'] ?? 'normal'),
+                        'qty' => (string) ($_POST['qty'] ?? '1'),
+                        'amount' => (string) ($_POST['amount'] ?? '0'),
+                        'actor' => $actor,
+                    ]);
+                    $message = $result['created'] ? '售后工单已创建：' . $result['case']['case_no'] : '售后工单已存在（幂等）：' . $result['case']['case_no'];
+                    $redirect = '/buyer/after-sales?case_no=' . rawurlencode((string) $result['case']['case_no']);
+                } elseif ($path === '/buyer/after-sales/action') {
+                    $caseNo = strtoupper(trim((string) ($_POST['case_no'] ?? '')));
+                    $result = $service->transition($caseNo, (string) ($_POST['action'] ?? ''), $actor, [
+                        'refund_amount' => (string) ($_POST['refund_amount'] ?? ''),
+                    ]);
+                    $message = '售后工单 ' . $caseNo . '：' . $result['from_status'] . ' → ' . $result['to_status'] . '（通知 dry-run）';
+                    $redirect = '/buyer/after-sales?case_no=' . rawurlencode($caseNo);
+                } else {
+                    throw ProcurementException::notFound('未知售后动作');
+                }
+            } else {
+                $service = new SettlementPlanService(new PdoSettlementPlanRepository($pdo));
+                if ($path === '/finance/settlements/create') {
+                    $result = $service->create([
+                        'order_no' => (string) ($_POST['order_no'] ?? ''),
+                        'seller_name' => (string) ($_POST['seller_name'] ?? ''),
+                        'gross_amount' => (string) ($_POST['gross_amount'] ?? '0'),
+                        'commission_amount' => (string) ($_POST['commission_amount'] ?? ''),
+                        'cycle' => (string) ($_POST['cycle'] ?? 'T+1'),
+                        'dedupe_key' => (string) ($_POST['dedupe_key'] ?? ''),
+                        'actor' => $actor,
+                    ]);
+                    $message = $result['created'] ? '结算计划已创建：' . $result['plan']['plan_no'] : '结算计划已存在（幂等）：' . $result['plan']['plan_no'];
+                    $redirect = '/finance/settlements?plan_no=' . rawurlencode((string) $result['plan']['plan_no']);
+                } elseif ($path === '/finance/settlements/action') {
+                    $planNo = strtoupper(trim((string) ($_POST['plan_no'] ?? '')));
+                    $result = $service->transition($planNo, (string) ($_POST['action'] ?? ''), $actor);
+                    $message = '结算计划 ' . $planNo . '：' . $result['from_status'] . ' → ' . $result['to_status'] . '（放款通知 dry-run）';
+                    $redirect = '/finance/settlements?plan_no=' . rawurlencode($planNo);
+                } else {
+                    throw ProcurementException::notFound('未知结算动作');
+                }
+            }
+        } catch (ProcurementException $e) {
+            $error = $e->getMessage();
+        } catch (Throwable) {
+            $error = '动作执行失败，请稍后重试';
+        }
+        if ($accept) {
+            if ($error !== null) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'service_desk_action_failed', 'message' => $error]], 422);
+            } else {
+                Cui::json(['ok' => true, 'data' => ['message' => $message, 'redirect' => Cui::url($redirect)]]);
+            }
+            return;
+        }
+        if ($error !== null) {
+            Cui::flash($flashPrefix . '_error', $error);
+        } else {
+            Cui::flash($flashPrefix . '_notice', $message);
+        }
+        header('Location: ' . Cui::url($redirect));
+    }
+
+    /** @return array<string,mixed> */
+    private static function afterSalesEmptyData(): array
+    {
+        $summary = AfterSalesPageData::defaultSummary();
+        return [
+            'items' => [],
+            'count' => 0,
+            'next_cursor' => null,
+            'has_more' => false,
+            'limit' => AfterSalesPageData::PAGE_SIZE,
+            'cursor_applied' => false,
+            'summary' => $summary,
+            'kpis' => AfterSalesCaseService::kpis($summary),
+            'source' => 'empty',
+            'generated_at' => date('c'),
+        ];
+    }
+
+    /** @return array<string,mixed> */
+    private static function settlementEmptyData(): array
+    {
+        $summary = SettlementPageData::defaultSummary();
+        return [
+            'items' => [],
+            'count' => 0,
+            'next_cursor' => null,
+            'has_more' => false,
+            'limit' => SettlementPageData::PAGE_SIZE,
+            'cursor_applied' => false,
+            'summary' => $summary,
+            'kpis' => SettlementPlanService::kpis($summary),
             'source' => 'empty',
             'generated_at' => date('c'),
         ];

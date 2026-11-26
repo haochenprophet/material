@@ -763,6 +763,23 @@ $required = [
     'app/Data/BuyerOrderPageData.php',
     'views/pages/buyer-orders.php',
     'tests/batch20-order.php',
+    'database/079_after_sales_case.sql',
+    'app/Repository/PdoAfterSalesCaseRepository.php',
+    'app/Domain/AfterSalesCaseService.php',
+    'app/Data/AfterSalesCaseApi.php',
+    'app/Data/AfterSalesPageData.php',
+    'views/pages/buyer-after-sales.php',
+    'docs/AFTER-SALES-CASE.md',
+    'tests/batch21-after-sales.php',
+    'database/080_credit_account.sql',
+    'app/Repository/PdoCreditAccountRepository.php',
+    'app/Domain/CreditAccountService.php',
+    'app/Data/CreditAccountApi.php',
+    'docs/CREDIT-ACCOUNT.md',
+    'tests/batch21-credit-account.php',
+    'app/Data/SettlementPageData.php',
+    'views/pages/finance-settlements.php',
+    'tests/batch21-settlement-page.php',
 ];
 foreach ($required as $rel) {
     // release 分支（无 tests/seed 资产）跳过测试与演示种子文件；ai-test 分支仍完整检查。
@@ -870,6 +887,14 @@ foreach ([
     'SettlementPlanService',
     'SettlementPlanApi',
     'BuyerOrderPageData',
+    'PdoAfterSalesCaseRepository',
+    'AfterSalesCaseService',
+    'AfterSalesCaseApi',
+    'AfterSalesPageData',
+    'PdoCreditAccountRepository',
+    'CreditAccountService',
+    'CreditAccountApi',
+    'SettlementPageData',
 ] as $class) {
     class_exists($class) ? ok('class ' . $class) : bad('class ' . $class);
 }
@@ -908,6 +933,8 @@ $routes = [
     '/buyer/contracts',
     '/buyer/orders',
     '/buyer/payments',
+    '/buyer/after-sales',
+    '/finance/settlements',
 ];
 Auth::logout();
 Auth::attempt('admin@demo', 'demo123') ? ok('admin 登录（路由烟测）') : bad('admin 登录（路由烟测）');
@@ -953,7 +980,7 @@ QueryPlanRules::thresholds()['rows_critical'] === 1_000_000
 
 // API 只读路由（CLI 捕获 JSON）
 echo '[5b/7] API' . PHP_EOL;
-$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback', '/api/v1/ops/release-pipeline/status', '/api/v1/ops/release-pipeline/summary', '/api/v1/ops/release-pipeline/stages', '/api/v1/ops/release-pipeline/gates', '/api/v1/ops/release-pipeline/runs', '/api/v1/ops/rollback-drills', '/api/v1/ops/rollback-drills/summary', '/api/v1/procurement/requirements', '/api/v1/procurement/requirements/summary', '/api/v1/procurement/rfqs', '/api/v1/procurement/rfqs/summary', '/api/v1/procurement/comparisons', '/api/v1/procurement/comparisons/summary', '/api/v1/contracts', '/api/v1/contracts/summary', '/api/v1/trade/orders', '/api/v1/trade/orders/summary', '/api/v1/payments/intents', '/api/v1/payments/intents/summary', '/api/v1/settlements/plans', '/api/v1/settlements/plans/summary'];
+$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback', '/api/v1/ops/release-pipeline/status', '/api/v1/ops/release-pipeline/summary', '/api/v1/ops/release-pipeline/stages', '/api/v1/ops/release-pipeline/gates', '/api/v1/ops/release-pipeline/runs', '/api/v1/ops/rollback-drills', '/api/v1/ops/rollback-drills/summary', '/api/v1/procurement/requirements', '/api/v1/procurement/requirements/summary', '/api/v1/procurement/rfqs', '/api/v1/procurement/rfqs/summary', '/api/v1/procurement/comparisons', '/api/v1/procurement/comparisons/summary', '/api/v1/contracts', '/api/v1/contracts/summary', '/api/v1/trade/orders', '/api/v1/trade/orders/summary', '/api/v1/payments/intents', '/api/v1/payments/intents/summary', '/api/v1/settlements/plans', '/api/v1/settlements/plans/summary', '/api/v1/settlements/plans/reconciliation', '/api/v1/after-sales/cases', '/api/v1/after-sales/cases/summary', '/api/v1/credit/accounts', '/api/v1/credit/accounts/summary'];
 foreach ($apiRoutes as $path) {
     ob_start();
     Api::dispatch('GET', $path);

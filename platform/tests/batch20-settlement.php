@@ -191,8 +191,8 @@ st_check('API 汇总', $status === 200 && $payload['data']['summary']['total'] =
 st_check('API 未知计划 404', $status === 404 && $payload['error']['code'] === 'procurement_not_found');
 [$status, $payload] = $settlementApi->handle('DELETE', '/api/v1/settlements/plans');
 st_check('API 方法不允许 405', $status === 405);
-st_check('API 路由表 4 条', count(SettlementPlanApi::routes()) === 4);
-st_check('API 规则 6 条', count(SettlementPlanApi::rules()) === 6);
+st_check('API 路由表 10 条', count(SettlementPlanApi::routes()) === 10);
+st_check('API 规则 8 条（Batch21 扩展）', count(SettlementPlanApi::rules()) === 8);
 
 // Api 集成
 [$code, $raw] = st_api('GET', '/api/v1/settlements/plans', ['limit' => 2]);
@@ -204,7 +204,7 @@ st_check('Api 集成创建', $code === 201 && $json['data']['created'] === true)
 
 // ---------------------------------------------------------------- DDL / OpenAPI / 文档
 $openapi = json_decode((string) file_get_contents(PLATFORM_PATH . '/api/openapi.json'), true);
-st_check('OpenAPI 声明结算 4 路由', is_array($openapi) && count(array_filter(array_keys((array) $openapi['paths']), static fn (string $p): bool => str_starts_with($p, '/api/v1/settlements/plans'))) === 3);
+st_check('OpenAPI 声明结算 9 路径（Batch21 扩展）', is_array($openapi) && count(array_filter(array_keys((array) $openapi['paths']), static fn (string $p): bool => str_starts_with($p, '/api/v1/settlements/plans'))) === 9);
 $doc = PLATFORM_PATH . '/docs/SETTLEMENT-PLAN.md';
 st_check('契约文档含金额公式', is_file($doc) && str_contains((string) file_get_contents($doc), 'seller_net') && str_contains((string) file_get_contents($doc), 'pending_review'));
 $ddl = (string) file_get_contents(PLATFORM_PATH . '/database/078_settlement_plan.sql');

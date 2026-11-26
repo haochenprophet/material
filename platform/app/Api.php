@@ -320,7 +320,7 @@ final class Api
             // ---- M05 支付意图 / 结算分账 ----
             if (str_starts_with($path, '/api/v1/payments/intents') || str_starts_with($path, '/api/v1/settlements/plans')) {
                 $isPayment = str_starts_with($path, '/api/v1/payments/intents');
-                $empty = static function () use ($isPayment): array {
+                $empty = static function () use ($isPayment, $path): array {
                     if ($isPayment) {
                         $summary = [
                             'total' => 0,
@@ -332,6 +332,23 @@ final class Api
                             'open_amount' => 0.0,
                         ];
                         return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => $summary, 'kpis' => PaymentIntentService::kpis($summary), 'source' => 'demo', 'notice' => '支付表尚未就绪，返回空数据'];
+                    }
+                    if (str_ends_with($path, '/events')) {
+                        return ['plan_no' => '', 'items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'limit' => 20, 'source' => 'demo', 'notice' => '结算表尚未就绪，返回空事件'];
+                    }
+                    if (str_ends_with($path, '/reconciliation')) {
+                        return [
+                            'by_cycle' => ['T+1' => 0, 'T+7' => 0, 'T+30' => 0],
+                            'by_status' => array_fill_keys(SettlementPlanService::STATUSES, 0),
+                            'gross_total' => 0.0,
+                            'net_total' => 0.0,
+                            'released_total' => 0.0,
+                            'source' => 'demo',
+                            'notice' => '结算表尚未就绪，返回空对账',
+                        ];
+                    }
+                    if (preg_match('#/api/v1/settlements/plans/STL-[A-Z0-9-]{6,36}$#', $path) === 1) {
+                        return ['plan' => null, 'events' => [], 'event_count' => 0, 'next_cursor' => null, 'available_actions' => [], 'source' => 'demo', 'notice' => '结算表尚未就绪，返回空详情'];
                     }
                     $summary = [
                         'total' => 0,
@@ -369,6 +386,76 @@ final class Api
                         return;
                     }
                     self::fail('TRADE_ERROR', '支付/结算服务异常', 503);
+                }
+                return;
+            }
+            // ---- M05 售后工单 / 信用与账期 ----
+            if (str_starts_with($path, '/api/v1/after-sales/') || str_starts_with($path, '/api/v1/credit/')) {
+                $isAfterSales = str_starts_with($path, '/api/v1/after-sales/');
+                $empty = static function () use ($isAfterSales, $path): array {
+                    if ($isAfterSales) {
+                        if (str_ends_with($path, '/events')) {
+                            return ['case_no' => '', 'items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'limit' => 20, 'source' => 'demo', 'notice' => '售后表尚未就绪，返回空事件'];
+                        }
+                        if (preg_match('#/api/v1/after-sales/cases/AS-[A-Z0-9-]{6,36}$#', $path) === 1) {
+                            return ['case' => null, 'events' => [], 'event_count' => 0, 'next_cursor' => null, 'available_actions' => [], 'notify_preview' => ['dry_run' => true, 'sent' => false, 'notice' => 'dry-run'], 'source' => 'demo', 'notice' => '售后表尚未就绪，返回空详情'];
+                        }
+                        $summary = [
+                            'total' => 0,
+                            'by_status' => array_fill_keys(AfterSalesCaseService::STATUSES, 0),
+                            'by_type' => array_fill_keys(AfterSalesCaseService::TYPES, 0),
+                            'amount_total' => 0.0,
+                            'refunded_total' => 0.0,
+                            'open_total' => 0.0,
+                        ];
+                        return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => $summary, 'kpis' => AfterSalesCaseService::kpis($summary), 'source' => 'demo', 'notice' => '售后表尚未就绪，返回空数据'];
+                    }
+                    if (str_ends_with($path, '/aging')) {
+                        return ['buckets' => [['key' => '0-30', 'label' => '0-30 天', 'accounts' => 0, 'used' => 0.0]], 'total_accounts' => 0, 'used_total' => 0.0, 'source' => 'demo', 'notice' => '信用表尚未就绪，返回空账龄'];
+                    }
+                    if (str_ends_with($path, '/events')) {
+                        return ['account_no' => '', 'items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'limit' => 20, 'source' => 'demo', 'notice' => '信用表尚未就绪，返回空事件'];
+                    }
+                    if (preg_match('#/api/v1/credit/accounts/CR-[A-Z0-9-]{6,36}$#', $path) === 1) {
+                        return ['account' => null, 'events' => [], 'event_count' => 0, 'next_cursor' => null, 'available_actions' => [], 'source' => 'demo', 'notice' => '信用表尚未就绪，返回空详情'];
+                    }
+                    $summary = [
+                        'total' => 0,
+                        'by_status' => array_fill_keys(CreditAccountService::STATUSES, 0),
+                        'by_risk' => array_fill_keys(CreditAccountService::RISK_LEVELS, 0),
+                        'limit_total' => 0.0,
+                        'used_total' => 0.0,
+                        'available_total' => 0.0,
+                        'overdue_total' => 0.0,
+                    ];
+                    return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => $summary, 'kpis' => CreditAccountService::kpis($summary), 'source' => 'demo', 'notice' => '信用表尚未就绪，返回空数据'];
+                };
+                try {
+                    $pdo = Database::configured() ? Database::pdo() : null;
+                    if ($isAfterSales) {
+                        $api = new AfterSalesCaseApi(new AfterSalesCaseService($pdo instanceof PDO ? new PdoAfterSalesCaseRepository($pdo) : null));
+                    } else {
+                        $api = new CreditAccountApi(new CreditAccountService($pdo instanceof PDO ? new PdoCreditAccountRepository($pdo) : null));
+                    }
+                    $body = $method === 'POST' ? self::body() : [];
+                    [$status, $payload] = $api->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        self::ok($empty());
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'SERVICE_DESK_ERROR'),
+                            (string) ($payload['error']['message'] ?? '售后/信用服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok($empty());
+                        return;
+                    }
+                    self::fail('SERVICE_DESK_ERROR', '售后/信用服务异常', 503);
                 }
                 return;
             }

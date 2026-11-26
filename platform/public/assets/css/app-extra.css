@@ -716,3 +716,43 @@ body.emoji-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .bo-skeleton-row,.pay-skeleton-row{animation:none;background:#f1f5f9}
 }
+
+/* M05 售后 / 结算分账：列表、详情、时间线、390px 卡片化 */
+.as-panel,.st-panel,.as-detail,.st-detail,.as-create,.st-create,.st-reconcile{margin-top:14px}
+.as-tabs,.st-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.as-tab,.st-tab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line,#e5e7eb);border-radius:999px;color:var(--muted,#6e6e73);text-decoration:none;white-space:nowrap;font-size:13px}
+.as-tab.is-active,.st-tab.is-active{border-color:var(--accent,#0071e3);color:var(--accent,#0071e3);background:rgba(0,113,227,.06);font-weight:600}
+.as-tab-count,.st-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(0,0,0,.06);font-size:12px}
+.as-toolbar,.st-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.as-toolbar-actions,.st-toolbar-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.as-results,.st-results{position:relative}
+.as-skeleton,.st-skeleton{display:grid;gap:10px;padding:6px 0}
+.as-skeleton-row,.st-skeleton-row{height:44px;border-radius:10px;background:linear-gradient(90deg,#f1f5f9,#e2e8f0,#f1f5f9);background-size:200% 100%;animation:bo-shimmer 1.2s infinite}
+.as-table,.st-table{width:100%}
+.as-detail-grid,.st-detail-grid,.st-reconcile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 16px;margin:10px 0}
+.as-detail-grid div,.st-detail-grid div,.st-reconcile-grid div{min-width:0;padding:8px 10px;border:1px solid var(--line,#f1f5f9);border-radius:10px}
+.as-detail-grid dt,.st-detail-grid dt,.st-reconcile-grid dt{font-size:12px;color:var(--muted,#6e6e73)}
+.as-detail-grid dd,.st-detail-grid dd,.st-reconcile-grid dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.as-timeline,.st-timeline{list-style:none;margin:8px 0 0;padding:0}
+.as-timeline li,.st-timeline li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line,#f1f5f9);font-size:13px}
+.as-timeline li:last-child,.st-timeline li:last-child{border-bottom:0}
+.as-actions,.st-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.as-form,.st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin:8px 0}
+.as-form .field,.st-form .field{min-width:0}
+.as-form-actions,.st-form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (max-width:720px){
+  .as-table thead,.st-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .as-table tbody tr,.st-table tbody tr{display:block;border:1px solid var(--line,#e5e7eb);border-radius:12px;margin-bottom:10px;padding:10px}
+  .as-table tbody td,.st-table tbody td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}
+  .as-table tbody td::before,.st-table tbody td::before{content:attr(data-label);font-weight:600;color:var(--muted,#6e6e73)}
+}
+@media (max-width:480px){
+  .as-tab,.st-tab{min-height:44px}
+  .as-toolbar .btn,.st-toolbar .btn,.as-more .btn,.st-more .btn,.as-actions .btn,.st-actions .btn{min-height:44px}
+  .as-form,.st-form{grid-template-columns:minmax(0,1fr)}
+  .as-actions form,.st-actions form{flex:1 1 100%}
+  .as-detail-grid,.st-detail-grid,.st-reconcile-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .as-skeleton-row,.st-skeleton-row{animation:none;background:#f1f5f9}
+}

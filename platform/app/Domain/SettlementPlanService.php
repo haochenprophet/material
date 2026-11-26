@@ -339,6 +339,73 @@ final class SettlementPlanService
     }
 
     /**
+     * 对账视图：按周期与状态聚合，供财务复核与页面使用。
+     *
+     * @return array<string,mixed>
+     */
+    public function reconciliation(): array
+    {
+        if ($this->repository === null) {
+            $demo = $this->demoList([], null, 20);
+            return [
+                'by_cycle' => $demo['summary']['by_cycle'] ?? ['T+1' => 0, 'T+7' => 0, 'T+30' => 0],
+                'by_status' => $demo['summary']['by_status'] ?? [],
+                'gross_total' => (float) ($demo['summary']['gross_total'] ?? 0),
+                'net_total' => (float) ($demo['summary']['net_total'] ?? 0),
+                'released_total' => (float) ($demo['summary']['released_total'] ?? 0),
+                'source' => 'demo',
+                'generated_at' => date('c'),
+            ];
+        }
+        try {
+            $summary = $this->repository->summary();
+        } catch (Throwable) {
+            throw ProcurementException::unavailable('结算对账不可用');
+        }
+        return [
+            'by_cycle' => (array) ($summary['by_cycle'] ?? []),
+            'by_status' => self::statusBreakdown($summary),
+            'gross_total' => (float) ($summary['gross_total'] ?? 0),
+            'net_total' => (float) ($summary['net_total'] ?? 0),
+            'released_total' => (float) ($summary['released_total'] ?? 0),
+            'source' => 'repository',
+            'generated_at' => date('c'),
+        ];
+    }
+
+    /** @return array{ok:bool,data:?array<string,mixed>,error:?array<string,mixed>} */
+    public function safeReconciliation(): array
+    {
+        try {
+            return self::success($this->reconciliation());
+        } catch (ProcurementException $e) {
+            return self::failure($e);
+        } catch (Throwable) {
+            return self::failure(ProcurementException::unavailable('结算对账不可用'));
+        }
+    }
+
+    /**
+     * 放款通知 dry-run：只返回待发送内容，不发起网络请求。
+     *
+     * @return array{dry_run:bool,sent:bool,channel:string,plan_no:string,event:string,template:string,notice:string}
+     */
+    public function notify(string $planNo, string $event): array
+    {
+        $planNo = strtoupper(trim($planNo));
+        $event = strtolower(trim($event));
+        return [
+            'dry_run' => true,
+            'sent' => false,
+            'channel' => 'seller_portal',
+            'plan_no' => $planNo,
+            'event' => $event,
+            'template' => 'settlement_' . ($event === '' ? 'status' : $event),
+            'notice' => '放款通知为 dry-run：不向卖家或渠道发送任何真实请求',
+        ];
+    }
+
+    /**
      * 无数据库演示列表。
      *
      * @param array<string,mixed> $filters
@@ -391,7 +458,7 @@ final class SettlementPlanService
         $row['gross_display'] = '¥' . number_format((float) ($row['gross_amount'] ?? 0), 2);
         $row['commission_display'] = '¥' . number_format((float) ($row['commission_amount'] ?? 0), 2);
         $row['net_display'] = '¥' . number_format((float) ($row['seller_net'] ?? 0), 2);
-        $row['detail_url'] = '/buyer/settlements?plan_no=' . rawurlencode((string) ($row['plan_no'] ?? ''));
+        $row['detail_url'] = '/finance/settlements?plan_no=' . rawurlencode((string) ($row['plan_no'] ?? ''));
         $row['available_actions'] = [];
         foreach ($actions as $action => $meta) {
             $row['available_actions'][$action] = $meta;
