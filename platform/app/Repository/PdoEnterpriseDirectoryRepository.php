@@ -26,6 +26,12 @@ final class PdoEnterpriseDirectoryRepository
     /** 幂等 upsert：按 code 命中则更新，否则插入；返回企业 id。 */
     public function upsert(array $row, bool $invalidate = true): int
     {
+        return $this->upsertInternal($row, $invalidate);
+    }
+
+    /** @param bool|null $existed 批次调用时回传是否已存在，避免重复查询 */
+    private function upsertInternal(array $row, bool $invalidate, ?bool &$existed = null): int
+    {
         $code = trim((string) ($row['code'] ?? ''));
         $name = trim((string) ($row['name'] ?? ''));
         if ($code === '' || $name === '') {
@@ -52,6 +58,7 @@ final class PdoEnterpriseDirectoryRepository
         if (mb_strlen($logo) > 255) { $logo = mb_substr($logo, 0, 255); }
 
         $existing = $this->findByCode($code);
+        $existed = $existing !== null;
         if ($existing !== null) {
             $stmt = $this->pdo->prepare('UPDATE sc_enterprise SET name=?,enterprise_type=?,status=?,industry=?,region=?,scale=?,employee_count=?,credit_level=?,public_summary=?,logo_path=? WHERE id=?');
             $stmt->execute([$name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo, (int) $existing['id']]);
@@ -72,8 +79,8 @@ final class PdoEnterpriseDirectoryRepository
         $updated = 0;
         foreach ($rows as $row) {
             if (!is_array($row)) { throw new InvalidArgumentException('批量数据必须为对象数组'); }
-            $existed = $this->findByCode(trim((string) ($row['code'] ?? ''))) !== null;
-            $id = $this->upsert($row, false);
+            $existed = false;
+            $id = $this->upsertInternal($row, false, $existed);
             $ids[] = $id;
             if ($existed) { $updated++; } else { $inserted++; }
         }
