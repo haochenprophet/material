@@ -31,13 +31,21 @@ if ($dbProduct !== null && Database::configured()) {
         $productJsonLd['brand'] = ['@type' => 'Brand', 'name' => $brandName];
     }
     if ($price !== null && $price > 0) {
+        $condition = strtolower(trim((string) ($dbProduct['item_condition'] ?? $dbProduct['condition'] ?? '')));
+        $conditionMap = [
+            'new' => 'NewCondition',
+            'surplus' => 'UsedCondition',
+            'refurb' => 'RefurbishedCondition',
+            'used' => 'UsedCondition',
+            'scrap' => 'DamagedCondition',
+        ];
         $productJsonLd['offers'] = [
             '@type' => 'Offer',
             'url' => $ldUrl,
             'priceCurrency' => (string) ($dbProduct['currency'] ?? 'CNY'),
             'price' => number_format($price, 2, '.', ''),
             'availability' => ((float) ($dbProduct['quantity'] ?? 0) > 0) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-            'itemCondition' => 'https://schema.org/UsedCondition',
+            'itemCondition' => 'https://schema.org/' . ($conditionMap[$condition] ?? 'UsedCondition'),
             'seller' => ['@type' => 'Organization', 'name' => (string) ($dbProduct['store_name'] ?? $d['seller'] ?? '商家')],
         ];
     }

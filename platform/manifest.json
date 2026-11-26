@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T21:20:33+08:00",
+    "generated_at": "2026-11-26T21:22:13+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -3817,9 +3817,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 6338,
-            "sha256": "41fde45c556bec3c5f981382d6ffcb63fffc3036751323637ffaaf94b48fea19",
-            "mtime": "2026-11-26T21:20:32+08:00"
+            "size": 6497,
+            "sha256": "ba5ce2b862e7033b3bbafb4cba7ba8666b1b3a0c6e5fea9aee50209679052941",
+            "mtime": "2026-11-26T21:22:13+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4744,7 +4744,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T21:19:17+08:00"
+            "mtime": "2026-11-26T21:20:59+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7937,9 +7937,9 @@
             "mtime": "2026-11-26T12:11:01+08:00"
         },
         "tests/search-p0.php": {
-            "size": 5121,
-            "sha256": "06729cfbc35b2d5ac781b08db3ade7504b7a9bed411fa66ffb02ff2a8a3e8ad0",
-            "mtime": "2026-11-26T21:17:01+08:00"
+            "size": 5266,
+            "sha256": "0fa9ea2f054d07f5fc97ee657c61efb64971da505efe63358d1d5503c291a93e",
+            "mtime": "2026-11-26T21:22:06+08:00"
         },
         "tests/search-query-parser.php": {
             "size": 2813,
@@ -8377,9 +8377,9 @@
             "mtime": "2026-11-25T21:16:07+08:00"
         },
         "views/pages/detail.php": {
-            "size": 17952,
-            "sha256": "e672bc5ecf70e464332b388f885347d9d414264c3673fc68eac20270e74e5e26",
-            "mtime": "2026-11-26T20:40:10+08:00"
+            "size": 18347,
+            "sha256": "677e163f8ceacf3eadbe5775dbc62d469a481109edab89522381cd3109610d83",
+            "mtime": "2026-11-26T21:22:06+08:00"
         },
         "views/pages/developers.php": {
             "size": 3505,

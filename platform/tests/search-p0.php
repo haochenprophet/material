@@ -26,6 +26,7 @@ $_SERVER['HTTP_HOST'] = 'example.test';
 p0_check('canonical 绝对 URL', Cui::absoluteUrl('/search') === 'http://example.test/search');
 if ($oldHost === null) { unset($_SERVER['HTTP_HOST']); } else { $_SERVER['HTTP_HOST'] = $oldHost; }
 p0_check('商品 JSON-LD 使用绝对 URL', str_contains($detail, "Cui::absoluteUrl('/p/p'"));
+p0_check('商品成色映射', str_contains($detail, "'new' => 'NewCondition'") && str_contains($detail, "'refurb' => 'RefurbishedCondition'"));
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
 $sitemapBuilder = (string) file_get_contents(PLATFORM_PATH . '/app/Data/SitemapBuilder.php');
 p0_check('sitemap 不含 /search', !str_contains($sitemapBuilder, "'/search'"));
