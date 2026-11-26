@@ -3609,39 +3609,39 @@
 | SCALE-03518 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03519 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-03520 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A02 DDL | P2 | 数据 | DONE | 搜索与发现 · 店铺与商品 · DDL · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-03521 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03522 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03523 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03524 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03525 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03526 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03527 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03528 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P2 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03529 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P2 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03530 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P2 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 仓储 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03531 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03532 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03533 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03534 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03535 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03536 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03537 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03538 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P2 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03539 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P2 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03540 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P2 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · 服务 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03541 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03542 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03543 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P0 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03544 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03545 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03546 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03547 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P1 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03548 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P2 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03549 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P2 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03550 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P2 | 后端 | PENDING | 搜索与发现 · 店铺与商品 · API · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-03551 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A06 页面 | P0 | 前端 | PENDING | 搜索与发现 · 店铺与商品 · 页面 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03552 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A06 页面 | P0 | 前端 | PENDING | 搜索与发现 · 店铺与商品 · 页面 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-03553 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A06 页面 | P0 | 前端 | PENDING | 搜索与发现 · 店铺与商品 · 页面 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03521 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P0 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03522 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P0 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03523 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P0 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03524 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03525 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03526 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03527 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03528 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P2 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03529 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P2 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03530 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A03 仓储 | P2 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 仓储 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-03531 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03532 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03533 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03534 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03535 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03536 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03537 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03538 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P2 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03539 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P2 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03540 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A04 服务 | P2 | 后端 | DONE | 搜索与发现 · 店铺与商品 · 服务 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03541 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P0 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03542 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P0 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03543 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P0 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03544 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03545 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03546 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03547 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P1 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03548 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P2 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03549 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P2 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03550 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A05 API | P2 | 后端 | DONE | 搜索与发现 · 店铺与商品 · API · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-03551 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A06 页面 | P0 | 前端 | DONE | 搜索与发现 · 店铺与商品 · 页面 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03552 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A06 页面 | P0 | 前端 | DONE | 搜索与发现 · 店铺与商品 · 页面 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-03553 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A06 页面 | P0 | 前端 | DONE | 搜索与发现 · 店铺与商品 · 页面 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
 | SCALE-03554 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 店铺与商品 · 页面 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
 | SCALE-03555 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 店铺与商品 · 页面 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
 | SCALE-03556 | 15 | S2 | M04 搜索与发现 | F06 店铺与商品 | A06 页面 | P1 | 前端 | PENDING | 搜索与发现 · 店铺与商品 · 页面 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |

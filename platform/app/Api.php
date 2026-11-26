@@ -90,6 +90,32 @@ final class Api
                 }
                 return;
             }
+            if ($path === '/api/v1/directory/shops'
+                || $path === '/api/v1/directory/products'
+                || preg_match('#^/api/v1/directory/shops/[^/]+/products$#', $path) === 1
+                || preg_match('#^/api/v1/directory/products/\d+$#', $path) === 1) {
+                if (!Database::configured()) {
+                    if ($method === 'GET' && ($path === '/api/v1/directory/shops' || $path === '/api/v1/directory/products')) {
+                        self::ok(['items' => [], 'count' => 0, 'total' => 0, 'next_cursor' => null, 'has_more' => false, 'facets' => [], 'source' => 'demo']);
+                        return;
+                    }
+                    self::fail('CONFIG_ERROR', '数据库未配置', 503);
+                    return;
+                }
+                try {
+                    $requestBody = $method === 'POST' ? self::body() : [];
+                    $storeApi = new StoreProductDirectoryApi(new StoreProductDirectoryService(new PdoStoreProductDirectoryRepository(Database::pdo())));
+                    [$status, $payload] = $storeApi->handle($method, $path, $_GET, $requestBody);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } else {
+                        self::fail((string) ($payload['error']['code'] ?? 'INTERNAL'), (string) ($payload['error']['message'] ?? '服务异常'), $status);
+                    }
+                } catch (Throwable $e) {
+                    self::fail('STORE_DIRECTORY_ERROR', '店铺商品服务异常', 503);
+                }
+                return;
+            }
             if ($method === 'GET' && $path === '/api/v1/search') {
                 $q = trim((string) ($_GET['q'] ?? ''));
                 $type = (string) ($_GET['type'] ?? 'all');

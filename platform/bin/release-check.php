@@ -123,6 +123,7 @@ $checks = [
     'batch14_ops' => PLATFORM_PATH . '/tests/batch14-ops.php',
     'batch16_search_suggest' => PLATFORM_PATH . '/tests/batch16-search-suggest.php',
     'batch16_enterprise_directory' => PLATFORM_PATH . '/tests/batch16-enterprise-directory.php',
+    'batch16_store_products' => PLATFORM_PATH . '/tests/batch16-store-products.php',
     'finance_summary' => PLATFORM_PATH . '/tests/finance-summary.php',
     'outbox' => PLATFORM_PATH . '/tests/outbox.php',
     'idempotent_consumer' => PLATFORM_PATH . '/tests/idempotent-consumer.php',

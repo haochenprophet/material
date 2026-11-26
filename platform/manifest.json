@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T17:30:06+08:00",
+    "generated_at": "2026-11-26T17:33:37+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -37,14 +37,14 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "api/openapi.json": {
-            "size": 8996,
-            "sha256": "ae5117a2a3f3bf71f415fcb614c1d7baf76653f1572bc398084e5d2582fa0ab3",
-            "mtime": "2026-11-26T17:28:29+08:00"
+            "size": 12915,
+            "sha256": "89caf2b988daf2cf9033eb2f0398b5189d62e1c8690042bf7b101e39e6e7fdba",
+            "mtime": "2026-11-26T17:32:26+08:00"
         },
         "app/Api.php": {
-            "size": 18380,
-            "sha256": "5c479a11fd81985f348e0436550ca701046ee66a263d91487b777a28200a2e47",
-            "mtime": "2026-11-26T17:28:13+08:00"
+            "size": 20039,
+            "sha256": "b2fed030da49ee5656b123143510361709a4a29bd8a9a7093527b93534f377cf",
+            "mtime": "2026-11-26T17:32:17+08:00"
         },
         "app/Data/AccessControl.php": {
             "size": 2373,
@@ -636,6 +636,16 @@
             "sha256": "91a8b8d7401656a76d04826a8b1281d188832b9b758523e2a4151072b5810f7c",
             "mtime": "2026-11-26T15:51:53+08:00"
         },
+        "app/Data/StoreProductDirectoryApi.php": {
+            "size": 4138,
+            "sha256": "1098919bed48927608139022ca3a76259588fe25e30d851bb4d18c879aa146f5",
+            "mtime": "2026-11-26T17:32:02+08:00"
+        },
+        "app/Data/StoreProductDirectoryPageData.php": {
+            "size": 4630,
+            "sha256": "e139006d3decd7eb0be5fa80612d856a55fce72f0652a209fd981362ae65ac4d",
+            "mtime": "2026-11-26T17:32:12+08:00"
+        },
         "app/Data/SubscriptionEngine.php": {
             "size": 3049,
             "sha256": "01386dd74ba437f18946167a014d28d19ea2dbb0bc2497dd90a80e540e36760e",
@@ -1091,6 +1101,11 @@
             "sha256": "45e2af4907d1a81258c55ef5f39291a7314b6d9fb525766909c53bad976a59cd",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
+        "app/Domain/StoreProductDirectoryService.php": {
+            "size": 10099,
+            "sha256": "dcb8a36590d648f39c1f763e6219831a81ff2527cebffaea3039ef41ac798bc2",
+            "mtime": "2026-11-26T17:32:01+08:00"
+        },
         "app/Domain/SupplierService.php": {
             "size": 1009,
             "sha256": "17f58c6a2cd4d0671b55744b80632dff02d3320f744da3682ca3d72fb5db6dec",
@@ -1395,6 +1410,11 @@
             "size": 3305,
             "sha256": "ab4c5f6e218d7e142ca60062fcda75bc79cf016993b65b266ff5bf8c8b2f9cb8",
             "mtime": "2026-11-26T17:02:52+08:00"
+        },
+        "app/Repository/PdoStoreProductDirectoryRepository.php": {
+            "size": 13054,
+            "sha256": "00c5e646fd6d836cde6171e35c1537be302e4cd810856e4a60cbb92b75d4206c",
+            "mtime": "2026-11-26T17:30:28+08:00"
         },
         "app/Repository/PdoStoreRepository.php": {
             "size": 3739,
@@ -1972,9 +1992,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 15788,
-            "sha256": "5459566b049ffdbbb22167375cc29bbbc4de62d3d63012c3f81e64e2d90856cd",
-            "mtime": "2026-11-26T17:29:38+08:00"
+            "size": 15873,
+            "sha256": "7697a710fa6ada9f0a6c0c0c680d66f9bdef30ca7c6fc13d91924b031d010c04",
+            "mtime": "2026-11-26T17:33:17+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -2112,9 +2132,9 @@
             "mtime": "2026-11-25T15:08:48+08:00"
         },
         "bin/verify.php": {
-            "size": 35737,
-            "sha256": "a9050b8b6d5a70206846a4e5de15ab267711063bdc659114d1780d8ea91bc135",
-            "mtime": "2026-11-26T17:29:38+08:00"
+            "size": 36229,
+            "sha256": "a5a5d4403f089b2b82584b1c3a787f2e63b16b0c2f67370abe2bfdff23f25e1b",
+            "mtime": "2026-11-26T17:33:17+08:00"
         },
         "bin/wave-execute.php": {
             "size": 3470,
@@ -2475,6 +2495,11 @@
             "size": 1310,
             "sha256": "e8687b0d3ecf3a6121cef2bea800384ca3f28172df9a13199bc6f583136a05f9",
             "mtime": "2026-11-26T15:51:53+08:00"
+        },
+        "database/067_store_product_directory.sql": {
+            "size": 1188,
+            "sha256": "7237de862c7ec354f74c112e281d55721336d51ed80d25d5eba0784a0964edaf",
+            "mtime": "2026-11-26T17:30:17+08:00"
         },
         "database/README.md": {
             "size": 371,
@@ -4212,9 +4237,9 @@
             "mtime": "2026-11-26T16:02:04+08:00"
         },
         "docs/SCALE-CAPACITY-REPORT.md": {
-            "size": 1080,
-            "sha256": "672c02c2a0fd31db65b41fa0016cd76936cd10b2a43084a839c832d448b966db",
-            "mtime": "2026-11-26T17:30:05+08:00"
+            "size": 1079,
+            "sha256": "782f7a03b5f264f4efe3d7380a3764bbe940d4fefba532e906b9df3899817d89",
+            "mtime": "2026-11-26T17:33:37+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -5237,9 +5262,9 @@
             "mtime": "2026-11-26T16:02:04+08:00"
         },
         "docs/SCALE-TASK-QUEUE-10000.md": {
-            "size": 2832999,
-            "sha256": "d06b98052dfb51a17e29e2fcca3e6836eca5f4581a3e09814e6bd76aec2ce22f",
-            "mtime": "2026-11-26T17:29:52+08:00"
+            "size": 2832900,
+            "sha256": "be39d2f518c8deafcf944e747fb14c879cfb1303c8251530a8fd5f059a14b0ac",
+            "mtime": "2026-11-26T17:33:29+08:00"
         },
         "docs/SCALE-WAVE-QUEUE.md": {
             "size": 2304,
@@ -5340,6 +5365,11 @@
             "size": 3015,
             "sha256": "e6f37c36eb1dff0572a7dd7e14f1ee947ae0245f318015c8d8b8117127e83b37",
             "mtime": "2026-11-25T20:21:36+08:00"
+        },
+        "docs/STORE-PRODUCT-DIRECTORY.md": {
+            "size": 4028,
+            "sha256": "02679c3e028c994a406fa859ba8d2fa00f8bf3468aca3f3532b4dee84fc87e0e",
+            "mtime": "2026-11-26T17:32:26+08:00"
         },
         "docs/SUBSCRIPTION-MEMBERSHIP.md": {
             "size": 664,
@@ -5802,9 +5832,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 26589,
-            "sha256": "8a22f9920d49bd7e3b53ed8d38ff2312ec469b2b373ac90a780948c1610416d5",
-            "mtime": "2026-11-26T17:28:05+08:00"
+            "size": 27619,
+            "sha256": "179f8827a2a7bb8a44a3fe5f53e1cbcb7067bb8f3e77f72ad1a56be0a0fc605d",
+            "mtime": "2026-11-26T17:32:17+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64471,
@@ -6065,6 +6095,11 @@
             "size": 12325,
             "sha256": "9326988d611e5fa698cde70eef7a162b2f7c4c1700db055a098cedac74abedd6",
             "mtime": "2026-11-26T17:27:30+08:00"
+        },
+        "tests/batch16-store-products.php": {
+            "size": 17979,
+            "sha256": "045849345a301fc2b305d46c745a0bcf3da1aedf824c6a2000cb9a1bcfb0fe87",
+            "mtime": "2026-11-26T17:33:08+08:00"
         },
         "tests/batch6-shard.php": {
             "size": 2388,
@@ -7787,9 +7822,9 @@
             "mtime": "2026-11-26T11:15:16+08:00"
         },
         "views/pages/shops.php": {
-            "size": 1936,
-            "sha256": "5a9e1e8ff4ab5b1ed9a7f7b91785387fdb8af2f7053209e3da8d41af800c6d50",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 6605,
+            "sha256": "6e4f47e8ed79256b86aa83979cd4cb5a38aa2875ce436757fcc81716837c05f6",
+            "mtime": "2026-11-26T17:32:12+08:00"
         },
         "views/pages/suppliers.php": {
             "size": 5435,

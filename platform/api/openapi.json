@@ -29,6 +29,70 @@
         "responses": {"200": {"description": "query + items + facets + next_cursor"}, "401": {"description": "缺少或无效 Bearer Token"}}
       }
     },
+    "/api/v1/directory/shops": {
+      "get": {
+        "operationId": "listDirectoryShops",
+        "description": "店铺发现列表：按 store_id 分组游标分页，返回在售商品数/有货数/起价",
+        "parameters": [
+          {"name": "status", "in": "query", "schema": {"type": "string", "enum": ["listed", "delisted", "draft", "all"], "default": "listed"}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 24}}
+        ],
+        "responses": {"200": {"description": "店铺列表 + next_cursor"}, "401": {"description": "缺少或无效 Bearer Token"}, "429": {"description": "超过 token 限流窗口"}}
+      }
+    },
+    "/api/v1/directory/shops/{slug}/products": {
+      "get": {
+        "operationId": "listDirectoryShopProducts",
+        "parameters": [
+          {"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 24}}
+        ],
+        "responses": {"200": {"description": "店铺商品列表"}, "422": {"description": "invalid_request 参数非法"}}
+      }
+    },
+    "/api/v1/directory/products": {
+      "get": {
+        "operationId": "listDirectoryProducts",
+        "description": "商品发现列表：关键词/类目/品牌/店铺筛选 + 游标分页 + 分面",
+        "parameters": [
+          {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 60}},
+          {"name": "category", "in": "query", "schema": {"type": "string"}},
+          {"name": "brand", "in": "query", "schema": {"type": "string"}},
+          {"name": "store_slug", "in": "query", "schema": {"type": "string"}},
+          {"name": "status", "in": "query", "schema": {"type": "string", "enum": ["listed", "delisted", "draft", "all"], "default": "listed"}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 24}}
+        ],
+        "responses": {"200": {"description": "商品列表 + facets + next_cursor"}, "422": {"description": "invalid_request 参数非法"}}
+      },
+      "post": {
+        "operationId": "upsertDirectoryProduct",
+        "description": "商品幂等 upsert：(store_id, part_no) 唯一；新建 201，重复 200 同一 id",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["store_id", "store_slug", "store_name", "part_no", "title"],
+          "properties": {
+            "store_id": {"type": "integer", "minimum": 1},
+            "store_slug": {"type": "string"}, "store_name": {"type": "string"},
+            "part_no": {"type": "string"}, "title": {"type": "string"},
+            "category": {"type": "string"}, "brand": {"type": "string"},
+            "price": {"type": "number", "minimum": 0}, "quantity": {"type": "integer", "minimum": 0},
+            "grade": {"type": "string", "enum": ["AAA", "AA", "A", "B", "C", "NA"]},
+            "status": {"type": "string", "enum": ["listed", "delisted", "draft"]}
+          }
+        }}}},
+        "responses": {"201": {"description": "created 新建"}, "200": {"description": "created=false 幂等"}, "422": {"description": "invalid_request 参数非法"}}
+      }
+    },
+    "/api/v1/directory/products/{id}": {
+      "get": {
+        "operationId": "getDirectoryProduct",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer", "minimum": 1}}],
+        "responses": {"200": {"description": "商品详情"}, "404": {"description": "not_found 商品不存在"}}
+      }
+    },
     "/api/v1/directory/enterprises": {
       "get": {
         "operationId": "listDirectoryEnterprises",
