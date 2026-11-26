@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T17:05:07+08:00",
+    "generated_at": "2026-11-26T17:07:00+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -590,6 +590,11 @@
             "size": 2400,
             "sha256": "6beb7298ffcbebe6d2f1a47692341f8eddc3e957da42e410a7136dec42fe2698",
             "mtime": "2026-11-26T15:51:53+08:00"
+        },
+        "app/Data/ShardApiService.php": {
+            "size": 2786,
+            "sha256": "dd229967acd2a6046fc91f5461e5ed6361bc919b05bc166891ef7c8353c3cd5e",
+            "mtime": "2026-11-26T17:03:25+08:00"
         },
         "app/Data/ShardRouter.php": {
             "size": 1306,
@@ -4178,8 +4183,8 @@
         },
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1080,
-            "sha256": "96c222b149ff360e1ddef7b78a5c3a34f523252bc93a0894e3d71f81a43422ec",
-            "mtime": "2026-11-26T17:04:05+08:00"
+            "sha256": "f46a662b04b1ce2ba71913670f06a570d07ac70f71e2c94583cf64f3b703139b",
+            "mtime": "2026-11-26T17:06:59+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -5202,9 +5207,9 @@
             "mtime": "2026-11-26T16:02:04+08:00"
         },
         "docs/SCALE-TASK-QUEUE-10000.md": {
-            "size": 2833227,
-            "sha256": "91f4d1bb8e7a8195b3e4328f71e4ebf5131c32380cc95af65349a7e2ccbda76c",
-            "mtime": "2026-11-26T17:02:52+08:00"
+            "size": 2833197,
+            "sha256": "5e108eee50ccc86534646320c7e60619357c863d822ed13a4b42e3f82675c3f3",
+            "mtime": "2026-11-26T17:05:07+08:00"
         },
         "docs/SCALE-WAVE-QUEUE.md": {
             "size": 2304,
@@ -6010,6 +6015,11 @@
             "size": 2097,
             "sha256": "9ddc4d6d5070f349d7393f7defdf6dc9de675f4f1cd30b8854eca03fb54d929f",
             "mtime": "2026-11-26T17:02:52+08:00"
+        },
+        "tests/batch15-ops.php": {
+            "size": 2389,
+            "sha256": "b0752c68930ef44e9ca279a9de4c906198ef594f0c94ed0799e957a0f5328779",
+            "mtime": "2026-11-26T17:03:25+08:00"
         },
         "tests/batch6-shard.php": {
             "size": 2388,
