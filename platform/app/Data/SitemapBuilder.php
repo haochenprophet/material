@@ -87,17 +87,19 @@ final class SitemapBuilder
 
     public static function enterpriseSitemap(?PDO $pdo): string
     {
-        $items = [];
-        if ($pdo !== null) {
-            try { $items = (new PdoEnterpriseRepository($pdo))->publicDirectory('', '', '', '', null, 100)['items']; }
-            catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
-        }
         $urls = [];
         $lastmod = [];
-        foreach ($items as $e) {
-            $url = '/enterprises/' . (int) ($e['id'] ?? 0);
-            $urls[] = $url;
-            if (!empty($e['updated_at'])) { $lastmod[$url] = (string) $e['updated_at']; }
+        if ($pdo !== null) {
+            try {
+                $stmt = $pdo->query("SELECT id, updated_at FROM sc_enterprise WHERE status='active' ORDER BY id DESC LIMIT 50000");
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $e) {
+                    $url = '/enterprises/' . (int) ($e['id'] ?? 0);
+                    $urls[] = $url;
+                    if (!empty($e['updated_at'])) { $lastmod[$url] = (string) $e['updated_at']; }
+                }
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+            }
         }
         return self::xml($urls, $lastmod);
     }
