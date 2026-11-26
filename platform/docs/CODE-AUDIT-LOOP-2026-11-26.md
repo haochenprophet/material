@@ -75,7 +75,7 @@ catch (Throwable $e) {
 | F-006 | P1 | 页面空 catch 吞掉 DB 错误 | 13 个 views | **DONE**：AppLog 记录结构化警告，视图/路由 15 处替换；app-log 4 PASS |
 | F-007 | P1 | 搜索无 NDGG/零结果基线 | `SearchEvaluator` + `bin/search-eval.php` | **DONE**：19 条代理查询，NDCG@10=0.8934、MRR=0.8947、零结果率=10.53% |
 | F-008 | P1 | Router 207KB 单体 | `SitemapBuilder` 抽取 | **PARTIAL**：sitemap 逻辑已抽取，sitemap-builder 9 PASS |
-| F-009 | P1 | 30 处 @ I/O 抑制 | `SafeIo` + `VersionedCache` | **PARTIAL**：缓存写入/读取/失效改显式 I/O；safe-io 6 PASS |
+| F-009 | P1 | 30 处 @ I/O 抑制 | `SafeIo` + `VersionedCache` | **PARTIAL**：VersionedCache + FileSearchCache 已改 SafeIo；batch17 60 PASS / safe-io 6 PASS |
 | F-010 | P2 | RfqEngine/InvoiceTaxEngine 大文件 | `app/Data` | **DEFERRED**：拆分风险高，先做职责边界分析，不强行拆 |
 | F-013 | P1 | sitemap 收录 noindex 页面 | `SitemapBuilder` | **DONE**：移除私有 `/tasks`；sitemap-builder 10 PASS |`n| F-014 | P1 | 库存/质检筛选被非 listing 源绕过 | `PdoSearchRepository` | **DONE**：stock/grade 只保留 listing；search-repository 21 PASS |
 | F-011 | P2 | SQL 动态表/列审计缺测试 | `PdoMessagingRepository` | **DONE**：动态列改为 match 选择固定 SQL；messaging 20 PASS |

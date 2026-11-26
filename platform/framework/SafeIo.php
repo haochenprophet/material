@@ -34,4 +34,11 @@ final class SafeIo
         if (!$ok) { AppLog::warning($path, new RuntimeException('unlink failed')); }
         return $ok;
     }
+
+    public static function size(string $path): int
+    {
+        if (!is_file($path)) { return 0; }
+        $size = filesize($path);
+        return $size === false ? 0 : $size;
+    }
 }

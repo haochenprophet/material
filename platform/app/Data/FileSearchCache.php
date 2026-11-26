@@ -111,7 +111,7 @@ final class FileSearchCache
             throw new RuntimeException('缓存写入失败');
         }
         if (!rename($tmp, $target)) {
-            @unlink($tmp);
+            SafeIo::unlink($tmp);
             throw new RuntimeException('缓存落盘失败');
         }
         return ['key' => $key, 'ttl' => $ttl, 'stored_at' => $now, 'expires_at' => $now + $ttl, 'bytes' => strlen($encoded)];
@@ -132,7 +132,7 @@ final class FileSearchCache
         $now = time();
         $storedAt = (int) $entry['stored_at'];
         $expiresAt = (int) $entry['expires_at'];
-        $bytes = (int) @filesize($this->pathFor($key));
+        $bytes = SafeIo::size($this->pathFor($key));
         $scope = is_array($entry['scope'] ?? null) ? $entry['scope'] : [];
         if ($this->isInvalidated($key, $storedAt, $scope)) {
             return ['key' => $key, 'hit' => false, 'reason' => 'invalidated', 'ttl' => max(0, $expiresAt - $storedAt), 'age' => max(0, $now - $storedAt), 'expires_in' => 0, 'bytes' => $bytes];
@@ -201,7 +201,7 @@ final class FileSearchCache
                 'ttl' => max(0, $expiresAt - $storedAt),
                 'age' => max(0, $now - $storedAt),
                 'expires_in' => max(0, $expiresAt - $now),
-                'bytes' => (int) @filesize($this->pathFor($key)),
+                'bytes' => SafeIo::size($this->pathFor($key)),
                 'expired' => $expiresAt <= $now,
                 'invalidated' => $invalidated,
             ];
@@ -226,7 +226,7 @@ final class FileSearchCache
         $newest = 0;
         foreach ($this->rawEntries() as $entry) {
             $entries++;
-            $bytes += (int) @filesize($this->pathFor((string) $entry['key']));
+            $bytes += SafeIo::size($this->pathFor((string) $entry['key']));
             $expiresAt = (int) $entry['expires_at'];
             if ($expiresAt <= $now) {
                 $expired++;
@@ -254,7 +254,8 @@ final class FileSearchCache
         if (!is_file($file)) {
             return [];
         }
-        $data = json_decode((string) @file_get_contents($file), true);
+        $raw = SafeIo::read($file);
+        $data = $raw !== null ? json_decode($raw, true) : null;
         if (!is_array($data)) {
             return [];
         }
@@ -280,8 +281,8 @@ final class FileSearchCache
         if (!is_file($path)) {
             return null;
         }
-        $raw = @file_get_contents($path);
-        if ($raw === false || $raw === '') {
+        $raw = SafeIo::read($path);
+        if ($raw === null || $raw === '') {
             return null;
         }
         $data = json_decode($raw, true);
@@ -304,8 +305,8 @@ final class FileSearchCache
             if ($base === '_invalidations.json' || str_ends_with($base, '.tmp')) {
                 continue;
             }
-            $raw = @file_get_contents($file);
-            if ($raw === false) {
+            $raw = SafeIo::read($file);
+            if ($raw === null) {
                 continue;
             }
             $data = json_decode($raw, true);
@@ -349,7 +350,7 @@ final class FileSearchCache
         if (is_dir($this->dir)) {
             return;
         }
-        if (!@mkdir($this->dir, 0775, true) && !is_dir($this->dir)) {
+        if (!SafeIo::mkdir($this->dir) && !is_dir($this->dir)) {
             throw new RuntimeException('缓存目录创建失败：' . $this->dir);
         }
     }
