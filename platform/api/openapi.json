@@ -173,6 +173,156 @@
         }
       }
     },
+    "/api/v1/search/analytics/events": {
+      "get": {
+        "operationId": "listSearchEvents",
+        "description": "搜索埋点事件列表：event/surface 过滤 + 查询词模糊匹配 + 时间窗口 + keyset 游标分页（id DESC）",
+        "parameters": [
+          {"name": "event", "in": "query", "schema": {"type": "string", "enum": ["search_query", "result_click", "zero_result"]}},
+          {"name": "surface", "in": "query", "schema": {"type": "string", "maxLength": 40}},
+          {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 120}},
+          {"name": "window", "in": "query", "schema": {"type": "string", "enum": ["1h", "24h", "7d", "30d", "all"], "default": "24h"}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}
+        ],
+        "responses": {
+          "200": {"description": "items + count + next_cursor + has_more + query"},
+          "401": {"description": "缺少或无效 Bearer Token"},
+          "422": {"description": "invalid_request 参数非法（事件/场景/游标/时间）"},
+          "429": {"description": "超过 token 限流窗口"},
+          "503": {"description": "analytics_unavailable 埋点存储不可用"}
+        }
+      },
+      "post": {
+        "operationId": "recordSearchEvent",
+        "description": "受理搜索事件：查询词落库前清洗 PII；event_id 为幂等键（重复写入返回 200 同一事件）",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["event"],
+          "properties": {
+            "event_id": {"type": "string", "maxLength": 64, "description": "幂等键，8–64 位字母/数字/_:.-"},
+            "event": {"type": "string", "enum": ["search_query", "result_click", "zero_result"]},
+            "query": {"type": "string", "maxLength": 200},
+            "surface": {"type": "string", "maxLength": 40},
+            "result_id": {"type": "integer", "minimum": 0},
+            "position": {"type": "integer", "minimum": 0, "maximum": 1000},
+            "user_hash": {"type": "string", "maxLength": 64},
+            "occurred_at": {"type": "string", "description": "Y-m-d H:i:s，缺省为服务端当前时间"},
+            "sample_rate": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }}}},
+        "responses": {
+          "201": {"description": "created 新建事件"},
+          "200": {"description": "duplicate 幂等重复写入 / sampled_out 采样丢弃"},
+          "401": {"description": "缺少或无效 Bearer Token"},
+          "422": {"description": "event_rejected 事件字段非法"},
+          "429": {"description": "超过 token 限流窗口"}
+        }
+      }
+    },
+    "/api/v1/search/analytics/summary": {
+      "get": {
+        "operationId": "searchAnalyticsSummary",
+        "description": "搜索埋点汇总：事件分类计数、独立查询词、零结果率、点击率 + 热词/零结果榜",
+        "parameters": [
+          {"name": "window", "in": "query", "schema": {"type": "string", "enum": ["1h", "24h", "7d", "30d", "all"], "default": "24h"}},
+          {"name": "surface", "in": "query", "schema": {"type": "string"}},
+          {"name": "event", "in": "query", "schema": {"type": "string"}}
+        ],
+        "responses": {"200": {"description": "summary + top_queries + zero_results + query"}, "401": {"description": "缺少或无效 Bearer Token"}, "429": {"description": "超过 token 限流窗口"}}
+      }
+    },
+    "/api/v1/search/analytics/queries": {
+      "get": {
+        "operationId": "searchAnalyticsTopQueries",
+        "parameters": [{"name": "window", "in": "query", "schema": {"type": "string", "default": "24h"}}],
+        "responses": {"200": {"description": "高频查询词榜"}}
+      }
+    },
+    "/api/v1/search/analytics/zero-results": {
+      "get": {
+        "operationId": "searchAnalyticsZeroResults",
+        "parameters": [{"name": "window", "in": "query", "schema": {"type": "string", "default": "24h"}}],
+        "responses": {"200": {"description": "零结果查询词榜"}}
+      }
+    },
+    "/api/v1/search/degradation/status": {
+      "get": {
+        "operationId": "searchDegradationStatus",
+        "description": "当前降级模式（normal/cache_only/db_fallback/filters_only）+ 依赖健康 + 快照统计",
+        "responses": {"200": {"description": "mode + health + snapshots + notice"}, "401": {"description": "缺少或无效 Bearer Token"}}
+      }
+    },
+    "/api/v1/search/degradation/history": {
+      "get": {
+        "operationId": "searchDegradationHistory",
+        "parameters": [
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}
+        ],
+        "responses": {"200": {"description": "健康探针历史（游标分页）"}, "422": {"description": "invalid_request 游标非法"}}
+      }
+    },
+    "/api/v1/search/degradation/snapshots": {
+      "get": {
+        "operationId": "listSearchFallbackSnapshots",
+        "parameters": [
+          {"name": "mode", "in": "query", "schema": {"type": "string", "enum": ["normal", "cache_only", "db_fallback", "filters_only"]}},
+          {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 120}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}
+        ],
+        "responses": {"200": {"description": "items + summary + next_cursor"}, "422": {"description": "invalid_request 参数非法"}}
+      },
+      "post": {
+        "operationId": "upsertSearchFallbackSnapshot",
+        "description": "最近可用结果快照幂等 upsert：cache_key 为业务唯一键；新建 201，重复 200 同一 id",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["items"],
+          "properties": {
+            "cache_key": {"type": "string", "description": "SearchCachePolicy::key() 输出；缺省按 query 计算"},
+            "query": {"type": "object", "properties": {"q": {"type": "string"}, "surface": {"type": "string"}, "role": {"type": "string"}}},
+            "mode": {"type": "string", "enum": ["normal", "cache_only", "db_fallback", "filters_only"]},
+            "items": {"type": "array", "items": {"type": "object"}},
+            "ttl": {"type": "integer", "minimum": 1, "maximum": 3600}
+          }
+        }}}},
+        "responses": {"201": {"description": "created 新建"}, "200": {"description": "created=false 幂等更新"}, "422": {"description": "invalid_request 参数非法（cache_key/TTL/payload）"}}
+      }
+    },
+    "/api/v1/search/degradation/probe": {
+      "post": {
+        "operationId": "recordSearchHealthProbe",
+        "description": "记录健康探针（snapshot_id 幂等），返回最新降级模式",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["search_ok", "cache_ok", "db_ok"],
+          "properties": {
+            "snapshot_id": {"type": "string"},
+            "search_ok": {"type": "boolean"}, "cache_ok": {"type": "boolean"}, "db_ok": {"type": "boolean"},
+            "index_lag_seconds": {"type": "integer", "minimum": 0, "maximum": 86400},
+            "notice": {"type": "string", "maxLength": 255}
+          }
+        }}}},
+        "responses": {"201": {"description": "created 探针已记录"}, "200": {"description": "幂等重复探针"}, "422": {"description": "invalid_request 参数非法"}}
+      }
+    },
+    "/api/v1/search/fallback": {
+      "get": {
+        "operationId": "searchWithDegradation",
+        "description": "按降级链执行搜索：normal → cache_only（结果快照）→ db_fallback（数据库直查）→ filters_only；降级结果仍 200 并带 degraded/mode/notice",
+        "parameters": [
+          {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 200}},
+          {"name": "surface", "in": "query", "schema": {"type": "string", "maxLength": 40}}
+        ],
+        "responses": {
+          "200": {"description": "mode + degraded + source + items + notice + attempts"},
+          "401": {"description": "缺少或无效 Bearer Token"},
+          "422": {"description": "invalid_request 查询非法"}
+        }
+      }
+    },
     "/api/v1/categories": {
       "get": {"operationId": "listCategories", "responses": {"200": {"description": "category list"}}}
     },

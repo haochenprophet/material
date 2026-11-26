@@ -39,6 +39,84 @@ final class Api
                 ]);
                 return;
             }
+            if (str_starts_with($path, '/api/v1/search/analytics/')) {
+                if (!Database::configured()) {
+                    if ($method === 'GET') {
+                        self::ok([
+                            'items' => [],
+                            'count' => 0,
+                            'next_cursor' => null,
+                            'has_more' => false,
+                            'summary' => ['total' => 0, 'by_event' => ['search_query' => 0, 'result_click' => 0, 'zero_result' => 0], 'unique_queries' => 0, 'zero_result_rate' => 0.0, 'click_through_rate' => 0.0],
+                            'top_queries' => [],
+                            'zero_results' => [],
+                            'source' => 'demo',
+                            'notice' => '数据库未配置，搜索埋点返回空数据',
+                        ]);
+                        return;
+                    }
+                    self::fail('CONFIG_ERROR', '数据库未配置', 503);
+                    return;
+                }
+                try {
+                    $body = $method === 'POST' ? self::body() : [];
+                    $analyticsApi = new SearchAnalyticsApi(new SearchAnalyticsService(new PdoSearchEventRepository(Database::pdo())));
+                    [$status, $payload] = $analyticsApi->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'ANALYTICS_ERROR'),
+                            (string) ($payload['error']['message'] ?? '搜索埋点服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    self::fail('ANALYTICS_ERROR', '搜索埋点服务异常', 503);
+                }
+                return;
+            }
+            if (str_starts_with($path, '/api/v1/search/degradation/') || $path === '/api/v1/search/fallback') {
+                try {
+                    $fallbackService = Database::configured()
+                        ? new SearchFallbackService(new PdoSearchFallbackRepository(Database::pdo()))
+                        : new SearchFallbackService();
+                    $primary = static function (): array {
+                        $client = new OpenSearchClient();
+                        $result = $client->search('materials_v1', [
+                            'q' => (string) ($_GET['q'] ?? ''),
+                            'size' => 24,
+                        ]);
+                        if (($result['ok'] ?? false) !== true) {
+                            throw new RuntimeException('主搜索不可用');
+                        }
+                        return ['items' => (array) ($result['ids'] ?? []), 'total' => (int) ($result['total'] ?? 0)];
+                    };
+                    $dbFallback = null;
+                    if (Database::configured()) {
+                        $dbFallback = static function (): array {
+                            $repository = new PdoSearchRepository(Database::pdo());
+                            $result = $repository->search((string) ($_GET['q'] ?? ''), ['limit' => 20]);
+                            return ['items' => (array) ($result['items'] ?? []), 'total' => (int) ($result['total'] ?? 0)];
+                        };
+                    }
+                    $fallbackApi = new SearchFallbackApi($fallbackService, $primary, $dbFallback);
+                    $body = $method === 'POST' ? self::body() : [];
+                    [$status, $payload] = $fallbackApi->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'DEGRADATION_ERROR'),
+                            (string) ($payload['error']['message'] ?? '降级服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    self::fail('DEGRADATION_ERROR', '降级服务异常', 503);
+                }
+                return;
+            }
             if ($method === 'GET' && $path === '/api/v1/search/suggest') {
                 $rawPrefix = trim((string) ($_GET['q'] ?? ''));
                 if (mb_strlen($rawPrefix) > SearchSuggestionPageData::MAX_PREFIX_LENGTH) {

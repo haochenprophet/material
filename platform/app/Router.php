@@ -49,6 +49,9 @@ final class CuiRouter
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
             '/admin/categories' => ['view' => 'admin-categories', 'permission' => 'admin.view', 'layout' => ['title' => '品类管理', 'active' => 'admin-categories', 'variant' => 'admin']],
             '/admin/api-tokens' => ['view' => 'admin-api-tokens', 'permission' => 'admin.view', 'layout' => ['title' => 'API Token', 'active' => 'admin-api-tokens', 'variant' => 'admin']],
+            '/admin/search-analytics' => ['view' => 'admin-search-analytics', 'permission' => 'admin.view', 'layout' => ['title' => '搜索埋点看板', 'active' => 'admin', 'variant' => 'admin']],
+            '/admin/search-degradation' => ['view' => 'admin-search-degradation', 'permission' => 'admin.view', 'layout' => ['title' => '降级与兜底', 'active' => 'admin', 'variant' => 'admin']],
+            '/admin/search-cache' => ['view' => 'admin-search-cache', 'permission' => 'admin.view', 'layout' => ['title' => '搜索缓存', 'active' => 'admin', 'variant' => 'admin']],
             '/ui' => ['view' => 'ui', 'layout' => ['title' => 'UI 组件库', 'active' => 'account']],
             '/trace' => ['view' => 'trace', 'layout' => ['title' => '版本与回溯', 'active' => 'account']],
             '/service' => ['view' => 'service', 'layout' => ['title' => '服务与支持', 'active' => 'service']],
@@ -195,6 +198,172 @@ final class CuiRouter
                 $uid = Auth::check() ? (int) (Auth::id() ?? 0) : 0;
                 require PLATFORM_PATH . '/views/components/comment-items.php';
             } catch (Throwable $e) { http_response_code(404); echo '评论对象不存在'; }
+            return;
+        }
+
+        // ---- M04 F09/F10/F08 搜索埋点 / 降级与兜底 / 搜索缓存 运维面板 JSON 与表单 ----
+        if (str_starts_with($path, '/admin/search-') && str_ends_with($path, '.json') && $method === 'GET') {
+            if (!Auth::can('admin.view')) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+                return;
+            }
+            if ($path === '/admin/search-analytics/events.json' || $path === '/admin/search-analytics/summary.json') {
+                if (!Database::configured()) {
+                    Cui::json(['ok' => true, 'data' => ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'source' => 'demo']]);
+                    return;
+                }
+                try {
+                    $service = new SearchAnalyticsService(new PdoSearchEventRepository(Database::pdo()));
+                    $result = $path === '/admin/search-analytics/summary.json' ? $service->safeSummary($_GET) : $service->safeList($_GET);
+                    if (!$result['ok']) {
+                        Cui::json(['ok' => false, 'error' => $result['error']], (int) ($result['error']['status'] ?? 500));
+                        return;
+                    }
+                    Cui::json(['ok' => true, 'data' => $result['data']]);
+                } catch (Throwable) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'analytics_error', 'message' => '搜索埋点服务异常']], 503);
+                }
+                return;
+            }
+            if ($path === '/admin/search-degradation/status.json' || $path === '/admin/search-degradation/history.json' || $path === '/admin/search-degradation/snapshots.json') {
+                try {
+                    $service = Database::configured()
+                        ? new SearchFallbackService(new PdoSearchFallbackRepository(Database::pdo()))
+                        : new SearchFallbackService();
+                    if ($path === '/admin/search-degradation/status.json') {
+                        $result = $service->safeStatus(self::degradationPreviewOverride((string) ($_GET['preview'] ?? '')));
+                    } elseif ($path === '/admin/search-degradation/history.json') {
+                        $result = $service->safeHistory($_GET);
+                    } else {
+                        $result = $service->safeSnapshots($_GET);
+                    }
+                    if (!$result['ok']) {
+                        Cui::json(['ok' => false, 'error' => $result['error']], (int) ($result['error']['status'] ?? 500));
+                        return;
+                    }
+                    Cui::json(['ok' => true, 'data' => $result['data']]);
+                } catch (Throwable) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'degradation_error', 'message' => '降级服务异常']], 503);
+                }
+                return;
+            }
+            if ($path === '/admin/search-cache/stats.json') {
+                try {
+                    $cache = FileSearchCache::default();
+                    Cui::json(['ok' => true, 'data' => [
+                        'stats' => $cache->stats(),
+                        'entries' => $cache->entries(SearchCachePageData::ENTRY_LIMIT),
+                        'generated_at' => date('c'),
+                    ]]);
+                } catch (Throwable) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'cache_unavailable', 'message' => '缓存目录不可用']], 503);
+                }
+                return;
+            }
+            Cui::json(['ok' => false, 'error' => ['code' => 'not_found', 'message' => '接口不存在']], 404);
+            return;
+        }
+
+        if (($path === '/admin/search-cache/prewarm' || $path === '/admin/search-cache/invalidate') && $method === 'POST') {
+            $wantsJson = str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
+            if (!Auth::can('admin.view')) {
+                if ($wantsJson) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+                } else {
+                    http_response_code(403);
+                }
+                return;
+            }
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                if ($wantsJson) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'csrf', 'message' => 'CSRF 校验失败']], 403);
+                } else {
+                    http_response_code(403);
+                }
+                return;
+            }
+            try {
+                $cache = FileSearchCache::default();
+                if ($path === '/admin/search-cache/prewarm') {
+                    $q = trim((string) ($_POST['q'] ?? ''));
+                    if (mb_strlen($q) > 120) {
+                        throw new InvalidArgumentException('查询词最长 120 字符');
+                    }
+                    $surface = (string) ($_POST['surface'] ?? 'search');
+                    $role = (string) ($_POST['role'] ?? 'public');
+                    $key = SearchCachePolicy::key(['q' => $q, 'surface' => $surface, 'role' => $role, 'filters' => []]);
+                    $engine = new SearchRankingEngine();
+                    $docs = [];
+                    $byId = [];
+                    foreach (CatalogRepositoryFactory::make()->all() as $product) {
+                        $docs[] = [
+                            'id' => (string) $product['id'],
+                            'title' => (string) $product['title'],
+                            'body' => (string) ($product['spec'] ?? ''),
+                            'tags' => [(string) ($product['badge'] ?? '')],
+                            'meta' => [],
+                        ];
+                        $byId[(string) $product['id']] = $product;
+                    }
+                    $engine->indexDocs('cache-prewarm', $docs);
+                    $ranked = $q === '' ? [] : $engine->search('cache-prewarm', $q, [], 20);
+                    $items = [];
+                    foreach ($ranked as $row) {
+                        $product = $byId[(string) $row['id']] ?? null;
+                        if ($product === null) {
+                            continue;
+                        }
+                        $items[] = [
+                            'id' => (string) $product['id'],
+                            'title' => (string) $product['title'],
+                            'url' => '/p/' . (string) $product['id'],
+                            'score' => (float) $row['score'],
+                        ];
+                    }
+                    $ttl = SearchCachePolicy::ttlFor(['results' => count($items)]);
+                    if (!$ttl['cacheable']) {
+                        throw new InvalidArgumentException('该查询按缓存策略不可缓存');
+                    }
+                    $written = $cache->set($key, [
+                        'query' => $q,
+                        'surface' => $surface,
+                        'role' => $role,
+                        'items' => $items,
+                        'mode' => 'prewarm',
+                        'built_at' => date('c'),
+                    ], $ttl['ttl'], ['surface' => $surface, 'role' => $role]);
+                    $data = [
+                        'key' => $key,
+                        'ttl' => $written['ttl'],
+                        'expires_at' => date('c', $written['expires_at']),
+                        'result_count' => count($items),
+                        'negative' => $ttl['negative'],
+                        'message' => '已预热 ' . $key . '（' . count($items) . ' 条，TTL ' . $written['ttl'] . 's）',
+                    ];
+                    if ($wantsJson) {
+                        Cui::json(['ok' => true, 'data' => $data]);
+                        return;
+                    }
+                    Cui::flash('cache_notice', (string) $data['message']);
+                } else {
+                    $prefix = (string) ($_POST['prefix'] ?? '');
+                    $result = $cache->invalidate($prefix);
+                    $data = $result + ['message' => '已失效 ' . $result['prefix'] . '（影响 ' . $result['affected'] . ' 个条目，墓碑方式）'];
+                    if ($wantsJson) {
+                        Cui::json(['ok' => true, 'data' => $data]);
+                        return;
+                    }
+                    Cui::flash('cache_notice', (string) $data['message']);
+                }
+            } catch (Throwable $e) {
+                if ($wantsJson) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'cache_operation_failed', 'message' => $e->getMessage()]], 422);
+                    return;
+                }
+                Cui::flash('cache_error', '缓存操作失败：' . $e->getMessage());
+            }
+            header('Location: ' . Cui::url('/admin/search-cache'));
             return;
         }
 
@@ -1563,6 +1732,22 @@ final class CuiRouter
             }
         }
         return $params;
+    }
+
+    /**
+     * 降级模式预览（?preview=）→ 健康覆盖参数；仅影响展示，不写库。
+     *
+     * @return array<string,mixed>
+     */
+    private static function degradationPreviewOverride(string $preview): array
+    {
+        return match ($preview) {
+            'normal' => ['search_ok' => true, 'cache_ok' => true, 'db_ok' => true],
+            'cache_only' => ['search_ok' => false, 'cache_ok' => true, 'db_ok' => true],
+            'db_fallback' => ['search_ok' => false, 'cache_ok' => false, 'db_ok' => true],
+            'filters_only' => ['search_ok' => false, 'cache_ok' => false, 'db_ok' => false],
+            default => [],
+        };
     }
 
     /** @return array{files:int, generated_at:string|null} */
