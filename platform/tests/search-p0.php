@@ -23,8 +23,10 @@ p0_check('canonical 绝对 URL', Cui::absoluteUrl('/search') === 'http://example
 if ($oldHost === null) { unset($_SERVER['HTTP_HOST']); } else { $_SERVER['HTTP_HOST'] = $oldHost; }
 p0_check('商品 JSON-LD 使用绝对 URL', str_contains($detail, "Cui::absoluteUrl('/p/p'"));
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
-p0_check('sitemap 不再含 /search', !str_contains($router, "'/search', '/shops'"));
-p0_check('sitemap 商品 SQL', str_contains($router, "status='listed'") && str_contains($router, "'/p/p'"));
+$sitemapBuilder = (string) file_get_contents(PLATFORM_PATH . '/app/Data/SitemapBuilder.php');
+p0_check('sitemap 不含 /search', !str_contains($sitemapBuilder, "'/search'"));
+p0_check('sitemap 商品 SQL', str_contains($sitemapBuilder, "status='listed'") && str_contains($sitemapBuilder, "'/p/p'"));
+p0_check('sitemap lastmod', str_contains($sitemapBuilder, '<lastmod>'));
 p0_check('sitemap 单一主路由', substr_count($router, "if (\$path === '/sitemap.xml')") === 1);
 
 $parser = new SearchQueryParser();
