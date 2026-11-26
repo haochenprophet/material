@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T18:22:23+08:00",
+    "generated_at": "2026-11-26T18:34:16+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -37,14 +37,14 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "api/openapi.json": {
-            "size": 21588,
-            "sha256": "851165661a89ede59aa695efef059398188ef9d063d19aebeccd6d73a6992f8f",
-            "mtime": "2026-11-26T18:04:49+08:00"
+            "size": 33582,
+            "sha256": "ffb6c486a9c08ce057ae845c00b394c4970561663e5f9fbaa8b8708ad8f7fcd4",
+            "mtime": "2026-11-26T18:32:50+08:00"
         },
         "app/Api.php": {
-            "size": 26737,
-            "sha256": "b635caf3e31e33b68ec26c33388593ec997d05d9eb5746cc3664998265b017fd",
-            "mtime": "2026-11-26T18:22:11+08:00"
+            "size": 32310,
+            "sha256": "e5892a94300e7adb093da485836073862c3b2eba5e9df8c34165a2371665ddbd",
+            "mtime": "2026-11-26T18:32:42+08:00"
         },
         "app/Data/AccessControl.php": {
             "size": 2373,
@@ -506,6 +506,16 @@
             "sha256": "2d56318584bb657115d52b00be9b671ba5a109dc4cd8f35c5475028951a286eb",
             "mtime": "2026-11-26T09:38:39+08:00"
         },
+        "app/Data/ReleasePipelineApi.php": {
+            "size": 8210,
+            "sha256": "d6e12b7035d63ce41834c4ae93fb680d572b166e6b336ddb96d240d40d512c01",
+            "mtime": "2026-11-26T18:25:20+08:00"
+        },
+        "app/Data/ReleasePipelinePageData.php": {
+            "size": 18543,
+            "sha256": "c94716c2e0b5ba5f8534d41a5bbff75feb6240bcc006c065fc57eb484dc0496e",
+            "mtime": "2026-11-26T18:25:42+08:00"
+        },
         "app/Data/ReservationBatchPlanner.php": {
             "size": 2282,
             "sha256": "5e81a943de8e26d0c81384198652747e8ecb1f02253542cae3af69bf121545aa",
@@ -530,6 +540,16 @@
             "size": 123860,
             "sha256": "273f0c1d1c8d585ef8e01237124a1b06ca381b2dded0f2d92b5fcba6cfd10ef3",
             "mtime": "2026-11-25T21:40:05+08:00"
+        },
+        "app/Data/RollbackDrillApi.php": {
+            "size": 9503,
+            "sha256": "fa8c5197b420080fd45c50b0ed302392d420e7b267ec5a152bef927e54e9871d",
+            "mtime": "2026-11-26T18:34:06+08:00"
+        },
+        "app/Data/RollbackDrillPageData.php": {
+            "size": 15833,
+            "sha256": "0ecc5ba9dd0f919e082f2165e467754647fec20adf12a97a75c91d0298d917b2",
+            "mtime": "2026-11-26T18:31:27+08:00"
         },
         "app/Data/SandboxPaymentChannel.php": {
             "size": 2560,
@@ -1026,6 +1046,11 @@
             "sha256": "7ba8cb964f5334a4db1f3f3e13df4de67826a1aa9d8ff5c7078ad1b532df8c71",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
+        "app/Domain/ReleasePipelineService.php": {
+            "size": 26526,
+            "sha256": "ca58ccce4f4defa0ce2ab039c20a6da530cb1670c187434393ef4a06be21e186",
+            "mtime": "2026-11-26T18:29:07+08:00"
+        },
         "app/Domain/RestoreDrillPlan.php": {
             "size": 3114,
             "sha256": "5fa84737e5e735bcce876d346876a6633c60067edf8f7bc8b293a4e9fb9ee05b",
@@ -1050,6 +1075,11 @@
             "size": 4026,
             "sha256": "c7506ccec182d65875ad6c4957f81f7e1bef44988c114285adf7ae9e924a8c8b",
             "mtime": "2026-11-26T15:13:48+08:00"
+        },
+        "app/Domain/RollbackDrillService.php": {
+            "size": 30352,
+            "sha256": "6817594301f9e17cf9617d8eab57403e053d51f79d4519ed9ab5cb6093a3212e",
+            "mtime": "2026-11-26T18:30:44+08:00"
         },
         "app/Domain/SearchAdminService.php": {
             "size": 2443,
@@ -1406,10 +1436,20 @@
             "sha256": "ef3402da4045c424d629ebe04141f878a15cd087ffe98f360cc1469233b8bb52",
             "mtime": "2026-11-26T09:57:16+08:00"
         },
+        "app/Repository/PdoReleasePipelineRepository.php": {
+            "size": 24808,
+            "sha256": "8c475c1f794382665ec22cf746e45c821a6aab519411dcb5f0ffd61c25e0145d",
+            "mtime": "2026-11-26T18:24:45+08:00"
+        },
         "app/Repository/PdoReviewRepository.php": {
             "size": 10787,
             "sha256": "0dd2d1211445bbcb7dde6f569ef9a5f7cd626d88c140bd666dae9df0f4196d1b",
             "mtime": "2026-11-25T10:50:22+08:00"
+        },
+        "app/Repository/PdoRollbackDrillRepository.php": {
+            "size": 23919,
+            "sha256": "6965c3d26a99a51c71ee328b89db2578d416c6d3946ddb3eac1ac6e0e1afad89",
+            "mtime": "2026-11-26T18:30:15+08:00"
         },
         "app/Repository/PdoSalesOrderRepository.php": {
             "size": 4214,
@@ -1497,9 +1537,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 102536,
-            "sha256": "3eee772d2a8c2af658f17d315ff3865ba107924bfa25186e6b6bb63ced7404e9",
-            "mtime": "2026-11-26T18:06:17+08:00"
+            "size": 115912,
+            "sha256": "e9c90758cd744501b09a945ea5e2174de98f78a8d98f10548e8e5440e33c50b7",
+            "mtime": "2026-11-26T18:32:39+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -2042,9 +2082,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 16136,
-            "sha256": "e25ab1b2afa2129fe853251ee0cfbd3f009e73911cc14a56b56dac302e1d4fac",
-            "mtime": "2026-11-26T18:03:47+08:00"
+            "size": 16310,
+            "sha256": "442da40ded7adfcd49cb966562999045d4a40c87e88d0474fbc92e1284cf9cb5",
+            "mtime": "2026-11-26T18:32:57+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -2182,9 +2222,9 @@
             "mtime": "2026-11-25T15:08:48+08:00"
         },
         "bin/verify.php": {
-            "size": 37724,
-            "sha256": "210ba31fb26efc73f9d39ed0a1ae850bf9c50592470d5aaec181a31c8dfc8e39",
-            "mtime": "2026-11-26T18:03:45+08:00"
+            "size": 39163,
+            "sha256": "8f86eaa98666611f2676f231da97f2dc3c9b559d9aabc7a94dd65c1b1a02f436",
+            "mtime": "2026-11-26T18:32:57+08:00"
         },
         "bin/wave-execute.php": {
             "size": 3470,
@@ -2560,6 +2600,16 @@
             "size": 1831,
             "sha256": "d060ee0376944f2c18d2185129f9976cb27819f1313d4ca9f416f821c9d831e8",
             "mtime": "2026-11-26T17:58:30+08:00"
+        },
+        "database/070_release_pipeline.sql": {
+            "size": 2451,
+            "sha256": "eb776603bac69698be004117ee027a86abc9ac75d8f72659b314ff3c3a23e46c",
+            "mtime": "2026-11-26T18:26:44+08:00"
+        },
+        "database/071_rollback_drill.sql": {
+            "size": 2475,
+            "sha256": "192ca6dcb8efbe8b23979eff0221a2426c15e9fc1fc4d1d1a0df87a87d342dd0",
+            "mtime": "2026-11-26T18:31:53+08:00"
         },
         "database/README.md": {
             "size": 371,
@@ -4231,6 +4281,11 @@
             "sha256": "9f7935a2353f2e6abe6eaca617475793c8eb24686b693a6660a3ea83709a685b",
             "mtime": "2026-11-25T12:07:02+08:00"
         },
+        "docs/RELEASE-PIPELINE.md": {
+            "size": 5912,
+            "sha256": "196694f657513c03a2eef18d3f09db4b923d626177ab1a2676b831c75b765ee5",
+            "mtime": "2026-11-26T18:26:52+08:00"
+        },
         "docs/RELEASE-ROLLBACK.md": {
             "size": 691,
             "sha256": "407b3daf679282982d07450629661372f2a245bcbe321b0be961c50f7e1ddd77",
@@ -4281,6 +4336,11 @@
             "sha256": "47edc3485e346a5caab59447bbfed766425b13b6b087ca82a8d82b7669b3d8b9",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
+        "docs/ROLLBACK-DRILL.md": {
+            "size": 5543,
+            "sha256": "b64fb0af9e438f3b7838f8d9e475bbec5c5db9d02dabe1137ff104f65e598cf1",
+            "mtime": "2026-11-26T18:32:00+08:00"
+        },
         "docs/ROLLBACK.md": {
             "size": 1911,
             "sha256": "e3ea78f92e800ae187dfcb647e2e109b374d0917753a2f8dd7e102e135ebb3f1",
@@ -4299,7 +4359,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "7bcdd286bbc0407c1c5f107093a34dd2ec22db64f504a0afddc06c745d71a8d2",
-            "mtime": "2026-11-26T18:21:47+08:00"
+            "mtime": "2026-11-26T18:30:11+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -5907,9 +5967,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 36485,
-            "sha256": "192b5a02793075ab52c5532514a5a91d9d21097479e0d0d9880873d8b2bbaac6",
-            "mtime": "2026-11-26T18:03:17+08:00"
+            "size": 47556,
+            "sha256": "4d87487ede1f3d644728e701701b4387f43ca195e034a290002e066a78e05475",
+            "mtime": "2026-11-26T18:32:29+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64471,
@@ -5972,9 +6032,9 @@
             "mtime": "2026-11-26T11:15:16+08:00"
         },
         "public/assets/js/app.js": {
-            "size": 46394,
-            "sha256": "e8b507402bd77d1a47b71f9f4fa20cee7cae9d72f836a84b994eae12de0b6de1",
-            "mtime": "2026-11-26T18:03:04+08:00"
+            "size": 78310,
+            "sha256": "25440c914bfbfad320fbb36de14fcdd6eaf6cf61a9bc1120487cd9754592b3f9",
+            "mtime": "2026-11-26T18:32:15+08:00"
         },
         "public/assets/js/commerce.js": {
             "size": 849,
@@ -6190,6 +6250,16 @@
             "size": 25044,
             "sha256": "6fa428c0b1d68c66e59f9e9b5a974ca7beb72ab7fec21c0ebaaa9480f0884bb0",
             "mtime": "2026-11-26T18:06:45+08:00"
+        },
+        "tests/batch45-release-pipeline.php": {
+            "size": 27670,
+            "sha256": "3afc4b26c220eb08967f26872314ce38a72f621e9f2947b245f09b59aa68f82c",
+            "mtime": "2026-11-26T18:29:24+08:00"
+        },
+        "tests/batch45-rollback-drill.php": {
+            "size": 29182,
+            "sha256": "b7346e23a3da1ee750bf3e0042ff29c41e3273cbbd9d5fa3cf53578ccc62025e",
+            "mtime": "2026-11-26T18:34:08+08:00"
         },
         "tests/batch6-shard.php": {
             "size": 2388,
@@ -7690,6 +7760,16 @@
             "size": 4178,
             "sha256": "a9b47fed4afb3f26eac232d3bf0adbed32a879af73ea3fa946d9079c9a50adbf",
             "mtime": "2026-11-25T10:50:22+08:00"
+        },
+        "views/pages/admin-release-pipeline.php": {
+            "size": 20677,
+            "sha256": "a6526cb973d4d3d4a5e2c2e0f5dd21d6ab987b18504ee1399b79c834dfb6e6aa",
+            "mtime": "2026-11-26T18:26:32+08:00"
+        },
+        "views/pages/admin-rollback-drill.php": {
+            "size": 21981,
+            "sha256": "c3beeba61d33d3efb6ed88e9a52427fcfa9a1a06c8c4c4096bc09b9a2922816c",
+            "mtime": "2026-11-26T18:31:49+08:00"
         },
         "views/pages/admin-search-analytics.php": {
             "size": 11187,

@@ -384,6 +384,202 @@
     },
     "/api/v1/settlements/preview": {
       "post": {"operationId": "previewSettlement", "responses": {"200": {"description": "settlement preview"}}}
+    },
+    "/api/v1/ops/release-pipeline/status": {
+      "get": {
+        "operationId": "releasePipelineStatus",
+        "description": "发布流水线状态：模式、统计、最近批次、门禁；鉴权 + 限流由 Api 层统一处理",
+        "responses": {"200": {"description": "mode + summary + latest_run + gates"}, "401": {"description": "缺少或无效 Bearer Token"}, "429": {"description": "超过 token 限流窗口"}, "503": {"description": "release_unavailable"}}
+      }
+    },
+    "/api/v1/ops/release-pipeline/summary": {
+      "get": {
+        "operationId": "releasePipelineSummary",
+        "description": "批次统计 + 阶段/门禁定义 + Canary 阈值",
+        "responses": {"200": {"description": "summary + stages + gates"}, "503": {"description": "release_unavailable"}}
+      }
+    },
+    "/api/v1/ops/release-pipeline/stages": {
+      "get": {"operationId": "releasePipelineStages", "responses": {"200": {"description": "5 个阶段定义"}}}
+    },
+    "/api/v1/ops/release-pipeline/gates": {
+      "get": {"operationId": "releasePipelineGates", "responses": {"200": {"description": "4 个门禁定义"}}}
+    },
+    "/api/v1/ops/release-pipeline/runs": {
+      "get": {
+        "operationId": "listReleaseRuns",
+        "parameters": [
+          {"name": "status", "in": "query", "schema": {"type": "string", "enum": ["PLANNED", "RUNNING", "BLOCKED", "SUCCEEDED", "ROLLED_BACK"]}},
+          {"name": "stage", "in": "query", "schema": {"type": "string", "enum": ["build", "test", "staging", "canary", "production"]}},
+          {"name": "environment", "in": "query", "schema": {"type": "string", "enum": ["staging", "production"]}},
+          {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 60}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}
+        ],
+        "responses": {"200": {"description": "items + next_cursor + total"}, "422": {"description": "invalid_request"}}
+      },
+      "post": {
+        "operationId": "createReleaseRun",
+        "description": "幂等创建发布批次：run_key 唯一；新建 201，重复 200 同一批次",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["version"],
+          "properties": {
+            "run_key": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"},
+            "version": {"type": "string", "description": "语义化版本，如 3.44.0"},
+            "environment": {"type": "string", "enum": ["staging", "production"]},
+            "created_by": {"type": "string"}
+          }
+        }}}},
+        "responses": {"201": {"description": "created"}, "200": {"description": "duplicate"}, "422": {"description": "invalid_request"}}
+      }
+    },
+    "/api/v1/ops/release-pipeline/runs/{run_key}": {
+      "get": {
+        "operationId": "getReleaseRun",
+        "parameters": [{"name": "run_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "run + gates + events"}, "404": {"description": "release_not_found"}}
+      }
+    },
+    "/api/v1/ops/release-pipeline/runs/{run_key}/advance": {
+      "post": {
+        "operationId": "advanceReleaseRun",
+        "description": "推进阶段：门禁未通过返回 200 + blocked=true + missing_gates；已结束批次 409",
+        "parameters": [{"name": "run_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": false, "content": {"application/json": {"schema": {"type": "object", "properties": {
+          "actor": {"type": "string"}, "force": {"type": "boolean"}}}}}},
+        "responses": {"200": {"description": "advanced/blocked"}, "404": {"description": "release_not_found"}, "409": {"description": "release_conflict"}}
+      }
+    },
+    "/api/v1/ops/release-pipeline/runs/{run_key}/canary": {
+      "post": {
+        "operationId": "setReleaseCanary",
+        "description": "设置灰度比例并做 SLO 判定；比例仅允许 0/1/5/10/25/50/100",
+        "parameters": [{"name": "run_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["percent"],
+          "properties": {
+            "percent": {"type": "integer", "enum": [0, 1, 5, 10, 25, 50, 100]},
+            "metrics": {"type": "object", "properties": {"error_rate": {"type": "number"}, "p95_latency_ms": {"type": "number"}, "samples": {"type": "integer"}}}
+          }
+        }}}},
+        "responses": {"200": {"description": "percent + evaluation"}, "422": {"description": "invalid_request"}, "409": {"description": "release_conflict"}}
+      }
+    },
+    "/api/v1/ops/release-pipeline/runs/{run_key}/rollback": {
+      "post": {
+        "operationId": "rollbackReleaseRun",
+        "description": "回滚发布批次：只改状态与原因，不删除数据",
+        "parameters": [{"name": "run_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["reason"],
+          "properties": {"reason": {"type": "string", "maxLength": 200}, "actor": {"type": "string"}}
+        }}}},
+        "responses": {"200": {"description": "rolled back run"}, "422": {"description": "invalid_request"}, "404": {"description": "release_not_found"}, "409": {"description": "release_conflict"}}
+      }
+    },
+    "/api/v1/ops/rollback-drills": {
+      "get": {
+        "operationId": "listRollbackDrills",
+        "description": "回滚演练列表：游标分页 + 状态/服务过滤；鉴权与限流由 Api 层统一处理",
+        "parameters": [
+          {"name": "status", "in": "query", "schema": {"type": "string", "enum": ["PLANNED", "RUNNING", "BLOCKED", "COMPLETED", "ABORTED"]}},
+          {"name": "service", "in": "query", "schema": {"type": "string"}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}
+        ],
+        "responses": {"200": {"description": "items + next_cursor"}, "422": {"description": "invalid_request"}, "401": {"description": "缺少或无效 Bearer Token"}, "429": {"description": "超过 token 限流窗口"}}
+      },
+      "post": {
+        "operationId": "createRollbackDrill",
+        "description": "幂等创建回滚演练：drill_key 唯一；创建后自动生成 5 步回滚剧本",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["service", "target_version", "rollback_version"],
+          "properties": {
+            "drill_key": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"},
+            "service": {"type": "string"}, "target_version": {"type": "string"},
+            "rollback_version": {"type": "string"}, "reason": {"type": "string"}, "created_by": {"type": "string"}
+          }
+        }}}},
+        "responses": {"201": {"description": "created"}, "200": {"description": "duplicate"}, "422": {"description": "invalid_request"}}
+      }
+    },
+    "/api/v1/ops/rollback-drills/summary": {
+      "get": {"operationId": "rollbackDrillSummary", "responses": {"200": {"description": "summary + statuses + metrics"}, "503": {"description": "drill_unavailable"}}}
+    },
+    "/api/v1/ops/rollback-drills/{drill_key}": {
+      "get": {
+        "operationId": "getRollbackDrill",
+        "parameters": [{"name": "drill_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "drill + steps + checkpoints"}, "404": {"description": "drill_not_found"}}
+      }
+    },
+    "/api/v1/ops/rollback-drills/{drill_key}/steps": {
+      "get": {
+        "operationId": "listRollbackDrillSteps",
+        "parameters": [{"name": "drill_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "steps"}, "404": {"description": "drill_not_found"}}
+      }
+    },
+    "/api/v1/ops/rollback-drills/{drill_key}/checkpoints": {
+      "get": {
+        "operationId": "listRollbackDrillCheckpoints",
+        "parameters": [{"name": "drill_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "checkpoints"}, "404": {"description": "drill_not_found"}}
+      },
+      "post": {
+        "operationId": "recordRollbackDrillCheckpoint",
+        "description": "记录校验点：observed ≤ baseline×(1+tolerance%) 通过，否则演练 BLOCKED",
+        "parameters": [{"name": "drill_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["metric", "baseline", "observed"],
+          "properties": {
+            "metric": {"type": "string", "enum": ["error_rate", "p95_latency_ms", "throughput_rps", "cache_hit_rate", "latency_ms"]},
+            "baseline": {"type": "number"}, "observed": {"type": "number"},
+            "tolerance": {"type": "number", "minimum": 0, "maximum": 100},
+            "checkpoint_key": {"type": "string"}
+          }
+        }}}},
+        "responses": {"201": {"description": "created"}, "200": {"description": "duplicate"}, "422": {"description": "invalid_request"}, "409": {"description": "drill_conflict"}}
+      }
+    },
+    "/api/v1/ops/rollback-drills/{drill_key}/start": {
+      "post": {
+        "operationId": "startRollbackDrill",
+        "parameters": [{"name": "drill_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": false, "content": {"application/json": {"schema": {"type": "object", "properties": {"actor": {"type": "string"}}}}}},
+        "responses": {"200": {"description": "RUNNING + current_step"}, "404": {"description": "drill_not_found"}, "409": {"description": "drill_conflict"}}
+      }
+    },
+    "/api/v1/ops/rollback-drills/{drill_key}/advance": {
+      "post": {
+        "operationId": "advanceRollbackDrillStep",
+        "description": "推进步骤：重复推进幂等（advanced=false）；全部完成自动 COMPLETED",
+        "parameters": [{"name": "drill_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["step_no"],
+          "properties": {"step_no": {"type": "integer", "minimum": 1, "maximum": 20}, "detail": {"type": "string"}, "actor": {"type": "string"}}
+        }}}},
+        "responses": {"200": {"description": "advanced"}, "422": {"description": "invalid_request"}, "404": {"description": "drill_not_found"}, "409": {"description": "drill_conflict"}}
+      }
+    },
+    "/api/v1/ops/rollback-drills/{drill_key}/finish": {
+      "post": {
+        "operationId": "finishRollbackDrill",
+        "description": "完成（全部步骤完成且校验点通过）或中止演练",
+        "parameters": [{"name": "drill_key", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object",
+          "required": ["action"],
+          "properties": {"action": {"type": "string", "enum": ["complete", "abort"]}, "reason": {"type": "string"}, "actor": {"type": "string"}}
+        }}}},
+        "responses": {"200": {"description": "finished"}, "422": {"description": "invalid_request"}, "404": {"description": "drill_not_found"}, "409": {"description": "drill_conflict"}}
+      }
     }
   },
   "components": {

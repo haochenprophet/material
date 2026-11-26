@@ -52,6 +52,8 @@ final class CuiRouter
             '/admin/search-analytics' => ['view' => 'admin-search-analytics', 'permission' => 'admin.view', 'layout' => ['title' => '搜索埋点看板', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/search-degradation' => ['view' => 'admin-search-degradation', 'permission' => 'admin.view', 'layout' => ['title' => '降级与兜底', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/search-cache' => ['view' => 'admin-search-cache', 'permission' => 'admin.view', 'layout' => ['title' => '搜索缓存', 'active' => 'admin', 'variant' => 'admin']],
+            '/admin/release-pipeline' => ['view' => 'admin-release-pipeline', 'permission' => 'admin.view', 'layout' => ['title' => '发布流水线', 'active' => 'admin', 'variant' => 'admin']],
+            '/admin/rollback-drill' => ['view' => 'admin-rollback-drill', 'permission' => 'admin.view', 'layout' => ['title' => '回滚演练', 'active' => 'admin', 'variant' => 'admin']],
             '/ui' => ['view' => 'ui', 'layout' => ['title' => 'UI 组件库', 'active' => 'account']],
             '/trace' => ['view' => 'trace', 'layout' => ['title' => '版本与回溯', 'active' => 'account']],
             '/service' => ['view' => 'service', 'layout' => ['title' => '服务与支持', 'active' => 'service']],
@@ -364,6 +366,242 @@ final class CuiRouter
                 Cui::flash('cache_error', '缓存操作失败：' . $e->getMessage());
             }
             header('Location: ' . Cui::url('/admin/search-cache'));
+            return;
+        }
+
+        // ---- M10 F07 发布流水线：会话鉴权 JSON + 表单动作（CSRF） ----
+        if (str_starts_with($path, '/admin/release-pipeline/') && $method === 'GET' && str_ends_with($path, '.json')) {
+            if (!Auth::can('admin.view')) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+                return;
+            }
+            try {
+                $service = new ReleasePipelineService(Database::configured() ? new PdoReleasePipelineRepository(Database::pdo()) : null);
+                if ($path === '/admin/release-pipeline/status.json') {
+                    $result = $service->safeStatus();
+                    if (!$result['ok']) {
+                        Cui::json(['ok' => false, 'error' => $result['error']], (int) ($result['error']['status'] ?? 503));
+                        return;
+                    }
+                    $data = (array) $result['data'];
+                    $summary = (array) ($data['summary'] ?? []);
+                    $byStatus = (array) ($summary['by_status'] ?? []);
+                    $blocked = 0;
+                    foreach ((array) ($data['gates'] ?? []) as $gate) {
+                        if (($gate['status'] ?? '') === 'failed') {
+                            $blocked++;
+                        }
+                    }
+                    Cui::json(['ok' => true, 'data' => $data + ['kpis' => [
+                        'runs_total' => (string) (int) ($summary['runs_total'] ?? 0),
+                        'active_runs' => (string) ((int) ($byStatus['RUNNING'] ?? 0) + (int) ($byStatus['PLANNED'] ?? 0)),
+                        'blocked_gates' => (string) $blocked,
+                        'canary' => (int) ($data['latest_run']['canary_percent'] ?? 0) . '%',
+                    ]]]);
+                    return;
+                }
+                if ($path === '/admin/release-pipeline/runs.json') {
+                    $result = $service->safeListRuns($_GET);
+                    if (!$result['ok']) {
+                        Cui::json(['ok' => false, 'error' => $result['error']], (int) ($result['error']['status'] ?? 503));
+                        return;
+                    }
+                    Cui::json(['ok' => true, 'data' => $result['data']]);
+                    return;
+                }
+                Cui::json(['ok' => false, 'error' => ['code' => 'not_found', 'message' => '接口不存在']], 404);
+            } catch (Throwable) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'release_unavailable', 'message' => '发布流水线服务异常']], 503);
+            }
+            return;
+        }
+
+        if ($path === '/admin/release-pipeline/actions' && $method === 'POST') {
+            $accept = strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? ''));
+            $wantsJson = str_contains($accept, 'application/json');
+            if (!Auth::can('admin.view')) {
+                if ($wantsJson) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+                } else {
+                    http_response_code(403);
+                }
+                return;
+            }
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                if ($wantsJson) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'csrf', 'message' => 'CSRF 校验失败']], 403);
+                } else {
+                    http_response_code(403);
+                }
+                return;
+            }
+            $actor = (string) (Auth::user()['name'] ?? 'admin');
+            $action = (string) ($_POST['action'] ?? '');
+            $runKey = (string) ($_POST['run_key'] ?? '');
+            try {
+                if (!Database::configured()) {
+                    throw new RuntimeException('数据库未配置，无法变更发布批次');
+                }
+                $service = new ReleasePipelineService(new PdoReleasePipelineRepository(Database::pdo()));
+                if ($action === 'advance') {
+                    $result = $service->safeAdvanceRun($runKey, ['actor' => $actor]);
+                } elseif ($action === 'canary') {
+                    $result = $service->safeSetCanary($runKey, (int) ($_POST['percent'] ?? 0), [
+                        'error_rate' => (float) ($_POST['error_rate'] ?? 0),
+                        'p95_latency_ms' => (float) ($_POST['p95_latency_ms'] ?? 0),
+                        'samples' => (int) ($_POST['samples'] ?? 0),
+                    ], $actor);
+                } elseif ($action === 'rollback') {
+                    $result = $service->safeRollbackRun($runKey, (string) ($_POST['reason'] ?? ''), $actor);
+                } else {
+                    throw new InvalidArgumentException('未知发布操作');
+                }
+                if ($wantsJson) {
+                    if ($result['ok']) {
+                        Cui::json(['ok' => true, 'data' => $result['data']]);
+                    } else {
+                        Cui::json(['ok' => false, 'error' => $result['error']], (int) ($result['error']['status'] ?? 503));
+                    }
+                    return;
+                }
+                if ($result['ok']) {
+                    Cui::flash('release_notice', '发布操作已完成');
+                } else {
+                    Cui::flash('release_error', (string) ($result['error']['message'] ?? '发布操作失败'));
+                }
+            } catch (Throwable $e) {
+                if ($wantsJson) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'invalid_request', 'message' => $e->getMessage()]], 422);
+                    return;
+                }
+                Cui::flash('release_error', '发布操作失败：' . $e->getMessage());
+            }
+            header('Location: ' . Cui::url('/admin/release-pipeline'));
+            return;
+        }
+
+        // ---- M10 F08 回滚演练：会话鉴权 JSON + 表单动作（CSRF） ----
+        if (str_starts_with($path, '/admin/rollback-drill/') && $method === 'GET' && str_ends_with($path, '.json')) {
+            if (!Auth::can('admin.view')) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+                return;
+            }
+            try {
+                $service = new RollbackDrillService(Database::configured() ? new PdoRollbackDrillRepository(Database::pdo()) : null);
+                if ($path === '/admin/rollback-drill/status.json') {
+                    $result = $service->safeDashboard();
+                    if (!$result['ok']) {
+                        Cui::json(['ok' => false, 'error' => $result['error']], (int) ($result['error']['status'] ?? 503));
+                        return;
+                    }
+                    $data = (array) $result['data'];
+                    $latest = (array) ($data['latest'] ?? []);
+                    $checks = (array) ($data['latest_checkpoints'] ?? []);
+                    $failed = count(array_filter($checks, static fn (array $c): bool => ($c['ok'] ?? false) !== true));
+                    $verdict = $checks === [] ? 'no_checkpoint' : ($failed === 0 ? 'pass' : 'fail');
+                    $stepsDone = (int) ($latest['steps_done'] ?? 0);
+                    $stepsTotal = (int) ($latest['steps_total'] ?? 0);
+                    $data['latest']['status_label'] = $latest !== [] ? (RollbackDrillService::STATUS_LABELS[(string) ($latest['status'] ?? '')] ?? (string) ($latest['status'] ?? '')) : '';
+                    $data['verdict'] = $verdict;
+                    $data['verdict_label'] = match ($verdict) {
+                        'pass' => '通过',
+                        'fail' => '未通过',
+                        default => '待校验',
+                    };
+                    $data['kpis'] = [
+                        'drills_total' => (string) (int) ($data['summary']['drills_total'] ?? 0),
+                        'steps_done' => $stepsDone . '/' . $stepsTotal,
+                        'checks_failed' => (string) $failed,
+                        'verdict' => $data['verdict_label'],
+                    ];
+                    Cui::json(['ok' => true, 'data' => $data]);
+                    return;
+                }
+                if ($path === '/admin/rollback-drill/drills.json') {
+                    $result = $service->safeListDrills($_GET);
+                    if (!$result['ok']) {
+                        Cui::json(['ok' => false, 'error' => $result['error']], (int) ($result['error']['status'] ?? 503));
+                        return;
+                    }
+                    Cui::json(['ok' => true, 'data' => $result['data']]);
+                    return;
+                }
+                Cui::json(['ok' => false, 'error' => ['code' => 'not_found', 'message' => '接口不存在']], 404);
+            } catch (Throwable) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'drill_unavailable', 'message' => '回滚演练服务异常']], 503);
+            }
+            return;
+        }
+
+        if ($path === '/admin/rollback-drill/actions' && $method === 'POST') {
+            $accept = strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? ''));
+            $wantsJson = str_contains($accept, 'application/json');
+            if (!Auth::can('admin.view')) {
+                if ($wantsJson) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+                } else {
+                    http_response_code(403);
+                }
+                return;
+            }
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                if ($wantsJson) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'csrf', 'message' => 'CSRF 校验失败']], 403);
+                } else {
+                    http_response_code(403);
+                }
+                return;
+            }
+            $actor = (string) (Auth::user()['name'] ?? 'admin');
+            $action = (string) ($_POST['action'] ?? '');
+            $drillKey = (string) ($_POST['run_key'] ?? $_POST['drill_key'] ?? '');
+            try {
+                if (!Database::configured()) {
+                    throw new RuntimeException('数据库未配置，无法变更回滚演练');
+                }
+                $service = new RollbackDrillService(new PdoRollbackDrillRepository(Database::pdo()));
+                if ($action === 'start') {
+                    $result = $service->safeStartDrill($drillKey, $actor);
+                } elseif ($action === 'advance') {
+                    $result = $service->safeAdvanceStep($drillKey, (int) ($_POST['step_no'] ?? 0), (string) ($_POST['detail'] ?? ''), $actor);
+                } elseif ($action === 'checkpoint') {
+                    $result = $service->safeRecordCheckpoint($drillKey, [
+                        'metric' => (string) ($_POST['metric'] ?? ''),
+                        'baseline' => (float) ($_POST['baseline'] ?? 0),
+                        'observed' => (float) ($_POST['observed'] ?? 0),
+                        'tolerance' => (float) ($_POST['tolerance'] ?? RollbackDrillService::DEFAULT_TOLERANCE),
+                        'checkpoint_key' => (string) ($_POST['checkpoint_key'] ?? ''),
+                    ], $actor);
+                } elseif ($action === 'abort') {
+                    $result = $service->safeAbortDrill($drillKey, (string) ($_POST['reason'] ?? ''), $actor);
+                } elseif ($action === 'complete') {
+                    $result = $service->safeCompleteDrill($drillKey, $actor);
+                } else {
+                    throw new InvalidArgumentException('未知演练操作');
+                }
+                if ($wantsJson) {
+                    if ($result['ok']) {
+                        Cui::json(['ok' => true, 'data' => $result['data']]);
+                    } else {
+                        Cui::json(['ok' => false, 'error' => $result['error']], (int) ($result['error']['status'] ?? 503));
+                    }
+                    return;
+                }
+                if ($result['ok']) {
+                    Cui::flash('drill_notice', '演练操作已完成');
+                } else {
+                    Cui::flash('drill_error', (string) ($result['error']['message'] ?? '演练操作失败'));
+                }
+            } catch (Throwable $e) {
+                if ($wantsJson) {
+                    Cui::json(['ok' => false, 'error' => ['code' => 'invalid_request', 'message' => $e->getMessage()]], 422);
+                    return;
+                }
+                Cui::flash('drill_error', '演练操作失败：' . $e->getMessage());
+            }
+            header('Location: ' . Cui::url('/admin/rollback-drill'));
             return;
         }
 

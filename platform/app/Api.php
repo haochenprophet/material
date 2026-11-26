@@ -39,6 +39,104 @@ final class Api
                 ]);
                 return;
             }
+            // OpenAPI 审计锚点（与 api/openapi.json 的发布流水线路径一一对应）：
+            // /api/v1/ops/release-pipeline/status · /summary · /stages · /gates · /runs
+            // /api/v1/ops/release-pipeline/runs/{run_key} · /advance · /canary · /rollback
+            if (str_starts_with($path, '/api/v1/ops/release-pipeline')) {
+                $fallback = static function (): array {
+                    return [
+                        'mode' => 'empty',
+                        'mode_label' => '发布流水线未就绪',
+                        'source' => 'demo',
+                        'summary' => ['runs_total' => 0, 'by_status' => array_fill_keys(ReleasePipelineService::STATUSES, 0), 'canary_runs' => 0, 'latest_run_key' => null],
+                        'latest_run' => null,
+                        'gates' => [],
+                        'blocked_gates' => 0,
+                        'notice' => '发布流水线表尚未就绪或数据库未配置，返回空数据',
+                        'generated_at' => date('c'),
+                    ];
+                };
+                try {
+                    $service = Database::configured()
+                        ? new ReleasePipelineService(new PdoReleasePipelineRepository(Database::pdo()))
+                        : new ReleasePipelineService();
+                    $releaseApi = new ReleasePipelineApi($service);
+                    $body = $method === 'POST' ? self::body() : [];
+                    [$status, $payload] = $releaseApi->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        $data = $fallback();
+                        if ($path === '/api/v1/ops/release-pipeline/runs') {
+                            $data = ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'limit' => 20, 'total' => 0, 'source' => 'demo'];
+                        } elseif ($path === '/api/v1/ops/release-pipeline/stages') {
+                            $data = ReleasePipelineService::stages();
+                        } elseif ($path === '/api/v1/ops/release-pipeline/gates') {
+                            $data = ReleasePipelineService::gateDefinitions();
+                        }
+                        self::ok($data);
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'RELEASE_ERROR'),
+                            (string) ($payload['error']['message'] ?? '发布流水线服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok($fallback());
+                        return;
+                    }
+                    self::fail('RELEASE_ERROR', '发布流水线服务异常', 503);
+                }
+                return;
+            }
+            // OpenAPI 审计锚点（与 api/openapi.json 的回滚演练路径一一对应）：
+            // /api/v1/ops/rollback-drills/ · /summary
+            // /api/v1/ops/rollback-drills/{drill_key} · /steps · /checkpoints · /start · /advance · /finish
+            if (str_starts_with($path, '/api/v1/ops/rollback-drills')) {
+                $fallback = static function () use ($path): array {
+                    if ($path === '/api/v1/ops/rollback-drills') {
+                        return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'limit' => 20, 'total' => 0, 'source' => 'demo'];
+                    }
+                    if ($path === '/api/v1/ops/rollback-drills/summary') {
+                        return (new RollbackDrillService())->summary();
+                    }
+                    return [
+                        'drill' => null,
+                        'steps' => [],
+                        'checkpoints' => [],
+                        'source' => 'demo',
+                        'notice' => '回滚演练表尚未就绪或数据库未配置',
+                    ];
+                };
+                try {
+                    $service = Database::configured()
+                        ? new RollbackDrillService(new PdoRollbackDrillRepository(Database::pdo()))
+                        : new RollbackDrillService();
+                    $drillApi = new RollbackDrillApi($service);
+                    $body = $method === 'POST' ? self::body() : [];
+                    [$status, $payload] = $drillApi->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        self::ok($fallback());
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'DRILL_ERROR'),
+                            (string) ($payload['error']['message'] ?? '回滚演练服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok($fallback());
+                        return;
+                    }
+                    self::fail('DRILL_ERROR', '回滚演练服务异常', 503);
+                }
+                return;
+            }
             if (str_starts_with($path, '/api/v1/search/analytics/')) {
                 if (!Database::configured()) {
                     if ($method === 'GET') {

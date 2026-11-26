@@ -688,6 +688,22 @@ $required = [
     'tests/batch17-search-analytics.php',
     'tests/batch17-search-degradation.php',
     'tests/batch17-search-cache.php',
+    'database/070_release_pipeline.sql',
+    'app/Repository/PdoReleasePipelineRepository.php',
+    'app/Domain/ReleasePipelineService.php',
+    'app/Data/ReleasePipelineApi.php',
+    'app/Data/ReleasePipelinePageData.php',
+    'views/pages/admin-release-pipeline.php',
+    'docs/RELEASE-PIPELINE.md',
+    'tests/batch45-release-pipeline.php',
+    'database/071_rollback_drill.sql',
+    'app/Repository/PdoRollbackDrillRepository.php',
+    'app/Domain/RollbackDrillService.php',
+    'app/Data/RollbackDrillApi.php',
+    'app/Data/RollbackDrillPageData.php',
+    'views/pages/admin-rollback-drill.php',
+    'docs/ROLLBACK-DRILL.md',
+    'tests/batch45-rollback-drill.php',
 ];
 foreach ($required as $rel) {
     // release 分支（无 tests/seed 资产）跳过测试与演示种子文件；ai-test 分支仍完整检查。
@@ -750,6 +766,22 @@ foreach ([
 ] as $class) {
     class_exists($class) ? ok('class ' . $class) : bad('class ' . $class);
 }
+foreach ([
+    'PdoReleasePipelineRepository',
+    'ReleasePipelineService',
+    'ReleasePipelineApi',
+    'ReleasePipelinePageData',
+] as $class) {
+    class_exists($class) ? ok('class ' . $class) : bad('class ' . $class);
+}
+foreach ([
+    'PdoRollbackDrillRepository',
+    'RollbackDrillService',
+    'RollbackDrillApi',
+    'RollbackDrillPageData',
+] as $class) {
+    class_exists($class) ? ok('class ' . $class) : bad('class ' . $class);
+}
 
 $button = CuiButton::render(['label' => '测试', 'variant' => 'primary', 'icon' => 'upload']);
 str_contains($button, '<button') && str_contains($button, 'btn-primary') && str_contains($button, '<svg') ? ok('CuiButton 输出') : bad('CuiButton 输出', $button);
@@ -777,6 +809,8 @@ $routes = [
     '/admin/search-analytics',
     '/admin/search-degradation',
     '/admin/search-cache',
+    '/admin/release-pipeline',
+    '/admin/rollback-drill',
 ];
 Auth::logout();
 Auth::attempt('admin@demo', 'demo123') ? ok('admin 登录（路由烟测）') : bad('admin 登录（路由烟测）');
@@ -822,7 +856,7 @@ QueryPlanRules::thresholds()['rows_critical'] === 1_000_000
 
 // API 只读路由（CLI 捕获 JSON）
 echo '[5b/7] API' . PHP_EOL;
-$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback'];
+$apiRoutes = ['/api/v1/health', '/api/v1/materials', '/api/v1/materials/p1', '/api/v1/orders/SO-20261124-0081', '/api/v1/state', '/api/v1/search/suggest', '/api/v1/directory/enterprises', '/api/v1/directory/shops', '/api/v1/search/analytics/events', '/api/v1/search/analytics/summary', '/api/v1/search/degradation/status', '/api/v1/search/fallback', '/api/v1/ops/release-pipeline/status', '/api/v1/ops/release-pipeline/summary', '/api/v1/ops/release-pipeline/stages', '/api/v1/ops/release-pipeline/gates', '/api/v1/ops/release-pipeline/runs', '/api/v1/ops/rollback-drills', '/api/v1/ops/rollback-drills/summary'];
 foreach ($apiRoutes as $path) {
     ob_start();
     Api::dispatch('GET', $path);

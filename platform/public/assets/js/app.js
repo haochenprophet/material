@@ -1169,4 +1169,814 @@
   ready(function () { initSearchCache(); });
 })();
 
+/* M10 F07 发布流水线：行键盘导航 / 详情抽屉焦点陷阱 / 异步刷新 / 灰度提交 / 快捷帮助（渐进增强） */
+(function () {
+  'use strict';
+
+  function ready(fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn);
+    } else {
+      fn();
+    }
+  }
+
+  function initReleasePipeline() {
+    var root = document.querySelector('[data-release-pipeline]');
+    if (!root) return;
+    var live = document.querySelector('[data-release-live]');
+    var tbody = root.querySelector('[data-release-run-body]');
+    var rows = Array.prototype.slice.call(root.querySelectorAll('[data-release-run]'));
+    var filterForm = root.querySelector('[data-release-filter]');
+    var qInput = root.querySelector('[data-release-q]');
+    var resetBtn = root.querySelector('[data-release-reset]');
+    var canaryForm = root.querySelector('[data-release-canary]');
+    var canaryStatus = root.querySelector('[data-release-canary-status]');
+    var percentSelect = root.querySelector('[data-release-percent]');
+    var percentKpi = root.querySelector('[data-kpi="canary"] b');
+    var help = root.querySelector('[data-release-help]');
+    var drawer = document.querySelector('[data-release-drawer]');
+    var drawerClose = drawer ? drawer.querySelector('[data-release-drawer-close]') : null;
+    var advanceForm = drawer ? drawer.querySelector('[data-release-drawer-advance]') : null;
+    var rollbackForm = drawer ? drawer.querySelector('[data-release-drawer-rollback]') : null;
+    var statusEndpoint = root.getAttribute('data-release-status-endpoint') || '/admin/release-pipeline/status.json';
+    var runsEndpoint = root.getAttribute('data-release-runs-endpoint') || '/admin/release-pipeline/runs.json';
+    var actionEndpoint = root.getAttribute('data-release-action-endpoint') || '/admin/release-pipeline/actions';
+    var refreshLink = document.querySelector('[data-release-refresh-link]');
+    var trigger = null;
+
+    function announce(message) {
+      if (live) live.textContent = message;
+    }
+
+    function setStatus(message) {
+      if (canaryStatus) canaryStatus.textContent = message;
+    }
+
+    function focusRow(index) {
+      if (!rows.length) return;
+      var next = Math.max(0, Math.min(rows.length - 1, index));
+      rows.forEach(function (row, i) {
+        row.setAttribute('tabindex', i === next ? '0' : '-1');
+      });
+      rows[next].focus();
+    }
+
+    function rowIndex(row) {
+      return rows.indexOf(row);
+    }
+
+    // 1/2/3：↑/↓、Home/End、Enter
+    if (tbody) {
+      tbody.addEventListener('keydown', function (e) {
+        var row = e.target && e.target.closest ? e.target.closest('[data-release-run]') : null;
+        if (!row) return;
+        var index = rowIndex(row);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          focusRow(index + 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          focusRow(index - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          focusRow(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          focusRow(rows.length - 1);
+        } else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
+          e.preventDefault();
+          openDrawer(row);
+        }
+      });
+    }
+
+    function fillDrawer(row) {
+      if (!drawer) return;
+      var map = {
+        'data-drawer-run-key': 'runKey',
+        'data-drawer-version': 'version',
+        'data-drawer-environment': 'environment',
+        'data-drawer-stage': 'stageLabel',
+        'data-drawer-status': 'statusLabel',
+        'data-drawer-canary': 'canary'
+      };
+      Object.keys(map).forEach(function (selector) {
+        var el = drawer.querySelector('[' + selector + ']');
+        if (!el) return;
+        var value = row.getAttribute('data-' + map[selector].replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); }));
+        if (map[selector] === 'canary') value = (value || '0') + '%';
+        el.textContent = value || '—';
+      });
+      var runKey = row.getAttribute('data-run-key') || '';
+      [advanceForm, rollbackForm].forEach(function (form) {
+        if (!form) return;
+        var input = form.querySelector('input[name="run_key"]');
+        if (input) input.value = runKey;
+      });
+    }
+
+    function focusableInDrawer() {
+      if (!drawer) return [];
+      return Array.prototype.slice.call(drawer.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+    }
+
+    // 3：打开详情抽屉
+    function openDrawer(row) {
+      if (!drawer) {
+        window.location.href = (row.querySelector('[data-release-open]') || {}).href || '/admin/release-pipeline';
+        return;
+      }
+      fillDrawer(row);
+      trigger = row;
+      if (typeof drawer.showModal === 'function') {
+        drawer.showModal();
+      } else {
+        drawer.setAttribute('open', 'open');
+      }
+      if (drawerClose) drawerClose.focus();
+      announce('已打开批次 ' + (row.getAttribute('data-run-key') || '') + ' 详情');
+    }
+
+    function closeDrawer() {
+      if (!drawer) return;
+      if (typeof drawer.close === 'function') {
+        drawer.close();
+      } else {
+        drawer.removeAttribute('open');
+      }
+      if (trigger && trigger.focus) trigger.focus();
+      trigger = null;
+    }
+
+    if (drawerClose) {
+      drawerClose.addEventListener('click', function () { closeDrawer(); });
+    }
+
+    // 10：抽屉内 Tab/Shift+Tab 焦点陷阱 + Esc 关闭
+    if (drawer) {
+      drawer.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDrawer();
+          return;
+        }
+        if (e.key !== 'Tab') return;
+        var focusable = focusableInDrawer();
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    }
+
+    rows.forEach(function (row) {
+      var opener = row.querySelector('[data-release-open]');
+      if (opener) {
+        opener.addEventListener('click', function (e) {
+          e.preventDefault();
+          openDrawer(row);
+        });
+      }
+      var button = row.querySelector('[data-release-open-btn]');
+      if (button) {
+        button.addEventListener('click', function () { openDrawer(row); });
+      }
+    });
+
+    // 4：r 或刷新按钮异步刷新状态
+    function applyStatus(data) {
+      if (!data) return;
+      var banner = root.querySelector('[data-release-banner]');
+      if (banner) banner.setAttribute('data-mode', data.mode || 'empty');
+      var label = root.querySelector('[data-release-mode-label]');
+      if (label) label.textContent = data.mode_label || data.mode || '';
+      var notice = root.querySelector('[data-release-notice]');
+      if (notice) {
+        notice.textContent = data.notice || '';
+        notice.hidden = !data.notice;
+      }
+      var updated = root.querySelector('[data-release-updated]');
+      if (updated) {
+        updated.textContent = data.generated_at || '';
+        updated.setAttribute('datetime', data.generated_at || '');
+      }
+      if (data.kpis) {
+        Object.keys(data.kpis).forEach(function (key) {
+          var el = root.querySelector('[data-kpi="' + key + '"] b');
+          if (el) el.textContent = data.kpis[key];
+        });
+      }
+      announce('发布状态已刷新：' + (data.mode_label || data.mode || ''));
+    }
+
+    function refreshStatus() {
+      if (refreshLink) refreshLink.setAttribute('aria-busy', 'true');
+      announce('正在刷新发布状态');
+      return fetch(statusEndpoint, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+        .then(function (response) { return response.json(); })
+        .then(function (payload) {
+          if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '刷新失败');
+          applyStatus(payload.data || {});
+          if (refreshLink) refreshLink.removeAttribute('aria-busy');
+        })
+        .catch(function (error) {
+          if (refreshLink) refreshLink.removeAttribute('aria-busy');
+          announce('刷新发布状态失败：' + error.message + '（保留当前数据，可重试）');
+        });
+    }
+
+    if (refreshLink) {
+      refreshLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        refreshStatus();
+      });
+    }
+
+    function submitAction(form) {
+      var body = new FormData(form);
+      return fetch(actionEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        credentials: 'same-origin',
+        body: body
+      }).then(function (response) { return response.json(); });
+    }
+
+    // 6：灰度提交（异步；失败回退原生表单）
+    if (canaryForm) {
+      canaryForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var button = canaryForm.querySelector('button[type="submit"]');
+        if (button) button.disabled = true;
+        setStatus('正在应用灰度比例…');
+        submitAction(canaryForm)
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '灰度应用失败');
+            var data = payload.data || {};
+            if (percentSelect && typeof data.percent !== 'undefined') percentSelect.value = String(data.percent);
+            if (percentKpi) percentKpi.textContent = (data.percent || 0) + '%';
+            setStatus(data.evaluation && data.evaluation.ok
+              ? '灰度已更新为 ' + (data.percent || 0) + '%，指标正常'
+              : '灰度被阻塞：' + ((data.evaluation && data.evaluation.reasons || []).join('; ') || '指标超阈值'));
+            announce('灰度比例已更新：' + (data.percent || 0) + '%');
+          })
+          .catch(function (error) {
+            setStatus('灰度应用失败：' + error.message + '（已降级为表单提交）');
+            announce('灰度应用失败：' + error.message);
+            if (button) button.disabled = false;
+            canaryForm.submit();
+          });
+      });
+    }
+
+    [advanceForm, rollbackForm].forEach(function (form) {
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var reason = form.querySelector('input[name="reason"]');
+        if (reason && reason.value.trim() === '') {
+          announce('请填写回滚原因');
+          reason.focus();
+          return;
+        }
+        var button = form.querySelector('button[type="submit"]');
+        if (button) button.disabled = true;
+        announce('正在提交发布操作…');
+        submitAction(form)
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '操作失败');
+            announce('发布操作成功');
+            closeDrawer();
+            window.setTimeout(function () { window.location.reload(); }, 400);
+          })
+          .catch(function (error) {
+            announce('发布操作失败：' + error.message);
+            if (button) button.disabled = false;
+            form.submit();
+          });
+      });
+    });
+
+    // 5/6：/ 聚焦筛选、Esc 关闭抽屉或清筛选
+    document.addEventListener('keydown', function (e) {
+      if (!root.isConnected) return;
+      var tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
+      var typing = tag === 'input' || tag === 'select' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+      if (e.key === 'Escape' && !typing) {
+        if (drawer && (drawer.open || drawer.hasAttribute('open'))) {
+          e.preventDefault();
+          closeDrawer();
+          return;
+        }
+        if (filterForm && (filterForm.q.value !== '' || filterForm.status.value !== '' || filterForm.stage.value !== '')) {
+          e.preventDefault();
+          if (resetBtn) resetBtn.click();
+          announce('已清除批次筛选');
+        }
+        return;
+      }
+      // 9：? 打开键盘帮助
+      if (e.key === '?' && !typing) {
+        e.preventDefault();
+        if (help) {
+          help.open = !help.open;
+          announce(help.open ? '已打开键盘快捷键帮助' : '已关闭键盘快捷键帮助');
+        }
+        return;
+      }
+      // 7：g 跳转质量门禁
+      if ((e.key === 'g' || e.key === 'G') && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var gatesHeading = root.querySelector('#release-gates-heading');
+        if (gatesHeading) {
+          e.preventDefault();
+          gatesHeading.setAttribute('tabindex', '-1');
+          gatesHeading.focus();
+          gatesHeading.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          announce('已定位到质量门禁');
+        }
+        return;
+      }
+      // 8：c 聚焦灰度比例
+      if ((e.key === 'c' || e.key === 'C') && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (percentSelect) {
+          e.preventDefault();
+          percentSelect.focus();
+          announce('已聚焦灰度比例选择器');
+        }
+        return;
+      }
+      // 5：/ 聚焦筛选输入
+      if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (qInput) {
+          e.preventDefault();
+          qInput.focus();
+          announce('已聚焦批次筛选');
+        }
+      }
+    });
+
+    // 分页兜底：无脚本时链接可用，有脚本时异步追加
+    var more = root.querySelector('[data-release-more]');
+    if (more && tbody) {
+      more.addEventListener('click', function (e) {
+        e.preventDefault();
+        announce('正在加载更多批次…');
+        fetch(runsEndpoint + '?' + (more.getAttribute('href') || '').split('?')[1], {
+          headers: { Accept: 'application/json' },
+          credentials: 'same-origin'
+        })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error('加载失败');
+            var items = (payload.data && payload.data.items) || [];
+            items.forEach(function (item) {
+              var tr = document.createElement('tr');
+              tr.setAttribute('data-release-run', '');
+              tr.setAttribute('data-run-key', item.run_key || '');
+              tr.setAttribute('tabindex', '-1');
+              ['run_key', 'version', 'environment', 'stage_label', 'status_label'].forEach(function (key) {
+                var td = document.createElement('td');
+                td.setAttribute('data-label', key);
+                td.textContent = item[key] || '';
+                tr.appendChild(td);
+              });
+              tbody.appendChild(tr);
+              rows.push(tr);
+            });
+            var next = payload.data && payload.data.next_cursor;
+            if (!next) more.hidden = true;
+            announce('已追加 ' + items.length + ' 个批次');
+          })
+          .catch(function (error) {
+            announce('加载更多批次失败：' + error.message + '（可点击链接重试）');
+            more.hidden = false;
+          });
+      });
+    }
+  }
+
+  ready(function () { initReleasePipeline(); });
+})();
+
+/* M10 F08 回滚演练：行键盘导航 / 详情抽屉焦点陷阱 / 异步刷新与推进 / 校验点提交（渐进增强） */
+(function () {
+  'use strict';
+
+  function ready(fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn);
+    } else {
+      fn();
+    }
+  }
+
+  function initRollbackDrill() {
+    var root = document.querySelector('[data-rollback-drill]');
+    if (!root) return;
+    var live = document.querySelector('[data-drill-live]');
+    var tbody = root.querySelector('[data-drill-run-body]');
+    var rows = Array.prototype.slice.call(root.querySelectorAll('[data-drill-run]'));
+    var filterForm = root.querySelector('[data-drill-filter]');
+    var qInput = root.querySelector('[data-drill-q]');
+    var resetBtn = root.querySelector('[data-drill-reset]');
+    var advanceForm = root.querySelector('[data-drill-advance]');
+    var stepSelect = root.querySelector('[data-drill-step-select]');
+    var checkForm = root.querySelector('[data-drill-checkpoint]');
+    var checkStatus = root.querySelector('[data-drill-check-status]');
+    var metricSelect = root.querySelector('[data-drill-metric]');
+    var help = root.querySelector('[data-drill-help]');
+    var verdict = root.querySelector('[data-drill-verdict]');
+    var drawer = document.querySelector('[data-drill-drawer]');
+    var drawerClose = drawer ? drawer.querySelector('[data-drill-drawer-close]') : null;
+    var startForm = drawer ? drawer.querySelector('[data-drill-drawer-start]') : null;
+    var abortForm = drawer ? drawer.querySelector('[data-drill-drawer-abort]') : null;
+    var statusEndpoint = root.getAttribute('data-drill-status-endpoint') || '/admin/rollback-drill/status.json';
+    var listEndpoint = root.getAttribute('data-drill-list-endpoint') || '/admin/rollback-drill/drills.json';
+    var actionEndpoint = root.getAttribute('data-drill-action-endpoint') || '/admin/rollback-drill/actions';
+    var refreshLink = document.querySelector('[data-drill-refresh-link]');
+    var trigger = null;
+
+    function announce(message) {
+      if (live) live.textContent = message;
+    }
+
+    function setCheckStatus(message) {
+      if (checkStatus) checkStatus.textContent = message;
+    }
+
+    function focusRow(index) {
+      if (!rows.length) return;
+      var next = Math.max(0, Math.min(rows.length - 1, index));
+      rows.forEach(function (row, i) {
+        row.setAttribute('tabindex', i === next ? '0' : '-1');
+      });
+      rows[next].focus();
+    }
+
+    function rowIndex(row) {
+      return rows.indexOf(row);
+    }
+
+    // 1/2/3：↑/↓、Home/End、Enter
+    if (tbody) {
+      tbody.addEventListener('keydown', function (e) {
+        var row = e.target && e.target.closest ? e.target.closest('[data-drill-run]') : null;
+        if (!row) return;
+        var index = rowIndex(row);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          focusRow(index + 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          focusRow(index - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          focusRow(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          focusRow(rows.length - 1);
+        } else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
+          e.preventDefault();
+          openDrawer(row);
+        }
+      });
+    }
+
+    function fillDrawer(row) {
+      if (!drawer) return;
+      var map = {
+        'data-drawer-key': 'drillKey',
+        'data-drawer-service': 'service',
+        'data-drawer-target': 'targetVersion',
+        'data-drawer-rollback': 'rollbackVersion',
+        'data-drawer-status': 'statusLabel',
+        'data-drawer-progress': 'progress'
+      };
+      Object.keys(map).forEach(function (selector) {
+        var el = drawer.querySelector('[' + selector + ']');
+        if (!el) return;
+        var value = row.getAttribute('data-' + map[selector].replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); }));
+        el.textContent = value || '—';
+      });
+      var drillKey = row.getAttribute('data-drill-key') || '';
+      [startForm, abortForm].forEach(function (form) {
+        if (!form) return;
+        var input = form.querySelector('input[name="run_key"]');
+        if (input) input.value = drillKey;
+      });
+    }
+
+    function focusableInDrawer() {
+      if (!drawer) return [];
+      return Array.prototype.slice.call(drawer.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+    }
+
+    // 3：详情抽屉
+    function openDrawer(row) {
+      if (!drawer) {
+        window.location.href = (row.querySelector('[data-drill-open]') || {}).href || '/admin/rollback-drill';
+        return;
+      }
+      fillDrawer(row);
+      trigger = row;
+      if (typeof drawer.showModal === 'function') {
+        drawer.showModal();
+      } else {
+        drawer.setAttribute('open', 'open');
+      }
+      if (drawerClose) drawerClose.focus();
+      announce('已打开演练 ' + (row.getAttribute('data-drill-key') || '') + ' 详情');
+    }
+
+    function closeDrawer() {
+      if (!drawer) return;
+      if (typeof drawer.close === 'function') {
+        drawer.close();
+      } else {
+        drawer.removeAttribute('open');
+      }
+      if (trigger && trigger.focus) trigger.focus();
+      trigger = null;
+    }
+
+    if (drawerClose) {
+      drawerClose.addEventListener('click', function () { closeDrawer(); });
+    }
+
+    // 10：抽屉焦点陷阱 + Esc 关闭
+    if (drawer) {
+      drawer.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDrawer();
+          return;
+        }
+        if (e.key !== 'Tab') return;
+        var focusable = focusableInDrawer();
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    }
+
+    rows.forEach(function (row) {
+      var opener = row.querySelector('[data-drill-open]');
+      if (opener) {
+        opener.addEventListener('click', function (e) {
+          e.preventDefault();
+          openDrawer(row);
+        });
+      }
+      var button = row.querySelector('[data-drill-open-btn]');
+      if (button) {
+        button.addEventListener('click', function () { openDrawer(row); });
+      }
+    });
+
+    // 4：异步刷新看板
+    function applyStatus(data) {
+      if (!data) return;
+      var latestKey = root.querySelector('[data-drill-latest-key]');
+      if (latestKey) latestKey.textContent = (data.latest && data.latest.drill_key) || '暂无';
+      var latestStatus = root.querySelector('[data-drill-latest-status]');
+      if (latestStatus) {
+        latestStatus.textContent = (data.latest && (data.latest.status_label || data.latest.status)) || '';
+      }
+      var notice = root.querySelector('[data-drill-notice]');
+      if (notice) {
+        notice.textContent = data.notice || '';
+        notice.hidden = !data.notice;
+      }
+      var updated = root.querySelector('[data-drill-updated]');
+      if (updated) {
+        updated.textContent = data.generated_at || '';
+        updated.setAttribute('datetime', data.generated_at || '');
+      }
+      if (data.kpis) {
+        Object.keys(data.kpis).forEach(function (key) {
+          var el = root.querySelector('[data-kpi="' + key + '"] b');
+          if (el) el.textContent = data.kpis[key];
+        });
+      }
+      if (verdict && data.verdict) {
+        verdict.setAttribute('data-verdict', data.verdict);
+        var label = verdict.querySelector('b');
+        if (label) label.textContent = data.verdict_label || data.verdict;
+      }
+      announce('演练看板已刷新');
+    }
+
+    function refreshStatus() {
+      if (refreshLink) refreshLink.setAttribute('aria-busy', 'true');
+      announce('正在刷新演练看板');
+      return fetch(statusEndpoint, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+        .then(function (response) { return response.json(); })
+        .then(function (payload) {
+          if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '刷新失败');
+          applyStatus(payload.data || {});
+          if (refreshLink) refreshLink.removeAttribute('aria-busy');
+        })
+        .catch(function (error) {
+          if (refreshLink) refreshLink.removeAttribute('aria-busy');
+          announce('刷新演练看板失败：' + error.message + '（保留当前数据，可重试）');
+        });
+    }
+
+    if (refreshLink) {
+      refreshLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        refreshStatus();
+      });
+    }
+
+    function submitAction(form) {
+      return fetch(actionEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        credentials: 'same-origin',
+        body: new FormData(form)
+      }).then(function (response) { return response.json(); });
+    }
+
+    // 7/8：推进步骤 + 校验点提交（异步，失败回退原生表单）
+    if (advanceForm) {
+      advanceForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var button = advanceForm.querySelector('button[type="submit"]');
+        if (button) button.disabled = true;
+        announce('正在推进演练步骤…');
+        submitAction(advanceForm)
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '推进失败');
+            announce('步骤已推进：' + ((payload.data && payload.data.step && payload.data.step.name) || ''));
+            window.setTimeout(function () { window.location.reload(); }, 300);
+          })
+          .catch(function (error) {
+            announce('推进步骤失败：' + error.message);
+            if (button) button.disabled = false;
+            advanceForm.submit();
+          });
+      });
+    }
+
+    if (checkForm) {
+      checkForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var button = checkForm.querySelector('button[type="submit"]');
+        if (button) button.disabled = true;
+        setCheckStatus('正在记录校验点…');
+        submitAction(checkForm)
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '记录失败');
+            var blocked = payload.data && payload.data.blocked;
+            setCheckStatus(blocked ? '校验点未通过，演练已阻塞' : '校验点通过');
+            announce(blocked ? '校验点未通过，演练已阻塞' : '校验点已记录并通过');
+            if (button) button.disabled = false;
+            window.setTimeout(function () { window.location.reload(); }, 400);
+          })
+          .catch(function (error) {
+            setCheckStatus('记录校验点失败：' + error.message + '（改为表单提交）');
+            announce('记录校验点失败：' + error.message);
+            if (button) button.disabled = false;
+            checkForm.submit();
+          });
+      });
+    }
+
+    [startForm, abortForm].forEach(function (form) {
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var reason = form.querySelector('input[name="reason"]');
+        if (reason && reason.value.trim() === '') {
+          announce('请填写中止原因');
+          reason.focus();
+          return;
+        }
+        var button = form.querySelector('button[type="submit"]');
+        if (button) button.disabled = true;
+        announce('正在提交演练操作…');
+        submitAction(form)
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error((payload && payload.error && payload.error.message) || '操作失败');
+            announce('演练操作成功');
+            closeDrawer();
+            window.setTimeout(function () { window.location.reload(); }, 400);
+          })
+          .catch(function (error) {
+            announce('演练操作失败：' + error.message);
+            if (button) button.disabled = false;
+            form.submit();
+          });
+      });
+    });
+
+    // 5/6/7/8/9：/ 聚焦筛选、Esc、s 推进、k 校验、? 帮助
+    document.addEventListener('keydown', function (e) {
+      if (!root.isConnected) return;
+      var tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
+      var typing = tag === 'input' || tag === 'select' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+      if (e.key === 'Escape' && !typing) {
+        if (drawer && (drawer.open || drawer.hasAttribute('open'))) {
+          e.preventDefault();
+          closeDrawer();
+          return;
+        }
+        if (filterForm && (filterForm.q.value !== '' || filterForm.status.value !== '' || filterForm.service.value !== '')) {
+          e.preventDefault();
+          if (resetBtn) resetBtn.click();
+          announce('已清除演练筛选');
+        }
+        return;
+      }
+      if (e.key === '?' && !typing) {
+        e.preventDefault();
+        if (help) {
+          help.open = !help.open;
+          announce(help.open ? '已打开键盘快捷键帮助' : '已关闭键盘快捷键帮助');
+        }
+        return;
+      }
+      if ((e.key === 's' || e.key === 'S') && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (stepSelect) {
+          e.preventDefault();
+          stepSelect.focus();
+          announce('已聚焦步骤推进表单');
+        }
+        return;
+      }
+      if ((e.key === 'k' || e.key === 'K') && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (metricSelect) {
+          e.preventDefault();
+          metricSelect.focus();
+          announce('已聚焦校验点表单');
+        }
+        return;
+      }
+      if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (qInput) {
+          e.preventDefault();
+          qInput.focus();
+          announce('已聚焦演练筛选');
+        }
+      }
+    });
+
+    var more = root.querySelector('[data-drill-more]');
+    if (more && tbody) {
+      more.addEventListener('click', function (e) {
+        e.preventDefault();
+        announce('正在加载更多演练…');
+        fetch(listEndpoint + '?' + (more.getAttribute('href') || '').split('?')[1], {
+          headers: { Accept: 'application/json' },
+          credentials: 'same-origin'
+        })
+          .then(function (response) { return response.json(); })
+          .then(function (payload) {
+            if (!payload || payload.ok !== true) throw new Error('加载失败');
+            var items = (payload.data && payload.data.items) || [];
+            items.forEach(function (item) {
+              var tr = document.createElement('tr');
+              tr.setAttribute('data-drill-run', '');
+              tr.setAttribute('data-drill-key', item.drill_key || '');
+              tr.setAttribute('tabindex', '-1');
+              ['drill_key', 'service', 'status_label'].forEach(function (key) {
+                var td = document.createElement('td');
+                td.setAttribute('data-label', key);
+                td.textContent = item[key] || '';
+                tr.appendChild(td);
+              });
+              tbody.appendChild(tr);
+              rows.push(tr);
+            });
+            if (!(payload.data && payload.data.next_cursor)) more.hidden = true;
+            announce('已追加 ' + items.length + ' 条演练记录');
+          })
+          .catch(function (error) {
+            announce('加载更多演练失败：' + error.message + '（可点击链接重试）');
+            more.hidden = false;
+          });
+      });
+    }
+  }
+
+  ready(function () { initRollbackDrill(); });
+})();
+
 
