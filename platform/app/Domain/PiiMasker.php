@@ -63,7 +63,7 @@ final class PiiMasker
                 continue;
             }
             if (isset($map[$k])) {
-                $row[$k] = self::$map[$k]($v);
+                $row[$k] = (string) call_user_func([self::class, $map[$k]], $v);
             }
         }
         return $row;

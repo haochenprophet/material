@@ -14,10 +14,10 @@
 | 计划任务 | 10,000 |
 | 模块 | 10（M01 数据架构 / M02 主体角色 / M03 物料 10M / M04 搜索 / M05 交易 / M06 履约 / M07 网站 / M08 性能 / M09 安全 / M10 交付） |
 | 波次 | 40 × 250 |
-| 已完成（Wave 0 + Wave 1） | **64** |
-| 待办 | 9,936 |
-| 完成度 | 0.64% |
-| 新增测试 | 130 PASS（party-scale 50 / enterprise-360 30 / material-scale-ops 29 / search-sync 21） |
+| 已完成（Wave 0 + Wave 1 + Wave 2） | **90** |
+| 待办 | 9,910 |
+| 完成度 | 0.90% |
+| 新增测试 | 234 PASS（party-scale 50 / enterprise-360 30 / material-scale-ops 29 / search-sync 21 / scale-infra 34 / material-quality 20 / search-scale 21 / party-invitation 29） |
 
 > 说明：已完成项全部对应真实代码/DDL/测试；未实施的 9,936 条保持 PENDING，不冒充完成。状态只能通过 `scale-plan-mark.php` 变更（有审计账本）。
 
@@ -82,6 +82,52 @@
 | M04 | 03001 / 03021 / 03031 / 03071 | 索引构建：设计、同步仓储、文档构造、测试 |
 | M04 | 03421 / 03451 / 03471 | 企业名录：按角色仓储、角色筛选页、页面测试 |
 
+## 2b. Wave 2 交付（26 条）
+
+### 2b.1 数据库
+
+| 文件 | 内容 |
+|---|---|
+| `database/065_party_invitation.sql` | `sc_party_invitation`（token 只存 sha256、过期/撤销/接受状态机） |
+
+### 2b.2 代码
+
+| 文件 | 能力 |
+|---|---|
+| `app/Data/ConsistentHashRing.php` | 虚拟节点一致性哈希；扩容迁移比例实测 <30%（4→5 片） |
+| `app/Domain/CursorPaginator.php` | 游标编码/解码、keyset SQL 片段、下一页判断、深分页保护 |
+| `app/Data/OrderShardRouter.php` | 订单按 `buyer_enterprise_id` 分片、单分片事务、卖家视角强制走读模型、跨分片批量分组 |
+| `app/Domain/PiiMasker.php` | 邮箱/手机/身份证/银行卡脱敏 + 行级脱敏 + 脱敏列审计 |
+| `app/Domain/SloBudgetCalculator.php` | SLO 错误预算、burn rate、发布门禁、多服务取最差 |
+| `app/Domain/MaterialQualityRules.php` | 物料 9 条质量规则（料号/名称/封装/手册/单位/去重键/生命周期） |
+| `app/Data/MaterialImportSession.php` | 可恢复导入会话（批次账本 + 分批 + 断点 + 失败终止） |
+| `app/Data/SearchBulkBuilder.php` | OpenSearch bulk NDJSON 构造（tombstone 软删、500/8MB 切分） |
+| `app/Domain/FacetAggregator.php` | 属性分面聚合 + 数值区间分桶 |
+| `app/Domain/SearchSuggestionBuilder.php` | 前缀建议 + 热度排序 + 混合类型建议 |
+| `app/Repository/PdoPartyInvitationRepository.php` | 邀请创建/接受/撤销/过期（token 哈希、不删除） |
+| `app/Domain/EnterpriseKycService.php` | KYC 提交/审核服务 + 访问审计 |
+| `bin/check-cross-shard-sql.php` | 跨库 JOIN/XA 静态守卫（scanned=372，violations=0） |
+| `bin/scale-metrics.php` | 规模指标导出（计划进度/分片/容量/SLO） |
+| `views/pages/enterprise-detail.php` | 企业详情新增"企业 360"区块（角色/KYC/成员/双角色） |
+
+### 2b.3 Wave 2 已完成任务（26 条）
+
+| 模块 | 任务 ID | 内容 |
+|---|---|---|
+| M01 | 00022 / 00072 / 00831 | 一致性哈希环实现、测试、扩容迁移评估 |
+| M01 | 00982 | 跨库 SQL 静态守卫（CI） |
+| M02 | 01611 / 01621 / 01672 | 成员邀请 DDL、仓储、测试 |
+| M02 | 01732 | KYC 提交/审核服务 |
+| M03 | 02631 / 02671 | 物料质量规则 + 测试 |
+| M03 | 02732 | 可恢复导入会话 |
+| M04 | 03032 / 03072 | bulk 构造 + 测试 |
+| M04 | 03131 / 03331 | 分面聚合、搜索建议 |
+| M05 | 04431 / 04471 | 订单分片路由 + 测试 |
+| M07 | 06251 / 06271 | 企业详情 360 区块 + 页面回归 |
+| M08 | 07231 / 07271 | 游标分页器 + 测试 |
+| M09 | 08231 / 08271 | 脱敏器 + 测试 |
+| M10 | 09081 / 09331 / 09371 | 规模指标导出、SLO 预算、SLO 测试 |
+
 ## 3. 测试与集成
 
 | 项 | 结果 |
@@ -90,19 +136,24 @@
 | `tests/enterprise-360.php` | 30 PASS（含 `/enterprises?role=seller` 渲染） |
 | `tests/material-scale-ops.php` | 29 PASS |
 | `tests/search-sync.php` | 21 PASS |
+| `tests/scale-infra.php` | 34 PASS（哈希环/游标/订单路由/脱敏/SLO/守卫） |
+| `tests/material-quality.php` | 20 PASS（质量规则 + 导入会话） |
+| `tests/search-scale.php` | 21 PASS（分面/建议/bulk） |
+| `tests/party-invitation.php` | 29 PASS（邀请/KYC 服务/详情页） |
+| `bin/check-cross-shard-sql.php` | scanned=372，violations=0 |
 | `bin/verify.php` | 新增 15 个必需文件登记；0 FAIL（跑前先 `snapshot.php` 刷新 manifest） |
 | `bin/run-domain-tests.php` | 新增 4 个模块（party-scale / enterprise-360 / material-scale-ops / search-sync） |
 | 数据库连接 | 全程无；测试用内存 SQLite |
 | 生产数据 | 未触碰；未执行任何 DDL/DML/删除 |
 
-## 4. 下一批（Wave 2 建议）
+## 4. 下一批（Wave 3 建议）
 
-1. **M02 剩余**：企业成员邀请链路落库、KYC 审核接口/后台页、角色冻结与风控联动。
-2. **M03 剩余**：`material` 真实分区 DDL 评审与执行（需人工确认）、导入器接入 064 账本、去重复核页。
-3. **M04 剩余**：搜索索引实际写入（OpenSearch bulk）、搜索建议、聚合筛选、埋点。
-4. **M05/M06**：需求/RFQ/报价、库存预占、物流轨迹（对应既有 service 的规模改造）。
-5. **M07**：企业详情 360 区块、买家/卖家工作台角色视图、移动端 390px 适配。
-6. **M08–M10**：慢查询治理、跨库 SQL 拦截接入 CI、SLO 与容量水位。
+1. **M02 剩余**：邀请接受后的角色开通编排、KYC 审核后台页、主体冻结/风控联动。
+2. **M03 剩余**：`material` 分区 DDL 评审与执行（需人工确认）、导入器接 064/065 账本、去重复核页。
+3. **M04 剩余**：OpenSearch 真实 bulk 发送与重试、搜索埋点、缓存与降级。
+4. **M05/M06**：RFQ/报价/合同规模化、库存预占与物流轨迹分片改造。
+5. **M07**：买家/卖家工作台角色视图、移动端 390px 适配、SEO 落地页。
+6. **M08–M10**：慢查询治理接入 CI、容量水位告警、备份恢复演练。
 
 ## 5. 阻塞与依赖
 
@@ -127,6 +178,11 @@
 | 企业 360/KYC | `php platform/tests/enterprise-360.php` | `PASS 30 / FAIL 0` |
 | 物料运维 | `php platform/tests/material-scale-ops.php` | `PASS 29 / FAIL 0` |
 | 搜索同步 | `php platform/tests/search-sync.php` | `PASS 21 / FAIL 0` |
-| 队列状态 | `php platform/bin/scale-plan-status.php` | `total=10000 DONE=64` |
+| 规模基础设施 | `php platform/tests/scale-infra.php` | `PASS 34 / FAIL 0` |
+| 物料质量/导入 | `php platform/tests/material-quality.php` | `PASS 20 / FAIL 0` |
+| 搜索规模化 | `php platform/tests/search-scale.php` | `PASS 21 / FAIL 0` |
+| 邀请/KYC 服务 | `php platform/tests/party-invitation.php` | `PASS 29 / FAIL 0` |
+| 跨库 SQL 守卫 | `php platform/bin/check-cross-shard-sql.php` | `violations=0` |
+| 队列状态 | `php platform/bin/scale-plan-status.php` | `total=10000 DONE=90` |
 | 全站自检 | `php platform/bin/verify.php` | 0 FAIL |
 | 删除合规 | 本波无删除 | 账本无删除记录 |

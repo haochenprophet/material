@@ -49,7 +49,8 @@ final class MaterialImportSession
 
     public function advance(int $rows, int $failed = 0): void
     {
-        if ($rows < 0 || $failed < 0 || $rows + $failed > $this->batchSize) {
+        // failed 是本批已处理行中的失败数（⊆ rows），不额外增加处理量
+        if ($rows < 0 || $failed < 0 || $failed > $rows || $rows > $this->batchSize) {
             throw new InvalidArgumentException('推进行数非法');
         }
         $this->processed = min($this->totalRows, $this->processed + $rows);

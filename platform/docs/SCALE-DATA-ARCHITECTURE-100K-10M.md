@@ -193,11 +193,30 @@
 | 名录角色筛选 | `views/pages/enterprises.php`（`?role=`） | chip 切换 + 游标分页保留筛选 |
 | 测试 | `tests/enterprise-360.php` 30 / `material-scale-ops.php` 29 / `search-sync.php` 21 | **合计 130 PASS** |
 
+### 6.1c Wave 2 追加交付（基础设施 / 搜索规模化 / 运维工具）
+
+| 能力 | 代码 | 验证 |
+|---|---|---|
+| 一致性哈希扩容 | `app/Data/ConsistentHashRing.php` | 4→5 片迁移 <30% |
+| 游标分页 | `app/Domain/CursorPaginator.php` | keyset 片段、游标编解码、深分页保护 |
+| 订单分片路由 | `app/Data/OrderShardRouter.php` | 买家分片本地事务；卖家强制读模型 |
+| 敏感数据脱敏 | `app/Domain/PiiMasker.php` | 邮箱/手机/证件/银行卡 + 行级 |
+| SLO 预算 | `app/Domain/SloBudgetCalculator.php` | burn rate + 发布门禁 |
+| 物料质量规则 | `app/Domain/MaterialQualityRules.php` | 9 条规则 + 批量汇总 |
+| 可恢复导入 | `app/Data/MaterialImportSession.php`（接 064 导入账本） | 断点/进度/失败终止 |
+| 搜索 bulk/分面/建议 | `app/Data/SearchBulkBuilder.php`、`app/Domain/FacetAggregator.php`、`app/Domain/SearchSuggestionBuilder.php` | NDJSON、区间分桶、前缀建议 |
+| 成员邀请 | `app/Repository/PdoPartyInvitationRepository.php`、`database/065_party_invitation.sql` | token 哈希、过期/撤销/接受 |
+| KYC 服务 | `app/Domain/EnterpriseKycService.php` | 提交/审核 + 访问审计 |
+| 跨库 SQL 守卫 | `bin/check-cross-shard-sql.php` | scanned=372，violations=0 |
+| 规模指标 | `bin/scale-metrics.php` | 计划/分片/容量/SLO 输出 |
+| 企业详情 360 | `views/pages/enterprise-detail.php` | 角色/KYC/成员/双角色区块 |
+| 测试 | `tests/scale-infra.php` 34 / `material-quality.php` 20 / `search-scale.php` 21 / `party-invitation.php` 29 | **合计 234 PASS** |
+
 ### 6.2 验收标准
 
 1. `php platform/bin/verify.php` 通过（含 `/scale` 路由烟测）；
-2. `php platform/tests/party-scale.php` 50 PASS；`enterprise-360.php` 30 PASS；`material-scale-ops.php` 29 PASS；`search-sync.php` 21 PASS；
-3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 64 / PENDING ≤ 9936`；
+2. 规模域测试合计 234 PASS（party-scale 50 / enterprise-360 30 / material-scale-ops 29 / search-sync 21 / scale-infra 34 / material-quality 20 / search-scale 21 / party-invitation 29）；
+3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 90 / PENDING ≤ 9910`；
 4. 迁移 `061`–`064` 为纯 additive，可在 `mats_platform_rebuild_*` 空库重建；
 5. 未触碰生产库、未执行任何删除。
 
@@ -218,5 +237,5 @@
 - 队列：`docs/SCALE-TASK-QUEUE-10000.md`（10 模块 × 10 功能 × 10 动作 × 10 批次 = 10,000）
 - 机器可读：`storage/scale-plan-10000.csv`
 - 状态工具：`php platform/bin/scale-plan-status.php`、`php platform/bin/scale-plan-mark.php`
-- 已完成 64 条（Wave 0 38 + Wave 1 26）即本文第 6.1/6.1b 节交付物；
+- 已完成 90 条（Wave 0 38 + Wave 1 26 + Wave 2 26）即本文第 6.1/6.1b/6.1c 节交付物；
 - 执行记录：`docs/SCALE-10000-EXECUTION-LOG.md`。

@@ -18,6 +18,10 @@ $modules = [
     'enterprise-360' => '企业360/KYC/访问策略',
     'material-scale-ops' => '物料分区/导入/去重/质量',
     'search-sync' => '搜索文档与索引同步',
+    'party-invitation' => '成员邀请/KYC服务',
+    'material-quality' => '物料质量与导入会话',
+    'search-scale' => '搜索分面/建议/bulk',
+    'scale-infra' => '哈希环/游标/订单分片/脱敏/SLO',
 ];
 $failed = 0;
 $ran = 0;

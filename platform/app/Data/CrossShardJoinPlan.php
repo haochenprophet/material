@@ -67,7 +67,9 @@ final class CrossShardJoinPlan
         $guidance = [];
         $s = strtolower(preg_replace('/\s+/', ' ', $sql) ?? $sql);
 
-        if (preg_match('/\bjoin\s+`?[a-z0-9_]+`?\s*\./i', $s)) {
+        // 元数据查询（information_schema/performance_schema）允许 JOIN，不算业务跨库
+        $metaJoin = (bool) preg_match('/\bjoin\s+`?(?:information_schema|performance_schema)`?\s*\./i', $s);
+        if (!$metaJoin && preg_match('/\bjoin\s+`?[a-z0-9_]+`?\s*\./i', $s)) {
             $reasons[] = self::FORBIDDEN['cross_database_join'];
             $guidance[] = '改为两次单库查询 + 应用层归并（见 plan()），或用读模型';
         }
