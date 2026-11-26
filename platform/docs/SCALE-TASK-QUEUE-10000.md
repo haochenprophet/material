@@ -129,16 +129,16 @@
 | SCALE-00038 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A04 服务 | P2 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · 服务 · 批次8/10 | database/ app/Data/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-00039 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A04 服务 | P2 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · 服务 · 批次9/10 | database/ app/Data/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-00040 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A04 服务 | P2 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · 服务 · 批次10/10 | database/ app/Data/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-00041 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P0 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次1/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-00042 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P0 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次2/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-00043 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P0 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次3/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-00044 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P1 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次4/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-00045 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P1 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次5/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-00046 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P1 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次6/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-00047 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P1 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次7/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-00048 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P2 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次8/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-00049 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P2 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次9/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-00050 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P2 | 后端 | PENDING | 数据架构与分片 · 分片键与路由 · API · 批次10/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00041 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P0 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次1/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00042 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P0 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次2/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00043 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P0 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次3/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00044 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P1 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次4/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00045 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P1 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次5/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00046 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P1 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次6/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00047 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P1 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次7/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00048 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P2 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次8/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00049 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P2 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次9/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-00050 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A05 API | P2 | 后端 | DONE | 数据架构与分片 · 分片键与路由 · API · 批次10/10 | database/ app/Data/ app/Domain/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-00051 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A06 页面 | P0 | 前端 | PENDING | 数据架构与分片 · 分片键与路由 · 页面 · 批次1/10 | database/ app/Data/ app/Domain/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
 | SCALE-00052 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A06 页面 | P0 | 前端 | PENDING | 数据架构与分片 · 分片键与路由 · 页面 · 批次2/10 | database/ app/Data/ app/Domain/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
 | SCALE-00053 | 1 | S1 | M01 数据架构与分片 | F01 分片键与路由 | A06 页面 | P0 | 前端 | PENDING | 数据架构与分片 · 分片键与路由 · 页面 · 批次3/10 | database/ app/Data/ app/Domain/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
