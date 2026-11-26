@@ -9,7 +9,11 @@ $d = $dbProduct !== null ? (new CatalogDetailPresenter())->present($dbProduct) :
 $productJsonLd = null;
 if ($dbProduct !== null && Database::configured()) {
     $ldUrl = Cui::url('/p/p' . (int) ($dbProduct['listing_id'] ?? 0));
-    $price = isset($dbProduct['price']) && is_numeric($dbProduct['price']) ? (float) $dbProduct['price'] : null;
+    $priceRaw = $dbProduct['price'] ?? $d['price'] ?? null;
+    $price = is_numeric($priceRaw) ? (float) $priceRaw : null;
+    if ($price === null && is_string($priceRaw)) {
+        $price = preg_match('/(\d+(?:\.\d+)?)/', $priceRaw, $m) === 1 ? (float) $m[1] : null;
+    }
     $productJsonLd = [
         '@context' => 'https://schema.org',
         '@type' => 'Product',

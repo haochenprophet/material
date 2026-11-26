@@ -279,6 +279,23 @@ $domains = [
 ];
 $rows = [];
 $n = 0;
+$done = [
+    'SEO-001' => 'CuiLayout robots 选项',
+    'SEO-002' => '私有页面 noindex',
+    'SEO-003' => '搜索页 noindex,follow',
+    'SEO-004' => '搜索筛选/排序 URL 继承 noindex',
+    'SEO-006' => '商品不存在 404',
+    'SITEMAP-002' => '商品 sitemap 197 条',
+    'SITEMAP-005' => 'sitemap lastmod',
+    'STRUCT-001' => 'Product JSON-LD',
+    'STRUCT-002' => 'Offer JSON-LD',
+    'STRUCT-006' => 'BreadcrumbList',
+    'QUERY-001' => 'Ω/ohm 归一',
+    'QUERY-003' => '0603/1608 封装映射',
+    'QUERY-004' => '品牌别名',
+    'RANK-002' => '精确 MPN 置顶',
+    'MYSQL-017' => '083 FULLTEXT 评审稿',
+];
 foreach ($domains as $code => $domain) {
     foreach ($domain['actions'] as $i => $action) {
         $n++;
@@ -292,7 +309,7 @@ foreach ($domains as $code => $domain) {
             'priority' => $priority,
             'files' => $domain['hint'],
             'acceptance' => '实现真实代码并通过对应测试；可回滚；不执行未确认的破坏性 DDL；有验证证据',
-            'status' => 'PENDING',
+            'status' => isset($done[$id]) ? 'DONE' : 'PENDING',
         ];
     }
 }
@@ -327,10 +344,10 @@ foreach ($byDomain as $code => $list) {
     $md[] = '';
     $md[] = '### ' . $code . ' · ' . $list[0]['domain_label'];
     $md[] = '';
-    $md[] = '| ID | 优先级 | 动作 | 落点 | 验收 |';
-    $md[] = '|---|---|---|---|---|';
+    $md[] = '| ID | 优先级 | 状态 | 动作 | 落点 | 验收 |';
+    $md[] = '|---|---|---|---|---|---|';
     foreach ($list as $r) {
-        $md[] = '| ' . $r['id'] . ' | ' . $r['priority'] . ' | ' . $r['action'] . ' | `' . $r['files'] . '` | ' . $r['acceptance'] . ' |';
+        $md[] = '| ' . $r['id'] . ' | ' . $r['priority'] . ' | ' . $r['status'] . ' | ' . $r['action'] . ' | `' . $r['files'] . '` | ' . $r['acceptance'] . ' |';
     }
 }
 file_put_contents($docPath, implode(PHP_EOL, $md) . PHP_EOL);

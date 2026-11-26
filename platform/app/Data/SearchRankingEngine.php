@@ -90,11 +90,12 @@ final class SearchRankingEngine
         $docs = $this->index[$name] ?? [];
         $stats = $this->stats[$name] ?? ['n' => 0, 'avgdl' => 1.0, 'df' => [], 'vocab' => []];
         $terms = $this->parser->tokens($query);
-        $ranked = $this->scoreDocs($docs, $stats, $terms, $filters);
+        $normalizedQuery = $this->parser->normalize($query);
+        $ranked = $this->scoreDocs($docs, $stats, $terms, $filters, $normalizedQuery);
         if ($ranked === [] && $terms !== []) {
             $expanded = $this->expandTypos($terms, array_keys($stats['vocab']));
             if ($expanded !== $terms) {
-                $ranked = $this->scoreDocs($docs, $stats, $expanded, $filters);
+                $ranked = $this->scoreDocs($docs, $stats, $expanded, $filters, $normalizedQuery);
                 foreach ($ranked as &$row) {
                     $row['typo'] = true;
                     $row['matched_terms'] = $expanded;
@@ -107,7 +108,7 @@ final class SearchRankingEngine
     }
 
     /** @param array<int,array<string,mixed>> $docs @param array<string,mixed> $stats @param list<string> $terms @param array<string,mixed> $filters @return array<int,array<string,mixed>> */
-    private function scoreDocs(array $docs, array $stats, array $terms, array $filters): array
+    private function scoreDocs(array $docs, array $stats, array $terms, array $filters, string $normalizedQuery = ''): array
     {
         $n = max(1, (int) ($stats['n'] ?? 1));
         $avgdl = max(1.0, (float) ($stats['avgdl'] ?? 1.0));
@@ -149,7 +150,8 @@ final class SearchRankingEngine
                     $score += $termScore;
                 }
             }
-            if ($terms !== [] && $matched === 0) {
+            $identifierScore = $this->identifierBoost($doc['meta'], $normalizedQuery);
+            if ($terms !== [] && $matched === 0 && $identifierScore <= 0.0) {
                 continue;
             }
             if ($terms !== [] && $matched < count($terms)) {
@@ -157,6 +159,7 @@ final class SearchRankingEngine
             }
             $score *= $this->freshnessFactor($doc['meta']);
             $score += $this->qualityBoost($doc['meta']);
+            $score += $identifierScore;
             $snippetBody = $doc['body'] !== '' ? $doc['body'] : $doc['title'];
             $out[] = $doc + [
                 'score' => round($score, 6),
@@ -200,6 +203,28 @@ final class SearchRankingEngine
             $boost += 0.03;
         }
         return $boost;
+    }
+
+    /** 精确料号/型号优先：B2B 搜索中 MPN 命中不能被模糊词项压过。 */
+    private function identifierBoost(array $meta, string $normalizedQuery): float
+    {
+        $query = mb_strtolower(trim($normalizedQuery), 'UTF-8');
+        if ($query === '') {
+            return 0.0;
+        }
+        foreach (['part_number', 'mpn', 'part_no', 'code', 'sku'] as $key) {
+            $value = mb_strtolower(trim((string) ($meta[$key] ?? '')), 'UTF-8');
+            if ($value === '') {
+                continue;
+            }
+            if ($query === $value) {
+                return 10.0;
+            }
+            if (mb_strlen($value) >= 4 && (str_contains($query, $value) || str_contains($value, $query))) {
+                return 0.8;
+            }
+        }
+        return 0.0;
     }
 
     /** @return list<string> */

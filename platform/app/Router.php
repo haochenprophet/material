@@ -2063,6 +2063,13 @@ final class CuiRouter
                 $data['model'] = self::riskModel();
                 $route['layout']['description'] = '交易风控：评估 → 复核 → 放行/拦截 → 关闭，风险分与命中规则全程留痕，黑名单通知 dry-run。';
             }
+            if (($route['view'] ?? '') === 'detail' && CatalogRepositoryFactory::source() === 'db') {
+                $detailId = (string) ($data['id'] ?? $params['id'] ?? '');
+                if ($detailId === '' || CatalogRepositoryFactory::make()->find($detailId) === null) {
+                    CuiPage::notFound('物料不存在');
+                    return;
+                }
+            }
             CuiPage::render((string) $route['view'], $data, (array) ($route['layout'] ?? []));
             return;
         }

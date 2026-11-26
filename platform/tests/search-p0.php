@@ -34,6 +34,15 @@ p0_check('品牌别名 村田→murata', in_array('村田', $brand, true) && in_
 $mpn = $parser->tokens('TE-170364-1');
 p0_check('型号整串保留', in_array('te-170364-1', $mpn, true));
 
+$engine = new SearchRankingEngine($parser);
+$engine->indexDocs('exact', [
+    ['id' => 'a', 'title' => '通用连接器', 'body' => '连接器 4pin', 'tags' => ['连接器'], 'meta' => ['part_number' => 'TE-170364-1']],
+    ['id' => 'b', 'title' => 'TE 连接器', 'body' => 'TE 连接器 4pin', 'tags' => ['连接器'], 'meta' => ['part_number' => 'TE-000001']],
+]);
+$ranked = $engine->search('exact', 'TE-170364-1', [], 5);
+p0_check('精确 MPN 置顶', isset($ranked[0]) && $ranked[0]['id'] === 'a');
+p0_check('Router 商品不存在 404', str_contains($router, "CuiPage::notFound('物料不存在')"));
+
 $queue = dirname(__DIR__) . '/storage/search-code-tasks-200.csv';
 $rows = is_file($queue) ? array_map(static fn(string $line): array => str_getcsv($line, ',', '"', ''), file($queue, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)) : [];
 $data = array_slice($rows, 1);
