@@ -22,6 +22,7 @@ $checks = [
     'verify' => PLATFORM_PATH . '/bin/verify.php',
     'domain' => PLATFORM_PATH . '/tests/run.php',
     'api' => PLATFORM_PATH . '/tests/api.php',
+    'api_rate_limit' => PLATFORM_PATH . '/tests/api-rate-limit.php',
     'db' => PLATFORM_PATH . '/tests/db.php',
     'auth' => PLATFORM_PATH . '/tests/auth.php',
     'login_throttle' => PLATFORM_PATH . '/tests/login-throttle.php',

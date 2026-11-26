@@ -15,18 +15,21 @@ final class ApiRateLimiter
         $now ??= time();
         $window = intdiv($now, 60) * 60;
         $limit = max(1, $limit);
-        $stmt = $this->pdo->prepare('SELECT count FROM api_rate_limit WHERE token_id=? AND window_start=?');
-        $stmt->execute([$tokenId, $window]);
-        $count = $stmt->fetchColumn();
-        if ($count === false) {
-            $this->pdo->prepare('INSERT INTO api_rate_limit (token_id,window_start,count) VALUES (?,?,1)')->execute([$tokenId, $window]);
+        // 原子递增：先条件 UPDATE，再 INSERT 抢窗口，避免 SELECT→INSERT 竞态放大限额。
+        $update = $this->pdo->prepare('UPDATE api_rate_limit SET count=count+1 WHERE token_id=? AND window_start=? AND count < ?');
+        $update->execute([$tokenId, $window, $limit]);
+        if ($update->rowCount() > 0) {
             return true;
         }
-        $count = (int) $count;
-        if ($count >= $limit) {
-            return false;
+        try {
+            $this->pdo->prepare('INSERT INTO api_rate_limit (token_id,window_start,count) VALUES (?,?,1)')->execute([$tokenId, $window]);
+            return true;
+        } catch (PDOException $e) {
+            // 并发下唯一键冲突代表窗口已被其他请求占用/已满；其他错误继续抛出。
+            if ((string) $e->getCode() === '23000') {
+                return false;
+            }
+            throw $e;
         }
-        $this->pdo->prepare('UPDATE api_rate_limit SET count=count+1 WHERE token_id=? AND window_start=?')->execute([$tokenId, $window]);
-        return true;
     }
 }
