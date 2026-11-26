@@ -2,7 +2,7 @@
 declare(strict_types=1);
 $tasks=[];$summary=['todo'=>0,'doing'=>0,'blocked'=>0,'review'=>0,'done'=>0,'cancelled'=>0];$planner=new TaskPlanner();$uid=0;
 if(Auth::check()){$uid=(int)(Auth::user()['id']??0);}
-if(Database::configured()){try{$repo=new PdoTaskRepository(Database::pdo());$tasks=$repo->list('',null,(string)($_GET['status']??''));$summary=$repo->summary();}catch(Throwable){}}
+if(Database::configured()){try{$repo=new PdoTaskRepository(Database::pdo());$tasks=$repo->list('',null,(string)($_GET['status']??''));$summary=$repo->summary();}catch (Throwable $e) { AppLog::warning(__FILE__, $e); }}
 $notice=Cui::flash('task_notice');$error=Cui::flash('task_error');
 $roles=['buyer'=>'买家','seller'=>'卖家','merchant'=>'商家','enterprise'=>'企业','platform'=>'平台'];
 $statuses=['todo'=>'待办','doing'=>'进行中','blocked'=>'阻塞','review'=>'待验收','done'=>'完成','cancelled'=>'取消'];

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 $files=[];$used=0;$quota=0;$uid=0;
 if(Auth::check()){$u=Auth::user();$uid=(int)($u['id']??0);$ent=isset($u['enterprise_id'])?(int)$u['enterprise_id']:null;}
-if(Database::configured()&&$uid>0){try{$repo=new PdoFileRepository(Database::pdo());$files=$repo->listForUser($uid,$ent??null);$used=$repo->usedBytes($uid);$quota=$repo->quotaBytes();}catch(Throwable){}}
+if(Database::configured()&&$uid>0){try{$repo=new PdoFileRepository(Database::pdo());$files=$repo->listForUser($uid,$ent??null);$used=$repo->usedBytes($uid);$quota=$repo->quotaBytes();}catch (Throwable $e) { AppLog::warning(__FILE__, $e); }}
 $notice=Cui::flash('file_notice');$error=Cui::flash('file_error');
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'文件管理']]);
 echo CuiPageHeader::render(['title'=>'文件管理','subtitle'=>'上传、下载、分类、版本、分享、回收站与配额；元数据入库，文件内容按哈希存储。','actions'=>[CuiButton::render(['label'=>'消息中心','href'=>'/messages'])]]);

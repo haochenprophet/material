@@ -15,7 +15,7 @@ if (Database::configured()) {
             $buyer = $repo->buyerSummary(Auth::id(), 0);
             $orders = $repo->recentBuyerOrders(Auth::id(), 0);
         }
-    } catch (Throwable) {}
+    } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '财务总览']]);
 echo CuiPageHeader::render([

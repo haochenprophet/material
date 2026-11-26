@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 $materials=[];$forecasts=[];$policy=null;$part=trim((string)($_GET['part']??''));$warehouse=trim((string)($_GET['warehouse']??'DEFAULT'));
-if(Database::configured()){try{$repo=new PdoInventoryForecastRepository(Database::pdo());$materials=$repo->materials();if($part!==''){$forecasts=$repo->latest($part,$warehouse);$policy=$repo->policy($part,$warehouse);}}catch(Throwable){}}
+if(Database::configured()){try{$repo=new PdoInventoryForecastRepository(Database::pdo());$materials=$repo->materials();if($part!==''){$forecasts=$repo->latest($part,$warehouse);$policy=$repo->policy($part,$warehouse);}}catch (Throwable $e) { AppLog::warning(__FILE__, $e); }}
 $notice=Cui::flash('inv_notice');$error=Cui::flash('inv_error');
 $labels=[7=>'1周',30=>'1个月',90=>'1个季度',180=>'半年',365=>'1年'];
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'库存管理']]);

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 $cases=[];$summary=['total'=>0,'open'=>0,'at_risk'=>0,'closed'=>0];$selected=(int)($_GET['c']??0);$case=null;$events=[];$notifications=[];
-if(Database::configured()){try{$repo=new PdoSupplyFollowupRepository(Database::pdo());$cases=$repo->cases();$summary=$repo->summary();if($selected>0){$case=$repo->find($selected);if($case!==null){$events=$repo->events($selected);$notifications=$repo->notifications($selected);}}}catch(Throwable){}}
+if(Database::configured()){try{$repo=new PdoSupplyFollowupRepository(Database::pdo());$cases=$repo->cases();$summary=$repo->summary();if($selected>0){$case=$repo->find($selected);if($case!==null){$events=$repo->events($selected);$notifications=$repo->notifications($selected);}}}catch (Throwable $e) { AppLog::warning(__FILE__, $e); }}
 $notice=Cui::flash('fu_notice');$error=Cui::flash('fu_error');
 $stages=['material_ready'=>'备料','production'=>'生产','transport'=>'运输','logistics'=>'物流','delivery'=>'交付','inspection'=>'检验','payment'=>'付款','closed'=>'关闭'];
 $next=['material_ready'=>'production','production'=>'transport','transport'=>'logistics','logistics'=>'delivery','delivery'=>'inspection','inspection'=>'payment','payment'=>'closed'];

@@ -20,7 +20,7 @@ if (Database::configured()) {
             if ($due > 0) { $receivables[] = ['account' => 'order', 'amount' => $due, 'due_days' => max(0, (int) floor((time() - strtotime((string) $o['created_at'])) / 86400))]; }
         }
         $aging = $engine->aging($receivables);
-    } catch (Throwable) {}
+    } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'财务中心','href'=>'/finance'],['label'=>'财务报表']]);
 echo CuiPageHeader::render(['title'=>'财务报表','subtitle'=>'利润表、应收账龄、现金流、预算差异；数据来自销售订单与结算。','actions'=>[CuiButton::render(['label'=>'返回财务','href'=>'/finance']),CuiButton::render(['label'=>'导出 CSV','href'=>'/finance'])]]);

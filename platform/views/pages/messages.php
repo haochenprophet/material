@@ -14,7 +14,7 @@ if (Database::configured() && $uid > 0) {
             $messages = $repo->messages($selected, $uid);
             $repo->markRead($selected, $uid);
         }
-    } catch (Throwable) {}
+    } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'消息中心']]);
 echo CuiPageHeader::render(['title'=>'消息中心','subtitle'=>'一对一、买家/卖家联系、多人协作会话；页面自动轮询新消息。','actions'=>[CuiButton::render(['label'=>'买家中心','href'=>'/account']),CuiButton::render(['label'=>'卖家工作台','href'=>'/seller'])]]);

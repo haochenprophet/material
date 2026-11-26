@@ -4,7 +4,7 @@ $types=['buyer'=>'买家服务','seller'=>'卖家服务','merchant'=>'商家服�
 $categories=['账号与认证','订单与合同','交付与物流','质量与售后','结算与发票','库存与预测','技术支持','其他'];
 $tickets=[];$selected=(int)($_GET['t']??0);$ticket=null;$replies=[];$summary=['total'=>0,'open'=>0,'overdue'=>0,'resolved'=>0];$uid=0;
 if(Auth::check()){$u=Auth::user();$uid=(int)($u['id']??0);}
-if(Database::configured()&&$uid>0){try{$repo=new PdoServiceTicketRepository(Database::pdo());$tickets=$repo->ticketsForUser($uid);$summary=$repo->summary();if($selected>0){$ticket=$repo->find($selected);if($ticket!==null){$replies=$repo->replies($selected);}}}catch(Throwable){}}
+if(Database::configured()&&$uid>0){try{$repo=new PdoServiceTicketRepository(Database::pdo());$tickets=$repo->ticketsForUser($uid);$summary=$repo->summary();if($selected>0){$ticket=$repo->find($selected);if($ticket!==null){$replies=$repo->replies($selected);}}}catch (Throwable $e) { AppLog::warning(__FILE__, $e); }}
 $notice=Cui::flash('sv_notice');$error=Cui::flash('sv_error');
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'客户服务']]);
 echo CuiPageHeader::render(['title'=>'客户服务平台','subtitle'=>'买家、卖家、商家、企业统一工单；分类、优先级、SLA、回复与解决闭环。','actions'=>[CuiButton::render(['label'=>'买家中心','href'=>'/account']),CuiButton::render(['label'=>'消息中心','href'=>'/messages'])]]);

@@ -11,7 +11,7 @@ if (Database::configured()) {
         $daily = array_slice($snapshot->timeSeries($orders), -14);
         $topSellers = $snapshot->top($orders, 'seller_org_id', 5);
         $topBuyers = $snapshot->top($orders, 'buyer_user_id', 5);
-    } catch (Throwable) {}
+    } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'数据快照']]);
 echo CuiPageHeader::render(['title'=>'运营数据快照','subtitle'=>'订单、结算、环比、趋势与 Top 榜单；只读聚合，不展示买家隐私。','actions'=>[CuiButton::render(['label'=>'财务总览','href'=>'/finance']),CuiButton::render(['label'=>'线索与广告','href'=>'/leads'])]]);

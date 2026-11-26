@@ -80,7 +80,7 @@ final class EntityInteractionService
                 $s = $this->pdo->prepare('SELECT display_name FROM user WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn(); return $v !== false ? (string) $v : '卖家';
             }
             if ($type === 'bom') { return 'BOM ' . $id; }
-        } catch (Throwable) {}
+        } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
         return self::typeLabel($type);
     }
 

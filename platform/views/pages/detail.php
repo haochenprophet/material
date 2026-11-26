@@ -108,7 +108,7 @@ if ($dbProduct === null && (($id ?? 'p1') !== 'p1')) {
 $commentCount = 0;
 $commentEntityId = (string) ($dbProduct['material_id'] ?? $d['id']);
 if (Database::configured()) {
-    try { $commentCount = (new PdoCommentRepository(Database::pdo()))->count('material', $commentEntityId); } catch (Throwable) {}
+    try { $commentCount = (new PdoCommentRepository(Database::pdo()))->count('material', $commentEntityId); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 echo CuiBreadcrumb::render($d['crumbs']);
 if ($productJsonLd !== null) {

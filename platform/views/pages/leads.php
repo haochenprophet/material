@@ -7,7 +7,7 @@ if (Database::configured()) {
         $leads = $repo->leads();
         $summary = $repo->summary();
         $customers = (new PdoBuyerCrmRepository(Database::pdo()))->customers();
-    } catch (Throwable) {}
+    } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'线索与广告']]);
 echo CuiPageHeader::render(['title'=>'线索与广告','subtitle'=>'来源、活动、评分、跟进、赢单；把广告投入转成可追踪商机。','actions'=>[CuiButton::render(['label'=>'客户与商机','href'=>'/customers'])]]);

@@ -4,7 +4,7 @@ $materials = []; $requests = []; $pending = []; $procurements = []; $summary = [
 $uid = Auth::check() ? (int) (Auth::user()['id'] ?? 0) : 0;
 $enterpriseId = null;
 if (Database::configured() && $uid > 0) {
-    try { $enterpriseId = (new PdoEnterpriseRepository(Database::pdo()))->enterpriseIdForUser($uid); } catch (Throwable) {}
+    try { $enterpriseId = (new PdoEnterpriseRepository(Database::pdo()))->enterpriseIdForUser($uid); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 if (Database::configured()) {
     try {
@@ -16,7 +16,7 @@ if (Database::configured()) {
         $summary = $repo->summary();
         $altPart = trim((string) ($_GET['alt'] ?? ''));
         if ($altPart !== '') { $alternatives = $repo->alternatives($altPart); }
-    } catch (Throwable) {}
+    } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 $notice = Cui::flash('em_notice'); $error = Cui::flash('em_error');
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'企业模块','href'=>'/enterprise'],['label'=>'物料流程']]);
