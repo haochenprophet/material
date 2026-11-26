@@ -55,7 +55,7 @@ if ($dbProduct !== null && Database::configured()) {
     foreach ((array) ($d['crumbs'] ?? []) as $crumb) {
         if (!is_array($crumb) || empty($crumb['label'])) { continue; }
         $item = ['@type' => 'ListItem', 'position' => $position++, 'name' => (string) $crumb['label']];
-        if (!empty($crumb['href'])) { $item['item'] = Cui::url((string) $crumb['href']); }
+        if (!empty($crumb['href'])) { $item['item'] = Cui::absoluteUrl((string) $crumb['href']); }
         $crumbs[] = $item;
     }
     if ($crumbs !== []) {
