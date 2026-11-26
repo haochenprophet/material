@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.21.0 — 2026-11-26
+
+### Emoji Selection Preview & Reply Polish
+- 表情面板新增选中计数、emoji 芯片、正文预览、点击高亮、撤销上一个、完成按钮。
+- 回复窗口继续完善上下文引用、自动增高、移动端和选中预览。
+- 新增 REPLY-EMOJI-PREVIEW-OPTIMIZATION-100.md（100 条方案）。
+
 ## 3.20.0 — 2026-11-26
 
 ### Reply Composer Full Upgrade

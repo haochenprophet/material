@@ -8,6 +8,15 @@ declare(strict_types=1);
     <span>共 <?= EmojiCatalog::count() ?> 个 · 点击插入光标位置</span>
     <button type="button" class="comment-emoji-close" data-emoji-close aria-label="关闭表情面板">×</button>
   </div>
+  <div class="comment-emoji-preview" data-emoji-preview>
+    <div class="comment-emoji-preview-head">
+      <span>已插入 <b data-emoji-selected-count>0</b> 个表情</span>
+      <button type="button" class="comment-emoji-undo" data-emoji-undo disabled>撤销上一个</button>
+    </div>
+    <div class="comment-emoji-chips" data-emoji-chips aria-hidden="true"></div>
+    <p class="comment-emoji-preview-text" data-emoji-preview-text>点击表情后，这里显示正文预览</p>
+    <span class="sr-only" data-emoji-live aria-live="polite"></span>
+  </div>
   <label class="sr-only" for="comment-emoji-search">搜索表情</label>
   <input id="comment-emoji-search" class="input comment-emoji-search" type="search" placeholder="搜索：价格、物流、质量、感谢…" autocomplete="off" data-emoji-search>
   <div class="comment-emoji-recent" data-emoji-recent hidden>
@@ -33,4 +42,5 @@ declare(strict_types=1);
     <?php endforeach; ?>
     <p class="comment-emoji-none" data-emoji-none hidden>没有匹配的表情，试试「价格」「物流」「质量」。</p>
   </div>
+  <div class="comment-emoji-foot"><span>点击即插入 · 可连续选择 · 正文同步预览</span><button type="button" class="comment-emoji-done" data-emoji-close>完成</button></div>
 </dialog>

@@ -29,6 +29,10 @@ cc_check('表情数量≥180',substr_count($dialog,'class="comment-emoji"')>=180
 cc_check('分类分组',substr_count($dialog,'data-emoji-group=')>=12);
 cc_check('可访问名称',str_contains($dialog,'aria-label="插入'));
 cc_check('无匹配提示',str_contains($dialog,'data-emoji-none'));
+cc_check('选中计数预览',str_contains($dialog,'data-emoji-selected-count')&&str_contains($dialog,'已插入'));
+cc_check('正文预览',str_contains($dialog,'data-emoji-preview-text'));
+cc_check('撤销上一个',str_contains($dialog,'data-emoji-undo'));
+cc_check('完成关闭',str_contains($dialog,'data-emoji-close')&&str_contains($dialog,'comment-emoji-done'));
 
 cc_check('回复表单',str_contains($reply,'data-reply-form')&&str_contains($reply,'name="body"'));
 cc_check('回复对象',str_contains($reply,'回复 <b>用户 #2</b>')&&str_contains($reply,'内容会公开显示'));

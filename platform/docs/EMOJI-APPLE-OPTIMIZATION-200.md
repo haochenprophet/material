@@ -282,5 +282,5 @@ B2B 评论区不应照搬人物/娱乐的全部内容，但应复用其**分类�
 | 插入 | 光标/选区替换、焦点恢复、计数同步 |
 | 无障碍 | aria-label、tablist、focus-visible、键盘操作 |
 | 移动端 | 7 列、宽度自适应、内部滚动 |
-| 验证 | emoji-catalog 14 PASS、comment-composer 26 PASS |
+| 验证 | emoji-catalog 14 PASS、comment-composer 30 PASS |
 | 关闭 | 显式 × 按钮、点击背景、Esc、焦点返回触发按钮、关闭后恢复页面滚动 |
