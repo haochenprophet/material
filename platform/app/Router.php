@@ -67,7 +67,7 @@ final class CuiRouter
             '/ui' => ['view' => 'ui', 'layout' => ['title' => 'UI 组件库', 'active' => 'account']],
             '/trace' => ['view' => 'trace', 'layout' => ['title' => '版本与回溯', 'active' => 'account']],
             '/service' => ['view' => 'service', 'layout' => ['title' => '服务与支持', 'active' => 'service']],
-            '/account' => ['view' => 'account', 'layout' => ['title' => '买家中心', 'active' => 'buyer']],
+            '/account' => ['view' => 'account', 'permission' => 'order.view', 'layout' => ['title' => '买家中心', 'active' => 'buyer']],
             '/developers' => ['view' => 'developers', 'layout' => ['title' => '技术资源', 'active' => 'developers']],
             '/enterprise' => ['view' => 'enterprise', 'layout' => ['title' => '企业采购', 'active' => 'enterprise']],
             '/merchant' => ['view' => 'merchant', 'layout' => ['title' => '商家入驻', 'active' => 'merchant']],

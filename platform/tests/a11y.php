@@ -49,7 +49,7 @@ check('登录无正 tabindex', preg_match('/tabindex="[1-9]/', $login) === 0);
 $service = render('/service');
 check('服务页单一 h1', substr_count($service, '<h1') === 1);
 check('服务页 FAQ', str_contains($service, 'service-faq'));
-$account = render('/account');
+$account = render('/account', true);
 check('买家中心单一 h1', substr_count($account, '<h1') === 1);
 check('买家中心快捷入口', str_contains($account, 'account-grid'));
 $dev = render('/developers');
@@ -109,7 +109,7 @@ check('企业物料流程', str_contains($em, '物料申请') && str_contains($e
 $msg = render('/messages');
 check('消息中心单一 h1', substr_count($msg, '<h1') === 1);
 check('消息中心登录提示', str_contains($msg, '消息中心'));
-$accountPage = render('/account');
+$accountPage = render('/account', true);
 check('买家中心联系卖家', str_contains($accountPage, '联系卖家') && str_contains($accountPage, '消息中心'));
 $enterprisePage = render('/enterprise');
 check('企业采购联系供应商', str_contains($enterprisePage, '联系供应商'));
