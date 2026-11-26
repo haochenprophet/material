@@ -77,7 +77,7 @@ catch (Throwable $e) {
 | F-008 | P1 | Router 207KB 单体 | `SitemapBuilder` 抽取 | **PARTIAL**：sitemap 逻辑已抽取，sitemap-builder 9 PASS |
 | F-009 | P1 | 30 处 @ I/O 抑制 | `SafeIo` + `VersionedCache` | **DONE**：SafeIo 覆盖缓存/告警/归档/报告；剩余 @ 为测试/CLI 可选写入或日志自身防递归；medium 0 |
 | F-010 | P2 | RfqEngine/InvoiceTaxEngine 大文件 | `app/Data` | **DEFERRED**：拆分风险高，先做职责边界分析，不强行拆 |
-| F-013 | P1 | sitemap 收录 noindex 页面 | `SitemapBuilder` | **DONE**：移除私有 `/tasks`；sitemap-builder 10 PASS |`n| F-014 | P1 | 库存/质检筛选被非 listing 源绕过 | `PdoSearchRepository` | **DONE**：stock/grade 只保留 listing；search-repository 21 PASS |
+| F-013 | P1 | sitemap 收录 noindex 页面 | `SitemapBuilder` | **DONE**：移除私有 `/tasks`；sitemap-builder 10 PASS |`n| F-014 | P1 | 库存/质检筛选被非 listing 源绕过 | `PdoSearchRepository` | **DONE**：stock/grade 只保留 listing；search-repository 21 PASS |`n| F-015 | P2 | sitemap 每次请求全量查库 | `Router` | **DONE**：Cache-Control 1h；search-p0 27 PASS |
 | F-011 | P2 | SQL 动态表/列审计缺测试 | `PdoMessagingRepository` | **DONE**：动态列改为 match 选择固定 SQL；messaging 20 PASS |
 | F-012 | P2 | 危险函数误报无可执行审计白名单 | `config/code-audit-allowlist.php` | **DONE**：白名单 34 项；审计 critical/high 归零，allowlist 6 PASS |
 

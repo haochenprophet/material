@@ -793,12 +793,14 @@ final class CuiRouter
 
         if ($path === '/sitemap.xml') {
             header('Content-Type: application/xml; charset=utf-8');
+            header('Cache-Control: public, max-age=3600');
             echo SitemapBuilder::productSitemap(Database::configured() ? Database::pdo() : null);
             return;
         }
 
         if ($path === '/enterprises/sitemap.xml') {
             header('Content-Type: application/xml; charset=utf-8');
+            header('Cache-Control: public, max-age=3600');
             echo SitemapBuilder::enterpriseSitemap(Database::configured() ? Database::pdo() : null);
             return;
         }

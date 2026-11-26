@@ -29,6 +29,7 @@ p0_check('sitemap 不含私有 /tasks', !str_contains($sitemapBuilder, "'/tasks'
 p0_check('sitemap 商品 SQL', str_contains($sitemapBuilder, "status='listed'") && str_contains($sitemapBuilder, "'/p/p'"));
 p0_check('sitemap lastmod', str_contains($sitemapBuilder, '<lastmod>'));
 p0_check('sitemap 单一主路由', substr_count($router, "if (\$path === '/sitemap.xml')") === 1);
+p0_check('sitemap 缓存头', str_contains($router, 'Cache-Control: public, max-age=3600'));
 
 $parser = new SearchQueryParser();
 $pkg = $parser->tokens('0603');
