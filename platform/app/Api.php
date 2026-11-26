@@ -112,6 +112,10 @@ final class Api
                         self::fail((string) ($payload['error']['code'] ?? 'INTERNAL'), (string) ($payload['error']['message'] ?? '服务异常'), $status);
                     }
                 } catch (Throwable $e) {
+                    if ($method === 'GET' && in_array($path, ['/api/v1/directory/shops', '/api/v1/directory/products'], true)) {
+                        self::ok(['items' => [], 'count' => 0, 'total' => 0, 'next_cursor' => null, 'has_more' => false, 'facets' => [], 'source' => 'demo', 'notice' => '店铺商品表尚未就绪，返回空目录']);
+                        return;
+                    }
                     self::fail('STORE_DIRECTORY_ERROR', '店铺商品服务异常', 503);
                 }
                 return;

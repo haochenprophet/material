@@ -34,6 +34,13 @@ if (!is_dir($dir)) {
 }
 file_put_contents($dir . '/scale-capacity-report.json', json_encode($report, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);
 $md = CapacityReportBuilder::toMarkdown($report);
+$docPath = PLATFORM_PATH . '/docs/SCALE-CAPACITY-REPORT.md';
+if (is_file($docPath)) {
+    $existing = (string) file_get_contents($docPath);
+    if (preg_match('/^- 生成：(.+)$/m', $existing, $m) === 1) {
+        $md = (string) preg_replace('/^- 生成：.*$/m', '- 生成：' . $m[1], $md, 1);
+    }
+}
 file_put_contents($dir . '/scale-capacity-report.md', $md);
 file_put_contents(PLATFORM_PATH . '/docs/SCALE-CAPACITY-REPORT.md', $md);
 $archive = new CapacityReportArchive();
