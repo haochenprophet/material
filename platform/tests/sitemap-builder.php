@@ -23,6 +23,8 @@ sm_check('排除过期 listing',!str_contains($product,'/p/p3</loc>') && str_con
 sm_check('商品 lastmod',str_contains($product,'<lastmod>'));
 $enterprises=SitemapBuilder::enterpriseSitemap($pdo);
 sm_check('企业 sitemap 全量',str_contains($enterprises,'/enterprises/1')&&str_contains($enterprises,'/enterprises/3')&&!str_contains($enterprises,'/enterprises/2'));
+$echunk=SitemapBuilder::enterpriseChunk($pdo,2,1);
+sm_check('企业分片分页',str_contains($echunk,'/enterprises/1')&&!str_contains($echunk,'/enterprises/3'));
 $pages=SitemapBuilder::pageSitemap();
 sm_check('页面 sitemap 含品类',str_contains($pages,'<urlset')&&substr_count($pages,'/category/')===24);
 $chunk=SitemapBuilder::productChunk($pdo,1,1);
@@ -33,6 +35,7 @@ $index=SitemapBuilder::sitemapIndex($pdo);
 sm_check('sitemap index',str_contains($index,'<sitemapindex')&&str_contains($index,'/sitemaps/pages.xml')&&str_contains($index,'/sitemaps/products-1.xml'));
 $indexSmall=SitemapBuilder::sitemapIndex($pdo,1);
 sm_check('索引按有效商品分片',str_contains($indexSmall,'/sitemaps/products-2.xml')&&!str_contains($indexSmall,'/sitemaps/products-3.xml'));
+sm_check('索引按企业分片',str_contains($indexSmall,'/sitemaps/enterprises-1.xml')&&str_contains($indexSmall,'/sitemaps/enterprises-2.xml')&&!str_contains($indexSmall,'/sitemaps/enterprises-3.xml'));
 $noDb=SitemapBuilder::productSitemap(null);
 sm_check('无数据库仍返回静态 sitemap',str_contains($noDb,'<urlset') && !str_contains($noDb,'/p/p1'));
 sm_check('不收录 noindex 的 /tasks',!str_contains($noDb,'<loc>/tasks</loc>'));

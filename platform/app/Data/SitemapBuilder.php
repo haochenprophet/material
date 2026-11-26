@@ -76,9 +76,18 @@ final class SitemapBuilder
             }
         }
         $chunks = max(1, (int) ceil($count / $perPage));
+        $enterpriseCount = 0;
+        if ($pdo !== null) {
+            try {
+                $enterpriseCount = (int) $pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active'")->fetchColumn();
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+            }
+        }
+        $enterpriseChunks = max(1, (int) ceil($enterpriseCount / $perPage));
         $entries = ['/sitemaps/pages.xml'];
         for ($i = 1; $i <= $chunks; $i++) { $entries[] = '/sitemaps/products-' . $i . '.xml'; }
-        $entries[] = '/enterprises/sitemap.xml';
+        for ($i = 1; $i <= $enterpriseChunks; $i++) { $entries[] = '/sitemaps/enterprises-' . $i . '.xml'; }
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL . '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . PHP_EOL;
         foreach ($entries as $url) {
             $xml .= '  <sitemap><loc>' . CuiHtml::e(Cui::absoluteUrl($url)) . '</loc></sitemap>' . PHP_EOL;
@@ -88,11 +97,20 @@ final class SitemapBuilder
 
     public static function enterpriseSitemap(?PDO $pdo): string
     {
+        return self::enterpriseChunk($pdo, 1, 50000);
+    }
+
+    /** 单页企业 sitemap，最多 50000 URL。 */
+    public static function enterpriseChunk(?PDO $pdo, int $page = 1, int $perPage = 50000): string
+    {
+        $page = max(1, $page);
+        $perPage = max(1, min(50000, $perPage));
         $urls = [];
         $lastmod = [];
         if ($pdo !== null) {
             try {
-                $stmt = $pdo->query("SELECT id, updated_at FROM sc_enterprise WHERE status='active' ORDER BY id DESC LIMIT 50000");
+                $offset = ($page - 1) * $perPage;
+                $stmt = $pdo->query("SELECT id, updated_at FROM sc_enterprise WHERE status='active' ORDER BY id DESC LIMIT {$perPage} OFFSET {$offset}");
                 foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $e) {
                     $url = '/enterprises/' . (int) ($e['id'] ?? 0);
                     $urls[] = $url;

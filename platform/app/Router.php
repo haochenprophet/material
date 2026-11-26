@@ -826,6 +826,13 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/sitemaps/enterprises-(\d+)\.xml$#', $path, $m) === 1) {
+            header('Content-Type: application/xml; charset=utf-8');
+            header('Cache-Control: public, max-age=3600');
+            echo SitemapBuilder::enterpriseChunk(Database::configured() ? Database::pdo() : null, max(1, (int) $m[1]));
+            return;
+        }
+
         if ($path === '/leads' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
