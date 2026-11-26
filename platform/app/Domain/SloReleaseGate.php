@@ -32,7 +32,7 @@ final class SloReleaseGate
             $checks['slo'] = 'not_configured';
         }
 
-        if (isset($signals['search_quality'])) {
+        if (!empty($signals['search_quality']) && is_array($signals['search_quality'])) {
             $gate = SearchQualityGate::decide((array) $signals['search_quality']);
             $checks['search_quality'] = $gate['decision'];
             if ($gate['decision'] === 'block') {
@@ -43,7 +43,7 @@ final class SloReleaseGate
             }
         }
 
-        if (isset($signals['audit_trend'])) {
+        if (!empty($signals['audit_trend']) && is_array($signals['audit_trend'])) {
             $trend = (array) $signals['audit_trend'];
             $decision = (string) ($trend['decision'] ?? 'pass');
             $checks['query_trend'] = $decision;

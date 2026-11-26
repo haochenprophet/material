@@ -1,5 +1,49 @@
 # Changelog
 
+## 3.44.0 — 2026-11-26
+
+### Scale Batch #14 Seller Order Read Model
+- 卖家订单读模型仓储（幂等/汇总/租户隔离），7 PASS。
+- 批量执行已停止；DONE 5,321/10,000（53.21%），剩余 4,679 待人工决策。
+
+## 3.43.0 — 2026-11-26
+
+### Scale Completion Report & Continuous Queue
+- 4,684 条剩余任务拆为 47 批连续队列；不伪造 DONE。
+- 收口报告 SCALE-COMPLETION-REPORT.md；DONE 5,316/10,000（53.16%）。
+
+## 3.42.0 — 2026-11-26
+
+### Scale Batch 12–13
+- 成员目录/角色开通通知、物料导入运维服务。
+- 物料/企业/库存资源查询 API（游标分页、角色/仓库校验）。
+- DONE 5,316/10,000（53.16%）。
+
+## 3.41.0 — 2026-11-26
+
+### Scale Batch #11 API Facade
+- `/api/v1/scale/plan|capacity|alerts|kpi|gate` 只读契约与字段白名单。
+- 修复 SloReleaseGate 缺失信号误判；batch11 10 PASS；DONE 5,289/10,000。
+
+## 3.40.0 — 2026-11-26
+
+### Scale Batch 6–10 Real Code
+- 分片注册/容量、风控冻结、类目/替代料/归档、搜索管理/交易报价、库存履约/安全合规、工作台/交付报表。
+- 真实代码批次 167 条；DONE 5,271/10,000（52.71%）。
+- 新增 11 个类登记与 4 个批次测试。
+
+## 3.39.0 — 2026-11-26
+
+### Scale Batch #7 Real Code
+- 风控冻结、类目/品牌/替代料、冷热归档/搜索文档服务。
+- batch7-ops 21 PASS；DONE 5,196/10,000。
+
+## 3.38.0 — 2026-11-26
+
+### Scale Batch #6 Real Code
+- 分片注册仓储与容量服务，真实 SQLite 单测 11 PASS。
+- DONE 5,161/10,000；剩余 4,839 均为仓储/服务/API/页面/交互。
+
 ## 3.37.0 — 2026-11-26
 
 ### Scale Batch #5 DDL Review

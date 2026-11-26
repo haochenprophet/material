@@ -44,7 +44,7 @@
 - `CATALOG_SOURCE=db`：首页/详情真实 DB→HTML（8095），测试 listing 1 条；`tests/listing-repo-live.php` 5 条。
 - `CatalogDetailPresenter`：详情页 DB 映射；`tests/catalog-detail.php` 6 条。
 - 性能/安全基线：`tests/perf.php` 6 条、`tests/security.php` 12 条。
-- `release-check`：197 项检查全部 PASS（193 离线 + 4 DB live）；验收/发布/风险文档已就位。
+- `release-check`：205 项检查全部 PASS（201 离线 + 4 DB live）；验收/发布/风险文档已就位。
 - 部署样例：Nginx + PHP-FPM + deny storage/隐藏文件；`tests/deploy.php` 7 条。
 - DB 账号：`PdoAuthRepository` + `AUTH_SOURCE=db`；8096 实测；测试 8+3 条。
 - `LoginThrottle`：5 次/15 分钟锁定；`tests/throttle.php` 7 条。
@@ -83,7 +83,7 @@
 | 检查 | 结果 |
 |---|---|
 | `php -l` 全部 PHP | 0 failure |
-| `php bin/verify.php` | PASS 810 / FAIL 0 / WARN 0 |
+| `php bin/verify.php` | PASS 827 / FAIL 0 / WARN 0 |
 | `php tests/run.php` | PASS 31 / FAIL 0 |
 | `php tests/api.php` | PASS 23 / FAIL 0 |
 | `php tests/db.php` | PASS 7 / FAIL 0 |
