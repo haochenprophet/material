@@ -54,6 +54,8 @@ if ($dbProduct !== null && Database::configured()) {
             'used' => 'UsedCondition',
             'scrap' => 'DamagedCondition',
         ];
+        $expiresAt = trim((string) ($dbProduct['expires_at'] ?? ''));
+        $priceValidUntil = $expiresAt !== '' ? strtotime($expiresAt) : false;
         $productJsonLd['offers'] = [
             '@type' => 'Offer',
             'url' => $ldUrl,
@@ -63,6 +65,9 @@ if ($dbProduct !== null && Database::configured()) {
             'itemCondition' => 'https://schema.org/' . ($conditionMap[$condition] ?? 'UsedCondition'),
             'seller' => ['@type' => 'Organization', 'name' => (string) ($dbProduct['store_name'] ?? $d['seller'] ?? '商家')],
         ];
+        if ($priceValidUntil !== false && $priceValidUntil > time()) {
+            $productJsonLd['offers']['priceValidUntil'] = date('Y-m-d', $priceValidUntil);
+        }
     }
     $breadcrumb = null;
     $crumbs = [];

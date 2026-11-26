@@ -13,7 +13,7 @@ final class PdoListingRepository implements MaterialRepository
 
     public function all(): array
     {
-        $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days,
+        $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days, l.expires_at,
                        m.part_number, m.description, b.name AS brand_name, mc.avg_rating, mc.review_count,
                        (SELECT ma.path FROM material_attachment ma WHERE ma.material_id=m.id AND ma.type=\'image\' AND ma.deleted_at IS NULL ORDER BY ma.is_primary DESC, ma.sort ASC, ma.id ASC LIMIT 1) AS image_path,
                        w.name AS warehouse_name, loc.code AS location_code
@@ -38,7 +38,7 @@ final class PdoListingRepository implements MaterialRepository
         if ($id === '' || !ctype_digit($id)) {
             return null;
         }
-        $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days,
+        $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days, l.expires_at,
                        m.part_number, m.description, b.name AS brand_name, mc.avg_rating, mc.review_count,
                        (SELECT ma.path FROM material_attachment ma WHERE ma.material_id=m.id AND ma.type=\'image\' AND ma.deleted_at IS NULL ORDER BY ma.is_primary DESC, ma.sort ASC, ma.id ASC LIMIT 1) AS image_path,
                        w.name AS warehouse_name, loc.code AS location_code
@@ -72,6 +72,7 @@ final class PdoListingRepository implements MaterialRepository
             'image_path' => trim((string) ($row['image_path'] ?? '')),
             'rating' => (float) ($row['avg_rating'] ?? 0),
             'review_count' => (int) ($row['review_count'] ?? 0),
+            'expires_at' => trim((string) ($row['expires_at'] ?? '')),
             'store_id' => (int) ($row['store_id'] ?? 0),
             'title' => (string) ($row['title'] ?? $row['part_number'] ?? '物料'),
             'spec' => trim((string) ($row['part_number'] ?? '') . ' · ' . $grade . ' 级'),
