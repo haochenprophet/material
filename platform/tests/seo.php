@@ -19,4 +19,5 @@ seo_check('品类 URL 可枚举', count($cats) > 10);
 seo_check('页面单一标题', str_contains($layout, '<title>'));
 seo_check('移动 viewport', str_contains($layout, 'viewport-fit=cover'));
 seo_check('结构化数据存在', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/enterprise-detail.php'), 'application/ld+json'));
+seo_check('首页 Organization 结构化数据', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/home.php'), "'@type' => 'Organization'"));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

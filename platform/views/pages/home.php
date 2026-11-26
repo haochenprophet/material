@@ -5,6 +5,15 @@ $products = CatalogRepositoryFactory::make()->all();
 
 $categories = MaterialCategory::all();
 $categoryTotal = array_sum(array_map(static fn (array $c): int => empty($c['virtual']) ? (int) $c['count'] : 0, $categories));
+$homeJsonLd = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Organization',
+    'name' => APP_NAME,
+    'url' => Cui::absoluteUrl('/'),
+    'description' => '电子物料选型、BOM 配单与供需交易平台',
+    'logo' => Cui::absoluteUrl('/assets/img/app-icon.svg'),
+];
+echo '<script type="application/ld+json" nonce="' . CuiHtml::e(Cui::cspNonce()) . '">' . json_encode($homeJsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
 
 echo '<section class="cat-hub" id="categories">';
 echo '<h1 class="sr-only">格物致知 · 电子物料选型与 BOM 配单</h1>';

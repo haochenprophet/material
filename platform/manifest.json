@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T21:34:21+08:00",
+    "generated_at": "2026-11-26T21:35:59+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -3827,9 +3827,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 7574,
-            "sha256": "8392e7fdb896f8c34b4de13090e70b2f367c235e455ad446077f5ed277ad4308",
-            "mtime": "2026-11-26T21:34:21+08:00"
+            "size": 7707,
+            "sha256": "558bd58e73df55a03233e532ea98b8b91d1f71c74d171c414649a0d93cc2a20d",
+            "mtime": "2026-11-26T21:35:58+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4754,7 +4754,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T21:33:11+08:00"
+            "mtime": "2026-11-26T21:34:47+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8007,9 +8007,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/seo.php": {
-            "size": 1667,
-            "sha256": "9e770d8bc877ef58cc325353f22fd6f5d9e3042757e0553f7f211e02f574eaa6",
-            "mtime": "2026-11-26T20:36:07+08:00"
+            "size": 1829,
+            "sha256": "4c54afaca38c60f02ee633b3c1e48a1bf3a95ae5ce9d0a6592df25f9526cb50e",
+            "mtime": "2026-11-26T21:35:52+08:00"
         },
         "tests/service-ticket.php": {
             "size": 2396,
@@ -8462,9 +8462,9 @@
             "mtime": "2026-11-26T20:40:10+08:00"
         },
         "views/pages/home.php": {
-            "size": 4630,
-            "sha256": "b70e3a95b7d3a07ed9f6270e8563a7ca5a5efafe8b3f1d9f3d2be9cedd1cc5e8",
-            "mtime": "2026-11-25T16:59:43+08:00"
+            "size": 5095,
+            "sha256": "0f48968693eee7d7d5f2413a2f0a09a8723c167befe0be92090388d45299ab5f",
+            "mtime": "2026-11-26T21:35:52+08:00"
         },
         "views/pages/inventory.php": {
             "size": 4805,
