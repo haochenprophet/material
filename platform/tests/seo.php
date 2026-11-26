@@ -11,6 +11,7 @@ seo_check('OG meta', str_contains($layout, 'og:title') && str_contains($layout, 
 seo_check('Twitter meta', str_contains($layout, 'twitter:card'));
 seo_check('robots 文件', is_file(PLATFORM_PATH . '/public/robots.txt') && str_contains((string) file_get_contents(PLATFORM_PATH . '/public/robots.txt'), 'Sitemap:'));
 seo_check('robots 不写 localhost', !str_contains((string) file_get_contents(PLATFORM_PATH . '/public/robots.txt'), '127.0.0.1'));
+seo_check('robots 指向 sitemap index', str_contains((string) file_get_contents(PLATFORM_PATH . '/public/robots.txt'), 'sitemap-index.xml'));
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
 seo_check('sitemap 路由', str_contains($router, '/sitemap.xml'));
 seo_check('企业 sitemap', str_contains($router, '/enterprises/sitemap.xml'));

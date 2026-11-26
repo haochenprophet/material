@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
-Sitemap: https://material.example.com/sitemap.xml
+Sitemap: https://material.example.com/sitemap-index.xml

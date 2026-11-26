@@ -29,6 +29,62 @@ final class SitemapBuilder
         return self::xml(array_values(array_unique($urls)), $lastmod);
     }
 
+    /** 静态页 + 品类页，供 sitemap index 拆分使用。 */
+    public static function pageSitemap(): string
+    {
+        $urls = self::STATIC_PATHS;
+        foreach (MaterialCategory::slugs() as $slug) { $urls[] = '/category/' . $slug; }
+        return self::xml($urls);
+    }
+
+    /** 单页商品 sitemap，最多 50000 URL。 */
+    public static function productChunk(?PDO $pdo, int $page = 1, int $perPage = 50000): string
+    {
+        $page = max(1, $page);
+        $perPage = max(1, min(50000, $perPage));
+        $urls = [];
+        $lastmod = [];
+        if ($pdo !== null) {
+            try {
+                $offset = ($page - 1) * $perPage;
+                $stmt = $pdo->query("SELECT id, updated_at, expires_at FROM listing WHERE status='listed' AND deleted_at IS NULL ORDER BY id LIMIT {$perPage} OFFSET {$offset}");
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                    if (!empty($row['expires_at']) && strtotime((string) $row['expires_at']) !== false && strtotime((string) $row['expires_at']) <= time()) {
+                        continue;
+                    }
+                    $url = '/p/p' . (string) (int) $row['id'];
+                    $urls[] = $url;
+                    if (!empty($row['updated_at'])) { $lastmod[$url] = (string) $row['updated_at']; }
+                }
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+            }
+        }
+        return self::xml($urls, $lastmod);
+    }
+
+    /** sitemap 索引：页面、商品分片、企业。 */
+    public static function sitemapIndex(?PDO $pdo): string
+    {
+        $count = 0;
+        if ($pdo !== null) {
+            try {
+                $count = (int) $pdo->query("SELECT COUNT(*) FROM listing WHERE status='listed' AND deleted_at IS NULL")->fetchColumn();
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+            }
+        }
+        $chunks = max(1, (int) ceil($count / 50000));
+        $entries = ['/sitemaps/pages.xml'];
+        for ($i = 1; $i <= $chunks; $i++) { $entries[] = '/sitemaps/products-' . $i . '.xml'; }
+        $entries[] = '/enterprises/sitemap.xml';
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL . '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . PHP_EOL;
+        foreach ($entries as $url) {
+            $xml .= '  <sitemap><loc>' . CuiHtml::e(Cui::absoluteUrl($url)) . '</loc></sitemap>' . PHP_EOL;
+        }
+        return $xml . '</sitemapindex>';
+    }
+
     public static function enterpriseSitemap(?PDO $pdo): string
     {
         $items = [];

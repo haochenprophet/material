@@ -14,7 +14,7 @@ $content = "User-agent: *\n"
     . "Allow: /\n"
     . "Disallow: /admin/\n"
     . "Disallow: /api/\n"
-    . "Sitemap: " . $base . "/sitemap.xml\n";
+    . "Sitemap: " . $base . "/sitemap-index.xml\n";
 if (in_array('--stdout', $argv, true)) {
     echo $content;
     exit(0);
@@ -24,4 +24,4 @@ if (file_put_contents($path, $content, LOCK_EX) === false) {
     fwrite(STDERR, "无法写入 {$path}\n");
     exit(1);
 }
-echo 'written: ' . $path . ' · sitemap=' . $base . '/sitemap.xml' . PHP_EOL;
+echo 'written: ' . $path . ' · sitemap=' . $base . '/sitemap-index.xml' . PHP_EOL;
