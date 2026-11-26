@@ -66,7 +66,20 @@ final class PdoEnterpriseDirectoryRepository
             return (int) $existing['id'];
         }
         $stmt = $this->pdo->prepare('INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,employee_count,credit_level,public_summary,logo_path) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
-        $stmt->execute([$code, $name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo]);
+        try {
+            $stmt->execute([$code, $name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo]);
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() === '23000') {
+                $existing = $this->findByCode($code);
+                if ($existing === null) { throw $e; }
+                $existed = true;
+                $upd = $this->pdo->prepare('UPDATE sc_enterprise SET name=?,enterprise_type=?,status=?,industry=?,region=?,scale=?,employee_count=?,credit_level=?,public_summary=?,logo_path=? WHERE id=?');
+                $upd->execute([$name, $type, $status, $industry, $region, $scale, $employees, $credit, $summary, $logo, (int) $existing['id']]);
+                if ($invalidate) { SearchCacheInvalidator::search(); }
+                return (int) $existing['id'];
+            }
+            throw $e;
+        }
         if ($invalidate) { SearchCacheInvalidator::search(); }
         return (int) $this->pdo->lastInsertId();
     }
