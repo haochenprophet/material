@@ -37,7 +37,8 @@ final class ApiTokenRepository
         if (!is_array($row)) {
             return null;
         }
-        $this->pdo->prepare('UPDATE api_token SET last_used_at=CURRENT_TIMESTAMP WHERE id=?')->execute([(int) $row['id']]);
+        $this->pdo->prepare('UPDATE api_token SET last_used_at=CURRENT_TIMESTAMP WHERE id=? AND (last_used_at IS NULL OR last_used_at < ?)')
+            ->execute([(int) $row['id'], date('Y-m-d H:i:s', time() - 60)]);
         $row['scopes'] = json_decode((string) $row['scopes_json'], true) ?: [];
         return $row;
     }
