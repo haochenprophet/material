@@ -21,5 +21,5 @@ $bad2=false;try{new KeyRotationEngine([]);}catch(InvalidArgumentException){$bad2
 $bad3=false;try{new KeyRotationEngine(['x'=>'short']);}catch(InvalidArgumentException){$bad3=true;}kr_check('短密钥拒绝',$bad3);
 $bad4=false;try{$e->rotate('k3','abcdef0123456789');}catch(InvalidArgumentException){$bad4=true;}kr_check('重复密钥拒绝',$bad4);
 kr_check('明文不落密文',!str_contains($c,'secret'));
-$bad5=false;try{$badCipher=substr($c,0,20).'A'.substr($c,21);$e->decrypt($badCipher);}catch(Throwable){$bad5=true;}kr_check('篡改拒绝',$bad5);
+$bad5=false;try{$pos=20;$replacement=$c[$pos]==='A'?'B':'A';$badCipher=substr_replace($c,$replacement,$pos,1);$e->decrypt($badCipher);}catch(Throwable){$bad5=true;}kr_check('篡改拒绝',$bad5);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
