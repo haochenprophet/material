@@ -63,6 +63,7 @@ check('角色数 5', count(Rbac::roles()) === 5);
 check('矩阵非空', count(Rbac::matrix()) === 5);
 $bootstrap = (string) file_get_contents(PLATFORM_PATH . '/app/bootstrap.php');
 check('session 严格模式', str_contains($bootstrap, "session.use_strict_mode', '1'") && str_contains($bootstrap, "session.use_only_cookies', '1'"));
+check('HTTPS 自动 secure cookie', str_contains($bootstrap, "SERVER_PORT'] ?? '') === '443'"));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);

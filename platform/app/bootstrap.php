@@ -67,7 +67,9 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
         'path'     => '/',
         'httponly' => (bool) $config['session']['httponly'],
         'samesite' => (string) $config['session']['samesite'],
-        'secure'   => (bool) $config['session']['secure'],
+        'secure'   => (bool) $config['session']['secure']
+            || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443',
     ]);
     session_start();
 }
