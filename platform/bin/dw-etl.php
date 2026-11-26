@@ -7,7 +7,9 @@ $orders = [];
 if (Database::configured()) {
     try {
         $orders = Database::pdo()->query('SELECT id,total,paid_amount,created_at FROM sales_order ORDER BY id ASC LIMIT 50000')->fetchAll(PDO::FETCH_ASSOC) ?: [];
-    } catch (Throwable) {}
+    } catch (Throwable $e) {
+        AppLog::warning(__FILE__, $e);
+    }
 }
 $facts = $engine->transformDaily($orders);
 $lastId = (int) ($orders === [] ? 0 : max(array_map(static fn(array $o): int => (int) $o['id'], $orders)));

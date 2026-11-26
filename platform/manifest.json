@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-26T21:04:22+08:00",
+    "generated_at": "2026-11-26T21:07:58+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2182,9 +2182,9 @@
             "mtime": "2026-11-25T18:50:38+08:00"
         },
         "bin/dw-etl.php": {
-            "size": 1039,
-            "sha256": "50e92acaa394394dff03696b811a64fb0da9476de1e655f033b060071fa8a458",
-            "mtime": "2026-11-25T23:30:24+08:00"
+            "size": 1086,
+            "sha256": "0e7a98ddac6d0887d5cc5446cffb8423dbd5fccb33e37544527a9e126c34c6e9",
+            "mtime": "2026-11-26T21:05:55+08:00"
         },
         "bin/failure-drill.php": {
             "size": 2461,
@@ -2457,9 +2457,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "bin/system-audit.php": {
-            "size": 4941,
-            "sha256": "523738ca92ac8faab9c9cdc0e295d1ff5fd1dab6c3178748d179fe2a1c6f40f9",
-            "mtime": "2026-11-25T22:02:50+08:00"
+            "size": 4988,
+            "sha256": "a7909de3c73b740a889b2c7f8f5283c09e50d855b5c5e960d935e530dd8de2dc",
+            "mtime": "2026-11-26T21:05:55+08:00"
         },
         "bin/tier-report.php": {
             "size": 307,
@@ -2517,9 +2517,9 @@
             "mtime": "2026-11-25T16:59:43+08:00"
         },
         "config/code-audit-allowlist.php": {
-            "size": 2500,
-            "sha256": "b95e68d6bd2082896a944ca68a1881c15dc7430aeb942cbc2ee74ee0c0142a69",
-            "mtime": "2026-11-26T21:00:32+08:00"
+            "size": 2754,
+            "sha256": "96ece667a329551bfcfc2f75831dc53fd20e6cac146745285bb23095ebb3df50",
+            "mtime": "2026-11-26T21:06:57+08:00"
         },
         "config/database.php": {
             "size": 576,
@@ -3817,9 +3817,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/CODE-AUDIT-LOOP-2026-11-26.md": {
-            "size": 5213,
-            "sha256": "75ba3ee349db90cb74011e901dfa3fa5a8857e131a95734f6e5d4b32b5be5bba",
-            "mtime": "2026-11-26T21:04:21+08:00"
+            "size": 5232,
+            "sha256": "138fe0486fb791ca2a685ae916518181ed3df6dab2c287e5225028edacbe6448",
+            "mtime": "2026-11-26T21:07:54+08:00"
         },
         "docs/CODE-MAP.md": {
             "size": 3391,
@@ -4744,7 +4744,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-26T21:03:22+08:00"
+            "mtime": "2026-11-26T21:04:48+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -5947,9 +5947,9 @@
             "mtime": "2026-11-25T22:39:00+08:00"
         },
         "docs/SYSTEM-AUDIT.md": {
-            "size": 967,
-            "sha256": "6e0fbb53df468f06dfd85dada0fbcce4b143527490ff9a3760f885d93af92bad",
-            "mtime": "2026-11-26T20:24:36+08:00"
+            "size": 973,
+            "sha256": "b45da090f8a16a912f1e48bef55e79d5c679a656c54ab43338c088cabcf55feb",
+            "mtime": "2026-11-26T21:05:52+08:00"
         },
         "docs/TASK-MANAGEMENT-RESEARCH.md": {
             "size": 1937,

@@ -38,7 +38,9 @@ if (Database::configured()) {
         $db['views'] = (int) $pdo->query("SELECT COUNT(*) FROM information_schema.views WHERE table_schema=DATABASE()")->fetchColumn();
         $db['tables'] = $db['objects'] - $db['views'];
         $db['indexes'] = (int) $pdo->query('SELECT COUNT(DISTINCT table_name,index_name) FROM information_schema.statistics WHERE table_schema=DATABASE()')->fetchColumn();
-    } catch (Throwable) {}
+    } catch (Throwable $e) {
+        AppLog::warning(__FILE__, $e);
+    }
 }
 $report = [
     'generated_at' => date('c'),

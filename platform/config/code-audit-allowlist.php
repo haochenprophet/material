@@ -24,4 +24,6 @@ return [
     'bin/db-status.php' => ['SQL_INTERPOLATION' => '只读状态脚本，标识符来自 SHOW TABLES 结果白名单'],
     'bin/status.php' => ['SQL_INTERPOLATION' => '只读状态脚本，标识符来自内部白名单'],
     'bin/search-index-backfill.php' => ['SQL_INTERPOLATION' => 'LIMIT 为整型收敛，值绑定'],
+    'framework/AppLog.php' => ['ERROR_SUPPRESSION' => '日志写入自身必须避免递归/二次失败，允许静默降级'],
+    'app/bootstrap.php' => ['ERROR_SUPPRESSION' => '异常处理器自身写日志必须避免递归，允许静默降级'],
 ];
