@@ -73,10 +73,41 @@ final class PdoSearchRepository
             }
         }
 
+        $categoryFilter = (string) ($options['category'] ?? '');
+        if ($categoryFilter !== '') {
+            $candidates = array_values(array_filter($candidates, static function (array $item) use ($categoryFilter): bool {
+                return (string) ($item['meta']['category_key'] ?? '') === $categoryFilter;
+            }));
+        }
+
         $facets = $this->buildFacets($candidates);
         $ranked = $this->rank($candidates, $parsed, $limit * 2);
+        $relaxed = false;
+        $hasHardFilters = (string) ($options['category'] ?? '') !== ''
+            || !empty($options['stock'])
+            || (string) ($options['grade'] ?? '') !== '';
+        if ($ranked === [] && $hasHardFilters && $parsed['normalized'] !== '' && $type === 'all') {
+            $relaxedOptions = $options;
+            unset($relaxedOptions['category'], $relaxedOptions['stock'], $relaxedOptions['grade']);
+            $relaxedOptions['type'] = 'all';
+            $relaxedCandidates = array_merge(
+                $this->fetchListingCandidates($parsed, $relaxedOptions, $recall),
+                $this->fetchSearchIndexCandidates($parsed, $relaxedOptions, $recall),
+                $this->hasTable('legacy_part') ? $this->fetchLegacyCandidates($parsed, $relaxedOptions, $recall) : []
+            );
+            if ($relaxedCandidates !== []) {
+                $candidates = $relaxedCandidates;
+                $facets = $this->buildFacets($candidates);
+                $ranked = $this->rank($candidates, $parsed, $limit * 2);
+                $relaxed = $ranked !== [];
+            }
+        }
         $total = count($ranked);
         $page = array_slice($ranked, $offset, $limit);
+        if ($relaxed) {
+            foreach ($page as &$item) { $item['relaxed'] = true; }
+            unset($item);
+        }
         $hasMore = $total > $offset + $limit;
 
         $suggestions = [];
@@ -99,6 +130,7 @@ final class PdoSearchRepository
             'has_more' => $hasMore,
             'next_cursor' => $hasMore ? $this->encodeCursor($offset + $limit, $hash) : null,
             'suggestions' => $suggestions,
+            'relaxed' => $relaxed,
             'took_ms' => round((microtime(true) - $started) * 1000, 1),
             'bounded' => true,
         ];

@@ -120,6 +120,9 @@ echo CuiPageHeader::render([
 if ($notice !== '') {
     echo '<div class="alert alert-warn">' . CuiHtml::e($notice) . '</div>';
 }
+if (!empty($result['relaxed'])) {
+    echo '<div class="alert alert-info">当前筛选条件没有命中，已为你放宽品类/库存/等级筛选，展示更相关的结果。</div>';
+}
 
 echo '<form class="filter-bar" action="' . Cui::url('/search') . '" method="get">';
 echo '<input class="input" type="search" name="q" value="' . CuiHtml::e($q) . '" placeholder="型号 / 料号 / 品牌 / 封装 / 参数 / 企业" aria-label="搜索">';
