@@ -55,6 +55,20 @@ $metrics = [
     'slo_default' => SloBudgetCalculator::assess(0.999, 30, 0.0005),
 ];
 
+$shardRows = [];
+foreach ($shards as $entity => $d) {
+    $shardRows[$entity . '0'] = (int) ($d['rows_per_shard_at_scale'] ?? 0);
+}
+$diskPct = (float) (getenv('DSH_DISK_USED_PCT') ?: 0);
+$alerts = CapacityAlertRules::evaluate([
+    'shard_rows' => $shardRows,
+    'disk_used_pct' => $diskPct,
+    'plan_blocked' => $plan['blocked'],
+    'plan_total' => $plan['total'],
+]);
+$metrics['alerts'] = $alerts;
+$metrics['alerts_healthy'] = CapacityAlertRules::isHealthy($alerts);
+
 if (in_array('--json', $argv, true)) {
     echo json_encode($metrics, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
     exit(0);
@@ -70,4 +84,8 @@ foreach ($capacitySummary as $name => $c) {
     echo 'capacity: ' . $name . ' rows=' . number_format($c['rows']) . ' mode=' . $c['mode'] . ' 3replicas=' . $c['total_gb_3replicas'] . 'GB' . PHP_EOL;
 }
 echo 'SLO(99.9%/30d, 0.05% fail): ' . $metrics['slo_default']['status'] . ' burn=' . $metrics['slo_default']['burn_rate'] . PHP_EOL;
+echo 'alerts: ' . ($alerts === [] ? 'none' : count($alerts)) . ($metrics['alerts_healthy'] ? ' (healthy)' : ' (NOT healthy)') . PHP_EOL;
+foreach ($alerts as $a) {
+    echo '  [' . $a['level'] . '] ' . $a['message'] . PHP_EOL;
+}
 exit(0);

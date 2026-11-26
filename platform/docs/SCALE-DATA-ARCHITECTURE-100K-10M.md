@@ -226,11 +226,27 @@
 | 容量告警 | `app/Domain/CapacityAlertRules.php` | 分片行数/磁盘/队列阻塞，critical 优先 |
 | 测试 | `tests/party-activation.php` 19 / `wave3-ops.php` 41 | **合计 294 PASS** |
 
+### 6.1e Wave 4 追加交付（工作台接线 / 移动端 / 导入去重 / 搜索实发与埋点 / 交易履约 / 慢查询 / 恢复演练）
+
+| 能力 | 代码 | 验证 |
+|---|---|---|
+| 工作台接线 | `app/Domain/WorkbenchPageData.php` + `/workbench?enterprise=` | KPI/空态/角色 tabs |
+| 移动端视口 | `app/Domain/ViewportBudget.php` | 390px 2 列、44px 点击区、表格转卡片 |
+| 去重复核 | `app/Domain/MaterialDedupReviewService.php` | 候选幂等、merged 必填备注、不删除 |
+| 导入流水线 | `app/Data/MaterialImportPipeline.php` | 取数→质量→属性→去重→账本 |
+| 搜索实发/埋点 | `app/Data/SearchBulkSender.php`、`app/Domain/SearchEventLogger.php` | transport 注入、PII 剔除、采样 |
+| RFQ 比价读模型 | `app/Domain/RfqQuoteReadModel.php` | 聚合/去重/排序 |
+| 预占批量释放 | `app/Data/ReservationBatchPlanner.php` | 过期释放、回收量、500/批 |
+| 慢查询治理 | `app/Domain/QueryPlanRules.php` | full_scan/filesort/rows_critical + 巡检汇总 |
+| 恢复演练 | `app/Domain/RestoreDrillPlan.php` | 6 步、RPO/RTO、仅演练库 |
+| 容量告警接线 | `bin/scale-metrics.php` + `CapacityAlertRules` | healthy/告警输出 |
+| 测试 | `tests/wave4-workbench.php` 21 / `wave4-scale.php` 30 | **合计 345 PASS** |
+
 ### 6.2 验收标准
 
 1. `php platform/bin/verify.php` 通过（含 `/scale` 路由烟测）；
-2. 规模域测试合计 294 PASS（Wave0–1 130 + Wave2 104 + Wave3 60）；
-3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 108 / PENDING ≤ 9892`；
+2. 规模域测试合计 345 PASS（130 + 104 + 60 + 51）；
+3. `php platform/bin/scale-plan-status.php` 输出 `DONE ≥ 131 / PENDING ≤ 9869`；
 4. 迁移 `061`–`064` 为纯 additive，可在 `mats_platform_rebuild_*` 空库重建；
 5. 未触碰生产库、未执行任何删除。
 
@@ -251,5 +267,5 @@
 - 队列：`docs/SCALE-TASK-QUEUE-10000.md`（10 模块 × 10 功能 × 10 动作 × 10 批次 = 10,000）
 - 机器可读：`storage/scale-plan-10000.csv`
 - 状态工具：`php platform/bin/scale-plan-status.php`、`php platform/bin/scale-plan-mark.php`
-- 已完成 108 条（Wave 0 38 + Wave 1 26 + Wave 2 26 + Wave 3 18）即本文第 6.1–6.1d 节交付物；
+- 已完成 131 条（Wave 0–4）即本文第 6.1–6.1e 节交付物；
 - 执行记录：`docs/SCALE-10000-EXECUTION-LOG.md`。

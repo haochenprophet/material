@@ -14,10 +14,10 @@
 | 计划任务 | 10,000 |
 | 模块 | 10（M01 数据架构 / M02 主体角色 / M03 物料 10M / M04 搜索 / M05 交易 / M06 履约 / M07 网站 / M08 性能 / M09 安全 / M10 交付） |
 | 波次 | 40 × 250 |
-| 已完成（Wave 0–3） | **108** |
-| 待办 | 9,892 |
-| 完成度 | 1.08% |
-| 新增测试 | 294 PASS（Wave0–1 130 + Wave2 104 + Wave3 60） |
+| 已完成（Wave 0–4） | **131** |
+| 待办 | 9,869 |
+| 完成度 | 1.31% |
+| 新增测试 | 345 PASS（130 + 104 + 60 + 51） |
 
 > 说明：已完成项全部对应真实代码/DDL/测试；未实施的 9,936 条保持 PENDING，不冒充完成。状态只能通过 `scale-plan-mark.php` 变更（有审计账本）。
 
@@ -145,6 +145,26 @@
 
 已完成 Wave 3 任务：1532/1572（角色编排+测试）、2021/2071（分区计划仓储+测试）、3033（同步服务）、3731/3771（降级+测试）、4131/4171（RFQ 分片+测试）、5131/5171（预占守卫+测试）、6531/6551/6571（工作台服务/页面/测试）、8631/8671（导出合规+测试）、9531/9571（容量告警+测试）。
 
+## 2d. Wave 4 交付（23 条）
+
+| 文件 | 能力 |
+|---|---|
+| `app/Domain/WorkbenchPageData.php` + `views/pages/workbench.php` | 工作台 KPI/空态/角色 tabs 接线（`?enterprise=` 读 360） |
+| `app/Domain/ViewportBudget.php` | 390px 视口预算：列数/卡片宽度/44px 点击区/表格转卡片 |
+| `app/Repository/PdoMaterialScaleRepository.php`（扩展） | 去重候选入库/待复核/复核决策（不自动合并、不删除） |
+| `app/Domain/MaterialDedupReviewService.php` | 去重复核：merged 必填备注、dismissed、幂等入库 |
+| `app/Data/MaterialImportPipeline.php` | 导入流水线：分批取数→质量规则→属性→去重→账本→会话推进 |
+| `app/Data/SearchBulkSender.php` | bulk 发送器：transport 注入（默认禁外连）、2xx+errors=false 判定 |
+| `app/Domain/SearchEventLogger.php` | 搜索埋点：事件白名单、采样、PII 剔除 |
+| `app/Domain/RfqQuoteReadModel.php` | RFQ-报价读模型：聚合/去重/比价排序 |
+| `app/Data/ReservationBatchPlanner.php` | 过期预占批量释放计划 + 回收量估算 + 分批 |
+| `app/Domain/QueryPlanRules.php` | 慢查询规则：全表扫/filesort/temporary/百万行 critical + 巡检汇总 |
+| `app/Domain/RestoreDrillPlan.php` | 恢复演练：6 步计划、RPO/RTO 判定、仅允许演练库 |
+| `bin/scale-metrics.php`（扩展） | 容量告警接线（分片行数/磁盘/队列阻塞） |
+| 测试 `tests/wave4-workbench.php` 21 / `tests/wave4-scale.php` 30 | **51 PASS** |
+
+已完成 Wave 4 任务：2521/2532/2572（去重复核）、2733/2773（导入流水线）、3034/3074（bulk 发送）、3831/3871（埋点）、4231/4271（RFQ 读模型）、5132/5172（预占释放）、6532/6552/6572（工作台接线）、6931/6971（移动端视口）、7131/7171（慢查询）、9581（容量告警）、9831/9871（恢复演练）。
+
 ## 3. 测试与集成
 
 | 项 | 结果 |
@@ -159,6 +179,8 @@
 | `tests/party-invitation.php` | 29 PASS（邀请/KYC 服务/详情页） |
 | `tests/party-activation.php` | 19 PASS（邀请→角色编排） |
 | `tests/wave3-ops.php` | 41 PASS（分区计划/同步/降级/RFQ/预占/工作台/导出/告警） |
+| `tests/wave4-workbench.php` | 21 PASS（工作台 KPI/视口/去重/导入流水线） |
+| `tests/wave4-scale.php` | 30 PASS（bulk 发送/埋点/RFQ 读模型/预占释放/慢查询/恢复演练） |
 | `bin/check-cross-shard-sql.php` | scanned=372，violations=0 |
 | `bin/verify.php` | 新增 15 个必需文件登记；0 FAIL（跑前先 `snapshot.php` 刷新 manifest） |
 | `bin/run-domain-tests.php` | 新增 4 个模块（party-scale / enterprise-360 / material-scale-ops / search-sync） |
@@ -202,6 +224,6 @@
 | 搜索规模化 | `php platform/tests/search-scale.php` | `PASS 21 / FAIL 0` |
 | 邀请/KYC 服务 | `php platform/tests/party-invitation.php` | `PASS 29 / FAIL 0` |
 | 跨库 SQL 守卫 | `php platform/bin/check-cross-shard-sql.php` | `violations=0` |
-| 队列状态 | `php platform/bin/scale-plan-status.php` | `total=10000 DONE=108` |
+| 队列状态 | `php platform/bin/scale-plan-status.php` | `total=10000 DONE=131` |
 | 全站自检 | `php platform/bin/verify.php` | 0 FAIL |
 | 删除合规 | 本波无删除 | 账本无删除记录 |

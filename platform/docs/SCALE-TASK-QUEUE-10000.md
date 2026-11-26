@@ -2609,7 +2609,7 @@
 | SCALE-02518 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次8/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02519 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次9/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-02520 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A02 DDL | P2 | 数据 | PENDING | 物料主数据 10M · 去重与合并 · DDL · 批次10/10 | database/ app/Repository/ app/Domain/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-02521 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-02521 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P0 | 后端 | DONE | 物料主数据 10M · 去重与合并 · 仓储 · 批次1/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02522 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 仓储 · 批次2/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02523 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P0 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 仓储 · 批次3/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02524 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P1 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 仓储 · 批次4/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
@@ -2620,7 +2620,7 @@
 | SCALE-02529 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P2 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 仓储 · 批次9/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02530 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A03 仓储 | P2 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 仓储 · 批次10/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02531 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A04 服务 | P0 | 后端 | DONE | 物料主数据 10M · 去重与合并 · 服务 · 批次1/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-02532 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A04 服务 | P0 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 服务 · 批次2/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-02532 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A04 服务 | P0 | 后端 | DONE | 物料主数据 10M · 去重与合并 · 服务 · 批次2/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-02533 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A04 服务 | P0 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 服务 · 批次3/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-02534 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A04 服务 | P1 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 服务 · 批次4/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-02535 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A04 服务 | P1 | 后端 | PENDING | 物料主数据 10M · 去重与合并 · 服务 · 批次5/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -2660,7 +2660,7 @@
 | SCALE-02569 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 去重与合并 · 交互 · 批次9/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02570 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 去重与合并 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02571 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02572 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02572 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 去重与合并 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02573 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02574 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02575 | 11 | S1 | M03 物料主数据 10M | F06 去重与合并 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 去重与合并 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -2821,7 +2821,7 @@
 | SCALE-02730 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A03 仓储 | P2 | 后端 | PENDING | 物料主数据 10M · 批量导入与对账 · 仓储 · 批次10/10 | database/ app/Repository/ app/Domain/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-02731 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A04 服务 | P0 | 后端 | DONE | 物料主数据 10M · 批量导入与对账 · 服务 · 批次1/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-02732 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A04 服务 | P0 | 后端 | DONE | 物料主数据 10M · 批量导入与对账 · 服务 · 批次2/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-02733 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A04 服务 | P0 | 后端 | PENDING | 物料主数据 10M · 批量导入与对账 · 服务 · 批次3/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-02733 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A04 服务 | P0 | 后端 | DONE | 物料主数据 10M · 批量导入与对账 · 服务 · 批次3/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-02734 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A04 服务 | P1 | 后端 | PENDING | 物料主数据 10M · 批量导入与对账 · 服务 · 批次4/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-02735 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A04 服务 | P1 | 后端 | PENDING | 物料主数据 10M · 批量导入与对账 · 服务 · 批次5/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-02736 | 11 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A04 服务 | P1 | 后端 | PENDING | 物料主数据 10M · 批量导入与对账 · 服务 · 批次6/10 | database/ app/Repository/ app/Domain/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -2861,7 +2861,7 @@
 | SCALE-02770 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A07 交互 | P2 | 前端 | PENDING | 物料主数据 10M · 批量导入与对账 · 交互 · 批次10/10 | database/ app/Repository/ app/Domain/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-02771 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次1/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02772 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次2/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-02773 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P0 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-02773 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P0 | 测试 | DONE | 物料主数据 10M · 批量导入与对账 · 测试 · 批次3/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02774 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次4/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02775 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次5/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-02776 | 12 | S1 | M03 物料主数据 10M | F08 批量导入与对账 | A08 测试 | P1 | 测试 | PENDING | 物料主数据 10M · 批量导入与对账 · 测试 · 批次6/10 | database/ app/Repository/ app/Domain/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -3122,7 +3122,7 @@
 | SCALE-03031 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 索引构建 · 服务 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-03032 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 索引构建 · 服务 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-03033 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 索引构建 · 服务 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-03034 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 索引构建 · 服务 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03034 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A04 服务 | P1 | 后端 | DONE | 搜索与发现 · 索引构建 · 服务 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-03035 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 索引构建 · 服务 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-03036 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 索引构建 · 服务 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-03037 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 索引构建 · 服务 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -3162,7 +3162,7 @@
 | SCALE-03071 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03072 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03073 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-03074 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03074 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | DONE | 搜索与发现 · 索引构建 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03075 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次5/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03076 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次6/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03077 | 13 | S2 | M04 搜索与发现 | F01 索引构建 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 索引构建 · 测试 · 批次7/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -3919,7 +3919,7 @@
 | SCALE-03828 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A03 仓储 | P2 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 仓储 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03829 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A03 仓储 | P2 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 仓储 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-03830 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A03 仓储 | P2 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 仓储 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-03831 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A04 服务 | P0 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 服务 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-03831 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A04 服务 | P0 | 后端 | DONE | 搜索与发现 · 搜索埋点 · 服务 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-03832 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A04 服务 | P0 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 服务 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-03833 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A04 服务 | P0 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 服务 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-03834 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A04 服务 | P1 | 后端 | PENDING | 搜索与发现 · 搜索埋点 · 服务 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -3959,7 +3959,7 @@
 | SCALE-03868 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索埋点 · 交互 · 批次8/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03869 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索埋点 · 交互 · 批次9/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-03870 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A07 交互 | P2 | 前端 | PENDING | 搜索与发现 · 搜索埋点 · 交互 · 批次10/10 | app/Data/ app/Repository/ views/pages/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-03871 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-03871 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P0 | 测试 | DONE | 搜索与发现 · 搜索埋点 · 测试 · 批次1/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03872 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次2/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03873 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P0 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次3/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-03874 | 16 | S2 | M04 搜索与发现 | F09 搜索埋点 | A08 测试 | P1 | 测试 | PENDING | 搜索与发现 · 搜索埋点 · 测试 · 批次4/10 | app/Data/ app/Repository/ views/pages/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -4319,7 +4319,7 @@
 | SCALE-04228 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A03 仓储 | P2 | 后端 | PENDING | 供需与交易 · 比价与选择 · 仓储 · 批次8/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04229 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A03 仓储 | P2 | 后端 | PENDING | 供需与交易 · 比价与选择 · 仓储 · 批次9/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-04230 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A03 仓储 | P2 | 后端 | PENDING | 供需与交易 · 比价与选择 · 仓储 · 批次10/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04231 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A04 服务 | P0 | 后端 | PENDING | 供需与交易 · 比价与选择 · 服务 · 批次1/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04231 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A04 服务 | P0 | 后端 | DONE | 供需与交易 · 比价与选择 · 服务 · 批次1/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-04232 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A04 服务 | P0 | 后端 | PENDING | 供需与交易 · 比价与选择 · 服务 · 批次2/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-04233 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A04 服务 | P0 | 后端 | PENDING | 供需与交易 · 比价与选择 · 服务 · 批次3/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-04234 | 17 | S3 | M05 供需与交易 | F03 比价与选择 | A04 服务 | P1 | 后端 | PENDING | 供需与交易 · 比价与选择 · 服务 · 批次4/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -4359,7 +4359,7 @@
 | SCALE-04268 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 比价与选择 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04269 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 比价与选择 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04270 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 比价与选择 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04271 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-04271 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 比价与选择 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04272 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04273 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P0 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04274 | 18 | S3 | M05 供需与交易 | F03 比价与选择 | A08 测试 | P1 | 测试 | PENDING | 供需与交易 · 比价与选择 · 测试 · 批次4/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -5220,7 +5220,7 @@
 | SCALE-05129 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A03 仓储 | P2 | 后端 | PENDING | 库存与履约 · 预占与释放 · 仓储 · 批次9/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05130 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A03 仓储 | P2 | 后端 | PENDING | 库存与履约 · 预占与释放 · 仓储 · 批次10/10 | app/Data/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-05131 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A04 服务 | P0 | 后端 | DONE | 库存与履约 · 预占与释放 · 服务 · 批次1/10 | app/Data/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-05132 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A04 服务 | P0 | 后端 | PENDING | 库存与履约 · 预占与释放 · 服务 · 批次2/10 | app/Data/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-05132 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A04 服务 | P0 | 后端 | DONE | 库存与履约 · 预占与释放 · 服务 · 批次2/10 | app/Data/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-05133 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A04 服务 | P0 | 后端 | PENDING | 库存与履约 · 预占与释放 · 服务 · 批次3/10 | app/Data/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-05134 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A04 服务 | P1 | 后端 | PENDING | 库存与履约 · 预占与释放 · 服务 · 批次4/10 | app/Data/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-05135 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A04 服务 | P1 | 后端 | PENDING | 库存与履约 · 预占与释放 · 服务 · 批次5/10 | app/Data/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -5260,7 +5260,7 @@
 | SCALE-05169 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 预占与释放 · 交互 · 批次9/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05170 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A07 交互 | P2 | 前端 | PENDING | 库存与履约 · 预占与释放 · 交互 · 批次10/10 | app/Data/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-05171 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次1/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-05172 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-05172 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P0 | 测试 | DONE | 库存与履约 · 预占与释放 · 测试 · 批次2/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05173 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P0 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次3/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05174 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次4/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-05175 | 21 | S3 | M06 库存与履约 | F02 预占与释放 | A08 测试 | P1 | 测试 | PENDING | 库存与履约 · 预占与释放 · 测试 · 批次5/10 | app/Data/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -6620,7 +6620,7 @@
 | SCALE-06529 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A03 仓储 | P2 | 后端 | PENDING | 网站与门户 · 买家工作台 · 仓储 · 批次9/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06530 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A03 仓储 | P2 | 后端 | PENDING | 网站与门户 · 买家工作台 · 仓储 · 批次10/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06531 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A04 服务 | P0 | 后端 | DONE | 网站与门户 · 买家工作台 · 服务 · 批次1/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-06532 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A04 服务 | P0 | 后端 | PENDING | 网站与门户 · 买家工作台 · 服务 · 批次2/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-06532 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A04 服务 | P0 | 后端 | DONE | 网站与门户 · 买家工作台 · 服务 · 批次2/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-06533 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A04 服务 | P0 | 后端 | PENDING | 网站与门户 · 买家工作台 · 服务 · 批次3/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-06534 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A04 服务 | P1 | 后端 | PENDING | 网站与门户 · 买家工作台 · 服务 · 批次4/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-06535 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A04 服务 | P1 | 后端 | PENDING | 网站与门户 · 买家工作台 · 服务 · 批次5/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -6640,7 +6640,7 @@
 | SCALE-06549 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A05 API | P2 | 后端 | PENDING | 网站与门户 · 买家工作台 · API · 批次9/10 | views/pages/ views/components/ public/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-06550 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A05 API | P2 | 后端 | PENDING | 网站与门户 · 买家工作台 · API · 批次10/10 | views/pages/ views/components/ public/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-06551 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A06 页面 | P0 | 前端 | DONE | 网站与门户 · 买家工作台 · 页面 · 批次1/10 | views/pages/ views/components/ public/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-06552 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A06 页面 | P0 | 前端 | PENDING | 网站与门户 · 买家工作台 · 页面 · 批次2/10 | views/pages/ views/components/ public/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-06552 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A06 页面 | P0 | 前端 | DONE | 网站与门户 · 买家工作台 · 页面 · 批次2/10 | views/pages/ views/components/ public/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
 | SCALE-06553 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A06 页面 | P0 | 前端 | PENDING | 网站与门户 · 买家工作台 · 页面 · 批次3/10 | views/pages/ views/components/ public/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
 | SCALE-06554 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A06 页面 | P1 | 前端 | PENDING | 网站与门户 · 买家工作台 · 页面 · 批次4/10 | views/pages/ views/components/ public/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
 | SCALE-06555 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A06 页面 | P1 | 前端 | PENDING | 网站与门户 · 买家工作台 · 页面 · 批次5/10 | views/pages/ views/components/ public/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
@@ -6660,7 +6660,7 @@
 | SCALE-06569 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 买家工作台 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06570 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 买家工作台 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06571 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-06572 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06572 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 买家工作台 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06573 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06574 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06575 | 27 | S4 | M07 网站与门户 | F06 买家工作台 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 买家工作台 · 测试 · 批次5/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -7019,7 +7019,7 @@
 | SCALE-06928 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A03 仓储 | P2 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 仓储 · 批次8/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06929 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A03 仓储 | P2 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 仓储 · 批次9/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-06930 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A03 仓储 | P2 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 仓储 · 批次10/10 | views/pages/ views/components/ public/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-06931 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A04 服务 | P0 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 服务 · 批次1/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-06931 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A04 服务 | P0 | 后端 | DONE | 网站与门户 · 移动端与无障碍 · 服务 · 批次1/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-06932 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A04 服务 | P0 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 服务 · 批次2/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-06933 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A04 服务 | P0 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 服务 · 批次3/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-06934 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A04 服务 | P1 | 后端 | PENDING | 网站与门户 · 移动端与无障碍 · 服务 · 批次4/10 | views/pages/ views/components/ public/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -7059,7 +7059,7 @@
 | SCALE-06968 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 移动端与无障碍 · 交互 · 批次8/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06969 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 移动端与无障碍 · 交互 · 批次9/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-06970 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A07 交互 | P2 | 前端 | PENDING | 网站与门户 · 移动端与无障碍 · 交互 · 批次10/10 | views/pages/ views/components/ public/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-06971 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-06971 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P0 | 测试 | DONE | 网站与门户 · 移动端与无障碍 · 测试 · 批次1/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06972 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次2/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06973 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P0 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次3/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-06974 | 28 | S4 | M07 网站与门户 | F10 移动端与无障碍 | A08 测试 | P1 | 测试 | PENDING | 网站与门户 · 移动端与无障碍 · 测试 · 批次4/10 | views/pages/ views/components/ public/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -7219,7 +7219,7 @@
 | SCALE-07128 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A03 仓储 | P2 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 仓储 · 批次8/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07129 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A03 仓储 | P2 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 仓储 · 批次9/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-07130 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A03 仓储 | P2 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 仓储 · 批次10/10 | app/Data/ app/Infra/ config/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-07131 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A04 服务 | P0 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 服务 · 批次1/10 | app/Data/ app/Infra/ config/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-07131 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A04 服务 | P0 | 后端 | DONE | 性能与缓存 · 慢查询治理 · 服务 · 批次1/10 | app/Data/ app/Infra/ config/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-07132 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A04 服务 | P0 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 服务 · 批次2/10 | app/Data/ app/Infra/ config/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-07133 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A04 服务 | P0 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 服务 · 批次3/10 | app/Data/ app/Infra/ config/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-07134 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A04 服务 | P1 | 后端 | PENDING | 性能与缓存 · 慢查询治理 · 服务 · 批次4/10 | app/Data/ app/Infra/ config/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -7259,7 +7259,7 @@
 | SCALE-07168 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 慢查询治理 · 交互 · 批次8/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07169 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 慢查询治理 · 交互 · 批次9/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-07170 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A07 交互 | P2 | 前端 | PENDING | 性能与缓存 · 慢查询治理 · 交互 · 批次10/10 | app/Data/ app/Infra/ config/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-07171 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-07171 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P0 | 测试 | DONE | 性能与缓存 · 慢查询治理 · 测试 · 批次1/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07172 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次2/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07173 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P0 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次3/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-07174 | 29 | S5 | M08 性能与缓存 | F02 慢查询治理 | A08 测试 | P1 | 测试 | PENDING | 性能与缓存 · 慢查询治理 · 测试 · 批次4/10 | app/Data/ app/Infra/ config/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -9669,7 +9669,7 @@
 | SCALE-09578 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次8/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09579 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次9/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09580 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A08 测试 | P2 | 测试 | PENDING | 可观测与交付 · 容量水位 · 测试 · 批次10/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
-| SCALE-09581 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
+| SCALE-09581 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | DONE | 可观测与交付 · 容量水位 · 可观测 · 批次1/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09582 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次2/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09583 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P0 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次3/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
 | SCALE-09584 | 39 | S6 | M10 可观测与交付 | F06 容量水位 | A09 可观测 | P1 | 运维 | PENDING | 可观测与交付 · 容量水位 · 可观测 · 批次4/10 | bin/ docs/ config/ storage/ | 指标/日志/告警三件套；阈值与处置手册入 docs |
@@ -9919,7 +9919,7 @@
 | SCALE-09828 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A03 仓储 | P2 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 仓储 · 批次8/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09829 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A03 仓储 | P2 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 仓储 · 批次9/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
 | SCALE-09830 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A03 仓储 | P2 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 仓储 · 批次10/10 | bin/ docs/ config/ storage/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-09831 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A04 服务 | P0 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 服务 · 批次1/10 | bin/ docs/ config/ storage/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-09831 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A04 服务 | P0 | 后端 | DONE | 可观测与交付 · 备份恢复 · 服务 · 批次1/10 | bin/ docs/ config/ storage/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-09832 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A04 服务 | P0 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 服务 · 批次2/10 | bin/ docs/ config/ storage/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-09833 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A04 服务 | P0 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 服务 · 批次3/10 | bin/ docs/ config/ storage/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-09834 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A04 服务 | P1 | 后端 | PENDING | 可观测与交付 · 备份恢复 · 服务 · 批次4/10 | bin/ docs/ config/ storage/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
@@ -9959,7 +9959,7 @@
 | SCALE-09868 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 备份恢复 · 交互 · 批次8/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09869 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 备份恢复 · 交互 · 批次9/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-09870 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A07 交互 | P2 | 前端 | PENDING | 可观测与交付 · 备份恢复 · 交互 · 批次10/10 | bin/ docs/ config/ storage/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-09871 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
+| SCALE-09871 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P0 | 测试 | DONE | 可观测与交付 · 备份恢复 · 测试 · 批次1/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09872 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次2/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09873 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P0 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次3/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-09874 | 40 | S6 | M10 可观测与交付 | F09 备份恢复 | A08 测试 | P1 | 测试 | PENDING | 可观测与交付 · 备份恢复 · 测试 · 批次4/10 | bin/ docs/ config/ storage/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |

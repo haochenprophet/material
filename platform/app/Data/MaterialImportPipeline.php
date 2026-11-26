@@ -7,13 +7,17 @@ declare(strict_types=1);
  */
 final class MaterialImportPipeline
 {
+    /** @var callable */
+    private $fetcher;
+
     /**
      * @param callable(int $offset,int $limit):array<int,array<string,mixed>> $fetcher
      */
     public function __construct(
         private readonly PdoMaterialScaleRepository $repo,
-        private readonly callable $fetcher
+        callable $fetcher
     ) {
+        $this->fetcher = $fetcher;
     }
 
     /**

@@ -24,6 +24,8 @@ $modules = [
     'scale-infra' => '哈希环/游标/订单分片/脱敏/SLO',
     'party-activation' => '邀请→角色开通编排',
     'wave3-ops' => '分区计划/搜索同步/降级/RFQ/预占/工作台/导出/告警',
+    'wave4-workbench' => '工作台KPI/视口预算/去重复核/导入流水线',
+    'wave4-scale' => 'bulk发送/埋点/RFQ读模型/预占释放/慢查询/恢复演练',
 ];
 $failed = 0;
 $ran = 0;
