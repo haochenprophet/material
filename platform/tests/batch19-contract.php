@@ -373,20 +373,22 @@ $sumJson = json_decode((string) ob_get_clean(), true);
 ct_check('汇总 JSON 端点', is_array($sumJson) && $sumJson['ok'] === true && $sumJson['data']['summary']['total'] >= 4);
 
 // ---------------------------------------------------------------- 前端接线 / DDL / 文档
-$js = (string) file_get_contents(PLATFORM_PATH . '/public/assets/js/app.js');
+$js = (string) file_get_contents(PLATFORM_PATH . '/public/assets/js/trade.js');
+$coreJs = (string) file_get_contents(PLATFORM_PATH . '/public/assets/js/app.js');
 ct_check('JS 合同实现', str_contains($js, 'data-contracts') && str_contains($js, 'initContracts'));
-ct_check('JS 状态 Tab 键盘', str_contains($js, 'data-contract-status-tab') && str_contains($js, "e.key === 'ArrowRight'"));
+ct_check('JS 状态 Tab 键盘', str_contains($js, 'data-contract-status-tab') && str_contains($coreJs, "e.key === 'ArrowRight'"));
 ct_check('JS 异步加载更多 + 播报', str_contains($js, 'data-contract-more') && str_contains($js, 'data-contract-live'));
-ct_check('JS 表单异步提交降级', str_contains($js, 'data-contract-create-form') && str_contains($js, 'URLSearchParams'));
+ct_check('JS 表单异步提交降级', str_contains($js, 'data-contract-create-form') && str_contains($coreJs, 'URLSearchParams'));
 ct_check('JS 键盘 n 新建 / s 提交签署 / Esc', str_contains($js, "e.key === 's'"));
 $css = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app-extra.css');
 ct_check('CSS 合同与 390px', str_contains($css, '.ct-tabs') && str_contains($css, '.ct-detail-grid') && str_contains($css, '@media (max-width:480px)'));
 $node = trim((string) @shell_exec('node --version 2>NUL'));
 if ($node !== '') {
     exec('node --check ' . escapeshellarg(PLATFORM_PATH . '/public/assets/js/app.js') . ' 2>&1', $jsOut, $jsCode);
-    ct_check('app.js 语法通过 node --check', $jsCode === 0);
+    exec('node --check ' . escapeshellarg(PLATFORM_PATH . '/public/assets/js/trade.js') . ' 2>&1', $tradeOut, $tradeCode);
+    ct_check('app.js + trade.js 语法通过 node --check', $jsCode === 0 && $tradeCode === 0);
 } else {
-    ct_check('app.js 语法检查（node 不可用跳过）', true);
+    ct_check('app.js + trade.js 语法检查（node 不可用跳过）', true);
 }
 $openapi = json_decode((string) file_get_contents(PLATFORM_PATH . '/api/openapi.json'), true);
 ct_check('OpenAPI 声明合同接口', is_array($openapi) && isset(

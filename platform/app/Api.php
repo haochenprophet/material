@@ -317,6 +317,61 @@ final class Api
                 }
                 return;
             }
+            // ---- M05 支付意图 / 结算分账 ----
+            if (str_starts_with($path, '/api/v1/payments/intents') || str_starts_with($path, '/api/v1/settlements/plans')) {
+                $isPayment = str_starts_with($path, '/api/v1/payments/intents');
+                $empty = static function () use ($isPayment): array {
+                    if ($isPayment) {
+                        $summary = [
+                            'total' => 0,
+                            'by_status' => array_fill_keys(PaymentIntentService::STATUSES, 0),
+                            'by_channel' => array_fill_keys(PdoPaymentIntentRepository::CHANNELS, 0),
+                            'amount_total' => 0.0,
+                            'captured_amount' => 0.0,
+                            'refunded_amount' => 0.0,
+                            'open_amount' => 0.0,
+                        ];
+                        return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => $summary, 'kpis' => PaymentIntentService::kpis($summary), 'source' => 'demo', 'notice' => '支付表尚未就绪，返回空数据'];
+                    }
+                    $summary = [
+                        'total' => 0,
+                        'by_status' => array_fill_keys(SettlementPlanService::STATUSES, 0),
+                        'by_cycle' => ['T+1' => 0, 'T+7' => 0, 'T+30' => 0],
+                        'gross_total' => 0.0,
+                        'net_total' => 0.0,
+                        'released_total' => 0.0,
+                    ];
+                    return ['items' => [], 'count' => 0, 'next_cursor' => null, 'has_more' => false, 'summary' => $summary, 'kpis' => SettlementPlanService::kpis($summary), 'source' => 'demo', 'notice' => '结算表尚未就绪，返回空数据'];
+                };
+                try {
+                    $pdo = Database::configured() ? Database::pdo() : null;
+                    if ($isPayment) {
+                        $api = new PaymentApi(new PaymentIntentService($pdo instanceof PDO ? new PdoPaymentIntentRepository($pdo) : null));
+                    } else {
+                        $api = new SettlementPlanApi(new SettlementPlanService($pdo instanceof PDO ? new PdoSettlementPlanRepository($pdo) : null));
+                    }
+                    $body = $method === 'POST' ? self::body() : [];
+                    [$status, $payload] = $api->handle($method, $path, $_GET, $body);
+                    if (($payload['error'] ?? null) === null) {
+                        self::ok($payload['data'], $status);
+                    } elseif ($method === 'GET') {
+                        self::ok($empty());
+                    } else {
+                        self::fail(
+                            (string) ($payload['error']['code'] ?? 'TRADE_ERROR'),
+                            (string) ($payload['error']['message'] ?? '支付/结算服务异常'),
+                            (int) $status
+                        );
+                    }
+                } catch (Throwable) {
+                    if ($method === 'GET') {
+                        self::ok($empty());
+                        return;
+                    }
+                    self::fail('TRADE_ERROR', '支付/结算服务异常', 503);
+                }
+                return;
+            }
             if ($method === 'GET' && $path === '/api/v1/search/suggest') {
                 $rawPrefix = trim((string) ($_GET['q'] ?? ''));
                 if (mb_strlen($rawPrefix) > SearchSuggestionPageData::MAX_PREFIX_LENGTH) {

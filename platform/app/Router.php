@@ -48,6 +48,8 @@ final class CuiRouter
             '/buyer/rfqs' => ['view' => 'buyer-rfq-quotes', 'permission' => 'quote.create', 'layout' => ['title' => 'RFQ 与报价', 'active' => 'buyer']],
             '/buyer/comparisons' => ['view' => 'buyer-comparisons', 'permission' => 'quote.create', 'layout' => ['title' => '比价与选择', 'active' => 'buyer']],
             '/buyer/contracts' => ['view' => 'buyer-contracts', 'permission' => 'quote.create', 'layout' => ['title' => '合同', 'active' => 'buyer']],
+            '/buyer/orders' => ['view' => 'buyer-orders', 'permission' => 'quote.create', 'layout' => ['title' => '订单', 'active' => 'buyer']],
+            '/buyer/payments' => ['view' => 'buyer-payments', 'permission' => 'quote.create', 'layout' => ['title' => '支付', 'active' => 'buyer']],
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
@@ -227,6 +229,18 @@ final class CuiRouter
             }
             if ($method === 'POST') {
                 self::tradeAction($path);
+                return;
+            }
+        }
+
+        // ---- M05 订单 / 支付 页面 JSON 与表单动作 ----
+        if (str_starts_with($path, '/buyer/orders') || str_starts_with($path, '/buyer/payments')) {
+            if (str_ends_with($path, '.json') && $method === 'GET') {
+                self::tradeLifecycleJson($path);
+                return;
+            }
+            if ($method === 'POST') {
+                self::tradeLifecycleAction($path);
                 return;
             }
         }
@@ -1989,6 +2003,14 @@ final class CuiRouter
                 $data['model'] = self::contractModel();
                 $route['layout']['description'] = '合同：起草 → 提交签署 → 签署 → 生效 → 完成/终止的状态机，金额与事件全程留痕。';
             }
+            if (($route['view'] ?? '') === 'buyer-orders') {
+                $data['model'] = self::orderModel();
+                $route['layout']['description'] = '订单：下单 → 确认 → 支付 → 发货 → 完成的状态机，金额、合同来源与事件全程留痕。';
+            }
+            if (($route['view'] ?? '') === 'buyer-payments') {
+                $data['model'] = self::paymentModel();
+                $route['layout']['description'] = '支付：支付意图 → 预授权 → 扣款 → 退款/取消，渠道通知 dry-run，资金动作留痕。';
+            }
             CuiPage::render((string) $route['view'], $data, (array) ($route['layout'] ?? []));
             return;
         }
@@ -2719,6 +2741,309 @@ final class CuiRouter
             static fn (mixed $v): string => is_scalar($v) ? trim((string) $v) : '',
             $_GET
         ), static fn (string $v): bool => $v !== '');
+    }
+
+    /**
+     * 订单页面模型（M05 订单）：列表 + 详情 + 事件；异常一律四态之一。
+     *
+     * @return array<string,mixed>
+     */
+    private static function orderModel(): array
+    {
+        $query = self::cleanQuery();
+        if (($query['status'] ?? '') === 'all') {
+            unset($query['status']);
+        }
+        $orderNo = strtoupper(trim((string) ($query['order_no'] ?? '')));
+        if (!Database::configured()) {
+            $dashboard = BuyerOrderPageData::demoDashboard();
+            $detail = null;
+            if ($orderNo !== '') {
+                foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                    if (is_array($item) && (string) ($item['order_no'] ?? '') === $orderNo) {
+                        $detail = ['order' => $item, 'events' => [], 'event_count' => 0, 'available_actions' => TradeOrderLifecycleService::availableActions($item), 'source' => 'demo'];
+                        break;
+                    }
+                }
+            }
+            return BuyerOrderPageData::build($dashboard, $query, ['source' => 'demo', 'detail' => $detail]);
+        }
+        try {
+            $service = new TradeOrderLifecycleService(new PdoOrderLifecycleRepository(Database::pdo()));
+            $limit = max(1, min(100, (int) ($query['limit'] ?? BuyerOrderPageData::PAGE_SIZE)));
+            $cursor = trim((string) ($query['cursor'] ?? ''));
+            $dashboard = $service->dashboard($query, $cursor === '' ? null : $cursor, $limit);
+            $detail = null;
+            if ($orderNo !== '') {
+                $result = $service->safeDetail($orderNo);
+                if ($result['ok']) {
+                    $detail = (array) $result['data'];
+                }
+            }
+            return BuyerOrderPageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+            ]);
+        } catch (ProcurementException $e) {
+            return BuyerOrderPageData::build(BuyerOrderPageData::emptyDashboard(), $query, [
+                'state' => BuyerOrderPageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return BuyerOrderPageData::build(BuyerOrderPageData::emptyDashboard(), $query, [
+                'state' => BuyerOrderPageData::STATE_ERROR,
+                'error' => '订单服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * 支付页面模型（M05 支付）：列表 + 详情 + 事件；异常一律四态之一。
+     *
+     * @return array<string,mixed>
+     */
+    private static function paymentModel(): array
+    {
+        $query = self::cleanQuery();
+        if (($query['status'] ?? '') === 'all') {
+            unset($query['status']);
+        }
+        $paymentNo = strtoupper(trim((string) ($query['payment_no'] ?? '')));
+        if (!Database::configured()) {
+            $dashboard = PaymentPageData::demoDashboard();
+            $detail = null;
+            if ($paymentNo !== '') {
+                foreach ((array) ($dashboard['items'] ?? []) as $item) {
+                    if (is_array($item) && (string) ($item['payment_no'] ?? '') === $paymentNo) {
+                        $detail = ['payment' => $item, 'events' => [], 'event_count' => 0, 'available_actions' => PaymentIntentService::availableActions($item), 'source' => 'demo'];
+                        break;
+                    }
+                }
+            }
+            return PaymentPageData::build($dashboard, $query, ['source' => 'demo', 'detail' => $detail]);
+        }
+        try {
+            $service = new PaymentIntentService(new PdoPaymentIntentRepository(Database::pdo()));
+            $limit = max(1, min(100, (int) ($query['limit'] ?? PaymentPageData::PAGE_SIZE)));
+            $cursor = trim((string) ($query['cursor'] ?? ''));
+            $dashboard = $service->dashboard($query, $cursor === '' ? null : $cursor, $limit);
+            $detail = null;
+            if ($paymentNo !== '') {
+                $result = $service->safeDetail($paymentNo);
+                if ($result['ok']) {
+                    $detail = (array) $result['data'];
+                }
+            }
+            return PaymentPageData::build($dashboard, $query, [
+                'source' => (string) ($dashboard['source'] ?? 'repository'),
+                'detail' => $detail,
+            ]);
+        } catch (ProcurementException $e) {
+            return PaymentPageData::build(PaymentPageData::emptyDashboard(), $query, [
+                'state' => PaymentPageData::STATE_ERROR,
+                'error' => $e->getMessage(),
+                'source' => 'error',
+            ]);
+        } catch (Throwable) {
+            return PaymentPageData::build(PaymentPageData::emptyDashboard(), $query, [
+                'state' => PaymentPageData::STATE_ERROR,
+                'error' => '支付服务暂时不可用，请稍后重试',
+                'source' => 'error',
+            ]);
+        }
+    }
+
+    /**
+     * 订单 / 支付页面 JSON 端点：GET /buyer/{orders,payments}/(rows|summary).json。
+     * 表未就绪或仓储异常时返回 200 空数据（页面降级而不是 503）。
+     */
+    private static function tradeLifecycleJson(string $path): void
+    {
+        if (!Auth::can('quote.create')) {
+            Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            return;
+        }
+        $isOrders = str_starts_with($path, '/buyer/orders');
+        $isSummary = str_ends_with($path, 'summary.json');
+        if (!Database::configured()) {
+            if ($isOrders) {
+                $service = new TradeOrderLifecycleService();
+                $data = $isSummary ? $service->summary() : BuyerOrderPageData::demoDashboard();
+            } else {
+                $service = new PaymentIntentService();
+                $data = $isSummary ? $service->summary() : PaymentPageData::demoDashboard();
+            }
+            Cui::json(['ok' => true, 'data' => $data + ['source' => 'demo']]);
+            return;
+        }
+        try {
+            $pdo = Database::pdo();
+            if ($isOrders) {
+                $service = new TradeOrderLifecycleService(new PdoOrderLifecycleRepository($pdo));
+                $result = $isSummary ? $service->safeSummary() : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+            } else {
+                $service = new PaymentIntentService(new PdoPaymentIntentRepository($pdo));
+                $result = $isSummary ? $service->safeSummary() : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+            }
+            if (!$result['ok']) {
+                $empty = $isOrders ? self::orderEmptyData() : self::paymentEmptyData();
+                Cui::json(['ok' => true, 'data' => $empty + ['notice' => '数据表尚未就绪，返回空数据']]);
+                return;
+            }
+            Cui::json(['ok' => true, 'data' => $result['data']]);
+        } catch (Throwable) {
+            $empty = $isOrders ? self::orderEmptyData() : self::paymentEmptyData();
+            Cui::json(['ok' => true, 'data' => $empty + ['notice' => '数据表尚未就绪，返回空数据']]);
+        }
+    }
+
+    /**
+     * 订单 / 支付表单动作（POST + CSRF）：全部 POST/Redirect/GET，失败写错误提示（不泄漏 SQL）。
+     */
+    private static function tradeLifecycleAction(string $path): void
+    {
+        $accept = str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
+        $isOrders = str_starts_with($path, '/buyer/orders');
+        $back = $isOrders ? '/buyer/orders' : '/buyer/payments';
+        $flashPrefix = $isOrders ? 'order' : 'payment';
+        if (!Auth::can('quote.create')) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
+            } else {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode($path)));
+            }
+            return;
+        }
+        $token = $_POST['_csrf'] ?? '';
+        if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+            if ($accept) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'csrf_failed', 'message' => 'CSRF 校验失败']], 403);
+            } else {
+                Cui::flash($flashPrefix . '_error', '表单已过期，请刷新后重试');
+                header('Location: ' . Cui::url($back));
+            }
+            return;
+        }
+        $actor = (string) (Auth::user()['name'] ?? 'system');
+        $buyerId = (int) (Auth::id() ?? 0);
+        $message = '';
+        $error = null;
+        $redirect = $back;
+        try {
+            if (!Database::configured()) {
+                throw ProcurementException::unavailable('数据库未配置，动作不可用');
+            }
+            $pdo = Database::pdo();
+            if ($isOrders) {
+                $service = new TradeOrderLifecycleService(new PdoOrderLifecycleRepository($pdo));
+                if ($path === '/buyer/orders/create') {
+                    $result = $service->create([
+                        'buyer_id' => $buyerId,
+                        'title' => (string) ($_POST['title'] ?? ''),
+                        'seller_name' => (string) ($_POST['seller_name'] ?? ''),
+                        'contract_no' => (string) ($_POST['contract_no'] ?? ''),
+                        'qty' => (string) ($_POST['qty'] ?? '0'),
+                        'unit' => (string) ($_POST['unit'] ?? '件'),
+                        'unit_price' => (string) ($_POST['unit_price'] ?? '0'),
+                        'amount' => (string) ($_POST['amount'] ?? '0'),
+                        'source_type' => (string) ($_POST['contract_no'] ?? '') !== '' ? 'contract' : 'manual',
+                        'source_no' => (string) ($_POST['contract_no'] ?? ''),
+                        'note' => (string) ($_POST['note'] ?? ''),
+                        'actor' => $actor,
+                    ]);
+                    $message = $result['created'] ? '订单已创建：' . $result['order']['order_no'] : '订单已存在（幂等）：' . $result['order']['order_no'];
+                    $redirect = '/buyer/orders?order_no=' . rawurlencode((string) $result['order']['order_no']);
+                } elseif ($path === '/buyer/orders/action') {
+                    $orderNo = strtoupper(trim((string) ($_POST['order_no'] ?? '')));
+                    $result = $service->transition($orderNo, (string) ($_POST['action'] ?? ''), $actor);
+                    $message = '订单 ' . $orderNo . '：' . $result['from_status'] . ' → ' . $result['to_status'];
+                    $redirect = '/buyer/orders?order_no=' . rawurlencode($orderNo);
+                } else {
+                    throw ProcurementException::notFound('未知订单动作');
+                }
+            } else {
+                $service = new PaymentIntentService(new PdoPaymentIntentRepository($pdo));
+                if ($path === '/buyer/payments/create') {
+                    $result = $service->create([
+                        'buyer_id' => $buyerId,
+                        'order_no' => (string) ($_POST['order_no'] ?? ''),
+                        'channel' => (string) ($_POST['channel'] ?? 'sandbox'),
+                        'amount' => (string) ($_POST['amount'] ?? '0'),
+                        'currency' => (string) ($_POST['currency'] ?? 'CNY'),
+                        'note' => (string) ($_POST['note'] ?? ''),
+                        'actor' => $actor,
+                    ]);
+                    $message = $result['created'] ? '支付单已创建：' . $result['payment']['payment_no'] : '支付单已存在（幂等）：' . $result['payment']['payment_no'];
+                    $redirect = '/buyer/payments?payment_no=' . rawurlencode((string) $result['payment']['payment_no']);
+                } elseif ($path === '/buyer/payments/action') {
+                    $paymentNo = strtoupper(trim((string) ($_POST['payment_no'] ?? '')));
+                    $result = $service->transition($paymentNo, (string) ($_POST['action'] ?? ''), [
+                        'actor' => $actor,
+                        'refund_amount' => (string) ($_POST['refund_amount'] ?? ''),
+                    ]);
+                    $message = '支付单 ' . $paymentNo . '：' . $result['from_status'] . ' → ' . $result['to_status'] . '（通知 dry-run）';
+                    $redirect = '/buyer/payments?payment_no=' . rawurlencode($paymentNo);
+                } else {
+                    throw ProcurementException::notFound('未知支付动作');
+                }
+            }
+        } catch (ProcurementException $e) {
+            $error = $e->getMessage();
+        } catch (Throwable) {
+            $error = '动作执行失败，请稍后重试';
+        }
+        if ($accept) {
+            if ($error !== null) {
+                Cui::json(['ok' => false, 'error' => ['code' => 'trade_action_failed', 'message' => $error]], 422);
+            } else {
+                Cui::json(['ok' => true, 'data' => ['message' => $message, 'redirect' => Cui::url($redirect)]]);
+            }
+            return;
+        }
+        if ($error !== null) {
+            Cui::flash($flashPrefix . '_error', $error);
+        } else {
+            Cui::flash($flashPrefix . '_notice', $message);
+        }
+        header('Location: ' . Cui::url($redirect));
+    }
+
+    /** @return array<string,mixed> */
+    private static function orderEmptyData(): array
+    {
+        $summary = BuyerOrderPageData::defaultSummary();
+        return [
+            'items' => [],
+            'count' => 0,
+            'next_cursor' => null,
+            'has_more' => false,
+            'limit' => BuyerOrderPageData::PAGE_SIZE,
+            'cursor_applied' => false,
+            'summary' => $summary,
+            'kpis' => TradeOrderLifecycleService::kpis($summary),
+            'source' => 'empty',
+            'generated_at' => date('c'),
+        ];
+    }
+
+    /** @return array<string,mixed> */
+    private static function paymentEmptyData(): array
+    {
+        $summary = PaymentPageData::defaultSummary();
+        return [
+            'items' => [],
+            'count' => 0,
+            'next_cursor' => null,
+            'has_more' => false,
+            'limit' => PaymentPageData::PAGE_SIZE,
+            'cursor_applied' => false,
+            'summary' => $summary,
+            'kpis' => PaymentIntentService::kpis($summary),
+            'source' => 'empty',
+            'generated_at' => date('c'),
+        ];
     }
 
     /** @param array<string,mixed> $query */

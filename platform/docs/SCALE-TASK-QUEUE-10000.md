@@ -4531,34 +4531,34 @@
 | SCALE-04440 | 18 | S3 | M05 供需与交易 | F05 订单 | A04 服务 | P2 | 后端 | DONE | 供需与交易 · 订单 · 服务 · 批次10/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
 | SCALE-04441 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P0 | 后端 | DONE | 供需与交易 · 订单 · API · 批次1/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-04442 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P0 | 后端 | DONE | 供需与交易 · 订单 · API · 批次2/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04443 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P0 | 后端 | PENDING | 供需与交易 · 订单 · API · 批次3/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04444 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 订单 · API · 批次4/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04445 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 订单 · API · 批次5/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04446 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 订单 · API · 批次6/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04447 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 订单 · API · 批次7/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04448 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P2 | 后端 | PENDING | 供需与交易 · 订单 · API · 批次8/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04449 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P2 | 后端 | PENDING | 供需与交易 · 订单 · API · 批次9/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04450 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P2 | 后端 | PENDING | 供需与交易 · 订单 · API · 批次10/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04443 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P0 | 后端 | DONE | 供需与交易 · 订单 · API · 批次3/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04444 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P1 | 后端 | DONE | 供需与交易 · 订单 · API · 批次4/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04445 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P1 | 后端 | DONE | 供需与交易 · 订单 · API · 批次5/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04446 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P1 | 后端 | DONE | 供需与交易 · 订单 · API · 批次6/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04447 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P1 | 后端 | DONE | 供需与交易 · 订单 · API · 批次7/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04448 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P2 | 后端 | DONE | 供需与交易 · 订单 · API · 批次8/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04449 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P2 | 后端 | DONE | 供需与交易 · 订单 · API · 批次9/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04450 | 18 | S3 | M05 供需与交易 | F05 订单 | A05 API | P2 | 后端 | DONE | 供需与交易 · 订单 · API · 批次10/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-04451 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P0 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次1/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
 | SCALE-04452 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P0 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次2/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04453 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P0 | 前端 | PENDING | 供需与交易 · 订单 · 页面 · 批次3/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04454 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P1 | 前端 | PENDING | 供需与交易 · 订单 · 页面 · 批次4/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04455 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P1 | 前端 | PENDING | 供需与交易 · 订单 · 页面 · 批次5/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04456 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P1 | 前端 | PENDING | 供需与交易 · 订单 · 页面 · 批次6/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04457 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P1 | 前端 | PENDING | 供需与交易 · 订单 · 页面 · 批次7/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04458 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P2 | 前端 | PENDING | 供需与交易 · 订单 · 页面 · 批次8/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04459 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P2 | 前端 | PENDING | 供需与交易 · 订单 · 页面 · 批次9/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04460 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P2 | 前端 | PENDING | 供需与交易 · 订单 · 页面 · 批次10/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04461 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P0 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次1/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04462 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P0 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次2/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04463 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P0 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次3/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04464 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P1 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次4/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04465 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P1 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次5/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04466 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P1 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次6/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04467 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P1 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次7/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04468 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04469 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04470 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 订单 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04453 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P0 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次3/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04454 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P1 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次4/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04455 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P1 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次5/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04456 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P1 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次6/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04457 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P1 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次7/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04458 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P2 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次8/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04459 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P2 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次9/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04460 | 18 | S3 | M05 供需与交易 | F05 订单 | A06 页面 | P2 | 前端 | DONE | 供需与交易 · 订单 · 页面 · 批次10/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04461 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P0 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次1/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04462 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P0 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次2/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04463 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P0 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次3/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04464 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P1 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次4/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04465 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P1 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次5/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04466 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P1 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次6/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04467 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P1 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次7/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04468 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P2 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04469 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P2 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04470 | 18 | S3 | M05 供需与交易 | F05 订单 | A07 交互 | P2 | 前端 | DONE | 供需与交易 · 订单 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04471 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04472 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04473 | 18 | S3 | M05 供需与交易 | F05 订单 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 订单 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -4609,56 +4609,56 @@
 | SCALE-04518 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04519 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04520 | 19 | S3 | M05 供需与交易 | F06 支付 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 支付 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04521 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04522 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04523 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04524 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P1 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次4/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04525 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P1 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次5/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04526 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P1 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次6/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04527 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P1 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次7/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04528 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P2 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次8/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04529 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P2 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次9/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04530 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P2 | 后端 | PENDING | 供需与交易 · 支付 · 仓储 · 批次10/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04531 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P0 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次1/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04532 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P0 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次2/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04533 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P0 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次3/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04534 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P1 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次4/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04535 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P1 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次5/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04536 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P1 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次6/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04537 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P1 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次7/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04538 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P2 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次8/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04539 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P2 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次9/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04540 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P2 | 后端 | PENDING | 供需与交易 · 支付 · 服务 · 批次10/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04541 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P0 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次1/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04542 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P0 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次2/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04543 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P0 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次3/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04544 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次4/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04545 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次5/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04546 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次6/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04547 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次7/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04548 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P2 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次8/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04549 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P2 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次9/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04550 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P2 | 后端 | PENDING | 供需与交易 · 支付 · API · 批次10/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04551 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P0 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次1/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04552 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P0 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次2/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04553 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P0 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次3/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04554 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P1 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次4/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04555 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P1 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次5/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04556 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P1 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次6/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04557 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P1 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次7/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04558 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P2 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次8/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04559 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P2 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次9/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04560 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P2 | 前端 | PENDING | 供需与交易 · 支付 · 页面 · 批次10/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
-| SCALE-04561 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P0 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次1/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04562 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P0 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次2/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04563 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P0 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次3/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04564 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P1 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次4/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04565 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P1 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次5/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04566 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P1 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次6/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04567 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P1 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次7/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04568 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04569 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
-| SCALE-04570 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P2 | 前端 | PENDING | 供需与交易 · 支付 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04521 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P0 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04522 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P0 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04523 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P0 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04524 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P1 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次4/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04525 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P1 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次5/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04526 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P1 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次6/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04527 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P1 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次7/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04528 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P2 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次8/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04529 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P2 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次9/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04530 | 19 | S3 | M05 供需与交易 | F06 支付 | A03 仓储 | P2 | 后端 | DONE | 供需与交易 · 支付 · 仓储 · 批次10/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04531 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P0 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次1/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04532 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P0 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次2/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04533 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P0 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次3/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04534 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P1 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次4/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04535 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P1 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次5/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04536 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P1 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次6/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04537 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P1 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次7/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04538 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P2 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次8/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04539 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P2 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次9/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04540 | 19 | S3 | M05 供需与交易 | F06 支付 | A04 服务 | P2 | 后端 | DONE | 供需与交易 · 支付 · 服务 · 批次10/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04541 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P0 | 后端 | DONE | 供需与交易 · 支付 · API · 批次1/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04542 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P0 | 后端 | DONE | 供需与交易 · 支付 · API · 批次2/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04543 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P0 | 后端 | DONE | 供需与交易 · 支付 · API · 批次3/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04544 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P1 | 后端 | DONE | 供需与交易 · 支付 · API · 批次4/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04545 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P1 | 后端 | DONE | 供需与交易 · 支付 · API · 批次5/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04546 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P1 | 后端 | DONE | 供需与交易 · 支付 · API · 批次6/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04547 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P1 | 后端 | DONE | 供需与交易 · 支付 · API · 批次7/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04548 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P2 | 后端 | DONE | 供需与交易 · 支付 · API · 批次8/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04549 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P2 | 后端 | DONE | 供需与交易 · 支付 · API · 批次9/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04550 | 19 | S3 | M05 供需与交易 | F06 支付 | A05 API | P2 | 后端 | DONE | 供需与交易 · 支付 · API · 批次10/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04551 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P0 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次1/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04552 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P0 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次2/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04553 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P0 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次3/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04554 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P1 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次4/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04555 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P1 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次5/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04556 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P1 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次6/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04557 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P1 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次7/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04558 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P2 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次8/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04559 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P2 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次9/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04560 | 19 | S3 | M05 供需与交易 | F06 支付 | A06 页面 | P2 | 前端 | DONE | 供需与交易 · 支付 · 页面 · 批次10/10 | app/Domain/ app/Repository/ database/ | 页面可访问（200）、语义结构正确、空态/错态/加载态齐备 |
+| SCALE-04561 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P0 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次1/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04562 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P0 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次2/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04563 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P0 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次3/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04564 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P1 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次4/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04565 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P1 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次5/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04566 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P1 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次6/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04567 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P1 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次7/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04568 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P2 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次8/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04569 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P2 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次9/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
+| SCALE-04570 | 19 | S3 | M05 供需与交易 | F06 支付 | A07 交互 | P2 | 前端 | DONE | 供需与交易 · 支付 · 交互 · 批次10/10 | app/Domain/ app/Repository/ database/ | 关键路径可键盘操作；移动 390px 可用；无布局抖动 |
 | SCALE-04571 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次1/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04572 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次2/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
 | SCALE-04573 | 19 | S3 | M05 供需与交易 | F06 支付 | A08 测试 | P0 | 测试 | DONE | 供需与交易 · 支付 · 测试 · 批次3/10 | app/Domain/ app/Repository/ database/ | 新增测试 ≥ 10 条 PASS；CI 可重复执行；无外部依赖 |
@@ -4709,30 +4709,30 @@
 | SCALE-04618 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次8/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04619 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次9/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
 | SCALE-04620 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A02 DDL | P2 | 数据 | DONE | 供需与交易 · 结算分账 · DDL · 批次10/10 | app/Domain/ app/Repository/ database/ | 迁移文件 additive 可重复执行；php -l/干跑通过；无 DROP/无数据删除 |
-| SCALE-04621 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04622 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04623 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04624 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次4/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04625 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次5/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04626 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次6/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04627 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次7/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04628 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P2 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次8/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04629 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P2 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次9/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04630 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P2 | 后端 | PENDING | 供需与交易 · 结算分账 · 仓储 · 批次10/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
-| SCALE-04631 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次1/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04632 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次2/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04633 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次3/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04634 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次4/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04635 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次5/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04636 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次6/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04637 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次7/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04638 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P2 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次8/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04639 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P2 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次9/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04640 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P2 | 后端 | PENDING | 供需与交易 · 结算分账 · 服务 · 批次10/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
-| SCALE-04641 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · API · 批次1/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04642 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · API · 批次2/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04643 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P0 | 后端 | PENDING | 供需与交易 · 结算分账 · API · 批次3/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
-| SCALE-04644 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · API · 批次4/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04621 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P0 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次1/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04622 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P0 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次2/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04623 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P0 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次3/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04624 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P1 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次4/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04625 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P1 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次5/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04626 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P1 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次6/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04627 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P1 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次7/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04628 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P2 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次8/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04629 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P2 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次9/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04630 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A03 仓储 | P2 | 后端 | DONE | 供需与交易 · 结算分账 · 仓储 · 批次10/10 | app/Domain/ app/Repository/ database/ | 仓储方法有幂等与游标分页；单测覆盖命中/未命中/非法参数 |
+| SCALE-04631 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P0 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次1/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04632 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P0 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次2/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04633 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P0 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次3/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04634 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P1 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次4/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04635 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P1 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次5/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04636 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P1 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次6/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04637 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P1 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次7/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04638 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P2 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次8/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04639 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P2 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次9/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04640 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A04 服务 | P2 | 后端 | DONE | 供需与交易 · 结算分账 · 服务 · 批次10/10 | app/Domain/ app/Repository/ database/ | 领域服务无 SQL 泄漏到页面；错误返回结构化；单测通过 |
+| SCALE-04641 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P0 | 后端 | DONE | 供需与交易 · 结算分账 · API · 批次1/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04642 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P0 | 后端 | DONE | 供需与交易 · 结算分账 · API · 批次2/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04643 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P0 | 后端 | DONE | 供需与交易 · 结算分账 · API · 批次3/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
+| SCALE-04644 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P1 | 后端 | DONE | 供需与交易 · 结算分账 · API · 批次4/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-04645 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · API · 批次5/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-04646 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · API · 批次6/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |
 | SCALE-04647 | 19 | S3 | M05 供需与交易 | F07 结算分账 | A05 API | P1 | 后端 | PENDING | 供需与交易 · 结算分账 · API · 批次7/10 | app/Domain/ app/Repository/ database/ | 接口契约（方法/路径/参数/错误码）落文档；鉴权与限流生效 |

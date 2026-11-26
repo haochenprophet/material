@@ -225,9 +225,10 @@ $sumJson = json_decode((string) ob_get_clean(), true);
 cp_check('汇总 JSON 端点', is_array($sumJson) && $sumJson['ok'] === true && $sumJson['data']['summary']['total'] === 2);
 
 // ---------------------------------------------------------------- 前端接线 / 文档
-$js = (string) file_get_contents(PLATFORM_PATH . '/public/assets/js/app.js');
+$js = (string) file_get_contents(PLATFORM_PATH . '/public/assets/js/trade.js');
+$coreJs = (string) file_get_contents(PLATFORM_PATH . '/public/assets/js/app.js');
 cp_check('JS 比价页面实现', str_contains($js, 'data-comparisons') && str_contains($js, 'initBuyerComparisons'));
-cp_check('JS 状态 Tab 键盘', str_contains($js, 'data-comparison-status-tab') && str_contains($js, "e.key === 'ArrowRight'"));
+cp_check('JS 状态 Tab 键盘', str_contains($js, 'data-comparison-status-tab') && str_contains($coreJs, "e.key === 'ArrowRight'"));
 cp_check('JS 异步加载更多 + 播报', str_contains($js, 'data-comparison-more') && str_contains($js, 'data-comparison-live'));
 cp_check('JS r 重算 / a 授标 / Esc', str_contains($js, "e.key === 'r'") && str_contains($js, "e.key === 'a'"));
 $css = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app-extra.css');
@@ -235,9 +236,10 @@ cp_check('CSS 比价与 390px', str_contains($css, '.cmp-tabs') && str_contains(
 $node = trim((string) @shell_exec('node --version 2>NUL'));
 if ($node !== '') {
     exec('node --check ' . escapeshellarg(PLATFORM_PATH . '/public/assets/js/app.js') . ' 2>&1', $jsOut, $jsCode);
-    cp_check('app.js 语法通过 node --check', $jsCode === 0);
+    exec('node --check ' . escapeshellarg(PLATFORM_PATH . '/public/assets/js/trade.js') . ' 2>&1', $tradeOut, $tradeCode);
+    cp_check('app.js + trade.js 语法通过 node --check', $jsCode === 0 && $tradeCode === 0);
 } else {
-    cp_check('app.js 语法检查（node 不可用跳过）', true);
+    cp_check('app.js + trade.js 语法检查（node 不可用跳过）', true);
 }
 $doc = PLATFORM_PATH . '/docs/PRICE-COMPARISON.md';
 cp_check('比价文档含页面端点', is_file($doc) && str_contains((string) file_get_contents($doc), '/buyer/comparisons/rows.json'));

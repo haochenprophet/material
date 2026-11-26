@@ -4193,6 +4193,694 @@
           }
         }
       }
+    },
+    "/api/v1/payments/intents": {
+      "get": {
+        "operationId": "listPaymentIntents",
+        "description": "支付单列表（keyset 游标 + 状态/渠道/订单/买家过滤）",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created",
+                "authorized",
+                "captured",
+                "failed",
+                "refunded",
+                "cancelled"
+              ]
+            }
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "sandbox",
+                "wechat",
+                "alipay"
+              ]
+            }
+          },
+          {
+            "name": "order_no",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "buyer_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "items + next_cursor + summary + kpis"
+          },
+          "422": {
+            "description": "invalid_request"
+          },
+          "401": {
+            "description": "缺少或无效 Bearer Token"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPaymentIntent",
+        "description": "幂等创建支付意图（payment_no / idempotency_key 唯一；新建 201，重复 200 同一单）",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "amount"
+                ],
+                "properties": {
+                  "payment_no": {
+                    "type": "string"
+                  },
+                  "order_no": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "number"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "sandbox",
+                      "wechat",
+                      "alipay"
+                    ]
+                  },
+                  "idempotency_key": {
+                    "type": "string"
+                  },
+                  "external_ref": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "created=true"
+          },
+          "200": {
+            "description": "created=false（幂等）"
+          },
+          "422": {
+            "description": "invalid_request"
+          },
+          "401": {
+            "description": "缺少或无效 Bearer Token"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/intents/summary": {
+      "get": {
+        "operationId": "paymentIntentSummary",
+        "description": "支付汇总：总数/已扣款/退款/待完成金额",
+        "responses": {
+          "200": {
+            "description": "summary + kpis"
+          },
+          "503": {
+            "description": "procurement_unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/intents/{payment_no}": {
+      "get": {
+        "operationId": "getPaymentIntent",
+        "description": "支付单详情 + 事件 + notify_preview（dry-run，不发送）",
+        "parameters": [
+          {
+            "name": "payment_no",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "payment + events + available_actions + notify_preview"
+          },
+          "404": {
+            "description": "procurement_not_found"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/intents/{payment_no}/events": {
+      "get": {
+        "operationId": "paymentIntentEvents",
+        "description": "支付事件时间线（keyset 游标）",
+        "parameters": [
+          {
+            "name": "payment_no",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "items + next_cursor"
+          },
+          "404": {
+            "description": "procurement_not_found"
+          },
+          "422": {
+            "description": "invalid_request"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/intents/{payment_no}/authorize": {
+      "post": {
+        "operationId": "paymentIntentAuthorize",
+        "description": "预授权（created → authorized）",
+        "parameters": [
+          {
+            "name": "payment_no",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string"
+                  },
+                  "external_ref": {
+                    "type": "string"
+                  },
+                  "failure_reason": {
+                    "type": "string"
+                  },
+                  "refund_amount": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "to_status + payment + event"
+          },
+          "404": {
+            "description": "procurement_not_found"
+          },
+          "409": {
+            "description": "procurement_conflict"
+          },
+          "422": {
+            "description": "invalid_request"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/intents/{payment_no}/capture": {
+      "post": {
+        "operationId": "paymentIntentCapture",
+        "description": "扣款（authorized → captured）",
+        "parameters": [
+          {
+            "name": "payment_no",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string"
+                  },
+                  "external_ref": {
+                    "type": "string"
+                  },
+                  "failure_reason": {
+                    "type": "string"
+                  },
+                  "refund_amount": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "to_status + payment + event"
+          },
+          "404": {
+            "description": "procurement_not_found"
+          },
+          "409": {
+            "description": "procurement_conflict"
+          },
+          "422": {
+            "description": "invalid_request"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/intents/{payment_no}/refund": {
+      "post": {
+        "operationId": "paymentIntentRefund",
+        "description": "退款（captured → refunded；可传 refund_amount 部分退款）",
+        "parameters": [
+          {
+            "name": "payment_no",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string"
+                  },
+                  "external_ref": {
+                    "type": "string"
+                  },
+                  "failure_reason": {
+                    "type": "string"
+                  },
+                  "refund_amount": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "to_status + payment + event"
+          },
+          "404": {
+            "description": "procurement_not_found"
+          },
+          "409": {
+            "description": "procurement_conflict"
+          },
+          "422": {
+            "description": "invalid_request"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/intents/{payment_no}/cancel": {
+      "post": {
+        "operationId": "paymentIntentCancel",
+        "description": "取消（created → cancelled）",
+        "parameters": [
+          {
+            "name": "payment_no",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string"
+                  },
+                  "external_ref": {
+                    "type": "string"
+                  },
+                  "failure_reason": {
+                    "type": "string"
+                  },
+                  "refund_amount": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "to_status + payment + event"
+          },
+          "404": {
+            "description": "procurement_not_found"
+          },
+          "409": {
+            "description": "procurement_conflict"
+          },
+          "422": {
+            "description": "invalid_request"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/intents/{payment_no}/fail": {
+      "post": {
+        "operationId": "paymentIntentFail",
+        "description": "标记失败（created/authorized → failed）",
+        "parameters": [
+          {
+            "name": "payment_no",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string"
+                  },
+                  "external_ref": {
+                    "type": "string"
+                  },
+                  "failure_reason": {
+                    "type": "string"
+                  },
+                  "refund_amount": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "to_status + payment + event"
+          },
+          "404": {
+            "description": "procurement_not_found"
+          },
+          "409": {
+            "description": "procurement_conflict"
+          },
+          "422": {
+            "description": "invalid_request"
+          }
+        }
+      }
+    },
+    "/api/v1/settlements/plans": {
+      "get": {
+        "operationId": "listSettlementPlans",
+        "description": "结算计划列表（keyset 游标 + 状态/周期/订单/卖家/关键词过滤）",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "pending_review",
+                "approved",
+                "released",
+                "cancelled"
+              ]
+            }
+          },
+          {
+            "name": "cycle",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "T+1",
+                "T+7",
+                "T+30"
+              ]
+            }
+          },
+          {
+            "name": "order_no",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seller_code",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "items + next_cursor + summary + kpis"
+          },
+          "422": {
+            "description": "invalid_request"
+          },
+          "401": {
+            "description": "缺少或无效 Bearer Token"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createSettlementPlan",
+        "description": "幂等创建结算计划（plan_no / dedupe_key 唯一；净额 = 总额 − 佣金 − 质检 − 物流 − 退款）",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "gross_amount"
+                ],
+                "properties": {
+                  "plan_no": {
+                    "type": "string"
+                  },
+                  "order_no": {
+                    "type": "string"
+                  },
+                  "seller_code": {
+                    "type": "string"
+                  },
+                  "seller_name": {
+                    "type": "string"
+                  },
+                  "gross_amount": {
+                    "type": "number"
+                  },
+                  "commission_amount": {
+                    "type": "number"
+                  },
+                  "qc_amount": {
+                    "type": "number"
+                  },
+                  "logistics_amount": {
+                    "type": "number"
+                  },
+                  "refund_amount": {
+                    "type": "number"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "cycle": {
+                    "type": "string",
+                    "enum": [
+                      "T+1",
+                      "T+7",
+                      "T+30"
+                    ]
+                  },
+                  "dedupe_key": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "created=true"
+          },
+          "200": {
+            "description": "created=false（幂等）"
+          },
+          "422": {
+            "description": "invalid_request"
+          },
+          "401": {
+            "description": "缺少或无效 Bearer Token"
+          }
+        }
+      }
+    },
+    "/api/v1/settlements/plans/summary": {
+      "get": {
+        "operationId": "settlementPlanSummary",
+        "description": "结算汇总：单数/待复核/总额/净额/已放款",
+        "responses": {
+          "200": {
+            "description": "summary + kpis"
+          },
+          "503": {
+            "description": "procurement_unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/settlements/plans/{plan_no}": {
+      "get": {
+        "operationId": "getSettlementPlan",
+        "description": "结算计划详情 + 事件 + 可用动作",
+        "parameters": [
+          {
+            "name": "plan_no",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "plan + events + available_actions"
+          },
+          "404": {
+            "description": "procurement_not_found"
+          }
+        }
+      }
     }
   },
   "components": {

@@ -81,6 +81,7 @@ final class CuiLayout
         }
         echo '<div id="toast" class="toast" role="status" aria-live="polite"></div>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/app.js')) . '" defer></script>';
+        echo '<script src="' . CuiHtml::e(Cui::asset('js/trade.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/commerce.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/pwa.js')) . '" defer></script>';
         echo '</body></html>';
