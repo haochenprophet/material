@@ -194,6 +194,7 @@ $required = [
     'app/Repository/PdoShardRegistryRepository.php',
     'app/Repository/PdoSellerOrderReadModelRepository.php',
     'app/Domain/CapacityService.php',
+    'app/Domain/SearchEvaluator.php',
     'app/Domain/MaterialArchiveService.php',
     'app/Domain/MaterialCatalogService.php',
     'app/Domain/MemberRiskService.php',

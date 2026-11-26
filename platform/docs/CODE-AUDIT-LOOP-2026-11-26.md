@@ -73,7 +73,7 @@ catch (Throwable $e) {
 | F-004 | P0 | `sc_search_index` 无 FULLTEXT 且为空 | `database/review/083...` + backfill | 评审后执行并验证 |
 | F-005 | P0 | 搜索零结果无系统放宽容错 | `PdoSearchRepository` / `search.php` | **DONE**：品类过滤全源一致性 + 硬过滤零结果放宽；search-repository 19 PASS |
 | F-006 | P1 | 页面空 catch 吞掉 DB 错误 | 13 个 views | **DONE**：AppLog 记录结构化警告，视图/路由 15 处替换；app-log 4 PASS |
-| F-007 | P1 | 搜索无 NDGG/零结果基线 | `tests/` + 搜索事件 | 可量化评测 |
+| F-007 | P1 | 搜索无 NDGG/零结果基线 | `SearchEvaluator` + `bin/search-eval.php` | **DONE**：19 条代理查询，NDCG@10=0.8934、MRR=0.8947、零结果率=10.53% |
 | F-008 | P1 | Router 207KB 单体 | `Router` 拆分 | 路由/权限不回归 |
 | F-009 | P1 | 30 处 @ I/O 抑制 | `app/Data/*` | 显式错误处理 |
 | F-010 | P2 | RfqEngine/InvoiceTaxEngine 大文件 | `app/Data` | 拆分后测试全绿 |
