@@ -28,7 +28,7 @@ $dt = static function ($value): string {
 $statusLabels = PdoIssueRepository::TRACE_STATUSES;
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no'], 'href' => '/issues/' . $issueId], ['label' => '问题 Trace']]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
-require_once PLATFORM_PATH . '/views/components/issue-subnav.php';
+require PLATFORM_PATH . '/views/components/issue-subnav.php';
 echo CuiPageHeader::render([
     'title' => '问题 Trace · ' . (string) $issue['issue_no'],
     'subtitle' => (string) $issue['title'] . ' · ' . $issue['status_label'] . ' · 用表格追踪行动项、决策、风险与证据，支持在线编辑。',

@@ -44,7 +44,7 @@ $fieldMeta = [
 ];
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no'], 'href' => '/issues/' . (int) $issue['id']], ['label' => '追踪与闭环']]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
-require_once PLATFORM_PATH . '/views/components/issue-subnav.php';
+require PLATFORM_PATH . '/views/components/issue-subnav.php';
 echo CuiPageHeader::render([
     'title' => (string) $issue['title'],
     'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · ' . $stage['label'],

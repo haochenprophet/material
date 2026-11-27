@@ -32,7 +32,7 @@ elseif ((string) $issue['source_ref_id'] !== '') { $sourceLabel .= ' / ' . (stri
 $eventLabels = ['created' => '创建问题', 'assigned' => '分派问题', 'status_changed' => '状态变更', 'priority_changed' => '优先级调整', 'note_added' => '新增回复', 'link_added' => '关联问题', 'reopened' => '重新打开', '5w2h_updated' => '更新 5W2H', 'verified' => '验证登记', 'closure_forced' => '强制关闭', 'duplicate_linked' => '标记重复', 'trace_saved' => '更新 Trace'];
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no']]]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
-require_once PLATFORM_PATH . '/views/components/issue-subnav.php';
+require PLATFORM_PATH . '/views/components/issue-subnav.php';
 echo CuiPageHeader::render([
     'title' => (string) $issue['title'],
     'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · 创建于 ' . (string) $issue['created_at'],

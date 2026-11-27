@@ -19,6 +19,6 @@ echo '<nav class="issue-subnav" aria-label="问题工作台导航">';
 foreach ($__subTabs as $__subTab) {
     echo '<a class="issue-subnav-item' . ($__subTab['on'] ? ' active' : '') . '" href="' . Cui::url($__subTab['href']) . '"' . ($__subTab['on'] ? ' aria-current="page"' : '') . '>' . CuiHtml::e($__subTab['label']) . '</a>';
 }
-echo '<a class="issue-subnav-item" href="#issue-timeline">时间线</a>';
+echo '<a class="issue-subnav-item" href="' . Cui::url('/issues/' . $__issueSubId . '#issue-timeline') . '">时间线</a>';
 echo '</nav>';
 unset($__issueSubId, $__issueSubPath, $__isTrack, $__isTrace, $__isOverview, $__subTabs, $__subTab);
