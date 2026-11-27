@@ -1080,6 +1080,14 @@ final class CuiRouter
             $repo = new PdoIssueRepository(Database::pdo());
             $action = (string) ($_POST['action'] ?? 'create');
             try {
+                if ($action === 'save_view') {
+                    $filters = json_decode((string) ($_POST['filters_json'] ?? '{}'), true);
+                    if (!is_array($filters)) { $filters = []; }
+                    $repo->saveView($uid, (string) ($_POST['name'] ?? ''), array_map('strval', $filters), 'platform', (string) ($_POST['visibility'] ?? 'private'));
+                    Cui::flash('issue_notice', '筛选视图已保存');
+                    header('Location: ' . Cui::url('/issues'));
+                    return;
+                }
                 if ($action === 'create') {
                     if (!Auth::can('issue.create') && $role !== 'admin') { throw new RuntimeException('没有创建问题的权限'); }
                     $id = $repo->create([

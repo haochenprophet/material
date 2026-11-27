@@ -521,6 +521,43 @@ final class PdoIssueRepository
     }
 
     /** @return array<int,array<string,mixed>> */
+    public function savedViews(int $userId): array
+    {
+        try {
+            $stmt = $this->pdo->prepare("SELECT * FROM sc_issue_saved_view WHERE owner_user_id=? OR visibility='shared' ORDER BY updated_at DESC, id DESC LIMIT 50");
+            $stmt->execute([$userId]);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+            foreach ($rows as &$row) {
+                $row['filters'] = $row['filters_json'] ? (json_decode((string) $row['filters_json'], true) ?: []) : [];
+                unset($row['filters_json']);
+            }
+            return $rows;
+        } catch (Throwable) { return []; }
+    }
+
+    /** @param array<string,string> $filters */
+    public function saveView(int $userId, string $name, array $filters, string $scope = 'platform', string $visibility = 'private'): int
+    {
+        $name = trim($name);
+        if ($name === '' || mb_strlen($name) > 80) { throw new InvalidArgumentException('视图名称不能为空且不超过 80 字'); }
+        if (!in_array($visibility, ['private', 'shared'], true)) { $visibility = 'private'; }
+        $json = json_encode(array_filter($filters, static fn ($v): bool => trim((string) $v) !== ''), JSON_UNESCAPED_UNICODE) ?: '{}';
+        try {
+            $stmt = $this->pdo->prepare('SELECT id FROM sc_issue_saved_view WHERE owner_user_id=? AND name=? LIMIT 1');
+            $stmt->execute([$userId, $name]);
+            $existing = $stmt->fetchColumn();
+            if ($existing !== false) {
+                $this->pdo->prepare('UPDATE sc_issue_saved_view SET filters_json=?, scope_type=?, visibility=?, updated_at=CURRENT_TIMESTAMP WHERE id=?')
+                    ->execute([$json, $scope, $visibility, (int) $existing]);
+                return (int) $existing;
+            }
+            $this->pdo->prepare('INSERT INTO sc_issue_saved_view (owner_user_id,name,scope_type,filters_json,visibility) VALUES (?,?,?,?,?)')
+                ->execute([$userId, $name, $scope, $json, $visibility]);
+            return (int) $this->pdo->lastInsertId();
+        } catch (Throwable $e) { throw new RuntimeException('保存视图失败：' . $e->getMessage()); }
+    }
+
+    /** @return array<int,array<string,mixed>> */
     public function todos(int $userId): array
     {
         $stmt = $this->pdo->prepare("SELECT t.*, i.issue_no, i.title FROM sc_todo t LEFT JOIN sc_issue i ON i.id=t.issue_id WHERE t.user_id=? AND t.state='pending' ORDER BY t.id DESC LIMIT 100");

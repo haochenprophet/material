@@ -74,6 +74,25 @@ foreach ($quickChips as $chip) {
     echo '<a class="chip' . ($chip['active'] ? ' active' : '') . '" href="' . Cui::url($chip['href']) . '"' . ($chip['active'] ? ' aria-current="page"' : '') . '>' . CuiHtml::e($chip['label']) . '</a>';
 }
 echo '</nav>';
+$savedViews = isset($repo) ? $repo->savedViews($uid) : [];
+?>
+<section class="service-panel issue-saved-views">
+  <div class="section-head"><h2>我的筛选视图</h2><span>保存当前条件，下次一键回到同一视图</span></div>
+  <?php if ($savedViews !== []): ?>
+    <div class="issue-saved-view-list">
+      <?php foreach ($savedViews as $saved): $savedQuery = http_build_query(array_filter($saved['filters'] ?? [], static fn ($v): bool => trim((string) $v) !== '')); ?>
+        <a class="chip" href="<?= Cui::url('/issues' . ($savedQuery !== '' ? '?' . $savedQuery : '')) ?>"><?= CuiHtml::e((string) $saved['name']) ?></a>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+  <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-saved-view-form">
+    <?= Cui::csrfField() ?><input type="hidden" name="action" value="save_view">
+    <input type="hidden" name="filters_json" value="<?= CuiHtml::e((string) json_encode($filters, JSON_UNESCAPED_UNICODE)) ?>">
+    <div class="filter-group"><span>视图名称</span><input class="input" name="name" maxlength="80" required placeholder="如：我的高优超时问题"></div>
+    <div class="filter-group"><span>可见性</span><select class="input" name="visibility"><option value="private">仅自己</option><option value="shared">团队可见</option></select></div>
+    <button class="btn btn-sm" type="submit">保存当前视图</button>
+  </form>
+</section>
 ?>
 <section class="service-panel issue-filter-panel">
   <div class="section-head"><h2>筛选</h2><span>列表支持角色范围过滤</span></div>

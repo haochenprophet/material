@@ -80,6 +80,7 @@ final class CuiLayout
         } else {
             echo '</main>';
         }
+        if (self::$layout === 'app') { echo IssueFeedbackFab::render(); }
         echo '<div id="toast" class="toast" role="status" aria-live="polite"></div>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/app.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/trade.js')) . '" defer></script>';
