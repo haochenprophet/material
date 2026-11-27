@@ -793,6 +793,29 @@ final class PdoIssueRepository
     }
 
     /**
+     * Trace 列表筛选：all / open / done / blocked / key。
+     * 仅用于展示过滤，不改变 sc_issue_trace 数据。
+     * @param array<int,array<string,mixed>> $traces
+     * @return array<int,array<string,mixed>>
+     */
+    public function filterTraces(array $traces, string $filter = 'all'): array
+    {
+        if (!in_array($filter, ['all', 'open', 'done', 'blocked', 'key'], true)) { $filter = 'all'; }
+        if ($filter === 'all') { return $traces; }
+        return array_values(array_filter($traces, static function (array $row) use ($filter): bool {
+            if (!empty($row['voided_at'])) { return false; }
+            $status = (string) ($row['status'] ?? 'todo');
+            return match ($filter) {
+                'open' => !in_array($status, ['done', 'blocked'], true),
+                'done' => $status === 'done',
+                'blocked' => $status === 'blocked',
+                'key' => (int) ($row['is_key'] ?? 0) === 1,
+                default => true,
+            };
+        }));
+    }
+
+    /**
      * @return array<int,array<string,mixed>>
      */
     public function traces(int $issueId, bool $includeVoided = true): array

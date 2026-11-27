@@ -17,13 +17,26 @@ $dt = static function ($value): string {
     return $ts === false ? '' : date('Y-m-d\TH:i', $ts);
 };
 $statusLabels = PdoIssueRepository::TRACE_STATUSES;
+$traceFilter = (string) ($traceFilter ?? 'all');
+if (!in_array($traceFilter, ['all', 'open', 'done', 'blocked', 'key'], true)) { $traceFilter = 'all'; }
+$traceBaseUrl = (string) ($traceBaseUrl ?? ('/issues/' . $issueId . '/trace'));
+$traceFilterUrl = static function (string $filter) use ($traceBaseUrl): string {
+    $sep = str_contains($traceBaseUrl, '?') ? '&' : '?';
+    return $traceBaseUrl . $sep . 'trace=' . $filter;
+};
+$traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '已完成', 'blocked' => '阻塞', 'key' => '关键项'];
 ?>
 <div class="kpis issue-kpis trace-kpis">
-  <div class="kpi"><b><?= (int) $traceSummary['total'] ?></b><span>Trace 行数</span><em>total</em></div>
-  <div class="kpi"><b><?= (int) $traceSummary['open'] ?></b><span>未完成</span><em>open</em></div>
-  <div class="kpi"><b><?= (int) $traceSummary['done'] ?></b><span>已完成</span><em>done</em></div>
-  <div class="kpi"><b><?= (int) $traceSummary['blocked'] ?></b><span>阻塞</span><em>blocked</em></div>
-  <div class="kpi"><b><?= (int) $traceSummary['key'] ?></b><span>关键项</span><em>key</em></div>
+  <a class="kpi<?= $traceFilter === 'all' ? ' is-active' : '' ?>" href="<?= Cui::url($traceFilterUrl('all')) ?>"<?= $traceFilter === 'all' ? ' aria-current="page"' : '' ?>><b><?= (int) $traceSummary['total'] ?></b><span>Trace 行数</span><em>total</em></a>
+  <a class="kpi<?= $traceFilter === 'open' ? ' is-active' : '' ?>" href="<?= Cui::url($traceFilterUrl('open')) ?>"<?= $traceFilter === 'open' ? ' aria-current="page"' : '' ?>><b><?= (int) $traceSummary['open'] ?></b><span>未完成</span><em>open</em></a>
+  <a class="kpi<?= $traceFilter === 'done' ? ' is-active' : '' ?>" href="<?= Cui::url($traceFilterUrl('done')) ?>"<?= $traceFilter === 'done' ? ' aria-current="page"' : '' ?>><b><?= (int) $traceSummary['done'] ?></b><span>已完成</span><em>done</em></a>
+  <a class="kpi<?= $traceFilter === 'blocked' ? ' is-active' : '' ?>" href="<?= Cui::url($traceFilterUrl('blocked')) ?>"<?= $traceFilter === 'blocked' ? ' aria-current="page"' : '' ?>><b><?= (int) $traceSummary['blocked'] ?></b><span>阻塞</span><em>blocked</em></a>
+  <a class="kpi<?= $traceFilter === 'key' ? ' is-active' : '' ?>" href="<?= Cui::url($traceFilterUrl('key')) ?>"<?= $traceFilter === 'key' ? ' aria-current="page"' : '' ?>><b><?= (int) $traceSummary['key'] ?></b><span>关键项</span><em>key</em></a>
+</div>
+<div class="trace-filter-bar">
+  <span>当前筛选：<b><?= CuiHtml::e($traceFilterLabels[$traceFilter]) ?></b> · <?= count($traces) ?> 行</span>
+  <?php if ($traceFilter !== 'all'): ?><a class="btn btn-sm" href="<?= Cui::url($traceFilterUrl('all')) ?>">清除筛选</a><?php endif; ?>
+  <span class="hint">点击上方数字卡片可按「未完成 / 已完成 / 阻塞 / 关键项」独立筛选 Trace 列表。</span>
 </div>
 
 <section class="service-panel trace-panel">
@@ -38,7 +51,7 @@ $statusLabels = PdoIssueRepository::TRACE_STATUSES;
   <?php endif; ?>
 
   <?php if ($hasTrace): ?>
-  <?php $wrap = $editable ? '<form method="post" action="' . Cui::url('/issues') . '" id="traceForm">' . Cui::csrfField() . '<input type="hidden" name="action" value="save_trace"><input type="hidden" name="issue_id" value="' . $issueId . '">' . (!empty($traceReturnUrl) ? '<input type="hidden" name="return" value="' . CuiHtml::e((string) $traceReturnUrl) . '">' : '') : '<div>'; ?>
+  <?php $wrap = $editable ? '<form method="post" action="' . Cui::url('/issues') . '" id="traceForm">' . Cui::csrfField() . '<input type="hidden" name="action" value="save_trace"><input type="hidden" name="issue_id" value="' . $issueId . '"><input type="hidden" name="trace_filter" value="' . CuiHtml::e($traceFilter) . '">' . (!empty($traceReturnUrl) ? '<input type="hidden" name="return" value="' . CuiHtml::e((string) $traceReturnUrl) . '">' : '') : '<div>'; ?>
   <?= $wrap ?>
     <div class="trace-table-wrap">
       <table class="trace-table" id="traceTable">
@@ -62,7 +75,7 @@ $statusLabels = PdoIssueRepository::TRACE_STATUSES;
         </thead>
         <tbody id="traceRows">
           <?php if ($traces === []): ?>
-            <tr class="trace-empty-row"><td colspan="14">还没有 Trace 行。点击下方「添加一行」开始记录行动项、决策、风险与证据。</td></tr>
+            <tr class="trace-empty-row"><td colspan="14"><?= $traceFilter === 'all' ? '还没有 Trace 行。点击下方「添加一行」开始记录行动项、决策、风险与证据。' : '当前筛选（' . CuiHtml::e($traceFilterLabels[$traceFilter]) . '）下暂无 Trace 行。' ?></td></tr>
           <?php endif; ?>
           <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); ?>
             <tr class="trace-row<?= $voided ? ' is-void' : '' ?>" data-row>

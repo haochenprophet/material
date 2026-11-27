@@ -1176,6 +1176,10 @@ final class CuiRouter
             $issueId = (int) ($_POST['issue_id'] ?? 0);
             $back = $issueId > 0 && in_array($action, $trackActions, true) ? '/issues/' . $issueId . '/track' : ($issueId > 0 ? '/issues/' . $issueId : '/issues');
             if ($action === 'save_trace' && $issueId > 0) { $back = '/issues/' . $issueId . '/trace'; }
+            $traceFilter = (string) ($_POST['trace_filter'] ?? '');
+            if ($action === 'save_trace' && in_array($traceFilter, ['open', 'done', 'blocked', 'key'], true)) {
+                $back .= (str_contains($back, '?') ? '&' : '?') . 'trace=' . $traceFilter;
+            }
             $rawReturn = trim((string) ($_POST['return'] ?? ''));
             if ($action === 'save_trace' && $rawReturn !== '') {
                 $safeReturn = Cui::safeInternalPath($rawReturn);

@@ -14,8 +14,11 @@ if ($issue === null || $repo === null || !$repo->canView($issue, $uid, $role)) {
     return;
 }
 $hasTrace = $repo->hasTrace();
-$traces = $repo->traces($issueId);
+$traceFilter = (string) ($_GET['trace'] ?? 'all');
+if (!in_array($traceFilter, ['all', 'open', 'done', 'blocked', 'key'], true)) { $traceFilter = 'all'; }
+$traces = $repo->filterTraces($repo->traces($issueId), $traceFilter);
 $traceSummary = $repo->traceSummary($issueId);
+$traceBaseUrl = '/issues/' . $issueId . '/trace';
 $closed = (string) $issue['state'] === 'closed';
 $canEdit = $isAdmin || (int) $issue['reporter_user_id'] === $uid || (int) $issue['assignee_user_id'] === $uid || Auth::can('issue.create');
 $editable = $canEdit && (!$closed || $isAdmin) && $hasTrace;

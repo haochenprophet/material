@@ -59,6 +59,9 @@ $restoredRow = null;
 foreach ($restored as $row) { if ((int) $row['id'] === $secondId) { $restoredRow = $row; } }
 tr_check('可恢复作废行', $restoredRow !== null && empty($restoredRow['voided_at']) && $restoredRow['status'] === 'todo');
 
+$doneRows = $repo->filterTraces($repo->traces($issueId), 'done');
+$openRows = $repo->filterTraces($repo->traces($issueId), 'open');
+tr_check('Trace 列表筛选 done/open', count($doneRows) === 1 && count($openRows) === 2 && (string) $doneRows[0]['status'] === 'done');
 $invalid = false;
 try { $repo->saveTraces($issueId, [['id' => $firstId, 'what_item' => '']], 2); } catch (Throwable) { $invalid = true; }
 tr_check('What Item 必填校验', $invalid);

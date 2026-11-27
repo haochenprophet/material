@@ -53,6 +53,7 @@ ui_check('提报页标注分诊必填维度', str_contains($newPage, '进入分�
 $tracePage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace.php');
 $traceTable = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-trace-table.php');
 ui_check('Trace 页面含 14 列表格', str_contains($traceTable, 'trace-table') && substr_count($traceTable, '<th') >= 14 && str_contains($traceTable, 'save_trace') && str_contains($tracePage, 'issue-trace-table.php'));
+ui_check('Trace KPI 可点击筛选列表', str_contains($traceTable, 'trace=') && str_contains($traceTable, 'is-active') && str_contains($traceTable, 'trace_filter') && str_contains($traceTable, 'traceFilterUrl'));
 $detailBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 $trackBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
 ui_check('详情/追踪页含 Trace 入口', str_contains($detailBody, '/trace') && str_contains($trackBody, '/trace'));
