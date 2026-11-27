@@ -63,6 +63,7 @@ ui_check('问题追踪表支持正序/倒序切换', str_contains($traceTable, '
 ui_check('追踪表 ISS 列逐行链接详情', str_contains($traceTable, 'trace-iss-link') && str_contains($traceTable, 'from=trace') && str_contains($traceTable, 'return=') && !str_contains($traceTable, 'trace-issue-link"'));
 ui_check('追踪表单元格可读性增强', str_contains($traceTable, 'data-autogrow') && str_contains($traceTable, 'trace-key-check') && str_contains($traceTable, 'data-status') && str_contains($traceTable, 'trace-col-timeline'));
 ui_check('追踪表列设置与列筛选', str_contains($traceTable, 'trace-column-toolbar') && str_contains($traceTable, 'data-col=') && str_contains($traceTable, 'localStorage') && !str_contains($traceTable, 'NO. 按当前顺序自动编号'));
+ui_check('追踪表行级分类筛选', str_contains($traceTable, 'trace-row-filters') && str_contains($traceTable, 'data-trace-filter="status"') && str_contains($traceTable, 'traceFilterCount') && str_contains($traceTable, 'traceFilterEmpty'));
 $globalHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace-global.php');
 $detailHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 $overviewHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-overview.php');

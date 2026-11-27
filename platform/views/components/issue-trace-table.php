@@ -108,6 +108,17 @@ $traceOptionalColumns = [
   <?php endif; ?>
 
   <?php if ($hasTrace): ?>
+    <div class="trace-row-filters" id="traceRowFilters" aria-label="追踪表行筛选">
+      <label><span>类型</span><select class="input" data-trace-filter="type"><option value="">全部</option><?php foreach (PdoIssueRepository::TRACE_TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
+      <label><span>状态</span><select class="input" data-trace-filter="status"><option value="">全部</option><?php foreach ($statusLabels as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
+      <label><span>阶段</span><select class="input" data-trace-filter="stage"><option value="">全部</option><?php foreach (PdoIssueRepository::TRACE_STAGES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
+      <label><span>层级</span><select class="input" data-trace-filter="level"><option value="">全部</option><?php foreach (PdoIssueRepository::TRACE_LEVELS as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
+      <label><span>关键</span><select class="input" data-trace-filter="key"><option value="">全部</option><option value="1">关键项</option><option value="0">非关键</option></select></label>
+      <label><span>负责人</span><input class="input" data-trace-filter="who" placeholder="按负责人筛选"></label>
+      <label class="trace-filter-search"><span>搜索</span><input class="input" data-trace-filter="q" placeholder="事项 / 证据 / 备注 / 为什么 / 怎么做"></label>
+      <button class="btn btn-sm" type="button" id="traceFilterClear">清除筛选</button>
+      <span class="trace-filter-count" id="traceFilterCount"></span>
+    </div>
     <div class="trace-table-wrap">
       <table class="trace-table" id="traceTable">
         <thead>
@@ -133,8 +144,8 @@ $traceOptionalColumns = [
           <?php if ($traces === []): ?>
             <tr class="trace-empty-row"><td colspan="15"><?= $traceFilter === 'all' ? '还没有追踪项。点击右上角「＋ 添加追踪项」开始记录行动项、决策、风险与证据。' : '当前筛选（' . CuiHtml::e($traceFilterLabels[$traceFilter]) . '）下暂无追踪项。' ?></td></tr>
           <?php endif; ?>
-          <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); $rowNo = $traceIsAsc ? $i + 1 : count($traces) - $i; ?>
-            <tr class="trace-row<?= $voided ? ' is-void' : '' ?>" data-row data-status="<?= CuiHtml::e((string) $row['status']) ?>">
+          <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); $rowNo = $traceIsAsc ? $i + 1 : count($traces) - $i; $rowText = mb_strtolower(trim(implode(' ', array_filter([(string) $row['what_item'], (string) ($row['trace_ref'] ?? ''), (string) ($row['remark'] ?? ''), (string) ($row['why_do'] ?? ''), (string) ($row['how_do'] ?? '')])))); ?>
+            <tr class="trace-row<?= $voided ? ' is-void' : '' ?>" data-row data-status="<?= CuiHtml::e((string) $row['status']) ?>" data-type="<?= CuiHtml::e((string) $row['item_type']) ?>" data-stage="<?= CuiHtml::e((string) ($row['stage'] ?? '')) ?>" data-level="<?= CuiHtml::e((string) ($row['trace_level'] ?? '')) ?>" data-key="<?= (int) ($row['is_key'] ?? 0) === 1 ? '1' : '0' ?>" data-who="<?= CuiHtml::e(mb_strtolower((string) ($row['who_leading'] ?? ''))) ?>" data-text="<?= CuiHtml::e($rowText) ?>">
               <td class="trace-col-no"><span class="trace-no"><?= $rowNo ?></span><input type="hidden" name="rows[<?= $i ?>][id]" value="<?= (int) $row['id'] ?>"></td>
               <td class="trace-col-iss"><a class="trace-iss-link" href="<?= Cui::url($issueDetailUrl) ?>" title="打开 <?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> 问题详情；返回后回到追踪表"><?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> ↗</a></td>
               <td class="trace-col-timeline"><input class="input" type="datetime-local" name="rows[<?= $i ?>][timeline_at]" value="<?= CuiHtml::e($dt($row['timeline_at'])) ?>" aria-label="Timeline 第 <?= $rowNo ?> 行" title="Timeline 时间点"<?= $editable ? '' : ' disabled' ?>></td>
@@ -152,12 +163,13 @@ $traceOptionalColumns = [
               <td class="trace-col-remark"><input class="input" name="rows[<?= $i ?>][remark]" maxlength="1000" value="<?= CuiHtml::e((string) ($row['remark'] ?? '')) ?>" placeholder="备注" aria-label="Remark 第 <?= $rowNo ?> 行"<?= $editable ? '' : ' disabled' ?>></td>
             </tr>
           <?php endforeach; ?>
+          <tr id="traceFilterEmpty" class="trace-empty-row" hidden><td colspan="15">没有符合筛选条件的追踪项。</td></tr>
         </tbody>
       </table>
     </div>
     <?php if ($editable): ?>
       <template id="traceRowTpl">
-        <tr class="trace-row is-new" data-row data-status="todo">
+        <tr class="trace-row is-new" data-row data-status="todo" data-type="action" data-stage="" data-level="" data-key="0" data-who="" data-text="">
           <td class="trace-col-no"><span class="trace-no">__no__</span><input type="hidden" name="rows[__i__][id]" value="0"><button type="button" class="trace-remove" data-remove aria-label="移除未保存行" title="移除未保存行">×</button></td>
           <td class="trace-col-iss"><a class="trace-iss-link" href="<?= Cui::url($issueDetailUrl) ?>" title="打开 <?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> 问题详情；返回后回到追踪表"><?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> ↗</a></td>
           <td class="trace-col-timeline"><input class="input" type="datetime-local" name="rows[__i__][timeline_at]" aria-label="新追踪项 Timeline" title="Timeline 时间点"></td>
@@ -243,6 +255,7 @@ $traceOptionalColumns = [
     if (!row) { return; }
     if (ascending) { tbody.appendChild(row); } else { tbody.insertBefore(row, tbody.firstChild); }
     bindRow(row);
+    try { row.dispatchEvent(new CustomEvent('trace:row-changed', { bubbles: true })); } catch (e) { /* ignore */ }
     var first = row.querySelector('[name$="[what_item]"]');
     if (first) { first.focus(); }
   });
@@ -320,5 +333,86 @@ $traceOptionalColumns = [
     if (event.key === 'Escape') { closePanel(); }
   });
   apply(readStored());
+})();
+</script>
+<script nonce="<?= CuiHtml::e(Cui::cspNonce()) ?>" id="traceRowFilter">
+(function () {
+  var tbody = document.getElementById('traceRows');
+  if (!tbody) { return; }
+  var controls = Array.prototype.slice.call(document.querySelectorAll('[data-trace-filter]'));
+  var countEl = document.getElementById('traceFilterCount');
+  var emptyRow = document.getElementById('traceFilterEmpty');
+  function selected(name) {
+    var el = document.querySelector('[data-trace-filter="' + name + '"]');
+    return el ? String(el.value || '').trim() : '';
+  }
+  function field(row, name) {
+    var el = row.querySelector('[name$="[' + name + ']"]');
+    if (!el) { return ''; }
+    if (el.type === 'checkbox') { return el.checked ? '1' : '0'; }
+    return String(el.value || '');
+  }
+  function sync(row) {
+    row.dataset.type = field(row, 'item_type');
+    row.dataset.status = field(row, 'status');
+    row.dataset.stage = field(row, 'stage');
+    row.dataset.level = field(row, 'trace_level');
+    row.dataset.key = field(row, 'is_key') === '1' ? '1' : '0';
+    row.dataset.who = field(row, 'who_leading').toLowerCase();
+    row.dataset.text = [field(row, 'what_item'), field(row, 'trace_ref'), field(row, 'remark'), field(row, 'why_do'), field(row, 'how_do')].join(' ').toLowerCase();
+  }
+  function apply() {
+    var filters = {
+      type: selected('type'),
+      status: selected('status'),
+      stage: selected('stage'),
+      level: selected('level'),
+      key: selected('key'),
+      who: selected('who').toLowerCase(),
+      q: selected('q').toLowerCase()
+    };
+    var rows = tbody.querySelectorAll('tr[data-row]');
+    var shown = 0;
+    Array.prototype.forEach.call(rows, function (row) {
+      if (!row.getAttribute('data-type')) { sync(row); }
+      var ok = true;
+      if (filters.type && row.dataset.type !== filters.type) { ok = false; }
+      if (filters.status && row.dataset.status !== filters.status) { ok = false; }
+      if (filters.stage && row.dataset.stage !== filters.stage) { ok = false; }
+      if (filters.level && row.dataset.level !== filters.level) { ok = false; }
+      if (filters.key === '1' && row.dataset.key !== '1') { ok = false; }
+      if (filters.key === '0' && row.dataset.key === '1') { ok = false; }
+      if (filters.who && (row.dataset.who || '').indexOf(filters.who) < 0) { ok = false; }
+      if (filters.q && (row.dataset.text || '').indexOf(filters.q) < 0) { ok = false; }
+      row.hidden = !ok;
+      if (ok) { shown++; }
+    });
+    if (countEl) { countEl.textContent = '显示 ' + shown + ' / ' + rows.length + ' 行'; }
+    if (emptyRow) { emptyRow.hidden = shown > 0 || rows.length === 0; }
+  }
+  controls.forEach(function (el) {
+    el.addEventListener('input', apply);
+    el.addEventListener('change', apply);
+  });
+  var clearBtn = document.getElementById('traceFilterClear');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      controls.forEach(function (el) { el.value = ''; });
+      apply();
+    });
+  }
+  tbody.addEventListener('input', function (event) {
+    var row = event.target.closest('tr[data-row]');
+    if (row) { sync(row); apply(); }
+  });
+  tbody.addEventListener('change', function (event) {
+    var row = event.target.closest('tr[data-row]');
+    if (row) { sync(row); apply(); }
+  });
+  document.addEventListener('trace:row-changed', function (event) {
+    var row = event.target.closest && event.target.closest('tr[data-row]');
+    if (row) { sync(row); apply(); }
+  });
+  apply();
 })();
 </script>

@@ -1296,3 +1296,11 @@ body.emoji-open{overflow:hidden}
 .trace-column-panel input{width:15px;height:15px;accent-color:#0071e3}
 .trace-column-actions{grid-column:1/-1;display:flex;gap:8px;border-top:1px solid #eef2f7;padding-top:8px;margin-top:2px}
 @media(max-width:760px){.trace-column-panel{left:auto;right:0;width:min(300px,calc(100vw - 40px))}}
+
+/* ---- 追踪表行级分类筛选 ---- */
+.trace-row-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;padding:10px;border:1px solid #e5e5ea;border-radius:10px;background:#f8fafc;margin:0 0 10px}
+.trace-row-filters label{display:flex;flex-direction:column;gap:3px;font-size:10px;color:#64748b;min-width:96px}
+.trace-row-filters label.trace-filter-search{min-width:220px;flex:1 1 220px}
+.trace-row-filters .input{min-height:32px;font-size:11.5px;padding:5px 8px;border-radius:8px}
+.trace-filter-count{margin-left:auto;font-size:11px;color:#475569;font-weight:700;padding-bottom:6px}
+@media(max-width:760px){.trace-row-filters label{flex:1 1 120px}.trace-filter-count{margin-left:0;flex-basis:100%}}
