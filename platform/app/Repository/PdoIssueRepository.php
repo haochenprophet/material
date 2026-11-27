@@ -421,6 +421,7 @@ final class PdoIssueRepository
             $this->pdo->prepare('UPDATE sc_issue SET first_response_at=COALESCE(first_response_at,CURRENT_TIMESTAMP),updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
             $this->event($issueId, $userId, 'note_added', [], ['note_id' => $id, 'type' => $type], $type === 'internal' ? '内部备注' : '公开回复');
             $this->pdo->commit();
+            $this->notifyStakeholders($issueId, $userId, 'note:' . $id);
             return $id;
         } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
     }
@@ -480,6 +481,7 @@ final class PdoIssueRepository
                 }
             }
             $this->pdo->commit();
+            $this->notifyStakeholders($issueId, $actorId, 'status:' . $status . ':' . $issueId);
         } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
     }
 
@@ -578,6 +580,7 @@ final class PdoIssueRepository
             }
         }
         $this->event($issueId, $actorId, $active ? 'participant_added' : 'participant_removed', [], ['user_id' => $userId, 'role' => $role], $active ? '新增参与方' : '暂停参与方');
+        if ($active) { $this->notifyStakeholders($issueId, $actorId, 'participant:' . $userId . ':' . $issueId); }
     }
 
     /** @return array<int,array<string,mixed>> */
@@ -1256,10 +1259,24 @@ final class PdoIssueRepository
         } catch (Throwable) { /* duplicate or optional table */ }
     }
 
-    private function notify(int $userId, array $issue, string $template, array $vars): void
+    private function notifyStakeholders(int $issueId, ?int $actorId, string $eventKey): void
     {
         try {
-            (new NotificationQueue($this->pdo))->enqueue($template, 'inapp', (string) $userId, $vars, ['issue_id' => (int) $issue['id']], 'issue:' . $issue['id'] . ':' . $template . ':' . $userId);
+            $issue = $this->find($issueId);
+            if ($issue === null) { return; }
+            $ids = [(int) ($issue['reporter_user_id'] ?? 0), (int) ($issue['assignee_user_id'] ?? 0)];
+            try { $stmt = $this->pdo->prepare('SELECT user_id FROM sc_issue_watcher WHERE issue_id=?'); $stmt->execute([$issueId]); $ids = array_merge($ids, array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN) ?: [])); } catch (Throwable) { }
+            foreach (array_values(array_unique(array_filter($ids, static fn (int $v): bool => $v > 0 && $v !== $actorId))) as $recipient) {
+                $this->notify($recipient, $issue, 'issue_updated', ['issue_no' => (string) $issue['issue_no'], 'title' => (string) $issue['title'], 'link' => '/issues/' . $issueId], $eventKey . ':' . $recipient);
+            }
+        } catch (Throwable) { /* notification best effort */ }
+    }
+
+    private function notify(int $userId, array $issue, string $template, array $vars, string $eventKey = ''): void
+    {
+        try {
+            $dedupe = 'issue:' . $issue['id'] . ':' . $template . ':' . $userId . ($eventKey !== '' ? ':' . $eventKey : '');
+            (new NotificationQueue($this->pdo))->enqueue($template, 'inapp', (string) $userId, $vars, ['issue_id' => (int) $issue['id']], $dedupe);
         } catch (Throwable) { /* notification is best-effort */ }
     }
 
