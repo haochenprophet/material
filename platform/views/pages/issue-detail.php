@@ -10,6 +10,16 @@ if ($issue === null || $repo === null || !$repo->canView($issue, $uid, $role)) {
     return;
 }
 $isAdmin = $role === 'admin';
+$traceReturnHref = '';
+$rawReturn = trim((string) ($_GET['return'] ?? ''));
+if ($rawReturn !== '') {
+    $safeReturn = Cui::safeInternalPath($rawReturn);
+    if ($safeReturn !== '' && str_starts_with($safeReturn, '/issues/') && !str_starts_with($safeReturn, '//')) {
+        $traceReturnHref = $safeReturn;
+    }
+}
+$fromTrace = $traceReturnHref !== '' || (string) ($_GET['from'] ?? '') === 'trace';
+if ($fromTrace && $traceReturnHref === '') { $traceReturnHref = '/issues/trace'; }
 $workspace = $repo->tracking((int) $issue['id']);
 $notes = $workspace['notes'];
 $events = $workspace['events'];
@@ -36,12 +46,15 @@ require PLATFORM_PATH . '/views/components/issue-subnav.php';
 echo CuiPageHeader::render([
     'title' => (string) $issue['title'],
     'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · 创建于 ' . (string) $issue['created_at'],
-    'actions' => [
-        CuiButton::render(['label' => '追踪与闭环', 'href' => '/issues/' . (int) $issue['id'] . '/track', 'variant' => 'primary']),
-        CuiButton::render(['label' => '问题追踪', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),
-        CuiButton::render(['label' => '返回问题中心', 'href' => '/issues']),
-        CuiButton::render(['label' => $watchers ? '取消关注' : '关注问题', 'href' => '#watch']),
-    ],
+    'actions' => array_merge(
+        $fromTrace ? [CuiButton::render(['label' => '← 返回追踪表', 'href' => $traceReturnHref, 'variant' => 'primary'])] : [],
+        [
+            CuiButton::render(['label' => '追踪与闭环', 'href' => '/issues/' . (int) $issue['id'] . '/track', 'variant' => $fromTrace ? '' : 'primary']),
+            CuiButton::render(['label' => '问题追踪', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),
+            CuiButton::render(['label' => '返回问题中心', 'href' => '/issues']),
+            CuiButton::render(['label' => $watchers ? '取消关注' : '关注问题', 'href' => '#watch']),
+        ]
+    ),
 ]);
 if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($error) . '</div>'; }

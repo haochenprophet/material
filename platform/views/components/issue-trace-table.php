@@ -39,6 +39,11 @@ $traceOrderUrl = static function () use ($traceQuery, $traceFilter, $traceOrder)
     $params['trace_order'] = $traceOrder === 'asc' ? 'desc' : 'asc';
     return $traceQuery($params);
 };
+$traceCurrentParams = [];
+if ($traceFilter !== 'all') { $traceCurrentParams['trace'] = $traceFilter; }
+if ($traceOrder === 'asc') { $traceCurrentParams['trace_order'] = 'asc'; }
+$traceCurrentUrl = $traceQuery($traceCurrentParams);
+$issueDetailUrl = '/issues/' . $issueId . '?from=trace&return=' . rawurlencode($traceCurrentUrl);
 $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '已完成', 'blocked' => '阻塞', 'key' => '关键项'];
 ?>
 <div class="kpis issue-kpis trace-kpis">
@@ -59,7 +64,10 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
   <?= $wrap ?>
   <div class="trace-section-head">
     <div class="trace-title">
-      <h2>问题追踪表</h2>
+      <div class="trace-title-line">
+        <h2>问题追踪表</h2>
+        <a class="trace-issue-link" href="<?= Cui::url($issueDetailUrl) ?>" title="打开 ISS 问题详情；返回后回到问题追踪表">ISS <?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> ↗</a>
+      </div>
       <span>NO. 按当前顺序自动编号 · 作废为软删除（可恢复）· 不物理删除 · <?= $editable ? '可编辑' : '只读' ?></span>
     </div>
     <?php if ($editable): ?>
