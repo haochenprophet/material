@@ -170,7 +170,7 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
   function grow(el) {
     if (!el) { return; }
     el.style.height = 'auto';
-    el.style.height = Math.min(el.scrollHeight, 180) + 'px';
+    el.style.height = Math.min(el.scrollHeight, 96) + 'px';
   }
   function bindRow(row) {
     if (!row) { return; }

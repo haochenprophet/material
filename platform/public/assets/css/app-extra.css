@@ -1241,3 +1241,28 @@ body.emoji-open{overflow:hidden}
 .trace-table-wrap::-webkit-scrollbar{height:10px}
 .trace-table-wrap::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:99px}
 @media(max-width:760px){.trace-table{min-width:1800px}.trace-table .trace-col-what{width:220px}.trace-table .trace-col-why,.trace-table .trace-col-how{width:170px}}
+
+/* ---- 追踪表 v3：底边对齐 + 文本框扩容 ---- */
+.trace-table{min-width:2320px}
+.trace-table tbody td{vertical-align:bottom;padding:8px}
+.trace-table tbody td.trace-col-no,
+.trace-table tbody td.trace-col-iss,
+.trace-table tbody td.trace-col-key{vertical-align:middle}
+.trace-table .input{min-height:40px}
+.trace-table textarea.input{min-height:84px;max-height:220px}
+.trace-table .trace-col-what{width:300px}
+.trace-table .trace-col-what textarea.input{min-height:96px}
+.trace-table .trace-col-why{width:220px}
+.trace-table .trace-col-how{width:220px}
+.trace-table .trace-col-remark{width:200px}
+.trace-table .trace-key-check{margin:0 auto}
+@media(max-width:760px){.trace-table{min-width:2000px}.trace-table .trace-col-what{width:260px}.trace-table .trace-col-why,.trace-table .trace-col-how{width:190px}}
+
+/* ---- 追踪表 v4：所有显示框统一高度 ---- */
+.trace-table .input,
+.trace-table select.input,
+.trace-table textarea.input{height:96px;min-height:96px;max-height:96px;box-sizing:border-box;padding:10px 11px}
+.trace-table textarea.input{resize:none;overflow:auto;line-height:1.55}
+.trace-table .trace-col-what textarea.input{height:96px;min-height:96px;max-height:96px}
+.trace-table tbody td{vertical-align:middle}
+@media(max-width:760px){.trace-table .input,.trace-table select.input,.trace-table textarea.input{height:88px;min-height:88px;max-height:88px}}
