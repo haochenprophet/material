@@ -91,6 +91,48 @@ final class PdoCommentRepository
         return $rows;
     }
 
+    /**
+     * 任意深度的后代（BFS、扁平结果，带 depth）。
+     * 不依赖数据库递归语法，MySQL 5.7+ 与 SQLite 均可运行。
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    public function descendants(int $commentId, int $userId = 0, int $max = 500): array
+    {
+        if ($commentId < 1) { return []; }
+        $max = max(1, min(2000, $max));
+        $out = [];
+        $seen = [];
+        $frontier = [$commentId];
+        $depth = 0;
+        while ($frontier !== [] && count($out) < $max) {
+            $depth++;
+            $placeholders = implode(',', array_fill(0, count($frontier), '?'));
+            $remaining = $max - count($out);
+            $sql = "SELECT c.*, (lk.id IS NOT NULL) AS liked
+                    FROM sc_comment c
+                    LEFT JOIN sc_comment_like lk ON lk.comment_id=c.id AND lk.user_id=?
+                    WHERE c.parent_id IN ({$placeholders}) AND c.status='visible'
+                    ORDER BY c.id ASC LIMIT {$remaining}";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute(array_merge([$userId], $frontier));
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+            $frontier = [];
+            foreach ($rows as $row) {
+                $id = (int) $row['id'];
+                if (isset($seen[$id])) { continue; }
+                $seen[$id] = true;
+                $row['depth'] = $depth;
+                $row['media'] = $row['media_json'] !== null ? (json_decode((string) $row['media_json'], true) ?: []) : [];
+                unset($row['media_json']);
+                $row['liked'] = (int) $row['liked'] > 0;
+                $out[] = $row;
+                $frontier[] = $id;
+            }
+        }
+        return $out;
+    }
+
     public function like(int $commentId, int $userId): void
     {
         if ($commentId < 1 || $userId < 1) { throw new InvalidArgumentException('参数非法'); }

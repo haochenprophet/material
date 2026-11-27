@@ -65,18 +65,14 @@ final class PdoCommerceRepository
             if (!is_array($parent)) {
                 throw new InvalidArgumentException('父评论不存在');
             }
-            if ((int) $parent['depth'] >= 3) {
-                throw new InvalidArgumentException('评论最多 3 层');
-            }
         }
         $depth = $parent === null ? 0 : (int) $parent['depth'] + 1;
         $uuid = $this->uuid();
+        // path 仅为历史兼容字段；无限层级以 parent_id + depth 为准。
+        // 不再写入会随深度增长的 path，避免 VARCHAR(255) 截断。
         $stmt = $this->pdo->prepare('INSERT INTO material_comment (uuid,material_id,parent_id,user_id,author_name,author_role,content,status,depth,path) VALUES (?,?,?,?,?,?,?,?,?,?)');
         $stmt->execute([$uuid, $materialId, $parent === null ? null : (int) $parent['id'], $user['id'] ?? null, mb_substr((string) ($user['name'] ?? '匿名'), 0, 100), (string) ($user['role'] ?? 'buyer'), $content, 'visible', $depth, '']);
-        $id = (int) $this->pdo->lastInsertId();
-        $path = $parent === null ? (string) $id : ($parent['path'] . '/' . $id);
-        $this->pdo->prepare('UPDATE material_comment SET path=? WHERE id=?')->execute([$path, $id]);
-        return $id;
+        return (int) $this->pdo->lastInsertId();
     }
 
     private function uuid(): string

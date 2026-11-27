@@ -23,7 +23,7 @@ $backHref = $backMap[$entityType] ?? '/search';
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '评论社区']]);
 echo CuiPageHeader::render([
     'title' => '评论社区',
-    'subtitle' => '围绕「' . ($entityLabel !== '' ? $entityLabel : EntityInteractionService::typeLabel($entityType)) . '」的文字、图片、视频、表情讨论；支持回复、点赞与分页。',
+    'subtitle' => '围绕「' . ($entityLabel !== '' ? $entityLabel : EntityInteractionService::typeLabel($entityType)) . '」的文字、图片、视频、表情讨论；支持无限层级回复、点赞与分页。',
     'actions' => [CuiButton::render(['label' => '返回', 'href' => $backHref])],
 ]);
 if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }

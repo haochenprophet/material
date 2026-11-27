@@ -20,22 +20,12 @@ foreach (($comments['items'] ?? []) as $c):
           <?= Cui::csrfField() ?><input type="hidden" name="action" value="like"><input type="hidden" name="comment_id" value="<?= (int) $c['id'] ?>">
           <button class="comment-action" type="submit" aria-label="点赞此评论，当前 <?= (int) $c['like_count'] ?> 次"><?= $c['liked'] ? '♥ 已赞' : '♡ 点赞' ?> <span><?= (int) $c['like_count'] ?></span></button>
         </form>
-        <details class="comment-reply-wrap">
-          <summary class="comment-action">回复</summary>
-          <?php $replyParentId = (int) $c['id']; $replyAuthorLabel = '用户 #' . (int) $c['user_id']; $replyParentExcerpt = mb_substr(trim((string) $c['body']), 0, 80); require PLATFORM_PATH . '/views/components/reply-composer.php'; ?>
-        </details>
+        <?php $replyParentId = (int) $c['id']; $replyAuthorLabel = '用户 #' . (int) $c['user_id']; $replyParentExcerpt = mb_substr(trim((string) $c['body']), 0, 80); require PLATFORM_PATH . '/views/components/reply-composer.php'; ?>
       </div>
-      <?php $replies = Database::configured() ? (new PdoCommentRepository(Database::pdo()))->replies((int) $c['id'], $uid) : []; ?>
-      <?php if ($replies !== []): ?>
+      <?php $deepReplies = Database::configured() ? (new PdoCommentRepository(Database::pdo()))->descendants((int) $c['id'], $uid, 500) : []; ?>
+      <?php if ($deepReplies !== []): ?>
         <div class="comment-replies">
-          <?php foreach ($replies as $rep): ?>
-            <div class="comment-reply">
-              <div class="comment-reply-head"><b>用户 #<?= (int) $rep['user_id'] ?></b><time><?= CuiHtml::e((string) $rep['created_at']) ?></time></div>
-              <span><?= nl2br(CuiHtml::e((string) $rep['body'])) ?></span>
-              <?php if (($rep['media'] ?? []) !== []): ?><div class="comment-media"><?php foreach ($rep['media'] as $rm): ?><?php if (($rm['type'] ?? '') === 'image'): ?><a href="<?= CuiHtml::e((string) $rm['url']) ?>" target="_blank" rel="noopener noreferrer"><img src="<?= CuiHtml::e((string) $rm['url']) ?>" alt="回复图片" loading="lazy"></a><?php else: ?><video controls preload="metadata" src="<?= CuiHtml::e((string) $rm['url']) ?>"></video><?php endif; ?><?php endforeach; ?></div><?php endif; ?>
-              <form method="post" action="<?= CuiHtml::e(Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId))) ?>" class="comment-reply-like"><?= Cui::csrfField() ?><input type="hidden" name="action" value="like"><input type="hidden" name="comment_id" value="<?= (int) $rep['id'] ?>"><button class="<?= $rep['liked'] ? 'comment-action is-liked' : 'comment-action' ?>" type="submit"><?= $rep['liked'] ? '♥ 已赞' : '♡ 点赞' ?> <?= (int) $rep['like_count'] ?></button></form>
-            </div>
-          <?php endforeach; ?>
+          <?php require PLATFORM_PATH . '/views/components/comment-replies.php'; ?>
         </div>
       <?php endif; ?>
     </div>

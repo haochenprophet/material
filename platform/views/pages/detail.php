@@ -275,7 +275,8 @@ if ($dbProduct !== null) {
 echo '</div>';
 
 $renderComments = static function (array $nodes, int $depth = 0) use (&$renderComments): string {
-    $html = '<div class="comment-tree" style="margin-left:' . ($depth * 18) . 'px">';
+    $indent = min($depth, 10) * 18;
+    $html = '<div class="comment-tree" style="margin-left:' . $indent . 'px" data-depth="' . $depth . '">';
     foreach ($nodes as $n) {
         $html .= '<div class="comment-item"><div class="comment-top"><b>' . CuiHtml::e((string) $n['author_name']) . '</b><span class="muted small">' . CuiHtml::e((string) $n['author_role']) . ' · ' . CuiHtml::e(substr((string) $n['created_at'], 0, 10)) . '</span></div><p>' . CuiHtml::e((string) $n['content']) . '</p><button type="button" class="link-btn" data-reply="' . (int) $n['id'] . '">回复</button>';
         if (!empty($n['replies'])) {
@@ -295,7 +296,7 @@ if ($dbProduct !== null) {
             . '<input type="hidden" name="parent_id" id="comment-parent" value="">'
             . '<textarea class="input" name="content" rows="2" placeholder="补充批次/使用体验…" required></textarea>'
             . CuiButton::render(['label' => '发表评论', 'type' => 'submit']) . '</form>'
-            . '<p class="small muted">最多 3 层；点“回复”会指定父评论。</p>';
+            . '<p class="small muted">支持无限层级；点“回复”会指定父评论。</p>';
     }
     echo '</div>';
 }

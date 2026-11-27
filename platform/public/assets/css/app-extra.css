@@ -804,3 +804,11 @@ body.emoji-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .cr-skeleton-row,.rk-skeleton-row{animation:none;background:#f1f5f9}
 }
+
+/* unlimited comment tree:视觉缩进上限 + 移动端扁平化 */
+.comment-depth-label{font:700 9px/1 var(--font-mono,monospace);color:#94a3b8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 4px;margin-left:4px}
+@media(max-width:640px){
+  .comment-reply[data-depth]{margin-left:0!important}
+  .comment-tree[data-depth]{margin-left:0!important}
+  .comment-depth-label{display:none}
+}

@@ -23,8 +23,14 @@ $top=$r->list('material','p1',0,10,1);cmt_check('回复计数',$r->list('materia
 $blocked=false;try{$r->softDelete($c1,1);}catch(RuntimeException){$blocked=true;}
 cmt_check('有回复时禁止删除',$blocked);
 cmt_check('回复列表',count($r->replies($c1,1))===1);
+$deep2=$r->add('material','p1',5,'二级回复','text',[],$reply);
+$deep3=$r->add('material','p1',6,'三级回复','text',[],$deep2);
+$desc=$r->descendants($c1,1);
+cmt_check('无限深度后代',count($desc)===3&&(int)$desc[0]['depth']===1&&(int)$desc[2]['depth']===3);
 $r->like($c1,2);$r->like($c1,2);$row=$r->list('material','p1',0,10,2)['items'][0];cmt_check('点赞幂等',$row['like_count']===1&&$row['liked']===true);
-cmt_check('评论计数',$r->count('material','p1')===4);
+cmt_check('评论计数',$r->count('material','p1')===6);
+$r->softDelete($deep3,6);
+$r->softDelete($deep2,5);
 $r->softDelete($reply,4);
 $parent=$r->list('material','p1',0,10,1)['items'][0];
 cmt_check('删除回复回减计数',(int)$parent['reply_count']===0);

@@ -36,9 +36,17 @@ check('三级树', count($tree[0]['replies']) === 1 && count($tree[0]['replies']
 check('跨物料隔离', $tree[0]['content'] === 'root' && $repo->commentsTree(2)[0]['content'] === 'other');
 $id = $repo->addComment(1, 3, ['id' => 7, 'name' => '王工', 'role' => 'buyer'], 'new reply');
 check('新增回复 id', $id > 0);
+$deep4 = $repo->addComment(1, $id, ['id' => 8, 'name' => '深层', 'role' => 'buyer'], 'depth4');
+$deep5 = $repo->addComment(1, $deep4, ['id' => 9, 'name' => '深层', 'role' => 'buyer'], 'depth5');
+check('支持无限层级', $deep5 > 0);
 $tree2 = $repo->commentsTree(1);
 check('新增后深层 3', count($tree2[0]['replies'][0]['replies'][0]['replies']) === 1);
-check('超 3 层拒绝', (static function () use ($repo) { try { $repo->addComment(1, 5, ['name' => 'x'], 'too deep'); return false; } catch (Throwable) { return true; } })());
+check('五级树可读', count($tree2[0]['replies'][0]['replies'][0]['replies'][0]['replies'][0]['replies']) === 1);
+check('深度字段连续', (static function () use ($repo, $deep5): bool {
+    $stack = $repo->commentsTree(1); $target = $deep5; $depth = 0;
+    while ($stack !== []) { $next = []; foreach ($stack as $n) { if ((int) $n['id'] === $target) { return (int) $n['depth'] === $depth; } foreach ($n['replies'] as $r) { $next[] = $r; } } $stack = $next; $depth++; }
+    return false;
+})());
 check('短内容拒绝', (static function () use ($repo) { try { $repo->addComment(1, null, ['name' => 'x'], 'a'); return false; } catch (Throwable) { return true; } })());
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
