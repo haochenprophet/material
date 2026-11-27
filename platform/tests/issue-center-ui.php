@@ -38,6 +38,8 @@ $detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.
 ui_check('详情页含 5W2H 画像卡', str_contains($detail, '5W2H 画像') && str_contains($detail, 'issue-progress'));
 $list = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issues.php');
 ui_check('列表页含快捷筛选与进度条', str_contains($list, 'issue-quick-filters') && str_contains($list, 'issue-mini-bar'));
+ui_check('问题中心内嵌提报表单已移除', !str_contains($list, 'issue-intake') && !str_contains($list, 'id="new-issue"') && !str_contains($list, 'name="client_token"') && str_contains($list, '/issues/new'));
+ui_check('KPI 卡片动态筛选', str_contains($list, 'issueKpiDynamic') && str_contains($list, 'issueKpis') && str_contains($list, 'is-loading') && str_contains($list, 'pushState'));
 $track = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
 ui_check('追踪页闭环后只读', str_contains($track, 'is-readonly') && str_contains($track, '只读留档'));
 

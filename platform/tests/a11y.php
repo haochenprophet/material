@@ -124,7 +124,9 @@ check('客户服务页 h1', substr_count($support, '<h1') === 1);
 check('客户服务身份', str_contains($support, '客户服务平台') && str_contains($support, '请先登录'));
 $issues = render('/issues', true);
 check('问题中心 h1', substr_count($issues, '<h1') === 1);
-check('问题中心提交表单', str_contains($issues, 'issue-create-form') && str_contains($issues, 'name="description"'));
+check('问题中心提报入口', !str_contains($issues, 'issue-create-form') && str_contains($issues, '/issues/new') && str_contains($issues, '提报问题'));
+$issueNew = render('/issues/new', true);
+check('提报问题页表单', str_contains($issueNew, 'issue-new-form') && str_contains($issueNew, 'name="description"') && str_contains($issueNew, 'name="what_issue"'));
 check('问题中心无正 tabindex', preg_match('/tabindex="[1-9]/', $issues) === 0);
 foreach (['/issues/new','/issues/board','/issues/report','/issues/1/track'] as $issuePath) { $page = render($issuePath, true); check('问题子页 h1 ' . $issuePath, substr_count($page, '<h1') === 1); check('问题子页无正 tabindex ' . $issuePath, preg_match('/tabindex="[1-9]/', $page) === 0); }
 $comments = render('/comments?entity_type=material&entity_id=p1');

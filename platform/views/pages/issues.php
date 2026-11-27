@@ -16,11 +16,6 @@ $filters = [
 ];
 $sourceNames = ['web' => '站内', 'support' => '客户服务', 'comment' => '评论', 'message' => '消息', 'order' => '订单异常', 'qc' => '质检', 'bom' => 'BOM/项目', 'api' => 'API'];
 $view = (string) ($_GET['view'] ?? 'list') === 'board' ? 'board' : 'list';
-$prefillTitle = trim((string) ($_GET['title'] ?? ''));
-$prefillDescription = trim((string) ($_GET['description'] ?? ''));
-$prefillSource = trim((string) ($_GET['source_channel'] ?? 'web'));
-$prefillRefType = trim((string) ($_GET['source_ref_type'] ?? 'manual'));
-$prefillRefId = trim((string) ($_GET['source_ref_id'] ?? ''));
 $issues = [];
 $summary = ['total' => 0, 'open' => 0, 'triage' => 0, 'overdue' => 0, 'closed' => 0];
 $todos = [];
@@ -52,12 +47,19 @@ if ($uid < 1) {
     return;
 }
 
-echo '<div class="kpis issue-kpis">';
-echo '<a class="kpi" href="' . Cui::url('/issues?status=open') . '"><b>' . (int) $summary['open'] . '</b><span>待处理</span><em>open</em></a>';
-echo '<a class="kpi" href="' . Cui::url('/issues?status=triage') . '"><b>' . (int) $summary['triage'] . '</b><span>待分诊</span><em>triage</em></a>';
-echo '<a class="kpi" href="' . Cui::url('/issues?overdue=1') . '"><b>' . (int) $summary['overdue'] . '</b><span>SLA 超时</span><em>overdue</em></a>';
-echo '<a class="kpi" href="' . Cui::url('/issues?status=closed') . '"><b>' . (int) $summary['closed'] . '</b><span>已闭环</span><em>closed</em></a>';
-echo '<a class="kpi" href="' . Cui::url('/issues?status=') . '"><b>' . (int) $summary['total'] . '</b><span>问题总数</span><em>all</em></a>';
+$kpiActive = [
+    'open' => $filters['status'] === 'open' && $filters['overdue'] !== '1' && $filters['completeness'] === '',
+    'triage' => $filters['status'] === 'triage',
+    'overdue' => $filters['overdue'] === '1',
+    'closed' => $filters['status'] === 'closed',
+    'all' => $filters['status'] === '' && $filters['overdue'] !== '1' && $filters['completeness'] === '',
+];
+echo '<div class="kpis issue-kpis" id="issueKpis">';
+echo '<a class="kpi' . ($kpiActive['open'] ? ' is-active' : '') . '" href="' . Cui::url('/issues?status=open') . '"' . ($kpiActive['open'] ? ' aria-current="page"' : '') . '><b>' . (int) $summary['open'] . '</b><span>待处理</span><em>open</em></a>';
+echo '<a class="kpi' . ($kpiActive['triage'] ? ' is-active' : '') . '" href="' . Cui::url('/issues?status=triage') . '"' . ($kpiActive['triage'] ? ' aria-current="page"' : '') . '><b>' . (int) $summary['triage'] . '</b><span>待分诊</span><em>triage</em></a>';
+echo '<a class="kpi' . ($kpiActive['overdue'] ? ' is-active' : '') . '" href="' . Cui::url('/issues?overdue=1') . '"' . ($kpiActive['overdue'] ? ' aria-current="page"' : '') . '><b>' . (int) $summary['overdue'] . '</b><span>SLA 超时</span><em>overdue</em></a>';
+echo '<a class="kpi' . ($kpiActive['closed'] ? ' is-active' : '') . '" href="' . Cui::url('/issues?status=closed') . '"' . ($kpiActive['closed'] ? ' aria-current="page"' : '') . '><b>' . (int) $summary['closed'] . '</b><span>已闭环</span><em>closed</em></a>';
+echo '<a class="kpi' . ($kpiActive['all'] ? ' is-active' : '') . '" href="' . Cui::url('/issues?status=') . '"' . ($kpiActive['all'] ? ' aria-current="page"' : '') . '><b>' . (int) $summary['total'] . '</b><span>问题总数</span><em>all</em></a>';
 echo '</div>';
 $quickChips = [
     ['label' => '未关闭', 'href' => '/issues', 'active' => $filters['status'] === 'open' && $filters['overdue'] !== '1' && $filters['completeness'] === ''],
@@ -73,28 +75,6 @@ foreach ($quickChips as $chip) {
 }
 echo '</nav>';
 ?>
-<section class="service-panel issue-intake" id="new-issue">
-  <div class="section-head"><h2>提交问题</h2><span>统一入口 · 自动生成问题号 · SLA 从提交开始</span></div>
-  <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-create-form">
-    <?= Cui::csrfField() ?>
-    <input type="hidden" name="action" value="create">
-    <input type="hidden" name="client_token" value="<?= bin2hex(random_bytes(16)) ?>">
-    <div class="form2">
-      <label class="field"><span>问题类型</span><select class="input" name="issue_type"><?php foreach (PdoIssueRepository::TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
-      <label class="field"><span>来源角色</span><select class="input" name="scope_type"><?php foreach (PdoIssueRepository::SCOPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $role === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
-      <label class="field field-wide"><span>标题</span><input class="input" name="title" required maxlength="200" value="<?= CuiHtml::e($prefillTitle) ?>" placeholder="一句话描述问题，例如：订单 SO-20261124-0081 交付延迟"></label>
-<label class="field field-wide"><span>详细描述</span><textarea class="input" name="description" rows="4" required placeholder="发生了什么、影响范围、期望处理方式；可附订单号/批次号/物料号。"><?= CuiHtml::e($prefillDescription) ?></textarea></label>
-      <label class="field"><span>优先级</span><select class="input" name="priority"><option value="normal">普通</option><option value="high">高</option><option value="urgent">紧急</option><option value="low">低</option></select></label>
-      <label class="field"><span>严重度</span><select class="input" name="severity"><option value="S3">S3 一般</option><option value="S2">S2 严重</option><option value="S1">S1 致命</option><option value="S4">S4 轻微</option></select></label>
-      <label class="field"><span>来源渠道</span><select class="input" name="source_channel"><option value="web"<?= $prefillSource === "web" ? " selected" : "" ?>>站内提交</option><option value="support"<?= $prefillSource === "support" ? " selected" : "" ?>>客户服务</option><option value="comment"<?= $prefillSource === "comment" ? " selected" : "" ?>>评论</option><option value="message"<?= $prefillSource === "message" ? " selected" : "" ?>>消息</option><option value="order"<?= $prefillSource === "order" ? " selected" : "" ?>>订单异常</option><option value="qc"<?= $prefillSource === "qc" ? " selected" : "" ?>>质检</option><option value="bom"<?= $prefillSource === "bom" ? " selected" : "" ?>>BOM/项目</option><option value="api"<?= $prefillSource === "api" ? " selected" : "" ?>>API/系统</option></select></label>
-      <label class="field"><span>关联对象编号</span><input class="input" name="source_ref_id" value="<?= CuiHtml::e($prefillRefId) ?>" placeholder="订单号 / 工单号 / 评论 ID（可选）"></label>
-      <input type="hidden" name="source_ref_type" value="<?= CuiHtml::e($prefillRefType) ?>">
-      <label class="field field-wide"><span>标签</span><input class="input" name="labels" placeholder="多个标签用逗号分隔，如：交付,批次,供应商"></label>
-    </div>
-    <div class="filter-actions"><?= CuiButton::render(['label' => '提交问题', 'variant' => 'primary', 'type' => 'submit']) ?></div>
-  </form>
-</section>
-
 <section class="service-panel issue-filter-panel">
   <div class="section-head"><h2>筛选</h2><span>列表支持角色范围过滤</span></div>
   <form method="get" action="<?= Cui::url('/issues') ?>" class="cat-filter">
@@ -112,7 +92,7 @@ echo '</nav>';
 <section class="service-panel issue-list-section<?= $view === 'board' ? ' issue-hidden' : '' ?>">
   <div class="section-head"><h2><?= (int) count($issues) ?> 个问题</h2><span>按状态、优先级、SLA 排序</span></div>
   <?php if ($issues === []): ?>
-    <div class="issue-empty"><div class="issue-empty-icon" aria-hidden="true">🧭</div><h3>还没有匹配的问题</h3><p>调整筛选条件，或在上方提交一个新问题。买家、卖家、商家、企业都使用同一套问题主干。</p><a class="btn btn-primary" href="#new-issue">提交问题</a></div>
+    <div class="issue-empty"><div class="issue-empty-icon" aria-hidden="true">🧭</div><h3>还没有匹配的问题</h3><p>调整筛选条件，或前往「提报问题」页提交一个新问题。买家、卖家、商家、企业都使用同一套问题主干。</p><a class="btn btn-primary" href="<?= Cui::url('/issues/new') ?>">提报问题</a></div>
   <?php else: ?>
     <div class="issue-list">
       <?php foreach ($issues as $issue): ?>
@@ -194,3 +174,43 @@ foreach ($issues as $issue) {
   </div>
 </section>
 <?php endif; ?>
+<script nonce="<?= CuiHtml::e(Cui::cspNonce()) ?>" id="issueKpiDynamic">
+(function () {
+  function bindKpis() {
+    var cards = document.querySelectorAll('#issueKpis a.kpi');
+    cards.forEach(function (card) {
+      if (card.dataset.kpiBound === '1') { return; }
+      card.dataset.kpiBound = '1';
+      card.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+        var url = card.getAttribute('href');
+        if (!url) { return; }
+        event.preventDefault();
+        cards.forEach(function (item) {
+          item.classList.add('is-loading');
+          item.setAttribute('aria-busy', 'true');
+        });
+        fetch(url, { headers: { 'X-Requested-With': 'fetch' } })
+          .then(function (response) {
+            if (!response.ok) { throw new Error('http'); }
+            return response.text();
+          })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var fresh = doc.querySelector('.app-main');
+            var main = document.querySelector('.app-main');
+            if (!fresh || !main) { throw new Error('dom'); }
+            main.innerHTML = fresh.innerHTML;
+            window.history.pushState({}, '', url);
+            bindKpis();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          })
+          .catch(function () { window.location.href = url; });
+      });
+    });
+  }
+  document.addEventListener('DOMContentLoaded', bindKpis);
+  bindKpis();
+  window.addEventListener('popstate', function () { window.location.reload(); });
+})();
+</script>
