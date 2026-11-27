@@ -133,3 +133,54 @@ sc_search_event  = 不存在
 - 当前代码审计无 critical/high/medium 未解决项。
 - 全量 verify 与 release 门禁通过。
 - 剩余事项集中在数据库 DDL/回填与高风险大文件重构，均需人工决策。
+
+## 7. 停止记录（2026-11-27 10:00 Asia/Shanghai）
+
+自动审计循环按计划停止，不再创建新的审计修复任务。
+
+### 停止时验证
+
+```text
+verify.php        1,110 PASS / 0 FAIL
+release-check     READY
+code-audit gate   PASS
+critical/high     0 / 0
+medium            0
+low               24
+```
+
+### 停止前追加的 UI 修复
+
+用户反馈 `http://127.0.0.1:8095/` 页面 UI 异常，停止前已完成：
+
+- 登录 POST 500：Router 旧版 `LoginThrottle` 调用已移除；
+- 商品详情主图/缩略图撑破容器；
+- 阶梯价表 720px 最小宽度撑出购买面板；
+- 商城页 ready 状态保留 320px 空白；
+- CSS/JS 资源缓存戳加入文件 mtime；
+- 生产登录错误提示不再泄露测试密码；
+- 新增 `tests/login-flow.php` 与 UI 布局断言。
+
+详见 `docs/UI-FIX-2026-11-27.md`。
+
+### 最终仓库状态
+
+```text
+分支        ai-test
+最新 UI 提交 7324baa
+工作区      clean
+8095 服务   运行中（php -S，后台任务保持）
+```
+
+### 人工后续
+
+```text
+083 sc_search_index FULLTEXT
+084 listing 搜索/生命周期索引
+068 sc_search_event
+sc_search_index 回填
+F-010 大文件拆分
+F-008 剩余 Router SEO 组合逻辑
+```
+
+以上均需人工 DBA/架构评审，未在自动循环中执行。
