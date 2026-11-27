@@ -821,7 +821,7 @@ final class PdoIssueRepository
     public function traces(int $issueId, bool $includeVoided = true): array
     {
         if (!$this->hasTrace()) { return []; }
-        $sql = 'SELECT * FROM sc_issue_trace WHERE issue_id=?' . ($includeVoided ? '' : ' AND voided_at IS NULL') . ' ORDER BY seq_no ASC, id ASC';
+        $sql = 'SELECT * FROM sc_issue_trace WHERE issue_id=?' . ($includeVoided ? '' : ' AND voided_at IS NULL') . ' ORDER BY seq_no DESC, id DESC';
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$issueId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
@@ -897,7 +897,8 @@ final class PdoIssueRepository
         $this->pdo->beginTransaction();
         try {
             foreach ($clean as $index => $item) {
-                $seq = $index + 1;
+                // 默认倒序：列表按 seq_no DESC 展示，POST 顺序为页面从上到下，顶部行给最大 seq。
+                $seq = count($clean) - $index;
                 if ((int) $item['id'] > 0) {
                     $stmt = $this->pdo->prepare('UPDATE sc_issue_trace SET seq_no=?, timeline_at=?, what_item=?, item_type=?, trace_ref=?, status=?, who_leading=?, when_target=?, stage=?, trace_level=?, is_key=?, why_do=?, how_do=?, remark=?, voided_at=?, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE id=? AND issue_id=?');
                     $stmt->execute([$seq, $item['timeline_at'], $item['what_item'], $item['item_type'], $item['trace_ref'], $item['status'], $item['who_leading'], $item['when_target'], $item['stage'], $item['trace_level'], $item['is_key'], $item['why_do'], $item['how_do'], $item['remark'], $item['voided_at'], $actorId, (int) $item['id'], $issueId]);

@@ -30,7 +30,7 @@ $result = $repo->saveTraces($issueId, [
 ], 2);
 tr_check('新增 2 行并跳过空行', $result['inserted'] === 2 && $result['total'] === 2);
 $rows = $repo->traces($issueId);
-tr_check('NO. 顺序与字段', count($rows) === 2 && (int) $rows[0]['seq_no'] === 1 && $rows[0]['what_item'] === '联系仓库确认出库时间' && (int) $rows[0]['is_key'] === 1);
+tr_check('默认倒序：首行 seq 最大且为新记录', count($rows) === 2 && (int) $rows[0]['seq_no'] === 2 && (int) $rows[1]['seq_no'] === 1 && $rows[0]['what_item'] === '联系仓库确认出库时间' && (int) $rows[0]['is_key'] === 1);
 $summary = $repo->traceSummary($issueId);
 tr_check('汇总：未完成/关键', $summary['open'] === 2 && $summary['key'] === 1);
 

@@ -54,6 +54,8 @@ $tracePage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trac
 $traceTable = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-trace-table.php');
 ui_check('Trace 页面含 14 列表格', str_contains($traceTable, 'trace-table') && substr_count($traceTable, '<th') >= 14 && str_contains($traceTable, 'save_trace') && str_contains($tracePage, 'issue-trace-table.php'));
 ui_check('Trace KPI 可点击筛选列表', str_contains($traceTable, 'trace=') && str_contains($traceTable, 'is-active') && str_contains($traceTable, 'trace_filter') && str_contains($traceTable, 'traceFilterUrl'));
+ui_check('问题追踪表标题与操作位', str_contains($traceTable, '问题追踪表') && str_contains($traceTable, '添加追踪项') && str_contains($traceTable, '保存追踪') && str_contains($traceTable, 'trace-head-actions') && !str_contains($traceTable, '保存 Trace'));
+ui_check('新增追踪项置顶且默认倒序', str_contains($traceTable, 'insertBefore') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoIssueRepository.php'), 'ORDER BY seq_no DESC, id DESC'));
 $detailBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 $trackBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
 ui_check('详情/追踪页含 Trace 入口', str_contains($detailBody, '/trace') && str_contains($trackBody, '/trace'));

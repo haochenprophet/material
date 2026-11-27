@@ -40,19 +40,27 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
 </div>
 
 <section class="service-panel trace-panel">
-  <div class="section-head">
-    <h2>Trace 表</h2>
-    <span>NO. 自动编号 · 作废为软删除（可恢复）· 不物理删除 · <?= $editable ? '可编辑' : '只读' ?></span>
+  <?php $wrap = $editable ? '<form method="post" action="' . Cui::url('/issues') . '" id="traceForm">' . Cui::csrfField() . '<input type="hidden" name="action" value="save_trace"><input type="hidden" name="issue_id" value="' . $issueId . '"><input type="hidden" name="trace_filter" value="' . CuiHtml::e($traceFilter) . '">' . (!empty($traceReturnUrl) ? '<input type="hidden" name="return" value="' . CuiHtml::e((string) $traceReturnUrl) . '">' : '') : '<div>'; ?>
+  <?= $wrap ?>
+  <div class="trace-section-head">
+    <div class="trace-title">
+      <h2>问题追踪表</h2>
+      <span>NO. 自动编号 · 作废为软删除（可恢复）· 不物理删除 · <?= $editable ? '可编辑' : '只读' ?></span>
+    </div>
+    <?php if ($editable): ?>
+      <div class="trace-head-actions">
+        <button class="btn" type="button" id="traceAddRow">＋ 添加追踪项</button>
+        <button class="btn btn-primary" type="submit">保存追踪</button>
+      </div>
+    <?php endif; ?>
   </div>
   <?php if (!$hasTrace): ?>
-    <div class="issue-empty"><h3>Trace 表尚未创建</h3><p>请先应用 090_issue_trace.sql（仅新增 sc_issue_trace，不删改数据）。</p></div>
+    <div class="issue-empty"><h3>问题追踪表尚未创建</h3><p>请先应用 090_issue_trace.sql（仅新增 sc_issue_trace，不删改数据）。</p></div>
   <?php elseif (!$editable): ?>
     <p class="hint">当前账号只读：只有管理员、提报人、处理人或具备 issue.create 权限的成员可以编辑。</p>
   <?php endif; ?>
 
   <?php if ($hasTrace): ?>
-  <?php $wrap = $editable ? '<form method="post" action="' . Cui::url('/issues') . '" id="traceForm">' . Cui::csrfField() . '<input type="hidden" name="action" value="save_trace"><input type="hidden" name="issue_id" value="' . $issueId . '"><input type="hidden" name="trace_filter" value="' . CuiHtml::e($traceFilter) . '">' . (!empty($traceReturnUrl) ? '<input type="hidden" name="return" value="' . CuiHtml::e((string) $traceReturnUrl) . '">' : '') : '<div>'; ?>
-  <?= $wrap ?>
     <div class="trace-table-wrap">
       <table class="trace-table" id="traceTable">
         <thead>
@@ -75,7 +83,7 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
         </thead>
         <tbody id="traceRows">
           <?php if ($traces === []): ?>
-            <tr class="trace-empty-row"><td colspan="14"><?= $traceFilter === 'all' ? '还没有 Trace 行。点击下方「添加一行」开始记录行动项、决策、风险与证据。' : '当前筛选（' . CuiHtml::e($traceFilterLabels[$traceFilter]) . '）下暂无 Trace 行。' ?></td></tr>
+            <tr class="trace-empty-row"><td colspan="14"><?= $traceFilter === 'all' ? '还没有追踪项。点击右上角「＋ 添加追踪项」开始记录行动项、决策、风险与证据。' : '当前筛选（' . CuiHtml::e($traceFilterLabels[$traceFilter]) . '）下暂无追踪项。' ?></td></tr>
           <?php endif; ?>
           <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); ?>
             <tr class="trace-row<?= $voided ? ' is-void' : '' ?>" data-row>
@@ -117,11 +125,7 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
           <td><input class="input" name="rows[__i__][remark]" maxlength="1000" placeholder="备注"></td>
         </tr>
       </template>
-      <div class="trace-actions">
-        <button class="btn" type="button" id="traceAddRow">＋ 添加一行</button>
-        <button class="btn btn-primary" type="submit">保存 Trace</button>
-        <span class="hint">作废 = 把 Status 改为「作废」，行会保留并可恢复；保存后行号按当前顺序重排。</span>
-      </div>
+      <p class="hint trace-foot-hint">提示：新增追踪项默认显示在最上方（列表倒序）；作废 = 把 Status 改为「作废」，行会保留并可恢复；保存后行号按当前顺序重排。</p>
     <?php endif; ?>
   <?= $editable ? '</form>' : '</div>' ?>
   <?php endif; ?>
@@ -150,13 +154,13 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
   }
   addBtn.addEventListener('click', function () {
     emptyRow();
-    var html = tpl.innerHTML.replace(/__i__/g, String(nextIndex)).replace(/__no__/g, String(tbody.querySelectorAll('tr[data-row]').length + 1));
+    var html = tpl.innerHTML.replace(/__i__/g, String(nextIndex)).replace(/__no__/g, '1');
     nextIndex += 1;
     var temp = document.createElement('tbody');
     temp.innerHTML = html.trim();
     var row = temp.querySelector('tr');
     if (!row) { return; }
-    tbody.appendChild(row);
+    tbody.insertBefore(row, tbody.firstChild);
     renumber();
     var first = row.querySelector('[name$="[what_item]"]');
     if (first) { first.focus(); }

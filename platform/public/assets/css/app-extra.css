@@ -1125,3 +1125,11 @@ body.emoji-open{overflow:hidden}
 .trace-filter-bar b{color:#0f172a}
 .trace-filter-bar .hint{margin:0 0 0 auto}
 @media(max-width:640px){.trace-filter-bar .hint{margin:0;flex-basis:100%}}
+
+/* ---- 问题追踪表：标题与操作同行 ---- */
+.trace-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.trace-title h2{margin:0;font-size:18px;letter-spacing:-.3px}
+.trace-title span{display:block;margin-top:3px;font-size:11px;color:#6e6e73;line-height:1.45}
+.trace-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trace-foot-hint{margin-top:10px}
+@media(max-width:760px){.trace-section-head{flex-direction:column;align-items:stretch}.trace-head-actions{justify-content:flex-end}}
