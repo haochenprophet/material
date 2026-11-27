@@ -45,6 +45,20 @@ if ($traceOrder === 'asc') { $traceCurrentParams['trace_order'] = 'asc'; }
 $traceCurrentUrl = $traceQuery($traceCurrentParams);
 $issueDetailUrl = '/issues/' . $issueId . '?from=trace&return=' . rawurlencode($traceCurrentUrl);
 $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '已完成', 'blocked' => '阻塞', 'key' => '关键项'];
+$traceOptionalColumns = [
+    'timeline' => 'Timeline',
+    'type' => 'Type',
+    'trace' => 'Trace',
+    'status' => 'Status',
+    'who' => 'Who Leading',
+    'when' => 'When Target',
+    'stage' => 'Stage',
+    'level' => 'Level',
+    'key' => 'Key',
+    'why' => 'Why do this',
+    'how' => 'How to do',
+    'remark' => 'Remark',
+];
 ?>
 <div class="kpis issue-kpis trace-kpis">
   <a class="kpi<?= $traceFilter === 'all' ? ' is-active' : '' ?>" href="<?= Cui::url($traceFilterUrl('all')) ?>"<?= $traceFilter === 'all' ? ' aria-current="page"' : '' ?>><b><?= (int) $traceSummary['total'] ?></b><span>Trace 行数</span><em>total</em></a>
@@ -65,7 +79,19 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
   <div class="trace-section-head">
     <div class="trace-title">
       <h2>问题追踪表</h2>
-      <span>NO. 按当前顺序自动编号 · 作废为软删除（可恢复）· 不物理删除 · <?= $editable ? '可编辑' : '只读' ?></span>
+      <div class="trace-column-toolbar">
+        <button class="btn btn-sm" type="button" id="traceColumnToggle" aria-expanded="false" aria-controls="traceColumnPanel">列设置 ▾</button>
+        <span class="trace-column-count" id="traceColumnCount"></span>
+        <div class="trace-column-panel" id="traceColumnPanel" role="group" aria-label="选择要显示的列" hidden>
+          <?php foreach ($traceOptionalColumns as $colKey => $colLabel): ?>
+            <label><input type="checkbox" data-col="<?= CuiHtml::e($colKey) ?>" checked> <?= CuiHtml::e($colLabel) ?></label>
+          <?php endforeach; ?>
+          <div class="trace-column-actions">
+            <button class="btn btn-sm" type="button" id="traceColumnAll">全选</button>
+            <button class="btn btn-sm" type="button" id="traceColumnDefault">恢复默认</button>
+          </div>
+        </div>
+      </div>
     </div>
     <?php if ($editable): ?>
       <div class="trace-head-actions">
@@ -229,3 +255,70 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
 })();
 </script>
 <?php endif; ?>
+<script nonce="<?= CuiHtml::e(Cui::cspNonce()) ?>" id="traceColumnSettings">
+(function () {
+  var table = document.getElementById('traceTable');
+  var toggle = document.getElementById('traceColumnToggle');
+  var panel = document.getElementById('traceColumnPanel');
+  if (!table || !toggle || !panel) { return; }
+  var boxes = Array.prototype.slice.call(panel.querySelectorAll('input[data-col]'));
+  var widths = { timeline: 180, type: 96, trace: 160, status: 110, who: 140, when: 180, stage: 96, level: 96, key: 52, why: 220, how: 220, remark: 200 };
+  var fixedWidth = 54 + 150 + 300;
+  var storageKey = 'dsh.trace.columns.v1';
+  function defaultKeys() {
+    return window.innerWidth < 900
+      ? ['timeline', 'type', 'trace', 'status', 'who', 'when', 'key']
+      : Object.keys(widths);
+  }
+  function readStored() {
+    try {
+      var raw = localStorage.getItem(storageKey);
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (Array.isArray(parsed)) {
+        return parsed.filter(function (key) { return Object.prototype.hasOwnProperty.call(widths, key); });
+      }
+    } catch (e) { /* ignore */ }
+    return defaultKeys();
+  }
+  function apply(keys) {
+    var total = fixedWidth;
+    boxes.forEach(function (box) {
+      var on = keys.indexOf(box.dataset.col) >= 0;
+      box.checked = on;
+    });
+    Object.keys(widths).forEach(function (key) {
+      var on = keys.indexOf(key) >= 0;
+      table.querySelectorAll('.trace-col-' + key).forEach(function (el) { el.hidden = !on; });
+      if (on) { total += widths[key]; }
+    });
+    table.style.minWidth = total + 'px';
+    var count = document.getElementById('traceColumnCount');
+    if (count) { count.textContent = '显示 ' + keys.length + '/' + boxes.length + ' 列'; }
+    try { localStorage.setItem(storageKey, JSON.stringify(keys)); } catch (e) { /* ignore */ }
+  }
+  function closePanel() {
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  toggle.addEventListener('click', function () {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+  boxes.forEach(function (box) {
+    box.addEventListener('change', function () {
+      apply(boxes.filter(function (item) { return item.checked; }).map(function (item) { return item.dataset.col; }));
+    });
+  });
+  var allBtn = document.getElementById('traceColumnAll');
+  if (allBtn) { allBtn.addEventListener('click', function () { apply(Object.keys(widths)); }); }
+  var defaultBtn = document.getElementById('traceColumnDefault');
+  if (defaultBtn) { defaultBtn.addEventListener('click', function () { apply(defaultKeys()); }); }
+  document.addEventListener('click', function (event) {
+    if (!panel.hidden && !panel.contains(event.target) && event.target !== toggle) { closePanel(); }
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { closePanel(); }
+  });
+  apply(readStored());
+})();
+</script>
