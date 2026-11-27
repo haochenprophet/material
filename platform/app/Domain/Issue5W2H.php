@@ -284,7 +284,6 @@ final class Issue5W2H
         if ($slaState === 'breached') { $risk += 50; }
         elseif ($slaState === 'at_risk') { $risk += 25; }
         $risk += min(30, (int) round($ageHours / 24) * 5);
-        $risk += (int) round((100 - $stage['gate_ok'] ? 0 : 0));
         if (!$stage['gate_ok']) { $risk += 15; }
         if (in_array((string) ($issue['priority'] ?? ''), ['urgent', 'high'], true)) { $risk += 10; }
         $risk = min(100, $risk);

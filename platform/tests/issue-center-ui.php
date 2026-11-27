@@ -1,0 +1,57 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+$pass = 0;
+$fail = 0;
+function ui_check(string $label, bool $ok): void
+{
+    global $pass, $fail;
+    if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; }
+    else { $fail++; echo '  FAIL  ' . $label . PHP_EOL; }
+}
+echo 'Issue center UI tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+
+$header = CuiHeader::render('', 'issues');
+ui_check('顶部主导航包含问题中心', str_contains($header, '问题中心') && str_contains($header, '/issues'));
+$posTech = mb_strpos($header, '技术资源');
+$posIssue = mb_strpos($header, '问题中心');
+ui_check('问题中心位于技术资源之后', $posTech !== false && $posIssue !== false && $posIssue > $posTech);
+ui_check('问题页 header 高亮', str_contains($header, 'aria-current="page"'));
+ui_check('未激活时不高亮问题中心', !str_contains(CuiHeader::render('', 'home'), 'href="' . Cui::url('/issues') . '" aria-current="page"'));
+
+$keys = [];
+foreach (CuiSidebar::groups('buyer') as $group) {
+    foreach ($group['items'] as $item) { $keys[] = $item['key']; }
+}
+foreach (['issues', 'issue-new', 'issue-board', 'issue-report'] as $key) {
+    ui_check('侧栏包含 ' . $key, in_array($key, $keys, true));
+}
+
+$tabs = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-tabs.php');
+ui_check('共享 tabs 组件存在且可访问', str_contains($tabs, 'issue-tabs') && str_contains($tabs, 'aria-current="page"') && str_contains($tabs, '/issues/export'));
+foreach (['issues.php', 'issue-new.php', 'issue-board.php', 'issue-report.php', 'issue-detail.php', 'issue-track.php'] as $page) {
+    $body = (string) file_get_contents(PLATFORM_PATH . '/views/pages/' . $page);
+    ui_check($page . ' 引入共享 tabs', str_contains($body, 'components/issue-tabs.php'));
+}
+$detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
+ui_check('详情页含 5W2H 画像卡', str_contains($detail, '5W2H 画像') && str_contains($detail, 'issue-progress'));
+$list = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issues.php');
+ui_check('列表页含快捷筛选与进度条', str_contains($list, 'issue-quick-filters') && str_contains($list, 'issue-mini-bar'));
+$track = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
+ui_check('追踪页闭环后只读', str_contains($track, 'is-readonly') && str_contains($track, '只读留档'));
+
+$css = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app-extra.css');
+ui_check('样式包含 tabs/进度条', str_contains($css, '.issue-tabs') && str_contains($css, '.issue-mini-bar') && str_contains($css, '.issue-quick-filters'));
+
+$newPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-new.php');
+ui_check('提报页为分区卡片布局', str_contains($newPage, 'issue-new-layout') && str_contains($newPage, 'issue-form-card') && str_contains($newPage, 'issue-new-side'));
+ui_check('提报页含实时 5W2H 完整度', str_contains($newPage, 'issueNewProgress') && str_contains($newPage, 'aria-valuenow') && str_contains($newPage, 'Cui::cspNonce()'));
+ui_check('提报页无内联事件（CSP 友好）', !str_contains($newPage, 'onclick=') && !str_contains($newPage, 'onchange='));
+ui_check('提报页标注分诊必填维度', str_contains($newPage, '进入分诊必填') && str_contains($newPage, 'data-dim="what"'));
+
+$sql = (string) file_get_contents(PLATFORM_PATH . '/database/089_issue_5w2h.sql');
+ui_check('089 仅新增表', str_contains($sql, 'CREATE TABLE IF NOT EXISTS sc_issue_5w2h') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $sql)) !== 1);
+
+echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
+exit($fail === 0 ? 0 : 1);

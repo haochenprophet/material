@@ -19,6 +19,7 @@ final class CuiHeader
         ['label' => '消息', 'href' => '/messages', 'key' => 'messages'],
         ['label' => '文件', 'href' => '/files', 'key' => 'files'],
         ['label' => '技术资源', 'href' => '/developers', 'key' => 'developers'],
+        ['label' => '问题中心', 'href' => '/issues', 'key' => 'issues'],
     ];
 
     public static function render(string $query = '', string $active = ''): string

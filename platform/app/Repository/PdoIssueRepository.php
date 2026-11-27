@@ -451,12 +451,12 @@ final class PdoIssueRepository
     // 5W2H：问题画像 / 追踪 / 闭环（089 迁移后的 sc_issue_5w2h）
     // ---------------------------------------------------------------------
 
-    private static ?bool $w5h2Available = null;
+    private ?bool $w5h2Available = null;
 
     /** 089 迁移是否已应用；未应用时保持 086 的旧行为，避免页面 500。 */
     public function hasW5H2(): bool
     {
-        if (self::$w5h2Available !== null) { return self::$w5h2Available; }
+        if ($this->w5h2Available !== null) { return $this->w5h2Available; }
         try {
             $driver = (string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
             if ($driver === 'sqlite') {
@@ -464,11 +464,11 @@ final class PdoIssueRepository
             } else {
                 $stmt = $this->pdo->query("SHOW TABLES LIKE 'sc_issue_5w2h'");
             }
-            self::$w5h2Available = $stmt !== false && $stmt->fetchColumn() !== false;
+            $this->w5h2Available = $stmt !== false && $stmt->fetchColumn() !== false;
         } catch (Throwable) {
-            self::$w5h2Available = false;
+            $this->w5h2Available = false;
         }
-        return self::$w5h2Available;
+        return $this->w5h2Available;
     }
 
     /** @return array<string,mixed> */
@@ -476,15 +476,19 @@ final class PdoIssueRepository
     {
         $issue = $this->find($issueId);
         $w = Issue5W2H::empty();
+        $row = [];
         if ($this->hasW5H2()) {
             $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_5w2h WHERE issue_id=?');
             $stmt->execute([$issueId]);
-            $row = $stmt->fetch(PDO::FETCH_ASSOC);
-            if (is_array($row)) { $w = Issue5W2H::normalize($row); }
+            $fetched = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (is_array($fetched)) { $row = $fetched; $w = Issue5W2H::normalize($row); }
         }
         $w['completeness'] = Issue5W2H::completeness($w)['score'];
         $w['closure_quality'] = Issue5W2H::closureQuality($w)['score'];
         $w['gate_stage'] = $issue !== null ? Issue5W2H::stage($issue, $w)['code'] : 'intake';
+        $w['closed_at'] = $row['closed_at'] ?? null;
+        $w['closed_by'] = isset($row['closed_by']) ? (int) $row['closed_by'] : null;
+        $w['updated_at'] = $row['updated_at'] ?? null;
         return $w;
     }
 
@@ -573,7 +577,13 @@ final class PdoIssueRepository
         if (!$this->hasW5H2()) { throw new RuntimeException('5W2H 表未初始化'); }
         if (!isset(Issue5W2H::VERIFY_RESULTS[$result]) || $result === 'pending') { throw new InvalidArgumentException('验证结果非法'); }
         if ($this->find($issueId) === null) { throw new RuntimeException('问题不存在'); }
-        $this->pdo->prepare('UPDATE sc_issue_5w2h SET verify_result=?, verify_note=?, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE issue_id=?')->execute([$result, mb_substr(trim($note), 0, 2000), $actorId, $issueId]);
+        $exists = $this->pdo->prepare('SELECT 1 FROM sc_issue_5w2h WHERE issue_id=?');
+        $exists->execute([$issueId]);
+        if ($exists->fetchColumn() === false) {
+            $this->save5W2H($issueId, ['verify_result' => $result, 'verify_note' => $note], $actorId);
+        } else {
+            $this->pdo->prepare('UPDATE sc_issue_5w2h SET verify_result=?, verify_note=?, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE issue_id=?')->execute([$result, mb_substr(trim($note), 0, 2000), $actorId, $issueId]);
+        }
         $this->event($issueId, $actorId, 'verified', [], ['verify_result' => $result], $result === 'passed' ? '验证通过' : '验证未通过');
     }
 
@@ -583,6 +593,8 @@ final class PdoIssueRepository
      */
     public function close5W2H(int $issueId, array $data, ?int $actorId = null, bool $force = false, string $note = ''): void
     {
+        $current = $this->w5h2($issueId);
+        $data = array_merge($current, $data);
         $data['verify_result'] = 'passed';
         $this->save5W2H($issueId, $data, $actorId);
         $this->transition($issueId, 'done', $actorId, $note !== '' ? $note : '5W2H 闭环', $force);

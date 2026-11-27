@@ -12,6 +12,7 @@ $filters = [
     'scope' => trim((string) ($_GET['scope'] ?? '')),
     'type' => trim((string) ($_GET['type'] ?? '')),
     'overdue' => (string) ($_GET['overdue'] ?? ''),
+    'completeness' => trim((string) ($_GET['completeness'] ?? '')),
 ];
 $sourceNames = ['web' => '站内', 'support' => '客户服务', 'comment' => '评论', 'message' => '消息', 'order' => '订单异常', 'qc' => '质检', 'bom' => 'BOM/项目', 'api' => 'API'];
 $view = (string) ($_GET['view'] ?? 'list') === 'board' ? 'board' : 'list';
@@ -32,13 +33,16 @@ if (Database::configured() && $uid > 0) {
     } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心']]);
+require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
 echo CuiPageHeader::render([
     'title' => '问题中心',
     'subtitle' => '买家、卖家、商家、企业与平台问题统一进单、分诊、分派、SLA 跟踪和闭环；所有变更留痕。',
     'actions' => [
+        CuiButton::render(['label' => '提报问题', 'href' => '/issues/new', 'variant' => 'primary']),
+        CuiButton::render(['label' => '问题看板', 'href' => '/issues/board']),
+        CuiButton::render(['label' => '问题报告', 'href' => '/issues/report']),
+        CuiButton::render(['label' => '导出 CSV', 'href' => '/issues/export']),
         CuiButton::render(['label' => '客户服务', 'href' => '/support']),
-        CuiButton::render(['label' => '消息中心', 'href' => '/messages']),
-        CuiButton::render(['label' => '刷新', 'href' => '/issues']),
     ],
 ]);
 if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
@@ -49,12 +53,25 @@ if ($uid < 1) {
 }
 
 echo '<div class="kpis issue-kpis">';
-echo '<div class="kpi"><b>' . (int) $summary['open'] . '</b><span>待处理</span><em>open</em></div>';
-echo '<div class="kpi"><b>' . (int) $summary['triage'] . '</b><span>待分诊</span><em>triage</em></div>';
-echo '<div class="kpi"><b>' . (int) $summary['overdue'] . '</b><span>SLA 超时</span><em>overdue</em></div>';
-echo '<div class="kpi"><b>' . (int) $summary['closed'] . '</b><span>已闭环</span><em>closed</em></div>';
-echo '<div class="kpi"><b>' . (int) $summary['total'] . '</b><span>问题总数</span><em>all</em></div>';
+echo '<a class="kpi" href="' . Cui::url('/issues?status=open') . '"><b>' . (int) $summary['open'] . '</b><span>待处理</span><em>open</em></a>';
+echo '<a class="kpi" href="' . Cui::url('/issues?status=triage') . '"><b>' . (int) $summary['triage'] . '</b><span>待分诊</span><em>triage</em></a>';
+echo '<a class="kpi" href="' . Cui::url('/issues?overdue=1') . '"><b>' . (int) $summary['overdue'] . '</b><span>SLA 超时</span><em>overdue</em></a>';
+echo '<a class="kpi" href="' . Cui::url('/issues?status=closed') . '"><b>' . (int) $summary['closed'] . '</b><span>已闭环</span><em>closed</em></a>';
+echo '<a class="kpi" href="' . Cui::url('/issues?status=') . '"><b>' . (int) $summary['total'] . '</b><span>问题总数</span><em>all</em></a>';
 echo '</div>';
+$quickChips = [
+    ['label' => '未关闭', 'href' => '/issues', 'active' => $filters['status'] === 'open' && $filters['overdue'] !== '1' && $filters['completeness'] === ''],
+    ['label' => '待分诊', 'href' => '/issues?status=triage', 'active' => $filters['status'] === 'triage'],
+    ['label' => '处理中', 'href' => '/issues?status=in_progress', 'active' => $filters['status'] === 'in_progress'],
+    ['label' => '待验证', 'href' => '/issues?status=verifying', 'active' => $filters['status'] === 'verifying'],
+    ['label' => 'SLA 超时', 'href' => '/issues?overdue=1', 'active' => $filters['overdue'] === '1'],
+    ['label' => '5W2H 待补齐', 'href' => '/issues?completeness=incomplete', 'active' => $filters['completeness'] !== ''],
+];
+echo '<nav class="issue-quick-filters" aria-label="问题快捷筛选">';
+foreach ($quickChips as $chip) {
+    echo '<a class="chip' . ($chip['active'] ? ' active' : '') . '" href="' . Cui::url($chip['href']) . '"' . ($chip['active'] ? ' aria-current="page"' : '') . '>' . CuiHtml::e($chip['label']) . '</a>';
+}
+echo '</nav>';
 ?>
 <section class="service-panel issue-intake" id="new-issue">
   <div class="section-head"><h2>提交问题</h2><span>统一入口 · 自动生成问题号 · SLA 从提交开始</span></div>
@@ -114,12 +131,14 @@ echo '</div>';
               <span><?= CuiHtml::e((string) $issue['scope_label']) ?></span>
               <span>来源 <?= CuiHtml::e($sourceNames[(string) $issue['source_channel']] ?? (string) $issue['source_channel']) ?></span>
               <span>更新 <?= CuiHtml::e((string) $issue['updated_at']) ?></span>
+              <?php if (($issue['w5h2_completeness'] ?? null) !== null): ?><span class="issue-w5h2-chip">5W2H <?= (int) $issue['w5h2_completeness'] ?>%</span><span class="issue-mini-bar" role="img" aria-label="5W2H 完整度 <?= (int) $issue['w5h2_completeness'] ?>%"><i style="width:<?= max(0, min(100, (int) $issue['w5h2_completeness'])) ?>%"></i></span><?php endif; ?>
               <?php if ($issue['assignee_user_id']): ?><span>处理人 #<?= (int) $issue['assignee_user_id'] ?></span><?php else: ?><span class="issue-unassigned">未分派</span><?php endif; ?>
             </div>
             <?php if (($issue['labels'] ?? []) !== []): ?><div class="issue-labels"><?php foreach ($issue['labels'] as $label): ?><span><?= CuiHtml::e((string) $label) ?></span><?php endforeach; ?></div><?php endif; ?>
           </div>
           <div class="issue-row-side">
             <span class="issue-sla-label">SLA</span><b class="<?= $issue['sla_state'] === 'breached' ? 'is-breached' : '' ?>"><?= CuiHtml::e((string) ($issue['sla_due_at'] ?? '—')) ?></b>
+            <a class="btn btn-sm" href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/track') ?>">追踪</a>
             <a class="btn btn-sm" href="<?= Cui::url('/issues/' . (int) $issue['id']) ?>">处理</a>
           </div>
         </article>
@@ -130,7 +149,7 @@ echo '</div>';
 
 <?php if ($view === 'board'): ?>
 <?php
-$boardColumns = ['triage' => '待分诊', 'todo' => '待处理', 'in_progress' => '处理中', 'waiting' => '等待中', 'done' => '已解决'];
+$boardColumns = ['triage' => '待分诊', 'todo' => '待处理', 'in_progress' => '处理中', 'waiting' => '等待中', 'verifying' => '待验证', 'done' => '已解决'];
 $boardGroups = array_fill_keys(array_keys($boardColumns), []);
 foreach ($issues as $issue) {
     $code = (string) $issue['status_code'];

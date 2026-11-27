@@ -2083,6 +2083,40 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/issues/export' && $method === 'GET') {
+            if (!Auth::check() || !Auth::can('issue.view')) { header('Location: ' . Cui::url('/login?next=/issues/export')); return; }
+            $uid = (int) (Auth::id() ?? 0);
+            $role = Auth::role();
+            $filters = [
+                'q' => trim((string) ($_GET['q'] ?? '')),
+                'status' => trim((string) ($_GET['status'] ?? '')),
+                'priority' => trim((string) ($_GET['priority'] ?? '')),
+                'scope' => trim((string) ($_GET['scope'] ?? '')),
+                'type' => trim((string) ($_GET['type'] ?? '')),
+                'assignee' => trim((string) ($_GET['assignee'] ?? '')),
+                'sla' => trim((string) ($_GET['sla'] ?? '')),
+                'completeness' => trim((string) ($_GET['completeness'] ?? '')),
+            ];
+            $rows = [];
+            if (Database::configured()) {
+                try {
+                    $rows = (new PdoIssueRepository(Database::pdo()))->exportRows($uid, $role, $filters);
+                } catch (Throwable $e) {
+                    AppLog::warning(__FILE__, $e);
+                }
+            }
+            header('Content-Type: text/csv; charset=UTF-8');
+            header('Content-Disposition: attachment; filename="issues-' . date('Ymd-His') . '.csv"');
+            echo "\xEF\xBB\xBF";
+            $out = fopen('php://output', 'w');
+            fputcsv($out, Issue5W2H::exportHeader());
+            foreach ($rows as $row) {
+                fputcsv($out, Issue5W2H::exportRow($row['issue'], $row['w5h2']));
+            }
+            fclose($out);
+            return;
+        }
+
         if ($method !== 'GET' && $method !== 'HEAD') {
             http_response_code(405);
             Cui::json(['error' => ['code' => 'METHOD_NOT_ALLOWED', 'message' => '仅支持 GET']], 405);
@@ -2206,6 +2240,18 @@ final class CuiRouter
      * @return array<string, string>|null
      */
     /** @return list<array<string,mixed>> */
+    /** @return array<string,mixed> */
+    private static function issue5w2hPost(): array
+    {
+        $out = [];
+        foreach (array_keys(Issue5W2H::empty()) as $key) {
+            if (array_key_exists($key, $_POST)) {
+                $out[$key] = $_POST[$key];
+            }
+        }
+        return $out;
+    }
+
     private static function commentPostMedia(): array
     {
         $media = [];

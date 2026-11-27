@@ -131,9 +131,9 @@ notes  events       links         todo/outbox
 ## 5. 验收
 
 ```text
-issue-management：16 PASS / 0 FAIL
-a11y：69 PASS / 0 FAIL
-verify.php：1,110 PASS / 0 FAIL
+issue-management：18 PASS / 0 FAIL
+a11y：77 PASS / 0 FAIL
+verify.php：1,118 PASS / 0 FAIL
 release-check.php：READY
 ```
 

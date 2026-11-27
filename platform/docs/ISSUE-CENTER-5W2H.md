@@ -1,0 +1,110 @@
+# 问题中心 · 5W2H 内核与追踪闭环（2026-11-27）
+
+> 在 086 统一问题主干（sc_issue / note / event / link / watcher / todo）之上，新增 5W2H 问题画像与闭环质量内核。代码与 additive DDL 已落地；**089 已在本地开发库应用（备份 `mats_backup_20261127_144036.sql`）**，生产环境仍需按备份 + 人工确认流程执行。
+
+## 1. 5W2H 是驱动内核，不是表单装饰
+
+| 维度 | 问题 | 数据字段 | 门禁作用 |
+|---|---|---|---|
+| What | 问题是什么（现象/错误码/与期望差距） | `what_issue` | 提报必填 |
+| Why | 为什么发生 / 为什么重要 | `why_reason` | 分诊必填 |
+| Who | 谁提报 / 谁受影响 / 谁负责 | `who_reporter` / `who_impact` / `who_owner` | 提报必填（受影响方） |
+| When | 何时发生 / 何时发现 / 期望何时解决 | `when_occurred` / `when_detected` / `when_expect` | 提报必填（发生时间） |
+| Where | 发生环节 / 对象类型 / 对象编号 | `where_scene` / `where_object_type` / `where_object_id` | 分诊必填（环节） |
+| How | 如何复现 / 如何处理 / 如何验证 | `how_repro` / `how_action` / `how_verify` | 处理必填（复现） |
+| How much | 影响范围 / 数量 / 金额 / 工时 | `how_much_scope` / `how_much_qty` / `how_much_amount` / `how_much_hours` | 分诊必填（范围） |
+
+完整度 = 已填维度 / 7 × 100；闭环质量 = 根因 + 纠正措施 + 预防措施 + 验证通过，各 25 分。
+
+## 2. 工作流与门禁
+
+```text
+提报(triage) → 分诊/分派(todo) → 处理中(in_progress) ⇄ 等待中(waiting)
+                                        │
+                                        ▼
+                                  待验证(verifying)
+                                        │  闭环门禁：7 维 + 根因 + 纠正 + 验证通过
+                                        ▼
+                                    已解决(done) → 重新打开(todo)
+```
+
+- 状态流转由 `PdoIssueRepository::transition()` 服务端校验；`done` 前检查 `Issue5W2H::closureGate()`。
+- 资料不完整：普通提交被拒绝并提示缺失项；管理员可勾选「强制关闭」，写入 `closure_forced` 审计事件。
+- `verifying` 为新增状态（`status_code` 为 VARCHAR，无需 ALTER）。
+- 关闭 = 不删除：`state=closed`，时间线/评论/5W2H 全部保留；重开时验证结果重置为 `pending`。
+
+## 3. 数据（database/089_issue_5w2h.sql，additive）
+
+```sql
+CREATE TABLE IF NOT EXISTS sc_issue_5w2h (
+  issue_id BIGINT UNSIGNED PRIMARY KEY,           -- 1:1，与 sc_issue.id 对应
+  -- What / Why / Who / When / Where / How / How much 字段（见上表）
+  what_issue TEXT, why_reason TEXT, who_reporter VARCHAR(200), who_impact VARCHAR(500), who_owner VARCHAR(200),
+  when_occurred DATETIME(3), when_detected DATETIME(3), when_expect DATETIME(3),
+  where_scene VARCHAR(200), where_object_type VARCHAR(32), where_object_id VARCHAR(80),
+  how_repro TEXT, how_action TEXT, how_verify TEXT,
+  how_much_scope VARCHAR(500), how_much_qty DECIMAL(14,2), how_much_amount DECIMAL(14,2), how_much_hours DECIMAL(10,2),
+  -- 闭环四要素
+  root_cause TEXT, corrective_action TEXT, preventive_action TEXT,
+  verify_result ENUM('pending','passed','failed') DEFAULT 'pending', verify_note VARCHAR(2000), closure_note VARCHAR(2000),
+  closed_by BIGINT UNSIGNED, closed_at DATETIME(3),
+  gate_stage VARCHAR(16) DEFAULT 'intake', completeness TINYINT UNSIGNED DEFAULT 0, closure_quality TINYINT UNSIGNED DEFAULT 0,
+  analysis_json JSON, created_by BIGINT UNSIGNED, updated_by BIGINT UNSIGNED,
+  created_at DATETIME(3), updated_at DATETIME(3),
+  KEY idx_5w2h_stage (gate_stage, completeness), KEY idx_5w2h_closure (verify_result, closed_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+不修改 `sc_issue` 主表；未应用 089 时仓库自动降级（`hasW5H2()` 探测），页面不报 500，保存/闭环返回明确提示。当前本地开发库已应用 089。
+
+## 4. 页面与路由
+
+| 能力 | 路由 | 说明 |
+|---|---|---|
+| 提报问题 | `/issues/new` | 基本信息 + 5W2H 七维表单；标题预填时展示相似问题，防重复 |
+| 问题看板 | `/issues/board` | 状态列（含待验证）、WIP 计数、类型/角色/优先级/处理人/SLA/完整度筛选 |
+| 问题报告 | `/issues/report` | 总量/SLA/5W2H 均分/闭环质量/未填数/重开；按类型、角色、渠道、优先级、状态拆解；创建趋势 |
+| 导出问题 | `/issues/export` | CSV（UTF-8 BOM），39 列：主干 + 5W2H + 闭环四要素 |
+| 追踪与闭环 | `/issues/{id}/track` | 5W2H 编辑、门禁状态、风险/SLA、验证登记、闭环四要素、时间线、重开 |
+| 问题详情 | `/issues/{id}` | 新增 5W2H 摘要、追踪入口、强制关闭开关 |
+
+菜单：
+- 顶部主菜单（CuiHeader）：在「技术资源」之后新增「问题中心」，问题相关页面自动高亮；
+- 侧栏（后台与数据）：问题中心 / 提报问题 / 问题看板 / 问题报告；
+- UI 增强：5 个问题页面共享 tabs（问题中心 / 提报 / 看板 / 报告 / 导出）、列表快捷筛选与 5W2H 进度条、详情页 5W2H 画像卡、闭环后 5W2H 只读留档。
+
+## 5. 代码
+
+- 领域内核：[Issue5W2H.php](<app/Domain/Issue5W2H.php>)：normalize / completeness / closureQuality / closureGate / stage / tracking / report / exportHeader / exportRow
+- 仓库：[PdoIssueRepository.php](<app/Repository/PdoIssueRepository.php>)：w5h2 / save5W2H / setVerify / close5W2H / tracking / boardForUser / reportForUser / exportRows / similar / hasW5H2
+- 路由：[Router.php](<app/Router.php>)：4 个 GET 页面 + CSV + POST 动作（save_5w2h / verify / close_5w2h / reopen / force）
+- 视图：[issue-new.php](<views/pages/issue-new.php>)、[issue-board.php](<views/pages/issue-board.php>)、[issue-report.php](<views/pages/issue-report.php>)、[issue-track.php](<views/pages/issue-track.php>)
+- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：20 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 77 PASS；verify.php 1118 PASS。
+- 共享 UI：[issue-tabs.php](<views/components/issue-tabs.php>)（问题中心导航）；`public/assets/css/app-extra.css` 新增 tabs / 快捷筛选 / 进度条 / 只读态样式。
+- 线上只读冒烟：`hasW5H2=yes`、列表/看板/报告/导出/相似问题均返回正常（未写入任何问题数据）。
+
+## 6. 迁移状态与核对
+
+本地开发库 `mats_platform_next2` 已于 2026-11-27 应用 `089_issue_5w2h.sql`：`sc_issue_5w2h` 已存在（35 列，0 行），应用前备份为 `mats_backup_20261127_144036.sql`。
+
+`sc_migration_ledger` 尚未补登 089；生产环境执行前仍需按备份 + 人工确认流程操作（`CREATE TABLE IF NOT EXISTS`，不会删改数据）：
+
+```powershell
+# 0) 先备份（平台备份流程），确认目标库/表与影响范围：仅新增/确认 sc_issue_5w2h
+# 1) 干跑
+php material/platform/bin/db-migrations-apply.php --dry-run
+# 2) 人工确认后执行
+php material/platform/bin/db-migrations-apply.php
+# 3) 校验
+SHOW TABLES LIKE 'sc_issue_5w2h';
+SELECT file, hash, applied_at FROM sc_migration_ledger WHERE file LIKE '089%';
+```
+
+禁止：未经确认直接在生产库执行 DDL；任何 DROP/DELETE/UPDATE 既有问题数据。
+
+## 7. 边界与后续
+
+- 不删除任何旧工单/评论/消息/问题；重复单只做关闭 + 关联。
+- SLA 仍沿用 086 的优先级/严重度取小值规则；暂停（等待客户/物流/质检）与升级阶梯为 P1。
+- 保存视图、批量操作、对象 ACL、CSAT、预聚合指标为 P1/P2。
+- 5W2H 完整度已进入列表、看板、报告、CSV 与详情页；后续可接入日报/周报与供应商评分。

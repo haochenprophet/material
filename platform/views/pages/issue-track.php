@@ -1,0 +1,147 @@
+<?php
+declare(strict_types=1);
+/** 问题追踪与闭环：5W2H 画像、SLA 风险、验证结果与闭环门禁。 */
+$uid = Auth::check() ? (int) (Auth::id() ?? 0) : 0;
+$role = Auth::role();
+$repo = Database::configured() ? new PdoIssueRepository(Database::pdo()) : null;
+$issue = $repo !== null ? $repo->find((int) ($id ?? 0)) : null;
+if ($issue === null || $repo === null || !$repo->canView($issue, $uid, $role)) {
+    CuiPage::notFound('问题不存在或无权访问');
+    return;
+}
+$w = $repo->w5h2((int) $issue['id']);
+$stage = Issue5W2H::stage($issue, $w);
+$tracking = Issue5W2H::tracking($issue, $w);
+$comp = Issue5W2H::completeness($w);
+$closure = Issue5W2H::closureQuality($w);
+$gate = Issue5W2H::closureGate($w);
+$isAdmin = $role === 'admin';
+$users = $repo->users();
+$userNames = [];
+foreach ($users as $u) { $userNames[(int) $u['id']] = (string) ($u['display_name'] !== '' ? $u['display_name'] : $u['email']); }
+$notice = Cui::flash('issue_notice');
+$error = Cui::flash('issue_error');
+$fieldMeta = [
+    'what_issue' => ['What · 问题是什么', 'textarea', '现象、错误码、与期望的差距'],
+    'why_reason' => ['Why · 为什么发生 / 为什么重要', 'textarea', '直接原因、业务影响、不处理后果'],
+    'who_reporter' => ['Who · 谁提报', 'text', '提报人/角色'],
+    'who_impact' => ['Who · 谁受影响', 'textarea', '客户、订单、批次、项目'],
+    'who_owner' => ['Who · 谁负责', 'text', '处理负责人'],
+    'when_occurred' => ['When · 何时发生', 'datetime', ''],
+    'when_detected' => ['When · 何时发现', 'datetime', ''],
+    'when_expect' => ['When · 期望何时解决', 'datetime', ''],
+    'where_scene' => ['Where · 发生环节', 'text', '下单、支付、发货、质检、装配…'],
+    'where_object_type' => ['Where · 对象类型', 'text', 'order / batch / sku / project / contract'],
+    'where_object_id' => ['Where · 对象编号', 'text', '订单号、批次号、物料号…'],
+    'how_repro' => ['How · 如何复现', 'textarea', '步骤、前置条件、频率'],
+    'how_action' => ['How · 如何处理', 'textarea', '处理方案、责任人、时间点'],
+    'how_verify' => ['How · 如何验证', 'textarea', '验证口径、样本、通过标准'],
+    'how_much_scope' => ['How much · 影响范围', 'text', '客户数、订单数、产线…'],
+    'how_much_qty' => ['How much · 影响数量', 'number', ''],
+    'how_much_amount' => ['How much · 影响金额（元）', 'number', ''],
+    'how_much_hours' => ['How much · 已投入 / 预计工时', 'number', ''],
+];
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no'], 'href' => '/issues/' . (int) $issue['id']], ['label' => '追踪与闭环']]);
+require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
+echo CuiPageHeader::render([
+    'title' => (string) $issue['title'],
+    'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · ' . $stage['label'],
+    'actions' => [
+        CuiButton::render(['label' => '问题详情', 'href' => '/issues/' . (int) $issue['id']]),
+        CuiButton::render(['label' => '问题看板', 'href' => '/issues/board']),
+        CuiButton::render(['label' => '问题报告', 'href' => '/issues/report']),
+    ],
+]);
+if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
+if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($error) . '</div>'; }
+?>
+<section class="service-panel">
+  <div class="issue-track-top">
+    <div>
+      <div class="section-head"><h2>5W2H 追踪</h2><span>当前阶段：<?= CuiHtml::e($stage['label']) ?><?= $stage['gate_ok'] ? ' · 门禁通过' : ' · 门禁未通过' ?></span></div>
+      <div class="issue-track-metrics">
+        <div><b><?= (int) $comp['score'] ?>%</b><span>5W2H 完整度</span></div>
+        <div><b><?= (int) $closure['score'] ?>%</b><span>闭环质量</span></div>
+        <div><b><?= (int) $tracking['risk'] ?></b><span>风险分（<?= CuiHtml::e($tracking['risk_label']) ?>）</span></div>
+        <div><b class="<?= $tracking['sla_state'] === 'breached' ? 'is-breached' : '' ?>"><?= $tracking['sla_remaining_hours'] === null ? '—' : CuiHtml::e((string) $tracking['sla_remaining_hours']) . 'h' ?></b><span>SLA 剩余</span></div>
+      </div>
+      <div class="issue-next"><b>下一步：</b><?= CuiHtml::e($stage['next_action']) ?></div>
+      <?php if ($stage['missing'] !== []): ?><div class="issue-gate-missing">待补齐：<?= CuiHtml::e(implode('、', $stage['missing'])) ?></div><?php endif; ?>
+    </div>
+    <div class="issue-track-side">
+      <dl class="issue-facts">
+        <dt>状态</dt><dd><?= CuiHtml::e((string) $issue['status_label']) ?></dd>
+        <dt>SLA</dt><dd><?= CuiHtml::e((string) ($issue['sla_due_at'] ?? '—')) ?></dd>
+        <dt>处理人</dt><dd><?= $issue['assignee_user_id'] ? CuiHtml::e($userNames[(int) $issue['assignee_user_id']] ?? ('用户 #' . (int) $issue['assignee_user_id'])) : '未分派' ?></dd>
+        <dt>验证结果</dt><dd><?= CuiHtml::e(Issue5W2H::VERIFY_RESULTS[(string) $w['verify_result']] ?? (string) $w['verify_result']) ?></dd>
+      </dl>
+      <?php if ($isAdmin && (string) $issue['state'] === 'open'): ?>
+        <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">
+          <?= Cui::csrfField() ?><input type="hidden" name="action" value="status"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+          <select class="input" name="status_code"><?php foreach (PdoIssueRepository::STATUSES as $code => $meta): ?><option value="<?= CuiHtml::e($code) ?>"<?= $code === (string) $issue['status_code'] ? ' selected' : '' ?>><?= CuiHtml::e((string) $meta[0]) ?></option><?php endforeach; ?></select>
+          <button class="btn btn-primary" type="submit">更新状态</button>
+        </form>
+      <?php endif; ?>
+    </div>
+  </div>
+</section>
+
+<section class="service-panel">
+  <div class="section-head"><h2>5W2H 问题画像</h2><span>七维完整度 <?= (int) $comp['score'] ?>% · 数据越完整，分诊和闭环越可靠</span></div>
+  <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-5w2h-form<?= (string) $issue['state'] === 'closed' ? ' is-readonly' : '' ?>">
+    <?= Cui::csrfField() ?><input type="hidden" name="action" value="save_5w2h"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+    <div class="issue-5w2h-grid">
+      <?php foreach (Issue5W2H::DIMENSIONS as $dimKey => $dim): ?>
+        <fieldset class="issue-dim">
+          <legend><?= CuiHtml::e((string) $dim['label']) ?><em><?= CuiHtml::e((string) $dim['hint']) ?></em></legend>
+          <?php foreach ($dim['fields'] as $field): if (!isset($fieldMeta[$field])) { continue; } [$label, $kind, $hint] = $fieldMeta[$field]; $value = (string) ($w[$field] ?? ''); ?>
+            <label class="field"><span><?= CuiHtml::e($label) ?></span>
+              <?php if ($kind === 'textarea'): ?><textarea class="input" name="<?= CuiHtml::e($field) ?>" rows="2" maxlength="4000" placeholder="<?= CuiHtml::e($hint) ?>"><?= CuiHtml::e($value) ?></textarea>
+              <?php elseif ($kind === 'datetime'): $dt = $value !== '' ? date('Y-m-d\TH:i', strtotime($value) ?: time()) : ''; ?><input class="input" type="datetime-local" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($dt) ?>">
+              <?php elseif ($kind === 'number'): ?><input class="input" type="number" step="0.01" min="0" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($value) ?>">
+              <?php else: ?><input class="input" name="<?= CuiHtml::e($field) ?>" maxlength="500" value="<?= CuiHtml::e($value) ?>" placeholder="<?= CuiHtml::e($hint) ?>"><?php endif; ?>
+            </label>
+          <?php endforeach; ?>
+        </fieldset>
+      <?php endforeach; ?>
+    </div>
+    <div class="section-head section-head-sub"><h2>闭环四要素</h2><span>根因 / 纠正 / 预防 / 验证；闭环门禁使用这些字段</span></div>
+    <div class="issue-5w2h-grid">
+      <label class="field"><span>根因分析</span><textarea class="input" name="root_cause" rows="3" maxlength="4000"><?= CuiHtml::e((string) ($w['root_cause'] ?? '')) ?></textarea></label>
+      <label class="field"><span>纠正措施</span><textarea class="input" name="corrective_action" rows="3" maxlength="4000"><?= CuiHtml::e((string) ($w['corrective_action'] ?? '')) ?></textarea></label>
+      <label class="field"><span>预防措施</span><textarea class="input" name="preventive_action" rows="3" maxlength="4000"><?= CuiHtml::e((string) ($w['preventive_action'] ?? '')) ?></textarea></label>
+      <label class="field"><span>验证结果</span><select class="input" name="verify_result"><?php foreach (Issue5W2H::VERIFY_RESULTS as $code => $label): ?><option value="<?= CuiHtml::e($code) ?>"<?= $code === (string) $w['verify_result'] ? ' selected' : '' ?>><?= CuiHtml::e($label) ?></option><?php endforeach; ?></select></label>
+      <label class="field"><span>验证说明</span><textarea class="input" name="verify_note" rows="2" maxlength="2000"><?= CuiHtml::e((string) ($w['verify_note'] ?? '')) ?></textarea></label>
+      <label class="field"><span>闭环备注</span><textarea class="input" name="closure_note" rows="2" maxlength="2000"><?= CuiHtml::e((string) ($w['closure_note'] ?? '')) ?></textarea></label>
+    </div>
+    <div class="filter-actions">
+      <?php if ((string) $issue['state'] === 'open'): ?>
+        <button class="btn btn-primary" type="submit">保存 5W2H</button>
+      <?php else: ?>
+        <span class="hint">问题已闭环，5W2H 画像只读留档；如需修改请先重新打开。</span>
+      <?php endif; ?>
+      <a class="btn" href="<?= Cui::url('/issues/' . (int) $issue['id']) ?>">返回详情</a>
+    </div>
+  </form>
+</section>
+
+<?php if ($isAdmin): ?>
+<section class="service-panel">
+  <div class="section-head"><h2>验证与闭环</h2><span>验证通过后才能正常关闭；管理员可强制关闭并留痕</span></div>
+  <div class="issue-track-bottom">
+    <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">
+      <?= Cui::csrfField() ?><input type="hidden" name="action" value="verify"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+      <label class="field"><span>登记验证结果</span><select class="input" name="verify_result"><option value="passed">验证通过</option><option value="failed">验证未通过</option></select></label>
+      <label class="field"><span>验证说明</span><textarea class="input" name="verify_note" rows="2" maxlength="2000"></textarea></label>
+      <button class="btn btn-primary" type="submit">登记验证</button>
+    </form>
+    <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">
+      <?= Cui::csrfField() ?><input type="hidden" name="action" value="close_5w2h"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+      <label class="field"><span>闭环备注</span><textarea class="input" name="closure_note" rows="3" maxlength="2000" placeholder="关闭依据、后续跟进"></textarea></label>
+      <label class="check-line"><input type="checkbox" name="force" value="1"> 门禁未通过时强制关闭（留痕）</label>
+      <button class="btn btn-primary" type="submit">闭环问题</button>
+      <p class="hint">当前闭环质量 <?= (int) $closure['score'] ?>%；<?= $gate['ok'] ? '门禁已通过' : '门禁未通过：' . CuiHtml::e(implode('、', $gate['missing'])) ?></p>
+    </form>
+  </div>
+</section>
+<?php endif; ?>
