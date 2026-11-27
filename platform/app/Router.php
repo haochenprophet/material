@@ -89,6 +89,10 @@ final class CuiRouter
             '/support' => ['view' => 'support', 'layout' => ['title' => '客户服务', 'active' => 'account']],
             '/comments' => ['view' => 'comments', 'layout' => ['title' => '评论社区', 'active' => 'catalog']],
             '/issues' => ['view' => 'issues', 'permission' => 'issue.view', 'layout' => ['title' => '问题中心', 'active' => 'issues']],
+            '/issues/new' => ['view' => 'issue-new', 'permission' => 'issue.view', 'layout' => ['title' => '提报问题', 'active' => 'issues']],
+            '/issues/board' => ['view' => 'issue-board', 'permission' => 'issue.view', 'layout' => ['title' => '问题看板', 'active' => 'issues']],
+            '/issues/report' => ['view' => 'issue-report', 'permission' => 'issue.view', 'layout' => ['title' => '问题报告', 'active' => 'issues']],
+            '/issues/{id}/track' => ['view' => 'issue-track', 'permission' => 'issue.view', 'layout' => ['title' => '追踪与闭环', 'active' => 'issues']],
             '/issues/{id}' => ['view' => 'issue-detail', 'permission' => 'issue.view', 'layout' => ['title' => '问题详情', 'active' => 'issues']],
             '/admin/issues' => ['view' => 'issues', 'permission' => 'issue.view', 'layout' => ['title' => '问题中心', 'active' => 'issues', 'variant' => 'admin']],
             '/files' => ['view' => 'files', 'layout' => ['title' => '文件管理', 'active' => 'account']],
@@ -1092,8 +1096,14 @@ final class CuiRouter
                         'labels' => (string) ($_POST['labels'] ?? ''),
                         'idempotency_key' => ((string) ($_POST['client_token'] ?? '')) ?: null,
                     ], $uid);
-                    Cui::flash('issue_notice', '问题已提交：' . $repo->find($id)['issue_no']);
-                    header('Location: ' . Cui::url('/issues/' . $id));
+                    $w5h2Input = self::issue5w2hPost();
+                    $saved5w2h = false;
+                    if ($repo->hasW5H2() && $w5h2Input !== []) {
+                        $repo->save5W2H($id, $w5h2Input, $uid);
+                        $saved5w2h = true;
+                    }
+                    Cui::flash('issue_notice', '问题已提交：' . $repo->find($id)['issue_no'] . ($saved5w2h ? '（5W2H 已保存）' : ''));
+                    header('Location: ' . Cui::url('/issues/' . $id . ($saved5w2h ? '/track' : '')));
                     return;
                 }
                 $issueId = (int) ($_POST['issue_id'] ?? 0);
@@ -1109,13 +1119,31 @@ final class CuiRouter
                 } elseif ($action === 'todo_done') {
                     $repo->completeTodo((int) ($_POST['todo_id'] ?? 0), $uid);
                     Cui::flash('issue_notice', '待办已完成');
+                } elseif ($action === 'save_5w2h') {
+                    if ($role !== 'admin' && (int) $issue['reporter_user_id'] !== $uid && (int) $issue['assignee_user_id'] !== $uid && !Auth::can('issue.create')) {
+                        throw new RuntimeException('没有编辑该问题 5W2H 的权限');
+                    }
+                    $repo->save5W2H($issueId, self::issue5w2hPost(), $uid);
+                    Cui::flash('issue_notice', '5W2H 已保存，完整度 ' . (int) $repo->w5h2($issueId)['completeness'] . '%');
+                } elseif ($action === 'verify') {
+                    if ($role !== 'admin') { throw new RuntimeException('只有平台管理员可以登记验证结果'); }
+                    $repo->setVerify($issueId, (string) ($_POST['verify_result'] ?? 'pending'), (string) ($_POST['verify_note'] ?? ''), $uid);
+                    Cui::flash('issue_notice', '验证结果已登记');
+                } elseif ($action === 'close_5w2h') {
+                    if ($role !== 'admin') { throw new RuntimeException('只有平台管理员可以闭环问题'); }
+                    $repo->close5W2H($issueId, self::issue5w2hPost(), $uid, !empty($_POST['force']), (string) ($_POST['closure_note'] ?? ''));
+                    Cui::flash('issue_notice', '问题已闭环并留痕');
+                } elseif ($action === 'reopen') {
+                    if ($role !== 'admin') { throw new RuntimeException('只有平台管理员可以重新打开问题'); }
+                    $repo->transition($issueId, 'todo', $uid, (string) ($_POST['note'] ?? '重新打开'));
+                    Cui::flash('issue_notice', '问题已重新打开，5W2H 验证结果需要重新登记');
                 } else {
                     if ($role !== 'admin') { throw new RuntimeException('没有管理该问题的权限'); }
                     if ($action === 'assign') {
                         $repo->assign($issueId, (int) ($_POST['assignee_user_id'] ?? 0), $uid);
                         Cui::flash('issue_notice', '已分派');
                     } elseif ($action === 'status') {
-                        $repo->transition($issueId, (string) ($_POST['status_code'] ?? ''), $uid, (string) ($_POST['note'] ?? ''));
+                        $repo->transition($issueId, (string) ($_POST['status_code'] ?? ''), $uid, (string) ($_POST['note'] ?? ''), !empty($_POST['force']));
                         Cui::flash('issue_notice', '状态已更新');
                     } elseif ($action === 'priority') {
                         $repo->setPriority($issueId, (string) ($_POST['priority'] ?? 'normal'), (string) ($_POST['severity'] ?? 'S3'), $uid);
@@ -1131,7 +1159,9 @@ final class CuiRouter
             } catch (Throwable $e) {
                 Cui::flash('issue_error', $e->getMessage());
             }
-            $back = (int) ($_POST['issue_id'] ?? 0) > 0 ? '/issues/' . (int) $_POST['issue_id'] : '/issues';
+            $trackActions = ['save_5w2h', 'verify', 'close_5w2h', 'reopen'];
+            $issueId = (int) ($_POST['issue_id'] ?? 0);
+            $back = $issueId > 0 && in_array($action, $trackActions, true) ? '/issues/' . $issueId . '/track' : ($issueId > 0 ? '/issues/' . $issueId : '/issues');
             header('Location: ' . Cui::url($back));
             return;
         }

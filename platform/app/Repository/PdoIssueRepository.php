@@ -33,6 +33,7 @@ final class PdoIssueRepository
         'todo' => ['待处理', 'todo', false],
         'in_progress' => ['处理中', 'in_progress', false],
         'waiting' => ['等待中', 'in_progress', false],
+        'verifying' => ['待验证', 'in_progress', false],
         'done' => ['已解决', 'done', true],
         'canceled' => ['已取消', 'canceled', true],
         'duplicate' => ['重复问题', 'canceled', true],
@@ -41,9 +42,10 @@ final class PdoIssueRepository
     /** @var array<string,list<string>> */
     public const TRANSITIONS = [
         'triage' => ['todo', 'in_progress', 'canceled', 'duplicate'],
-        'todo' => ['in_progress', 'waiting', 'done', 'canceled'],
-        'in_progress' => ['waiting', 'done', 'todo', 'canceled'],
-        'waiting' => ['in_progress', 'done', 'canceled'],
+        'todo' => ['in_progress', 'waiting', 'verifying', 'done', 'canceled'],
+        'in_progress' => ['waiting', 'verifying', 'done', 'todo', 'canceled'],
+        'waiting' => ['in_progress', 'verifying', 'done', 'canceled'],
+        'verifying' => ['done', 'in_progress', 'canceled'],
         'done' => ['todo'],
         'canceled' => ['todo'],
         'duplicate' => ['todo'],
@@ -147,7 +149,7 @@ final class PdoIssueRepository
     }
 
     /** @param array<string,string> $filters */
-    public function listForUser(int $userId, string $role, array $filters = []): array
+    public function listForUser(int $userId, string $role, array $filters = [], int $limit = 300): array
     {
         $where = [];
         $args = [];
@@ -165,7 +167,10 @@ final class PdoIssueRepository
         if (isset(self::SCOPES[$scope])) { $where[] = 'scope_type=?'; $args[] = $scope; }
         $type = trim((string) ($filters['type'] ?? ''));
         if (isset(self::TYPES[$type])) { $where[] = 'issue_type=?'; $args[] = $type; }
-        if (($filters['overdue'] ?? '') === '1') {
+        $assignee = trim((string) ($filters['assignee'] ?? ''));
+        if ($assignee === '0') { $where[] = 'assignee_user_id IS NULL'; }
+        elseif ($assignee !== '' && ctype_digit($assignee)) { $where[] = 'assignee_user_id=?'; $args[] = (int) $assignee; }
+        if (($filters['overdue'] ?? '') === '1' || ($filters['sla'] ?? '') === 'breached') {
             $where[] = "state='open' AND sla_due_at IS NOT NULL AND sla_due_at<CURRENT_TIMESTAMP";
         }
         $q = trim((string) ($filters['q'] ?? ''));
@@ -174,12 +179,33 @@ final class PdoIssueRepository
             $like = '%' . $q . '%';
             $args[] = $like; $args[] = $like; $args[] = $like;
         }
-        $sql = 'SELECT * FROM sc_issue' . ($where === [] ? '' : ' WHERE ' . implode(' AND ', $where))
-            . " ORDER BY CASE state WHEN 'open' THEN 0 ELSE 1 END, CASE priority WHEN 'urgent' THEN 4 WHEN 'high' THEN 3 WHEN 'normal' THEN 2 ELSE 1 END DESC, sla_due_at IS NULL, sla_due_at ASC, id DESC LIMIT 300";
+        $select = $this->hasW5H2()
+            ? 'SELECT sc_issue.*, (SELECT completeness FROM sc_issue_5w2h w WHERE w.issue_id=sc_issue.id) AS w5h2_completeness FROM sc_issue'
+            : 'SELECT sc_issue.*, NULL AS w5h2_completeness FROM sc_issue';
+        $limit = max(1, min(5000, $limit));
+        $sql = $select . ($where === [] ? '' : ' WHERE ' . implode(' AND ', $where))
+            . " ORDER BY CASE state WHEN 'open' THEN 0 ELSE 1 END, CASE priority WHEN 'urgent' THEN 4 WHEN 'high' THEN 3 WHEN 'normal' THEN 2 ELSE 1 END DESC, sla_due_at IS NULL, sla_due_at ASC, id DESC LIMIT " . $limit;
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($args);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
-        return array_map(fn (array $r): array => $this->decorate($r), $rows);
+        $rows = array_map(fn (array $r): array => $this->decorate($r), $rows);
+        $slaState = trim((string) ($filters['sla'] ?? ''));
+        if ($slaState === 'at_risk') {
+            $rows = array_values(array_filter($rows, static fn (array $r): bool => (string) $r['sla_state'] === 'at_risk'));
+        }
+        $completeness = trim((string) ($filters['completeness'] ?? ''));
+        if ($completeness !== '') {
+            $rows = array_values(array_filter($rows, static function (array $r) use ($completeness): bool {
+                $score = (int) ($r['w5h2_completeness'] ?? 0);
+                return match ($completeness) {
+                    'missing' => $score === 0,
+                    'incomplete' => $score > 0 && $score < 100,
+                    'complete' => $score >= 100,
+                    default => true,
+                };
+            }));
+        }
+        return $rows;
     }
 
     public function summary(int $userId = 0, string $role = 'admin'): array
@@ -258,7 +284,7 @@ final class PdoIssueRepository
         } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
     }
 
-    public function transition(int $issueId, string $status, ?int $actorId = null, string $note = ''): void
+    public function transition(int $issueId, string $status, ?int $actorId = null, string $note = '', bool $force = false): void
     {
         if (!isset(self::STATUSES[$status])) { throw new InvalidArgumentException('状态非法'); }
         $issue = $this->find($issueId);
@@ -266,6 +292,16 @@ final class PdoIssueRepository
         $from = (string) $issue['status_code'];
         if ($from !== $status && !in_array($status, self::TRANSITIONS[$from] ?? [], true)) {
             throw new RuntimeException('状态流转不允许');
+        }
+        // 5W2H 闭环门禁：进入 done 前必须补齐七维画像、根因、纠正措施与验证结果。
+        if ($status === 'done' && $this->hasW5H2()) {
+            $gate = Issue5W2H::closureGate($this->w5h2($issueId));
+            if (!$gate['ok']) {
+                if (!$force) {
+                    throw new RuntimeException('闭环资料不完整：' . implode('、', $gate['missing']));
+                }
+                $this->event($issueId, $actorId, 'closure_forced', ['missing' => $gate['missing']], ['status_code' => $status], '强制关闭：闭环资料不完整');
+            }
         }
         $closes = (bool) self::STATUSES[$status][2];
         $this->pdo->beginTransaction();
@@ -279,6 +315,13 @@ final class PdoIssueRepository
             $stmt->bindValue(6, $issueId, PDO::PARAM_INT);
             $stmt->execute();
             $this->event($issueId, $actorId, 'status_changed', ['status_code' => $from], ['status_code' => $status], $note !== '' ? mb_substr($note, 0, 500) : '状态变更');
+            if ($this->hasW5H2()) {
+                if ($status === 'done') {
+                    $this->pdo->prepare("UPDATE sc_issue_5w2h SET closed_by=?, closed_at=COALESCE(closed_at,CURRENT_TIMESTAMP), updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE issue_id=?")->execute([$actorId, $actorId, $issueId]);
+                } elseif ((string) $issue['state'] === 'closed' && in_array($status, ['todo', 'in_progress'], true)) {
+                    $this->pdo->prepare("UPDATE sc_issue_5w2h SET closed_at=NULL, closed_by=NULL, verify_result='pending', updated_at=CURRENT_TIMESTAMP WHERE issue_id=?")->execute([$issueId]);
+                }
+            }
             $this->pdo->commit();
         } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
     }
@@ -404,6 +447,237 @@ final class PdoIssueRepository
         ], $actorId);
     }
 
+    // ---------------------------------------------------------------------
+    // 5W2H：问题画像 / 追踪 / 闭环（089 迁移后的 sc_issue_5w2h）
+    // ---------------------------------------------------------------------
+
+    private static ?bool $w5h2Available = null;
+
+    /** 089 迁移是否已应用；未应用时保持 086 的旧行为，避免页面 500。 */
+    public function hasW5H2(): bool
+    {
+        if (self::$w5h2Available !== null) { return self::$w5h2Available; }
+        try {
+            $driver = (string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+            if ($driver === 'sqlite') {
+                $stmt = $this->pdo->query("SELECT name FROM sqlite_master WHERE type='table' AND name='sc_issue_5w2h'");
+            } else {
+                $stmt = $this->pdo->query("SHOW TABLES LIKE 'sc_issue_5w2h'");
+            }
+            self::$w5h2Available = $stmt !== false && $stmt->fetchColumn() !== false;
+        } catch (Throwable) {
+            self::$w5h2Available = false;
+        }
+        return self::$w5h2Available;
+    }
+
+    /** @return array<string,mixed> */
+    public function w5h2(int $issueId): array
+    {
+        $issue = $this->find($issueId);
+        $w = Issue5W2H::empty();
+        if ($this->hasW5H2()) {
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_5w2h WHERE issue_id=?');
+            $stmt->execute([$issueId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (is_array($row)) { $w = Issue5W2H::normalize($row); }
+        }
+        $w['completeness'] = Issue5W2H::completeness($w)['score'];
+        $w['closure_quality'] = Issue5W2H::closureQuality($w)['score'];
+        $w['gate_stage'] = $issue !== null ? Issue5W2H::stage($issue, $w)['code'] : 'intake';
+        return $w;
+    }
+
+    /**
+     * @param array<int,int> $issueIds
+     * @return array<int,array<string,mixed>>
+     */
+    public function w5h2Map(array $issueIds): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $issueIds), static fn (int $v): bool => $v > 0)));
+        if ($ids === [] || !$this->hasW5H2()) { return []; }
+        $out = [];
+        foreach (array_chunk($ids, 500) as $chunk) {
+            $in = implode(',', array_fill(0, count($chunk), '?'));
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_5w2h WHERE issue_id IN (' . $in . ')');
+            $stmt->execute($chunk);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $w = Issue5W2H::normalize($row);
+                $w['completeness'] = Issue5W2H::completeness($w)['score'];
+                $w['closure_quality'] = Issue5W2H::closureQuality($w)['score'];
+                $out[(int) $row['issue_id']] = $w;
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * 保存 5W2H（upsert，不删除任何数据）。
+     * @param array<string,mixed> $data
+     * @return array<string,mixed>
+     */
+    public function save5W2H(int $issueId, array $data, ?int $actorId = null): array
+    {
+        if (!$this->hasW5H2()) {
+            throw new RuntimeException('5W2H 表未初始化，请先按流程应用 089_issue_5w2h.sql');
+        }
+        $issue = $this->find($issueId);
+        if ($issue === null) { throw new RuntimeException('问题不存在'); }
+        $w = Issue5W2H::normalize($data);
+        $completeness = Issue5W2H::completeness($w);
+        $closure = Issue5W2H::closureQuality($w);
+        $stage = Issue5W2H::stage($issue, $w);
+        $cols = array_keys($w);
+        $values = [];
+        foreach ($cols as $col) {
+            $value = $w[$col];
+            if (in_array($col, ['when_occurred', 'when_detected', 'when_expect'], true)) {
+                $value = $value === '' ? null : $value;
+            }
+            $values[] = $value;
+        }
+        $extra = ['gate_stage' => $stage['code'], 'completeness' => $completeness['score'], 'closure_quality' => $closure['score']];
+        $this->pdo->beginTransaction();
+        try {
+            $exists = $this->pdo->prepare('SELECT 1 FROM sc_issue_5w2h WHERE issue_id=?');
+            $exists->execute([$issueId]);
+            if ($exists->fetchColumn() !== false) {
+                $sets = [];
+                $updateValues = [];
+                foreach (array_merge($cols, array_keys($extra)) as $col) {
+                    $sets[] = $col . '=?';
+                    $updateValues[] = $extra[$col] ?? $values[array_search($col, $cols, true)];
+                }
+                $updateValues[] = $actorId;
+                $updateValues[] = $issueId;
+                $this->pdo->prepare('UPDATE sc_issue_5w2h SET ' . implode(',', $sets) . ', updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE issue_id=?')->execute($updateValues);
+            } else {
+                $insertCols = array_merge($cols, array_keys($extra), ['created_by', 'updated_by']);
+                $insertValues = array_merge($values, array_values($extra), [$actorId, $actorId]);
+                $this->pdo->prepare('INSERT INTO sc_issue_5w2h (issue_id,' . implode(',', $insertCols) . ') VALUES (?' . str_repeat(',?', count($insertCols)) . ')')->execute(array_merge([$issueId], $insertValues));
+            }
+            $this->event($issueId, $actorId, '5w2h_updated', [], ['completeness' => $completeness['score'], 'gate_stage' => $stage['code']], '更新 5W2H 画像');
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+        return $this->w5h2($issueId);
+    }
+
+    /**
+     * 验证结果登记（验证通过/未通过）。
+     */
+    public function setVerify(int $issueId, string $result, string $note = '', ?int $actorId = null): void
+    {
+        if (!$this->hasW5H2()) { throw new RuntimeException('5W2H 表未初始化'); }
+        if (!isset(Issue5W2H::VERIFY_RESULTS[$result]) || $result === 'pending') { throw new InvalidArgumentException('验证结果非法'); }
+        if ($this->find($issueId) === null) { throw new RuntimeException('问题不存在'); }
+        $this->pdo->prepare('UPDATE sc_issue_5w2h SET verify_result=?, verify_note=?, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE issue_id=?')->execute([$result, mb_substr(trim($note), 0, 2000), $actorId, $issueId]);
+        $this->event($issueId, $actorId, 'verified', [], ['verify_result' => $result], $result === 'passed' ? '验证通过' : '验证未通过');
+    }
+
+    /**
+     * 保存 5W2H 并闭环（强制关闭时记录审计事件）。
+     * @param array<string,mixed> $data
+     */
+    public function close5W2H(int $issueId, array $data, ?int $actorId = null, bool $force = false, string $note = ''): void
+    {
+        $data['verify_result'] = 'passed';
+        $this->save5W2H($issueId, $data, $actorId);
+        $this->transition($issueId, 'done', $actorId, $note !== '' ? $note : '5W2H 闭环', $force);
+    }
+
+    /**
+     * 追踪投影：问题 + 5W2H + 时间线 + 下一步动作 + 风险。
+     * @return array<string,mixed>
+     */
+    public function tracking(int $issueId): array
+    {
+        $issue = $this->find($issueId);
+        if ($issue === null) { throw new RuntimeException('问题不存在'); }
+        $w = $this->w5h2($issueId);
+        return [
+            'issue' => $issue,
+            'w5h2' => $w,
+            'stage' => Issue5W2H::stage($issue, $w),
+            'tracking' => Issue5W2H::tracking($issue, $w),
+            'notes' => $this->notes($issueId, true),
+            'events' => $this->events($issueId),
+            'links' => $this->links($issueId),
+        ];
+    }
+
+    /**
+     * 看板：按状态列分组（不包含 done/canceled，避免看板无限长）。
+     * @param array<string,string> $filters
+     * @return array{columns:array<string,string>,groups:array<string,array<int,array<string,mixed>>>}
+     */
+    public function boardForUser(int $userId, string $role, array $filters = []): array
+    {
+        $rows = $this->listForUser($userId, $role, $filters, 800);
+        $columns = [];
+        $groups = [];
+        foreach (self::STATUSES as $code => $meta) {
+            if (in_array($code, ['done', 'canceled', 'duplicate'], true)) { continue; }
+            $columns[$code] = (string) $meta[0];
+            $groups[$code] = [];
+        }
+        foreach ($rows as $row) {
+            $code = (string) $row['status_code'];
+            if (!isset($groups[$code])) { continue; }
+            $groups[$code][] = $row;
+        }
+        return ['columns' => $columns, 'groups' => $groups];
+    }
+
+    /**
+     * 报告：按时间窗口聚合（PHP 侧聚合，兼容 SQLite/MySQL）。
+     * @param array<string,string> $filters
+     * @return array<string,mixed>
+     */
+    public function reportForUser(int $userId, string $role, int $days = 30, array $filters = []): array
+    {
+        $days = max(1, min(365, $days));
+        $rows = $this->listForUser($userId, $role, $filters, 5000);
+        $ids = array_map(static fn (array $r): int => (int) $r['id'], $rows);
+        $wMap = $this->w5h2Map($ids);
+        return Issue5W2H::report($rows, $wMap, $days);
+    }
+
+    /**
+     * 导出：返回问题 + 5W2H 行（由 Router 写 CSV）。
+     * @param array<string,string> $filters
+     * @return array<int,array<string,mixed>>
+     */
+    public function exportRows(int $userId, string $role, array $filters = []): array
+    {
+        $rows = $this->listForUser($userId, $role, $filters, 5000);
+        $ids = array_map(static fn (array $r): int => (int) $r['id'], $rows);
+        $wMap = $this->w5h2Map($ids);
+        $out = [];
+        foreach ($rows as $row) {
+            $out[] = ['issue' => $row, 'w5h2' => $wMap[(int) $row['id']] ?? Issue5W2H::empty()];
+        }
+        return $out;
+    }
+
+    /**
+     * 相似问题提示（建单时防重复；只提示，不自动合并/删除）。
+     * @return array<int,array<string,mixed>>
+     */
+    public function similar(string $title, string $description = '', int $excludeId = 0): array
+    {
+        $title = trim($title);
+        if ($title === '') { return []; }
+        $keyword = mb_substr($title, 0, 12);
+        $sql = "SELECT id,issue_no,title,state,status_code,priority,severity,created_at FROM sc_issue WHERE state='open' AND id<>? AND (title LIKE ? OR description LIKE ?) ORDER BY updated_at DESC LIMIT 5";
+        $like = '%' . $keyword . '%';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$excludeId, $like, '%' . mb_substr(trim($description), 0, 12) . '%']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
     private function watch(int $issueId, int $userId): void
     {
         if ($userId < 1) { return; }
@@ -446,6 +720,9 @@ final class PdoIssueRepository
 
     private function decorate(array $row): array
     {
+        if (array_key_exists('w5h2_completeness', $row)) {
+            $row['w5h2_completeness'] = $row['w5h2_completeness'] === null ? null : (int) $row['w5h2_completeness'];
+        }
         $row['labels'] = $row['labels_json'] ? (json_decode((string) $row['labels_json'], true) ?: []) : [];
         unset($row['labels_json']);
         $row['labels'] = is_array($row['labels']) ? $row['labels'] : [];

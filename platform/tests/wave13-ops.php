@@ -27,7 +27,7 @@ $code = 0;
 exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(PLATFORM_PATH . '/bin/material-import-run.php') . ' --staging=' . escapeshellarg($csv) . ' 2>&1', $out, $code);
 $text = implode("\n", $out);
 w13_check('导入 CLI 读取 staging 源', $code === 0 && str_contains($text, 'STAGING 源') && str_contains($text, '读取 2 行'));
-w13_check('无库安全跳过', str_contains($text, 'SKIP-DB'));
+w13_check('导入 CLI 默认 dry-run 安全', (str_contains($text, 'SKIP-DB') || (str_contains($text, 'DRY-RUN import') && str_contains($text, 'guard_ok=yes'))));
 
 $out2 = [];
 $code2 = 0;

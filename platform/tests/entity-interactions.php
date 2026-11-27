@@ -21,7 +21,7 @@ $pdo->exec("INSERT INTO user (id) VALUES (7),(8)");
 $pdo->exec("INSERT INTO organization (id) VALUES (3)");
 $pdo->exec("INSERT INTO store (id,status) VALUES (1,'active')");
 $pdo->exec("INSERT INTO material (id,deleted_at) VALUES (5,NULL)");
-$pdo->exec("INSERT INTO sc_enterprise (id,status) VALUES (6,'active')");
+$pdo->exec("INSERT INTO sc_enterprise (id,status) VALUES (3,'active'),(6,'active')");
 $pdo->exec("INSERT INTO sc_bom (id) VALUES (9)");
 $s=new EntityInteractionService($pdo);
 $st=$s->state('ui','ui-card-1',7);

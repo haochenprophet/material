@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-27T14:27:14+08:00",
+    "generated_at": "2026-11-27T14:34:39+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2131,6 +2131,11 @@
             "sha256": "fe07d3cb0f956f91c89ba82d8e71ae2891038bedb89c1a695a38d53ba64890fe",
             "mtime": "2026-11-27T12:02:44+08:00"
         },
+        "bin/db-migrations-apply.php": {
+            "size": 7667,
+            "sha256": "6501718aed130debcee701ff0a82ea5985a9f8631495135cff5406c161ab3cb1",
+            "mtime": "2026-11-27T14:24:37+08:00"
+        },
         "bin/db-opt-mark.php": {
             "size": 1155,
             "sha256": "c3663f5570f7e9805e23744c86fe76d00e499414f81eddb69187d727822dd965",
@@ -2145,6 +2150,11 @@
             "size": 9462,
             "sha256": "6acef4713096f326ae71f1e44fbd807cf618b431cfd315982d88c8db667a3195",
             "mtime": "2026-11-25T19:57:50+08:00"
+        },
+        "bin/db-php-consistency.php": {
+            "size": 10687,
+            "sha256": "acd43ec4c849a6c67a15d137736737ed5008fa14cbbb034b61818715506c93e3",
+            "mtime": "2026-11-27T14:26:42+08:00"
         },
         "bin/db-schema-apply.php": {
             "size": 37922,
@@ -2975,6 +2985,11 @@
             "size": 4848,
             "sha256": "7d4507abe3469174afd17443f82ec1b0a7cfb4fcce30a99cfbd946b5c1492774",
             "mtime": "2026-11-27T11:03:55+08:00"
+        },
+        "database/088_record_identity_read_models.sql": {
+            "size": 2358,
+            "sha256": "b68576e5064ad366e62bbf8760062c2058096396bce72222e9ed0e924820efef",
+            "mtime": "2026-11-27T14:24:37+08:00"
         },
         "database/README.md": {
             "size": 371,
@@ -4101,6 +4116,11 @@
             "sha256": "f549d126d48b88bc4d9eeb4af24611fa38ae0c7b01af8ae7a6c2008b2c3c1bb8",
             "mtime": "2026-11-25T20:10:08+08:00"
         },
+        "docs/DB-PHP-CONSISTENCY-REPORT.md": {
+            "size": 4408,
+            "sha256": "22e8f53fec889c9d8c2d0829ba6d005e913c3457350ae641780262b0711ea56a",
+            "mtime": "2026-11-27T14:27:04+08:00"
+        },
         "docs/DB-STATUS.md": {
             "size": 1163,
             "sha256": "b271dfe9d63f920611b92e9fc9f6b118c8e6e8ebf680b0d5b1dd34eb45947f19",
@@ -4824,7 +4844,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-27T12:11:02+08:00"
+            "mtime": "2026-11-27T14:30:26+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7018,13 +7038,18 @@
         },
         "tests/db-live.php": {
             "size": 2398,
-            "sha256": "aaf20c51d66db670c9a720eb6548d5265498c0dd57eca77d635b72d41e1b723b",
-            "mtime": "2026-11-27T11:18:49+08:00"
+            "sha256": "53366d4f7f29274b328e556f0e62122920dc665757412136e465e89f49b42592",
+            "mtime": "2026-11-27T14:32:58+08:00"
         },
         "tests/db-optimization.php": {
             "size": 3541,
-            "sha256": "a212e6fb9b6f215f7dd9b9a7dcd4140b1ae6329e4030fd89ffdffc4a816e6318",
-            "mtime": "2026-11-27T11:18:49+08:00"
+            "sha256": "eeeb62df8eb6c818f7119abec52f26aabb9ce09b90105ed3139768a92afaa496",
+            "mtime": "2026-11-27T14:32:58+08:00"
+        },
+        "tests/db-php-consistency.php": {
+            "size": 3718,
+            "sha256": "fb24ed2a3e81a6e62975d459feb32a5ba3acd7eca66f2bee22c175d28e277792",
+            "mtime": "2026-11-27T14:27:04+08:00"
         },
         "tests/db.php": {
             "size": 1504,
@@ -7077,9 +7102,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/entity-interactions.php": {
-            "size": 5902,
-            "sha256": "8b53054dc6c026b5ccfc7a6c313e8d7e0e3cfe7cb8189cd4712b14fadd6a4cd2",
-            "mtime": "2026-11-26T11:16:32+08:00"
+            "size": 5915,
+            "sha256": "6cba9e258384f7816a45bc8dcd304a18c5f4b14d3960bd377b9c8b33d6db3538",
+            "mtime": "2026-11-27T14:34:28+08:00"
         },
         "tests/failure-drill.php": {
             "size": 1292,
@@ -8277,9 +8302,9 @@
             "mtime": "2026-11-26T15:51:53+08:00"
         },
         "tests/wave13-ops.php": {
-            "size": 2138,
-            "sha256": "2257bbf2595264965d84f7a20714e8d3511f7164b1404a985607d5688b66965a",
-            "mtime": "2026-11-26T15:51:53+08:00"
+            "size": 2236,
+            "sha256": "2427670eaeb490d8a8507a3e766e283ca1eb2d518d55e3b77cb6c4e47c2262bd",
+            "mtime": "2026-11-27T14:32:58+08:00"
         },
         "tests/wave14-ops.php": {
             "size": 3171,
