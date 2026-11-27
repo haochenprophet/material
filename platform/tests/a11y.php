@@ -124,7 +124,7 @@ check('客户服务页 h1', substr_count($support, '<h1') === 1);
 check('客户服务身份', str_contains($support, '客户服务平台') && str_contains($support, '请先登录'));
 $comments = render('/comments?entity_type=material&entity_id=p1');
 check('评论页 h1', substr_count($comments, '<h1') === 1);
-check('评论多媒体入口', str_contains($comments, '文字、图片、视频、表情'));
+check('评论多媒体入口', str_contains($comments, '文字、图片、视频、文件、表情与超链接'));
 $files = render('/files');
 check('文件管理页 h1', substr_count($files, '<h1') === 1);
 check('文件管理登录提示', str_contains($files, '文件管理') && str_contains($files, '请先登录'));

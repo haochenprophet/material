@@ -6,10 +6,12 @@
 ## 快速启动
 
 ```powershell
-php -S 127.0.0.1:8091 -t material\platform\public material\platform\public\router.php
+php -d upload_max_filesize=50M -d post_max_size=60M -d max_file_uploads=20 -S 127.0.0.1:8091 -t material\platform\public material\platform\public\router.php
 ```
 
 打开 `http://127.0.0.1:8091/`。
+
+评论支持图片/视频/文件上传与无限层级回复；开发服务器需带上面的上传参数（生产 PHP-FPM 请在 `php.ini` 配置 `upload_max_filesize=50M`、`post_max_size=60M`）。
 
 ## 演示账号
 

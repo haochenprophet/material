@@ -16,6 +16,9 @@ cc_check('对象名称',str_contains($composer,'UI 测试物件')&&str_contains(
 cc_check('评论字符计数',str_contains($composer,'data-comment-counter')&&str_contains($composer,'0 / 2000'));
 cc_check('表情触发按钮',str_contains($composer,'data-emoji-open'));
 cc_check('媒体折叠',str_contains($composer,'comment-media-fields')&&str_contains($composer,'name="media_type"'));
+cc_check('富媒体上传',str_contains($composer,'enctype="multipart/form-data"')&&str_contains($composer,'name="attachments[]"')&&str_contains($composer,'multiple'));
+cc_check('文件类型白名单',str_contains($composer,'video/mp4')&&str_contains($composer,'.pdf')&&str_contains($composer,'.docx'));
+cc_check('超链接类型',str_contains($composer,'<option value="link">超链接</option>'));
 cc_check('评论 CSRF',str_contains($composer,'name="_csrf"'));
 cc_check('评论幂等 token',str_contains($composer,'name="client_token"'));
 cc_check('评论社区规范',str_contains($composer,'社区规范'));

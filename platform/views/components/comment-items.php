@@ -7,17 +7,11 @@ foreach (($comments['items'] ?? []) as $c):
     <div class="comment-avatar" aria-hidden="true">用</div>
     <div class="comment-item-main">
       <div class="comment-item-head"><b>用户 #<?= (int) $c['user_id'] ?></b><time datetime="<?= CuiHtml::e((string) $c['created_at']) ?>"><?= CuiHtml::e((string) $c['created_at']) ?></time><?php if ((int) ($c['like_count'] ?? 0) > 0): ?><span class="comment-badge">有用 <?= (int) $c['like_count'] ?></span><?php endif; ?></div>
-      <div class="comment-body"><?= nl2br(CuiHtml::e((string) $c['body'])) ?></div>
-      <?php if (($c['media'] ?? []) !== []): ?>
-        <div class="comment-media">
-          <?php foreach (($c['media'] ?? []) as $m): ?>
-            <?php if (($m['type'] ?? '') === 'image'): ?><a href="<?= CuiHtml::e((string) $m['url']) ?>" target="_blank" rel="noopener noreferrer"><img src="<?= CuiHtml::e((string) $m['url']) ?>" alt="评论图片" loading="lazy"></a><?php else: ?><video controls preload="metadata" src="<?= CuiHtml::e((string) $m['url']) ?>"></video><?php endif; ?>
-          <?php endforeach; ?>
-        </div>
-      <?php endif; ?>
+      <div class="comment-body"><?= CommentText::html((string) $c['body']) ?></div>
+      <?php $media = $c['media'] ?? []; require PLATFORM_PATH . '/views/components/comment-media.php'; ?>
       <div class="comment-actions">
         <form method="post" action="<?= CuiHtml::e(Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId))) ?>">
-          <?= Cui::csrfField() ?><input type="hidden" name="action" value="like"><input type="hidden" name="comment_id" value="<?= (int) $c['id'] ?>">
+          <?= Cui::csrfField() ?><input type="hidden" name="action" value="like"><input type="hidden" name="comment_id" value="<?= (int) $c['id'] ?>"><?php if (($commentReturnUrl ?? '') !== ''): ?><input type="hidden" name="return" value="<?= CuiHtml::e((string) $commentReturnUrl) ?>"><?php endif; ?>
           <button class="comment-action" type="submit" aria-label="点赞此评论，当前 <?= (int) $c['like_count'] ?> 次"><?= $c['liked'] ? '♥ 已赞' : '♡ 点赞' ?> <span><?= (int) $c['like_count'] ?></span></button>
         </form>
         <?php $replyParentId = (int) $c['id']; $replyAuthorLabel = '用户 #' . (int) $c['user_id']; $replyParentExcerpt = mb_substr(trim((string) $c['body']), 0, 80); require PLATFORM_PATH . '/views/components/reply-composer.php'; ?>

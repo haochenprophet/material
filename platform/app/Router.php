@@ -1044,22 +1044,21 @@ final class CuiRouter
                     if (!is_array($row) || (string) $row['entity_type'] !== $entityType || (string) $row['entity_id'] !== $entityId) { throw new RuntimeException('评论不属于当前对象'); }
                     $repo->like($commentId, $uid);
                 } elseif ($action === 'reply') {
-                    $mediaType = (string) ($_POST['media_type'] ?? '');
-                    $mediaUrl = trim((string) ($_POST['media_url'] ?? ''));
-                    $media = ($mediaType !== '' && $mediaUrl !== '') ? [['type' => $mediaType, 'url' => $mediaUrl]] : [];
-                    $contentType = $media === [] ? 'text' : $mediaType;
-                    $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), $contentType, $media, (int) ($_POST['parent_id'] ?? 0), ((string) ($_POST['client_token'] ?? '')) ?: null);
+                    $media = self::commentPostMedia();
+                    $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', $media, (int) ($_POST['parent_id'] ?? 0), ((string) ($_POST['client_token'] ?? '')) ?: null);
                     Cui::flash('comment_notice', '回复已发布');
                 } else {
-                    $mediaType = (string) ($_POST['media_type'] ?? '');
-                    $mediaUrl = trim((string) ($_POST['media_url'] ?? ''));
-                    $media = ($mediaType !== '' && $mediaUrl !== '') ? [['type' => $mediaType, 'url' => $mediaUrl]] : [];
-                    $contentType = $media === [] ? 'text' : $mediaType;
-                    $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), $contentType, $media, 0, ((string) ($_POST['client_token'] ?? '')) ?: null);
+                    $media = self::commentPostMedia();
+                    $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', $media, 0, ((string) ($_POST['client_token'] ?? '')) ?: null);
                     Cui::flash('comment_notice', '评论已发布');
                 }
             } catch (Throwable $e) { Cui::flash('comment_error', $e->getMessage()); }
-            header('Location: ' . Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId)));
+            $rawReturn = trim((string) ($_POST['return'] ?? ''));
+            $return = $rawReturn !== '' ? Cui::safeInternalPath($rawReturn) : '';
+            $redirect = ($return !== '' && str_starts_with($return, '/') && !str_starts_with($return, '//'))
+                ? $return
+                : '/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId);
+            header('Location: ' . Cui::url($redirect));
             return;
         }
 
@@ -1520,11 +1519,15 @@ final class CuiRouter
                     if ($materialId <= 0) {
                         throw new RuntimeException('物料不存在');
                     }
-                    (new PdoCommerceRepository($pdo))->addComment(
-                        $materialId,
-                        isset($_POST['parent_id']) && $_POST['parent_id'] !== '' ? (int) $_POST['parent_id'] : null,
-                        Auth::user() ?? [],
-                        (string) ($_POST['content'] ?? '')
+                    (new EntityInteractionService($pdo))->addComment(
+                        'material',
+                        (string) $materialId,
+                        (int) (Auth::id() ?? 0),
+                        (string) ($_POST['content'] ?? $_POST['body'] ?? ''),
+                        'text',
+                        self::commentPostMedia(),
+                        isset($_POST['parent_id']) && $_POST['parent_id'] !== '' ? (int) $_POST['parent_id'] : 0,
+                        ((string) ($_POST['client_token'] ?? '')) ?: null
                     );
                     Cui::flash('comment_result', '评论已发布');
                 } catch (Throwable $e) {
@@ -2084,6 +2087,51 @@ final class CuiRouter
     /**
      * @return array<string, string>|null
      */
+    /** @return list<array<string,mixed>> */
+    private static function commentPostMedia(): array
+    {
+        $media = [];
+        $storage = new CommentMediaStorage();
+        $files = self::commentFiles('attachments');
+        if (count($files) > 9) { throw new InvalidArgumentException('单条评论最多上传 9 个附件'); }
+        $total = 0;
+        foreach ($files as $file) { $total += (int) ($file['size'] ?? 0); }
+        if ($total > 62914560) { throw new InvalidArgumentException('单条评论附件总大小不得超过 60MB'); }
+        foreach ($files as $file) {
+            $media[] = $storage->store($file);
+        }
+        $type = (string) ($_POST['media_type'] ?? '');
+        $url = trim((string) ($_POST['media_url'] ?? ''));
+        if ($type !== '' && $url !== '') {
+            $name = $type === 'link' ? (string) (parse_url($url, PHP_URL_HOST) ?: '链接') : basename((string) (parse_url($url, PHP_URL_PATH) ?: '附件'));
+            $media[] = ['type' => $type, 'url' => $url, 'name' => $name];
+        }
+        if (count($media) > 9) { throw new InvalidArgumentException('媒体最多 9 个'); }
+        return $media;
+    }
+
+    /** @return list<array{name:string,type:string,tmp_name:string,error:int,size:int}> */
+    private static function commentFiles(string $field): array
+    {
+        $raw = $_FILES[$field] ?? null;
+        if (!is_array($raw) || !isset($raw['name'])) { return []; }
+        if (!is_array($raw['name'])) {
+            return (int) ($raw['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE ? [] : [$raw];
+        }
+        $out = [];
+        foreach ($raw['name'] as $i => $name) {
+            if ((int) ($raw['error'][$i] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) { continue; }
+            $out[] = [
+                'name' => (string) $name,
+                'type' => (string) ($raw['type'][$i] ?? ''),
+                'tmp_name' => (string) ($raw['tmp_name'][$i] ?? ''),
+                'error' => (int) ($raw['error'][$i] ?? UPLOAD_ERR_NO_FILE),
+                'size' => (int) ($raw['size'][$i] ?? 0),
+            ];
+        }
+        return $out;
+    }
+
     private function match(string $pattern, string $path): ?array
     {
         if ($pattern === $path) {

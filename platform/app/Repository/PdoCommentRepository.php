@@ -28,10 +28,38 @@ final class PdoCommentRepository
         if (count($media) > 9) { throw new InvalidArgumentException('媒体最多 9 个'); }
         $clean = [];
         foreach ($media as $m) {
-            if (!is_array($m) || !in_array((string) ($m['type'] ?? ''), ['image', 'video'], true)) { throw new InvalidArgumentException('媒体类型非法'); }
-            $url = (string) ($m['url'] ?? '');
-            if (filter_var($url, FILTER_VALIDATE_URL) === false || !preg_match('#^https?://#i', $url)) { throw new InvalidArgumentException('媒体 URL 非法'); }
-            $clean[] = ['type' => (string) $m['type'], 'url' => $url];
+            if (!is_array($m)) { throw new InvalidArgumentException('媒体格式非法'); }
+            $type = (string) ($m['type'] ?? '');
+            if (!in_array($type, ['image', 'video', 'file', 'link'], true)) { throw new InvalidArgumentException('媒体类型非法'); }
+            $url = trim((string) ($m['url'] ?? ''));
+            $local = preg_match('#^/uploads/comments/\d{4}/\d{2}/[a-f0-9]{20}\.(?:jpg|jpeg|png|gif|webp|mp4|webm|pdf|zip|docx|xlsx|txt|csv)$#i', $url) === 1;
+            $remote = filter_var($url, FILTER_VALIDATE_URL) !== false && preg_match('#^https?://#i', $url) === 1;
+            if (($type === 'link' && !$remote) || ($type !== 'link' && !$local && !$remote)) { throw new InvalidArgumentException('媒体 URL 非法'); }
+            $item = ['type' => $type, 'url' => $url];
+            if ($type === 'file') {
+                $name = trim((string) ($m['name'] ?? '附件'));
+                $name = preg_replace('/[^\p{L}\p{N}._ ()-]+/u', '_', $name) ?: '附件';
+                $item['name'] = mb_substr($name, 0, 120);
+                $item['size'] = max(0, (int) ($m['size'] ?? 0));
+                $item['mime'] = substr((string) ($m['mime'] ?? 'application/octet-stream'), 0, 120);
+            } elseif ($type === 'link') {
+                $item['name'] = mb_substr(trim((string) ($m['name'] ?? parse_url($url, PHP_URL_HOST) ?? '链接')), 0, 120);
+            } else {
+                if (($m['name'] ?? '') !== '') { $item['name'] = mb_substr((string) $m['name'], 0, 120); }
+                if (($m['size'] ?? 0) > 0) { $item['size'] = (int) $m['size']; }
+                if (($m['mime'] ?? '') !== '') { $item['mime'] = substr((string) $m['mime'], 0, 120); }
+            }
+            $clean[] = $item;
+        }
+        if ($clean !== []) {
+            $kinds = array_values(array_unique(array_column($clean, 'type')));
+            if (count($kinds) === 1 && in_array($kinds[0], ['image', 'video'], true)) {
+                $contentType = $kinds[0];
+            } elseif (count($kinds) === 1 && $kinds[0] === 'link') {
+                $contentType = 'mixed';
+            } else {
+                $contentType = 'mixed';
+            }
         }
         if ($parentId > 0) {
             $stmt = $this->pdo->prepare('SELECT entity_type,entity_id,status FROM sc_comment WHERE id=?');

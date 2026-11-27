@@ -14,7 +14,7 @@ sh_check('CSP nonce 生成',str_contains($bootstrap,'CSP_NONCE'));
 sh_check('CSP script nonce',str_contains($bootstrap,"script-src 'self' 'nonce-"));
 sh_check('CSP object-src none',str_contains($bootstrap,"object-src 'none'"));
 sh_check('安全头',str_contains($bootstrap,'X-Content-Type-Options')&&str_contains($bootstrap,'X-Frame-Options'));
-foreach(['messages.php','comments.php','category.php','enterprise-detail.php'] as $f){$src=(string)file_get_contents(PLATFORM_PATH.'/views/pages/'.$f);sh_check('内联脚本 nonce '.$f,str_contains($src,'cspNonce'));}
+foreach(['messages.php','comments.php','category.php','enterprise-detail.php'] as $f){$src=(string)file_get_contents(PLATFORM_PATH.'/views/pages/'.$f);if($f==='comments.php'){$src.=(string)file_get_contents(PLATFORM_PATH.'/views/components/comment-script.php');}sh_check('内联脚本 nonce '.$f,str_contains($src,'cspNonce'));}
 sh_check('CSRF 字段',method_exists('Cui','csrfField'));
 sh_check('无 demo 明文',!str_contains($config,"'demo'      => true"));
 sh_check('登录页生产隐藏测试账号',str_contains((string)file_get_contents(PLATFORM_PATH.'/views/pages/login.php'),"getenv('DEMO_MODE') === '1'"));

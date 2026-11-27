@@ -23,28 +23,39 @@ $commentCountValue = (int) ($comments['count'] ?? 0);
       <a class="btn btn-primary btn-sm" href="<?= CuiHtml::e(Cui::url('/login?next=' . rawurlencode('/comments?entity_type=' . $entityType . '&entity_id=' . $entityId))) ?>">去登录</a>
     </div>
   <?php else: ?>
-    <form method="post" action="<?= CuiHtml::e($commentAction) ?>" class="comment-form" data-comment-form>
+    <form method="post" action="<?= CuiHtml::e($commentAction) ?>" class="comment-form" data-comment-form enctype="multipart/form-data">
       <?= Cui::csrfField() ?>
       <input type="hidden" name="action" value="add">
       <input type="hidden" name="client_token" value="<?= bin2hex(random_bytes(16)) ?>">
+      <?php if (($commentReturnUrl ?? '') !== ''): ?><input type="hidden" name="return" value="<?= CuiHtml::e((string) $commentReturnUrl) ?>"><?php endif; ?>
       <div class="comment-composer-body">
         <div class="comment-avatar" aria-hidden="true"><?= CuiHtml::e($commentInitial) ?></div>
         <div class="comment-composer-main">
           <label class="sr-only" for="comment-body">评论内容</label>
           <textarea id="comment-body" class="comment-textarea" name="body" rows="4" maxlength="2000" placeholder="说点什么…例如：交期、批次、质检或包装体验" aria-describedby="comment-help comment-count" data-comment-textarea></textarea>
           <div class="comment-help-row">
-            <span id="comment-help">文明交流，不公开他人隐私；支持图片/视频链接。</span>
+            <span id="comment-help">文明交流，不公开他人隐私；支持图片、视频、文件上传，正文中的 http(s) 链接会自动识别。</span>
             <span id="comment-count" class="comment-count" data-comment-counter aria-live="polite">0 / 2000</span>
           </div>
           <div class="comment-toolbar">
             <button type="button" class="comment-tool comment-emoji-open" data-emoji-open aria-haspopup="dialog">😊 表情 <span class="comment-tool-count"><?= EmojiCatalog::count() ?></span></button>
             <details class="comment-tool comment-media-tool">
-              <summary>🖼 添加媒体</summary>
+              <summary>📎 上传图片 / 视频 / 文件</summary>
               <div class="comment-media-fields">
-                <div class="comment-field"><label for="comment-media-type">类型</label><select id="comment-media-type" class="input" name="media_type"><option value="">不添加</option><option value="image">图片</option><option value="video">视频</option></select></div>
-                <div class="comment-field"><label for="comment-media-url">媒体链接</label><input id="comment-media-url" class="input" name="media_url" type="url" inputmode="url" placeholder="https://..." aria-describedby="comment-media-help"></div>
+                <div class="comment-field comment-upload-field">
+                  <label for="comment-attachments">选择文件（最多 9 个）</label>
+                  <input id="comment-attachments" class="input comment-file-input" name="attachments[]" type="file" multiple accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,.pdf,.zip,.docx,.xlsx,.txt,.csv">
+                </div>
               </div>
-              <p id="comment-media-help" class="comment-help">仅接受 https:// 图片或视频地址；媒体会随评论展示。</p>
+              <p class="comment-help">图片 ≤ 8MB、视频 ≤ 50MB、文件 ≤ 20MB；仅支持白名单格式。上传后会随评论展示。</p>
+            </details>
+            <details class="comment-tool comment-media-tool">
+              <summary>🔗 添加链接</summary>
+              <div class="comment-media-fields">
+                <div class="comment-field"><label for="comment-media-type">类型</label><select id="comment-media-type" class="input" name="media_type"><option value="">不添加</option><option value="image">图片</option><option value="video">视频</option><option value="file">文件</option><option value="link">超链接</option></select></div>
+                <div class="comment-field"><label for="comment-media-url">URL</label><input id="comment-media-url" class="input" name="media_url" type="url" inputmode="url" placeholder="https://..." aria-describedby="comment-media-help"></div>
+              </div>
+              <p id="comment-media-help" class="comment-help">外链仅接受 https://；正文中的链接也会自动变成可点击超链接。</p>
             </details>
             <span class="comment-submit-hint">Ctrl / ⌘ + Enter 发布</span>
             <button type="submit" class="btn btn-primary comment-submit">发布评论</button>

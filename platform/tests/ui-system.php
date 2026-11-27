@@ -50,6 +50,8 @@ ui_check('供应链跟单页', is_file(PLATFORM_PATH . '/views/pages/enterprise-
 ui_check('库存预测页', is_file(PLATFORM_PATH . '/views/pages/inventory.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/inventory.php'), '如何做库存管理'));
 ui_check('客户服务页', is_file(PLATFORM_PATH . '/views/pages/support.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/support.php'), '客户服务平台'));
 ui_check('评论社区页', is_file(PLATFORM_PATH . '/views/pages/comments.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/comments.php'), '评论社区'));
+ui_check('评论富媒体渲染', is_file(PLATFORM_PATH . '/views/components/comment-media.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/components/comment-media.php'), 'comment-file'));
+ui_check('评论上传服务', is_file(APP_PATH . '/Storage/CommentMediaStorage.php') && str_contains((string) file_get_contents(APP_PATH . '/Storage/CommentMediaStorage.php'), 'MAX_VIDEO'));
 ui_check('文件管理页', is_file(PLATFORM_PATH . '/views/pages/files.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/files.php'), '文件管理'));
 ui_check('PWA 清单', is_file(PLATFORM_PATH . '/public/manifest.webmanifest') && is_file(PLATFORM_PATH . '/public/sw.js') && is_file(PLATFORM_PATH . '/public/assets/js/pwa.js'));
 ui_check('任务计划页', is_file(PLATFORM_PATH . '/views/pages/tasks.php') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/tasks.php'), '任务计划中心'));

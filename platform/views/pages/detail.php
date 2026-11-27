@@ -85,7 +85,8 @@ if ($dbProduct !== null && Database::configured()) {
 
 $images = [];
 $prov = null;
-$comments = [];
+$legacyComments = [];
+$comments = ['items' => [], 'next' => 0, 'count' => 0, 'total' => 0, 'has_more' => false];
 $reviews = [];
 $credit = null;
 $store = null;
@@ -94,6 +95,11 @@ $distribution = [];
 $history = [];
 $historyPoints = [];
 $historySpark = '';
+$uid = Auth::check() ? (int) (Auth::id() ?? 0) : 0;
+$commentEntityType = 'material';
+$commentEntityId = '';
+$commentEntityLabel = '';
+$commentReturnUrl = '';
 if ($dbProduct !== null && Database::configured()) {
     $pdo = Database::pdo();
     $commerce = new PdoCommerceRepository($pdo);
@@ -101,7 +107,16 @@ if ($dbProduct !== null && Database::configured()) {
     $storeId = (int) ($dbProduct['store_id'] ?? 0);
     $images = $commerce->images($materialId);
     $prov = $commerce->provenance($materialId);
-    $comments = $commerce->commentsTree($materialId);
+    $legacyComments = $commerce->commentsTree($materialId);
+    $commentEntityId = (string) $materialId;
+    $commentReturnUrl = '/p/' . (int) ($dbProduct['listing_id'] ?? 0) . '#comments';
+    try {
+        $commentService = new EntityInteractionService($pdo);
+        $comments = $commentService->commentsThread('material', $commentEntityId, 0, 20, $uid);
+        $commentEntityLabel = $commentService->entityLabel('material', $commentEntityId);
+    } catch (Throwable $e) {
+        AppLog::warning(__FILE__, $e);
+    }
     $reviewRepo = new PdoReviewRepository($pdo);
     $reviews = $reviewRepo->forMaterial($materialId, 20);
     $distribution = $reviewRepo->distribution($materialId);
@@ -274,31 +289,52 @@ if ($dbProduct !== null) {
 }
 echo '</div>';
 
-$renderComments = static function (array $nodes, int $depth = 0) use (&$renderComments): string {
+$renderLegacyComments = static function (array $nodes, int $depth = 0) use (&$renderLegacyComments): string {
     $indent = min($depth, 10) * 18;
     $html = '<div class="comment-tree" style="margin-left:' . $indent . 'px" data-depth="' . $depth . '">';
     foreach ($nodes as $n) {
-        $html .= '<div class="comment-item"><div class="comment-top"><b>' . CuiHtml::e((string) $n['author_name']) . '</b><span class="muted small">' . CuiHtml::e((string) $n['author_role']) . ' · ' . CuiHtml::e(substr((string) $n['created_at'], 0, 10)) . '</span></div><p>' . CuiHtml::e((string) $n['content']) . '</p><button type="button" class="link-btn" data-reply="' . (int) $n['id'] . '">回复</button>';
+        $html .= '<div class="comment-item"><div class="comment-top"><b>' . CuiHtml::e((string) $n['author_name']) . '</b><span class="muted small">' . CuiHtml::e((string) $n['author_role']) . ' · ' . CuiHtml::e(substr((string) $n['created_at'], 0, 10)) . '</span></div><div class="comment-body">' . CommentText::html((string) $n['content']) . '</div>';
         if (!empty($n['replies'])) {
-            $html .= $renderComments($n['replies'], $depth + 1);
+            $html .= $renderLegacyComments($n['replies'], $depth + 1);
         }
         $html .= '</div>';
     }
     return $html . '</div>';
 };
-echo '<div class="commerce-section" id="comments">' . CuiCard::render(CuiCard::header('评论树', count($comments) . ' 个根评论') . $renderComments($comments));
-if ($dbProduct !== null) {
-    echo '<div class="review-form"><h4>参与评论</h4>';
-    if (!Auth::check()) {
-        echo '<p class="muted">登录后可评论。</p>';
-    } else {
-        echo '<form method="post" action="' . Cui::url('/p/' . (int) $dbProduct['listing_id'] . '/comments') . '">' . Cui::csrfField()
-            . '<input type="hidden" name="parent_id" id="comment-parent" value="">'
-            . '<textarea class="input" name="content" rows="2" placeholder="补充批次/使用体验…" required></textarea>'
-            . CuiButton::render(['label' => '发表评论', 'type' => 'submit']) . '</form>'
-            . '<p class="small muted">支持无限层级；点“回复”会指定父评论。</p>';
+
+echo '<div class="commerce-section" id="comments">';
+if ($dbProduct !== null && $commentEntityId !== '') {
+    $commentEntityType = 'material';
+    $entityType = $commentEntityType;
+    $entityId = $commentEntityId;
+    $commentsCount = (int) ($comments['total'] ?? $comments['count'] ?? 0);
+    $hasUniversal = ($comments['items'] ?? []) !== [];
+    $legacyCount = count($legacyComments);
+    echo '<section class="comment-thread" aria-labelledby="product-comment-title">';
+    echo '<div class="comment-thread-head"><div><h2 id="product-comment-title">评论与回复</h2><p>' . $commentsCount . ' 条新评论' . ($legacyCount > 0 ? ' · ' . $legacyCount . ' 个历史根评论' : '') . ' · 支持文字、图片、视频、文件、表情和超链接 · 无限层级</p></div><span class="comment-thread-object">物料 · ' . CuiHtml::e($commentEntityLabel !== '' ? $commentEntityLabel : (string) ($d['title'] ?? '')) . '</span></div>';
+    require PLATFORM_PATH . '/views/components/comment-composer.php';
+    if ($hasUniversal) {
+        echo '<div data-comment-list>';
+        require PLATFORM_PATH . '/views/components/comment-items.php';
+        echo '</div>';
+    } elseif ($legacyCount === 0) {
+        echo '<div class="comment-empty comment-empty-soft"><div class="comment-empty-icon" aria-hidden="true">💬</div><h3>还没有评论</h3><p>把批次、图片、检测报告或使用体验发出来，帮助其他采购者少走弯路。</p></div>';
     }
-    echo '</div>';
+    if ((int) ($comments['next'] ?? 0) > 0) {
+        echo '<div class="comment-more"><a class="btn" href="' . CuiHtml::e(Cui::url('/comments?entity_type=material&entity_id=' . rawurlencode($commentEntityId) . '&before=' . (int) $comments['next'])) . '">加载更早的评论</a></div>';
+    }
+    if ($legacyCount > 0) {
+        if (!$hasUniversal) {
+            echo '<div class="legacy-main"><p class="hint">以下为旧版评论（只读）；发布新评论后将优先展示新版评论树，旧评论仍保留在页面中。</p>' . $renderLegacyComments($legacyComments) . '</div>';
+        } else {
+            echo '<details class="legacy-comments"><summary>历史评论（旧版，只读） · ' . $legacyCount . ' 个根评论</summary><p class="hint">旧系统数据保留展示；新评论统一使用上方评论树。</p>' . $renderLegacyComments($legacyComments) . '</details>';
+        }
+    }
+    require PLATFORM_PATH . '/views/components/emoji-dialog.php';
+    require PLATFORM_PATH . '/views/components/comment-script.php';
+    echo '</section>';
+} else {
+    echo CuiCard::render(CuiCard::header('评论', '登录后可参与讨论') . '<p class="muted">登录后可发表评论、上传图片/视频/文件和回复任意层级。</p>');
 }
 echo '</div>';
 
