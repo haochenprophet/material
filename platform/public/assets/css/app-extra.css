@@ -1266,3 +1266,22 @@ body.emoji-open{overflow:hidden}
 .trace-table .trace-col-what textarea.input{height:96px;min-height:96px;max-height:96px}
 .trace-table tbody td{vertical-align:middle}
 @media(max-width:760px){.trace-table .input,.trace-table select.input,.trace-table textarea.input{height:88px;min-height:88px;max-height:88px}}
+
+/* ---- 追踪表 v5：内容居左 + 垂直居中 ---- */
+.trace-table tbody td{text-align:left;vertical-align:middle}
+.trace-table .input,
+.trace-table select.input,
+.trace-table textarea.input{text-align:left}
+.trace-table .trace-col-no,
+.trace-table .trace-col-key{text-align:center}
+.trace-table .trace-col-no .trace-no,
+.trace-table .trace-key-check{margin-left:auto;margin-right:auto}
+.trace-table .trace-key-check{display:block}
+
+/* ---- 大屏自适应：工作区宽度跟随视口，释放展示面积 ---- */
+.app-main{max-width:none;width:100%;padding:20px clamp(20px,2.4vw,56px) 34px;flex:1}
+.app-footer{max-width:none;padding-left:clamp(20px,2.4vw,56px);padding-right:clamp(20px,2.4vw,56px)}
+@media(min-width:1920px){
+  .app-main{padding-left:clamp(28px,3vw,72px);padding-right:clamp(28px,3vw,72px)}
+  .app-footer{padding-left:clamp(28px,3vw,72px);padding-right:clamp(28px,3vw,72px)}
+}

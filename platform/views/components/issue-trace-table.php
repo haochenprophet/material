@@ -167,16 +167,28 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
   var nextNo = <?= (int) (count($traces) + 1) ?>;
   var ascending = <?= $traceIsAsc ? 'true' : 'false' ?>;
 
-  function grow(el) {
+  function fitTextarea(el) {
     if (!el) { return; }
-    el.style.height = 'auto';
-    el.style.height = Math.min(el.scrollHeight, 96) + 'px';
+    el.style.paddingTop = '10px';
+    el.style.paddingBottom = '10px';
+    var content = 0;
+    el.style.paddingTop = '0px';
+    el.style.paddingBottom = '0px';
+    content = el.scrollHeight;
+    el.style.paddingTop = '10px';
+    el.style.paddingBottom = '10px';
+    var box = el.clientHeight;
+    if (content + 20 < box) {
+      var pad = Math.max(10, Math.round((box - content) / 2));
+      el.style.paddingTop = pad + 'px';
+      el.style.paddingBottom = pad + 'px';
+    }
   }
   function bindRow(row) {
     if (!row) { return; }
     row.querySelectorAll('[data-autogrow]').forEach(function (el) {
-      el.addEventListener('input', function () { grow(el); });
-      grow(el);
+      el.addEventListener('input', function () { fitTextarea(el); });
+      fitTextarea(el);
     });
     var status = row.querySelector('.trace-status-select');
     if (status) {
