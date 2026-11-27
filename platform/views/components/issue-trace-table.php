@@ -88,42 +88,42 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
           <tr>
             <th class="trace-col-no">NO.</th>
             <th class="trace-col-iss">ISS<span>问题单</span></th>
-            <th>Timeline<span>时间点</span></th>
+            <th class="trace-col-timeline">Timeline<span>时间点</span></th>
             <th class="trace-col-what">What Item<span>事项 *</span></th>
-            <th>Type<span>类型</span></th>
-            <th>Trace<span>证据/链接/单号</span></th>
-            <th>Status<span>状态</span></th>
-            <th>Who Leading<span>负责人</span></th>
-            <th>When Target<span>目标时间</span></th>
-            <th>Stage<span>阶段</span></th>
-            <th>Level<span>层级</span></th>
+            <th class="trace-col-type">Type<span>类型</span></th>
+            <th class="trace-col-trace">Trace<span>证据/链接/单号</span></th>
+            <th class="trace-col-status">Status<span>状态</span></th>
+            <th class="trace-col-who">Who Leading<span>负责人</span></th>
+            <th class="trace-col-when">When Target<span>目标时间</span></th>
+            <th class="trace-col-stage">Stage<span>阶段</span></th>
+            <th class="trace-col-level">Level<span>层级</span></th>
             <th class="trace-col-key">Key<span>关键</span></th>
-            <th>Why do this<span>为什么做</span></th>
-            <th>How to do<span>怎么做</span></th>
-            <th>Remark<span>备注</span></th>
+            <th class="trace-col-why">Why do this<span>为什么做</span></th>
+            <th class="trace-col-how">How to do<span>怎么做</span></th>
+            <th class="trace-col-remark">Remark<span>备注</span></th>
           </tr>
         </thead>
         <tbody id="traceRows">
           <?php if ($traces === []): ?>
             <tr class="trace-empty-row"><td colspan="15"><?= $traceFilter === 'all' ? '还没有追踪项。点击右上角「＋ 添加追踪项」开始记录行动项、决策、风险与证据。' : '当前筛选（' . CuiHtml::e($traceFilterLabels[$traceFilter]) . '）下暂无追踪项。' ?></td></tr>
           <?php endif; ?>
-          <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); ?>
-            <tr class="trace-row<?= $voided ? ' is-void' : '' ?>" data-row>
-              <td class="trace-col-no"><span class="trace-no"><?= $traceIsAsc ? $i + 1 : count($traces) - $i ?></span><input type="hidden" name="rows[<?= $i ?>][id]" value="<?= (int) $row['id'] ?>"></td>
+          <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); $rowNo = $traceIsAsc ? $i + 1 : count($traces) - $i; ?>
+            <tr class="trace-row<?= $voided ? ' is-void' : '' ?>" data-row data-status="<?= CuiHtml::e((string) $row['status']) ?>">
+              <td class="trace-col-no"><span class="trace-no"><?= $rowNo ?></span><input type="hidden" name="rows[<?= $i ?>][id]" value="<?= (int) $row['id'] ?>"></td>
               <td class="trace-col-iss"><a class="trace-iss-link" href="<?= Cui::url($issueDetailUrl) ?>" title="打开 <?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> 问题详情；返回后回到追踪表"><?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> ↗</a></td>
-              <td><input class="input" type="datetime-local" name="rows[<?= $i ?>][timeline_at]" value="<?= CuiHtml::e($dt($row['timeline_at'])) ?>"<?= $editable ? '' : ' disabled' ?>></td>
-              <td class="trace-col-what"><textarea class="input" name="rows[<?= $i ?>][what_item]" rows="2" maxlength="500" placeholder="要做什么"<?= $editable ? ' required' : ' disabled' ?>><?= CuiHtml::e((string) $row['what_item']) ?></textarea></td>
-              <td><select class="input" name="rows[<?= $i ?>][item_type]"<?= $editable ? '' : ' disabled' ?>><?php foreach (PdoIssueRepository::TRACE_TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) $row['item_type'] ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
-              <td><input class="input" name="rows[<?= $i ?>][trace_ref]" maxlength="500" value="<?= CuiHtml::e((string) ($row['trace_ref'] ?? '')) ?>" placeholder="单号 / 链接 / 证据"<?= $editable ? '' : ' disabled' ?>></td>
-              <td><select class="input" name="rows[<?= $i ?>][status]"<?= $editable ? '' : ' disabled' ?>><?php foreach ($statusLabels as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) $row['status'] ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
-              <td><input class="input" name="rows[<?= $i ?>][who_leading]" maxlength="200" value="<?= CuiHtml::e((string) ($row['who_leading'] ?? '')) ?>" placeholder="负责人"<?= $editable ? '' : ' disabled' ?>></td>
-              <td><input class="input" type="datetime-local" name="rows[<?= $i ?>][when_target]" value="<?= CuiHtml::e($dt($row['when_target'])) ?>"<?= $editable ? '' : ' disabled' ?>></td>
-              <td><select class="input" name="rows[<?= $i ?>][stage]"<?= $editable ? '' : ' disabled' ?>><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_STAGES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) ($row['stage'] ?? '') ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
-              <td><select class="input" name="rows[<?= $i ?>][trace_level]"<?= $editable ? '' : ' disabled' ?>><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_LEVELS as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) ($row['trace_level'] ?? '') ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
-              <td class="trace-col-key"><input type="checkbox" name="rows[<?= $i ?>][is_key]" value="1"<?= (int) ($row['is_key'] ?? 0) === 1 ? ' checked' : '' ?><?= $editable ? '' : ' disabled' ?> aria-label="关键项"></td>
-              <td><textarea class="input" name="rows[<?= $i ?>][why_do]" rows="2" maxlength="4000" placeholder="为什么做"<?= $editable ? '' : ' disabled' ?>><?= CuiHtml::e((string) ($row['why_do'] ?? '')) ?></textarea></td>
-              <td><textarea class="input" name="rows[<?= $i ?>][how_do]" rows="2" maxlength="4000" placeholder="怎么做"<?= $editable ? '' : ' disabled' ?>><?= CuiHtml::e((string) ($row['how_do'] ?? '')) ?></textarea></td>
-              <td><input class="input" name="rows[<?= $i ?>][remark]" maxlength="1000" value="<?= CuiHtml::e((string) ($row['remark'] ?? '')) ?>" placeholder="备注"<?= $editable ? '' : ' disabled' ?>></td>
+              <td class="trace-col-timeline"><input class="input" type="datetime-local" name="rows[<?= $i ?>][timeline_at]" value="<?= CuiHtml::e($dt($row['timeline_at'])) ?>" aria-label="Timeline 第 <?= $rowNo ?> 行" title="Timeline 时间点"<?= $editable ? '' : ' disabled' ?>></td>
+              <td class="trace-col-what"><textarea class="input trace-what" name="rows[<?= $i ?>][what_item]" rows="2" maxlength="500" placeholder="要做什么（必填）" aria-label="What Item 第 <?= $rowNo ?> 行（必填）" data-autogrow<?= $editable ? ' required' : ' disabled' ?>><?= CuiHtml::e((string) $row['what_item']) ?></textarea></td>
+              <td class="trace-col-type"><select class="input" name="rows[<?= $i ?>][item_type]" aria-label="Type 第 <?= $rowNo ?> 行"<?= $editable ? '' : ' disabled' ?>><?php foreach (PdoIssueRepository::TRACE_TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) $row['item_type'] ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
+              <td class="trace-col-trace"><input class="input" name="rows[<?= $i ?>][trace_ref]" maxlength="500" value="<?= CuiHtml::e((string) ($row['trace_ref'] ?? '')) ?>" placeholder="单号 / 链接 / 证据" aria-label="Trace 证据或编号 第 <?= $rowNo ?> 行"<?= $editable ? '' : ' disabled' ?>></td>
+              <td class="trace-col-status"><select class="input trace-status-select" name="rows[<?= $i ?>][status]" aria-label="Status 第 <?= $rowNo ?> 行"<?= $editable ? '' : ' disabled' ?>><?php foreach ($statusLabels as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) $row['status'] ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
+              <td class="trace-col-who"><input class="input" name="rows[<?= $i ?>][who_leading]" maxlength="200" value="<?= CuiHtml::e((string) ($row['who_leading'] ?? '')) ?>" placeholder="负责人" aria-label="Who Leading 第 <?= $rowNo ?> 行"<?= $editable ? '' : ' disabled' ?>></td>
+              <td class="trace-col-when"><input class="input" type="datetime-local" name="rows[<?= $i ?>][when_target]" value="<?= CuiHtml::e($dt($row['when_target'])) ?>" aria-label="When Target 第 <?= $rowNo ?> 行" title="When Target 目标时间"<?= $editable ? '' : ' disabled' ?>></td>
+              <td class="trace-col-stage"><select class="input" name="rows[<?= $i ?>][stage]" aria-label="Stage 第 <?= $rowNo ?> 行"<?= $editable ? '' : ' disabled' ?>><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_STAGES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) ($row['stage'] ?? '') ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
+              <td class="trace-col-level"><select class="input" name="rows[<?= $i ?>][trace_level]" aria-label="Level 第 <?= $rowNo ?> 行"<?= $editable ? '' : ' disabled' ?>><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_LEVELS as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) ($row['trace_level'] ?? '') ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
+              <td class="trace-col-key"><input class="trace-key-check" type="checkbox" name="rows[<?= $i ?>][is_key]" value="1"<?= (int) ($row['is_key'] ?? 0) === 1 ? ' checked' : '' ?><?= $editable ? '' : ' disabled' ?> aria-label="关键项 第 <?= $rowNo ?> 行" title="标记关键项"></td>
+              <td class="trace-col-why"><textarea class="input" name="rows[<?= $i ?>][why_do]" rows="2" maxlength="4000" placeholder="为什么做" aria-label="Why do this 第 <?= $rowNo ?> 行" data-autogrow<?= $editable ? '' : ' disabled' ?>><?= CuiHtml::e((string) ($row['why_do'] ?? '')) ?></textarea></td>
+              <td class="trace-col-how"><textarea class="input" name="rows[<?= $i ?>][how_do]" rows="2" maxlength="4000" placeholder="怎么做" aria-label="How to do 第 <?= $rowNo ?> 行" data-autogrow<?= $editable ? '' : ' disabled' ?>><?= CuiHtml::e((string) ($row['how_do'] ?? '')) ?></textarea></td>
+              <td class="trace-col-remark"><input class="input" name="rows[<?= $i ?>][remark]" maxlength="1000" value="<?= CuiHtml::e((string) ($row['remark'] ?? '')) ?>" placeholder="备注" aria-label="Remark 第 <?= $rowNo ?> 行"<?= $editable ? '' : ' disabled' ?>></td>
             </tr>
           <?php endforeach; ?>
         </tbody>
@@ -131,22 +131,22 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
     </div>
     <?php if ($editable): ?>
       <template id="traceRowTpl">
-        <tr class="trace-row is-new" data-row>
+        <tr class="trace-row is-new" data-row data-status="todo">
           <td class="trace-col-no"><span class="trace-no">__no__</span><input type="hidden" name="rows[__i__][id]" value="0"><button type="button" class="trace-remove" data-remove aria-label="移除未保存行" title="移除未保存行">×</button></td>
           <td class="trace-col-iss"><a class="trace-iss-link" href="<?= Cui::url($issueDetailUrl) ?>" title="打开 <?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> 问题详情；返回后回到追踪表"><?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> ↗</a></td>
-          <td><input class="input" type="datetime-local" name="rows[__i__][timeline_at]"></td>
-          <td class="trace-col-what"><textarea class="input" name="rows[__i__][what_item]" rows="2" maxlength="500" placeholder="要做什么"></textarea></td>
-          <td><select class="input" name="rows[__i__][item_type]"><?php foreach (PdoIssueRepository::TRACE_TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
-          <td><input class="input" name="rows[__i__][trace_ref]" maxlength="500" placeholder="单号 / 链接 / 证据"></td>
-          <td><select class="input" name="rows[__i__][status]"><?php foreach ($statusLabels as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
-          <td><input class="input" name="rows[__i__][who_leading]" maxlength="200" placeholder="负责人"></td>
-          <td><input class="input" type="datetime-local" name="rows[__i__][when_target]"></td>
-          <td><select class="input" name="rows[__i__][stage]"><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_STAGES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
-          <td><select class="input" name="rows[__i__][trace_level]"><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_LEVELS as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
-          <td class="trace-col-key"><input type="checkbox" name="rows[__i__][is_key]" value="1" aria-label="关键项"></td>
-          <td><textarea class="input" name="rows[__i__][why_do]" rows="2" maxlength="4000" placeholder="为什么做"></textarea></td>
-          <td><textarea class="input" name="rows[__i__][how_do]" rows="2" maxlength="4000" placeholder="怎么做"></textarea></td>
-          <td><input class="input" name="rows[__i__][remark]" maxlength="1000" placeholder="备注"></td>
+          <td class="trace-col-timeline"><input class="input" type="datetime-local" name="rows[__i__][timeline_at]" aria-label="新追踪项 Timeline" title="Timeline 时间点"></td>
+          <td class="trace-col-what"><textarea class="input trace-what" name="rows[__i__][what_item]" rows="2" maxlength="500" placeholder="要做什么（必填）" aria-label="新追踪项 What Item（必填）" data-autogrow></textarea></td>
+          <td class="trace-col-type"><select class="input" name="rows[__i__][item_type]" aria-label="新追踪项 Type"><?php foreach (PdoIssueRepository::TRACE_TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
+          <td class="trace-col-trace"><input class="input" name="rows[__i__][trace_ref]" maxlength="500" placeholder="单号 / 链接 / 证据" aria-label="新追踪项 Trace 证据或编号"></td>
+          <td class="trace-col-status"><select class="input trace-status-select" name="rows[__i__][status]" aria-label="新追踪项 Status"><?php foreach ($statusLabels as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
+          <td class="trace-col-who"><input class="input" name="rows[__i__][who_leading]" maxlength="200" placeholder="负责人" aria-label="新追踪项 Who Leading"></td>
+          <td class="trace-col-when"><input class="input" type="datetime-local" name="rows[__i__][when_target]" aria-label="新追踪项 When Target" title="When Target 目标时间"></td>
+          <td class="trace-col-stage"><select class="input" name="rows[__i__][stage]" aria-label="新追踪项 Stage"><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_STAGES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
+          <td class="trace-col-level"><select class="input" name="rows[__i__][trace_level]" aria-label="新追踪项 Level"><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_LEVELS as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
+          <td class="trace-col-key"><input class="trace-key-check" type="checkbox" name="rows[__i__][is_key]" value="1" aria-label="新追踪项 关键项" title="标记关键项"></td>
+          <td class="trace-col-why"><textarea class="input" name="rows[__i__][why_do]" rows="2" maxlength="4000" placeholder="为什么做" aria-label="新追踪项 Why do this" data-autogrow></textarea></td>
+          <td class="trace-col-how"><textarea class="input" name="rows[__i__][how_do]" rows="2" maxlength="4000" placeholder="怎么做" aria-label="新追踪项 How to do" data-autogrow></textarea></td>
+          <td class="trace-col-remark"><input class="input" name="rows[__i__][remark]" maxlength="1000" placeholder="备注" aria-label="新追踪项 Remark"></td>
         </tr>
       </template>
       <p class="hint trace-foot-hint">提示：新增追踪项默认显示在最上方（列表倒序）；作废 = 把 Status 改为「作废」，行会保留并可恢复；保存后行号按当前顺序重排。</p>
@@ -167,6 +167,23 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
   var nextNo = <?= (int) (count($traces) + 1) ?>;
   var ascending = <?= $traceIsAsc ? 'true' : 'false' ?>;
 
+  function grow(el) {
+    if (!el) { return; }
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 180) + 'px';
+  }
+  function bindRow(row) {
+    if (!row) { return; }
+    row.querySelectorAll('[data-autogrow]').forEach(function (el) {
+      el.addEventListener('input', function () { grow(el); });
+      grow(el);
+    });
+    var status = row.querySelector('.trace-status-select');
+    if (status) {
+      status.addEventListener('change', function () { row.dataset.status = status.value; });
+    }
+  }
+  tbody.querySelectorAll('tr[data-row]').forEach(bindRow);
   function emptyRow() {
     var empty = tbody.querySelector('.trace-empty-row');
     if (empty) { empty.parentNode.removeChild(empty); }
@@ -181,6 +198,7 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
     var row = temp.querySelector('tr');
     if (!row) { return; }
     if (ascending) { tbody.appendChild(row); } else { tbody.insertBefore(row, tbody.firstChild); }
+    bindRow(row);
     var first = row.querySelector('[name$="[what_item]"]');
     if (first) { first.focus(); }
   });

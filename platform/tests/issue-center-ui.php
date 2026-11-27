@@ -61,6 +61,7 @@ ui_check('问题追踪表标题与操作位', str_contains($traceTable, '问题�
 ui_check('新增追踪项置顶且默认倒序', str_contains($traceTable, 'insertBefore') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoIssueRepository.php'), 'ORDER BY id '));
 ui_check('问题追踪表支持正序/倒序切换', str_contains($traceTable, 'traceOrderUrl') && str_contains($traceTable, '切换为') && str_contains($traceTable, 'trace_order'));
 ui_check('追踪表 ISS 列逐行链接详情', str_contains($traceTable, 'trace-iss-link') && str_contains($traceTable, 'from=trace') && str_contains($traceTable, 'return=') && !str_contains($traceTable, 'trace-issue-link"'));
+ui_check('追踪表单元格可读性增强', str_contains($traceTable, 'data-autogrow') && str_contains($traceTable, 'trace-key-check') && str_contains($traceTable, 'data-status') && str_contains($traceTable, 'trace-col-timeline'));
 $globalHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace-global.php');
 $detailHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 $overviewHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-overview.php');
