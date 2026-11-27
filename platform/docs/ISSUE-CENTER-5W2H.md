@@ -59,7 +59,7 @@ CREATE TABLE IF NOT EXISTS sc_issue_5w2h (
 
 ### 3.1 Trace 表（database/090_issue_trace.sql，additive）
 
-`sc_issue_trace` 承载问题维度的可编辑追踪/行动计划，字段与页面 14 列一一对应：
+`sc_issue_trace` 承载问题维度的可编辑追踪/行动计划，字段与页面 14 个数据列一一对应（页面额外有 1 个 ISS 链接列）：
 
 ```sql
 CREATE TABLE IF NOT EXISTS sc_issue_trace (
@@ -93,11 +93,11 @@ CREATE TABLE IF NOT EXISTS sc_issue_trace (
 |---|---|---|
 | 提报问题 | `/issues/new` | 基本信息 + 5W2H 七维表单；标题预填时展示相似问题，防重复 |
 | 问题看板 | `/issues/board` | 状态列（含待验证）、WIP 计数、类型/角色/优先级/处理人/SLA/完整度筛选 |
-| 问题追踪 | `/issues/trace` | 全局 Trace 页：下拉选择当前账号可见问题，直接编辑该问题的 14 列 Trace 表格；顶部 5 个 KPI 卡片可点击，按「全部/未完成/已完成/阻塞/关键项」独立筛选 Trace 列表，保存后保留筛选 |
+| 问题追踪 | `/issues/trace` | 全局 Trace 页：下拉选择当前账号可见问题，直接编辑该问题的 15 列 Trace 表格（ISS + 14 数据列）；顶部 5 个 KPI 卡片可点击，按「全部/未完成/已完成/阻塞/关键项」独立筛选 Trace 列表，保存后保留筛选 |
 | 问题报告 | `/issues/report` | 总量/SLA/5W2H 均分/闭环质量/未填数/重开；按类型、角色、渠道、优先级、状态拆解；创建趋势 |
 | 导出问题 | `/issues/export` | CSV（UTF-8 BOM），43 列：主干 + 5W2H + 闭环四要素 + Trace 统计 |
 | 追踪与闭环 | `/issues/{id}/track` | 5W2H 编辑、门禁状态、风险/SLA、验证登记、闭环四要素、时间线、重开 |
-| 问题追踪（单问题） | `/issues/{id}/trace` | 可编辑 14 列表格：NO./Timeline/What Item/Type/Trace/Status/Who Leading/When Target/Stage/Level/Key/Why/How/Remark；支持加行、批量保存、作废软删除与恢复；KPI 卡片点击筛选同全局页 |
+| 问题追踪（单问题） | `/issues/{id}/trace` | 可编辑 15 列表格：ISS/NO./Timeline/What Item/Type/Trace/Status/Who Leading/When Target/Stage/Level/Key/Why/How/Remark；每行 ISS 可点击进入问题详情并支持返回；支持加行、批量保存、作废软删除与恢复；KPI 卡片点击筛选同全局页 |
 | 问题详情 | `/issues/{id}` | 新增 5W2H 摘要、追踪入口、问题追踪入口、强制关闭开关 |
 
 菜单：
@@ -107,7 +107,7 @@ CREATE TABLE IF NOT EXISTS sc_issue_trace (
 - 工作台整合：问题详情内嵌「5W2H 画像 + 问题 Trace 摘要 + 时间线」，详情/追踪/Trace 三页共享二级导航（概览 / 5W2H 追踪 / 问题追踪 / 时间线锚点）；列表、看板、报告、导出共用同一 Trace 统计；`/issues/trace` 为全局入口，与单问题 Trace 页复用同一可编辑表格组件。
 - Trace 列表筛选：顶部 KPI 卡片（Trace 行数/未完成/已完成/阻塞/关键项）点击即筛选；当前筛选高亮 + 行数提示 + 清除筛选；保存后通过 `trace_filter` / `return` 保持筛选状态。
 - 问题追踪表：标题「问题追踪表」与「↑ 切换为正序 / ↓ 切换为倒序」「＋ 添加追踪项 / 保存追踪」同行、位于卡片右上；列表默认倒序（最新 id 在上）、NO. 也倒序编号（大号在上、小号在下）；点顺序按钮可整体切换正序（小号在上）/倒序；新增项在倒序时插入首行、正序时追加末行，NO. 自动接续；底部只保留软删除提示。
-- ISS 双向跳转：追踪表标题旁显示 `ISS-xxxx ↗` 链接，带 `from=trace&return=<当前追踪 URL>` 进入问题详情；详情页顶部出现「← 返回追踪表」，返回后保留所选问题、筛选与正/倒序。全局追踪页新增「全部问题一览」表格（ISS / 标题 / 状态 / Trace 完成 / 阻塞 / 5W2H / 更新时间 / 操作），每行 ISS 与标题均可直达详情并带回跳参数。
+- ISS 双向跳转：问题追踪表新增 **ISS 列**（第二列），每行显示 `ISS-xxxx ↗` 链接，带 `from=trace&return=<当前追踪 URL>` 进入问题详情；详情页顶部出现「← 返回追踪表」，返回后保留所选问题、筛选与正/倒序。全局追踪页另有「全部问题一览」表格（ISS / 标题 / 状态 / Trace 完成 / 阻塞 / 5W2H / 更新时间 / 操作），每行 ISS 与标题均可直达详情并带回跳参数。
 - 提报页 v2：三分区卡片（问题事实 / 5W2H 画像 / 影响与关联）+ 右侧实时完整度与查重提示 + 底部粘性提交栏；标题/描述字数统计、分诊必填徽标、CSP nonce 内联脚本（无内联事件）。
 
 ## 5. 代码

@@ -52,12 +52,12 @@ ui_check('提报页标注分诊必填维度', str_contains($newPage, '进入分�
 
 $tracePage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace.php');
 $traceTable = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-trace-table.php');
-ui_check('Trace 页面含 14 列表格', str_contains($traceTable, 'trace-table') && substr_count($traceTable, '<th') >= 14 && str_contains($traceTable, 'save_trace') && str_contains($tracePage, 'issue-trace-table.php'));
+ui_check('Trace 页面含 15 列表格（含 ISS 列）', str_contains($traceTable, 'trace-table') && substr_count($traceTable, '<th') >= 15 && str_contains($traceTable, 'trace-col-iss') && str_contains($traceTable, 'save_trace') && str_contains($tracePage, 'issue-trace-table.php'));
 ui_check('Trace KPI 可点击筛选列表', str_contains($traceTable, 'traceFilterUrl') && str_contains($traceTable, 'is-active') && str_contains($traceTable, 'trace_filter') && str_contains($traceTable, 'http_build_query'));
 ui_check('问题追踪表标题与操作位', str_contains($traceTable, '问题追踪表') && str_contains($traceTable, '添加追踪项') && str_contains($traceTable, '保存追踪') && str_contains($traceTable, 'trace-head-actions') && !str_contains($traceTable, '保存 Trace'));
 ui_check('新增追踪项置顶且默认倒序', str_contains($traceTable, 'insertBefore') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoIssueRepository.php'), 'ORDER BY id '));
 ui_check('问题追踪表支持正序/倒序切换', str_contains($traceTable, 'traceOrderUrl') && str_contains($traceTable, '切换为') && str_contains($traceTable, 'trace_order'));
-ui_check('追踪表含 ISS 详情链接与返回参数', str_contains($traceTable, 'trace-issue-link') && str_contains($traceTable, 'from=trace') && str_contains($traceTable, 'return='));
+ui_check('追踪表 ISS 列逐行链接详情', str_contains($traceTable, 'trace-iss-link') && str_contains($traceTable, 'from=trace') && str_contains($traceTable, 'return=') && !str_contains($traceTable, 'trace-issue-link"'));
 $globalHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace-global.php');
 $detailHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 ui_check('全局追踪页含全部问题一览', str_contains($globalHtml, 'trace-overview') && str_contains($globalHtml, '全部问题一览') && str_contains($globalHtml, 'from=trace'));

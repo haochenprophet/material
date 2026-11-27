@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-27T16:30:31+08:00",
+    "generated_at": "2026-11-27T16:34:40+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -4402,9 +4402,9 @@
             "mtime": "2026-11-25T21:29:09+08:00"
         },
         "docs/ISSUE-CENTER-5W2H.md": {
-            "size": 14143,
-            "sha256": "054b4bc72dd26e061e14d2bd4711a0933e62d0d1e2d1966bc3536a08c3ae17d6",
-            "mtime": "2026-11-27T16:30:06+08:00"
+            "size": 14316,
+            "sha256": "d8e60cc6db81c18d1b42fc1d625b588c3fe73e1e1316e12ca8b399304720c91b",
+            "mtime": "2026-11-27T16:34:12+08:00"
         },
         "docs/ISSUE-MANAGEMENT-RESEARCH-2026-11-27.md": {
             "size": 6888,
@@ -4864,7 +4864,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-27T16:19:19+08:00"
+            "mtime": "2026-11-27T16:31:00+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6497,9 +6497,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 97858,
-            "sha256": "6f7468b1de3c0641d779d49b510596e1f889fa28dc535988df9d4461d35116cc",
-            "mtime": "2026-11-27T16:29:33+08:00"
+            "size": 98275,
+            "sha256": "e9382a1c70643e157f7eb742120247d5838fa8b404b6c6900c9becec8c037500",
+            "mtime": "2026-11-27T16:33:59+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -7207,9 +7207,9 @@
             "mtime": "2026-11-27T14:41:45+08:00"
         },
         "tests/issue-center-ui.php": {
-            "size": 8579,
-            "sha256": "104db223901f0771d19a39a85e7558955ad42aa7f87f738a248b8ffc6f0196b3",
-            "mtime": "2026-11-27T16:29:48+08:00"
+            "size": 8682,
+            "sha256": "2a4184dd16f5000ec0da5d9247f0c34bcdafa96b831e64c7ff698a173ece7d94",
+            "mtime": "2026-11-27T16:33:59+08:00"
         },
         "tests/issue-management.php": {
             "size": 5520,
@@ -8447,9 +8447,9 @@
             "mtime": "2026-11-27T15:21:17+08:00"
         },
         "views/components/issue-trace-table.php": {
-            "size": 15621,
-            "sha256": "7648f0e612669500aa1f66238648a35c3790f77b6a7619de678fff45a70d42ae",
-            "mtime": "2026-11-27T16:29:17+08:00"
+            "size": 15994,
+            "sha256": "319eb1708f9a815695df6f79061df4e0f0e46dc065af88c21ca0f7d8a8823f82",
+            "mtime": "2026-11-27T16:33:53+08:00"
         },
         "views/components/reply-composer.php": {
             "size": 4491,

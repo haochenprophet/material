@@ -64,10 +64,7 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
   <?= $wrap ?>
   <div class="trace-section-head">
     <div class="trace-title">
-      <div class="trace-title-line">
-        <h2>问题追踪表</h2>
-        <a class="trace-issue-link" href="<?= Cui::url($issueDetailUrl) ?>" title="打开 ISS 问题详情；返回后回到问题追踪表">ISS <?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> ↗</a>
-      </div>
+      <h2>问题追踪表</h2>
       <span>NO. 按当前顺序自动编号 · 作废为软删除（可恢复）· 不物理删除 · <?= $editable ? '可编辑' : '只读' ?></span>
     </div>
     <?php if ($editable): ?>
@@ -90,6 +87,7 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
         <thead>
           <tr>
             <th class="trace-col-no">NO.</th>
+            <th class="trace-col-iss">ISS<span>问题单</span></th>
             <th>Timeline<span>时间点</span></th>
             <th class="trace-col-what">What Item<span>事项 *</span></th>
             <th>Type<span>类型</span></th>
@@ -107,11 +105,12 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
         </thead>
         <tbody id="traceRows">
           <?php if ($traces === []): ?>
-            <tr class="trace-empty-row"><td colspan="14"><?= $traceFilter === 'all' ? '还没有追踪项。点击右上角「＋ 添加追踪项」开始记录行动项、决策、风险与证据。' : '当前筛选（' . CuiHtml::e($traceFilterLabels[$traceFilter]) . '）下暂无追踪项。' ?></td></tr>
+            <tr class="trace-empty-row"><td colspan="15"><?= $traceFilter === 'all' ? '还没有追踪项。点击右上角「＋ 添加追踪项」开始记录行动项、决策、风险与证据。' : '当前筛选（' . CuiHtml::e($traceFilterLabels[$traceFilter]) . '）下暂无追踪项。' ?></td></tr>
           <?php endif; ?>
           <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); ?>
             <tr class="trace-row<?= $voided ? ' is-void' : '' ?>" data-row>
               <td class="trace-col-no"><span class="trace-no"><?= $traceIsAsc ? $i + 1 : count($traces) - $i ?></span><input type="hidden" name="rows[<?= $i ?>][id]" value="<?= (int) $row['id'] ?>"></td>
+              <td class="trace-col-iss"><a class="trace-iss-link" href="<?= Cui::url($issueDetailUrl) ?>" title="打开 <?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> 问题详情；返回后回到追踪表"><?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> ↗</a></td>
               <td><input class="input" type="datetime-local" name="rows[<?= $i ?>][timeline_at]" value="<?= CuiHtml::e($dt($row['timeline_at'])) ?>"<?= $editable ? '' : ' disabled' ?>></td>
               <td class="trace-col-what"><textarea class="input" name="rows[<?= $i ?>][what_item]" rows="2" maxlength="500" placeholder="要做什么"<?= $editable ? ' required' : ' disabled' ?>><?= CuiHtml::e((string) $row['what_item']) ?></textarea></td>
               <td><select class="input" name="rows[<?= $i ?>][item_type]"<?= $editable ? '' : ' disabled' ?>><?php foreach (PdoIssueRepository::TRACE_TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) $row['item_type'] ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
@@ -134,6 +133,7 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
       <template id="traceRowTpl">
         <tr class="trace-row is-new" data-row>
           <td class="trace-col-no"><span class="trace-no">__no__</span><input type="hidden" name="rows[__i__][id]" value="0"><button type="button" class="trace-remove" data-remove aria-label="移除未保存行" title="移除未保存行">×</button></td>
+          <td class="trace-col-iss"><a class="trace-iss-link" href="<?= Cui::url($issueDetailUrl) ?>" title="打开 <?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> 问题详情；返回后回到追踪表"><?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> ↗</a></td>
           <td><input class="input" type="datetime-local" name="rows[__i__][timeline_at]"></td>
           <td class="trace-col-what"><textarea class="input" name="rows[__i__][what_item]" rows="2" maxlength="500" placeholder="要做什么"></textarea></td>
           <td><select class="input" name="rows[__i__][item_type]"><?php foreach (PdoIssueRepository::TRACE_TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
