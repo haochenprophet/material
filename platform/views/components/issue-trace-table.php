@@ -19,10 +19,25 @@ $dt = static function ($value): string {
 $statusLabels = PdoIssueRepository::TRACE_STATUSES;
 $traceFilter = (string) ($traceFilter ?? 'all');
 if (!in_array($traceFilter, ['all', 'open', 'done', 'blocked', 'key'], true)) { $traceFilter = 'all'; }
+$traceOrder = (string) ($traceOrder ?? 'desc');
+if (!in_array($traceOrder, ['asc', 'desc'], true)) { $traceOrder = 'desc'; }
+$traceIsAsc = $traceOrder === 'asc';
 $traceBaseUrl = (string) ($traceBaseUrl ?? ('/issues/' . $issueId . '/trace'));
-$traceFilterUrl = static function (string $filter) use ($traceBaseUrl): string {
+$traceQuery = static function (array $params) use ($traceBaseUrl): string {
     $sep = str_contains($traceBaseUrl, '?') ? '&' : '?';
-    return $traceBaseUrl . $sep . 'trace=' . $filter;
+    return $traceBaseUrl . ($params === [] ? '' : $sep . http_build_query($params));
+};
+$traceFilterUrl = static function (string $filter) use ($traceQuery, $traceOrder): string {
+    $params = [];
+    if ($filter !== 'all') { $params['trace'] = $filter; }
+    if ($traceOrder === 'asc') { $params['trace_order'] = 'asc'; }
+    return $traceQuery($params);
+};
+$traceOrderUrl = static function () use ($traceQuery, $traceFilter, $traceOrder): string {
+    $params = [];
+    if ($traceFilter !== 'all') { $params['trace'] = $traceFilter; }
+    $params['trace_order'] = $traceOrder === 'asc' ? 'desc' : 'asc';
+    return $traceQuery($params);
 };
 $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '已完成', 'blocked' => '阻塞', 'key' => '关键项'];
 ?>
@@ -34,21 +49,22 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
   <a class="kpi<?= $traceFilter === 'key' ? ' is-active' : '' ?>" href="<?= Cui::url($traceFilterUrl('key')) ?>"<?= $traceFilter === 'key' ? ' aria-current="page"' : '' ?>><b><?= (int) $traceSummary['key'] ?></b><span>关键项</span><em>key</em></a>
 </div>
 <div class="trace-filter-bar">
-  <span>当前筛选：<b><?= CuiHtml::e($traceFilterLabels[$traceFilter]) ?></b> · <?= count($traces) ?> 行</span>
+  <span>当前筛选：<b><?= CuiHtml::e($traceFilterLabels[$traceFilter]) ?></b> · 顺序：<b><?= $traceIsAsc ? '正序（小号在上）' : '倒序（大号在上）' ?></b> · <?= count($traces) ?> 行</span>
   <?php if ($traceFilter !== 'all'): ?><a class="btn btn-sm" href="<?= Cui::url($traceFilterUrl('all')) ?>">清除筛选</a><?php endif; ?>
   <span class="hint">点击上方数字卡片可按「未完成 / 已完成 / 阻塞 / 关键项」独立筛选 Trace 列表。</span>
 </div>
 
 <section class="service-panel trace-panel">
-  <?php $wrap = $editable ? '<form method="post" action="' . Cui::url('/issues') . '" id="traceForm">' . Cui::csrfField() . '<input type="hidden" name="action" value="save_trace"><input type="hidden" name="issue_id" value="' . $issueId . '"><input type="hidden" name="trace_filter" value="' . CuiHtml::e($traceFilter) . '">' . (!empty($traceReturnUrl) ? '<input type="hidden" name="return" value="' . CuiHtml::e((string) $traceReturnUrl) . '">' : '') : '<div>'; ?>
+  <?php $wrap = $editable ? '<form method="post" action="' . Cui::url('/issues') . '" id="traceForm">' . Cui::csrfField() . '<input type="hidden" name="action" value="save_trace"><input type="hidden" name="issue_id" value="' . $issueId . '"><input type="hidden" name="trace_filter" value="' . CuiHtml::e($traceFilter) . '"><input type="hidden" name="trace_order" value="' . CuiHtml::e($traceOrder) . '">' . (!empty($traceReturnUrl) ? '<input type="hidden" name="return" value="' . CuiHtml::e((string) $traceReturnUrl) . '">' : '') : '<div>'; ?>
   <?= $wrap ?>
   <div class="trace-section-head">
     <div class="trace-title">
       <h2>问题追踪表</h2>
-      <span>NO. 自动编号 · 作废为软删除（可恢复）· 不物理删除 · <?= $editable ? '可编辑' : '只读' ?></span>
+      <span>NO. 按当前顺序自动编号 · 作废为软删除（可恢复）· 不物理删除 · <?= $editable ? '可编辑' : '只读' ?></span>
     </div>
     <?php if ($editable): ?>
       <div class="trace-head-actions">
+        <a class="btn" href="<?= Cui::url($traceOrderUrl()) ?>" title="切换全部行顺序"><?= $traceIsAsc ? '↓ 切换为倒序' : '↑ 切换为正序' ?></a>
         <button class="btn" type="button" id="traceAddRow">＋ 添加追踪项</button>
         <button class="btn btn-primary" type="submit">保存追踪</button>
       </div>
@@ -87,7 +103,7 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
           <?php endif; ?>
           <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); ?>
             <tr class="trace-row<?= $voided ? ' is-void' : '' ?>" data-row>
-              <td class="trace-col-no"><span class="trace-no"><?= $i + 1 ?></span><input type="hidden" name="rows[<?= $i ?>][id]" value="<?= (int) $row['id'] ?>"></td>
+              <td class="trace-col-no"><span class="trace-no"><?= $traceIsAsc ? $i + 1 : count($traces) - $i ?></span><input type="hidden" name="rows[<?= $i ?>][id]" value="<?= (int) $row['id'] ?>"></td>
               <td><input class="input" type="datetime-local" name="rows[<?= $i ?>][timeline_at]" value="<?= CuiHtml::e($dt($row['timeline_at'])) ?>"<?= $editable ? '' : ' disabled' ?>></td>
               <td class="trace-col-what"><textarea class="input" name="rows[<?= $i ?>][what_item]" rows="2" maxlength="500" placeholder="要做什么"<?= $editable ? ' required' : ' disabled' ?>><?= CuiHtml::e((string) $row['what_item']) ?></textarea></td>
               <td><select class="input" name="rows[<?= $i ?>][item_type]"<?= $editable ? '' : ' disabled' ?>><?php foreach (PdoIssueRepository::TRACE_TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) $row['item_type'] ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
@@ -140,28 +156,23 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
   var addBtn = document.getElementById('traceAddRow');
   if (!table || !tbody || !tpl || !addBtn) { return; }
   var nextIndex = <?= (int) (count($traces) + 1000) ?>;
+  var nextNo = <?= (int) (count($traces) + 1) ?>;
+  var ascending = <?= $traceIsAsc ? 'true' : 'false' ?>;
 
   function emptyRow() {
     var empty = tbody.querySelector('.trace-empty-row');
     if (empty) { empty.parentNode.removeChild(empty); }
   }
-  function renumber() {
-    var rows = tbody.querySelectorAll('tr[data-row]');
-    rows.forEach(function (row, i) {
-      var no = row.querySelector('.trace-no');
-      if (no) { no.textContent = String(i + 1); }
-    });
-  }
   addBtn.addEventListener('click', function () {
     emptyRow();
-    var html = tpl.innerHTML.replace(/__i__/g, String(nextIndex)).replace(/__no__/g, '1');
+    var html = tpl.innerHTML.replace(/__i__/g, String(nextIndex)).replace(/__no__/g, String(nextNo));
     nextIndex += 1;
+    nextNo += 1;
     var temp = document.createElement('tbody');
     temp.innerHTML = html.trim();
     var row = temp.querySelector('tr');
     if (!row) { return; }
-    tbody.insertBefore(row, tbody.firstChild);
-    renumber();
+    if (ascending) { tbody.appendChild(row); } else { tbody.insertBefore(row, tbody.firstChild); }
     var first = row.querySelector('[name$="[what_item]"]');
     if (first) { first.focus(); }
   });
@@ -169,7 +180,7 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
     var btn = event.target.closest('[data-remove]');
     if (!btn) { return; }
     var row = btn.closest('tr[data-row]');
-    if (row) { row.parentNode.removeChild(row); renumber(); }
+    if (row) { row.parentNode.removeChild(row); }
   });
 })();
 </script>

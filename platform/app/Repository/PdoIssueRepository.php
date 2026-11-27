@@ -818,10 +818,11 @@ final class PdoIssueRepository
     /**
      * @return array<int,array<string,mixed>>
      */
-    public function traces(int $issueId, bool $includeVoided = true): array
+    public function traces(int $issueId, bool $includeVoided = true, string $order = 'desc'): array
     {
         if (!$this->hasTrace()) { return []; }
-        $sql = 'SELECT * FROM sc_issue_trace WHERE issue_id=?' . ($includeVoided ? '' : ' AND voided_at IS NULL') . ' ORDER BY seq_no DESC, id DESC';
+        $direction = strtolower($order) === 'asc' ? 'ASC' : 'DESC';
+        $sql = 'SELECT * FROM sc_issue_trace WHERE issue_id=?' . ($includeVoided ? '' : ' AND voided_at IS NULL') . ' ORDER BY id ' . $direction;
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$issueId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
@@ -894,18 +895,20 @@ final class PdoIssueRepository
         $inserted = 0;
         $updated = 0;
         $voided = 0;
+        $maxSeqStmt = $this->pdo->prepare('SELECT COALESCE(MAX(seq_no),0) FROM sc_issue_trace WHERE issue_id=?');
+        $maxSeqStmt->execute([$issueId]);
+        $maxSeq = (int) $maxSeqStmt->fetchColumn();
         $this->pdo->beginTransaction();
         try {
             foreach ($clean as $index => $item) {
-                // 默认倒序：列表按 seq_no DESC 展示，POST 顺序为页面从上到下，顶部行给最大 seq。
-                $seq = count($clean) - $index;
                 if ((int) $item['id'] > 0) {
-                    $stmt = $this->pdo->prepare('UPDATE sc_issue_trace SET seq_no=?, timeline_at=?, what_item=?, item_type=?, trace_ref=?, status=?, who_leading=?, when_target=?, stage=?, trace_level=?, is_key=?, why_do=?, how_do=?, remark=?, voided_at=?, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE id=? AND issue_id=?');
-                    $stmt->execute([$seq, $item['timeline_at'], $item['what_item'], $item['item_type'], $item['trace_ref'], $item['status'], $item['who_leading'], $item['when_target'], $item['stage'], $item['trace_level'], $item['is_key'], $item['why_do'], $item['how_do'], $item['remark'], $item['voided_at'], $actorId, (int) $item['id'], $issueId]);
+                    $stmt = $this->pdo->prepare('UPDATE sc_issue_trace SET timeline_at=?, what_item=?, item_type=?, trace_ref=?, status=?, who_leading=?, when_target=?, stage=?, trace_level=?, is_key=?, why_do=?, how_do=?, remark=?, voided_at=?, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE id=? AND issue_id=?');
+                    $stmt->execute([$item['timeline_at'], $item['what_item'], $item['item_type'], $item['trace_ref'], $item['status'], $item['who_leading'], $item['when_target'], $item['stage'], $item['trace_level'], $item['is_key'], $item['why_do'], $item['how_do'], $item['remark'], $item['voided_at'], $actorId, (int) $item['id'], $issueId]);
                     $updated++;
                 } else {
+                    $maxSeq++;
                     $stmt = $this->pdo->prepare('INSERT INTO sc_issue_trace (issue_id,seq_no,timeline_at,what_item,item_type,trace_ref,status,who_leading,when_target,stage,trace_level,is_key,why_do,how_do,remark,voided_at,created_by,updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-                    $stmt->execute([$issueId, $seq, $item['timeline_at'], $item['what_item'], $item['item_type'], $item['trace_ref'], $item['status'], $item['who_leading'], $item['when_target'], $item['stage'], $item['trace_level'], $item['is_key'], $item['why_do'], $item['how_do'], $item['remark'], $item['voided_at'], $actorId, $actorId]);
+                    $stmt->execute([$issueId, $maxSeq, $item['timeline_at'], $item['what_item'], $item['item_type'], $item['trace_ref'], $item['status'], $item['who_leading'], $item['when_target'], $item['stage'], $item['trace_level'], $item['is_key'], $item['why_do'], $item['how_do'], $item['remark'], $item['voided_at'], $actorId, $actorId]);
                     $inserted++;
                 }
                 if ($item['status'] === 'void') { $voided++; }

@@ -16,7 +16,9 @@ if ($issue === null || $repo === null || !$repo->canView($issue, $uid, $role)) {
 $hasTrace = $repo->hasTrace();
 $traceFilter = (string) ($_GET['trace'] ?? 'all');
 if (!in_array($traceFilter, ['all', 'open', 'done', 'blocked', 'key'], true)) { $traceFilter = 'all'; }
-$traces = $repo->filterTraces($repo->traces($issueId), $traceFilter);
+$traceOrder = (string) ($_GET['trace_order'] ?? 'desc');
+if (!in_array($traceOrder, ['asc', 'desc'], true)) { $traceOrder = 'desc'; }
+$traces = $repo->filterTraces($repo->traces($issueId, true, $traceOrder), $traceFilter);
 $traceSummary = $repo->traceSummary($issueId);
 $traceBaseUrl = '/issues/' . $issueId . '/trace';
 $closed = (string) $issue['state'] === 'closed';

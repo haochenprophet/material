@@ -1137,8 +1137,7 @@ final class CuiRouter
                     $rows = $_POST['rows'] ?? [];
                     if (!is_array($rows)) { throw new InvalidArgumentException('Trace 数据格式非法'); }
                     $result = $repo->saveTraces($issueId, $rows, $uid);
-                    Cui::flash('issue_notice', 'Trace 已保存：新增 ' . $result['inserted'] . ' 行 / 更新 ' . $result['updated'] . ' 行');
-                } elseif ($action === 'verify') {
+                    Cui::flash('issue_notice', 'Trace 已保存：新增 ' . $result['inserted'] . ' 行 / 更新 ' . $result['updated'] . ' 行');                } elseif ($action === 'verify') {
                     if ($role !== 'admin') { throw new RuntimeException('只有平台管理员可以登记验证结果'); }
                     $repo->setVerify($issueId, (string) ($_POST['verify_result'] ?? 'pending'), (string) ($_POST['verify_note'] ?? ''), $uid);
                     Cui::flash('issue_notice', '验证结果已登记');
@@ -1179,6 +1178,10 @@ final class CuiRouter
             $traceFilter = (string) ($_POST['trace_filter'] ?? '');
             if ($action === 'save_trace' && in_array($traceFilter, ['open', 'done', 'blocked', 'key'], true)) {
                 $back .= (str_contains($back, '?') ? '&' : '?') . 'trace=' . $traceFilter;
+            }
+            $traceOrder = (string) ($_POST['trace_order'] ?? 'desc');
+            if ($action === 'save_trace' && $traceOrder === 'asc') {
+                $back .= (str_contains($back, '?') ? '&' : '?') . 'trace_order=asc';
             }
             $rawReturn = trim((string) ($_POST['return'] ?? ''));
             if ($action === 'save_trace' && $rawReturn !== '') {

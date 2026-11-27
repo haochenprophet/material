@@ -28,7 +28,9 @@ if ($selected === null && $issues !== []) {
 $hasTrace = $repo !== null && $repo->hasTrace();
 $traceFilter = (string) ($_GET['trace'] ?? 'all');
 if (!in_array($traceFilter, ['all', 'open', 'done', 'blocked', 'key'], true)) { $traceFilter = 'all'; }
-$traces = $selected !== null ? $repo->filterTraces($repo->traces($selectedId), $traceFilter) : [];
+$traceOrder = (string) ($_GET['trace_order'] ?? 'desc');
+if (!in_array($traceOrder, ['asc', 'desc'], true)) { $traceOrder = 'desc'; }
+$traces = $selected !== null ? $repo->filterTraces($repo->traces($selectedId, true, $traceOrder), $traceFilter) : [];
 $traceSummary = $selected !== null ? $repo->traceSummary($selectedId) : ['total' => 0, 'open' => 0, 'done' => 0, 'blocked' => 0, 'key' => 0, 'voided' => 0];
 $traceBaseUrl = '/issues/trace?issue=' . $selectedId;
 $closed = $selected !== null && (string) $selected['state'] === 'closed';
@@ -72,6 +74,7 @@ if (!$hasTrace) {
       </select>
       <button class="btn btn-primary" type="submit">切换问题</button>
       <?php if ($traceFilter !== 'all'): ?><input type="hidden" name="trace" value="<?= CuiHtml::e($traceFilter) ?>"><?php endif; ?>
+      <?php if ($traceOrder === 'asc'): ?><input type="hidden" name="trace_order" value="asc"><?php endif; ?>
       <a class="btn" href="<?= Cui::url('/issues?status=') ?>">问题中心</a>
     </form>
     <p class="hint">共 <?= count($issues) ?> 个可见问题；切换问题后保存只影响当前问题。作废为软删除，可恢复。</p>
@@ -91,6 +94,6 @@ if (!$hasTrace) {
 </section>
 <?php if ($selected !== null): ?>
   <?php $issue = $selected; // 共享 Trace 表格组件入参 ?>
-  <?php $traceReturnUrl = '/issues/trace?issue=' . $selectedId . ($traceFilter !== 'all' ? '&trace=' . $traceFilter : ''); ?>
+  <?php $traceReturnUrl = '/issues/trace?issue=' . $selectedId . ($traceFilter !== 'all' ? '&trace=' . $traceFilter : '') . ($traceOrder === 'asc' ? '&trace_order=asc' : ''); ?>
   <?php require PLATFORM_PATH . '/views/components/issue-trace-table.php'; ?>
 <?php endif; ?>

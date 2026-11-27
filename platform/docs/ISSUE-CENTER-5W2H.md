@@ -106,7 +106,7 @@ CREATE TABLE IF NOT EXISTS sc_issue_trace (
 - UI 增强：6 个问题页面共享 tabs（问题中心 / 提报 / 看板 / 报告 / 导出）、列表快捷筛选与 5W2H 进度条、详情页 5W2H 画像卡、闭环后 5W2H 只读留档。
 - 工作台整合：问题详情内嵌「5W2H 画像 + 问题 Trace 摘要 + 时间线」，详情/追踪/Trace 三页共享二级导航（概览 / 5W2H 追踪 / 问题追踪 / 时间线锚点）；列表、看板、报告、导出共用同一 Trace 统计；`/issues/trace` 为全局入口，与单问题 Trace 页复用同一可编辑表格组件。
 - Trace 列表筛选：顶部 KPI 卡片（Trace 行数/未完成/已完成/阻塞/关键项）点击即筛选；当前筛选高亮 + 行数提示 + 清除筛选；保存后通过 `trace_filter` / `return` 保持筛选状态。
-- 问题追踪表：标题「问题追踪表」与「＋ 添加追踪项 / 保存追踪」按钮同行、位于卡片右上；列表默认倒序（`seq_no DESC`），新加入的追踪项显示在最上方；新增行插入表格首行，NO. 按当前显示顺序重排；底部只保留软删除提示。
+- 问题追踪表：标题「问题追踪表」与「↑ 切换为正序 / ↓ 切换为倒序」「＋ 添加追踪项 / 保存追踪」同行、位于卡片右上；列表默认倒序（最新 id 在上）、NO. 也倒序编号（大号在上、小号在下）；点顺序按钮可整体切换正序（小号在上）/倒序；新增项在倒序时插入首行、正序时追加末行，NO. 自动接续；底部只保留软删除提示。
 - 提报页 v2：三分区卡片（问题事实 / 5W2H 画像 / 影响与关联）+ 右侧实时完整度与查重提示 + 底部粘性提交栏；标题/描述字数统计、分诊必填徽标、CSP nonce 内联脚本（无内联事件）。
 
 ## 5. 代码
@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS sc_issue_trace (
 - 视图：[issue-new.php](<views/pages/issue-new.php>)、[issue-board.php](<views/pages/issue-board.php>)、[issue-report.php](<views/pages/issue-report.php>)、[issue-track.php](<views/pages/issue-track.php>)、[issue-trace.php](<views/pages/issue-trace.php>)、[issue-trace-global.php](<views/pages/issue-trace-global.php>)
 - 共享组件：[issue-tabs.php](<views/components/issue-tabs.php>)、[issue-subnav.php](<views/components/issue-subnav.php>)、[issue-trace-table.php](<views/components/issue-trace-table.php>)（单问题/全局 Trace 复用）
 - 整合查询：`tracking()` 一次返回 issue/5W2H/stage/risk/notes/events/links/traces/trace_summary；`traceStatsMap()` 供列表、看板、报告、导出复用；`save5W2H()/setVerify()/saveTraces()` 统一刷新 `sc_issue.updated_at` 与事件时间线
-- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-trace.php](<tests/issue-trace.php>)：17 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：39 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 77 PASS；verify.php 1118 PASS。
+- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-trace.php](<tests/issue-trace.php>)：18 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：40 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 77 PASS；verify.php 1118 PASS。
 - 共享 UI：[issue-tabs.php](<views/components/issue-tabs.php>)（问题中心导航）；`public/assets/css/app-extra.css` 新增 tabs / 快捷筛选 / 进度条 / 只读态样式。
 - 线上只读冒烟：`hasW5H2=yes`、列表/看板/报告/导出/相似问题均返回正常（未写入任何问题数据）。
 
