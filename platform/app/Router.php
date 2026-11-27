@@ -1155,7 +1155,13 @@ final class CuiRouter
                     Cui::flash('issue_notice', '问题已重新打开，5W2H 验证结果需要重新登记');
                 } else {
                     if ($role !== 'admin') { throw new RuntimeException('没有管理该问题的权限'); }
-                    if ($action === 'assign') {
+                    if ($action === 'pause_sla') {
+                        $ok = $repo->pauseSla($issueId, $uid, (string) ($_POST['reason'] ?? ''));
+                        Cui::flash('issue_notice', $ok ? 'SLA 已暂停' : 'SLA 当前已暂停或表未初始化');
+                    } elseif ($action === 'resume_sla') {
+                        $ok = $repo->resumeSla($issueId, $uid, (string) ($_POST['reason'] ?? ''));
+                        Cui::flash('issue_notice', $ok ? 'SLA 已恢复' : 'SLA 当前未暂停');
+                    } elseif ($action === 'assign') {
                         $repo->assign($issueId, (int) ($_POST['assignee_user_id'] ?? 0), $uid);
                         Cui::flash('issue_notice', '已分派');
                     } elseif ($action === 'status') {
@@ -1175,7 +1181,7 @@ final class CuiRouter
             } catch (Throwable $e) {
                 Cui::flash('issue_error', $e->getMessage());
             }
-            $trackActions = ['save_5w2h', 'verify', 'close_5w2h', 'reopen'];
+            $trackActions = ['save_5w2h', 'verify', 'close_5w2h', 'reopen', 'pause_sla', 'resume_sla'];
             $issueId = (int) ($_POST['issue_id'] ?? 0);
             $back = $issueId > 0 && in_array($action, $trackActions, true) ? '/issues/' . $issueId . '/track' : ($issueId > 0 ? '/issues/' . $issueId : '/issues');
             if ($action === 'save_trace' && $issueId > 0) { $back = '/issues/' . $issueId . '/trace'; }

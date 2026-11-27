@@ -60,6 +60,100 @@ final class PdoIssueRepository
     {
     }
 
+    /** 默认路由：按问题类型/角色/优先级分配到队列。 */
+    public static function routeQueue(string $type, string $scope, string $priority, string $severity): string
+    {
+        if (in_array($priority, ['urgent', 'high'], true) || $severity === 'S1') { return 'escalation'; }
+        return match ($type) {
+            'quality' => 'quality',
+            'order' => 'order_ops',
+            'bom' => 'supply_chain',
+            'dispute' => 'risk_control',
+            'customer' => $scope === 'enterprise' ? 'enterprise_service' : 'customer_service',
+            default => 'triage',
+        };
+    }
+
+    /** @return array<string,mixed>|null */
+    public function slaInfo(int $issueId): ?array
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_sla WHERE issue_id=?');
+            $stmt->execute([$issueId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            return is_array($row) ? $row : null;
+        } catch (Throwable) { return null; }
+    }
+
+    public function hasSlaTable(): bool
+    {
+        try { return $this->pdo->query('SELECT 1 FROM sc_issue_sla LIMIT 1') !== false; } catch (Throwable) { return false; }
+    }
+
+    private function ensureSlaSnapshot(int $issueId): void
+    {
+        try {
+            $issue = $this->find($issueId);
+            if ($issue === null) { return; }
+            $exists = $this->pdo->prepare('SELECT 1 FROM sc_issue_sla WHERE issue_id=?');
+            $exists->execute([$issueId]);
+            if ($exists->fetchColumn() !== false) { return; }
+            $first = date('Y-m-d H:i:s', strtotime((string) $issue['created_at']) + min(self::SLA_HOURS[(string) $issue['priority']] ?? 24, self::SLA_SEVERITY_HOURS[(string) $issue['severity']] ?? 24) * 3600);
+            $stmt = $this->pdo->prepare('INSERT INTO sc_issue_sla (issue_id,policy_code,first_response_due_at,resolution_due_at,first_response_at,resolved_at) VALUES (?,?,?,?,?,?)');
+            $stmt->execute([$issueId, 'default-v1', $first, $issue['sla_due_at'], $issue['first_response_at'], $issue['resolved_at']]);
+        } catch (Throwable) { /* optional 091 table */ }
+    }
+
+    public function pauseSla(int $issueId, ?int $actorId, string $reason = ''): bool
+    {
+        $this->ensureSlaSnapshot($issueId);
+        $stmt = $this->pdo->prepare('UPDATE sc_issue_sla SET paused_at=COALESCE(paused_at,CURRENT_TIMESTAMP), pause_reason=? WHERE issue_id=? AND paused_at IS NULL');
+        $stmt->execute([mb_substr($reason, 0, 255), $issueId]);
+        if ($stmt->rowCount() > 0) {
+            $this->event($issueId, $actorId, 'sla_paused', [], ['reason' => $reason], 'SLA 暂停');
+            return true;
+        }
+        return false;
+    }
+
+    public function resumeSla(int $issueId, ?int $actorId, string $reason = ''): bool
+    {
+        $info = $this->slaInfo($issueId);
+        if ($info === null || empty($info['paused_at'])) { return false; }
+        $paused = max(0, time() - (int) strtotime((string) $info['paused_at']));
+        $seconds = (int) ($info['paused_seconds'] ?? 0) + $paused;
+        $this->pdo->prepare('UPDATE sc_issue_sla SET paused_at=NULL, paused_seconds=?, pause_reason=NULL WHERE issue_id=?')->execute([$seconds, $issueId]);
+        $due = strtotime((string) ($info['resolution_due_at'] ?? '')) + $paused;
+        if ($due > 0) {
+            $this->pdo->prepare('UPDATE sc_issue SET sla_due_at=? WHERE id=?')->execute([date('Y-m-d H:i:s', $due), $issueId]);
+            $this->pdo->prepare('UPDATE sc_issue_sla SET resolution_due_at=? WHERE issue_id=?')->execute([date('Y-m-d H:i:s', $due), $issueId]);
+        }
+        $this->event($issueId, $actorId, 'sla_resumed', [], ['paused_seconds' => $seconds], $reason !== '' ? $reason : 'SLA 恢复');
+        return true;
+    }
+
+    /** CSAT：关闭后邀请，唯一 token；返回 token 或 null。 */
+    public function inviteCsat(int $issueId): ?string
+    {
+        try {
+            $exists = $this->pdo->prepare('SELECT token FROM sc_issue_csat WHERE issue_id=?');
+            $exists->execute([$issueId]);
+            $token = $exists->fetchColumn();
+            if ($token !== false) { return (string) $token; }
+            $token = bin2hex(random_bytes(24));
+            $this->pdo->prepare('INSERT INTO sc_issue_csat (issue_id,token,invited_at) VALUES (?,?,CURRENT_TIMESTAMP)')->execute([$issueId, $token]);
+            return $token;
+        } catch (Throwable) { return null; }
+    }
+
+    public function submitCsat(string $token, int $score, string $comment = ''): bool
+    {
+        if ($score < 1 || $score > 5) { throw new InvalidArgumentException('满意度评分必须为 1-5'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_issue_csat SET score=?, comment=?, submitted_at=CURRENT_TIMESTAMP WHERE token=? AND submitted_at IS NULL');
+        $stmt->execute([$score, mb_substr($comment, 0, 2000), $token]);
+        return $stmt->rowCount() > 0;
+    }
+
     /** @param array<string,mixed> $data */
     public function create(array $data, ?int $actorId = null, bool $seedTrace = true): int
     {
@@ -89,6 +183,8 @@ final class PdoIssueRepository
         $slaDue = date('Y-m-d H:i:s', time() + $slaHours * 3600);
         $no = 'ISS-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 6));
         $labels = $this->normalizeLabels($data['labels'] ?? []);
+        $queueCode = trim((string) ($data['queue_code'] ?? ''));
+        if ($queueCode === '') { $queueCode = self::routeQueue($type, $scope, $priority, $severity); }
         $this->pdo->beginTransaction();
         try {
             $stmt = $this->pdo->prepare('INSERT INTO sc_issue (issue_no,issue_type,scope_type,owner_party_id,title,description,source_channel,source_ref_type,source_ref_id,reporter_user_id,reporter_role,reporter_contact,assignee_user_id,queue_code,priority,severity,status_code,state,labels_json,sla_due_at,idempotency_key) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
@@ -103,7 +199,7 @@ final class PdoIssueRepository
                 trim((string) ($data['reporter_role'] ?? $scope)) ?: $scope,
                 trim((string) ($data['reporter_contact'] ?? '')) ?: null,
                 isset($data['assignee_user_id']) && (int) $data['assignee_user_id'] > 0 ? (int) $data['assignee_user_id'] : null,
-                trim((string) ($data['queue_code'] ?? 'triage')) ?: 'triage',
+                $queueCode,
                 $priority, $severity,
                 isset($data['assignee_user_id']) && (int) $data['assignee_user_id'] > 0 ? 'todo' : 'triage',
                 'open', $labels === [] ? null : json_encode($labels, JSON_UNESCAPED_UNICODE), $slaDue,
@@ -118,6 +214,7 @@ final class PdoIssueRepository
         if ($reporter > 0) { $this->watch($id, $reporter); }
         $this->event($id, $actorId, 'created', [], ['status_code' => 'triage', 'priority' => $priority, 'severity' => $severity], '创建问题');
         $this->pdo->commit();
+        try { $this->ensureSlaSnapshot($id); } catch (Throwable) { /* optional 091 */ }
         if (!empty($data['assignee_user_id'])) {
             $this->assign($id, (int) $data['assignee_user_id'], $actorId);
         }

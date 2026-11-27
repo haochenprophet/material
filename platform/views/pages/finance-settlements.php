@@ -23,7 +23,7 @@ echo CuiPageHeader::render([
     'subtitle' => '结算计划 → 提交复核 → 复核通过 → 放款/取消；金额公式与事件全程留痕，放款通知 dry-run。',
     'actions' => [
         CuiButton::render(['label' => '新建结算计划', 'variant' => 'primary', 'icon' => 'plus', 'href' => '#settlement-create']),
-        CuiButton::render(['label' => '财务报表', 'icon' => 'list', 'href' => '/finance/statements']),
+        CuiButton::render(['label' => '问题反馈', 'href' => '/issues/new?source_channel=order&source_ref_type=settlement&title=' . rawurlencode('结算问题')]), CuiButton::render(['label' => '财务报表', 'icon' => 'list', 'href' => '/finance/statements']),
     ],
 ]);
 

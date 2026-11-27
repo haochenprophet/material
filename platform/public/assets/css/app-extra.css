@@ -1159,3 +1159,5 @@ body.emoji-open{overflow:hidden}
 .issue-kpis a.kpi.is-active{border-color:#0071e3;background:#f0f7ff}
 .issue-kpis a.kpi.is-loading{opacity:.55;pointer-events:none}
 .issue-kpis a.kpi:focus-visible{outline:3px solid rgba(0,113,227,.35);outline-offset:2px}
+.issue-sla-pause{display:flex;flex-direction:column;gap:5px;margin-top:8px;padding:8px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;font-size:10.5px}
+.issue-sla-pause b{font-size:11px}.issue-sla-pause span{color:#92400e}.issue-sla-pause form{display:flex;gap:4px;align-items:center}.issue-sla-pause .input{min-height:28px;font-size:10px}

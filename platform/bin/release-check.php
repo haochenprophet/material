@@ -204,6 +204,7 @@ $checks = [
     'issue_5w2h' => PLATFORM_PATH . '/tests/issue-5w2h.php',
     'issue_center_ui' => PLATFORM_PATH . '/tests/issue-center-ui.php',
     'issue_trace' => PLATFORM_PATH . '/tests/issue-trace.php',
+    'issue_operations' => PLATFORM_PATH . '/tests/issue-operations.php',
     'file_management' => PLATFORM_PATH . '/tests/file-management.php',
     'task_management' => PLATFORM_PATH . '/tests/task-management.php',
     'seo' => PLATFORM_PATH . '/tests/seo.php',

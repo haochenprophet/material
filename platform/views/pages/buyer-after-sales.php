@@ -24,7 +24,7 @@ echo CuiPageHeader::render([
     'actions' => [
         CuiButton::render(['label' => '新建售后', 'variant' => 'primary', 'icon' => 'plus', 'href' => '#after-sales-create']),
         CuiButton::render(['label' => '订单', 'icon' => 'list', 'href' => '/buyer/orders']),
-        CuiButton::render(['label' => '支付', 'icon' => 'list', 'href' => '/buyer/payments']),
+        CuiButton::render(['label' => '问题反馈', 'href' => '/issues/new?source_channel=order&source_ref_type=after_sales&title=' . rawurlencode('售后问题')]), CuiButton::render(['label' => '支付', 'icon' => 'list', 'href' => '/buyer/payments']),
     ],
 ]);
 

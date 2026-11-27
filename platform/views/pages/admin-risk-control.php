@@ -23,7 +23,7 @@ echo CuiPageHeader::render([
     'subtitle' => '评估 → 复核 → 放行/拦截 → 关闭；风险分与命中规则全程留痕，黑名单通知 dry-run。',
     'actions' => [
         CuiButton::render(['label' => '发起评估', 'variant' => 'primary', 'icon' => 'plus', 'href' => '#risk-evaluate']),
-        CuiButton::render(['label' => '发布流水线', 'icon' => 'list', 'href' => '/admin/release-pipeline']),
+        CuiButton::render(['label' => '问题反馈', 'href' => '/issues/new?source_channel=api&source_ref_type=risk&title=' . rawurlencode('风控问题')]), CuiButton::render(['label' => '发布流水线', 'icon' => 'list', 'href' => '/admin/release-pipeline']),
     ],
 ]);
 

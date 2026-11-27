@@ -15,6 +15,7 @@ $tracking = Issue5W2H::tracking($issue, $w);
 $comp = Issue5W2H::completeness($w);
 $closure = Issue5W2H::closureQuality($w);
 $gate = Issue5W2H::closureGate($w);
+$slaInfo = $repo->slaInfo((int) $issue['id']);
 $traceSummary = $repo->traceSummary((int) $issue['id']);
 $isAdmin = $role === 'admin';
 $users = $repo->users();
@@ -80,6 +81,9 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <dt>问题 Trace</dt><dd>完成 <?= (int) $traceSummary['done'] ?>/<?= max(0, (int) $traceSummary['total'] - (int) $traceSummary['voided']) ?>（<a href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/trace') ?>">查看 / 编辑</a>）</dd>
       </dl>
       <?php if ($isAdmin && (string) $issue['state'] === 'open'): ?>
+        <div class="issue-sla-pause"><b>SLA 暂停</b><?php if (!empty($slaInfo['paused_at'])): ?><span>已暂停：<?= CuiHtml::e((string) $slaInfo['paused_at']) ?> · 累计 <?= (int) ($slaInfo['paused_seconds'] ?? 0) ?> 秒</span><form method="post" action="<?= Cui::url('/issues') ?>"><?= Cui::csrfField() ?><input type="hidden" name="action" value="resume_sla"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>"><input class="input" name="reason" placeholder="恢复原因"><button class="btn btn-sm" type="submit">恢复 SLA</button></form><?php else: ?><form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form"><?= Cui::csrfField() ?><input type="hidden" name="action" value="pause_sla"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>"><input class="input" name="reason" placeholder="暂停原因（等客户/物流/质检）"><button class="btn btn-sm" type="submit">暂停 SLA</button></form><?php endif; ?></div>
+      <?php endif; ?>
+<?php if ($isAdmin && (string) $issue['state'] === 'open'): ?>
         <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">
           <?= Cui::csrfField() ?><input type="hidden" name="action" value="status"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
           <select class="input" name="status_code"><?php foreach (PdoIssueRepository::STATUSES as $code => $meta): ?><option value="<?= CuiHtml::e($code) ?>"<?= $code === (string) $issue['status_code'] ? ' selected' : '' ?>><?= CuiHtml::e((string) $meta[0]) ?></option><?php endforeach; ?></select>

@@ -8,7 +8,7 @@ echo CuiPageHeader::render([
     'title' => $qc['id'],
     'subtitle' => $qc['material'] . ' · 批号 ' . $qc['batch'] . ' · 数量 ' . $qc['qty'],
     'meta' => CuiBadge::render($qc['due'], 'warn'),
-    'actions' => [CuiButton::render(['label' => '查看 SOP', 'icon' => 'file']), CuiButton::render(['label' => '转外协', 'variant' => 'ghost'])],
+    'actions' => [CuiButton::render(['label' => '问题反馈', 'href' => '/issues/new?source_channel=qc&source_ref_type=qc&source_ref_id=' . rawurlencode((string) $qc['id']) . '&title=' . rawurlencode('质检 ' . $qc['id'] . ' 问题')]), CuiButton::render(['label' => '查看 SOP', 'icon' => 'file']), CuiButton::render(['label' => '转外协', 'variant' => 'ghost'])],
 ]);
 
 echo '<div class="qc-grid">';

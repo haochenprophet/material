@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+$pass = 0;
+$fail = 0;
+function io_check(string $label, bool $ok): void
+{
+    global $pass, $fail;
+    if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; }
+    else { $fail++; echo '  FAIL  ' . $label . PHP_EOL; }
+}
+echo 'Issue operations tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+$pdo = new PDO('sqlite::memory:');
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pdo->exec("CREATE TABLE sc_issue (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_no TEXT UNIQUE,issue_type TEXT,scope_type TEXT,owner_party_id INT,title TEXT,description TEXT,source_channel TEXT,source_ref_type TEXT,source_ref_id TEXT,reporter_user_id INT,reporter_role TEXT,reporter_contact TEXT,assignee_user_id INT,queue_code TEXT,priority TEXT,severity TEXT,status_code TEXT,state TEXT,labels_json TEXT,sla_due_at TEXT,first_response_at TEXT,resolved_at TEXT,closed_at TEXT,reopen_count INT DEFAULT 0,duplicate_of_id INT,idempotency_key TEXT UNIQUE,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP)");
+$pdo->exec("CREATE TABLE sc_issue_note (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INT,user_id INT,note_type TEXT,body TEXT,meta_json TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)");
+$pdo->exec("CREATE TABLE sc_issue_event (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INT,actor_user_id INT,event_type TEXT,from_json TEXT,to_json TEXT,note TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)");
+$pdo->exec("CREATE TABLE sc_issue_link (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INT,linked_issue_id INT,relation TEXT,created_by INT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)");
+$pdo->exec("CREATE TABLE sc_issue_watcher (issue_id INT,user_id INT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(issue_id,user_id))");
+$pdo->exec("CREATE TABLE sc_todo (id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INT,issue_id INT,action TEXT,state TEXT,dedupe_key TEXT UNIQUE,created_at TEXT DEFAULT CURRENT_TIMESTAMP,done_at TEXT)");
+$pdo->exec("CREATE TABLE sc_issue_sla (issue_id INTEGER PRIMARY KEY,policy_code TEXT,first_response_due_at TEXT,resolution_due_at TEXT,first_response_at TEXT,resolved_at TEXT,paused_at TEXT,paused_seconds INT DEFAULT 0,pause_reason TEXT,escalation_level INT DEFAULT 0,last_escalated_at TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP)");
+$pdo->exec("CREATE TABLE sc_issue_csat (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INT,token TEXT UNIQUE,score INT,comment TEXT,invited_at TEXT,submitted_at TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)");
+$repo = new PdoIssueRepository($pdo);
+$id = $repo->create(['title' => '订单异常', 'description' => '交付延迟', 'issue_type' => 'order', 'priority' => 'normal', 'severity' => 'S3', 'reporter_user_id' => 7], 7);
+$issue = $repo->find($id);
+io_check('默认路由 order_ops', $issue['queue_code'] === 'order_ops');
+io_check('SLA 快照创建', $repo->slaInfo($id) !== null);
+io_check('SLA 暂停', $repo->pauseSla($id, 1, '等物流') && $repo->slaInfo($id)['paused_at'] !== null);
+$before = $repo->find($id)['sla_due_at'];
+io_check('SLA 恢复', $repo->resumeSla($id, 1, '物流恢复'));
+io_check('SLA 恢复延长截止', strtotime((string) $repo->find($id)['sla_due_at']) >= strtotime((string) $before));
+$id2 = $repo->create(['title' => '质检异常', 'description' => '批次划伤', 'issue_type' => 'quality', 'priority' => 'urgent', 'severity' => 'S1', 'reporter_user_id' => 7], 7);
+io_check('紧急问题升级队列', $repo->find($id2)['queue_code'] === 'escalation');
+$token = $repo->inviteCsat($id);
+io_check('CSAT 邀请', is_string($token) && strlen($token) === 48);
+io_check('CSAT 提交', $repo->submitCsat((string) $token, 5, '处理及时'));
+io_check('CSAT 不可重复提交', !$repo->submitCsat((string) $token, 4, 'x'));
+$bad = false;
+try { $repo->submitCsat('invalid-token', 9); } catch (Throwable) { $bad = true; }
+io_check('CSAT 分数校验', $bad);
+io_check('路由规则稳定', PdoIssueRepository::routeQueue('dispute', 'seller', 'normal', 'S3') === 'risk_control');
+$migration = (string) file_get_contents(PLATFORM_PATH . '/database/091_issue_operations.sql');
+io_check('091 additive DDL', str_contains($migration, 'CREATE TABLE IF NOT EXISTS sc_issue_sla') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $migration)) !== 1);
+echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
+exit($fail === 0 ? 0 : 1);

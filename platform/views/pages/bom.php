@@ -17,7 +17,7 @@ echo CuiPageHeader::render([
     'subtitle' => '上传 BOM → 自动匹配 → 人工复核 → 生成报价；缺料给替代。',
     'actions' => [
         CuiButton::render(['label' => '下载模板', 'icon' => 'file']),
-        CuiButton::render(['label' => '帮助', 'variant' => 'ghost']),
+        CuiButton::render(['label' => '问题反馈', 'href' => '/issues/new?source_channel=bom&source_ref_type=bom&title=' . rawurlencode('BOM 配单问题')]), CuiButton::render(['label' => '帮助', 'variant' => 'ghost']),
     ],
 ]);
 $interactionType = 'bom';
