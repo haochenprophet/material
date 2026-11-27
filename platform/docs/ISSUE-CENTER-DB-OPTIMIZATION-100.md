@@ -115,3 +115,8 @@
 - 092 `sc_issue_participant`：参与方角色与软移除。
 - 093 `sc_issue_api_request`：问题 API 请求审计。
 - 本地备份 `mats_backup_20261127_172722.json`；生产仍需迁移评审。
+## 已应用（续）
+
+- 094 `sc_issue_attachment`：附件证据。
+- 095 `sc_issue_metric_daily`：日指标预聚合；`bin/issue-metrics-rebuild.php` 重建。
+- 本地备份 `mats_backup_20261127_174101.json`。

@@ -7,8 +7,13 @@ $days = max(1, min(365, (int) ($_GET['days'] ?? 30)));
 $notice = Cui::flash('issue_notice');
 $error = Cui::flash('issue_error');
 $report = null;
+$dailyMetrics = [];
 if (Database::configured() && $uid > 0) {
-    try { $report = (new PdoIssueRepository(Database::pdo()))->reportForUser($uid, $role, $days); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
+    try {
+        $repo = new PdoIssueRepository(Database::pdo());
+        $report = $repo->reportForUser($uid, $role, $days);
+        $dailyMetrics = $repo->dailyMetrics(14);
+    } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 $typeLabels = PdoIssueRepository::TYPES;
 $scopeLabels = PdoIssueRepository::SCOPES;
@@ -64,6 +69,18 @@ if ($report === null) {
   <div class="kpi"><b><?= (int) $report['trace_blocked'] ?></b><span>Trace 阻塞</span><em>trace</em></div>
   <div class="kpi"><b><?= (int) $report['trace_key'] ?></b><span>Trace 关键项</span><em>trace</em></div>
 </div>
+
+<?php $dailyAll = array_values(array_filter($dailyMetrics, static fn (array $m): bool => (string) ($m['scope_key'] ?? '') === 'all' && (string) ($m['issue_type'] ?? '') === 'all')); ?>
+<section class="service-panel">
+  <div class="section-head"><h2>日指标预聚合</h2><span>最近 14 天 · 打开/关闭/超时/首响/解决</span></div>
+  <?php if ($dailyAll === []): ?>
+    <p class="hint">尚无预聚合指标。运行 <code>php bin/issue-metrics-rebuild.php</code> 生成；问题报告不依赖它，实时统计仍可用。</p>
+  <?php else: ?>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>日期</th><th>打开</th><th>关闭</th><th>超时</th><th>首响(h)</th><th>解决(h)</th><th>CSAT</th><th>Trace</th></tr></thead><tbody>
+    <?php foreach ($dailyAll as $m): ?><tr><td><?= CuiHtml::e((string) $m['metric_day']) ?></td><td><?= (int) $m['opened_count'] ?></td><td><?= (int) $m['closed_count'] ?></td><td><?= (int) $m['overdue_count'] ?></td><td><?= $m['avg_first_response_hours'] === null ? '—' : CuiHtml::e((string) $m['avg_first_response_hours']) ?></td><td><?= $m['avg_resolution_hours'] === null ? '—' : CuiHtml::e((string) $m['avg_resolution_hours']) ?></td><td><?= $m['csat_avg'] === null ? '—' : CuiHtml::e((string) $m['csat_avg']) ?></td><td><?= (int) $m['trace_done'] ?>/<?= (int) $m['trace_total'] ?></td></tr><?php endforeach; ?>
+    </tbody></table></div>
+  <?php endif; ?>
+</section>
 
 <section class="service-panel">
   <div class="section-head"><h2>Trace 执行</h2><span>行动项完成率 <?= (int) $report['trace_done_rate'] ?>% · 阻塞 <?= (int) $report['trace_blocked'] ?> · 关键 <?= (int) $report['trace_key'] ?></span></div>

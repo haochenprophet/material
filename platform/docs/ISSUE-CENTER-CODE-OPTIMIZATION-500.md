@@ -515,3 +515,7 @@
 - 全局业务页问题反馈入口、筛选视图、批量处理。
 - CSAT 评价页、SLA 升级扫描、参与方协作。
 - 问题 API：`GET/POST /api/v1/issues`、`GET /api/v1/issues/{id}`，OpenAPI 已登记。
+## 已落地（续）
+
+- 问题通知：分派/状态/回复/参与方事件入 outbox，去重且 best-effort。
+- 日指标预聚合与问题报告「日指标预聚合」区块。

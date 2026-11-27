@@ -614,6 +614,83 @@ final class PdoIssueRepository
         return $id;
     }
 
+    /** 重建最近 N 天的日粒度问题指标；只写预聚合表，不删业务数据。 */
+    public function rebuildDailyMetrics(int $days = 30): int
+    {
+        $days = max(1, min(365, $days));
+        $since = date('Y-m-d 00:00:00', time() - ($days - 1) * 86400);
+        try {
+            $issues = $this->pdo->prepare('SELECT * FROM sc_issue WHERE created_at>=? OR closed_at>=? ORDER BY id LIMIT 20000');
+            $issues->execute([$since, $since]);
+            $rows = $issues->fetchAll(PDO::FETCH_ASSOC) ?: [];
+            $ids = array_map(static fn (array $r): int => (int) $r['id'], $rows);
+            $traceMap = $this->traceStatsMap($ids);
+            $csat = [];
+            try {
+                $stmt = $this->pdo->query("SELECT issue_id, score FROM sc_issue_csat WHERE submitted_at IS NOT NULL AND score IS NOT NULL");
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $c) { $csat[(int) $c['issue_id']] = (float) $c['score']; }
+            } catch (Throwable) { }
+            $buckets = [];
+            $now = time();
+            foreach ($rows as $issue) {
+                $created = strtotime((string) ($issue['created_at'] ?? ''));
+                if ($created === false) { continue; }
+                $day = date('Y-m-d', $created);
+                if ($day < substr($since, 0, 10)) { continue; }
+                $keys = [
+                    [$day, 'all', 'all', 'all'],
+                    [$day, (string) ($issue['scope_type'] ?? 'unknown'), (string) ($issue['issue_type'] ?? 'other'), (string) ($issue['queue_code'] ?? 'triage')],
+                ];
+                foreach ($keys as $key) {
+                    $k = implode('|', $key);
+                    $buckets[$k] ??= ['opened' => 0, 'closed' => 0, 'total' => 0, 'overdue' => 0, 'first' => [], 'resolve' => [], 'csat' => [], 'trace_total' => 0, 'trace_done' => 0];
+                    $buckets[$k]['opened']++;
+                    $buckets[$k]['total']++;
+                    if (!empty($issue['closed_at']) && substr((string) $issue['closed_at'], 0, 10) === $day) { $buckets[$k]['closed']++; }
+                    if ((string) ($issue['state'] ?? 'open') === 'open' && !empty($issue['sla_due_at']) && strtotime((string) $issue['sla_due_at']) < $now) { $buckets[$k]['overdue']++; }
+                    if (!empty($issue['first_response_at'])) {
+                        $h = (strtotime((string) $issue['first_response_at']) - $created) / 3600;
+                        if ($h >= 0) { $buckets[$k]['first'][] = $h; }
+                    }
+                    if (!empty($issue['resolved_at'])) {
+                        $h = (strtotime((string) $issue['resolved_at']) - $created) / 3600;
+                        if ($h >= 0) { $buckets[$k]['resolve'][] = $h; }
+                    }
+                    if (isset($csat[(int) $issue['id']])) { $buckets[$k]['csat'][] = $csat[(int) $issue['id']]; }
+                    $t = $traceMap[(int) $issue['id']] ?? null;
+                    if (is_array($t)) { $buckets[$k]['trace_total'] += (int) $t['total']; $buckets[$k]['trace_done'] += (int) $t['done']; }
+                }
+            }
+            $count = 0;
+            foreach ($buckets as $key => $b) {
+                [$day, $scope, $type, $queue] = explode('|', $key, 4);
+                $avg = static fn (array $a): ?float => $a === [] ? null : round(array_sum($a) / count($a), 2);
+                $values = [$b['opened'], $b['closed'], $b['total'], $b['overdue'], $avg($b['first']), $avg($b['resolve']), $avg($b['csat']), $b['trace_total'], $b['trace_done']];
+                $update = $this->pdo->prepare('UPDATE sc_issue_metric_daily SET opened_count=?,closed_count=?,total_count=?,overdue_count=?,avg_first_response_hours=?,avg_resolution_hours=?,csat_avg=?,trace_total=?,trace_done=?,updated_at=CURRENT_TIMESTAMP WHERE metric_day=? AND scope_key=? AND issue_type=? AND queue_code=?');
+                $update->execute(array_merge($values, [$day, $scope, $type, $queue]));
+                if ($update->rowCount() === 0) {
+                    try {
+                        $this->pdo->prepare('INSERT INTO sc_issue_metric_daily (opened_count,closed_count,total_count,overdue_count,avg_first_response_hours,avg_resolution_hours,csat_avg,trace_total,trace_done,metric_day,scope_key,issue_type,queue_code) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)')
+                            ->execute(array_merge($values, [$day, $scope, $type, $queue]));
+                    } catch (Throwable) { }
+                }
+                $count++;
+            }
+            return $count;
+        } catch (Throwable) { return 0; }
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function dailyMetrics(int $days = 14): array
+    {
+        $days = max(1, min(365, $days));
+        try {
+            $stmt = $this->pdo->prepare("SELECT * FROM sc_issue_metric_daily WHERE metric_day >= DATE_SUB(CURDATE(), INTERVAL ? DAY) ORDER BY metric_day DESC, scope_key, issue_type LIMIT 500");
+            $stmt->execute([$days]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) { return []; }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function users(): array
     {
