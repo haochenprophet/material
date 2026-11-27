@@ -14,6 +14,7 @@ if ($issue === null || $repo === null || !$repo->canView($issue, $uid, $role)) {
     return;
 }
 $hasTrace = $repo->hasTrace();
+try { $repo->ensureTraceSeed($issueId, $uid); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 $traceFilter = (string) ($_GET['trace'] ?? 'all');
 if (!in_array($traceFilter, ['all', 'open', 'done', 'blocked', 'key'], true)) { $traceFilter = 'all'; }
 $traceOrder = (string) ($_GET['trace_order'] ?? 'desc');

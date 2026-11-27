@@ -22,7 +22,7 @@ $pdo->exec("CREATE TABLE sc_todo (id INTEGER PRIMARY KEY AUTOINCREMENT,user_id I
 $pdo->exec("CREATE TABLE sc_issue_trace (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INT,seq_no INT,timeline_at TEXT,what_item TEXT,item_type TEXT,trace_ref TEXT,status TEXT,who_leading TEXT,when_target TEXT,stage TEXT,trace_level TEXT,is_key INT,why_do TEXT,how_do TEXT,remark TEXT,voided_at TEXT,created_by INT,updated_by INT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP)");
 $repo = new PdoIssueRepository($pdo);
 tr_check('检测到 Trace 表', $repo->hasTrace());
-$issueId = $repo->create(['issue_type' => 'order', 'title' => '订单交付延迟', 'description' => 'SO-1 延迟', 'reporter_user_id' => 7], 7);
+$issueId = $repo->create(['issue_type' => 'order', 'title' => '订单交付延迟', 'description' => 'SO-1 延迟', 'reporter_user_id' => 7], 7, false);
 $result = $repo->saveTraces($issueId, [
     ['what_item' => '联系仓库确认出库时间', 'item_type' => 'action', 'status' => 'doing', 'who_leading' => '张三', 'when_target' => '2026-11-28 18:00:00', 'stage' => 'handle', 'trace_level' => 'P0', 'is_key' => 1, 'why_do' => '客户催单', 'how_do' => '电话+工单', 'remark' => ''],
     ['what_item' => '给客户发送延迟说明', 'item_type' => 'task', 'status' => 'todo', 'who_leading' => '李四', 'stage' => 'handle'],
@@ -80,6 +80,13 @@ tr_check('报告含 Trace 指标', (int) $report['trace_total'] === 3 && isset($
 $export = $repo->exportRows(1, 'admin');
 $exportTrace = $export[0]['trace'] ?? [];
 tr_check('导出含 Trace 统计列', count(Issue5W2H::exportRow($export[0]['issue'], $export[0]['w5h2'], $exportTrace)) === count(Issue5W2H::exportHeader()));
+
+$seedIssueId = $repo->create(['issue_type' => 'order', 'title' => '提报自动追踪', 'description' => '提报即生成 Trace', 'reporter_user_id' => 7, 'priority' => 'high'], 7);
+$seedIssue = $repo->find($seedIssueId);
+$seedRows = $repo->traces($seedIssueId);
+tr_check('提报自动生成首条 Trace', count($seedRows) === 1 && (string) $seedRows[0]['status'] === 'todo' && (int) $seedRows[0]['is_key'] === 1 && (string) $seedRows[0]['trace_ref'] === (string) $seedIssue['issue_no'] && str_contains((string) $seedRows[0]['remark'], '自动生成'));
+tr_check('Trace seed 幂等', $repo->ensureTraceSeed($seedIssueId, 2) === false && count($repo->traces($seedIssueId)) === 1);
+tr_check('Trace 最近更新时间', (string) $repo->traceSummary($seedIssueId)['last_updated_at'] !== '');
 $migration = (string) file_get_contents(PLATFORM_PATH . '/database/090_issue_trace.sql');
 tr_check('090 additive DDL', str_contains($migration, 'CREATE TABLE IF NOT EXISTS sc_issue_trace') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $migration)) !== 1);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

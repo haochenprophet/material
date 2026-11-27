@@ -61,7 +61,7 @@ final class PdoIssueRepository
     }
 
     /** @param array<string,mixed> $data */
-    public function create(array $data, ?int $actorId = null): int
+    public function create(array $data, ?int $actorId = null, bool $seedTrace = true): int
     {
         $title = trim((string) ($data['title'] ?? ''));
         $description = trim((string) ($data['description'] ?? ''));
@@ -120,6 +120,10 @@ final class PdoIssueRepository
         $this->pdo->commit();
         if (!empty($data['assignee_user_id'])) {
             $this->assign($id, (int) $data['assignee_user_id'], $actorId);
+        }
+        // 提报即进入问题追踪表：自动生成首条 Trace（已有 Trace 时幂等跳过）。
+        if ($seedTrace) {
+            try { $this->ensureTraceSeed($id, $actorId); } catch (Throwable) { /* Trace 初始化失败不影响问题创建 */ }
         }
         return $id;
     }
@@ -828,12 +832,13 @@ final class PdoIssueRepository
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 
-    /** @return array{total:int,open:int,done:int,blocked:int,key:int,voided:int} */
+    /** @return array{total:int,open:int,done:int,blocked:int,key:int,voided:int,last_updated_at:string} */
     public function traceSummary(int $issueId): array
     {
-        $out = ['total' => 0, 'open' => 0, 'done' => 0, 'blocked' => 0, 'key' => 0, 'voided' => 0];
+        $out = ['total' => 0, 'open' => 0, 'done' => 0, 'blocked' => 0, 'key' => 0, 'voided' => 0, 'last_updated_at' => ''];
         foreach ($this->traces($issueId) as $row) {
             $out['total']++;
+            if ((string) ($row['updated_at'] ?? '') > $out['last_updated_at']) { $out['last_updated_at'] = (string) $row['updated_at']; }
             if (!empty($row['voided_at'])) { $out['voided']++; continue; }
             if ((string) $row['status'] === 'done') { $out['done']++; }
             elseif ((string) $row['status'] === 'blocked') { $out['blocked']++; }
@@ -841,6 +846,71 @@ final class PdoIssueRepository
             if ((int) $row['is_key'] === 1) { $out['key']++; }
         }
         return $out;
+    }
+
+    /**
+     * 为单个问题补建首条 Trace（提报/历史问题均可调用，幂等）。
+     * 有任意 Trace 行（含作废）时不再生成，避免重复。
+     */
+    public function ensureTraceSeed(int $issueId, ?int $actorId = null): bool
+    {
+        if (!$this->hasTrace()) { return false; }
+        $issue = $this->find($issueId);
+        if ($issue === null) { return false; }
+        $exists = $this->pdo->prepare('SELECT COUNT(*) FROM sc_issue_trace WHERE issue_id=?');
+        $exists->execute([$issueId]);
+        if ((int) $exists->fetchColumn() > 0) { return false; }
+        $w = $this->w5h2($issueId);
+        $what = trim((string) $issue['title']);
+        if ($what === '') { $what = (string) $issue['issue_no']; }
+        $why = trim((string) ($w['why_reason'] ?? ''));
+        if ($why === '') { $why = mb_substr(trim((string) $issue['description']), 0, 4000); }
+        $how = trim((string) ($w['how_action'] ?? ''));
+        $levelMap = ['urgent' => 'P0', 'high' => 'P1', 'normal' => 'P2', 'low' => 'P3'];
+        $level = $levelMap[(string) $issue['priority']] ?? 'P2';
+        $closed = (string) $issue['state'] === 'closed';
+        $status = $closed ? 'done' : 'todo';
+        $stage = $closed ? 'close' : 'intake';
+        $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare('INSERT INTO sc_issue_trace (issue_id,seq_no,timeline_at,what_item,item_type,trace_ref,status,who_leading,when_target,stage,trace_level,is_key,why_do,how_do,remark,created_by,updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+            $stmt->execute([
+                $issueId, 1, (string) $issue['created_at'], mb_substr($what, 0, 500), 'action', (string) $issue['issue_no'],
+                $status, '', $issue['sla_due_at'], $stage, $level, 1, mb_substr($why, 0, 4000), mb_substr($how, 0, 4000),
+                '由问题提报自动生成', $actorId, $actorId,
+            ]);
+            $this->event($issueId, $actorId, 'trace_seeded', [], ['issue_no' => (string) $issue['issue_no'], 'status' => $status], '问题提报自动生成追踪项');
+            $this->pdo->prepare('UPDATE sc_issue SET updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+        return true;
+    }
+
+    /**
+     * 批量补建 Trace（全局追踪页使用），返回新增数量。
+     * @param array<int,int> $issueIds
+     */
+    public function ensureTraceSeeds(array $issueIds, ?int $actorId = null): int
+    {
+        if (!$this->hasTrace()) { return 0; }
+        $ids = array_values(array_unique(array_filter(array_map('intval', $issueIds), static fn (int $v): bool => $v > 0)));
+        if ($ids === []) { return 0; }
+        $existing = [];
+        foreach (array_chunk($ids, 500) as $chunk) {
+            $in = implode(',', array_fill(0, count($chunk), '?'));
+            $stmt = $this->pdo->prepare('SELECT DISTINCT issue_id FROM sc_issue_trace WHERE issue_id IN (' . $in . ')');
+            $stmt->execute($chunk);
+            foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) ?: [] as $id) { $existing[(int) $id] = true; }
+        }
+        $created = 0;
+        foreach ($ids as $id) {
+            if (isset($existing[$id])) { continue; }
+            if ($this->ensureTraceSeed($id, $actorId)) { $created++; }
+        }
+        return $created;
     }
 
     /**
@@ -913,7 +983,7 @@ final class PdoIssueRepository
                 }
                 if ($item['status'] === 'void') { $voided++; }
             }
-            $this->event($issueId, $actorId, 'trace_saved', [], ['inserted' => $inserted, 'updated' => $updated, 'voided' => $voided], '更新问题 Trace');
+            $this->event($issueId, $actorId, 'trace_saved', [], ['inserted' => $inserted, 'updated' => $updated, 'voided' => $voided], 'Trace 更新：新增 ' . $inserted . ' / 更新 ' . $updated . ' / 作废 ' . $voided);
             $this->pdo->prepare('UPDATE sc_issue SET updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
             $this->pdo->commit();
         } catch (Throwable $e) {

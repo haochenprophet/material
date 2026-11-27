@@ -12,7 +12,12 @@ $traceStats = [];
 if ($repo !== null && $uid > 0) {
     try {
         $issues = $repo->listForUser($uid, $role, ['status' => ''], 300);
-        $traceStats = $repo->hasTrace() ? $repo->traceStatsMap(array_map(static fn (array $r): int => (int) $r['id'], $issues)) : [];
+        $hasTraceTable = $repo->hasTrace();
+        if ($hasTraceTable && $issues !== []) {
+            // 历史问题补建首条 Trace，保证"所有提报的问题"都出现在追踪列表（幂等）。
+            $repo->ensureTraceSeeds(array_map(static fn (array $r): int => (int) $r['id'], $issues), $uid);
+        }
+        $traceStats = $hasTraceTable ? $repo->traceStatsMap(array_map(static fn (array $r): int => (int) $r['id'], $issues)) : [];
     } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 $selectedId = (int) ($_GET['issue'] ?? 0);

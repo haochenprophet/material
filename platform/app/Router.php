@@ -1104,8 +1104,12 @@ final class CuiRouter
                         $repo->save5W2H($id, $w5h2Input, $uid);
                         $saved5w2h = true;
                     }
-                    Cui::flash('issue_notice', '问题已提交：' . $repo->find($id)['issue_no'] . ($saved5w2h ? '（5W2H 已保存）' : ''));
-                    header('Location: ' . Cui::url('/issues/' . $id . ($saved5w2h ? '/track' : '')));
+                    $issueNo = (string) $repo->find($id)['issue_no'];
+                    $hasTraceTable = $repo->hasTrace();
+                    $target = '/issues/' . $id . ($hasTraceTable ? '/trace' : '');
+                    $flash = '问题已提交' . ($hasTraceTable ? '并已自动加入问题追踪表' : '') . '：' . $issueNo . ($saved5w2h ? '（5W2H 已保存）' : '');
+                    Cui::flash('issue_notice', $flash);
+                    header('Location: ' . Cui::url($target));
                     return;
                 }
                 $issueId = (int) ($_POST['issue_id'] ?? 0);

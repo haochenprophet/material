@@ -62,6 +62,8 @@ $globalHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-tra
 $detailHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 ui_check('全局追踪页含全部问题一览', str_contains($globalHtml, 'trace-overview') && str_contains($globalHtml, '全部问题一览') && str_contains($globalHtml, 'from=trace'));
 ui_check('详情页支持返回追踪表', str_contains($detailHtml, '返回追踪表') && str_contains($detailHtml, 'traceReturnHref') && str_contains($detailHtml, "'from'"));
+ui_check('提报自动生成追踪项', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoIssueRepository.php'), 'ensureTraceSeed') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '自动加入问题追踪表'));
+ui_check('详情页展示自动生成与最近更新', str_contains($detailHtml, 'trace_seeded') && str_contains($detailHtml, '首条追踪项由问题提报自动生成') && str_contains($detailHtml, 'last_updated_at'));
 $detailBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 $trackBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
 ui_check('详情/追踪页含 Trace 入口', str_contains($detailBody, '/trace') && str_contains($trackBody, '/trace'));

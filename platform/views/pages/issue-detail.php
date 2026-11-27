@@ -20,6 +20,7 @@ if ($rawReturn !== '') {
 }
 $fromTrace = $traceReturnHref !== '' || (string) ($_GET['from'] ?? '') === 'trace';
 if ($fromTrace && $traceReturnHref === '') { $traceReturnHref = '/issues/trace'; }
+try { $repo->ensureTraceSeed((int) $issue['id'], $uid); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 $workspace = $repo->tracking((int) $issue['id']);
 $notes = $workspace['notes'];
 $events = $workspace['events'];
@@ -39,7 +40,7 @@ $sourceLabel = $sourceLabels[(string) $issue['source_channel']] ?? (string) $iss
 if ((string) $issue['source_ref_type'] === 'ticket' && (int) $issue['source_ref_id'] > 0) { $sourceHref = '/support?t=' . (int) $issue['source_ref_id']; $sourceLabel = '服务工单 #' . (int) $issue['source_ref_id']; }
 elseif ((string) $issue['source_ref_type'] === 'message' && (int) $issue['source_ref_id'] > 0) { $sourceHref = '/messages?c=' . (int) $issue['source_ref_id']; $sourceLabel = '消息会话 #' . (int) $issue['source_ref_id']; }
 elseif ((string) $issue['source_ref_id'] !== '') { $sourceLabel .= ' / ' . (string) $issue['source_ref_id']; }
-$eventLabels = ['created' => '创建问题', 'assigned' => '分派问题', 'status_changed' => '状态变更', 'priority_changed' => '优先级调整', 'note_added' => '新增回复', 'link_added' => '关联问题', 'reopened' => '重新打开', '5w2h_updated' => '更新 5W2H', 'verified' => '验证登记', 'closure_forced' => '强制关闭', 'duplicate_linked' => '标记重复', 'trace_saved' => '更新 Trace'];
+$eventLabels = ['created' => '创建问题', 'assigned' => '分派问题', 'status_changed' => '状态变更', 'priority_changed' => '优先级调整', 'note_added' => '新增回复', 'link_added' => '关联问题', 'reopened' => '重新打开', '5w2h_updated' => '更新 5W2H', 'verified' => '验证登记', 'closure_forced' => '强制关闭', 'duplicate_linked' => '标记重复', 'trace_saved' => '更新 Trace', 'trace_seeded' => '自动生成追踪项'];
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no']]]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
 require PLATFORM_PATH . '/views/components/issue-subnav.php';
@@ -98,13 +99,18 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     <?php
     $traceActive = max(0, (int) $traceSummary['total'] - (int) $traceSummary['voided']);
     $traceRate = $traceActive > 0 ? (int) round((int) $traceSummary['done'] / $traceActive * 100) : 0;
+    $traceHasSeed = false;
+    foreach ($traces as $traceRow) {
+        if ((string) ($traceRow['remark'] ?? '') === '由问题提报自动生成') { $traceHasSeed = true; break; }
+    }
     ?>
     <div class="service-panel issue-trace-summary">
-      <div class="section-head"><h2>问题 Trace</h2><span>完成 <?= (int) $traceSummary['done'] ?>/<?= $traceActive ?> · 关键 <?= (int) $traceSummary['key'] ?> · 阻塞 <?= (int) $traceSummary['blocked'] ?></span></div>
+      <div class="section-head"><h2>问题 Trace</h2><span>完成 <?= (int) $traceSummary['done'] ?>/<?= $traceActive ?> · 关键 <?= (int) $traceSummary['key'] ?> · 阻塞 <?= (int) $traceSummary['blocked'] ?><?= !empty($traceSummary['last_updated_at']) ? ' · 最近更新 ' . CuiHtml::e((string) $traceSummary['last_updated_at']) : '' ?></span></div>
       <div class="issue-progress" role="img" aria-label="Trace 完成率 <?= $traceRate ?>%"><span style="width:<?= max(0, min(100, $traceRate)) ?>%"></span></div>
       <?php if ($traces === []): ?>
         <p class="hint">还没有 Trace 行。用 Action / 决策 / 风险 / 证据把处理过程拆成可追踪的行。</p>
       <?php else: ?>
+        <?php if ($traceHasSeed): ?><p class="hint">首条追踪项由问题提报自动生成；可继续添加处理动作、决策、风险与证据。</p><?php endif; ?>
         <div class="issue-trace-mini">
           <?php foreach (array_slice($traces, 0, 5) as $trace): ?>
             <div class="issue-trace-mini-row<?= !empty($trace['voided_at']) ? ' is-void' : '' ?>">
