@@ -93,17 +93,18 @@ CREATE TABLE IF NOT EXISTS sc_issue_trace (
 |---|---|---|
 | 提报问题 | `/issues/new` | 基本信息 + 5W2H 七维表单；标题预填时展示相似问题，防重复 |
 | 问题看板 | `/issues/board` | 状态列（含待验证）、WIP 计数、类型/角色/优先级/处理人/SLA/完整度筛选 |
+| 问题追踪 | `/issues/trace` | 全局 Trace 页：下拉选择当前账号可见问题，直接编辑该问题的 14 列 Trace 表格；选项带 Trace 完成/总数 |
 | 问题报告 | `/issues/report` | 总量/SLA/5W2H 均分/闭环质量/未填数/重开；按类型、角色、渠道、优先级、状态拆解；创建趋势 |
 | 导出问题 | `/issues/export` | CSV（UTF-8 BOM），43 列：主干 + 5W2H + 闭环四要素 + Trace 统计 |
 | 追踪与闭环 | `/issues/{id}/track` | 5W2H 编辑、门禁状态、风险/SLA、验证登记、闭环四要素、时间线、重开 |
-| 问题 Trace | `/issues/{id}/trace` | 可编辑 14 列表格：NO./Timeline/What Item/Type/Trace/Status/Who Leading/When Target/Stage/Level/Key/Why/How/Remark；支持加行、批量保存、作废软删除与恢复 |
-| 问题详情 | `/issues/{id}` | 新增 5W2H 摘要、追踪入口、问题 Trace 入口、强制关闭开关 |
+| 问题追踪（单问题） | `/issues/{id}/trace` | 可编辑 14 列表格：NO./Timeline/What Item/Type/Trace/Status/Who Leading/When Target/Stage/Level/Key/Why/How/Remark；支持加行、批量保存、作废软删除与恢复 |
+| 问题详情 | `/issues/{id}` | 新增 5W2H 摘要、追踪入口、问题追踪入口、强制关闭开关 |
 
 菜单：
 - 顶部主菜单（CuiHeader）：在「技术资源」之后新增「问题中心」，问题相关页面自动高亮；
-- 侧栏（后台与数据）：问题中心 / 提报问题 / 问题看板 / 问题报告；
+- 侧栏（后台与数据）：问题中心 / 提报问题 / 问题看板 / **问题追踪** / 问题报告；
 - UI 增强：6 个问题页面共享 tabs（问题中心 / 提报 / 看板 / 报告 / 导出）、列表快捷筛选与 5W2H 进度条、详情页 5W2H 画像卡、闭环后 5W2H 只读留档。
-- 工作台整合：问题详情内嵌「5W2H 画像 + 问题 Trace 摘要 + 时间线」，详情/追踪/Trace 三页共享二级导航（概览 / 5W2H 追踪 / 问题 Trace / 时间线锚点）；列表、看板、报告、导出共用同一 Trace 统计。
+- 工作台整合：问题详情内嵌「5W2H 画像 + 问题 Trace 摘要 + 时间线」，详情/追踪/Trace 三页共享二级导航（概览 / 5W2H 追踪 / 问题追踪 / 时间线锚点）；列表、看板、报告、导出共用同一 Trace 统计；`/issues/trace` 为全局入口，与单问题 Trace 页复用同一可编辑表格组件。
 - 提报页 v2：三分区卡片（问题事实 / 5W2H 画像 / 影响与关联）+ 右侧实时完整度与查重提示 + 底部粘性提交栏；标题/描述字数统计、分诊必填徽标、CSP nonce 内联脚本（无内联事件）。
 
 ## 5. 代码
@@ -111,10 +112,10 @@ CREATE TABLE IF NOT EXISTS sc_issue_trace (
 - 领域内核：[Issue5W2H.php](<app/Domain/Issue5W2H.php>)：normalize / completeness / closureQuality / closureGate / stage / tracking / report / exportHeader / exportRow
 - 仓库：[PdoIssueRepository.php](<app/Repository/PdoIssueRepository.php>)：w5h2 / save5W2H / setVerify / close5W2H / tracking / boardForUser / reportForUser / exportRows / similar / hasW5H2；traces / traceSummary / saveTraces / hasTrace
 - 路由：[Router.php](<app/Router.php>)：5 个 GET 页面 + CSV + POST 动作（save_5w2h / save_trace / verify / close_5w2h / reopen / force）
-- 视图：[issue-new.php](<views/pages/issue-new.php>)、[issue-board.php](<views/pages/issue-board.php>)、[issue-report.php](<views/pages/issue-report.php>)、[issue-track.php](<views/pages/issue-track.php>)、[issue-trace.php](<views/pages/issue-trace.php>)
-- 共享组件：[issue-tabs.php](<views/components/issue-tabs.php>)、[issue-subnav.php](<views/components/issue-subnav.php>)（问题工作台二级导航）
+- 视图：[issue-new.php](<views/pages/issue-new.php>)、[issue-board.php](<views/pages/issue-board.php>)、[issue-report.php](<views/pages/issue-report.php>)、[issue-track.php](<views/pages/issue-track.php>)、[issue-trace.php](<views/pages/issue-trace.php>)、[issue-trace-global.php](<views/pages/issue-trace-global.php>)
+- 共享组件：[issue-tabs.php](<views/components/issue-tabs.php>)、[issue-subnav.php](<views/components/issue-subnav.php>)、[issue-trace-table.php](<views/components/issue-trace-table.php>)（单问题/全局 Trace 复用）
 - 整合查询：`tracking()` 一次返回 issue/5W2H/stage/risk/notes/events/links/traces/trace_summary；`traceStatsMap()` 供列表、看板、报告、导出复用；`save5W2H()/setVerify()/saveTraces()` 统一刷新 `sc_issue.updated_at` 与事件时间线
-- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-trace.php](<tests/issue-trace.php>)：16 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：32 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 77 PASS；verify.php 1118 PASS。
+- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-trace.php](<tests/issue-trace.php>)：16 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：36 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 77 PASS；verify.php 1118 PASS。
 - 共享 UI：[issue-tabs.php](<views/components/issue-tabs.php>)（问题中心导航）；`public/assets/css/app-extra.css` 新增 tabs / 快捷筛选 / 进度条 / 只读态样式。
 - 线上只读冒烟：`hasW5H2=yes`、列表/看板/报告/导出/相似问题均返回正常（未写入任何问题数据）。
 
@@ -155,7 +156,7 @@ sc_issue（086）──┬── sc_issue_note / event / link / watcher / todo
 - **同一套数据**：列表、看板、详情、追踪、Trace、报告、导出全部读 `sc_issue` 及其 089/090 侧表，无页面级临时数据；
 - **同一条时间线**：`save5W2H` / `setVerify` / `saveTraces` 写 `sc_issue_event` 并刷新 `sc_issue.updated_at`，详情时间线可见；
 - **同一套权限**：`issue.view` 查看；管理员 / 提报人 / 处理人 / `issue.create` 可编辑 5W2H 与 Trace；闭环后非管理员只读；
-- **同一套导航**：顶部主菜单「问题中心」→ 问题 tabs → 问题工作台二级导航（概览 / 5W2H 追踪 / 问题 Trace / 时间线）；
+- **同一套导航**：顶部主菜单「问题中心」→ 问题 tabs（问题中心/提报/看板/问题追踪/报告/导出）→ 问题工作台二级导航（概览 / 5W2H 追踪 / 问题追踪 / 时间线）；
 - **同一套指标**：5W2H 完整度、闭环质量、Trace 完成率/阻塞/关键项同时出现在列表徽标、详情摘要、报告 KPI 与 CSV。
 
 ## 8. 边界与后续

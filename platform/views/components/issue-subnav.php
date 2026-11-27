@@ -13,7 +13,7 @@ $__isOverview = !$__isTrack && !$__isTrace;
 $__subTabs = [
     ['key' => 'overview', 'label' => '概览', 'href' => '/issues/' . $__issueSubId, 'on' => $__isOverview],
     ['key' => 'track', 'label' => '5W2H 追踪', 'href' => '/issues/' . $__issueSubId . '/track', 'on' => $__isTrack],
-    ['key' => 'trace', 'label' => '问题 Trace', 'href' => '/issues/' . $__issueSubId . '/trace', 'on' => $__isTrace],
+    ['key' => 'trace', 'label' => '问题追踪', 'href' => '/issues/' . $__issueSubId . '/trace', 'on' => $__isTrace],
 ];
 echo '<nav class="issue-subnav" aria-label="问题工作台导航">';
 foreach ($__subTabs as $__subTab) {

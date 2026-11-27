@@ -38,7 +38,7 @@ echo CuiPageHeader::render([
     'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · 创建于 ' . (string) $issue['created_at'],
     'actions' => [
         CuiButton::render(['label' => '追踪与闭环', 'href' => '/issues/' . (int) $issue['id'] . '/track', 'variant' => 'primary']),
-        CuiButton::render(['label' => '问题 Trace', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),
+        CuiButton::render(['label' => '问题追踪', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),
         CuiButton::render(['label' => '返回问题中心', 'href' => '/issues']),
         CuiButton::render(['label' => $watchers ? '取消关注' : '关注问题', 'href' => '#watch']),
     ],

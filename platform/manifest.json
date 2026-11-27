@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-27T15:17:11+08:00",
+    "generated_at": "2026-11-27T15:22:49+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1802,9 +1802,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 222608,
-            "sha256": "1ec0913c3b4b5ab616c39f60f9a4a85129287aa169d8e1ade71422e863926f8b",
-            "mtime": "2026-11-27T15:14:46+08:00"
+            "size": 223117,
+            "sha256": "037b3cb4bf64699c0d08dbe887a1f57b26638e1137c1708180b35cb63f6be089",
+            "mtime": "2026-11-27T15:22:04+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -4402,9 +4402,9 @@
             "mtime": "2026-11-25T21:29:09+08:00"
         },
         "docs/ISSUE-CENTER-5W2H.md": {
-            "size": 12408,
-            "sha256": "ad06950deb943deca38d9ac3974c5158350f6a3c210c906017ea412bf56e2563",
-            "mtime": "2026-11-27T15:16:14+08:00"
+            "size": 12898,
+            "sha256": "c43cd31c4d700c17770627ea9be349beb5dd7bdd8ebc1a95dff4ac08921c34d5",
+            "mtime": "2026-11-27T15:21:58+08:00"
         },
         "docs/ISSUE-MANAGEMENT-RESEARCH-2026-11-27.md": {
             "size": 6888,
@@ -4864,7 +4864,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-27T15:13:33+08:00"
+            "mtime": "2026-11-27T15:17:39+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6392,9 +6392,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "framework/CuiSidebar.php": {
-            "size": 9304,
-            "sha256": "268d7027c93232bb7638eea27d7119dfdb4581151e6e3b1db904ca63fb50d305",
-            "mtime": "2026-11-27T14:39:17+08:00"
+            "size": 9423,
+            "sha256": "d476ee255a2d71be2e362cd999798f5d722c615c1ce6b488823296204e1360fb",
+            "mtime": "2026-11-27T15:21:17+08:00"
         },
         "framework/CuiTheme.php": {
             "size": 974,
@@ -6497,9 +6497,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 94563,
-            "sha256": "8ddfe843d97f9784280519c5c909aa91a6cb9ded0fdc891331e3294954a25c75",
-            "mtime": "2026-11-27T15:15:21+08:00"
+            "size": 95408,
+            "sha256": "c3397e9f423dd63dae4ae655f8844a8ccce2c65ad1b368a84381d2700fa88999",
+            "mtime": "2026-11-27T15:21:23+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -7207,9 +7207,9 @@
             "mtime": "2026-11-27T14:41:45+08:00"
         },
         "tests/issue-center-ui.php": {
-            "size": 5560,
-            "sha256": "355b3f63ff1dccc749c992aa90549cd2ca2b414121f34a49ba26cf654739a69f",
-            "mtime": "2026-11-27T15:15:21+08:00"
+            "size": 6933,
+            "sha256": "79ced67d5fd2bb7da083977268e30c04a5784b83b6a2becd1655b7649af963f6",
+            "mtime": "2026-11-27T15:21:30+08:00"
         },
         "tests/issue-management.php": {
             "size": 5520,
@@ -8438,13 +8438,18 @@
         },
         "views/components/issue-subnav.php": {
             "size": 1480,
-            "sha256": "5f8f69b9dfc08916b84ae854230e0b1fd276aae67b5aca8d88e8ab4439ba3987",
-            "mtime": "2026-11-27T15:16:32+08:00"
+            "sha256": "aee5f2453e5853abb84f60e7e7fcbf1b2bda33b7948a89874361b73aeb05ef4d",
+            "mtime": "2026-11-27T15:21:21+08:00"
         },
         "views/components/issue-tabs.php": {
-            "size": 1956,
-            "sha256": "b55996b637713368afc9e11816d6d75f8f1a3c4d221027b6b575cfb537ad8935",
-            "mtime": "2026-11-27T14:49:16+08:00"
+            "size": 2173,
+            "sha256": "d143f22c4f7e3d99d333f743de5e671f39921575dd6f61204630285a27a9163a",
+            "mtime": "2026-11-27T15:21:17+08:00"
+        },
+        "views/components/issue-trace-table.php": {
+            "size": 11812,
+            "sha256": "72407a8fe6f60d64c3d40dced6bbb043a0f81edb608216fd4494e736b73a8c5a",
+            "mtime": "2026-11-27T15:22:04+08:00"
         },
         "views/components/reply-composer.php": {
             "size": 4491,
@@ -8688,8 +8693,8 @@
         },
         "views/pages/issue-detail.php": {
             "size": 16881,
-            "sha256": "1be58b83ba65a8260c492ffbe3155d5978a816e62befc1f68301fd53dbd949d5",
-            "mtime": "2026-11-27T15:16:40+08:00"
+            "sha256": "9f824175f443b0c2f21162dee5303d2f3d6e437edd2f402559b95afd1f637e58",
+            "mtime": "2026-11-27T15:21:21+08:00"
         },
         "views/pages/issue-new.php": {
             "size": 18437,
@@ -8701,15 +8706,20 @@
             "sha256": "5e7ecbf2575db0ff4baef07e1b05bdaa1e9d0a76039789d67094853c48051853",
             "mtime": "2026-11-27T15:15:11+08:00"
         },
+        "views/pages/issue-trace-global.php": {
+            "size": 5757,
+            "sha256": "e0c51af3a5d8f4c46f7b507c48cb5acfed07e38414729b7deb620370ec20041d",
+            "mtime": "2026-11-27T15:22:04+08:00"
+        },
         "views/pages/issue-trace.php": {
-            "size": 13606,
-            "sha256": "1ebee9a5b21c1091905eadea984a9d9ad6f1e47b1b1948bf3e8fb88d5b45d82b",
-            "mtime": "2026-11-27T15:16:40+08:00"
+            "size": 2641,
+            "sha256": "26bfb71c067288a69a3902a928a7c4dec96e22f1f4b2298a427f5e579304abcf",
+            "mtime": "2026-11-27T15:21:00+08:00"
         },
         "views/pages/issue-track.php": {
             "size": 12253,
-            "sha256": "6c867d9edafae3c4f70038673ea4a3fcf75667025b4a0155a1f148877d591721",
-            "mtime": "2026-11-27T15:16:40+08:00"
+            "sha256": "ba201e20518e6f091ebe08ecc71ff26b1638128a945a70d7055666a09173791e",
+            "mtime": "2026-11-27T15:21:21+08:00"
         },
         "views/pages/issues.php": {
             "size": 17313,

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * 问题中心共享导航（问题中心 / 提报问题 / 问题看板 / 问题报告 / 导出 CSV）。
+ * 问题中心共享导航（问题中心 / 提报问题 / 问题看板 / 问题追踪 / 问题报告 / 导出 CSV）。
  * 被 issues / issue-new / issue-board / issue-report / issue-detail / issue-track 复用。
  */
 $__issuePath = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/issues', PHP_URL_PATH) ?: '/issues');
@@ -10,6 +10,7 @@ $__issueIs = static function (string $key) use ($__issuePath): bool {
     return match ($key) {
         'new' => str_ends_with($__issuePath, '/issues/new'),
         'board' => str_ends_with($__issuePath, '/issues/board'),
+        'trace' => str_ends_with($__issuePath, '/issues/trace') || (bool) preg_match('#/issues/\d+/trace$#', $__issuePath),
         'report' => str_ends_with($__issuePath, '/issues/report'),
         'detail' => (bool) preg_match('#/issues/\d+$#', $__issuePath),
         'track' => (bool) preg_match('#/issues/\d+/track$#', $__issuePath),
@@ -20,6 +21,7 @@ $__issueTabs = [
     ['key' => 'list', 'label' => '问题中心', 'href' => '/issues'],
     ['key' => 'new', 'label' => '提报问题', 'href' => '/issues/new'],
     ['key' => 'board', 'label' => '问题看板', 'href' => '/issues/board'],
+    ['key' => 'trace', 'label' => '问题追踪', 'href' => '/issues/trace'],
     ['key' => 'report', 'label' => '问题报告', 'href' => '/issues/report'],
 ];
 echo '<nav class="issue-tabs" aria-label="问题中心导航">';

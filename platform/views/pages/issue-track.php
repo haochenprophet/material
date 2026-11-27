@@ -50,7 +50,7 @@ echo CuiPageHeader::render([
     'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · ' . $stage['label'],
     'actions' => [
         CuiButton::render(['label' => '问题详情', 'href' => '/issues/' . (int) $issue['id']]),
-        CuiButton::render(['label' => '问题 Trace', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),
+        CuiButton::render(['label' => '问题追踪', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),
         CuiButton::render(['label' => '问题看板', 'href' => '/issues/board']),
         CuiButton::render(['label' => '问题报告', 'href' => '/issues/report']),
     ],

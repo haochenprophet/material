@@ -51,7 +51,8 @@ ui_check('提报页无内联事件（CSP 友好）', !str_contains($newPage, 'on
 ui_check('提报页标注分诊必填维度', str_contains($newPage, '进入分诊必填') && str_contains($newPage, 'data-dim="what"'));
 
 $tracePage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace.php');
-ui_check('Trace 页面含 14 列表格', str_contains($tracePage, 'trace-table') && substr_count($tracePage, '<th') >= 14 && str_contains($tracePage, 'save_trace'));
+$traceTable = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-trace-table.php');
+ui_check('Trace 页面含 14 列表格', str_contains($traceTable, 'trace-table') && substr_count($traceTable, '<th') >= 14 && str_contains($traceTable, 'save_trace') && str_contains($tracePage, 'issue-trace-table.php'));
 $detailBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 $trackBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
 ui_check('详情/追踪页含 Trace 入口', str_contains($detailBody, '/trace') && str_contains($trackBody, '/trace'));
@@ -59,12 +60,25 @@ $traceSql = (string) file_get_contents(PLATFORM_PATH . '/database/090_issue_trac
 ui_check('090 仅新增 Trace 表', str_contains($traceSql, 'CREATE TABLE IF NOT EXISTS sc_issue_trace') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $traceSql)) !== 1);
 
 $subnav = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-subnav.php');
-ui_check('问题工作台二级导航', str_contains($subnav, '5W2H 追踪') && str_contains($subnav, '问题 Trace') && str_contains($subnav, 'issue-subnav'));
+ui_check('问题工作台二级导航', str_contains($subnav, '5W2H 追踪') && str_contains($subnav, '问题追踪') && str_contains($subnav, 'issue-subnav'));
 ui_check('详情页含 Trace 摘要与二级导航', str_contains($detailBody, 'issue-trace-summary') && str_contains($detailBody, 'issue-subnav.php'));
 ui_check('追踪/Trace 页含二级导航', str_contains($trackBody, 'issue-subnav.php') && str_contains($tracePage, 'issue-subnav.php'));
 ui_check('列表页含 Trace 徽标', str_contains($list, 'issue-trace-chip'));
 $reportPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-report.php');
 ui_check('报告页含 Trace 指标', str_contains($reportPage, 'trace_done_rate') && str_contains($reportPage, 'Trace 执行'));
+
+$tabs = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-tabs.php');
+$posBoard = mb_strpos($tabs, '问题看板');
+$posTrace = mb_strpos($tabs, '问题追踪');
+$posReport = mb_strpos($tabs, '问题报告');
+ui_check('菜单：问题看板后新增问题追踪', $posBoard !== false && $posTrace !== false && $posReport !== false && $posBoard < $posTrace && $posTrace < $posReport);
+$sideKeys = [];
+foreach (CuiSidebar::groups('buyer') as $group) { foreach ($group['items'] as $item) { $sideKeys[$item['key']] = true; } }
+ui_check('侧栏含问题追踪入口', isset($sideKeys['issue-trace']) && str_contains((string) file_get_contents(PLATFORM_PATH . '/framework/CuiSidebar.php'), '/issues/trace'));
+$global = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace-global.php');
+ui_check('全局问题追踪页可选问题并复用表格', str_contains($global, 'trace-issue-picker') && str_contains($global, 'issue-trace-table.php') && str_contains($global, '/issues/trace'));
+$router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
+ui_check('路由注册 /issues/trace', str_contains($router, "'/issues/trace'") && str_contains($router, 'issue-trace-global'));
 
 $sql = (string) file_get_contents(PLATFORM_PATH . '/database/089_issue_5w2h.sql');
 ui_check('089 仅新增表', str_contains($sql, 'CREATE TABLE IF NOT EXISTS sc_issue_5w2h') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $sql)) !== 1);
