@@ -555,6 +555,32 @@ final class PdoIssueRepository
     }
 
     /** @return array<int,array<string,mixed>> */
+    public function participants(int $issueId): array
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_participant WHERE issue_id=? AND active=1 ORDER BY participant_role, id');
+            $stmt->execute([$issueId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) { return []; }
+    }
+
+    /** 参与方只做 active 软移除，不做物理删除。 */
+    public function setParticipant(int $issueId, int $userId, string $role, ?int $actorId, bool $active = true): void
+    {
+        if (!in_array($role, ['follower', 'approver', 'requester', 'stakeholder'], true)) { $role = 'follower'; }
+        $update = $this->pdo->prepare('UPDATE sc_issue_participant SET participant_role=?, active=?, updated_at=CURRENT_TIMESTAMP WHERE issue_id=? AND user_id=?');
+        $update->execute([$role, $active ? 1 : 0, $issueId, $userId]);
+        if ($update->rowCount() === 0) {
+            try {
+                $this->pdo->prepare('INSERT INTO sc_issue_participant (issue_id,user_id,participant_role,active,added_by) VALUES (?,?,?,?,?)')->execute([$issueId, $userId, $role, $active ? 1 : 0, $actorId]);
+            } catch (Throwable) {
+                $this->pdo->prepare('UPDATE sc_issue_participant SET participant_role=?, active=?, updated_at=CURRENT_TIMESTAMP WHERE issue_id=? AND user_id=?')->execute([$role, $active ? 1 : 0, $issueId, $userId]);
+            }
+        }
+        $this->event($issueId, $actorId, $active ? 'participant_added' : 'participant_removed', [], ['user_id' => $userId, 'role' => $role], $active ? '新增参与方' : '暂停参与方');
+    }
+
+    /** @return array<int,array<string,mixed>> */
     public function users(): array
     {
         try {

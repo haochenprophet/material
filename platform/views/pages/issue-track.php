@@ -18,7 +18,9 @@ $gate = Issue5W2H::closureGate($w);
 $slaInfo = $repo->slaInfo((int) $issue['id']);
 $csat = $repo->csatForIssue((int) $issue['id']);
 $traceSummary = $repo->traceSummary((int) $issue['id']);
+$participants = $repo->participants((int) $issue['id']);
 $isAdmin = $role === 'admin';
+$canManageParticipants = $isAdmin || (int) $issue['reporter_user_id'] === $uid || (int) $issue['assignee_user_id'] === $uid;
 $users = $repo->users();
 $userNames = [];
 foreach ($users as $u) { $userNames[(int) $u['id']] = (string) ($u['display_name'] !== '' ? $u['display_name'] : $u['email']); }
@@ -134,6 +136,26 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     </div>
   </form>
 </section>
+
+<?php if ($canManageParticipants): ?>
+<section class="service-panel">
+  <div class="section-head"><h2>问题参与方</h2><span>协作角色只做软移除；处理人/提报人可管理</span></div>
+  <?php if ($participants === []): ?><p class="hint">还没有额外参与方。</p><?php endif; ?>
+  <div class="issue-participants">
+    <?php foreach ($participants as $participant): ?>
+      <span class="chip"><?= CuiHtml::e($userNames[(int) $participant['user_id']] ?? ('用户 #' . (int) $participant['user_id'])) ?> · <?= CuiHtml::e((string) $participant['participant_role']) ?>
+        <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-inline-form"><?= Cui::csrfField() ?><input type="hidden" name="action" value="participant_remove"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>"><input type="hidden" name="participant_user_id" value="<?= (int) $participant['user_id'] ?>"><button class="link-button" type="submit" aria-label="暂停参与方">×</button></form>
+      </span>
+    <?php endforeach; ?>
+  </div>
+  <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form issue-participant-form">
+    <?= Cui::csrfField() ?><input type="hidden" name="action" value="participant_add"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+    <select class="input" name="participant_user_id" required><option value="">选择成员</option><?php foreach ($users as $u): ?><option value="<?= (int) $u['id'] ?>"><?= CuiHtml::e((string) ($u['display_name'] !== '' ? $u['display_name'] : $u['email'])) ?></option><?php endforeach; ?></select>
+    <select class="input" name="participant_role"><option value="follower">跟进人</option><option value="approver">审批人</option><option value="requester">需求方</option><option value="stakeholder">干系人</option></select>
+    <button class="btn btn-sm" type="submit">添加参与方</button>
+  </form>
+</section>
+<?php endif; ?>
 
 <?php if ($isAdmin): ?>
 <section class="service-panel">

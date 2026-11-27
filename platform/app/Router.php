@@ -1198,7 +1198,13 @@ final class CuiRouter
                     Cui::flash('issue_notice', '问题已重新打开，5W2H 验证结果需要重新登记');
                 } else {
                     if ($role !== 'admin') { throw new RuntimeException('没有管理该问题的权限'); }
-                    if ($action === 'pause_sla') {
+                    if ($action === 'participant_add' || $action === 'participant_remove') {
+                        if ($role !== 'admin' && (int) $issue['reporter_user_id'] !== $uid && (int) $issue['assignee_user_id'] !== $uid) { throw new RuntimeException('没有管理参与方的权限'); }
+                        $participantId = (int) ($_POST['participant_user_id'] ?? 0);
+                        if ($participantId < 1) { throw new InvalidArgumentException('请选择参与方'); }
+                        $repo->setParticipant($issueId, $participantId, (string) ($_POST['participant_role'] ?? 'follower'), $uid, $action === 'participant_add');
+                        Cui::flash('issue_notice', $action === 'participant_add' ? '参与方已添加' : '参与方已暂停');
+                    } elseif ($action === 'pause_sla') {
                         $ok = $repo->pauseSla($issueId, $uid, (string) ($_POST['reason'] ?? ''));
                         Cui::flash('issue_notice', $ok ? 'SLA 已暂停' : 'SLA 当前已暂停或表未初始化');
                     } elseif ($action === 'resume_sla') {
@@ -1224,7 +1230,7 @@ final class CuiRouter
             } catch (Throwable $e) {
                 Cui::flash('issue_error', $e->getMessage());
             }
-            $trackActions = ['save_5w2h', 'verify', 'close_5w2h', 'reopen', 'pause_sla', 'resume_sla'];
+            $trackActions = ['save_5w2h', 'verify', 'close_5w2h', 'reopen', 'pause_sla', 'resume_sla', 'participant_add', 'participant_remove'];
             $issueId = (int) ($_POST['issue_id'] ?? 0);
             $back = $issueId > 0 && in_array($action, $trackActions, true) ? '/issues/' . $issueId . '/track' : ($issueId > 0 ? '/issues/' . $issueId : '/issues');
             if ($action === 'save_trace' && $issueId > 0) { $back = '/issues/' . $issueId . '/trace'; }
