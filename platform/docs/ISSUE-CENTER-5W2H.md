@@ -72,6 +72,7 @@ CREATE TABLE IF NOT EXISTS sc_issue_5w2h (
 - 顶部主菜单（CuiHeader）：在「技术资源」之后新增「问题中心」，问题相关页面自动高亮；
 - 侧栏（后台与数据）：问题中心 / 提报问题 / 问题看板 / 问题报告；
 - UI 增强：5 个问题页面共享 tabs（问题中心 / 提报 / 看板 / 报告 / 导出）、列表快捷筛选与 5W2H 进度条、详情页 5W2H 画像卡、闭环后 5W2H 只读留档。
+- 提报页 v2：三分区卡片（问题事实 / 5W2H 画像 / 影响与关联）+ 右侧实时完整度与查重提示 + 底部粘性提交栏；标题/描述字数统计、分诊必填徽标、CSP nonce 内联脚本（无内联事件）。
 
 ## 5. 代码
 
@@ -79,7 +80,7 @@ CREATE TABLE IF NOT EXISTS sc_issue_5w2h (
 - 仓库：[PdoIssueRepository.php](<app/Repository/PdoIssueRepository.php>)：w5h2 / save5W2H / setVerify / close5W2H / tracking / boardForUser / reportForUser / exportRows / similar / hasW5H2
 - 路由：[Router.php](<app/Router.php>)：4 个 GET 页面 + CSV + POST 动作（save_5w2h / verify / close_5w2h / reopen / force）
 - 视图：[issue-new.php](<views/pages/issue-new.php>)、[issue-board.php](<views/pages/issue-board.php>)、[issue-report.php](<views/pages/issue-report.php>)、[issue-track.php](<views/pages/issue-track.php>)
-- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：20 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 77 PASS；verify.php 1118 PASS。
+- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：24 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 77 PASS；verify.php 1118 PASS。
 - 共享 UI：[issue-tabs.php](<views/components/issue-tabs.php>)（问题中心导航）；`public/assets/css/app-extra.css` 新增 tabs / 快捷筛选 / 进度条 / 只读态样式。
 - 线上只读冒烟：`hasW5H2=yes`、列表/看板/报告/导出/相似问题均返回正常（未写入任何问题数据）。
 
