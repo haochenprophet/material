@@ -58,7 +58,7 @@ final class EntityInteractionService
                 $s = $this->pdo->prepare('SELECT 1 FROM user WHERE id=? LIMIT 1'); $s->execute([(int) $id]); return $s->fetchColumn() !== false;
             }
             if ($type === 'seller') {
-                $s = $this->pdo->prepare('SELECT 1 FROM organization WHERE id=? LIMIT 1'); $s->execute([(int) $id]);
+                $s = $this->pdo->prepare('SELECT 1 FROM sc_enterprise WHERE id=? LIMIT 1'); $s->execute([(int) $id]);
                 if ($s->fetchColumn() !== false) { return true; }
                 $s = $this->pdo->prepare('SELECT 1 FROM user WHERE id=? LIMIT 1'); $s->execute([(int) $id]); return $s->fetchColumn() !== false;
             }
@@ -75,7 +75,7 @@ final class EntityInteractionService
             if ($type === 'enterprise') { $s = $this->pdo->prepare('SELECT name FROM sc_enterprise WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn(); return $v !== false ? (string) $v : '企业'; }
             if ($type === 'buyer') { $s = $this->pdo->prepare('SELECT display_name FROM user WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn(); return $v !== false ? (string) $v : '买家'; }
             if ($type === 'seller') {
-                $s = $this->pdo->prepare('SELECT name FROM organization WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn();
+                $s = $this->pdo->prepare('SELECT name FROM sc_enterprise WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn();
                 if ($v !== false) { return (string) $v; }
                 $s = $this->pdo->prepare('SELECT display_name FROM user WHERE id=?'); $s->execute([(int) $id]); $v = $s->fetchColumn(); return $v !== false ? (string) $v : '卖家';
             }

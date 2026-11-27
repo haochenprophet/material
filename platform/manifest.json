@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-27T12:03:16+08:00",
+    "generated_at": "2026-11-27T14:27:14+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -287,9 +287,9 @@
             "mtime": "2026-11-25T21:29:09+08:00"
         },
         "app/Data/EntityInteractionService.php": {
-            "size": 12261,
-            "sha256": "e04372215ea34b32a610268eb35243337722777c4b2dbe4ffb6260f311197b35",
-            "mtime": "2026-11-26T20:40:18+08:00"
+            "size": 12263,
+            "sha256": "05e458cacebd0fe66a590e28659bc380d72a238e130bf5e8a3233eacaa784ceb",
+            "mtime": "2026-11-27T14:26:50+08:00"
         },
         "app/Data/FileSearchCache.php": {
             "size": 15130,
@@ -1216,6 +1216,11 @@
             "sha256": "7ba8cb964f5334a4db1f3f3e13df4de67826a1aa9d8ff5c7078ad1b532df8c71",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
+        "app/Domain/RecordIdentity.php": {
+            "size": 4343,
+            "sha256": "309d507947599452521bb2618038c8f7ebfe61e908afcfdadb74bdfa796523b6",
+            "mtime": "2026-11-27T11:56:41+08:00"
+        },
         "app/Domain/ReleasePipelineService.php": {
             "size": 26526,
             "sha256": "ca58ccce4f4defa0ce2ab039c20a6da530cb1670c187434393ef4a06be21e186",
@@ -2121,6 +2126,11 @@
             "sha256": "ef0043f0c952607e491862da483165f8b203bd14562f1d8a2e6039c9d654f5ff",
             "mtime": "2026-11-25T20:18:29+08:00"
         },
+        "bin/db-identity.php": {
+            "size": 11964,
+            "sha256": "fe07d3cb0f956f91c89ba82d8e71ae2891038bedb89c1a695a38d53ba64890fe",
+            "mtime": "2026-11-27T12:02:44+08:00"
+        },
         "bin/db-opt-mark.php": {
             "size": 1155,
             "sha256": "c3663f5570f7e9805e23744c86fe76d00e499414f81eddb69187d727822dd965",
@@ -2372,9 +2382,9 @@
             "mtime": "2026-11-25T22:25:07+08:00"
         },
         "bin/run-domain-tests.php": {
-            "size": 3197,
-            "sha256": "efa3334c982709252bdf72be4066f2c5c3688c4c15823cd193b5edb49d66f3f6",
-            "mtime": "2026-11-26T15:51:53+08:00"
+            "size": 3307,
+            "sha256": "f2bbc32f02eafc7852967de590fb7920b01f882e14045d93967c876f6cd53bcb",
+            "mtime": "2026-11-27T14:27:08+08:00"
         },
         "bin/run-feature-tests.php": {
             "size": 1211,
@@ -2512,9 +2522,9 @@
             "mtime": "2026-11-25T15:08:48+08:00"
         },
         "bin/verify.php": {
-            "size": 45694,
-            "sha256": "5501ff9f35fe3d0338c1ff1f7c8e4cfeec9a09e58370f8f8fa9a7094f16c3234",
-            "mtime": "2026-11-27T11:59:00+08:00"
+            "size": 45840,
+            "sha256": "7c029d0788b098bba63b38328a2c7172b494debd718fa0f31889774511f8b0b4",
+            "mtime": "2026-11-27T14:27:08+08:00"
         },
         "bin/wave-execute.php": {
             "size": 3470,
@@ -4106,6 +4116,11 @@
             "sha256": "f30fbaffb9e9f9499b71fcb7266ae4c3f7241f7e24a32cccf78d6c3fcfc2cf02",
             "mtime": "2026-11-25T20:16:35+08:00"
         },
+        "docs/DB-UUID-DATETIME-PLAN.md": {
+            "size": 9480,
+            "sha256": "7159474a96451b8b2e7b69253049262ddbf30d2e0e53b03e5d72e9cf7cbde353",
+            "mtime": "2026-11-27T12:03:16+08:00"
+        },
         "docs/DEGRADATION.md": {
             "size": 458,
             "sha256": "fa18cb61df0c91be632e5ea9595b1183ceaad843372328f5a4515b0c5b590d23",
@@ -4809,7 +4824,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-27T11:59:34+08:00"
+            "mtime": "2026-11-27T12:11:02+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7440,6 +7455,11 @@
             "size": 1909,
             "sha256": "092ced9a902ef72380fae4051ad7d6894f3b5d1bb9f474645a818cea8de61c5d",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/record-identity.php": {
+            "size": 2252,
+            "sha256": "0dce08a96895b0ef99c6c8b7441f04a8483fa137e6283684df81cc7ff4a0b457",
+            "mtime": "2026-11-27T11:56:52+08:00"
         },
         "tests/refund-engine.php": {
             "size": 2110,

@@ -38,6 +38,7 @@ $modules = [
     'wave12-ops' => 'staging端到端演练/门禁通知信号/CI巡检趋势',
     'wave13-ops' => 'staging接入CLI/趋势历史归档',
     'wave14-ops' => '演练报告落盘/巡检周报',
+    'db-php-consistency' => 'PHP与DB结构一致性',
 ];
 $failed = 0;
 $ran = 0;
@@ -46,7 +47,8 @@ foreach ($modules as $file => $label) {
     if (!is_file($test)) { echo 'SKIP  ' . $label . '（未交付）' . PHP_EOL; continue; }
     $ran++;
     $cmd = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($test) . ' 2>&1';
-    $out = [];
+    $out = [    'db-php-consistency' => 'PHP与DB结构一致性',
+];
     $code = 0;
     exec($cmd, $out, $code);
     $last = '';
