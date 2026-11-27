@@ -113,9 +113,19 @@ $savedViews = isset($repo) ? $repo->savedViews($uid) : [];
   <?php if ($issues === []): ?>
     <div class="issue-empty"><div class="issue-empty-icon" aria-hidden="true">🧭</div><h3>还没有匹配的问题</h3><p>调整筛选条件，或前往「提报问题」页提交一个新问题。买家、卖家、商家、企业都使用同一套问题主干。</p><a class="btn btn-primary" href="<?= Cui::url('/issues/new') ?>">提报问题</a></div>
   <?php else: ?>
+    <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-bulk-form">
+      <?= Cui::csrfField() ?><input type="hidden" name="action" value="bulk_update">
+      <div class="issue-bulk-bar">
+        <b>批量处理</b>
+        <select class="input" name="status_code"><option value="">选择状态</option><option value="todo">待处理</option><option value="in_progress">处理中</option><option value="waiting">等待中</option><option value="verifying">待验证</option><option value="done">已完成</option></select>
+        <input class="input" name="note" placeholder="批量操作备注（可选）" maxlength="200">
+        <button class="btn btn-sm btn-primary" type="submit">应用到选中问题</button>
+        <span class="hint">仅管理员；勾选左侧问题后操作</span>
+      </div>
     <div class="issue-list">
       <?php foreach ($issues as $issue): ?>
         <article class="issue-row issue-priority-<?= CuiHtml::e((string) $issue['priority']) ?>">
+          <label class="issue-bulk-check"><input type="checkbox" name="bulk_ids[]" value="<?= (int) $issue['id'] ?>" aria-label="选择问题 <?= CuiHtml::e((string) $issue['issue_no']) ?>"></label>
           <div class="issue-row-main">
             <div class="issue-row-head">
               <a class="issue-no" href="<?= Cui::url('/issues/' . (int) $issue['id']) ?>"><?= CuiHtml::e((string) $issue['issue_no']) ?></a>
@@ -144,6 +154,7 @@ $savedViews = isset($repo) ? $repo->savedViews($uid) : [];
         </article>
       <?php endforeach; ?>
     </div>
+    </form>
   <?php endif; ?>
 </section>
 

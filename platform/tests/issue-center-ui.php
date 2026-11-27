@@ -40,6 +40,7 @@ $list = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issues.php');
 ui_check('列表页含快捷筛选与进度条', str_contains($list, 'issue-quick-filters') && str_contains($list, 'issue-mini-bar'));
 ui_check('问题中心内嵌提报表单已移除', !str_contains($list, 'issue-intake') && !str_contains($list, 'id="new-issue"') && !str_contains($list, 'name="client_token"') && str_contains($list, '/issues/new'));
 ui_check('KPI 卡片动态筛选', str_contains($list, 'issueKpiDynamic') && str_contains($list, 'issueKpis') && str_contains($list, 'is-loading') && str_contains($list, 'pushState'));
+ui_check('问题中心批量处理与筛选视图', str_contains($list, 'bulk_ids') && str_contains($list, 'save_view') && str_contains($list, '我的筛选视图'));
 $track = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
 ui_check('追踪页闭环后只读', str_contains($track, 'is-readonly') && str_contains($track, '只读留档'));
 

@@ -1094,6 +1094,27 @@ final class CuiRouter
             $repo = new PdoIssueRepository(Database::pdo());
             $action = (string) ($_POST['action'] ?? 'create');
             try {
+                if ($action === 'bulk_update') {
+                    if ($role !== 'admin') { throw new RuntimeException('只有管理员可以批量处理问题'); }
+                    $ids = $_POST['bulk_ids'] ?? [];
+                    if (!is_array($ids)) { throw new InvalidArgumentException('批量选择格式非法'); }
+                    $status = (string) ($_POST['status_code'] ?? '');
+                    if (!isset(PdoIssueRepository::STATUSES[$status])) { throw new InvalidArgumentException('请选择批量目标状态'); }
+                    $note = mb_substr((string) ($_POST['note'] ?? ''), 0, 200);
+                    $ok = 0;
+                    $failed = 0;
+                    foreach (array_slice(array_values(array_unique(array_map('intval', $ids))), 0, 100) as $bulkId) {
+                        try {
+                            $bulkIssue = $repo->find($bulkId);
+                            if ($bulkIssue === null) { continue; }
+                            $repo->transition($bulkId, $status, $uid, $note !== '' ? $note : '批量更新为 ' . $status);
+                            $ok++;
+                        } catch (Throwable) { $failed++; }
+                    }
+                    Cui::flash('issue_notice', '批量处理完成：成功 ' . $ok . ' / 跳过 ' . $failed);
+                    header('Location: ' . Cui::url('/issues'));
+                    return;
+                }
                 if ($action === 'save_view') {
                     $filters = json_decode((string) ($_POST['filters_json'] ?? '{}'), true);
                     if (!is_array($filters)) { $filters = []; }
