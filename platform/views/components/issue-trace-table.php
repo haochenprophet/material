@@ -169,20 +169,26 @@ $traceFilterLabels = ['all' => '全部行', 'open' => '未完成', 'done' => '�
 
   function fitTextarea(el) {
     if (!el) { return; }
-    el.style.paddingTop = '10px';
-    el.style.paddingBottom = '10px';
-    var content = 0;
+    var prevHeight = el.style.height;
+    var prevMin = el.style.minHeight;
+    var prevMax = el.style.maxHeight;
+    // 固定高度 textarea 的 scrollHeight 至少等于客户区高度，先临时解除高度约束再量真实内容高度。
     el.style.paddingTop = '0px';
     el.style.paddingBottom = '0px';
-    content = el.scrollHeight;
-    el.style.paddingTop = '10px';
-    el.style.paddingBottom = '10px';
-    var box = el.clientHeight;
-    if (content + 20 < box) {
-      var pad = Math.max(10, Math.round((box - content) / 2));
-      el.style.paddingTop = pad + 'px';
-      el.style.paddingBottom = pad + 'px';
+    el.style.height = 'auto';
+    el.style.minHeight = '0px';
+    el.style.maxHeight = 'none';
+    var content = Math.max(0, el.scrollHeight);
+    el.style.height = prevHeight;
+    el.style.minHeight = prevMin;
+    el.style.maxHeight = prevMax;
+    var box = el.clientHeight || 96;
+    var pad = 10;
+    if (content + pad * 2 < box) {
+      pad = Math.max(pad, Math.round((box - content) / 2));
     }
+    el.style.paddingTop = pad + 'px';
+    el.style.paddingBottom = pad + 'px';
   }
   function bindRow(row) {
     if (!row) { return; }
