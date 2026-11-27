@@ -14,6 +14,7 @@ $filters = [
     'overdue' => (string) ($_GET['overdue'] ?? ''),
 ];
 $sourceNames = ['web' => '站内', 'support' => '客户服务', 'comment' => '评论', 'message' => '消息', 'order' => '订单异常', 'qc' => '质检', 'bom' => 'BOM/项目', 'api' => 'API'];
+$view = (string) ($_GET['view'] ?? 'list') === 'board' ? 'board' : 'list';
 $prefillTitle = trim((string) ($_GET['title'] ?? ''));
 $prefillDescription = trim((string) ($_GET['description'] ?? ''));
 $prefillSource = trim((string) ($_GET['source_channel'] ?? 'web'));
@@ -90,7 +91,8 @@ echo '</div>';
   </form>
 </section>
 
-<section class="service-panel">
+  <div class="issue-view-toggle"><a class="btn btn-sm" href="<?= Cui::url('/issues?view=list') ?>">列表</a><a class="btn btn-sm" href="<?= Cui::url('/issues?view=board') ?>">看板</a></div>
+<section class="service-panel issue-list-section<?= $view === 'board' ? ' issue-hidden' : '' ?>">
   <div class="section-head"><h2><?= (int) count($issues) ?> 个问题</h2><span>按状态、优先级、SLA 排序</span></div>
   <?php if ($issues === []): ?>
     <div class="issue-empty"><div class="issue-empty-icon" aria-hidden="true">🧭</div><h3>还没有匹配的问题</h3><p>调整筛选条件，或在上方提交一个新问题。买家、卖家、商家、企业都使用同一套问题主干。</p><a class="btn btn-primary" href="#new-issue">提交问题</a></div>
@@ -126,6 +128,37 @@ echo '</div>';
   <?php endif; ?>
 </section>
 
+<?php if ($view === 'board'): ?>
+<?php
+$boardColumns = ['triage' => '待分诊', 'todo' => '待处理', 'in_progress' => '处理中', 'waiting' => '等待中', 'done' => '已解决'];
+$boardGroups = array_fill_keys(array_keys($boardColumns), []);
+foreach ($issues as $issue) {
+    $code = (string) $issue['status_code'];
+    if (isset($boardGroups[$code])) { $boardGroups[$code][] = $issue; }
+}
+?>
+<section class="service-panel issue-board-section">
+  <div class="section-head"><h2>问题看板</h2><span>按状态列 · 点击卡片进入详情</span></div>
+  <div class="issue-board">
+    <?php foreach ($boardColumns as $code => $label): ?>
+      <div class="issue-board-col">
+        <h3><?= CuiHtml::e($label) ?><span><?= count($boardGroups[$code]) ?></span></h3>
+        <div class="issue-board-cards">
+          <?php if ($boardGroups[$code] === []): ?><p class="issue-board-empty">暂无</p><?php endif; ?>
+          <?php foreach ($boardGroups[$code] as $issue): ?>
+            <a class="issue-board-card issue-priority-<?= CuiHtml::e((string) $issue['priority']) ?>" href="<?= Cui::url('/issues/' . (int) $issue['id']) ?>">
+              <small><?= CuiHtml::e((string) $issue['issue_no']) ?></small>
+              <b><?= CuiHtml::e((string) $issue['title']) ?></b>
+              <span><?= CuiHtml::e((string) $issue['priority_label']) ?> · <?= CuiHtml::e((string) $issue['severity_label']) ?></span>
+              <?php if ($issue['sla_state'] === 'breached'): ?><em>SLA 超时</em><?php endif; ?>
+            </a>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    <?php endforeach; ?>
+  </div>
+</section>
+<?php endif; ?>
 <?php if ($todos !== []): ?>
 <section class="service-panel">
   <div class="section-head"><h2>我的待办</h2><span><?= count($todos) ?> 条</span></div>

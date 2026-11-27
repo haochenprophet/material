@@ -13,7 +13,7 @@ echo CuiPageHeader::render([
     'title' => '订单 ' . $o['no'],
     'subtitle' => $o['buyer'] . ' · ' . $o['seller'] . ' · ' . $o['time'],
     'meta' => CuiBadge::render($o['status'], $o['kind']),
-    'actions' => [CuiButton::render(['label' => '联系客服', 'icon' => 'alert']), CuiButton::render(['label' => '申请售后', 'variant' => 'ghost'])],
+    'actions' => [CuiButton::render(['label' => '问题反馈', 'icon' => 'alert', 'href' => '/issues?source_channel=order&source_ref_type=order&source_ref_id=' . rawurlencode((string) $o['no']) . '&title=' . rawurlencode('订单 ' . $o['no'] . ' 问题')]), CuiButton::render(['label' => '申请售后', 'variant' => 'ghost'])],
 ]);
 
 $steps = ['已下单', '已支付', '已发货', '已收货'];

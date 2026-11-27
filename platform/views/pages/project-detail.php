@@ -48,7 +48,7 @@ echo CuiPageHeader::render([
     'title' => $project['name'],
     'subtitle' => $project['code'] . ' · ' . strtoupper((string) $project['project_type']) . ' · ' . $project['owner'],
     'meta' => CuiBadge::render((string) $project['status'], $project['status'] === 'active' ? 'ok' : 'warn'),
-    'actions' => [CuiButton::render(['label' => '供应链控制台', 'icon' => 'box', 'href' => '/supply-chain'])],
+    'actions' => [CuiButton::render(['label' => '问题反馈', 'icon' => 'alert', 'href' => '/issues?source_channel=bom&source_ref_type=project&source_ref_id=' . rawurlencode((string) $project['id']) . '&title=' . rawurlencode('项目 ' . $project['name'] . ' 问题')]), CuiButton::render(['label' => '供应链控制台', 'icon' => 'box', 'href' => '/supply-chain'])],
 ]);
 if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }

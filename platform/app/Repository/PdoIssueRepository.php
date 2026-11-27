@@ -138,6 +138,14 @@ final class PdoIssueRepository
         return is_array($row) ? $this->decorate($row) : null;
     }
 
+    public function findBySource(string $refType, string $refId): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_issue WHERE source_ref_type=? AND source_ref_id=? ORDER BY id DESC LIMIT 1');
+        $stmt->execute([trim($refType), trim($refId)]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return is_array($row) ? $this->decorate($row) : null;
+    }
+
     /** @param array<string,string> $filters */
     public function listForUser(int $userId, string $role, array $filters = []): array
     {
@@ -321,6 +329,21 @@ final class PdoIssueRepository
         if ($this->find($linkedId) === null) { throw new RuntimeException('被关联问题不存在'); }
         $this->pdo->prepare('INSERT INTO sc_issue_link (issue_id,linked_issue_id,relation,created_by) VALUES (?,?,?,?)')->execute([$issueId, $linkedId, $relation, $actorId]);
         $this->event($issueId, $actorId, 'link_added', [], ['linked_issue_id' => $linkedId, 'relation' => $relation], '关联问题');
+    }
+
+    /** 关闭为重复并双向链接；不删除任何数据。 */
+    public function markDuplicate(int $issueId, int $duplicateOfId, ?int $actorId = null): void
+    {
+        if ($issueId === $duplicateOfId || $duplicateOfId < 1) { throw new InvalidArgumentException('重复问题非法'); }
+        if ($this->find($duplicateOfId) === null) { throw new RuntimeException('目标问题不存在'); }
+        $this->pdo->beginTransaction();
+        try {
+            $this->addLink($issueId, $duplicateOfId, 'duplicate', $actorId);
+            $this->addLink($duplicateOfId, $issueId, 'duplicate', $actorId);
+            $this->pdo->prepare("UPDATE sc_issue SET duplicate_of_id=?, status_code='duplicate', state='closed', closed_at=COALESCE(closed_at,CURRENT_TIMESTAMP), updated_at=CURRENT_TIMESTAMP WHERE id=?")->execute([$duplicateOfId, $issueId]);
+            $this->event($issueId, $actorId, 'duplicate_linked', [], ['duplicate_of_id' => $duplicateOfId], '标记为重复');
+            $this->pdo->commit();
+        } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
     }
 
     /** @return array<int,array<string,mixed>> */

@@ -1121,8 +1121,11 @@ final class CuiRouter
                         $repo->setPriority($issueId, (string) ($_POST['priority'] ?? 'normal'), (string) ($_POST['severity'] ?? 'S3'), $uid);
                         Cui::flash('issue_notice', '优先级已调整');
                     } elseif ($action === 'link') {
-                        $repo->addLink($issueId, (int) ($_POST['linked_issue_id'] ?? 0), (string) ($_POST['relation'] ?? 'related'), $uid);
-                        Cui::flash('issue_notice', '关联已添加');
+                        $relation = (string) ($_POST['relation'] ?? 'related');
+                        $target = (int) ($_POST['linked_issue_id'] ?? 0);
+                        if ($relation === 'duplicate') { $repo->markDuplicate($issueId, $target, $uid); }
+                        else { $repo->addLink($issueId, $target, $relation, $uid); }
+                        Cui::flash('issue_notice', $relation === 'duplicate' ? '已标记为重复并关联' : '关联已添加');
                     }
                 }
             } catch (Throwable $e) {
@@ -1155,9 +1158,17 @@ final class CuiRouter
                         return;
                     }
                     if ($action === 'reply') {
-                        $repo->reply((int) ($_POST['ticket_id'] ?? 0), $uid, (string) ($_POST['body'] ?? ''));
+                        $ticketId = (int) ($_POST['ticket_id'] ?? 0);
+                        $replyBody = (string) ($_POST['body'] ?? '');
+                        $repo->reply($ticketId, $uid, $replyBody);
+                        try {
+                            $issue = (new PdoIssueRepository(Database::pdo()))->findBySource('ticket', (string) $ticketId);
+                            if ($issue !== null) {
+                                (new PdoIssueRepository(Database::pdo()))->addNote((int) $issue['id'], $uid, $replyBody, 'public');
+                            }
+                        } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
                         Cui::flash('sv_notice', '回复已提交');
-                        header('Location: ' . Cui::url('/support?t=' . (int) ($_POST['ticket_id'] ?? 0)));
+                        header('Location: ' . Cui::url('/support?t=' . $ticketId));
                         return;
                     }
                 } catch (Throwable $e) { Cui::flash('sv_error', $e->getMessage()); }
