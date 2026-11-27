@@ -39,6 +39,74 @@ final class Api
                 ]);
                 return;
             }
+            if (str_starts_with($path, '/api/v1/issues')) {
+                if (!Database::configured()) { self::fail('DB_NOT_READY', '问题中心数据库未配置', 503); return; }
+                $issueRepo = new PdoIssueRepository(Database::pdo());
+                if ($method === 'POST' && $path === '/api/v1/issues') {
+                    $input = self::body();
+                    $headerKey = (string) ($_SERVER['HTTP_IDEMPOTENCY_KEY'] ?? '');
+                    $idempotency = trim((string) ($input['idempotency_key'] ?? $headerKey));
+                    $id = $issueRepo->create([
+                        'issue_type' => (string) ($input['issue_type'] ?? 'customer'),
+                        'scope_type' => (string) ($input['scope_type'] ?? 'buyer'),
+                        'title' => (string) ($input['title'] ?? ''),
+                        'description' => (string) ($input['description'] ?? ''),
+                        'source_channel' => (string) ($input['source_channel'] ?? 'api'),
+                        'source_ref_type' => (string) ($input['source_ref_type'] ?? 'external'),
+                        'source_ref_id' => (string) ($input['source_ref_id'] ?? ''),
+                        'reporter_role' => 'api',
+                        'reporter_contact' => (string) ($input['reporter_contact'] ?? ''),
+                        'priority' => (string) ($input['priority'] ?? 'normal'),
+                        'severity' => (string) ($input['severity'] ?? 'S3'),
+                        'idempotency_key' => $idempotency !== '' ? $idempotency : null,
+                    ], null);
+                    $w5h2Input = is_array($input['w5h2'] ?? null) ? $input['w5h2'] : [];
+                    if ($w5h2Input !== [] && $issueRepo->hasW5H2()) { $issueRepo->save5W2H($id, $w5h2Input, null); }
+                    $created = $issueRepo->find($id);
+                    try {
+                        Database::pdo()->prepare('INSERT INTO sc_issue_api_request (request_key,method,path,status_code,issue_id,ip_hash) VALUES (?,?,?,?,?,?)')->execute([$idempotency !== '' ? mb_substr(hash('sha256', $idempotency), 0, 80) : null, 'POST', '/api/v1/issues', 201, $id, isset($_SERVER['REMOTE_ADDR']) ? hash('sha256', (string) $_SERVER['REMOTE_ADDR']) : null]);
+                    } catch (Throwable $logError) { /* audit log optional */ }
+                    self::ok(['id' => $id, 'issue_no' => $created['issue_no'] ?? '', 'status_code' => $created['status_code'] ?? 'triage', 'link' => '/issues/' . $id], 201);
+                    return;
+                }
+                if ($method === 'GET' && $path === '/api/v1/issues') {
+                    $filters = [
+                        'q' => (string) ($_GET['q'] ?? ''),
+                        'status' => (string) ($_GET['status'] ?? ''),
+                        'priority' => (string) ($_GET['priority'] ?? ''),
+                        'scope' => (string) ($_GET['scope'] ?? ''),
+                        'type' => (string) ($_GET['type'] ?? ''),
+                    ];
+                    $limit = max(1, min(100, (int) ($_GET['limit'] ?? 50)));
+                    $rows = $issueRepo->listForUser(0, 'admin', $filters, $limit);
+                    $items = array_map(static fn (array $row): array => [
+                        'id' => (int) $row['id'],
+                        'issue_no' => (string) $row['issue_no'],
+                        'title' => (string) $row['title'],
+                        'status_code' => (string) $row['status_code'],
+                        'priority' => (string) $row['priority'],
+                        'severity' => (string) $row['severity'],
+                        'sla_due_at' => $row['sla_due_at'] ?? null,
+                        'updated_at' => $row['updated_at'] ?? null,
+                    ], $rows);
+                    self::ok(['items' => $items, 'count' => count($items)]);
+                    return;
+                }
+                if ($method === 'GET' && preg_match('#^/api/v1/issues/(\d+)$#', $path, $m) === 1) {
+                    $issue = $issueRepo->find((int) $m[1]);
+                    if ($issue === null) { self::fail('NOT_FOUND', '问题不存在', 404); return; }
+                    self::ok([
+                        'id' => (int) $issue['id'], 'issue_no' => (string) $issue['issue_no'], 'title' => (string) $issue['title'],
+                        'description' => (string) $issue['description'], 'status_code' => (string) $issue['status_code'],
+                        'priority' => (string) $issue['priority'], 'severity' => (string) $issue['severity'],
+                        'sla_due_at' => $issue['sla_due_at'] ?? null, 'created_at' => $issue['created_at'] ?? null,
+                        'w5h2' => $issueRepo->w5h2((int) $issue['id']), 'trace' => $issueRepo->traces((int) $issue['id']),
+                    ]);
+                    return;
+                }
+                self::fail('NOT_FOUND', '问题 API 路径不存在', 404);
+                return;
+            }
             // OpenAPI 审计锚点（与 api/openapi.json 的发布流水线路径一一对应）：
             // /api/v1/ops/release-pipeline/status · /summary · /stages · /gates · /runs
             // /api/v1/ops/release-pipeline/runs/{run_key} · /advance · /canary · /rollback

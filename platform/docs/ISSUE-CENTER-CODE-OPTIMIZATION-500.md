@@ -510,3 +510,8 @@
 
 - 问题中心/trace/5W2H/看板/报告/导出、统一 intake、默认路由、SLA 暂停/恢复、CSAT 数据层已落地。
 - 500 条中 DONE 为当前已测项；其余按 P0→P2 进入后续队列。
+## 已落地（续）
+
+- 全局业务页问题反馈入口、筛选视图、批量处理。
+- CSAT 评价页、SLA 升级扫描、参与方协作。
+- 问题 API：`GET/POST /api/v1/issues`、`GET /api/v1/issues/{id}`，OpenAPI 已登记。
