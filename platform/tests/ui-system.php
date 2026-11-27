@@ -58,6 +58,10 @@ ui_check('CSS 预算 ≤64KB', strlen($css) <= 65536);
 ui_check('Apple 令牌', str_contains($css, '#f5f5f7') && str_contains($css, '#0071e3'));
 ui_check('四组样式', str_contains($css, '.side-group-title') && str_contains($css, '.side-item.active'));
 ui_check('多端断点', str_contains($css, 'max-width:440px') && str_contains($css, 'max-height:560px'));
+ui_check('商品主图受约束', str_contains($css, '.main-img img{display:block;width:100%;height:100%') && str_contains($css, 'object-fit:contain}'));
+ui_check('缩略图受约束', str_contains($css, '.thumb-link img{display:block;width:100%;height:100%') && str_contains($css, 'object-fit:cover}'));
+ui_check('阶梯价表不溢出', str_contains($css, '.table-wrap table.tier-table{min-width:0;width:100%}'));
+ui_check('资源缓存戳含 mtime', preg_match('/\?v=' . preg_quote(APP_VERSION, '/') . '\.\d+/', Cui::asset('css/app.css')) === 1);
 ui_check('无旧品牌', !str_contains($css, '物格云'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

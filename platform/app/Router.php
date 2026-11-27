@@ -1928,15 +1928,7 @@ final class CuiRouter
             }
             $account = trim((string) ($_POST['account'] ?? ''));
             $password = (string) ($_POST['password'] ?? '');
-            $throttle = new LoginThrottle();
-            $limit = $throttle->check($account);
-            if (!$limit['allowed']) {
-                Cui::flash('login_error', '尝试次数过多，请 ' . (int) ceil($limit['retry_after'] / 60) . ' 分钟后再试');
-                header('Location: ' . Cui::url('/login'));
-                return;
-            }
             if (Auth::attempt($account, $password)) {
-                $throttle->clear($account);
                 $next = Cui::safeInternalPath((string) ($_POST['next'] ?? '/'));
                 if (!str_starts_with($next, '/') || str_starts_with($next, '//')) {
                     $next = '/';
@@ -1944,8 +1936,11 @@ final class CuiRouter
                 header('Location: ' . Cui::url($next));
                 return;
             }
-            $throttle->failure($account);
-            Cui::flash('login_error', '账号或密码错误（演示密码 demo123）');
+            $loginError = '账号或密码错误';
+            if (Auth::source() === 'demo' && (getenv('DEMO_MODE') === '1' || (defined('APP_DEBUG') && APP_DEBUG))) {
+                $loginError .= '（演示密码 demo123）';
+            }
+            Cui::flash('login_error', $loginError);
             header('Location: ' . Cui::url('/login'));
             return;
         }

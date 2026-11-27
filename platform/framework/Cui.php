@@ -57,7 +57,14 @@ final class Cui
 
     public static function asset(string $path): string
     {
-        return self::url('/assets/' . ltrim($path, '/')) . '?v=' . rawurlencode(APP_VERSION);
+        $rel = ltrim($path, '/');
+        $version = APP_VERSION;
+        $file = PLATFORM_PATH . '/public/assets/' . $rel;
+        if (is_file($file)) {
+            $mtime = filemtime($file);
+            if ($mtime !== false) { $version .= '.' . $mtime; }
+        }
+        return self::url('/assets/' . $rel) . '?v=' . rawurlencode($version);
     }
 
     public static function icon(string $name, string $class = 'ic'): string

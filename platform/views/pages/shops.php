@@ -53,7 +53,8 @@ if ($page['error'] !== null) {
 echo '<section class="service-panel" id="store-directory" data-store-directory data-store-state="' . CuiHtml::e($page['state']) . '" aria-labelledby="store-directory-title">';
 echo '<div class="section-head"><h2 id="store-directory-title">商家商城</h2><span>' . (int) $page['count'] . ' 家 · ' . CuiHtml::e((string) $page['state']) . '</span></div>';
 echo '<div class="shop-skeleton" data-store-skeleton aria-hidden="true"' . ($page['loading'] ? '' : ' hidden') . '><div class="shop-skeleton-row"></div><div class="shop-skeleton-row"></div><div class="shop-skeleton-row"></div></div>';
-echo '<div id="store-directory-results" data-store-results aria-busy="' . CuiHtml::e($page['aria']['busy']) . '" style="min-height:' . (int) $layout['reserved_height_px'] . 'px">';
+$reservedStyle = $page['aria']['busy'] === 'true' ? ' style="min-height:' . (int) $layout['reserved_height_px'] . 'px"' : '';
+echo '<div id="store-directory-results" data-store-results aria-busy="' . CuiHtml::e($page['aria']['busy']) . '"' . $reservedStyle . '>';
 if ($page['state'] === 'error') {
     echo '<p class="hint">可稍后重试；商城列表与搜索不受影响。</p>';
 } elseif ($stores === []) {

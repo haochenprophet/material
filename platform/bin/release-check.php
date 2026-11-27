@@ -25,6 +25,7 @@ $checks = [
     'api_rate_limit' => PLATFORM_PATH . '/tests/api-rate-limit.php',
     'db' => PLATFORM_PATH . '/tests/db.php',
     'auth' => PLATFORM_PATH . '/tests/auth.php',
+    'login_flow' => PLATFORM_PATH . '/tests/login-flow.php',
     'login_throttle' => PLATFORM_PATH . '/tests/login-throttle.php',
     'bom' => PLATFORM_PATH . '/tests/bom.php',
     'upload' => PLATFORM_PATH . '/tests/upload.php',

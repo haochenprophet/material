@@ -196,7 +196,7 @@ $html = sp_render('/shops');
 sp_check('商城页 200/完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
 sp_check('商城页单一 h1', substr_count($html, '<h1') === 1);
 sp_check('商城页语义结构', str_contains($html, 'aria-labelledby="store-directory-title"') && str_contains($html, 'data-store-directory') && str_contains($html, 'data-store-results'));
-sp_check('商城页预留高度/骨架', str_contains($html, 'min-height:320px') && str_contains($html, 'data-store-skeleton'));
+sp_check('商城页预留高度/骨架', str_contains($html, 'data-store-skeleton') && str_contains($html, 'data-store-results') && !str_contains($html, 'style="min-height:320px"'));
 sp_check('商城页含真实店铺', str_contains($html, '华强北工业') || str_contains($html, '深圳被动元件'));
 sp_check('商城页进入链接', str_contains($html, '/shop/hqb-industrial') || str_contains($html, '/shop/shenzhen-passive'));
 $pageEmpty = sp_render('/shops', ['cursor' => '']);
