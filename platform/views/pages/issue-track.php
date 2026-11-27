@@ -19,7 +19,9 @@ $slaInfo = $repo->slaInfo((int) $issue['id']);
 $csat = $repo->csatForIssue((int) $issue['id']);
 $traceSummary = $repo->traceSummary((int) $issue['id']);
 $participants = $repo->participants((int) $issue['id']);
+$attachments = $repo->attachments((int) $issue['id']);
 $isAdmin = $role === 'admin';
+$canEditAttachments = $isAdmin || (int) $issue['reporter_user_id'] === $uid || (int) $issue['assignee_user_id'] === $uid || Auth::can('issue.create');
 $canManageParticipants = $isAdmin || (int) $issue['reporter_user_id'] === $uid || (int) $issue['assignee_user_id'] === $uid;
 $users = $repo->users();
 $userNames = [];
@@ -136,6 +138,27 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     </div>
   </form>
 </section>
+
+<?php if ($canEditAttachments): ?>
+<section class="service-panel">
+  <div class="section-head"><h2>附件与证据</h2><span>图片、视频、PDF、文档；公开/内部可见</span></div>
+  <?php if ($attachments === []): ?><p class="hint">还没有附件。</p><?php endif; ?>
+  <div class="issue-attachments">
+    <?php foreach ($attachments as $attachment): ?>
+      <?php if ((string) $attachment['kind'] === 'image'): ?><a class="issue-attachment is-image" href="<?= CuiHtml::e((string) $attachment['url']) ?>" target="_blank" rel="noopener"><img src="<?= CuiHtml::e((string) $attachment['url']) ?>" alt="<?= CuiHtml::e((string) $attachment['original_name']) ?>" loading="lazy"></a>
+      <?php else: ?><a class="issue-attachment" href="<?= CuiHtml::e((string) $attachment['url']) ?>" target="_blank" rel="noopener"><?= CuiHtml::e((string) $attachment['original_name']) ?><small><?= CuiHtml::e((string) $attachment['visibility']) ?> · <?= (int) $attachment['size_bytes'] ?> B</small></a><?php endif; ?>
+    <?php endforeach; ?>
+  </div>
+  <?php if (Auth::can('issue.create') || (string) $issue['state'] === 'open'): ?>
+  <form method="post" action="<?= Cui::url('/issues') ?>" enctype="multipart/form-data" class="issue-side-form issue-upload-form">
+    <?= Cui::csrfField() ?><input type="hidden" name="action" value="upload_attachment"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+    <input class="input" type="file" name="attachment" required accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,application/pdf,application/zip,.docx,.xlsx,.txt,.csv">
+    <select class="input" name="visibility"><option value="public">公开（参与方可见）</option><option value="internal">内部</option></select>
+    <button class="btn btn-sm btn-primary" type="submit">上传附件</button>
+  </form>
+  <?php endif; ?>
+</section>
+<?php endif; ?>
 
 <?php if ($canManageParticipants): ?>
 <section class="service-panel">

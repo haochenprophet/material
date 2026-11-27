@@ -23,6 +23,7 @@ $pdo->exec("CREATE TABLE sc_issue_sla (issue_id INTEGER PRIMARY KEY,policy_code 
 $pdo->exec("CREATE TABLE sc_issue_csat (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INT,token TEXT UNIQUE,score INT,comment TEXT,invited_at TEXT,submitted_at TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)");
 $pdo->exec("CREATE TABLE sc_issue_saved_view (id INTEGER PRIMARY KEY AUTOINCREMENT,owner_user_id INT,name TEXT,scope_type TEXT,filters_json TEXT,columns_json TEXT,sort_code TEXT,view_mode TEXT,visibility TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP)");
 $pdo->exec("CREATE TABLE sc_issue_participant (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INT,user_id INT,participant_role TEXT,active INT DEFAULT 1,added_by INT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP,UNIQUE(issue_id,user_id))");
+$pdo->exec("CREATE TABLE sc_issue_attachment (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INT,note_id INT,uploader_user_id INT,kind TEXT,url TEXT,original_name TEXT,mime TEXT,size_bytes INT,sha256 TEXT,visibility TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)");
 $repo = new PdoIssueRepository($pdo);
 $id = $repo->create(['title' => '订单异常', 'description' => '交付延迟', 'issue_type' => 'order', 'priority' => 'normal', 'severity' => 'S3', 'reporter_user_id' => 7], 7);
 $issue = $repo->find($id);
@@ -56,6 +57,10 @@ $repo->setParticipant($id, 3, 'approver', 1);
 io_check('新增参与方', count($repo->participants($id)) === 1 && $repo->participants($id)[0]['participant_role'] === 'approver');
 $repo->setParticipant($id, 3, 'approver', 1, false);
 io_check('参与方软移除', $repo->participants($id) === []);
+$aid = $repo->addAttachment($id, 1, ['type' => 'image', 'url' => '/uploads/issues/test.png', 'name' => 'test.png', 'mime' => 'image/png', 'size' => 10, 'sha256' => str_repeat('a', 64)]);
+io_check('新增附件', $aid > 0 && count($repo->attachments($id)) === 1);
+try { $repo->addAttachment($id, 1, ['url' => 'javascript:alert(1)']); } catch (Throwable) { $badAttachment = true; }
+io_check('附件地址校验', $badAttachment);
 $migration = (string) file_get_contents(PLATFORM_PATH . '/database/091_issue_operations.sql');
 io_check('091 additive DDL', str_contains($migration, 'CREATE TABLE IF NOT EXISTS sc_issue_sla') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $migration)) !== 1);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

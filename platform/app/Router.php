@@ -1094,6 +1094,20 @@ final class CuiRouter
             $repo = new PdoIssueRepository(Database::pdo());
             $action = (string) ($_POST['action'] ?? 'create');
             try {
+                if ($action === 'upload_attachment') {
+                    $issueId = (int) ($_POST['issue_id'] ?? 0);
+                    $issue = $repo->find($issueId);
+                    if ($issue === null || !$repo->canView($issue, $uid, $role)) { throw new RuntimeException('问题不存在或无权访问'); }
+                    if ($role !== 'admin' && (int) $issue['reporter_user_id'] !== $uid && (int) $issue['assignee_user_id'] !== $uid && !Auth::can('issue.create')) { throw new RuntimeException('没有上传附件的权限'); }
+                    if ((string) $issue['state'] === 'closed' && $role !== 'admin') { throw new RuntimeException('问题已关闭，请管理员重新打开后再上传'); }
+                    if (!isset($_FILES['attachment']) || !is_array($_FILES['attachment'])) { throw new InvalidArgumentException('请选择附件'); }
+                    $storage = new CommentMediaStorage(PUBLIC_PATH . '/uploads/issues', '/uploads/issues');
+                    $media = $storage->store($_FILES['attachment']);
+                    $repo->addAttachment($issueId, $uid, $media, (string) ($_POST['visibility'] ?? 'public'));
+                    Cui::flash('issue_notice', '附件已上传');
+                    header('Location: ' . Cui::url('/issues/' . $issueId . '/track'));
+                    return;
+                }
                 if ($action === 'bulk_update') {
                     if ($role !== 'admin') { throw new RuntimeException('只有管理员可以批量处理问题'); }
                     $ids = $_POST['bulk_ids'] ?? [];

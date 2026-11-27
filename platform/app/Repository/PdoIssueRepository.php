@@ -581,6 +581,37 @@ final class PdoIssueRepository
     }
 
     /** @return array<int,array<string,mixed>> */
+    public function attachments(int $issueId): array
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_attachment WHERE issue_id=? ORDER BY id DESC LIMIT 100');
+            $stmt->execute([$issueId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) { return []; }
+    }
+
+    /** @param array{kind?:string,url?:string,name?:string,mime?:string,size?:int,sha256?:string} $media */
+    public function addAttachment(int $issueId, ?int $userId, array $media, string $visibility = 'public'): int
+    {
+        $url = trim((string) ($media['url'] ?? ''));
+        if (!str_starts_with($url, '/uploads/')) { throw new InvalidArgumentException('附件地址非法'); }
+        if (!in_array($visibility, ['public', 'internal'], true)) { $visibility = 'public'; }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_issue_attachment (issue_id,uploader_user_id,kind,url,original_name,mime,size_bytes,sha256,visibility) VALUES (?,?,?,?,?,?,?,?,?)');
+        $stmt->execute([
+            $issueId, $userId,
+            in_array((string) ($media['type'] ?? ''), ['image', 'video', 'file'], true) ? (string) $media['type'] : 'file',
+            $url, mb_substr((string) ($media['name'] ?? 'attachment'), 0, 255),
+            mb_substr((string) ($media['mime'] ?? ''), 0, 120), (int) ($media['size'] ?? 0),
+            (string) ($media['sha256'] ?? '') !== '' ? (string) $media['sha256'] : null,
+            $visibility,
+        ]);
+        $id = (int) $this->pdo->lastInsertId();
+        $this->event($issueId, $userId, 'attachment_added', [], ['attachment_id' => $id, 'name' => (string) ($media['name'] ?? ''), 'visibility' => $visibility], '新增附件');
+        $this->pdo->prepare('UPDATE sc_issue SET updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
+        return $id;
+    }
+
+    /** @return array<int,array<string,mixed>> */
     public function users(): array
     {
         try {

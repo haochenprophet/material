@@ -1179,3 +1179,5 @@ body.emoji-open{overflow:hidden}
 .issue-bulk-bar .input{min-height:30px;font-size:11px;max-width:180px}
 
 .issue-participants{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.issue-inline-form{display:inline}.link-button{background:none;border:0;color:#b91c1c;cursor:pointer;font-size:12px;padding:0 2px}.issue-participant-form{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+.issue-attachments{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.issue-attachment{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#0f172a;text-decoration:none;font-size:11px;max-width:220px}.issue-attachment small{color:#64748b}.issue-attachment.is-image{padding:0;overflow:hidden;width:120px;height:90px}.issue-attachment.is-image img{width:100%;height:100%;object-fit:cover}.issue-upload-form{flex-direction:row;align-items:center;flex-wrap:wrap}
