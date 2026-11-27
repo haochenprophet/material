@@ -40,6 +40,12 @@ io_check('CSAT 不可重复提交', !$repo->submitCsat((string) $token, 4, 'x'))
 $bad = false;
 try { $repo->submitCsat('invalid-token', 9); } catch (Throwable) { $bad = true; }
 io_check('CSAT 分数校验', $bad);
+io_check('CSAT 关联读取', ($repo->csatByToken((string) $token)["issue_no"] ?? '') !== '' && ($repo->csatForIssue($id)["score"] ?? 0) === 5);
+$pdo->exec("UPDATE sc_issue_sla SET resolution_due_at='2000-01-01 00:00:00' WHERE issue_id=" . (int) $id);
+$candidates = $repo->sweepSla(false);
+io_check('SLA 升级候选', $candidates !== [] && (int) $candidates[0]['level'] === 3);
+$repo->sweepSla(true);
+io_check('SLA 升级落库', (int) ($repo->slaInfo($id)['escalation_level'] ?? 0) === 3);
 io_check('路由规则稳定', PdoIssueRepository::routeQueue('dispute', 'seller', 'normal', 'S3') === 'risk_control');
 $vid = $repo->saveView(7, '我的高优', ['status' => 'open', 'priority' => 'high']);
 io_check('保存视图', $vid > 0 && count($repo->savedViews(7)) === 1);

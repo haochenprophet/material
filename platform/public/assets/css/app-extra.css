@@ -1170,3 +1170,5 @@ body.emoji-open{overflow:hidden}
 .issue-saved-views .issue-saved-view-list{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .issue-saved-view-form{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
 .issue-saved-view-form .filter-group{min-width:180px}
+
+.issue-csat-page{max-width:680px;margin:24px auto}.issue-csat-form{display:flex;flex-direction:column;gap:10px;margin-top:12px}.issue-csat-thanks{padding:16px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0}

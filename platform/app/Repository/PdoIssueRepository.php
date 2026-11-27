@@ -154,6 +154,50 @@ final class PdoIssueRepository
         return $stmt->rowCount() > 0;
     }
 
+    /** @return array<string,mixed>|null */
+    public function csatForIssue(int $issueId): ?array
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_csat WHERE issue_id=?');
+            $stmt->execute([$issueId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            return is_array($row) ? $row : null;
+        } catch (Throwable) { return null; }
+    }
+
+    /** @return array<string,mixed>|null */
+    public function csatByToken(string $token): ?array
+    {
+        if (!preg_match('/^[a-f0-9]{48}$/', $token)) { return null; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT c.*, i.issue_no, i.title FROM sc_issue_csat c LEFT JOIN sc_issue i ON i.id=c.issue_id WHERE c.token=? LIMIT 1');
+            $stmt->execute([$token]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            return is_array($row) ? $row : null;
+        } catch (Throwable) { return null; }
+    }
+
+    /** SLA 升级扫描：仅更新侧表与事件，不删除数据。 @return array<int,array<string,mixed>> */
+    public function sweepSla(bool $apply = false): array
+    {
+        if (!$this->hasSlaTable()) { return []; }
+        $rows = $this->pdo->query('SELECT s.*, i.issue_no, i.state, i.status_code, i.sla_due_at FROM sc_issue_sla s LEFT JOIN sc_issue i ON i.id=s.issue_id WHERE s.paused_at IS NULL AND s.escalation_level < 3')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $out = [];
+        $now = time();
+        foreach ($rows as $row) {
+            $due = strtotime((string) ($row['resolution_due_at'] ?: $row['sla_due_at'] ?: ''));
+            if ($due === false) { continue; }
+            $level = $now >= $due ? 3 : ($now >= $due - 3600 ? 2 : ($now >= $due - 14400 ? 1 : 0));
+            if ($level <= (int) ($row['escalation_level'] ?? 0)) { continue; }
+            $out[] = ['issue_id' => (int) $row['issue_id'], 'issue_no' => (string) ($row['issue_no'] ?? ''), 'level' => $level];
+            if ($apply) {
+                $this->pdo->prepare('UPDATE sc_issue_sla SET escalation_level=?, last_escalated_at=CURRENT_TIMESTAMP WHERE issue_id=?')->execute([$level, (int) $row['issue_id']]);
+                $this->event((int) $row['issue_id'], null, 'sla_escalated', ['level' => (int) $row['escalation_level']], ['level' => $level], 'SLA 升级到 L' . $level);
+            }
+        }
+        return $out;
+    }
+
     /** @param array<string,mixed> $data */
     public function create(array $data, ?int $actorId = null, bool $seedTrace = true): int
     {
@@ -750,6 +794,7 @@ final class PdoIssueRepository
         $data['verify_result'] = 'passed';
         $this->save5W2H($issueId, $data, $actorId);
         $this->transition($issueId, 'done', $actorId, $note !== '' ? $note : '5W2H 闭环', $force);
+        try { $this->inviteCsat($issueId); } catch (Throwable) { /* optional 091 table */ }
     }
 
     /**

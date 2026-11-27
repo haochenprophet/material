@@ -16,6 +16,7 @@ $comp = Issue5W2H::completeness($w);
 $closure = Issue5W2H::closureQuality($w);
 $gate = Issue5W2H::closureGate($w);
 $slaInfo = $repo->slaInfo((int) $issue['id']);
+$csat = $repo->csatForIssue((int) $issue['id']);
 $traceSummary = $repo->traceSummary((int) $issue['id']);
 $isAdmin = $role === 'admin';
 $users = $repo->users();
@@ -78,6 +79,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <dt>SLA</dt><dd><?= CuiHtml::e((string) ($issue['sla_due_at'] ?? '—')) ?></dd>
         <dt>处理人</dt><dd><?= $issue['assignee_user_id'] ? CuiHtml::e($userNames[(int) $issue['assignee_user_id']] ?? ('用户 #' . (int) $issue['assignee_user_id'])) : '未分派' ?></dd>
         <dt>验证结果</dt><dd><?= CuiHtml::e(Issue5W2H::VERIFY_RESULTS[(string) $w['verify_result']] ?? (string) $w['verify_result']) ?></dd>
+        <?php if ($csat !== null && !empty($csat['token']) && (string) $issue['state'] === 'closed'): ?><dt>满意度</dt><dd><a href="<?= Cui::url('/issues/csat?token=' . urlencode((string) $csat['token'])) ?>">邀请评价 / 查看结果</a></dd><?php endif; ?>
         <dt>问题 Trace</dt><dd>完成 <?= (int) $traceSummary['done'] ?>/<?= max(0, (int) $traceSummary['total'] - (int) $traceSummary['voided']) ?>（<a href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/trace') ?>">查看 / 编辑</a>）</dd>
       </dl>
       <?php if ($isAdmin && (string) $issue['state'] === 'open'): ?>

@@ -93,6 +93,7 @@ final class CuiRouter
             '/issues/board' => ['view' => 'issue-board', 'permission' => 'issue.view', 'layout' => ['title' => '问题看板', 'active' => 'issues']],
             '/issues/trace' => ['view' => 'issue-trace-global', 'permission' => 'issue.view', 'layout' => ['title' => '问题追踪', 'active' => 'issues']],
             '/issues/report' => ['view' => 'issue-report', 'permission' => 'issue.view', 'layout' => ['title' => '问题报告', 'active' => 'issues']],
+            '/issues/csat' => ['view' => 'issue-csat', 'layout' => ['title' => '满意度评价', 'active' => '', 'layout' => 'auth']],
             '/issues/{id}/track' => ['view' => 'issue-track', 'permission' => 'issue.view', 'layout' => ['title' => '追踪与闭环', 'active' => 'issues']],
             '/issues/{id}/trace' => ['view' => 'issue-trace', 'permission' => 'issue.view', 'layout' => ['title' => '问题 Trace', 'active' => 'issues']],
             '/issues/{id}' => ['view' => 'issue-detail', 'permission' => 'issue.view', 'layout' => ['title' => '问题详情', 'active' => 'issues']],
@@ -1068,6 +1069,19 @@ final class CuiRouter
                 ? $return
                 : '/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId);
             header('Location: ' . Cui::url($redirect));
+            return;
+        }
+
+        if ($path === '/issues/csat' && $method === 'POST') {
+            $token = (string) ($_POST['token'] ?? '');
+            $score = (int) ($_POST['score'] ?? 0);
+            $comment = (string) ($_POST['comment'] ?? '');
+            $repo = new PdoIssueRepository(Database::pdo());
+            $error = null;
+            try {
+                if (!$repo->submitCsat($token, $score, $comment)) { $error = '该评价已提交或链接无效'; }
+            } catch (Throwable $e) { $error = $e->getMessage(); }
+            CuiPage::render('issue-csat', ['token' => $token, 'csat' => $repo->csatByToken($token), 'error' => $error], ['title' => '满意度评价', 'layout' => 'auth']);
             return;
         }
 
