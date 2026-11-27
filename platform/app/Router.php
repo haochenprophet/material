@@ -93,6 +93,7 @@ final class CuiRouter
             '/issues/board' => ['view' => 'issue-board', 'permission' => 'issue.view', 'layout' => ['title' => '问题看板', 'active' => 'issues']],
             '/issues/report' => ['view' => 'issue-report', 'permission' => 'issue.view', 'layout' => ['title' => '问题报告', 'active' => 'issues']],
             '/issues/{id}/track' => ['view' => 'issue-track', 'permission' => 'issue.view', 'layout' => ['title' => '追踪与闭环', 'active' => 'issues']],
+            '/issues/{id}/trace' => ['view' => 'issue-trace', 'permission' => 'issue.view', 'layout' => ['title' => '问题 Trace', 'active' => 'issues']],
             '/issues/{id}' => ['view' => 'issue-detail', 'permission' => 'issue.view', 'layout' => ['title' => '问题详情', 'active' => 'issues']],
             '/admin/issues' => ['view' => 'issues', 'permission' => 'issue.view', 'layout' => ['title' => '问题中心', 'active' => 'issues', 'variant' => 'admin']],
             '/files' => ['view' => 'files', 'layout' => ['title' => '文件管理', 'active' => 'account']],
@@ -1125,6 +1126,17 @@ final class CuiRouter
                     }
                     $repo->save5W2H($issueId, self::issue5w2hPost(), $uid);
                     Cui::flash('issue_notice', '5W2H 已保存，完整度 ' . (int) $repo->w5h2($issueId)['completeness'] . '%');
+                } elseif ($action === 'save_trace') {
+                    if ($role !== 'admin' && (int) $issue['reporter_user_id'] !== $uid && (int) $issue['assignee_user_id'] !== $uid && !Auth::can('issue.create')) {
+                        throw new RuntimeException('没有编辑该问题 Trace 的权限');
+                    }
+                    if ((string) $issue['state'] === 'closed' && $role !== 'admin') {
+                        throw new RuntimeException('问题已关闭，请管理员重新打开后再编辑 Trace');
+                    }
+                    $rows = $_POST['rows'] ?? [];
+                    if (!is_array($rows)) { throw new InvalidArgumentException('Trace 数据格式非法'); }
+                    $result = $repo->saveTraces($issueId, $rows, $uid);
+                    Cui::flash('issue_notice', 'Trace 已保存：新增 ' . $result['inserted'] . ' 行 / 更新 ' . $result['updated'] . ' 行');
                 } elseif ($action === 'verify') {
                     if ($role !== 'admin') { throw new RuntimeException('只有平台管理员可以登记验证结果'); }
                     $repo->setVerify($issueId, (string) ($_POST['verify_result'] ?? 'pending'), (string) ($_POST['verify_note'] ?? ''), $uid);
@@ -1162,6 +1174,7 @@ final class CuiRouter
             $trackActions = ['save_5w2h', 'verify', 'close_5w2h', 'reopen'];
             $issueId = (int) ($_POST['issue_id'] ?? 0);
             $back = $issueId > 0 && in_array($action, $trackActions, true) ? '/issues/' . $issueId . '/track' : ($issueId > 0 ? '/issues/' . $issueId : '/issues');
+            if ($action === 'save_trace' && $issueId > 0) { $back = '/issues/' . $issueId . '/trace'; }
             header('Location: ' . Cui::url($back));
             return;
         }
@@ -2111,7 +2124,7 @@ final class CuiRouter
             $out = fopen('php://output', 'w');
             fputcsv($out, Issue5W2H::exportHeader());
             foreach ($rows as $row) {
-                fputcsv($out, Issue5W2H::exportRow($row['issue'], $row['w5h2']));
+                fputcsv($out, Issue5W2H::exportRow($row['issue'], $row['w5h2'], $row['trace'] ?? []));
             }
             fclose($out);
             return;

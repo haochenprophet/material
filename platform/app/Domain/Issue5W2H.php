@@ -305,9 +305,10 @@ final class Issue5W2H
      * @param array<int,array<string,mixed>> $issues
      * @param array<int,array<string,mixed>> $wMap issue_id => 5W2H
      * @param int $days
+     * @param array<int,array<string,int>> $traceMap issue_id => Trace 统计
      * @return array<string,mixed>
      */
-    public static function report(array $issues, array $wMap, int $days = 30): array
+    public static function report(array $issues, array $wMap, int $days = 30, array $traceMap = []): array
     {
         $days = max(1, min(365, $days));
         $cutoff = strtotime('-' . $days . ' days');
@@ -326,6 +327,11 @@ final class Issue5W2H
             'by_status' => [],
             'daily' => [],
             'missing_w5h2' => 0,
+            'trace_total' => 0,
+            'trace_done' => 0,
+            'trace_blocked' => 0,
+            'trace_key' => 0,
+            'trace_done_rate' => 0,
         ];
         $sumCompleteness = 0;
         $sumClosure = 0;
@@ -341,6 +347,11 @@ final class Issue5W2H
             $comp = self::completeness($w);
             $clos = self::closureQuality($w);
             $out['total']++;
+            $traceStat = $traceMap[$id] ?? [];
+            $out['trace_total'] += (int) ($traceStat['total'] ?? 0);
+            $out['trace_done'] += (int) ($traceStat['done'] ?? 0);
+            $out['trace_blocked'] += (int) ($traceStat['blocked'] ?? 0);
+            $out['trace_key'] += (int) ($traceStat['key'] ?? 0);
             $isOpen = (string) ($issue['state'] ?? 'open') === 'open';
             if ($isOpen) { $out['open']++; } else { $out['closed']++; }
             if ($isOpen && !empty($issue['sla_due_at']) && (strtotime((string) $issue['sla_due_at']) ?: 0) < time()) { $out['overdue']++; }
@@ -360,6 +371,7 @@ final class Issue5W2H
         $out['daily'] = $daily;
         $out['avg_completeness'] = $countForAvg > 0 ? (int) round($sumCompleteness / $countForAvg) : 0;
         $out['avg_closure_quality'] = $countForAvg > 0 ? (int) round($sumClosure / $countForAvg) : 0;
+        $out['trace_done_rate'] = $out['trace_total'] > 0 ? (int) round($out['trace_done'] / $out['trace_total'] * 100) : 0;
         return $out;
     }
 
@@ -375,15 +387,17 @@ final class Issue5W2H
             'How 复现', 'How 处置', 'How 验证',
             'How much 范围', 'How much 数量', 'How much 金额', 'How much 工时',
             '根因', '纠正措施', '预防措施', '验证结果', '闭环备注',
+            'Trace 行数', 'Trace 完成', 'Trace 阻塞', 'Trace 关键',
         ];
     }
 
     /**
      * @param array<string,mixed> $issue
      * @param array<string,mixed> $w
+     * @param array<string,int> $trace
      * @return array<int,mixed>
      */
-    public static function exportRow(array $issue, array $w): array
+    public static function exportRow(array $issue, array $w, array $trace = []): array
     {
         $w = $w + self::empty();
         $comp = self::completeness($w);
@@ -428,6 +442,10 @@ final class Issue5W2H
             (string) ($w['preventive_action'] ?? ''),
             (string) (self::VERIFY_RESULTS[(string) ($w['verify_result'] ?? 'pending')] ?? ''),
             (string) ($w['closure_note'] ?? ''),
+            (int) ($trace['total'] ?? 0),
+            (int) ($trace['done'] ?? 0),
+            (int) ($trace['blocked'] ?? 0),
+            (int) ($trace['key'] ?? 0),
         ];
     }
 }

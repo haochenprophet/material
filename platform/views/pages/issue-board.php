@@ -83,7 +83,7 @@ if ($uid < 1) {
             <a class="issue-board-card issue-priority-<?= CuiHtml::e((string) $issue['priority']) ?>" href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/track') ?>">
               <small><?= CuiHtml::e((string) $issue['issue_no']) ?> · <?= CuiHtml::e((string) $issue['type_label']) ?></small>
               <b><?= CuiHtml::e((string) $issue['title']) ?></b>
-              <span><?= CuiHtml::e((string) $issue['priority_label']) ?> · <?= CuiHtml::e((string) $issue['severity_label']) ?><?php if (($issue['w5h2_completeness'] ?? null) !== null): ?> · 5W2H <?= (int) $issue['w5h2_completeness'] ?>%<?php endif; ?></span>
+              <span><?= CuiHtml::e((string) $issue['priority_label']) ?> · <?= CuiHtml::e((string) $issue['severity_label']) ?><?php if (($issue['w5h2_completeness'] ?? null) !== null): ?> · 5W2H <?= (int) $issue['w5h2_completeness'] ?>%<?php endif; ?><?php if (($issue['trace_total'] ?? 0) > 0): ?> · Trace <?= (int) $issue['trace_done'] ?>/<?= (int) $issue['trace_total'] ?><?php endif; ?></span>
               <?php if ((string) $issue['sla_state'] === 'breached'): ?><em>SLA 超时</em><?php elseif ((string) $issue['sla_state'] === 'at_risk'): ?><em class="is-risk">即将超时</em><?php endif; ?>
             </a>
           <?php endforeach; ?>

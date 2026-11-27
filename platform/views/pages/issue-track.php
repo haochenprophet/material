@@ -15,6 +15,7 @@ $tracking = Issue5W2H::tracking($issue, $w);
 $comp = Issue5W2H::completeness($w);
 $closure = Issue5W2H::closureQuality($w);
 $gate = Issue5W2H::closureGate($w);
+$traceSummary = $repo->traceSummary((int) $issue['id']);
 $isAdmin = $role === 'admin';
 $users = $repo->users();
 $userNames = [];
@@ -43,11 +44,13 @@ $fieldMeta = [
 ];
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no'], 'href' => '/issues/' . (int) $issue['id']], ['label' => '追踪与闭环']]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
+require_once PLATFORM_PATH . '/views/components/issue-subnav.php';
 echo CuiPageHeader::render([
     'title' => (string) $issue['title'],
     'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · ' . $stage['label'],
     'actions' => [
         CuiButton::render(['label' => '问题详情', 'href' => '/issues/' . (int) $issue['id']]),
+        CuiButton::render(['label' => '问题 Trace', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),
         CuiButton::render(['label' => '问题看板', 'href' => '/issues/board']),
         CuiButton::render(['label' => '问题报告', 'href' => '/issues/report']),
     ],
@@ -74,6 +77,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <dt>SLA</dt><dd><?= CuiHtml::e((string) ($issue['sla_due_at'] ?? '—')) ?></dd>
         <dt>处理人</dt><dd><?= $issue['assignee_user_id'] ? CuiHtml::e($userNames[(int) $issue['assignee_user_id']] ?? ('用户 #' . (int) $issue['assignee_user_id'])) : '未分派' ?></dd>
         <dt>验证结果</dt><dd><?= CuiHtml::e(Issue5W2H::VERIFY_RESULTS[(string) $w['verify_result']] ?? (string) $w['verify_result']) ?></dd>
+        <dt>问题 Trace</dt><dd>完成 <?= (int) $traceSummary['done'] ?>/<?= max(0, (int) $traceSummary['total'] - (int) $traceSummary['voided']) ?>（<a href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/trace') ?>">查看 / 编辑</a>）</dd>
       </dl>
       <?php if ($isAdmin && (string) $issue['state'] === 'open'): ?>
         <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">

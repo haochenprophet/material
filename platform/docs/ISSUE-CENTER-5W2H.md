@@ -57,6 +57,36 @@ CREATE TABLE IF NOT EXISTS sc_issue_5w2h (
 
 不修改 `sc_issue` 主表；未应用 089 时仓库自动降级（`hasW5H2()` 探测），页面不报 500，保存/闭环返回明确提示。当前本地开发库已应用 089。
 
+### 3.1 Trace 表（database/090_issue_trace.sql，additive）
+
+`sc_issue_trace` 承载问题维度的可编辑追踪/行动计划，字段与页面 14 列一一对应：
+
+```sql
+CREATE TABLE IF NOT EXISTS sc_issue_trace (
+  id BIGINT UNSIGNED PRIMARY KEY,
+  issue_id BIGINT UNSIGNED NOT NULL,
+  seq_no INT UNSIGNED NOT NULL,              -- NO.
+  timeline_at DATETIME(3) NULL,              -- Timeline
+  what_item VARCHAR(500) NOT NULL,           -- What Item
+  item_type VARCHAR(32) DEFAULT 'action',    -- Type
+  trace_ref VARCHAR(500) NULL,               -- Trace（证据/链接/单号）
+  status VARCHAR(24) DEFAULT 'todo',         -- Status（void=作废软删除）
+  who_leading VARCHAR(200) NULL,             -- Who Leading
+  when_target DATETIME(3) NULL,              -- When Target
+  stage VARCHAR(32) NULL,                    -- Stage
+  trace_level VARCHAR(16) NULL,              -- Level P0-P3
+  is_key TINYINT(1) DEFAULT 0,               -- Key
+  why_do TEXT NULL,                          -- Why do this
+  how_do TEXT NULL,                          -- How to do
+  remark VARCHAR(1000) NULL,                 -- Remark
+  voided_at DATETIME(3) NULL,                -- 作废时间（不物理删除）
+  created_by/updated_by/created_at/updated_at,
+  KEY idx_trace_issue (issue_id, voided_at, seq_no, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+未应用 090 时 Trace 页只读并提示；保存返回明确错误。当前本地开发库已于 2026-11-27 15:11 通过迁移器应用 090（仅新增表，ledger 已记录）。
+
 ## 4. 页面与路由
 
 | 能力 | 路由 | 说明 |
@@ -66,7 +96,8 @@ CREATE TABLE IF NOT EXISTS sc_issue_5w2h (
 | 问题报告 | `/issues/report` | 总量/SLA/5W2H 均分/闭环质量/未填数/重开；按类型、角色、渠道、优先级、状态拆解；创建趋势 |
 | 导出问题 | `/issues/export` | CSV（UTF-8 BOM），39 列：主干 + 5W2H + 闭环四要素 |
 | 追踪与闭环 | `/issues/{id}/track` | 5W2H 编辑、门禁状态、风险/SLA、验证登记、闭环四要素、时间线、重开 |
-| 问题详情 | `/issues/{id}` | 新增 5W2H 摘要、追踪入口、强制关闭开关 |
+| 问题 Trace | `/issues/{id}/trace` | 可编辑 14 列表格：NO./Timeline/What Item/Type/Trace/Status/Who Leading/When Target/Stage/Level/Key/Why/How/Remark；支持加行、批量保存、作废软删除与恢复 |
+| 问题详情 | `/issues/{id}` | 新增 5W2H 摘要、追踪入口、问题 Trace 入口、强制关闭开关 |
 
 菜单：
 - 顶部主菜单（CuiHeader）：在「技术资源」之后新增「问题中心」，问题相关页面自动高亮；
@@ -77,10 +108,10 @@ CREATE TABLE IF NOT EXISTS sc_issue_5w2h (
 ## 5. 代码
 
 - 领域内核：[Issue5W2H.php](<app/Domain/Issue5W2H.php>)：normalize / completeness / closureQuality / closureGate / stage / tracking / report / exportHeader / exportRow
-- 仓库：[PdoIssueRepository.php](<app/Repository/PdoIssueRepository.php>)：w5h2 / save5W2H / setVerify / close5W2H / tracking / boardForUser / reportForUser / exportRows / similar / hasW5H2
-- 路由：[Router.php](<app/Router.php>)：4 个 GET 页面 + CSV + POST 动作（save_5w2h / verify / close_5w2h / reopen / force）
-- 视图：[issue-new.php](<views/pages/issue-new.php>)、[issue-board.php](<views/pages/issue-board.php>)、[issue-report.php](<views/pages/issue-report.php>)、[issue-track.php](<views/pages/issue-track.php>)
-- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：24 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 77 PASS；verify.php 1118 PASS。
+- 仓库：[PdoIssueRepository.php](<app/Repository/PdoIssueRepository.php>)：w5h2 / save5W2H / setVerify / close5W2H / tracking / boardForUser / reportForUser / exportRows / similar / hasW5H2；traces / traceSummary / saveTraces / hasTrace
+- 路由：[Router.php](<app/Router.php>)：5 个 GET 页面 + CSV + POST 动作（save_5w2h / save_trace / verify / close_5w2h / reopen / force）
+- 视图：[issue-new.php](<views/pages/issue-new.php>)、[issue-board.php](<views/pages/issue-board.php>)、[issue-report.php](<views/pages/issue-report.php>)、[issue-track.php](<views/pages/issue-track.php>)、[issue-trace.php](<views/pages/issue-trace.php>)
+- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-trace.php](<tests/issue-trace.php>)：12 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：27 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 77 PASS；verify.php 1118 PASS。
 - 共享 UI：[issue-tabs.php](<views/components/issue-tabs.php>)（问题中心导航）；`public/assets/css/app-extra.css` 新增 tabs / 快捷筛选 / 进度条 / 只读态样式。
 - 线上只读冒烟：`hasW5H2=yes`、列表/看板/报告/导出/相似问题均返回正常（未写入任何问题数据）。
 

@@ -1063,3 +1063,44 @@ body.emoji-open{overflow:hidden}
 .issue-form-submit-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto}
 @media(max-width:1080px){.issue-new-layout{grid-template-columns:1fr}.issue-new-side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 @media(max-width:760px){.issue-new-dims{grid-template-columns:1fr!important}.issue-form-submitbar{flex-direction:column;align-items:stretch;bottom:8px}.issue-form-submit-actions{justify-content:flex-end}.issue-form-card{padding:15px 14px}.issue-form-card-head>em{display:none}}
+
+/* ---- 问题 Trace 可编辑表格 ---- */
+.trace-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.trace-panel .section-head span{font-size:11px}
+.trace-table-wrap{overflow:auto;border:1px solid #e5e5ea;border-radius:12px;background:#fff;max-height:72vh}
+.trace-table{border-collapse:separate;border-spacing:0;min-width:1900px;width:100%;font-size:11.5px}
+.trace-table thead th{position:sticky;top:0;z-index:3;background:#f8fafc;border-bottom:1px solid #e5e5ea;padding:8px;text-align:left;font-size:10.5px;color:#64748b;white-space:nowrap;font-weight:800}
+.trace-table thead th span{display:block;font-weight:500;font-size:9.5px;color:#94a3b8}
+.trace-table tbody td{border-bottom:1px solid #eef2f7;padding:6px;vertical-align:top;background:#fff}
+.trace-table tbody tr:hover td{background:#fbfdff}
+.trace-table .input{min-height:32px;font-size:11.5px;padding:5px 7px;border-radius:7px}
+.trace-table textarea.input{min-height:54px;line-height:1.45}
+.trace-table .trace-col-no{position:sticky;left:0;z-index:2;background:#f8fafc;width:54px;text-align:center;font-weight:800;color:#64748b}
+.trace-table thead .trace-col-no{z-index:4}
+.trace-no{display:inline-block;min-width:18px}
+.trace-remove{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:2px;border:1px solid #fecaca;border-radius:50%;background:#fff;color:#b91c1c;font-size:12px;line-height:1;cursor:pointer;padding:0}
+.trace-remove:hover{background:#fef2f2}
+.trace-col-what{min-width:240px}
+.trace-col-key{text-align:center;width:46px}
+.trace-table .trace-col-key input{width:16px;height:16px}
+.trace-row.is-void td{background:#fafafa;opacity:.62}
+.trace-row.is-void textarea,.trace-row.is-void input,.trace-row.is-void select{text-decoration:line-through}
+.trace-row.is-new td{background:#fcfdff}
+.trace-actions{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.trace-actions .hint{margin:0 0 0 auto}
+.trace-empty-row td{padding:22px;text-align:center;color:#94a3b8}
+@media(max-width:760px){.trace-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.trace-actions .hint{margin:0;flex-basis:100%}}
+
+/* ---- 问题工作台整合：二级导航 / Trace 摘要 / 列表 Trace 徽标 ---- */
+.issue-subnav{display:flex;gap:4px;flex-wrap:wrap;margin:-4px 0 14px;padding:4px;background:#f5f5f7;border-radius:12px;width:fit-content;max-width:100%}
+.issue-subnav-item{padding:6px 12px;border-radius:9px;font-size:12px;font-weight:700;color:#475569;white-space:nowrap}
+.issue-subnav-item:hover{background:#fff;text-decoration:none}
+.issue-subnav-item.active{background:#fff;color:#0066cc;box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.issue-trace-chip{font-size:11px;padding:1px 7px;border-radius:999px;background:#f0fdfa;color:#0f766e;font-weight:700}
+.issue-trace-summary .issue-progress{margin:6px 0 8px}
+.issue-trace-mini{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.issue-trace-mini-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:11.5px;padding:6px 8px;border:1px solid #eef2f7;border-radius:8px;background:#fafbfc}
+.issue-trace-mini-row b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.issue-trace-mini-row.is-void{opacity:.55;text-decoration:line-through}
+.trace-mini-status{font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:#e8f2ff;color:#0066cc;white-space:nowrap}
+@media(max-width:640px){.issue-trace-mini-row{grid-template-columns:auto minmax(0,1fr)}.issue-trace-mini-row>span:nth-child(n+3){display:none}}

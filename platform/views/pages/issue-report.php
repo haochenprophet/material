@@ -59,7 +59,18 @@ if ($report === null) {
   <div class="kpi"><b><?= (int) $report['avg_closure_quality'] ?>%</b><span>闭环质量均分</span><em>closure</em></div>
   <div class="kpi"><b><?= (int) $report['missing_w5h2'] ?></b><span>未填 5W2H</span><em>gap</em></div>
   <div class="kpi"><b><?= (int) $report['reopened'] ?></b><span>重开问题</span><em>reopen</em></div>
+  <div class="kpi"><b><?= (int) $report['trace_total'] ?></b><span>Trace 行数</span><em>trace</em></div>
+  <div class="kpi"><b><?= (int) $report['trace_done_rate'] ?>%</b><span>Trace 完成率</span><em>trace</em></div>
+  <div class="kpi"><b><?= (int) $report['trace_blocked'] ?></b><span>Trace 阻塞</span><em>trace</em></div>
+  <div class="kpi"><b><?= (int) $report['trace_key'] ?></b><span>Trace 关键项</span><em>trace</em></div>
 </div>
+
+<section class="service-panel">
+  <div class="section-head"><h2>Trace 执行</h2><span>行动项完成率 <?= (int) $report['trace_done_rate'] ?>% · 阻塞 <?= (int) $report['trace_blocked'] ?> · 关键 <?= (int) $report['trace_key'] ?></span></div>
+  <div class="issue-progress" role="img" aria-label="Trace 完成率 <?= (int) $report['trace_done_rate'] ?>%"><span style="width:<?= max(0, min(100, (int) $report['trace_done_rate'])) ?>%"></span></div>
+  <p class="hint">Trace 行数 <?= (int) $report['trace_total'] ?>；完成 <?= (int) $report['trace_done'] ?>。报告与问题详情、Trace 表格、列表/看板使用同一套数据，改完 Trace 后刷新即可看到最新完成率。</p>
+  <div class="filter-actions"><a class="btn btn-sm" href="<?= Cui::url('/issues/board') ?>">去看板</a><a class="btn btn-sm" href="<?= Cui::url('/issues/export') ?>">导出 CSV（含 Trace 统计）</a></div>
+</section>
 
 <section class="service-panel">
   <div class="section-head"><h2>5W2H 完整度</h2><span>目标：提报 ≥ 3 维，处理 ≥ 4 维，闭环 = 7 维 + 根因/纠正/预防/验证</span></div>

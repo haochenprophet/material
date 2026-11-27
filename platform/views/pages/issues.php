@@ -132,6 +132,7 @@ echo '</nav>';
               <span>来源 <?= CuiHtml::e($sourceNames[(string) $issue['source_channel']] ?? (string) $issue['source_channel']) ?></span>
               <span>更新 <?= CuiHtml::e((string) $issue['updated_at']) ?></span>
               <?php if (($issue['w5h2_completeness'] ?? null) !== null): ?><span class="issue-w5h2-chip">5W2H <?= (int) $issue['w5h2_completeness'] ?>%</span><span class="issue-mini-bar" role="img" aria-label="5W2H 完整度 <?= (int) $issue['w5h2_completeness'] ?>%"><i style="width:<?= max(0, min(100, (int) $issue['w5h2_completeness'])) ?>%"></i></span><?php endif; ?>
+              <?php if (($issue['trace_total'] ?? 0) > 0): ?><span class="issue-trace-chip">Trace <?= (int) $issue['trace_done'] ?>/<?= (int) $issue['trace_total'] ?><?= (int) $issue['trace_blocked'] > 0 ? ' · 阻塞 ' . (int) $issue['trace_blocked'] : '' ?></span><?php endif; ?>
               <?php if ($issue['assignee_user_id']): ?><span>处理人 #<?= (int) $issue['assignee_user_id'] ?></span><?php else: ?><span class="issue-unassigned">未分派</span><?php endif; ?>
             </div>
             <?php if (($issue['labels'] ?? []) !== []): ?><div class="issue-labels"><?php foreach ($issue['labels'] as $label): ?><span><?= CuiHtml::e((string) $label) ?></span><?php endforeach; ?></div><?php endif; ?>

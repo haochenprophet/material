@@ -10,12 +10,15 @@ if ($issue === null || $repo === null || !$repo->canView($issue, $uid, $role)) {
     return;
 }
 $isAdmin = $role === 'admin';
-$notes = $repo->notes((int) $issue['id'], $isAdmin);
-$events = $repo->events((int) $issue['id']);
-$links = $repo->links((int) $issue['id']);
+$workspace = $repo->tracking((int) $issue['id']);
+$notes = $workspace['notes'];
+$events = $workspace['events'];
+$links = $workspace['links'];
+$w5h2 = $workspace['w5h2'];
+$traces = $workspace['traces'];
+$traceSummary = $workspace['trace_summary'];
 $watchers = $repo->isWatcher((int) $issue['id'], $uid);
 $users = $repo->users();
-$w5h2 = $repo->w5h2((int) $issue['id']);
 $userNames = [];
 foreach ($users as $u) { $userNames[(int) $u['id']] = (string) ($u['display_name'] !== '' ? $u['display_name'] : $u['email']); }
 $notice = Cui::flash('issue_notice');
@@ -26,14 +29,16 @@ $sourceLabel = $sourceLabels[(string) $issue['source_channel']] ?? (string) $iss
 if ((string) $issue['source_ref_type'] === 'ticket' && (int) $issue['source_ref_id'] > 0) { $sourceHref = '/support?t=' . (int) $issue['source_ref_id']; $sourceLabel = '服务工单 #' . (int) $issue['source_ref_id']; }
 elseif ((string) $issue['source_ref_type'] === 'message' && (int) $issue['source_ref_id'] > 0) { $sourceHref = '/messages?c=' . (int) $issue['source_ref_id']; $sourceLabel = '消息会话 #' . (int) $issue['source_ref_id']; }
 elseif ((string) $issue['source_ref_id'] !== '') { $sourceLabel .= ' / ' . (string) $issue['source_ref_id']; }
-$eventLabels = ['created' => '创建问题', 'assigned' => '分派问题', 'status_changed' => '状态变更', 'priority_changed' => '优先级调整', 'note_added' => '新增回复', 'link_added' => '关联问题', 'reopened' => '重新打开', '5w2h_updated' => '更新 5W2H', 'verified' => '验证登记', 'closure_forced' => '强制关闭', 'duplicate_linked' => '标记重复'];
+$eventLabels = ['created' => '创建问题', 'assigned' => '分派问题', 'status_changed' => '状态变更', 'priority_changed' => '优先级调整', 'note_added' => '新增回复', 'link_added' => '关联问题', 'reopened' => '重新打开', '5w2h_updated' => '更新 5W2H', 'verified' => '验证登记', 'closure_forced' => '强制关闭', 'duplicate_linked' => '标记重复', 'trace_saved' => '更新 Trace'];
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no']]]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
+require_once PLATFORM_PATH . '/views/components/issue-subnav.php';
 echo CuiPageHeader::render([
     'title' => (string) $issue['title'],
     'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · 创建于 ' . (string) $issue['created_at'],
     'actions' => [
         CuiButton::render(['label' => '追踪与闭环', 'href' => '/issues/' . (int) $issue['id'] . '/track', 'variant' => 'primary']),
+        CuiButton::render(['label' => '问题 Trace', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),
         CuiButton::render(['label' => '返回问题中心', 'href' => '/issues']),
         CuiButton::render(['label' => $watchers ? '取消关注' : '关注问题', 'href' => '#watch']),
     ],
@@ -77,7 +82,33 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
       </div>
     </div>
 
-    <div class="service-panel">
+    <?php
+    $traceActive = max(0, (int) $traceSummary['total'] - (int) $traceSummary['voided']);
+    $traceRate = $traceActive > 0 ? (int) round((int) $traceSummary['done'] / $traceActive * 100) : 0;
+    ?>
+    <div class="service-panel issue-trace-summary">
+      <div class="section-head"><h2>问题 Trace</h2><span>完成 <?= (int) $traceSummary['done'] ?>/<?= $traceActive ?> · 关键 <?= (int) $traceSummary['key'] ?> · 阻塞 <?= (int) $traceSummary['blocked'] ?></span></div>
+      <div class="issue-progress" role="img" aria-label="Trace 完成率 <?= $traceRate ?>%"><span style="width:<?= max(0, min(100, $traceRate)) ?>%"></span></div>
+      <?php if ($traces === []): ?>
+        <p class="hint">还没有 Trace 行。用 Action / 决策 / 风险 / 证据把处理过程拆成可追踪的行。</p>
+      <?php else: ?>
+        <div class="issue-trace-mini">
+          <?php foreach (array_slice($traces, 0, 5) as $trace): ?>
+            <div class="issue-trace-mini-row<?= !empty($trace['voided_at']) ? ' is-void' : '' ?>">
+              <span class="trace-mini-status"><?= CuiHtml::e(PdoIssueRepository::TRACE_STATUSES[(string) $trace['status']] ?? (string) $trace['status']) ?></span>
+              <b><?= CuiHtml::e((string) $trace['what_item']) ?></b>
+              <span><?= CuiHtml::e((string) ($trace['who_leading'] ?? '—')) ?></span>
+              <span><?= CuiHtml::e((string) ($trace['when_target'] ?? '—')) ?></span>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
+      <div class="filter-actions">
+        <a class="btn btn-sm" href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/trace') ?>">打开 Trace 表格</a>
+      </div>
+    </div>
+
+    <div class="service-panel" id="issue-timeline">
       <div class="section-head"><h2>处理时间线</h2><span><?= count($notes) + count($events) ?> 条记录</span></div>
       <div class="issue-timeline">
         <?php foreach ($notes as $note): ?>
@@ -125,6 +156,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <dt>关闭时间</dt><dd><?= CuiHtml::e((string) ($issue['closed_at'] ?? '—')) ?></dd>
         <dt>重新打开</dt><dd><?= (int) $issue['reopen_count'] ?> 次</dd>
         <dt>5W2H 完整度</dt><dd><?= (int) $w5h2['completeness'] ?>%（<a href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/track') ?>">查看 / 补齐</a>）</dd>
+        <dt>问题 Trace</dt><dd>完成 <?= (int) $traceSummary['done'] ?>/<?= max(0, (int) $traceSummary['total'] - (int) $traceSummary['voided']) ?>（<a href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/trace') ?>">查看 / 编辑</a>）</dd>
         <dt>闭环质量</dt><dd><?= (int) $w5h2['closure_quality'] ?>%</dd>
         <dt>关注者</dt><dd><?= $watchers ? '已关注' : '未关注' ?></dd>
       </dl>

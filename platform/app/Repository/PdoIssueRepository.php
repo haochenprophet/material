@@ -189,6 +189,18 @@ final class PdoIssueRepository
         $stmt->execute($args);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
         $rows = array_map(fn (array $r): array => $this->decorate($r), $rows);
+        if ($rows !== [] && $this->hasTrace()) {
+            $ids = array_map(static fn (array $r): int => (int) $r['id'], $rows);
+            $traceStats = $this->traceStatsMap($ids);
+            foreach ($rows as &$row) {
+                $stat = $traceStats[(int) $row['id']] ?? null;
+                $row['trace_total'] = (int) ($stat['total'] ?? 0);
+                $row['trace_done'] = (int) ($stat['done'] ?? 0);
+                $row['trace_blocked'] = (int) ($stat['blocked'] ?? 0);
+                $row['trace_key'] = (int) ($stat['key'] ?? 0);
+            }
+            unset($row);
+        }
         $slaState = trim((string) ($filters['sla'] ?? ''));
         if ($slaState === 'at_risk') {
             $rows = array_values(array_filter($rows, static fn (array $r): bool => (string) $r['sla_state'] === 'at_risk'));
@@ -561,6 +573,7 @@ final class PdoIssueRepository
                 $this->pdo->prepare('INSERT INTO sc_issue_5w2h (issue_id,' . implode(',', $insertCols) . ') VALUES (?' . str_repeat(',?', count($insertCols)) . ')')->execute(array_merge([$issueId], $insertValues));
             }
             $this->event($issueId, $actorId, '5w2h_updated', [], ['completeness' => $completeness['score'], 'gate_stage' => $stage['code']], '更新 5W2H 画像');
+            $this->pdo->prepare('UPDATE sc_issue SET updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
             $this->pdo->commit();
         } catch (Throwable $e) {
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
@@ -585,6 +598,7 @@ final class PdoIssueRepository
             $this->pdo->prepare('UPDATE sc_issue_5w2h SET verify_result=?, verify_note=?, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE issue_id=?')->execute([$result, mb_substr(trim($note), 0, 2000), $actorId, $issueId]);
         }
         $this->event($issueId, $actorId, 'verified', [], ['verify_result' => $result], $result === 'passed' ? '验证通过' : '验证未通过');
+        $this->pdo->prepare('UPDATE sc_issue SET updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
     }
 
     /**
@@ -617,6 +631,8 @@ final class PdoIssueRepository
             'notes' => $this->notes($issueId, true),
             'events' => $this->events($issueId),
             'links' => $this->links($issueId),
+            'traces' => $this->traces($issueId),
+            'trace_summary' => $this->traceSummary($issueId),
         ];
     }
 
@@ -654,7 +670,8 @@ final class PdoIssueRepository
         $rows = $this->listForUser($userId, $role, $filters, 5000);
         $ids = array_map(static fn (array $r): int => (int) $r['id'], $rows);
         $wMap = $this->w5h2Map($ids);
-        return Issue5W2H::report($rows, $wMap, $days);
+        $traceMap = $this->hasTrace() ? $this->traceStatsMap($ids) : [];
+        return Issue5W2H::report($rows, $wMap, $days, $traceMap);
     }
 
     /**
@@ -667,9 +684,10 @@ final class PdoIssueRepository
         $rows = $this->listForUser($userId, $role, $filters, 5000);
         $ids = array_map(static fn (array $r): int => (int) $r['id'], $rows);
         $wMap = $this->w5h2Map($ids);
+        $traceMap = $this->hasTrace() ? $this->traceStatsMap($ids) : [];
         $out = [];
         foreach ($rows as $row) {
-            $out[] = ['issue' => $row, 'w5h2' => $wMap[(int) $row['id']] ?? Issue5W2H::empty()];
+            $out[] = ['issue' => $row, 'w5h2' => $wMap[(int) $row['id']] ?? Issue5W2H::empty(), 'trace' => $traceMap[(int) $row['id']] ?? []];
         }
         return $out;
     }
@@ -688,6 +706,202 @@ final class PdoIssueRepository
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$excludeId, $like, '%' . mb_substr(trim($description), 0, 12) . '%']);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    // ---------------------------------------------------------------------
+    // 问题 Trace：可编辑的追踪/行动计划表（090 迁移后的 sc_issue_trace）
+    // ---------------------------------------------------------------------
+
+    public const TRACE_TYPES = [
+        'action' => '行动',
+        'task' => '任务',
+        'decision' => '决策',
+        'risk' => '风险',
+        'check' => '检查',
+        'change' => '变更',
+        'other' => '其他',
+    ];
+
+    public const TRACE_STATUSES = [
+        'todo' => '待办',
+        'doing' => '进行中',
+        'done' => '已完成',
+        'blocked' => '阻塞',
+        'canceled' => '取消',
+        'void' => '作废',
+    ];
+
+    public const TRACE_STAGES = [
+        'intake' => '提报',
+        'triage' => '分诊',
+        'handle' => '处理',
+        'verify' => '验证',
+        'close' => '闭环',
+    ];
+
+    public const TRACE_LEVELS = ['P0' => 'P0 最高', 'P1' => 'P1 高', 'P2' => 'P2 中', 'P3' => 'P3 低'];
+
+    private static ?bool $traceAvailable = null;
+
+    public function hasTrace(): bool
+    {
+        if (self::$traceAvailable !== null) { return self::$traceAvailable; }
+        try {
+            $driver = (string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+            if ($driver === 'sqlite') {
+                $stmt = $this->pdo->query("SELECT name FROM sqlite_master WHERE type='table' AND name='sc_issue_trace'");
+            } else {
+                $stmt = $this->pdo->query("SHOW TABLES LIKE 'sc_issue_trace'");
+            }
+            self::$traceAvailable = $stmt !== false && $stmt->fetchColumn() !== false;
+        } catch (Throwable) {
+            self::$traceAvailable = false;
+        }
+        return self::$traceAvailable;
+    }
+
+    /**
+     * 批量读取 Trace 统计，供列表/看板/报告/导出复用。
+     * @param array<int,int> $issueIds
+     * @return array<int,array{total:int,done:int,blocked:int,key:int}>
+     */
+    public function traceStatsMap(array $issueIds): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $issueIds), static fn (int $v): bool => $v > 0)));
+        if ($ids === [] || !$this->hasTrace()) { return []; }
+        $out = [];
+        foreach (array_chunk($ids, 500) as $chunk) {
+            $in = implode(',', array_fill(0, count($chunk), '?'));
+            $sql = "SELECT issue_id,
+                COUNT(*) AS total,
+                COALESCE(SUM(CASE WHEN status='done' AND voided_at IS NULL THEN 1 ELSE 0 END),0) AS done,
+                COALESCE(SUM(CASE WHEN status='blocked' AND voided_at IS NULL THEN 1 ELSE 0 END),0) AS blocked,
+                COALESCE(SUM(CASE WHEN is_key=1 AND voided_at IS NULL THEN 1 ELSE 0 END),0) AS key_count
+                FROM sc_issue_trace WHERE issue_id IN (" . $in . ') GROUP BY issue_id';
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute($chunk);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $out[(int) $row['issue_id']] = [
+                    'total' => (int) $row['total'],
+                    'done' => (int) $row['done'],
+                    'blocked' => (int) $row['blocked'],
+                    'key' => (int) $row['key_count'],
+                ];
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * @return array<int,array<string,mixed>>
+     */
+    public function traces(int $issueId, bool $includeVoided = true): array
+    {
+        if (!$this->hasTrace()) { return []; }
+        $sql = 'SELECT * FROM sc_issue_trace WHERE issue_id=?' . ($includeVoided ? '' : ' AND voided_at IS NULL') . ' ORDER BY seq_no ASC, id ASC';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$issueId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    /** @return array{total:int,open:int,done:int,blocked:int,key:int,voided:int} */
+    public function traceSummary(int $issueId): array
+    {
+        $out = ['total' => 0, 'open' => 0, 'done' => 0, 'blocked' => 0, 'key' => 0, 'voided' => 0];
+        foreach ($this->traces($issueId) as $row) {
+            $out['total']++;
+            if (!empty($row['voided_at'])) { $out['voided']++; continue; }
+            if ((string) $row['status'] === 'done') { $out['done']++; }
+            elseif ((string) $row['status'] === 'blocked') { $out['blocked']++; }
+            else { $out['open']++; }
+            if ((int) $row['is_key'] === 1) { $out['key']++; }
+        }
+        return $out;
+    }
+
+    /**
+     * 批量保存 Trace（upsert；作废为软删除，不物理删除）。
+     * @param array<int,array<string,mixed>> $rows
+     * @return array{inserted:int,updated:int,voided:int,total:int}
+     */
+    public function saveTraces(int $issueId, array $rows, ?int $actorId = null): array
+    {
+        if (!$this->hasTrace()) {
+            throw new RuntimeException('Trace 表未初始化，请先按流程应用 090_issue_trace.sql');
+        }
+        if ($this->find($issueId) === null) { throw new RuntimeException('问题不存在'); }
+        $clean = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) { continue; }
+            $what = trim((string) ($row['what_item'] ?? ''));
+            $id = (int) ($row['id'] ?? 0);
+            if ($what === '') {
+                if ($id > 0) { throw new InvalidArgumentException('What Item 不能为空（如需停用请改为「作废」）'); }
+                continue;
+            }
+            if (mb_strlen($what) > 500) { throw new InvalidArgumentException('What Item 不能超过 500 字'); }
+            $type = (string) ($row['item_type'] ?? 'action');
+            if (!isset(self::TRACE_TYPES[$type])) { $type = 'action'; }
+            $status = (string) ($row['status'] ?? 'todo');
+            if (!isset(self::TRACE_STATUSES[$status])) { $status = 'todo'; }
+            $stage = trim((string) ($row['stage'] ?? ''));
+            if ($stage !== '' && !isset(self::TRACE_STAGES[$stage])) { $stage = ''; }
+            $level = strtoupper(trim((string) ($row['trace_level'] ?? '')));
+            if ($level !== '' && !isset(self::TRACE_LEVELS[$level])) { $level = ''; }
+            $timeline = $this->traceTime((string) ($row['timeline_at'] ?? ''));
+            $target = $this->traceTime((string) ($row['when_target'] ?? ''));
+            $clean[] = [
+                'id' => $id,
+                'what_item' => $what,
+                'item_type' => $type,
+                'trace_ref' => mb_substr(trim((string) ($row['trace_ref'] ?? '')), 0, 500),
+                'status' => $status,
+                'who_leading' => mb_substr(trim((string) ($row['who_leading'] ?? '')), 0, 200),
+                'stage' => $stage,
+                'trace_level' => $level,
+                'is_key' => !empty($row['is_key']) ? 1 : 0,
+                'why_do' => mb_substr(trim((string) ($row['why_do'] ?? '')), 0, 4000),
+                'how_do' => mb_substr(trim((string) ($row['how_do'] ?? '')), 0, 4000),
+                'remark' => mb_substr(trim((string) ($row['remark'] ?? '')), 0, 1000),
+                'timeline_at' => $timeline,
+                'when_target' => $target,
+                'voided_at' => $status === 'void' ? date('Y-m-d H:i:s') : null,
+            ];
+        }
+        $inserted = 0;
+        $updated = 0;
+        $voided = 0;
+        $this->pdo->beginTransaction();
+        try {
+            foreach ($clean as $index => $item) {
+                $seq = $index + 1;
+                if ((int) $item['id'] > 0) {
+                    $stmt = $this->pdo->prepare('UPDATE sc_issue_trace SET seq_no=?, timeline_at=?, what_item=?, item_type=?, trace_ref=?, status=?, who_leading=?, when_target=?, stage=?, trace_level=?, is_key=?, why_do=?, how_do=?, remark=?, voided_at=?, updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE id=? AND issue_id=?');
+                    $stmt->execute([$seq, $item['timeline_at'], $item['what_item'], $item['item_type'], $item['trace_ref'], $item['status'], $item['who_leading'], $item['when_target'], $item['stage'], $item['trace_level'], $item['is_key'], $item['why_do'], $item['how_do'], $item['remark'], $item['voided_at'], $actorId, (int) $item['id'], $issueId]);
+                    $updated++;
+                } else {
+                    $stmt = $this->pdo->prepare('INSERT INTO sc_issue_trace (issue_id,seq_no,timeline_at,what_item,item_type,trace_ref,status,who_leading,when_target,stage,trace_level,is_key,why_do,how_do,remark,voided_at,created_by,updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+                    $stmt->execute([$issueId, $seq, $item['timeline_at'], $item['what_item'], $item['item_type'], $item['trace_ref'], $item['status'], $item['who_leading'], $item['when_target'], $item['stage'], $item['trace_level'], $item['is_key'], $item['why_do'], $item['how_do'], $item['remark'], $item['voided_at'], $actorId, $actorId]);
+                    $inserted++;
+                }
+                if ($item['status'] === 'void') { $voided++; }
+            }
+            $this->event($issueId, $actorId, 'trace_saved', [], ['inserted' => $inserted, 'updated' => $updated, 'voided' => $voided], '更新问题 Trace');
+            $this->pdo->prepare('UPDATE sc_issue SET updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+        return ['inserted' => $inserted, 'updated' => $updated, 'voided' => $voided, 'total' => count($clean)];
+    }
+
+    private function traceTime(string $raw): ?string
+    {
+        $raw = trim($raw);
+        if ($raw === '') { return null; }
+        $ts = strtotime($raw);
+        return $ts === false ? null : date('Y-m-d H:i:s', $ts);
     }
 
     private function watch(int $issueId, int $userId): void
