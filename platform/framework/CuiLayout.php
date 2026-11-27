@@ -95,7 +95,7 @@ final class CuiLayout
         if (preg_match('#^/search(?:/|$)#', $path) === 1) {
             return 'noindex,follow';
         }
-        if (preg_match('#^/(admin|account|buyer|seller|orders|finance|messages|files|tasks|checkout|payment|login|register|settings|trace|inventory|supply-chain|customers|leads|analytics|support|suppliers|workbench|materials|scale)(?:/|$)#', $path) === 1) {
+        if (preg_match('#^/(admin|account|buyer|seller|orders|finance|messages|files|tasks|checkout|payment|login|register|settings|trace|inventory|supply-chain|customers|leads|analytics|support|suppliers|workbench|materials|scale|issues)(?:/|$)#', $path) === 1) {
             return 'noindex,nofollow';
         }
         if (preg_match('#^/enterprise/(materials|followup)(?:/|$)#', $path) === 1) {

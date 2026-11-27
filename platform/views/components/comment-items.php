@@ -14,6 +14,12 @@ foreach (($comments['items'] ?? []) as $c):
           <?= Cui::csrfField() ?><input type="hidden" name="action" value="like"><input type="hidden" name="comment_id" value="<?= (int) $c['id'] ?>"><?php if (($commentReturnUrl ?? '') !== ''): ?><input type="hidden" name="return" value="<?= CuiHtml::e((string) $commentReturnUrl) ?>"><?php endif; ?>
           <button class="comment-action" type="submit" aria-label="点赞此评论，当前 <?= (int) $c['like_count'] ?> 次"><?= $c['liked'] ? '♥ 已赞' : '♡ 点赞' ?> <span><?= (int) $c['like_count'] ?></span></button>
         </form>
+        <?php if (Auth::role() === 'admin'): $issueScope = in_array((string) ($entityType ?? ''), ['buyer','seller','merchant','enterprise'], true) ? (string) $entityType : 'platform'; ?>
+        <form method="post" action="<?= Cui::url('/issues') ?>" class="comment-issue-form">
+          <?= Cui::csrfField() ?><input type="hidden" name="action" value="create"><input type="hidden" name="issue_type" value="customer"><input type="hidden" name="scope_type" value="<?= CuiHtml::e($issueScope) ?>"><input type="hidden" name="source_channel" value="comment"><input type="hidden" name="source_ref_type" value="comment"><input type="hidden" name="source_ref_id" value="<?= (int) $c['id'] ?>"><input type="hidden" name="title" value="<?= CuiHtml::e(mb_substr('评论问题：' . trim((string) $c['body']), 0, 190)) ?>"><input type="hidden" name="description" value="<?= CuiHtml::e((string) $c['body']) ?>"><input type="hidden" name="client_token" value="<?= bin2hex(random_bytes(16)) ?>">
+          <button class="comment-action comment-issue-btn" type="submit">转问题</button>
+        </form>
+        <?php endif; ?>
         <?php $replyParentId = (int) $c['id']; $replyAuthorLabel = '用户 #' . (int) $c['user_id']; $replyParentExcerpt = mb_substr(trim((string) $c['body']), 0, 80); require PLATFORM_PATH . '/views/components/reply-composer.php'; ?>
       </div>
       <?php $deepReplies = Database::configured() ? (new PdoCommentRepository(Database::pdo()))->descendants((int) $c['id'], $uid, 500) : []; ?>

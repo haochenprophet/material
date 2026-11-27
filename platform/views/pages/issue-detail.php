@@ -1,0 +1,146 @@
+<?php
+declare(strict_types=1);
+/** Issue detail: description, timeline, public/internal notes, assignment, SLA and links. */
+$uid = Auth::check() ? (int) (Auth::id() ?? 0) : 0;
+$role = Auth::role();
+$repo = Database::configured() ? new PdoIssueRepository(Database::pdo()) : null;
+$issue = $repo !== null ? $repo->find((int) ($id ?? 0)) : null;
+if ($issue === null || $repo === null || !$repo->canView($issue, $uid, $role)) {
+    CuiPage::notFound('问题不存在或无权访问');
+    return;
+}
+$isAdmin = $role === 'admin';
+$notes = $repo->notes((int) $issue['id'], $isAdmin);
+$events = $repo->events((int) $issue['id']);
+$links = $repo->links((int) $issue['id']);
+$watchers = $repo->isWatcher((int) $issue['id'], $uid);
+$users = $repo->users();
+$userNames = [];
+foreach ($users as $u) { $userNames[(int) $u['id']] = (string) ($u['display_name'] !== '' ? $u['display_name'] : $u['email']); }
+$notice = Cui::flash('issue_notice');
+$error = Cui::flash('issue_error');
+$sourceHref = '';
+$sourceLabels = ['web' => '站内提交', 'support' => '客户服务', 'comment' => '评论', 'message' => '消息', 'order' => '订单异常', 'qc' => '质检', 'bom' => 'BOM/项目', 'api' => 'API/系统'];
+$sourceLabel = $sourceLabels[(string) $issue['source_channel']] ?? (string) $issue['source_channel'];
+if ((string) $issue['source_ref_type'] === 'ticket' && (int) $issue['source_ref_id'] > 0) { $sourceHref = '/support?t=' . (int) $issue['source_ref_id']; $sourceLabel = '服务工单 #' . (int) $issue['source_ref_id']; }
+elseif ((string) $issue['source_ref_type'] === 'message' && (int) $issue['source_ref_id'] > 0) { $sourceHref = '/messages?c=' . (int) $issue['source_ref_id']; $sourceLabel = '消息会话 #' . (int) $issue['source_ref_id']; }
+elseif ((string) $issue['source_ref_id'] !== '') { $sourceLabel .= ' / ' . (string) $issue['source_ref_id']; }
+$eventLabels = ['created' => '创建问题', 'assigned' => '分派问题', 'status_changed' => '状态变更', 'priority_changed' => '优先级调整', 'note_added' => '新增回复', 'link_added' => '关联问题', 'reopened' => '重新打开'];
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no']]]);
+echo CuiPageHeader::render([
+    'title' => (string) $issue['title'],
+    'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · 创建于 ' . (string) $issue['created_at'],
+    'actions' => [
+        CuiButton::render(['label' => '返回问题中心', 'href' => '/issues']),
+        CuiButton::render(['label' => $watchers ? '取消关注' : '关注问题', 'href' => '#watch']),
+    ],
+]);
+if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
+if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($error) . '</div>'; }
+?>
+<section class="issue-detail-grid">
+  <main class="issue-detail-main">
+    <div class="service-panel">
+      <div class="issue-detail-badges">
+        <?= CuiBadge::render((string) $issue['status_label'], $issue['state'] === 'closed' ? 'ok' : ((string) $issue['status_code'] === 'triage' ? 'warn' : 'blue')) ?>
+        <?= CuiBadge::render((string) $issue['priority_label'], $issue['priority'] === 'urgent' || $issue['priority'] === 'high' ? 'danger' : 'warn') ?>
+        <?= CuiBadge::render((string) $issue['severity_label'], $issue['severity'] === 'S1' ? 'danger' : 'warn') ?>
+        <?php if ($issue['sla_state'] === 'breached'): ?><span class="issue-sla is-breached">SLA 超时</span><?php elseif ($issue['sla_state'] === 'at_risk'): ?><span class="issue-sla is-risk">即将超时</span><?php endif; ?>
+      </div>
+      <div class="comment-body issue-description"><?= CommentText::html((string) $issue['description']) ?></div>
+      <div class="issue-source">
+        <span>来源：<?= CuiHtml::e($sourceLabel) ?></span>
+        <?php if ($sourceHref !== ''): ?><a href="<?= Cui::url($sourceHref) ?>">打开来源</a><?php endif; ?>
+        <?php if (($issue['labels'] ?? []) !== []): ?><span class="issue-labels"><?php foreach ($issue['labels'] as $label): ?><i><?= CuiHtml::e((string) $label) ?></i><?php endforeach; ?></span><?php endif; ?>
+      </div>
+    </div>
+
+    <div class="service-panel">
+      <div class="section-head"><h2>处理时间线</h2><span><?= count($notes) + count($events) ?> 条记录</span></div>
+      <div class="issue-timeline">
+        <?php foreach ($notes as $note): ?>
+          <article class="issue-note <?= $note['note_type'] === 'internal' ? 'is-internal' : '' ?>">
+            <div class="issue-note-head"><b><?= CuiHtml::e($userNames[(int) $note['user_id']] ?? ('用户 #' . (int) $note['user_id'])) ?></b><time><?= CuiHtml::e((string) $note['created_at']) ?></time><?php if ($note['note_type'] === 'internal'): ?><span class="issue-internal-badge">内部备注</span><?php endif; ?></div>
+            <div class="comment-body"><?= CommentText::html((string) $note['body']) ?></div>
+          </article>
+        <?php endforeach; ?>
+        <?php if ($events !== []): ?>
+          <details class="issue-events" open><summary>系统变更历史（<?= count($events) ?>）</summary>
+            <ul><?php foreach ($events as $event): ?><li><time><?= CuiHtml::e((string) $event['created_at']) ?></time><b><?= CuiHtml::e($eventLabels[(string) $event['event_type']] ?? (string) $event['event_type']) ?></b><?php $eventNote = (string) $event['note']; if ($eventNote !== '' && $eventNote !== ($eventLabels[(string) $event['event_type']] ?? $event['event_type'])): ?><span><?= CuiHtml::e($eventNote) ?></span><?php endif; ?></li><?php endforeach; ?></ul>
+          </details>
+        <?php endif; ?>
+      </div>
+      <?php if ((string) $issue['state'] === 'closed'): ?>
+        <div class="alert alert-warn">该问题已关闭；如需继续处理，请管理员先重新打开。</div>
+      <?php else: ?>
+        <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-note-form">
+          <?= Cui::csrfField() ?><input type="hidden" name="action" value="note"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+          <label class="sr-only" for="issue-note-body">回复内容</label>
+          <textarea id="issue-note-body" class="input" name="body" rows="4" maxlength="10000" required placeholder="补充处理过程、证据、结果；内部备注不会展示给客户。"></textarea>
+          <div class="issue-note-actions">
+            <?php if ($isAdmin): ?><label class="check-line"><input type="checkbox" name="note_type" value="internal"> 内部备注（仅平台可见）</label><?php endif; ?>
+            <button class="btn btn-primary" type="submit">发布回复</button>
+          </div>
+        </form>
+      <?php endif; ?>
+    </div>
+
+    <?php if ($links !== []): ?>
+      <div class="service-panel"><div class="section-head"><h2>关联问题</h2><span><?= count($links) ?> 条</span></div><div class="issue-links">
+        <?php foreach ($links as $link): ?><a href="<?= Cui::url('/issues/' . (int) $link['linked_issue_id']) ?>"><b><?= CuiHtml::e((string) $link['issue_no']) ?></b><span><?= CuiHtml::e((string) $link['title']) ?></span><em><?= CuiHtml::e((string) $link['relation']) ?></em></a><?php endforeach; ?>
+      </div></div>
+    <?php endif; ?>
+  </main>
+
+  <aside class="issue-detail-side">
+    <div class="service-panel">
+      <div class="section-head"><h2>处理信息</h2><span><?= $isAdmin ? '可管理' : '只读' ?></span></div>
+      <dl class="issue-facts">
+        <dt>处理人</dt><dd><?= $issue['assignee_user_id'] ? CuiHtml::e($userNames[(int) $issue['assignee_user_id']] ?? ('用户 #' . (int) $issue['assignee_user_id'])) : '未分派' ?></dd>
+        <dt>队列</dt><dd><?= CuiHtml::e((string) $issue['queue_code']) ?></dd>
+        <dt>SLA 截止</dt><dd class="<?= $issue['sla_state'] === 'breached' ? 'is-breached' : '' ?>"><?= CuiHtml::e((string) ($issue['sla_due_at'] ?? '—')) ?></dd>
+        <dt>首次响应</dt><dd><?= CuiHtml::e((string) ($issue['first_response_at'] ?? '—')) ?></dd>
+        <dt>关闭时间</dt><dd><?= CuiHtml::e((string) ($issue['closed_at'] ?? '—')) ?></dd>
+        <dt>重新打开</dt><dd><?= (int) $issue['reopen_count'] ?> 次</dd>
+        <dt>关注者</dt><dd><?= $watchers ? '已关注' : '未关注' ?></dd>
+      </dl>
+    </div>
+
+    <?php if ($isAdmin): ?>
+      <div class="service-panel">
+        <div class="section-head"><h2>状态</h2><span>状态流转受服务端校验</span></div>
+        <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form"><?= Cui::csrfField() ?><input type="hidden" name="action" value="status"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+          <select class="input" name="status_code"><?php foreach (PdoIssueRepository::STATUSES as $code => $meta): ?><option value="<?= CuiHtml::e($code) ?>"<?= $code === (string) $issue['status_code'] ? ' selected' : '' ?>><?= CuiHtml::e((string) $meta[0]) ?></option><?php endforeach; ?></select>
+          <input class="input" name="note" placeholder="变更说明（可选）"><button class="btn btn-primary" type="submit">更新状态</button>
+        </form>
+      </div>
+      <div class="service-panel">
+        <div class="section-head"><h2>分派</h2><span>分派后自动生成待办</span></div>
+        <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form"><?= Cui::csrfField() ?><input type="hidden" name="action" value="assign"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+          <select class="input" name="assignee_user_id"><option value="">选择处理人</option><?php foreach ($users as $u): ?><option value="<?= (int) $u['id'] ?>"<?= (int) $u['id'] === (int) $issue['assignee_user_id'] ? ' selected' : '' ?>><?= CuiHtml::e((string) $u['display_name']) ?></option><?php endforeach; ?></select>
+          <button class="btn btn-primary" type="submit">分派</button>
+        </form>
+      </div>
+      <div class="service-panel">
+        <div class="section-head"><h2>优先级 / 严重度</h2><span>重新计算 SLA</span></div>
+        <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form"><?= Cui::csrfField() ?><input type="hidden" name="action" value="priority"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+          <select class="input" name="priority"><?php foreach (PdoIssueRepository::PRIORITIES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) $issue['priority'] ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select>
+          <select class="input" name="severity"><?php foreach (PdoIssueRepository::SEVERITIES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) $issue['severity'] ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select>
+          <button class="btn btn-primary" type="submit">保存</button>
+        </form>
+      </div>
+      <div class="service-panel">
+        <div class="section-head"><h2>关联问题</h2><span>related / blocks / duplicate</span></div>
+        <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form"><?= Cui::csrfField() ?><input type="hidden" name="action" value="link"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+          <input class="input" name="linked_issue_id" type="number" min="1" placeholder="关联问题 ID">
+          <select class="input" name="relation"><option value="related">相关</option><option value="blocks">阻塞</option><option value="blocked_by">被阻塞</option><option value="duplicate">重复</option></select>
+          <button class="btn" type="submit">添加关联</button>
+        </form>
+      </div>
+    <?php endif; ?>
+    <div class="service-panel" id="watch">
+      <div class="section-head"><h2>关注</h2><span>关注后接收该问题更新</span></div>
+      <form method="post" action="<?= Cui::url('/issues') ?>"><?= Cui::csrfField() ?><input type="hidden" name="action" value="watch"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>"><button class="btn <?= $watchers ? '' : 'btn-primary' ?>" type="submit"><?= $watchers ? '取消关注' : '关注问题' ?></button></form>
+    </div>
+  </aside>
+</section>

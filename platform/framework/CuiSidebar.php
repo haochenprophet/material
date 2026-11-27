@@ -83,6 +83,8 @@ final class CuiSidebar
             ];
         }
 
+        $backend[] = ['label' => '问题中心', 'href' => '/issues', 'icon' => 'list', 'key' => 'issues'];
+
         $other = [
             ['label' => '我的项目', 'href' => '/bom', 'icon' => 'file', 'key' => 'other-projects'],
             ['label' => '订单服务', 'href' => '/orders/SO-20261124-0081', 'icon' => 'list', 'key' => 'other-orders'],

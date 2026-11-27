@@ -200,6 +200,7 @@ $checks = [
     'service_ticket' => PLATFORM_PATH . '/tests/service-ticket.php',
     'presence' => PLATFORM_PATH . '/tests/presence.php',
     'comment_system' => PLATFORM_PATH . '/tests/comment-system.php',
+    'issue_management' => PLATFORM_PATH . '/tests/issue-management.php',
     'file_management' => PLATFORM_PATH . '/tests/file-management.php',
     'task_management' => PLATFORM_PATH . '/tests/task-management.php',
     'seo' => PLATFORM_PATH . '/tests/seo.php',

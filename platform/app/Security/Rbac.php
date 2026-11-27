@@ -8,10 +8,10 @@ final class Rbac
 {
     /** @var array<string, array<int, string>> */
     private const PERMISSIONS = [
-        'buyer' => ['catalog.view', 'bom.upload', 'quote.create', 'order.view', 'trace.view'],
-        'seller' => ['catalog.view', 'listing.create', 'listing.view', 'order.view', 'settlement.view', 'bom.upload', 'trace.view'],
-        'qc' => ['catalog.view', 'qc.report', 'order.view', 'trace.view'],
-        'finance' => ['order.view', 'settlement.view', 'settlement.approve', 'trace.view'],
+        'buyer' => ['catalog.view', 'bom.upload', 'quote.create', 'order.view', 'trace.view', 'issue.view', 'issue.create'],
+        'seller' => ['catalog.view', 'listing.create', 'listing.view', 'order.view', 'settlement.view', 'bom.upload', 'trace.view', 'issue.view', 'issue.create'],
+        'qc' => ['catalog.view', 'qc.report', 'order.view', 'trace.view', 'issue.view', 'issue.create'],
+        'finance' => ['order.view', 'settlement.view', 'settlement.approve', 'trace.view', 'issue.view'],
         'admin' => ['*'],
     ];
 

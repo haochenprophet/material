@@ -88,6 +88,9 @@ final class CuiRouter
             '/inventory' => ['view' => 'inventory', 'permission' => 'listing.view', 'layout' => ['title' => '库存管理', 'active' => 'supply']],
             '/support' => ['view' => 'support', 'layout' => ['title' => '客户服务', 'active' => 'account']],
             '/comments' => ['view' => 'comments', 'layout' => ['title' => '评论社区', 'active' => 'catalog']],
+            '/issues' => ['view' => 'issues', 'permission' => 'issue.view', 'layout' => ['title' => '问题中心', 'active' => 'issues']],
+            '/issues/{id}' => ['view' => 'issue-detail', 'permission' => 'issue.view', 'layout' => ['title' => '问题详情', 'active' => 'issues']],
+            '/admin/issues' => ['view' => 'issues', 'permission' => 'issue.view', 'layout' => ['title' => '问题中心', 'active' => 'issues', 'variant' => 'admin']],
             '/files' => ['view' => 'files', 'layout' => ['title' => '文件管理', 'active' => 'account']],
             '/tasks' => ['view' => 'tasks', 'permission' => 'order.view', 'layout' => ['title' => '任务计划', 'active' => 'projects']],
             '/accessibility' => ['view' => 'accessibility', 'layout' => ['title' => '无障碍声明', 'active' => 'service']],
@@ -1062,6 +1065,74 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/issues' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check() || !Auth::can('issue.view')) { header('Location: ' . Cui::url('/login?next=/issues')); return; }
+            $uid = (int) (Auth::id() ?? 0);
+            $role = Auth::role();
+            $repo = new PdoIssueRepository(Database::pdo());
+            $action = (string) ($_POST['action'] ?? 'create');
+            try {
+                if ($action === 'create') {
+                    if (!Auth::can('issue.create') && $role !== 'admin') { throw new RuntimeException('没有创建问题的权限'); }
+                    $id = $repo->create([
+                        'issue_type' => (string) ($_POST['issue_type'] ?? 'customer'),
+                        'scope_type' => (string) ($_POST['scope_type'] ?? 'buyer'),
+                        'title' => (string) ($_POST['title'] ?? ''),
+                        'description' => (string) ($_POST['description'] ?? ''),
+                        'source_channel' => (string) ($_POST['source_channel'] ?? 'web'),
+                        'source_ref_type' => (string) ($_POST['source_ref_type'] ?? ''),
+                        'source_ref_id' => (string) ($_POST['source_ref_id'] ?? ''),
+                        'reporter_user_id' => $uid,
+                        'reporter_role' => $role,
+                        'reporter_contact' => (string) ($_POST['reporter_contact'] ?? ''),
+                        'priority' => (string) ($_POST['priority'] ?? 'normal'),
+                        'severity' => (string) ($_POST['severity'] ?? 'S3'),
+                        'labels' => (string) ($_POST['labels'] ?? ''),
+                        'idempotency_key' => ((string) ($_POST['client_token'] ?? '')) ?: null,
+                    ], $uid);
+                    Cui::flash('issue_notice', '问题已提交：' . $repo->find($id)['issue_no']);
+                    header('Location: ' . Cui::url('/issues/' . $id));
+                    return;
+                }
+                $issueId = (int) ($_POST['issue_id'] ?? 0);
+                $issue = $repo->find($issueId);
+                if ($issue === null || !$repo->canView($issue, $uid, $role)) { throw new RuntimeException('问题不存在或无权访问'); }
+                if ($action === 'note') {
+                    $type = $role === 'admin' && (string) ($_POST['note_type'] ?? 'public') === 'internal' ? 'internal' : 'public';
+                    $repo->addNote($issueId, $uid, (string) ($_POST['body'] ?? ''), $type);
+                    Cui::flash('issue_notice', '评论已发布');
+                } elseif ($action === 'watch') {
+                    $watched = $repo->toggleWatch($issueId, $uid);
+                    Cui::flash('issue_notice', $watched ? '已关注该问题' : '已取消关注');
+                } elseif ($action === 'todo_done') {
+                    $repo->completeTodo((int) ($_POST['todo_id'] ?? 0), $uid);
+                    Cui::flash('issue_notice', '待办已完成');
+                } else {
+                    if ($role !== 'admin') { throw new RuntimeException('没有管理该问题的权限'); }
+                    if ($action === 'assign') {
+                        $repo->assign($issueId, (int) ($_POST['assignee_user_id'] ?? 0), $uid);
+                        Cui::flash('issue_notice', '已分派');
+                    } elseif ($action === 'status') {
+                        $repo->transition($issueId, (string) ($_POST['status_code'] ?? ''), $uid, (string) ($_POST['note'] ?? ''));
+                        Cui::flash('issue_notice', '状态已更新');
+                    } elseif ($action === 'priority') {
+                        $repo->setPriority($issueId, (string) ($_POST['priority'] ?? 'normal'), (string) ($_POST['severity'] ?? 'S3'), $uid);
+                        Cui::flash('issue_notice', '优先级已调整');
+                    } elseif ($action === 'link') {
+                        $repo->addLink($issueId, (int) ($_POST['linked_issue_id'] ?? 0), (string) ($_POST['relation'] ?? 'related'), $uid);
+                        Cui::flash('issue_notice', '关联已添加');
+                    }
+                }
+            } catch (Throwable $e) {
+                Cui::flash('issue_error', $e->getMessage());
+            }
+            $back = (int) ($_POST['issue_id'] ?? 0) > 0 ? '/issues/' . (int) $_POST['issue_id'] : '/issues';
+            header('Location: ' . Cui::url($back));
+            return;
+        }
+
         if ($path === '/support' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
@@ -1073,7 +1144,13 @@ final class CuiRouter
                     $action = (string) ($_POST['action'] ?? '');
                     if ($action === 'create') {
                         $tid = $repo->create((string) ($_POST['account_type'] ?? ''), $uid, null, (string) ($_POST['category'] ?? ''), (string) ($_POST['subject'] ?? ''), (string) ($_POST['description'] ?? ''), (string) ($_POST['priority'] ?? 'normal'));
-                        Cui::flash('sv_notice', '工单已提交');
+                        try {
+                            $ticket = $repo->find($tid);
+                            if ($ticket !== null) { (new PdoIssueRepository(Database::pdo()))->createFromTicket($ticket, $uid); }
+                        } catch (Throwable $e) {
+                            AppLog::warning(__FILE__, $e);
+                        }
+                        Cui::flash('sv_notice', '工单已提交，并同步进入问题中心');
                         header('Location: ' . Cui::url('/support?t=' . $tid));
                         return;
                     }

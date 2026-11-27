@@ -31,6 +31,16 @@ final class NotificationTemplate
             'sms' => '【运维】{level}:{message}',
             'inapp' => '[{level}] {message}',
         ],
+        'issue_assigned' => [
+            'email' => '【格物致知·问题中心】{issue_no} 已分派给你：{title}。处理链接：{link}',
+            'sms' => '【问题】{issue_no} 已分派：{title}',
+            'inapp' => '{issue_no} 已分派给你：{title}',
+        ],
+        'issue_updated' => [
+            'email' => '【格物致知·问题中心】{issue_no} 有更新：{title}。详情：{link}',
+            'sms' => '【问题】{issue_no} 有更新',
+            'inapp' => '{issue_no} 有更新：{title}',
+        ],
     ];
 
     /**

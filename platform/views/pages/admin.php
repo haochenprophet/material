@@ -12,6 +12,7 @@ echo CuiPageHeader::render([
 echo '<nav class="admin-tabs" aria-label="后台模块">';
 $adminTabs = [
     ['订单服务', '/admin/orders', true],
+    ['问题中心', '/admin/issues', false],
     ['提报审核', '/admin/listings', false],
     ['信用 / 商家', '/admin/credits', false],
     ['KYC', '/admin/kyc', false],
