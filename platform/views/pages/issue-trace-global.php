@@ -47,6 +47,7 @@ echo CuiPageHeader::render([
     'title' => '问题追踪',
     'subtitle' => '按问题维护 Trace 表：NO. / Timeline / What Item / Type / Trace / Status / Who Leading / When Target / Stage / Level / Key / Why do this / How to do / Remark，可直接在线编辑。',
     'actions' => [
+        CuiButton::render(['label' => '全部问题一览', 'href' => '/issues/overview']),
         CuiButton::render(['label' => '问题看板', 'href' => '/issues/board']),
         CuiButton::render(['label' => '问题报告', 'href' => '/issues/report']),
         CuiButton::render(['label' => '提报问题', 'href' => '/issues/new']),
@@ -69,31 +70,6 @@ $selectedReturnUrl = $selected !== null
     ? '/issues/trace?issue=' . $selectedId . ($traceFilter !== 'all' ? '&trace=' . $traceFilter : '') . ($traceOrder === 'asc' ? '&trace_order=asc' : '')
     : '/issues/trace';
 ?>
-<section class="service-panel trace-overview">
-  <div class="section-head"><h2>全部问题一览</h2><span>共 <?= count($issues) ?> 个可见问题 · 点 ISS 进入详情，返回仍回到问题追踪表</span></div>
-  <div class="trace-overview-wrap">
-    <table class="trace-overview-table">
-      <thead>
-        <tr><th>ISS</th><th>标题</th><th>状态</th><th>Trace 完成</th><th>阻塞</th><th>5W2H</th><th>更新时间</th><th>操作</th></tr>
-      </thead>
-      <tbody>
-        <?php foreach (array_slice($issues, 0, 50) as $candidate): $cid = (int) $candidate['id']; $stat = $traceStats[$cid] ?? ['total' => 0, 'done' => 0, 'blocked' => 0]; $rowReturn = '/issues/trace?issue=' . $cid . ($traceFilter !== 'all' ? '&trace=' . $traceFilter : '') . ($traceOrder === 'asc' ? '&trace_order=asc' : ''); $detailUrl = '/issues/' . $cid . '?from=trace&return=' . rawurlencode($rowReturn); ?>
-          <tr>
-            <td><a href="<?= Cui::url($detailUrl) ?>"><?= CuiHtml::e((string) $candidate['issue_no']) ?></a></td>
-            <td><a href="<?= Cui::url($detailUrl) ?>"><?= CuiHtml::e(mb_substr((string) $candidate['title'], 0, 60)) ?></a></td>
-            <td><?= CuiBadge::render((string) $candidate['status_label'], $candidate['state'] === 'closed' ? 'ok' : ((string) $candidate['status_code'] === 'triage' ? 'warn' : 'blue')) ?></td>
-            <td><?= (int) $stat['done'] ?>/<?= (int) $stat['total'] ?></td>
-            <td><?= (int) $stat['blocked'] ?></td>
-            <td><?= (int) ($candidate['w5h2_completeness'] ?? 0) ?>%</td>
-            <td><?= CuiHtml::e((string) $candidate['updated_at']) ?></td>
-            <td class="trace-overview-actions"><a href="<?= Cui::url($rowReturn) ?>">打开追踪</a><a href="<?= Cui::url($detailUrl) ?>">详情</a></td>
-          </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
-  </div>
-  <?php if (count($issues) > 50): ?><p class="hint">共 <?= count($issues) ?> 个问题，列表仅展示前 50 个；可用下方下拉框搜索/切换。</p><?php endif; ?>
-</section>
 <section class="service-panel trace-issue-meta">
   <div class="trace-issue-picker-wrap">
     <form method="get" action="<?= Cui::url('/issues/trace') ?>" class="trace-issue-picker">

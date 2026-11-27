@@ -1181,3 +1181,18 @@ body.emoji-open{overflow:hidden}
 .issue-participants{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.issue-inline-form{display:inline}.link-button{background:none;border:0;color:#b91c1c;cursor:pointer;font-size:12px;padding:0 2px}.issue-participant-form{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 
 .issue-attachments{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.issue-attachment{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#0f172a;text-decoration:none;font-size:11px;max-width:220px}.issue-attachment small{color:#64748b}.issue-attachment.is-image{padding:0;overflow:hidden;width:120px;height:90px}.issue-attachment.is-image img{width:100%;height:100%;object-fit:cover}.issue-upload-form{flex-direction:row;align-items:center;flex-wrap:wrap}
+
+/* ---- 全部问题一览页 ---- */
+.issue-overview-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.issue-overview-filters .field{flex:1 1 150px;min-width:140px;margin:0}
+.issue-overview-filters .field>span{font-size:11px;color:#6e6e73;font-weight:700}
+.issue-overview-filters .filter-actions{flex:0 0 auto}
+.overview-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.overview-table td{font-size:11.5px;vertical-align:middle}
+.overview-iss{font-weight:800;color:#0066cc}
+.overview-cell-trace{min-width:180px}
+.overview-trace-row{display:flex;align-items:center;gap:8px}
+.overview-cell-w5h2{min-width:140px;white-space:nowrap}
+.overview-warn{color:#b45309;font-weight:800}
+.overview-muted{color:#94a3b8}
+@media(max-width:760px){.overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.issue-overview-filters .field{flex-basis:100%}}

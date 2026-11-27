@@ -10,6 +10,7 @@ if ($issue === null || $repo === null || !$repo->canView($issue, $uid, $role)) {
     return;
 }
 $isAdmin = $role === 'admin';
+$returnFrom = (string) ($_GET['from'] ?? '');
 $traceReturnHref = '';
 $rawReturn = trim((string) ($_GET['return'] ?? ''));
 if ($rawReturn !== '') {
@@ -18,8 +19,10 @@ if ($rawReturn !== '') {
         $traceReturnHref = $safeReturn;
     }
 }
-$fromTrace = $traceReturnHref !== '' || (string) ($_GET['from'] ?? '') === 'trace';
-if ($fromTrace && $traceReturnHref === '') { $traceReturnHref = '/issues/trace'; }
+$fromTrace = $traceReturnHref !== '';
+if (!$fromTrace && $returnFrom === 'trace') { $traceReturnHref = '/issues/trace'; $fromTrace = true; }
+if (!$fromTrace && $returnFrom === 'overview') { $traceReturnHref = '/issues/overview'; $fromTrace = true; }
+$returnLabel = $returnFrom === 'overview' ? '← 返回全部问题一览' : '← 返回追踪表';
 try { $repo->ensureTraceSeed((int) $issue['id'], $uid); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 $workspace = $repo->tracking((int) $issue['id']);
 $notes = $workspace['notes'];
@@ -48,7 +51,7 @@ echo CuiPageHeader::render([
     'title' => (string) $issue['title'],
     'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · 创建于 ' . (string) $issue['created_at'],
     'actions' => array_merge(
-        $fromTrace ? [CuiButton::render(['label' => '← 返回追踪表', 'href' => $traceReturnHref, 'variant' => 'primary'])] : [],
+        $fromTrace ? [CuiButton::render(['label' => $returnLabel, 'href' => $traceReturnHref, 'variant' => 'primary'])] : [],
         [
             CuiButton::render(['label' => '追踪与闭环', 'href' => '/issues/' . (int) $issue['id'] . '/track', 'variant' => $fromTrace ? '' : 'primary']),
             CuiButton::render(['label' => '问题追踪', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),

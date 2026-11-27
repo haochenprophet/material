@@ -63,7 +63,10 @@ ui_check('问题追踪表支持正序/倒序切换', str_contains($traceTable, '
 ui_check('追踪表 ISS 列逐行链接详情', str_contains($traceTable, 'trace-iss-link') && str_contains($traceTable, 'from=trace') && str_contains($traceTable, 'return=') && !str_contains($traceTable, 'trace-issue-link"'));
 $globalHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace-global.php');
 $detailHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
-ui_check('全局追踪页含全部问题一览', str_contains($globalHtml, 'trace-overview') && str_contains($globalHtml, '全部问题一览') && str_contains($globalHtml, 'from=trace'));
+$overviewHtml = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-overview.php');
+ui_check('全部问题一览页含筛选与问题表格', str_contains($overviewHtml, 'issue-overview-filters') && str_contains($overviewHtml, 'overview-table') && str_contains($overviewHtml, 'from=overview') && str_contains($overviewHtml, 'trace_blocked'));
+ui_check('全部问题一览页含 KPI 与 Trace 进度', str_contains($overviewHtml, 'overview-kpis') && str_contains($overviewHtml, 'overview-cell-trace') && str_contains($overviewHtml, 'trace_total'));
+ui_check('追踪页移除概览表并链接概览', !str_contains($globalHtml, 'trace-overview') && str_contains($globalHtml, '/issues/overview'));
 ui_check('详情页支持返回追踪表', str_contains($detailHtml, '返回追踪表') && str_contains($detailHtml, 'traceReturnHref') && str_contains($detailHtml, "'from'"));
 ui_check('提报自动生成追踪项', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoIssueRepository.php'), 'ensureTraceSeed') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '自动加入问题追踪表'));
 ui_check('详情页展示自动生成与最近更新', str_contains($detailHtml, 'trace_seeded') && str_contains($detailHtml, '首条追踪项由问题提报自动生成') && str_contains($detailHtml, 'last_updated_at'));
@@ -82,17 +85,18 @@ $reportPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-rep
 ui_check('报告页含 Trace 指标', str_contains($reportPage, 'trace_done_rate') && str_contains($reportPage, 'Trace 执行'));
 
 $tabs = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-tabs.php');
-$posBoard = mb_strpos($tabs, '问题看板');
-$posTrace = mb_strpos($tabs, '问题追踪');
-$posReport = mb_strpos($tabs, '问题报告');
-ui_check('菜单：问题看板后新增问题追踪', $posBoard !== false && $posTrace !== false && $posReport !== false && $posBoard < $posTrace && $posTrace < $posReport);
+$posBoard = mb_strpos($tabs, "['key' => 'board'");
+$posOverview = mb_strpos($tabs, "['key' => 'overview'");
+$posTrace = mb_strpos($tabs, "['key' => 'trace'");
+$posReport = mb_strpos($tabs, "['key' => 'report'");
+ui_check('菜单：问题看板后新增全部问题一览', $posBoard !== false && $posOverview !== false && $posTrace !== false && $posReport !== false && $posBoard < $posOverview && $posOverview < $posTrace && $posTrace < $posReport);
 $sideKeys = [];
 foreach (CuiSidebar::groups('buyer') as $group) { foreach ($group['items'] as $item) { $sideKeys[$item['key']] = true; } }
-ui_check('侧栏含问题追踪入口', isset($sideKeys['issue-trace']) && str_contains((string) file_get_contents(PLATFORM_PATH . '/framework/CuiSidebar.php'), '/issues/trace'));
+ui_check('侧栏含全部问题一览入口', isset($sideKeys['issue-overview']) && str_contains((string) file_get_contents(PLATFORM_PATH . '/framework/CuiSidebar.php'), '/issues/overview'));
 $global = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace-global.php');
 ui_check('全局问题追踪页可选问题并复用表格', str_contains($global, 'trace-issue-picker') && str_contains($global, 'issue-trace-table.php') && str_contains($global, '/issues/trace'));
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
-ui_check('路由注册 /issues/trace', str_contains($router, "'/issues/trace'") && str_contains($router, 'issue-trace-global'));
+ui_check('路由注册 /issues/overview 与 /issues/trace', str_contains($router, "'/issues/overview'") && str_contains($router, 'issue-overview') && str_contains($router, "'/issues/trace'") && str_contains($router, 'issue-trace-global'));
 
 $sql = (string) file_get_contents(PLATFORM_PATH . '/database/089_issue_5w2h.sql');
 ui_check('089 仅新增表', str_contains($sql, 'CREATE TABLE IF NOT EXISTS sc_issue_5w2h') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $sql)) !== 1);

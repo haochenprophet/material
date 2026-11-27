@@ -91,6 +91,7 @@ final class CuiRouter
             '/issues' => ['view' => 'issues', 'permission' => 'issue.view', 'layout' => ['title' => '问题中心', 'active' => 'issues']],
             '/issues/new' => ['view' => 'issue-new', 'permission' => 'issue.view', 'layout' => ['title' => '提报问题', 'active' => 'issues']],
             '/issues/board' => ['view' => 'issue-board', 'permission' => 'issue.view', 'layout' => ['title' => '问题看板', 'active' => 'issues']],
+            '/issues/overview' => ['view' => 'issue-overview', 'permission' => 'issue.view', 'layout' => ['title' => '全部问题一览', 'active' => 'issues']],
             '/issues/trace' => ['view' => 'issue-trace-global', 'permission' => 'issue.view', 'layout' => ['title' => '问题追踪', 'active' => 'issues']],
             '/issues/report' => ['view' => 'issue-report', 'permission' => 'issue.view', 'layout' => ['title' => '问题报告', 'active' => 'issues']],
             '/issues/csat' => ['view' => 'issue-csat', 'layout' => ['title' => '满意度评价', 'active' => '', 'layout' => 'auth']],

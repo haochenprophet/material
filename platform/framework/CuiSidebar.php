@@ -86,6 +86,7 @@ final class CuiSidebar
         $backend[] = ['label' => '问题中心', 'href' => '/issues', 'icon' => 'list', 'key' => 'issues'];
         $backend[] = ['label' => '提报问题', 'href' => '/issues/new', 'icon' => 'upload', 'key' => 'issue-new'];
         $backend[] = ['label' => '问题看板', 'href' => '/issues/board', 'icon' => 'list', 'key' => 'issue-board'];
+        $backend[] = ['label' => '全部问题一览', 'href' => '/issues/overview', 'icon' => 'list', 'key' => 'issue-overview'];
         $backend[] = ['label' => '问题追踪', 'href' => '/issues/trace', 'icon' => 'scan', 'key' => 'issue-trace'];
         $backend[] = ['label' => '问题报告', 'href' => '/issues/report', 'icon' => 'scan', 'key' => 'issue-report'];
 

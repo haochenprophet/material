@@ -93,6 +93,7 @@ CREATE TABLE IF NOT EXISTS sc_issue_trace (
 |---|---|---|
 | 提报问题 | `/issues/new` | 基本信息 + 5W2H 七维表单；标题预填时展示相似问题，防重复；提交后自动生成首条 Trace 并跳转 `/issues/{id}/trace` |
 | 问题看板 | `/issues/board` | 状态列（含待验证）、WIP 计数、类型/角色/优先级/处理人/SLA/完整度筛选 |
+| 全部问题一览 | `/issues/overview` | 问题维度总览：KPI + 筛选/排序 + 问题清单（ISS/标题/类型角色/状态/优先级/Trace 进度/阻塞/关键/5W2H/更新时间/操作）；点 ISS 进详情、点「打开追踪」进 Trace 表 |
 | 问题追踪 | `/issues/trace` | 全局 Trace 页：下拉选择当前账号可见问题，直接编辑该问题的 15 列 Trace 表格（ISS + 14 数据列）；顶部 5 个 KPI 卡片可点击，按「全部/未完成/已完成/阻塞/关键项」独立筛选 Trace 列表，保存后保留筛选 |
 | 问题报告 | `/issues/report` | 总量/SLA/5W2H 均分/闭环质量/未填数/重开；按类型、角色、渠道、优先级、状态拆解；创建趋势 |
 | 导出问题 | `/issues/export` | CSV（UTF-8 BOM），43 列：主干 + 5W2H + 闭环四要素 + Trace 统计 |
@@ -102,14 +103,15 @@ CREATE TABLE IF NOT EXISTS sc_issue_trace (
 
 菜单：
 - 顶部主菜单（CuiHeader）：在「技术资源」之后新增「问题中心」，问题相关页面自动高亮；
-- 侧栏（后台与数据）：问题中心 / 提报问题 / 问题看板 / **问题追踪** / 问题报告；
+- 侧栏（后台与数据）：问题中心 / 提报问题 / 问题看板 / 全部问题一览 / 问题追踪 / 问题报告；
 - UI 增强：6 个问题页面共享 tabs（问题中心 / 提报 / 看板 / 报告 / 导出）、列表快捷筛选与 5W2H 进度条、详情页 5W2H 画像卡、闭环后 5W2H 只读留档。
 - 提报入口统一：问题中心页不再内嵌「提交问题」表单，仅保留「提报问题」按钮/空态入口；所有提报字段（基础信息 + 5W2H + 影响与关联）统一在 `/issues/new`，提交后自动生成首条 Trace。
 - KPI 动态筛选：问题中心 5 个 KPI 卡片（待处理/待分诊/SLA 超时/已闭环/问题总数）可点击；默认服务端链接 + JS fetch 增量替换主内容，不整页刷新；当前筛选卡片高亮（is-active / aria-current），加载中置灰，浏览器返回时刷新。
 - 工作台整合：问题详情内嵌「5W2H 画像 + 问题 Trace 摘要 + 时间线」，详情/追踪/Trace 三页共享二级导航（概览 / 5W2H 追踪 / 问题追踪 / 时间线锚点）；列表、看板、报告、导出共用同一 Trace 统计；`/issues/trace` 为全局入口，与单问题 Trace 页复用同一可编辑表格组件。
 - Trace 列表筛选：顶部 KPI 卡片（Trace 行数/未完成/已完成/阻塞/关键项）点击即筛选；当前筛选高亮 + 行数提示 + 清除筛选；保存后通过 `trace_filter` / `return` 保持筛选状态。
 - 问题追踪表：标题「问题追踪表」与「↑ 切换为正序 / ↓ 切换为倒序」「＋ 添加追踪项 / 保存追踪」同行、位于卡片右上；列表默认倒序（最新 id 在上）、NO. 也倒序编号（大号在上、小号在下）；点顺序按钮可整体切换正序（小号在上）/倒序；新增项在倒序时插入首行、正序时追加末行，NO. 自动接续；底部只保留软删除提示。
-- ISS 双向跳转：问题追踪表新增 **ISS 列**（第二列），每行显示 `ISS-xxxx ↗` 链接，带 `from=trace&return=<当前追踪 URL>` 进入问题详情；详情页顶部出现「← 返回追踪表」，返回后保留所选问题、筛选与正/倒序。全局追踪页另有「全部问题一览」表格（ISS / 标题 / 状态 / Trace 完成 / 阻塞 / 5W2H / 更新时间 / 操作），每行 ISS 与标题均可直达详情并带回跳参数。
+- ISS 双向跳转：问题追踪表新增 **ISS 列**（第二列），每行显示 `ISS-xxxx ↗` 链接，带 `from=trace&return=<当前追踪 URL>` 进入问题详情；详情页顶部出现「← 返回追踪表」，返回后保留所选问题、筛选与正/倒序。
+- 全部问题一览：独立菜单页（问题看板之后、问题追踪之前），由原追踪页概览表迁移并升级：8 个 KPI、状态/类型/角色/优先级/Trace/5W2H/排序筛选、逐行 Trace 进度条与阻塞/关键计数；详情链接带 `from=overview&return=`，详情页显示「← 返回全部问题一览」；追踪页不再重复大表，保留问题选择器与「全部问题一览」入口。
 - 提报即入追踪：`create()` 成功后自动生成首条 Trace（What=标题、Trace=ISS 号、Why=5W2H Why/描述、When Target=SLA 截止、Stage=提报、Level 按优先级 P0–P3、Key=1、Remark=由问题提报自动生成），幂等；历史问题打开全局追踪/详情/追踪页时自动补建（`ensureTraceSeeds`）。
 - Trace 反哺问题：保存 Trace 刷新 `sc_issue.updated_at`、写入 `trace_saved` 事件（新增/更新/作废计数），详情页展示 Trace 完成数/关键/阻塞/最近更新与「首条追踪项由提报自动生成」；列表/看板/报告/导出共用同一 Trace 统计。
 - 提报页 v2：三分区卡片（问题事实 / 5W2H 画像 / 影响与关联）+ 右侧实时完整度与查重提示 + 底部粘性提交栏；标题/描述字数统计、分诊必填徽标、CSP nonce 内联脚本（无内联事件）。
@@ -122,7 +124,7 @@ CREATE TABLE IF NOT EXISTS sc_issue_trace (
 - 视图：[issue-new.php](<views/pages/issue-new.php>)、[issue-board.php](<views/pages/issue-board.php>)、[issue-report.php](<views/pages/issue-report.php>)、[issue-track.php](<views/pages/issue-track.php>)、[issue-trace.php](<views/pages/issue-trace.php>)、[issue-trace-global.php](<views/pages/issue-trace-global.php>)
 - 共享组件：[issue-tabs.php](<views/components/issue-tabs.php>)、[issue-subnav.php](<views/components/issue-subnav.php>)、[issue-trace-table.php](<views/components/issue-trace-table.php>)（单问题/全局 Trace 复用）
 - 整合查询：`tracking()` 一次返回 issue/5W2H/stage/risk/notes/events/links/traces/trace_summary；`traceStatsMap()` 供列表、看板、报告、导出复用；`save5W2H()/setVerify()/saveTraces()` 统一刷新 `sc_issue.updated_at` 与事件时间线
-- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-trace.php](<tests/issue-trace.php>)：21 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：47 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 78 PASS；verify.php 1118 PASS。
+- 测试：[issue-5w2h.php](<tests/issue-5w2h.php>)：10 PASS / 0 FAIL；[issue-trace.php](<tests/issue-trace.php>)：21 PASS / 0 FAIL；[issue-center-ui.php](<tests/issue-center-ui.php>)：50 PASS / 0 FAIL；原 [issue-management.php](<tests/issue-management.php>) 18 PASS / 0 FAIL（SQLite 无 5W2H 表时自动跳过门禁，保持旧行为）；a11y 80 PASS；verify.php 1118 PASS。
 - 共享 UI：[issue-tabs.php](<views/components/issue-tabs.php>)（问题中心导航）；`public/assets/css/app-extra.css` 新增 tabs / 快捷筛选 / 进度条 / 只读态样式。
 - 线上只读冒烟：`hasW5H2=yes`、列表/看板/报告/导出/相似问题均返回正常（未写入任何问题数据）。
 
