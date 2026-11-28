@@ -55,9 +55,10 @@ final class PdoSupplierRepository
     }
 
     /** @return array<int, array<string,mixed>> */
-    public function suppliers(): array
+    public function suppliers(int $limit = 100): array
     {
-        return $this->pdo->query('SELECT * FROM sc_supplier ORDER BY id DESC')->fetchAll() ?: [];
+        $limit = max(1, min(500, $limit));
+        return $this->pdo->query('SELECT * FROM sc_supplier ORDER BY id DESC LIMIT ' . $limit)->fetchAll() ?: [];
     }
 
     /** @return array<string,mixed>|null */

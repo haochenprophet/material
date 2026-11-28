@@ -168,6 +168,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 108 | `app/Repository/MaterialDatasheetRepository.php` | 物料/listing/品牌查询异常静默返回 null/空串，规格书页面只显示空 | 保留降级，同时写 warning 日志 | material-datasheet 72 PASS |
 | 109 | `MaterialRepository::all` `PdoListingRepository` `views/pages/home.php` | 首页调用 all() 拉取全部真实 listing 并逐条渲染，商品多时响应体线性膨胀 | all(int $limit=0) 支持上限；首页只取 12 条推荐，Demo 同步切片 | listing-repo 14 / catalog-source 6 / ui-system 46 / a11y 92 PASS |
 | 110 | `app/Repository/PdoBuyerCrmRepository.php` `views/pages/customers.php` | 商机管道一次拉全表并全部渲染，商机多时页面线性膨胀 | opportunities 默认 LIMIT 200（上限500），页面标注“最近” | buyer-crm 9 / ui-system 46 PASS |
+| 111 | `app/Repository/PdoSupplierRepository.php` `views/pages/suppliers.php` | 供应商页全量拉取，且每个供应商再查资质/质量/交付/价格统计，N+1 放大 | suppliers 默认 LIMIT 100（上限500），页面标注“最近” | supplier-master 9 / supplier-qualification 32 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

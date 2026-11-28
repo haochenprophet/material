@@ -62,7 +62,7 @@ if (!Auth::check()) { echo '<p class="hint">需要登录。</p>'; } else {
 }
 echo '</section></div>';
 
-echo '<section class="service-panel"><div class="section-head"><h3>供应商档案</h3><span>' . count($supplierRows) . ' 个</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h3>供应商档案</h3><span>' . count($supplierRows) . ' 个（最近）</span></div>';
 if ($supplierRows === []) { echo '<p class="hint">暂无供应商；通过上方表单创建。</p>'; }
 else {
     $rows = [];
