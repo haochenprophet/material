@@ -475,10 +475,12 @@ final class CuiRouter
                 }
             } catch (Throwable $e) {
                 if ($wantsJson) {
-                    Cui::json(['ok' => false, 'error' => ['code' => 'cache_operation_failed', 'message' => $e->getMessage()]], 422);
+                    AppLog::warning(__FILE__, $e);
+                    Cui::json(['ok' => false, 'error' => ['code' => 'cache_operation_failed', 'message' => '缓存操作失败']], 422);
                     return;
                 }
-                Cui::flash('cache_error', '缓存操作失败：' . $e->getMessage());
+                AppLog::warning(__FILE__, $e);
+                Cui::flash('cache_error', '缓存操作失败');
             }
             header('Location: ' . Cui::url('/admin/search-cache'));
             return;
@@ -1303,7 +1305,7 @@ final class CuiRouter
                         else { $content = $parsed['text']; }
                     } catch (Throwable $e) {
                         AppLog::warning(__FILE__, $e);
-                        $blocked = '文件内容读取失败：' . $e->getMessage();
+                        $blocked = '文件内容读取失败，请下载查看。';
                     }
                 }
                 CuiPage::render('file-edit', [
