@@ -206,21 +206,22 @@ final class PdoStoreProductDirectoryRepository
     public function facets(array $filters = []): array
     {
         [$where, $args] = $this->productWhere($filters);
-        $base = 'SELECT %s AS value, COUNT(*) AS cnt FROM sc_store_product_directory WHERE ' . implode(' AND ', $where) . ' AND %s IS NOT NULL AND %s<>\'\' GROUP BY %s ORDER BY cnt DESC, value ASC LIMIT 12';
-        $query = function (string $column) use ($base, $args): array {
-            $stmt = $this->pdo->prepare(sprintf($base, $column, $column, $column, $column));
-            $stmt->execute($args);
-            $out = [];
-            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
-                $out[] = ['value' => (string) $row['value'], 'count' => (int) $row['cnt']];
-            }
-            return $out;
-        };
-        return [
-            'categories' => $query('category'),
-            'brands' => $query('brand'),
-            'stores' => $query('store_slug'),
-        ];
+        $columns = ['categories' => 'category', 'brands' => 'brand', 'stores' => 'store_slug'];
+        $branches = [];
+        $unionArgs = [];
+        foreach ($columns as $facet => $column) {
+            $branches[] = "SELECT '{$facet}' AS facet, {$column} AS value, COUNT(*) AS cnt FROM sc_store_product_directory WHERE " . implode(' AND ', $where) . " AND {$column} IS NOT NULL AND {$column}<>'' GROUP BY {$column}";
+            $unionArgs = array_merge($unionArgs, $args);
+        }
+        $stmt = $this->pdo->prepare(implode(' UNION ALL ', $branches) . ' ORDER BY facet, cnt DESC, value ASC');
+        $stmt->execute($unionArgs);
+        $out = ['categories' => [], 'brands' => [], 'stores' => []];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $facet = (string) ($row['facet'] ?? '');
+            if (!isset($out[$facet]) || count($out[$facet]) >= 12) { continue; }
+            $out[$facet][] = ['value' => (string) $row['value'], 'count' => (int) $row['cnt']];
+        }
+        return $out;
     }
 
     /** @return array{products:int,stores:int,listed:int,out_of_stock:int} */

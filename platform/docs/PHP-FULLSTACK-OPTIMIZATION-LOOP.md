@@ -92,6 +92,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 32 | `app/Repository/PdoIssueRepository.php` | sweepSla 选择后问题可能已关闭，apply 仍会落升级 | UPDATE 增加 state='open' EXISTS 条件，rowCount 后才写事件 | issue-operations 26 PASS |
 | 33 | `app/Repository/PdoStoreProductDirectoryRepository.php` | 商品 upsert/批量导入/上下架未失效搜索缓存，目录可能继续显示旧状态 | 写成功后失效 search 缓存 | batch16-store-products 73 PASS |
 | 34 | `app/Repository/PdoEnterpriseDirectoryRepository.php` | 企业分面 4 次查询（行业/地区/类型/规模） | 合并为 1 次 UNION ALL，PHP 侧每组截断 12 条 | batch16-enterprise-directory 75 PASS |
+| 35 | `app/Repository/PdoStoreProductDirectoryRepository.php` | 店铺商品分面 3 次查询（品类/品牌/店铺） | 合并为 1 次 UNION ALL，PHP 侧每组截断 12 条 | batch16-store-products 73 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
