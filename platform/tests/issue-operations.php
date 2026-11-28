@@ -55,6 +55,8 @@ $pdo->exec("UPDATE sc_issue SET state='closed' WHERE id=" . (int) $closedId);
 $pdo->exec("UPDATE sc_issue_sla SET resolution_due_at='2000-01-01 00:00:00' WHERE issue_id=" . (int) $closedId);
 $closedCandidates = $repo->sweepSla(false);
 io_check('已关闭问题不再升级', !array_filter($closedCandidates, static fn (array $r): bool => (int) $r['issue_id'] === (int) $closedId));
+$repo->sweepSla(true);
+io_check('已关闭问题不落升级', (int) ($repo->slaInfo($closedId)['escalation_level'] ?? 0) === 0);
 io_check('路由规则稳定', PdoIssueRepository::routeQueue('dispute', 'seller', 'normal', 'S3') === 'risk_control');
 $vid = $repo->saveView(7, '我的高优', ['status' => 'open', 'priority' => 'high']);
 io_check('保存视图', $vid > 0 && count($repo->savedViews(7)) === 1);

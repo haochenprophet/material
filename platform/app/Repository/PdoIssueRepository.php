@@ -191,8 +191,12 @@ final class PdoIssueRepository
             if ($level <= (int) ($row['escalation_level'] ?? 0)) { continue; }
             $out[] = ['issue_id' => (int) $row['issue_id'], 'issue_no' => (string) ($row['issue_no'] ?? ''), 'level' => $level];
             if ($apply) {
-                $this->pdo->prepare('UPDATE sc_issue_sla SET escalation_level=?, last_escalated_at=CURRENT_TIMESTAMP WHERE issue_id=?')->execute([$level, (int) $row['issue_id']]);
-                $this->event((int) $row['issue_id'], null, 'sla_escalated', ['level' => (int) $row['escalation_level']], ['level' => $level], 'SLA 升级到 L' . $level);
+                // 选择与落库之间问题可能已关闭：更新条件再次校验 state，避免给已关闭问题记升级。
+                $upd = $this->pdo->prepare("UPDATE sc_issue_sla SET escalation_level=?, last_escalated_at=CURRENT_TIMESTAMP WHERE issue_id=? AND escalation_level<? AND EXISTS (SELECT 1 FROM sc_issue WHERE id=? AND state='open')");
+                $upd->execute([$level, (int) $row['issue_id'], $level, (int) $row['issue_id']]);
+                if ($upd->rowCount() > 0) {
+                    $this->event((int) $row['issue_id'], null, 'sla_escalated', ['level' => (int) $row['escalation_level']], ['level' => $level], 'SLA 升级到 L' . $level);
+                }
             }
         }
         return $out;
