@@ -24,7 +24,8 @@ final class MaterialDatasheetRepository
             $stmt = $this->pdo->prepare('SELECT * FROM material WHERE id=? LIMIT 1');
             $stmt->execute([$materialId]);
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
             return null;
         }
         if (!is_array($row) || trim((string) ($row['deleted_at'] ?? '')) !== '') {
@@ -46,7 +47,8 @@ final class MaterialDatasheetRepository
             $stmt = $this->pdo->prepare('SELECT * FROM listing WHERE id=? LIMIT 1');
             $stmt->execute([$listingId]);
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
             return null;
         }
         if (!is_array($row) || trim((string) ($row['deleted_at'] ?? '')) !== '') {
@@ -105,7 +107,8 @@ final class MaterialDatasheetRepository
             $stmt->execute([$brandId]);
             $name = $stmt->fetchColumn();
             return is_string($name) ? trim($name) : '';
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
             return '';
         }
     }

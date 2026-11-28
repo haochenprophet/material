@@ -165,6 +165,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 105 | `app/Repository/SagaCoordinator.php` | saga 失败异常拼接步骤异常原文，可能泄露 SQL；仅落库未留日志 | 对外统一“saga 失败并已补偿”，原始异常写 warning 日志并保留在 saga_step.error | saga 9 PASS |
 | 106 | `app/Router.php` | 在线编辑读取失败、搜索缓存操作失败把异常原文直接回显 | 统一为业务提示，原始异常写 warning 日志 | file-management-e2e 125 PASS |
 | 107 | `app/Infra/UserError.php` `app/Router.php` | 大量路由 catch 直接回显 `$e->getMessage()`，PDO 异常会泄露 SQL/路径 | 新增 UserError：PDO 异常生产环境回退业务提示并记日志，业务异常原样保留；Router 75 处接入 | file-management-e2e 125 / issue-center-ui 53 / material-datasheet 72 PASS |
+| 108 | `app/Repository/MaterialDatasheetRepository.php` | 物料/listing/品牌查询异常静默返回 null/空串，规格书页面只显示空 | 保留降级，同时写 warning 日志 | material-datasheet 72 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
