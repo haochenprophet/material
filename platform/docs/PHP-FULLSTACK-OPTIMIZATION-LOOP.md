@@ -155,6 +155,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 95 | `app/Repository/PdoBuyerCrmRepository.php` | saveCustomer 先查后插，并发首次创建撞唯一键直接抛 PDOException | 唯一键冲突回读并更新，保持保存语义幂等 | buyer-crm 8 PASS |
 | 96 | `app/Repository/PdoSupplierRepository.php` | saveSupplier 同样先查后插，并发首次创建撞唯一键冒泡；supplier-master 测试表缺 org_id/store_id | 唯一键冲突回读并更新；测试表补列，恢复 supplier-master | supplier-master 8 / qualification 32 PASS |
 | 97 | `bin/release-check.php` | 离线测试继承 DB_USER/DB_PASS 等 live 环境，SQLite 测试误切 MySQL，17 个测试显示 Internal Server Error | 离线检查前清除 DB_* 环境，live 检查后再恢复；拆分 offline/live 两段执行 | verify 1142；原 500 测试恢复：batch17 95/108/60、batch45 115/121、batch18 125/134 等 |
+| 98 | `tests/listing-repo.php` `tests/throttle.php` `bin/release-check.php` | listing-repo 测试表缺 store 及 listing 新列；throttle 测试仍调用旧 LoginThrottle API；db-optimization 为 live 测试却放在离线段 | 补表结构、按当前 API 重写 throttle 7 条、db-optimization 移入 liveChecks | release 全量无 Internal Server Error：listing 14、throttle 7、db_optimization 24 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
