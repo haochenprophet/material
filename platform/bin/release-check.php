@@ -221,6 +221,7 @@ $checks = [
     'rfq_order' => PLATFORM_PATH . '/tests/rfq-order.php',
     'invoice_issue' => PLATFORM_PATH . '/tests/invoice-issue.php',
     'invoice_action' => PLATFORM_PATH . '/tests/invoice-action.php',
+    'service_charge' => PLATFORM_PATH . '/tests/service-charge.php',
     'task_management' => PLATFORM_PATH . '/tests/task-management.php',
     'seo' => PLATFORM_PATH . '/tests/seo.php',
     'rollback_plan' => PLATFORM_PATH . '/tests/rollback-plan.php',

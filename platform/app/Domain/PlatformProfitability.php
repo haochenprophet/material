@@ -101,6 +101,12 @@ final class PlatformProfitability
             $out['invoiced'] = round((float) ($r['amount'] ?? 0), 2);
         } catch (Throwable) { }
         $out['actual_take_rate'] = $out['gmv'] > 0 ? round($out['actual_commission'] / $out['gmv'], 4) : 0.0;
+        try {
+            $r = $pdo->query("SELECT COUNT(*) AS c, COALESCE(SUM(amount),0) AS amount, COALESCE(SUM(cost),0) AS cost FROM sc_service_charge WHERE status='billed'")->fetch(PDO::FETCH_ASSOC) ?: [];
+            $out['service_charge_count'] = (int) ($r['c'] ?? 0);
+            $out['service_charge_revenue'] = round((float) ($r['amount'] ?? 0), 2);
+            $out['service_charge_margin'] = round((float) ($r['amount'] ?? 0) - (float) ($r['cost'] ?? 0), 2);
+        } catch (Throwable) { $out['service_charge_count'] = 0; $out['service_charge_revenue'] = 0.0; $out['service_charge_margin'] = 0.0; }
         $out['source'] = $out['orders'] > 0 ? 'orders' : 'baseline';
         $out['notice'] = $out['orders'] > 0
             ? '按当前 sales_order 汇总；服务收入需接入质检/履约/订阅账单后补全。'

@@ -58,6 +58,7 @@ final class CuiRouter
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
             '/admin/profitability' => ['view' => 'admin-profitability', 'permission' => 'admin.view', 'layout' => ['title' => '盈利驾驶舱', 'active' => 'admin', 'variant' => 'admin']],
+            '/admin/service-charges' => ['view' => 'admin-service-charges', 'permission' => 'admin.view', 'layout' => ['title' => '服务收入', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
             '/admin/categories' => ['view' => 'admin-categories', 'permission' => 'admin.view', 'layout' => ['title' => '品类管理', 'active' => 'admin-categories', 'variant' => 'admin']],
             '/admin/api-tokens' => ['view' => 'admin-api-tokens', 'permission' => 'admin.view', 'layout' => ['title' => 'API Token', 'active' => 'admin-api-tokens', 'variant' => 'admin']],
@@ -2249,6 +2250,22 @@ final class CuiRouter
                 }
             } catch (Throwable $e) { Cui::flash('order_error', $om[2] === 'pay' ? '支付失败：' . $e->getMessage() : ($om[2] === 'cancel' ? '取消失败：' . $e->getMessage() : '结算失败：' . $e->getMessage())); }
             header('Location: ' . Cui::url('/orders/' . rawurlencode($om[1])));
+            return;
+        }
+
+        if ($path === '/admin/service-charges/create' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) { http_response_code(403); return; }
+            try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $id = (new ServiceChargeService(new PdoServiceChargeRepository(Database::pdo())))->create(
+                    (string) ($_POST['order_no'] ?? ''), (string) ($_POST['charge_type'] ?? 'quality'),
+                    (float) ($_POST['amount'] ?? 0), (float) ($_POST['cost'] ?? 0), (string) ($_POST['note'] ?? ''), (int) (Auth::id() ?? 0)
+                );
+                AppLog::info('service_charge.create', ['user_id' => Auth::id(), 'id' => $id]);
+                Cui::flash('service_charge_notice', '服务单已创建');
+            } catch (Throwable $e) { Cui::flash('service_charge_error', '服务单创建失败：' . $e->getMessage()); }
+            header('Location: ' . Cui::url('/admin/service-charges'));
             return;
         }
 
