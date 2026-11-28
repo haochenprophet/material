@@ -55,9 +55,11 @@ final class PdoCanonicalMaterialRepository
     {
         $limit = max(1, min(200, $limit));
         $sql = 'SELECT m.id,m.part_number,m.name,m.lifecycle_status,m.datasheet_status,m.category_key,
-                       (SELECT l.id FROM listing l WHERE l.material_id=m.id AND l.deleted_at IS NULL ORDER BY l.id DESC LIMIT 1) AS listing_id,
-                       (SELECT l.price FROM listing l WHERE l.material_id=m.id AND l.deleted_at IS NULL ORDER BY l.id DESC LIMIT 1) AS price
-                FROM material m WHERE m.deleted_at IS NULL';
+                       l.id AS listing_id, l.price AS price
+                FROM material m
+                LEFT JOIN listing l ON l.material_id=m.id AND l.deleted_at IS NULL
+                    AND NOT EXISTS (SELECT 1 FROM listing l2 WHERE l2.material_id=m.id AND l2.deleted_at IS NULL AND l2.id>l.id)
+                WHERE m.deleted_at IS NULL';
         $args = [];
         if ($q !== '') { $sql .= ' AND (m.part_number LIKE ? OR m.name LIKE ?)'; $like = '%' . $q . '%'; $args = [$like, $like]; }
         $sql .= ' ORDER BY m.id DESC LIMIT ' . $limit;
