@@ -671,6 +671,8 @@ final class PdoIssueRepository
     {
         $days = max(1, min(365, $days));
         $since = date('Y-m-d 00:00:00', time() - ($days - 1) * 86400);
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         try {
             $issues = $this->pdo->prepare('SELECT * FROM sc_issue WHERE created_at>=? OR closed_at>=? ORDER BY id LIMIT 20000');
             $issues->execute([$since, $since]);
@@ -728,8 +730,12 @@ final class PdoIssueRepository
                 }
                 $count++;
             }
+            if ($own) { $this->pdo->commit(); }
             return $count;
-        } catch (Throwable) { return 0; }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            return 0;
+        }
     }
 
     /** @return array<int,array<string,mixed>> */
