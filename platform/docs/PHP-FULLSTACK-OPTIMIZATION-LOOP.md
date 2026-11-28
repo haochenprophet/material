@@ -133,6 +133,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 73 | 采购要求/发布流水线/风控事件仓储 | 最后 3 处关键词 LIKE 仍未转义 | 统一 `ESCAPE '!'` 转义 | 采购 125 / 发布 115 / 风控 113 PASS |
 | 74 | `app/Repository/PdoIssueRepository.php` | `watch`/`todo` 吞掉所有异常，非唯一键故障被静默忽略 | 仅忽略重复键，其它异常写 warning 日志 | issue-operations 30 PASS |
 | 75 | `app/Repository/PdoCanonicalMaterialRepository.php` | draft listing 先插入，审核队列失败被忽略，商品 pending 但不进审核 | listing + listing_review 同事务；审计失败仅记 warning | canonical-materials 8 PASS |
+| 76 | `app/Repository/PdoSalesOrderRepository.php` | 下单预留写入 stock_balance 失败被吞，订单成功但库存预留不一致 | 表存在时失败即回滚订单；表缺失才跳过 | sales-order-persistence 13 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

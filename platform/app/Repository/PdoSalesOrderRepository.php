@@ -4,8 +4,23 @@ declare(strict_types=1);
 /** Transactional sales order persistence on MySQL sales_order/sales_order_line. */
 final class PdoSalesOrderRepository
 {
+    private ?bool $stockBalanceAvailable = null;
+
     public function __construct(private readonly PDO $pdo)
     {
+    }
+
+    private function hasStockBalance(): bool
+    {
+        if ($this->stockBalanceAvailable !== null) {
+            return $this->stockBalanceAvailable;
+        }
+        try {
+            $this->pdo->query('SELECT 1 FROM stock_balance LIMIT 1');
+            return $this->stockBalanceAvailable = true;
+        } catch (Throwable) {
+            return $this->stockBalanceAvailable = false;
+        }
     }
 
     /**
@@ -51,19 +66,20 @@ final class PdoSalesOrderRepository
                     if ($upd->rowCount() !== 1) { throw new RuntimeException('库存不足，无法预占 listing #' . $listingId); }
                     $this->pdo->prepare("INSERT INTO stock_reservation (material_id,warehouse_id,lot_id,qty,ref_type,ref_id,line_no,status,expires_at) VALUES (?,?,0,?,'order',?,?,'active',?)")
                         ->execute([(int) $it['material_id'], $warehouseId, $qty, $orderNo, $i + 1, date('Y-m-d H:i:s', time() + 86400)]);
-                    try {
+                    if ($this->hasStockBalance()) {
                         $bal = $this->pdo->prepare('UPDATE stock_balance SET reserved=reserved+? WHERE material_id=? AND warehouse_id=? AND lot_id=0');
                         $bal->execute([$qty, (int) $it['material_id'], $warehouseId]);
                         if ($bal->rowCount() === 0) {
                             try {
                                 $this->pdo->prepare('INSERT INTO stock_balance (material_id,warehouse_id,lot_id,on_hand,reserved) VALUES (?,?,0,?,?)')
                                     ->execute([(int) $it['material_id'], $warehouseId, $listingQty, $qty]);
-                            } catch (Throwable) {
+                            } catch (Throwable $e) {
+                                // 并发首次插入冲突：改为累加，失败则回滚订单。
                                 $this->pdo->prepare('UPDATE stock_balance SET reserved=reserved+? WHERE material_id=? AND warehouse_id=? AND lot_id=0')
                                     ->execute([$qty, (int) $it['material_id'], $warehouseId]);
                             }
                         }
-                    } catch (Throwable) { }
+                    }
                 }
             }
             $this->pdo->commit();
