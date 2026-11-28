@@ -44,6 +44,7 @@ final class CuiSidebar
                 ['label' => '盈利驾驶舱', 'href' => '/admin/profitability', 'icon' => 'card', 'key' => 'admin-profitability'],
                 ['label' => '服务收入', 'href' => '/admin/service-charges', 'icon' => 'card', 'key' => 'admin-service-charges'],
                 ['label' => '通知队列', 'href' => '/admin/notifications', 'icon' => 'chat', 'key' => 'admin-notifications'],
+                ['label' => '库存账本', 'href' => '/ops/stock', 'icon' => 'box', 'key' => 'ops-stock'],
                 ['label' => 'API Token', 'href' => '/admin/api-tokens', 'icon' => 'scan', 'key' => 'admin-api-tokens'],
                 ['label' => '品类管理', 'href' => '/admin/categories', 'icon' => 'settings', 'key' => 'admin-categories'],
                 ['label' => '品类数据质量', 'href' => '/admin/category-quality', 'icon' => 'check', 'key' => 'admin-quality'],

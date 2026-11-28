@@ -44,6 +44,7 @@ final class CuiRouter
             '/admin/kyc-review' => ['view' => 'admin-kyc-review', 'permission' => 'admin.view', 'layout' => ['title' => '企业实名审核', 'active' => 'admin-kyc', 'variant' => 'admin']],
             '/admin/dedup' => ['view' => 'admin-dedup', 'permission' => 'admin.view', 'layout' => ['title' => '物料去重复核', 'active' => 'admin-review', 'variant' => 'admin']],
             '/ops/capacity' => ['view' => 'ops-capacity', 'permission' => 'admin.view', 'layout' => ['title' => '容量水位', 'active' => 'admin', 'variant' => 'admin']],
+            '/ops/stock' => ['view' => 'ops-stock', 'permission' => 'admin.view', 'layout' => ['title' => '库存账本', 'active' => 'admin', 'variant' => 'admin']],
             '/quotes/compare' => ['view' => 'quote-compare', 'layout' => ['title' => '询价比价', 'active' => 'buyer']],
             '/buyer/requirements' => ['view' => 'buyer-purchase-requirements', 'permission' => 'quote.create', 'layout' => ['title' => '采购需求', 'active' => 'buyer']],
             '/buyer/rfqs' => ['view' => 'buyer-rfq-quotes', 'permission' => 'quote.create', 'layout' => ['title' => 'RFQ 与报价', 'active' => 'buyer']],
