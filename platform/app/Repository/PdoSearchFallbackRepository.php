@@ -283,15 +283,34 @@ final class PdoSearchFallbackRepository
     public function summary(): array
     {
         $now = date('Y-m-d H:i:s');
-        $stmt = $this->pdo->prepare('SELECT COUNT(*) AS total,
-            COALESCE(SUM(CASE WHEN expires_at>? THEN 1 ELSE 0 END),0) AS active,
-            (SELECT COUNT(*) FROM ' . self::HEALTH_TABLE . ') AS health
-            FROM ' . self::SNAPSHOT_TABLE);
-        $stmt->execute([$now]);
-        $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
-        $total = (int) ($row['total'] ?? 0);
-        $active = (int) ($row['active'] ?? 0);
-        $health = (int) ($row['health'] ?? 0);
+        $total = 0;
+        $active = 0;
+        $health = 0;
+        try {
+            $stmt = $this->pdo->prepare('SELECT COUNT(*) AS total,
+                COALESCE(SUM(CASE WHEN expires_at>? THEN 1 ELSE 0 END),0) AS active,
+                (SELECT COUNT(*) FROM ' . self::HEALTH_TABLE . ') AS health
+                FROM ' . self::SNAPSHOT_TABLE);
+            $stmt->execute([$now]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+            $total = (int) ($row['total'] ?? 0);
+            $active = (int) ($row['active'] ?? 0);
+            $health = (int) ($row['health'] ?? 0);
+        } catch (Throwable) {
+            // health 表尚未迁移时，快照统计仍应可用。
+            try {
+                $stmt = $this->pdo->prepare('SELECT COUNT(*) AS total,
+                    COALESCE(SUM(CASE WHEN expires_at>? THEN 1 ELSE 0 END),0) AS active
+                    FROM ' . self::SNAPSHOT_TABLE);
+                $stmt->execute([$now]);
+                $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+                $total = (int) ($row['total'] ?? 0);
+                $active = (int) ($row['active'] ?? 0);
+            } catch (Throwable) {
+                $total = 0;
+                $active = 0;
+            }
+        }
         return [
             'snapshots_total' => $total,
             'snapshots_active' => $active,
