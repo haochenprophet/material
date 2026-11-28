@@ -367,22 +367,22 @@ final class PdoRollbackDrillRepository
     public function summary(): array
     {
         $byStatus = array_fill_keys(RollbackDrillService::STATUSES, 0);
-        $stmt = $this->pdo->query('SELECT status,COUNT(*) AS c FROM ' . self::DRILL_TABLE . ' GROUP BY status');
+        $checksPassed = 0;
+        $checksFailed = 0;
+        $sql = 'SELECT status,COUNT(*) AS c,NULL AS passed,NULL AS failed FROM ' . self::DRILL_TABLE . ' GROUP BY status'
+            . ' UNION ALL '
+            . 'SELECT NULL AS status,0 AS c,COALESCE(SUM(CASE WHEN ok=1 THEN 1 ELSE 0 END),0) AS passed,COALESCE(SUM(CASE WHEN ok<>1 THEN 1 ELSE 0 END),0) AS failed FROM ' . self::CHECKPOINT_TABLE;
+        $stmt = $this->pdo->query($sql);
         foreach (($stmt !== false ? $stmt->fetchAll(PDO::FETCH_ASSOC) : []) ?: [] as $row) {
+            if ($row['status'] === null) {
+                $checksPassed = (int) $row['passed'];
+                $checksFailed = (int) $row['failed'];
+                continue;
+            }
             $byStatus[(string) $row['status']] = (int) $row['c'];
         }
         $total = array_sum($byStatus);
         $latest = $this->listDrills([], null, 1)['items'][0] ?? null;
-        $checksPassed = 0;
-        $checksFailed = 0;
-        $stmt = $this->pdo->query('SELECT ok,COUNT(*) AS c FROM ' . self::CHECKPOINT_TABLE . ' GROUP BY ok');
-        foreach (($stmt !== false ? $stmt->fetchAll(PDO::FETCH_ASSOC) : []) ?: [] as $row) {
-            if ((int) $row['ok'] === 1) {
-                $checksPassed += (int) $row['c'];
-            } else {
-                $checksFailed += (int) $row['c'];
-            }
-        }
         return [
             'drills_total' => $total,
             'by_status' => $byStatus,

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T03:20:41+08:00",
+    "generated_at": "2026-11-29T03:23:51+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1882,9 +1882,9 @@
             "mtime": "2026-11-29T02:01:39+08:00"
         },
         "app/Repository/PdoRollbackDrillRepository.php": {
-            "size": 23919,
-            "sha256": "6965c3d26a99a51c71ee328b89db2578d416c6d3946ddb3eac1ac6e0e1afad89",
-            "mtime": "2026-11-26T18:30:15+08:00"
+            "size": 23996,
+            "sha256": "3bc45ca5a4f287a7b3150504f68f312f0d0c45d2ae375052068ca9319632ccce",
+            "mtime": "2026-11-29T03:23:41+08:00"
         },
         "app/Repository/PdoSalesOrderRepository.php": {
             "size": 10029,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 22163,
-            "sha256": "dae5614086a6fc8baa01ea4042fa3312d2442777ab0242debb617a73babce767",
-            "mtime": "2026-11-29T03:20:39+08:00"
+            "size": 22381,
+            "sha256": "36ea7b25a24115f0d0299cdf3627001cddb866ce4694272fc6c33e9168d99014",
+            "mtime": "2026-11-29T03:23:49+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T03:18:05+08:00"
+            "mtime": "2026-11-29T03:21:15+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
