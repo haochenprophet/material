@@ -215,6 +215,7 @@ $checks = [
     'aql_sampling' => PLATFORM_PATH . '/tests/aql-sampling.php',
     'quality_inspection_persist' => PLATFORM_PATH . '/tests/quality-inspection-persist.php',
     'file_link_access' => PLATFORM_PATH . '/tests/file-link-access.php',
+    'spec_verification' => PLATFORM_PATH . '/tests/spec-verification.php',
     'task_management' => PLATFORM_PATH . '/tests/task-management.php',
     'seo' => PLATFORM_PATH . '/tests/seo.php',
     'rollback_plan' => PLATFORM_PATH . '/tests/rollback-plan.php',

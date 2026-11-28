@@ -25,6 +25,26 @@ if ($record === null) {
 $result = strtolower((string) ($record['result'] ?? ''));
 $resultLabel = in_array($result, ['pass', 'passed', 'ok', 'qualified'], true) ? '合格' : (in_array($result, ['concession', 'conditional'], true) ? '让步接收' : (in_array($result, ['fail', 'failed', 'reject', 'rejected'], true) ? '不合格' : '待判定'));
 $kind = in_array($result, ['pass', 'passed', 'ok', 'qualified'], true) ? 'ok' : (in_array($result, ['fail', 'failed', 'reject', 'rejected'], true) ? 'danger' : 'warn');
+$specVerification = null;
+$specFileKey = '';
+try {
+    $pdo = Database::pdo();
+    $stmt = $pdo->prepare('SELECT id FROM material WHERE part_number=? AND deleted_at IS NULL LIMIT 1');
+    $stmt->execute([(string) ($record['material_part'] ?? '')]);
+    $materialId = (int) $stmt->fetchColumn();
+    if ($materialId > 0) {
+        $uid = (int) (Auth::id() ?? 0);
+        $fileRepo = new PdoFileRepository($pdo);
+        $files = $fileRepo->filesForObject('material', (string) $materialId, $uid > 0 ? $uid : null, $uid > 0 ? $fileRepo->enterpriseIdForUser($uid) : null, 20, Auth::role() === 'admin');
+        $specFile = null;
+        foreach ($files as $f) {
+            if ((string) ($f['link_role'] ?? '') === 'datasheet') { $specFile = $f; break; }
+        }
+        $specVerification = (new SpecVerificationService())->verify($specFile);
+        $specFileKey = (string) ($specFile['file_key'] ?? '');
+    }
+} catch (Throwable) { $specVerification = (new SpecVerificationService())->verify(null); }
+if ($specVerification === null) { $specVerification = (new SpecVerificationService())->verify(null); }
 echo CuiBreadcrumb::render([['label' => '质检任务', 'href' => '/quality/analytics'], ['label' => '检验 #' . (int) $record['id']]]);
 echo CuiPageHeader::render([
     'title' => '检验 #' . (int) $record['id'],
@@ -41,9 +61,14 @@ echo '<div class="kpi"><b>' . ($record['defect_qty'] !== null ? (int) $record['d
 echo '<div class="kpi"><b>' . CuiHtml::e((string) ($record['inspector'] ?? '未指定')) . '</b><span>检验人</span></div>';
 echo '<div class="kpi"><b>' . CuiHtml::e((string) ($record['defect_code'] ?? '无')) . '</b><span>缺陷码</span></div>';
 echo '</div>';
+$specKind = $specVerification['ok'] ? 'ok' : ($specVerification['status'] === 'missing' ? 'warn' : 'danger');
+echo '<section class="service-panel"><div class="section-head"><h2>规格书验真</h2><span>' . CuiBadge::render((string) $specVerification['label'], $specKind) . '</span></div>';
+echo '<div class="kv"><b>状态</b><span>' . CuiHtml::e((string) $specVerification['status']) . '</span><b>SHA-256</b><span><code>' . CuiHtml::e($specVerification['sha256'] !== '' ? substr($specVerification['sha256'], 0, 16) . '…' : '—') . '</code></span><b>版本</b><span>' . (int) $specVerification['version'] . '</span><b>说明</b><span>' . CuiHtml::e((string) $specVerification['reason']) . '</span></div>';
+if ($specFileKey !== '') { echo '<p><a class="btn btn-sm" href="' . Cui::url('/files/view?key=' . rawurlencode($specFileKey)) . '">查看规格书文件 →</a></p>'; }
+echo '<p class="hint">仅对比文件中心 datasheet 的 SHA-256 与版本；不读取外部证书、不做 OCR/签章验证。</p></section>';
 echo '<div class="dev-columns"><section class="service-panel"><div class="section-head"><h2>批次信息</h2><span>只读</span></div><div class="kv">';
 foreach (['物料' => (string) ($record['material_name'] ?? $record['material_part'] ?? '未提供'), '批次号' => (string) ($record['lot_no'] ?? '未关联'), '项目' => (string) ($record['project_name'] ?? '未关联'), '批次状态' => (string) ($record['lot_status'] ?? '未知'), '检验时间' => (string) ($record['created_at'] ?? '')] as $k => $v) {
     echo '<b>' . CuiHtml::e($k) . '</b><span>' . CuiHtml::e($v !== '' ? $v : '未提供') . '</span>';
 }
-echo '</div><p class="hint">检测项、照片、抽样方案（AQL）和规格书验真尚未接入；本页不生成演示结论。</p></section>';
+echo '</div><p class="hint">检测项、照片和抽样方案（AQL）仍待接入；规格书验真只校验文件 SHA/版本，不生成演示结论。</p></section>';
 echo '<section class="service-panel"><div class="section-head"><h2>备注</h2><span>检验记录</span></div><p>' . CuiHtml::e((string) ($record['notes'] ?? '无备注')) . '</p></section></div>';
