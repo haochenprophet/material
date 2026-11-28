@@ -44,7 +44,8 @@ final class SagaCoordinator
                 $stmt = $this->pdo->prepare("UPDATE saga_step SET status='failed', error=?, executed_at=CURRENT_TIMESTAMP WHERE saga_id=? AND step_no=?");
                 $stmt->execute([mb_substr($e->getMessage(), 0, 500), $sagaId, $stepNo]);
                 $this->compensate($sagaId, $steps, $completed);
-                throw new RuntimeException('saga 失败并已补偿: ' . $e->getMessage(), 0, $e);
+                AppLog::warning(__FILE__, $e);
+                throw new RuntimeException('saga 失败并已补偿', 0, $e);
             }
         }
         $stmt = $this->pdo->prepare("UPDATE saga_instance SET status='completed' WHERE id=?");

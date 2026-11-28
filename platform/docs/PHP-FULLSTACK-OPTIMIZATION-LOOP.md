@@ -162,6 +162,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 102 | `app/Repository/PdoTaskRepository.php` | update 在 MySQL 同秒同值更新 rowCount=0 时误报“任务不存在” | rowCount=0 时回查任务，存在即视为无变化 | project-task-board 51 / task-management 13 PASS |
 | 103 | `app/Repository/PdoTaskRepository.php` | addDependency 把任意 Throwable 都映射成“依赖已存在”，掩盖连接/表结构错误 | 仅 SQLSTATE 23000 映射；其他异常继续上抛；新增重复依赖回归 | task-management 14 PASS |
 | 104 | `app/Repository/PdoIssueRepository.php` | saveView 异常消息拼接底层 SQL 原文返回给调用方，泄露数据库细节 | 统一抛“保存视图失败”，原始异常写 warning 日志 | issue-operations 30 PASS |
+| 105 | `app/Repository/SagaCoordinator.php` | saga 失败异常拼接步骤异常原文，可能泄露 SQL；仅落库未留日志 | 对外统一“saga 失败并已补偿”，原始异常写 warning 日志并保留在 saga_step.error | saga 9 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
