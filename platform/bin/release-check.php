@@ -224,6 +224,7 @@ $checks = [
     'service_charge' => PLATFORM_PATH . '/tests/service-charge.php',
     'canonical_materials' => PLATFORM_PATH . '/tests/canonical-materials.php',
     'order_fulfillment' => PLATFORM_PATH . '/tests/order-fulfillment.php',
+    'shipment_tracking' => PLATFORM_PATH . '/tests/shipment-tracking.php',
     'task_management' => PLATFORM_PATH . '/tests/task-management.php',
     'seo' => PLATFORM_PATH . '/tests/seo.php',
     'rollback_plan' => PLATFORM_PATH . '/tests/rollback-plan.php',

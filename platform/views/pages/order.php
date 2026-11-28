@@ -31,6 +31,10 @@ if ($o === null) {
     echo CuiEmpty::render('订单不存在', '请从订单列表进入。', CuiButton::render(['label' => '返回订单', 'href' => '/admin/orders']));
     return;
 }
+$shipmentEvents = [];
+if (Database::configured() && ($id ?? '') !== '') {
+    try { $shipmentEvents = (new ShipmentTrackingService(Database::pdo()))->events((string) ($o['no'] ?? $id)); } catch (Throwable) { $shipmentEvents = []; }
+}
 
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '订单', 'href' => '/orders/SO-20261124-0081'], ['label' => $o['no']]]);
 echo CuiPageHeader::render([
@@ -82,12 +86,21 @@ if ($trace !== null) {
     }
     if ($orderStatus === 'shipped') {
         $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/receive') . '" style="display:inline">' . Cui::csrfField() . '<button class="btn btn-primary" type="submit">确认收货</button></form>';
+        $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/track') . '" class="cat-filter" style="display:inline-flex;gap:4px">' . Cui::csrfField() . '<input class="input" name="note" placeholder="轨迹备注" style="width:110px"><select class="input" name="status"><option value="in_transit">运输中</option><option value="out_for_delivery">派送中</option><option value="delivered">已签收</option><option value="exception">异常</option></select><button class="btn btn-sm" type="submit">追加轨迹</button></form>';
     }
     if ($orderStatus === 'pending_payment') {
         $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/cancel') . '" style="display:inline" onsubmit="return confirm(\'确认取消该订单？\')">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit">取消订单</button></form>';
     }
 }
-echo CuiCard::render('<div class="pay-summary"><div class="total"><span>应付</span><b>' . CuiHtml::e($o['amount']) . '</b></div><div class="actions">' . $orderActions . CuiButton::render(['label' => '确认收货', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：确认收货']]) . '</div></div>');
+echo CuiCard::render('<div class="pay-summary"><div class="total"><span>应付</span><b>' . CuiHtml::e($o['amount']) . '</b></div><div class="actions">' . $orderActions . ($trace === null ? CuiButton::render(['label' => '确认收货', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：确认收货']]) : '') . '</div></div>');
+
+if ($shipmentEvents !== []) {
+    $eventRows = [];
+    foreach ($shipmentEvents as $ev) {
+        $eventRows[] = [CuiHtml::e((string) ($ev['occurred_at'] ?? '')), CuiBadge::render((string) ($ev['status'] ?? ''), (string) ($ev['status'] ?? '') === 'delivered' ? 'ok' : 'warn'), CuiHtml::e((string) ($ev['source'] ?? '')), CuiHtml::e((string) ($ev['note'] ?? ''))];
+    }
+    echo '<section class="service-panel"><div class="section-head"><h3>物流轨迹</h3><span>append-only shipment_event</span></div>' . CuiTable::render(['时间', '状态', '来源', '备注'], $eventRows) . '</section>';
+}
 
 if ($trace !== null) {
     $orderRow = (array) $trace['order'];

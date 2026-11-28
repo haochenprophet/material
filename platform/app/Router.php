@@ -2260,11 +2260,11 @@ final class CuiRouter
             return;
         }
 
-        if (preg_match('#^/orders/([A-Za-z0-9-]{4,40})/(pay|settle|cancel|ship|receive)$#', $path, $om) === 1 && $method === 'POST') {
+        if (preg_match('#^/orders/([A-Za-z0-9-]{4,40})/(pay|settle|cancel|ship|receive|track)$#', $path, $om) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
             if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/orders/' . rawurlencode($om[1]))); return; }
-            $need = $om[2] === 'settle' ? 'settlement.approve' : ($om[2] === 'ship' ? 'listing.create' : 'quote.create');
+            $need = $om[2] === 'settle' ? 'settlement.approve' : (in_array($om[2], ['ship', 'track'], true) ? 'listing.create' : 'quote.create');
             if (!Auth::can($need)) { http_response_code(403); return; }
             try {
                 if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
@@ -2272,6 +2272,10 @@ final class CuiRouter
                     $r = (new OrderFulfillmentService(Database::pdo()))->ship($om[1], trim((string) ($_POST['carrier'] ?? '')), trim((string) ($_POST['tracking_no'] ?? '')));
                     AppLog::info('order.ship', ['user_id' => Auth::id(), 'order_no' => $om[1], 'shipment_no' => $r['shipment_no'] ?? '']);
                     Cui::flash('order_notice', '已发货：' . (string) ($r['shipment_no'] ?? ''));
+                } elseif ($om[2] === 'track') {
+                    $r = (new ShipmentTrackingService(Database::pdo()))->append($om[1], (string) ($_POST['status'] ?? ''), (string) ($_POST['note'] ?? ''));
+                    AppLog::info('order.track', ['user_id' => Auth::id(), 'order_no' => $om[1], 'event_id' => $r['event_id'] ?? 0, 'status' => $r['status'] ?? '']);
+                    Cui::flash('order_notice', '轨迹已追加：' . (string) ($r['status'] ?? ''));
                 } elseif ($om[2] === 'receive') {
                     (new OrderFulfillmentService(Database::pdo()))->receive($om[1]);
                     AppLog::info('order.receive', ['user_id' => Auth::id(), 'order_no' => $om[1]]);
