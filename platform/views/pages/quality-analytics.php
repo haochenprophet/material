@@ -13,6 +13,10 @@ if (Database::configured()) {
 }
 $qualityOk = Cui::flash('quality_result');
 $qualityErr = Cui::flash('quality_error');
+$aqlLot = max(1, (int) ($_GET['aql_lot'] ?? 100));
+$aqlValue = (float) ($_GET['aql'] ?? 1.0);
+if ($aqlValue <= 0 || $aqlValue > 10) { $aqlValue = 1.0; }
+$aqlPlan = (new AqlSamplingService())->plan($aqlLot, $aqlValue);
 echo CuiBreadcrumb::render([['label' => '质检', 'href' => '/quality/analytics'], ['label' => '质量分析']]);
 echo CuiPageHeader::render([
     'title' => '质量分析',
@@ -66,3 +70,14 @@ if ($lots === []) {
     echo '<p class="hint">结论 fail 会将批次置为 blocked；concession 置为 quarantine；pass 置为 available。</p>';
 }
 echo '</div>';
+
+echo '<div class="service-panel"><div class="section-head"><h2>AQL 抽样建议</h2><span>内控参考，不是认证结论</span></div>';
+echo '<form method="get" action="' . Cui::url('/quality/analytics') . '" class="cat-filter">';
+echo '<div class="filter-group"><label for="aql-lot">批量</label><input class="input" id="aql-lot" type="number" min="1" name="aql_lot" value="' . (int) $aqlLot . '"></div>';
+echo '<div class="filter-group"><label for="aql-value">AQL（%）</label><input class="input" id="aql-value" type="number" min="0.01" max="10" step="0.01" name="aql" value="' . CuiHtml::e((string) $aqlValue) . '"></div>';
+echo '<div class="filter-actions">' . CuiButton::render(['label' => '计算', 'type' => 'submit']) . '</div></form>';
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $aqlPlan['sample_size'] . '</b><span>建议样本量</span><em>批量 ' . (int) $aqlPlan['lot_size'] . '</em></div>'
+    . '<div class="kpi"><b>' . (int) $aqlPlan['accept'] . '</b><span>接收数 Ac</span></div>'
+    . '<div class="kpi"><b>' . (int) $aqlPlan['reject'] . '</b><span>拒收数 Re</span></div>'
+    . '<div class="kpi"><b>' . CuiHtml::e((string) $aqlPlan['level']) . '</b><span>检验水平</span><em>AQL ' . CuiHtml::e((string) $aqlPlan['aql']) . '</em></div></div>';
+echo '<p class="hint">' . CuiHtml::e((string) $aqlPlan['note']) . '</p></div>';
