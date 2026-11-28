@@ -12,6 +12,19 @@ $layout = $model['layout'];
 $detail = $model['detail'];
 $notice = Cui::flash('order_notice');
 $errorFlash = Cui::flash('order_error');
+$platformOrders = [];
+if (Database::configured()) {
+    try {
+        $pdo = Database::pdo();
+        $uid = (int) (Auth::id() ?? 0);
+        $buyerOrg = null;
+        $stmt = $pdo->prepare("SELECT org_id FROM org_member WHERE user_id=? AND status='active' LIMIT 1");
+        $stmt->execute([$uid]);
+        $org = $stmt->fetchColumn();
+        if ($org !== false) { $buyerOrg = (int) $org; }
+        $platformOrders = (new PdoSalesOrderRepository($pdo))->listForBuyer($uid, $buyerOrg, 20);
+    } catch (Throwable) { $platformOrders = []; }
+}
 
 echo CuiBreadcrumb::render([
     ['label' => '首页', 'href' => '/'],
@@ -33,6 +46,19 @@ if ($notice !== null && $notice !== '') {
 }
 if ($errorFlash !== null && $errorFlash !== '') {
     echo '<div class="alert alert-warn" data-order-form-error role="alert">' . CuiHtml::e($errorFlash) . '</div>';
+}
+if ($platformOrders !== []) {
+    $platformRows = [];
+    foreach ($platformOrders as $po) {
+        $platformRows[] = [
+            '<a href="' . Cui::url('/orders/' . rawurlencode((string) $po['order_no'])) . '"><code>' . CuiHtml::e((string) $po['order_no']) . '</code></a>',
+            CuiHtml::e((string) ($po['status'] ?? '')),
+            '¥' . number_format((float) ($po['total'] ?? 0), 2),
+            '¥' . number_format((float) ($po['paid_amount'] ?? 0), 2),
+            CuiHtml::e((string) ($po['created_at'] ?? '')),
+        ];
+    }
+    echo '<section class="service-panel"><div class="section-head"><h2>平台订单</h2><span>sales_order 真实数据</span></div>' . CuiTable::render(['订单号', '状态', '订单额', '已付', '创建时间'], $platformRows) . '</section>';
 }
 
 echo '<div class="kpis" data-order-kpis>';

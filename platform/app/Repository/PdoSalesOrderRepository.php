@@ -63,4 +63,21 @@ final class PdoSalesOrderRepository
         $stmt->execute([$status, $orderNo]);
         if ($stmt->rowCount() === 0) { throw new RuntimeException('订单不存在'); }
     }
+
+    /** @return array<int,array<string,mixed>> */
+    public function listForBuyer(int $userId, ?int $buyerOrgId = null, int $limit = 20): array
+    {
+        $limit = max(1, min(100, $limit));
+        if ($userId < 1 && ($buyerOrgId === null || $buyerOrgId < 1)) { return []; }
+        $sql = 'SELECT id,order_no,status,currency,total,paid_amount,created_at FROM sales_order WHERE buyer_user_id=?';
+        $args = [$userId];
+        if ($buyerOrgId !== null && $buyerOrgId > 0) {
+            $sql = 'SELECT id,order_no,status,currency,total,paid_amount,created_at FROM sales_order WHERE (buyer_user_id=? OR buyer_org_id=?)';
+            $args[] = $buyerOrgId;
+        }
+        $sql .= ' ORDER BY id DESC LIMIT ' . $limit;
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($args);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
 }

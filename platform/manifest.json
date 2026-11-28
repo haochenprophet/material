@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T18:09:07+08:00",
+    "generated_at": "2026-11-28T18:13:00+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1802,9 +1802,9 @@
             "mtime": "2026-11-26T18:30:15+08:00"
         },
         "app/Repository/PdoSalesOrderRepository.php": {
-            "size": 4214,
-            "sha256": "98aa0365bce7d5a34d086e59c38dace9963cc0c2bdd5b57a7e09a300ccfb19cd",
-            "mtime": "2026-11-25T23:08:03+08:00"
+            "size": 5076,
+            "sha256": "f818a83a13c5268e917313d1150da9dbaa0a68a7a58ea31f8889d840594eca2e",
+            "mtime": "2026-11-28T18:12:41+08:00"
         },
         "app/Repository/PdoSandboxPaymentRepository.php": {
             "size": 6842,
@@ -4526,6 +4526,11 @@
             "sha256": "762367f092ff87eea4c2e72de81d45327e69af7fb63a477c7272d3bd3d5fadf3",
             "mtime": "2026-11-28T18:09:06+08:00"
         },
+        "docs/EXECUTION-BATCH-22.md": {
+            "size": 882,
+            "sha256": "aed1c51de4e3e6d698a8ac9e7614a357b9c983b1f50c75ff503222997cf14c87",
+            "mtime": "2026-11-28T18:12:58+08:00"
+        },
         "docs/EXECUTION-BATCH-3.md": {
             "size": 1178,
             "sha256": "98e97a033daa02f88226be7fccc02069ca1f76ac9c41db359890b0240ed0c89c",
@@ -5164,7 +5169,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T18:05:55+08:00"
+            "mtime": "2026-11-28T18:09:37+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7317,9 +7322,9 @@
             "mtime": "2026-11-27T10:09:29+08:00"
         },
         "tests/commercial-order.php": {
-            "size": 5669,
-            "sha256": "5d85a6a36ee69ef510e51598c249b114d881e1f3a6ee0a09577ce2752788e40a",
-            "mtime": "2026-11-28T18:09:01+08:00"
+            "size": 5835,
+            "sha256": "211363f6310204a9a83dc3539efbb8c6b6a5dc06a62fc46c30cd752a959c6eca",
+            "mtime": "2026-11-28T18:12:52+08:00"
         },
         "tests/commission.php": {
             "size": 2895,
@@ -8972,9 +8977,9 @@
             "mtime": "2026-11-26T19:07:41+08:00"
         },
         "views/pages/buyer-orders.php": {
-            "size": 12501,
-            "sha256": "fa0f56bb01200115394c20782ec76d009ab9afd8ec7b1377324c51bee3dd42dd",
-            "mtime": "2026-11-26T19:17:58+08:00"
+            "size": 13842,
+            "sha256": "5dcdd8b9f2ce8c02d8063a73382357403ad7917e523f9fb3c3fc96fefaa98521",
+            "mtime": "2026-11-28T18:12:42+08:00"
         },
         "views/pages/buyer-payments.php": {
             "size": 13251,

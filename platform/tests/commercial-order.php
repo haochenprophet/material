@@ -47,5 +47,7 @@ $cancelOut = $svc->placeFromListing(1, 2, 2, 'sandbox', 'test:order:cancel');
 $paySvc->cancelOrder($cancelOut['order_no']);
 co_check('订单可取消', (string) $pdo->query('SELECT status FROM sales_order WHERE id=' . (int) $cancelOut['order_id'])->fetchColumn() === 'cancelled');
 co_check('取消后支付失败', (string) $pdo->query("SELECT status FROM payment WHERE order_id=" . (int) $cancelOut['order_id'])->fetchColumn() === 'failed');
+$buyerList = (new PdoSalesOrderRepository($pdo))->listForBuyer(2, 4, 20);
+co_check('买家订单列表', count($buyerList) >= 2 && $buyerList[0]['order_no'] !== '');
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
