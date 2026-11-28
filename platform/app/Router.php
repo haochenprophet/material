@@ -153,6 +153,24 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/webhooks/logistics' && $method === 'POST') {
+            $secret = trim((string) (getenv('LOGISTICS_WEBHOOK_SECRET') ?: ''));
+            if ($secret === '') { Cui::json(['ok' => false, 'error' => 'webhook_not_configured'], 503); return; }
+            $raw = (string) file_get_contents('php://input');
+            $sig = (string) ($_SERVER['HTTP_X_LOGISTICS_SIGNATURE'] ?? '');
+            if (!LogisticsWebhookVerifier::verify($raw, $sig, $secret)) { Cui::json(['ok' => false, 'error' => 'invalid_signature'], 401); return; }
+            $data = json_decode($raw, true);
+            if (!is_array($data)) { Cui::json(['ok' => false, 'error' => 'invalid_json'], 422); return; }
+            try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $r = (new ShipmentTrackingService(Database::pdo()))->append((string) ($data['order_no'] ?? ''), (string) ($data['status'] ?? ''), (string) ($data['note'] ?? ''), 'carrier');
+                AppLog::info('logistics.webhook', ['order_no' => (string) ($data['order_no'] ?? ''), 'status' => $r['status'] ?? '', 'event_id' => $r['event_id'] ?? 0]);
+                Cui::json(['ok' => true] + $r);
+            } catch (InvalidArgumentException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 422); }
+            catch (RuntimeException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 404); }
+            return;
+        }
+
         if ($path === '/interactions/state' && $method === 'GET') {
             if (!Database::configured()) { Cui::json(['ok' => false, 'error' => '数据库未配置'], 503); return; }
             try {

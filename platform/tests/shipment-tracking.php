@@ -19,5 +19,9 @@ $svc->append('SO-1', 'delivered', '已签收');
 st_check('签收推进订单', (string) $pdo->query('SELECT status FROM sales_order WHERE id=1')->fetchColumn() === 'received' && (string) $pdo->query('SELECT status FROM shipment WHERE id=1')->fetchColumn() === 'delivered');
 $bad = false; try { $svc->append('SO-1', 'delivered'); } catch (Throwable) { $bad = true; }
 st_check('终态后拒绝追加', $bad);
+$payload = '{"order_no":"SO-1","status":"in_transit"}';
+$sig = LogisticsWebhookVerifier::sign($payload, 'secret');
+st_check('webhook 签名通过', LogisticsWebhookVerifier::verify($payload, $sig, 'secret'));
+st_check('webhook 篡改拒绝', !LogisticsWebhookVerifier::verify($payload . 'x', $sig, 'secret') && !LogisticsWebhookVerifier::verify($payload, $sig, ''));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
