@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T22:36:21+08:00",
+    "generated_at": "2026-11-28T22:36:35+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -7620,6 +7620,11 @@
             "size": 4994,
             "sha256": "6e55e23a0bb2d9abca6e392c2f8c66d35c4509ffafee645dbea375de4921f643",
             "mtime": "2026-11-26T23:30:40+08:00"
+        },
+        "tests/category-visuals.php": {
+            "size": 3527,
+            "sha256": "f7287e16fdaacc7b21240fb4533b5c1668bfbfa99ba8e9ac76f76405a5d22904",
+            "mtime": "2026-11-28T22:36:28+08:00"
         },
         "tests/channel-revenue.php": {
             "size": 1665,

@@ -149,7 +149,8 @@ $jsonLd = json_encode([
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 echo '<script type="application/ld+json" nonce="' . CuiHtml::e(Cui::cspNonce()) . '">' . $jsonLd . '</script>';
 
-echo '<section class="cat-hero" style="--cat:' . CuiHtml::e($meta['color']) . ';--cat-soft:' . CuiHtml::e($meta['soft']) . '">';
+$visual = MaterialCategory::visual($slug);
+echo '<section class="cat-hero" style="--cat:' . CuiHtml::e($visual['color']) . ';--cat-soft:' . CuiHtml::e($visual['soft']) . '">';
 echo '<div class="cat-hero-main">';
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '品类寻料', 'href' => '/#categories'], ['label' => $meta['name']]]);
 echo '<div class="cat-kicker">' . CuiHtml::e($meta['en']) . ' · LCSC 类目：' . CuiHtml::e($meta['lcsc']) . '</div>';
@@ -163,7 +164,7 @@ $minPriceHtml = $stats['min_price'] !== null ? $price($stats['min_price']) : '�
 echo '<div><b>' . $minPriceHtml . '</b><span>起价</span></div>';
 echo '<div><b>' . ($stats['avg_lead'] > 0 ? $stats['avg_lead'] . ' 天' : '—') . '</b><span>平均交期</span></div>';
 echo '</div></div>';
-echo '<div class="cat-hero-side"><span class="cat-watermark">' . Cui::icon((string) $meta['icon'], 'cat-icon-lg') . '</span>';
+echo '<div class="cat-hero-side"><span class="cat-watermark">' . Cui::icon($visual['icon'], 'cat-icon-lg') . '</span>';
 echo '<div class="cat-guide"><b>选型提示</b><ul>';
 foreach ($meta['guide'] as $g) {
     echo '<li>' . CuiHtml::e($g) . '</li>';
