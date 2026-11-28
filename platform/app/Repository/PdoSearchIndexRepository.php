@@ -48,9 +48,24 @@ final class PdoSearchIndexRepository
             $up->execute([$title, $body, $tags, (int) $id]);
             return (int) $id;
         }
-        $ins = $this->pdo->prepare("INSERT INTO sc_search_index (entity_type,entity_id,title,body,tags,status,updated_at) VALUES (?,?,?,?,?,'active',CURRENT_TIMESTAMP)");
-        $ins->execute([$entityType, $entityId, $title, $body, $tags]);
-        return (int) $this->pdo->lastInsertId();
+        try {
+            $ins = $this->pdo->prepare("INSERT INTO sc_search_index (entity_type,entity_id,title,body,tags,status,updated_at) VALUES (?,?,?,?,?,'active',CURRENT_TIMESTAMP)");
+            $ins->execute([$entityType, $entityId, $title, $body, $tags]);
+            return (int) $this->pdo->lastInsertId();
+        } catch (PDOException $e) {
+            // 并发 upsert：唯一键冲突后回读并更新，保持幂等。
+            if ((string) $e->getCode() === '23000') {
+                $stmt = $this->pdo->prepare('SELECT id FROM sc_search_index WHERE entity_type=? AND entity_id=?');
+                $stmt->execute([$entityType, $entityId]);
+                $id = $stmt->fetchColumn();
+                if ($id !== false) {
+                    $this->pdo->prepare("UPDATE sc_search_index SET title=?,body=?,tags=?,status='active',updated_at=CURRENT_TIMESTAMP WHERE id=?")
+                        ->execute([$title, $body, $tags, (int) $id]);
+                    return (int) $id;
+                }
+            }
+            throw $e;
+        }
     }
 
     /** @return array<int,array<string,mixed>> */
@@ -70,8 +85,8 @@ final class PdoSearchIndexRepository
             $where[] = 'MATCH(title,body,tags) AGAINST (? IN BOOLEAN MODE)';
             $args[] = $boolean;
         } elseif ($q !== '') {
-            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
-            $where[] = '(title LIKE ? OR body LIKE ? OR tags LIKE ?)';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $where[] = "(title LIKE ? ESCAPE '!' OR body LIKE ? ESCAPE '!' OR tags LIKE ? ESCAPE '!')";
             array_push($args, $like, $like, $like);
         }
         $sql = 'SELECT * FROM sc_search_index WHERE ' . implode(' AND ', $where) . " ORDER BY updated_at DESC, id DESC LIMIT {$limit}";

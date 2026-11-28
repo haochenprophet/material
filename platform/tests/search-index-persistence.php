@@ -25,4 +25,8 @@ $r->upsert('enterprise','9','企业A','制造','供应商');
 si_check('实体过滤',count($r->search('','enterprise'))===1);
 si_check('总数',$r->count()===1);
 si_check('限制条数',count($r->search('', '', 1))===1);
+$r->upsert('material','3','100% 纯度','A_B 规格','');
+si_check('百分号按字面搜索',count($r->search('100%'))===1);
+si_check('下划线按字面搜索',count($r->search('A_B'))===1);
+si_check('通配符不放大结果',count($r->search('%'))===1);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

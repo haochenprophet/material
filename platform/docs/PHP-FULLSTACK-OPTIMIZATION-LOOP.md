@@ -120,6 +120,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 60 | `app/Repository/PdoIssueRepository.php` | SLA 扫描逐条升级/事件无整体事务，中途失败部分升级；返回值含未落库候选 | apply 模式整体事务化，仅成功升级项进入返回列表 | issue 29/11 PASS |
 | 61 | `app/Data/EnterpriseSearchIndexer.php` | `normalizeTimestamp` 接受 tomorrow/now 等相对时间，重复导出时间戳漂移 | 索引时间必须含绝对日期，相对表达式拒绝 | enterprise-search-indexer 48 PASS |
 | 62 | `app/Repository/PdoFileRepository.php` | material/listing 关联 ID 可为 `123abc`，MySQL 与数字主键比较时可能隐式截断 | 关联 material/listing 时要求 object_id 为纯数字 | file-management 86 PASS |
+| 63 | `app/Repository/PdoSearchIndexRepository.php` | SQLite 下 LIKE 通配符未跨驱动转义；并发 upsert 唯一键冲突直接抛错 | 统一 `ESCAPE '!'`；唯一键冲突回读更新保持幂等 | search-index-persistence 16 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
