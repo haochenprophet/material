@@ -37,6 +37,8 @@ final class CuiSidebar
                 ['label' => '信用 / 商家', 'href' => '/admin/credits', 'icon' => 'card', 'key' => 'admin-credits'],
                 ['label' => '商家认证', 'href' => '/admin/kyc', 'icon' => 'user', 'key' => 'admin-kyc'],
                 ['label' => '沙箱支付', 'href' => '/admin/payments', 'icon' => 'card', 'key' => 'admin-payments'],
+                ['label' => '对账中心', 'href' => '/finance/reconciliation', 'icon' => 'check', 'key' => 'admin-reconciliation'],
+                ['label' => '发票税务', 'href' => '/finance/invoices', 'icon' => 'file', 'key' => 'admin-invoices'],
                 ['label' => '佣金规则', 'href' => '/admin/commission', 'icon' => 'settings', 'key' => 'admin-commission'],
                 ['label' => '盈利驾驶舱', 'href' => '/admin/profitability', 'icon' => 'card', 'key' => 'admin-profitability'],
                 ['label' => 'API Token', 'href' => '/admin/api-tokens', 'icon' => 'scan', 'key' => 'admin-api-tokens'],

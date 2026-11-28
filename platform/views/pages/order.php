@@ -2,7 +2,31 @@
 declare(strict_types=1);
 /** @var string $id */
 $live = (new OrderStore())->get((string) ($id ?? ''));
-$o = $live !== null ? (new OrderPresenter())->present($live) : DemoData::order((string) ($id ?? ''));
+$trace = null;
+if (Database::configured() && ($id ?? '') !== '') {
+    try { $trace = (new FinanceTracePageData(Database::pdo()))->orderTrace((string) $id); } catch (Throwable) { $trace = null; }
+}
+$o = null;
+if ($trace !== null) {
+    $row = (array) $trace['order'];
+    $presentLines = [];
+    foreach ((array) $trace['lines'] as $line) {
+        $presentLines[] = [
+            'mpn' => (string) ($line['part_number'] ?? $line['material_name'] ?? '物料'),
+            'qty' => (float) ($line['qty'] ?? 0),
+            'unit' => (float) ($line['unit_price'] ?? 0),
+        ];
+    }
+    $o = (new OrderPresenter())->present([
+        'id' => (string) ($trace['order_no'] ?? $id),
+        'status' => (string) ($row['status'] ?? 'pending_payment'),
+        'created_at' => (string) ($row['created_at'] ?? 'now'),
+        'pricing' => ['total' => (float) ($row['total'] ?? 0)],
+        'lines' => $presentLines,
+    ]);
+    $o['no'] = (string) $trace['order_no'];
+}
+$o = $o ?? ($live !== null ? (new OrderPresenter())->present($live) : DemoData::order((string) ($id ?? '')));
 if ($o === null) {
     echo CuiEmpty::render('订单不存在', '请从订单列表进入。', CuiButton::render(['label' => '返回订单', 'href' => '/admin/orders']));
     return;
@@ -13,8 +37,11 @@ echo CuiPageHeader::render([
     'title' => '订单 ' . $o['no'],
     'subtitle' => $o['buyer'] . ' · ' . $o['seller'] . ' · ' . $o['time'],
     'meta' => CuiBadge::render($o['status'], $o['kind']),
-    'actions' => [CuiButton::render(['label' => '问题反馈', 'icon' => 'alert', 'href' => '/issues?source_channel=order&source_ref_type=order&source_ref_id=' . rawurlencode((string) $o['no']) . '&title=' . rawurlencode('订单 ' . $o['no'] . ' 问题')]), CuiButton::render(['label' => '申请售后', 'variant' => 'ghost'])],
+    'actions' => [CuiButton::render(['label' => '问题反馈', 'icon' => 'alert', 'href' => '/issues?source_channel=order&source_ref_type=order&source_ref_id=' . rawurlencode((string) $o['no']) . '&title=' . rawurlencode('订单 ' . $o['no'] . ' 问题')]), CuiButton::render(['label' => '申请售后', 'href' => '/buyer/after-sales?order_no=' . rawurlencode((string) $o['no'])])],
 ]);
+if ($trace === null && Database::configured()) {
+    echo '<div class="alert alert-warn" role="status">未找到真实订单 ' . CuiHtml::e((string) ($id ?? '')) . '；以下为演示订单，不代表真实交易。</div>';
+}
 
 $steps = ['已下单', '已支付', '已发货', '已收货'];
 $statusText = (string) $o['status'];
@@ -33,4 +60,19 @@ echo CuiCard::render(CuiCard::header('履约时间线', '') . '<ol class="timeli
 }, $o['timeline'])) . '</ol>');
 echo '</div>';
 
-echo CuiCard::render('<div class="pay-summary"><div class="total"><span>应付</span><b>' . CuiHtml::e($o['amount']) . '</b></div><div class="actions">' . CuiButton::render(['label' => '查看发票', 'icon' => 'file']) . CuiButton::render(['label' => '确认收货', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：确认收货']]) . '</div></div>');
+echo CuiCard::render('<div class="pay-summary"><div class="total"><span>应付</span><b>' . CuiHtml::e($o['amount']) . '</b></div><div class="actions">' . CuiButton::render(['label' => '查看发票', 'icon' => 'file', 'href' => '/finance/invoices?order_no=' . rawurlencode((string) $o['no'])]) . CuiButton::render(['label' => '确认收货', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：确认收货']]) . '</div></div>');
+
+if ($trace !== null) {
+    $orderRow = (array) $trace['order'];
+    echo '<section class="service-panel"><div class="section-head"><h2>资金与业务链路</h2><span>真实订单 · ' . CuiHtml::e((string) $trace['order_no']) . '</span></div>';
+    echo '<div class="kpis">'
+        . '<div class="kpi"><b>¥' . number_format((float) $trace['totals']['paid'], 2) . '</b><span>成功支付</span><em>' . count((array) $trace['payments']) . ' 笔</em></div>'
+        . '<div class="kpi"><b>¥' . number_format((float) $trace['totals']['refunded'], 2) . '</b><span>成功退款</span><em>' . count((array) $trace['refunds']) . ' 笔</em></div>'
+        . '<div class="kpi"><b>¥' . number_format((float) $trace['totals']['settled'], 2) . '</b><span>结算净额</span><em>' . count((array) $trace['settlements']) . ' 行</em></div>'
+        . '</div>';
+    echo '<div class="dev-notes"><div><b>支付</b><p><a href="' . CuiHtml::e(Cui::url((string) $trace['links']['payment'])) . '">查看支付记录 →</a></p></div>'
+        . '<div><b>结算</b><p><a href="' . CuiHtml::e(Cui::url((string) $trace['links']['settlement'])) . '">查看结算计划 →</a></p></div>'
+        . '<div><b>合同</b><p><a href="' . CuiHtml::e(Cui::url((string) $trace['links']['contract'])) . '">查看合同 →</a></p></div>'
+        . '<div><b>问题</b><p><a href="' . CuiHtml::e(Cui::url((string) $trace['links']['issue'])) . '">提交问题 →</a></p></div></div>';
+    echo '</section>';
+}

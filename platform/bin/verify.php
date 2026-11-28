@@ -986,6 +986,8 @@ $routes = [
     '/buyer/payments',
     '/buyer/after-sales',
     '/finance/settlements',
+    '/finance/reconciliation',
+    '/finance/invoices',
     '/finance/credit',
     '/admin/risk-control',
 ];

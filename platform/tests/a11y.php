@@ -97,6 +97,13 @@ check('企业名录搜索/空态', str_contains($enterprises, '搜索与筛选')
 $finance = render('/finance?as=buyer');
 check('财务总览单一 h1', substr_count($finance, '<h1') === 1);
 check('财务总览付出/收获', str_contains($finance, '运营财务总览') && str_contains($finance, '付出/收获'));
+$reconciliation = render('/finance/reconciliation', true);
+check('对账中心单一 h1', substr_count($reconciliation, '<h1') === 1);
+check('对账中心无正 tabindex', preg_match('/tabindex="[1-9]/', $reconciliation) === 0);
+$invoices = render('/finance/invoices', true);
+check('发票总览单一 h1', substr_count($invoices, '<h1') === 1);
+$sellerWorkbench = render('/seller', true);
+check('卖家工作台单一 h1', substr_count($sellerWorkbench, '<h1') === 1);
 $leads = render('/leads', true);
 check('线索页单一 h1', substr_count($leads, '<h1') === 1);
 check('线索表单/线索池', str_contains($leads, '新建线索') && str_contains($leads, '线索池'));

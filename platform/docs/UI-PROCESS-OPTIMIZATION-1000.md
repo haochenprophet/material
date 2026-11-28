@@ -106,7 +106,7 @@
 | UI-0098 | buyer | 售后 RMA | `/buyer/after-sales` | 状态机 / 审计 / 回滚 | 退货、换货、责任与退款 | 状态流转可解释、可追溯、可恢复 | P1 | market-research | PLANNED |
 | UI-0099 | buyer | 售后 RMA | `/buyer/after-sales` | 埋点 / 漏斗 / 指标 | 退货、换货、责任与退款 | 每个关键动作可计量，支持盈利分析 | P2 | market-research | PLANNED |
 | UI-0100 | buyer | 售后 RMA | `/buyer/after-sales` | API / 文件 / 通知闭环 | 退货、换货、责任与退款 | 跨端、跨角色、跨系统的数据一致交付 | P2 | market-research | PLANNED |
-| UI-0101 | seller | 卖家工作台 | `/seller` | 首屏价值主张与主 CTA | 待办、商机、库存与收益 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | merchant-enterprise-research | PLANNED |
+| UI-0101 | seller | 卖家工作台 | `/seller` | 首屏价值主张与主 CTA | 待办、商机、库存与收益 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | merchant-enterprise-research | DONE |
 | UI-0102 | seller | 卖家工作台 | `/seller` | 空态 / 错误态 / 加载态 | 待办、商机、库存与收益 | 异常可恢复，避免白屏与重复提交 | P1 | merchant-enterprise-research | PLANNED |
 | UI-0103 | seller | 卖家工作台 | `/seller` | 角色可见性与越权拒绝 | 待办、商机、库存与收益 | 每个角色只看到可执行动作，服务端二次校验 | P1 | merchant-enterprise-research | PLANNED |
 | UI-0104 | seller | 卖家工作台 | `/seller` | 表单校验 / 幂等 / 草稿 | 待办、商机、库存与收益 | 减少流失与重复数据，提交可重试 | P1 | merchant-enterprise-research | PLANNED |
@@ -442,7 +442,7 @@
 | UI-0434 | transaction | 订单 | `/orders/{id}` | 表单校验 / 幂等 / 草稿 | 订单、状态、金额与履约 | 减少流失与重复数据，提交可重试 | P1 | payment-dev | PLANNED |
 | UI-0435 | transaction | 订单 | `/orders/{id}` | 移动端 / 键盘 / aria | 订单、状态、金额与履约 | 390px 可用，键盘可达，读屏可理解 | P1 | payment-dev | PLANNED |
 | UI-0436 | transaction | 订单 | `/orders/{id}` | 列表筛选 / 排序 / 分页 | 订单、状态、金额与履约 | 从海量供给中快速定位，保留筛选状态 | P1 | payment-dev | PLANNED |
-| UI-0437 | transaction | 订单 | `/orders/{id}` | 详情与业务上下文串联 | 订单、状态、金额与履约 | 从详情直达报价/下单/文件/问题/售后 | P0 | payment-dev | PLANNED |
+| UI-0437 | transaction | 订单 | `/orders/{id}` | 详情与业务上下文串联 | 订单、状态、金额与履约 | 从详情直达报价/下单/文件/问题/售后 | P0 | payment-dev | DONE |
 | UI-0438 | transaction | 订单 | `/orders/{id}` | 状态机 / 审计 / 回滚 | 订单、状态、金额与履约 | 状态流转可解释、可追溯、可恢复 | P1 | payment-dev | PLANNED |
 | UI-0439 | transaction | 订单 | `/orders/{id}` | 埋点 / 漏斗 / 指标 | 订单、状态、金额与履约 | 每个关键动作可计量，支持盈利分析 | P2 | payment-dev | PLANNED |
 | UI-0440 | transaction | 订单 | `/orders/{id}` | API / 文件 / 通知闭环 | 订单、状态、金额与履约 | 跨端、跨角色、跨系统的数据一致交付 | P2 | payment-dev | PLANNED |
@@ -536,7 +536,7 @@
 | UI-0528 | finance | 总账 | `/finance?as=admin` | 状态机 / 审计 / 回滚 | 凭证、科目、试算与关账 | 状态流转可解释、可追溯、可恢复 | P1 | compliance-research | PLANNED |
 | UI-0529 | finance | 总账 | `/finance?as=admin` | 埋点 / 漏斗 / 指标 | 凭证、科目、试算与关账 | 每个关键动作可计量，支持盈利分析 | P2 | compliance-research | PLANNED |
 | UI-0530 | finance | 总账 | `/finance?as=admin` | API / 文件 / 通知闭环 | 凭证、科目、试算与关账 | 跨端、跨角色、跨系统的数据一致交付 | P2 | compliance-research | PLANNED |
-| UI-0531 | finance | 对账中心 | `/finance` | 首屏价值主张与主 CTA | 支付/结算/发票对账 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | finance-dev | PLANNED |
+| UI-0531 | finance | 对账中心 | `/finance` | 首屏价值主张与主 CTA | 支付/结算/发票对账 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | finance-dev | DONE |
 | UI-0532 | finance | 对账中心 | `/finance` | 空态 / 错误态 / 加载态 | 支付/结算/发票对账 | 异常可恢复，避免白屏与重复提交 | P1 | finance-dev | PLANNED |
 | UI-0533 | finance | 对账中心 | `/finance` | 角色可见性与越权拒绝 | 支付/结算/发票对账 | 每个角色只看到可执行动作，服务端二次校验 | P1 | finance-dev | PLANNED |
 | UI-0534 | finance | 对账中心 | `/finance` | 表单校验 / 幂等 / 草稿 | 支付/结算/发票对账 | 减少流失与重复数据，提交可重试 | P1 | finance-dev | PLANNED |
@@ -566,7 +566,7 @@
 | UI-0558 | finance | 信用账期 | `/finance/credit` | 状态机 / 审计 / 回滚 | 额度、账期、逾期与冻结 | 状态流转可解释、可追溯、可恢复 | P1 | compliance-research | PLANNED |
 | UI-0559 | finance | 信用账期 | `/finance/credit` | 埋点 / 漏斗 / 指标 | 额度、账期、逾期与冻结 | 每个关键动作可计量，支持盈利分析 | P2 | compliance-research | PLANNED |
 | UI-0560 | finance | 信用账期 | `/finance/credit` | API / 文件 / 通知闭环 | 额度、账期、逾期与冻结 | 跨端、跨角色、跨系统的数据一致交付 | P2 | compliance-research | PLANNED |
-| UI-0561 | finance | 发票税务 | `/finance/statements` | 首屏价值主张与主 CTA | 税率、发票、红冲与合规 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | finance-dev | PLANNED |
+| UI-0561 | finance | 发票税务 | `/finance/statements` | 首屏价值主张与主 CTA | 税率、发票、红冲与合规 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | finance-dev | DONE |
 | UI-0562 | finance | 发票税务 | `/finance/statements` | 空态 / 错误态 / 加载态 | 税率、发票、红冲与合规 | 异常可恢复，避免白屏与重复提交 | P1 | finance-dev | PLANNED |
 | UI-0563 | finance | 发票税务 | `/finance/statements` | 角色可见性与越权拒绝 | 税率、发票、红冲与合规 | 每个角色只看到可执行动作，服务端二次校验 | P1 | finance-dev | PLANNED |
 | UI-0564 | finance | 发票税务 | `/finance/statements` | 表单校验 / 幂等 / 草稿 | 税率、发票、红冲与合规 | 减少流失与重复数据，提交可重试 | P1 | finance-dev | PLANNED |
