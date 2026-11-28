@@ -21,6 +21,7 @@ $pdo->exec('CREATE TABLE settlement_line (id INTEGER PRIMARY KEY AUTOINCREMENT, 
 $pdo->exec('CREATE TABLE commission_rule (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_key TEXT, version INTEGER, category_id INTEGER, seller_type TEXT, rate REAL, min_fee REAL, max_fee REAL, effective_from TEXT, effective_to TEXT, status TEXT)');
 $pdo->exec('CREATE TABLE stock_reservation (id INTEGER PRIMARY KEY AUTOINCREMENT, material_id INTEGER, warehouse_id INTEGER, lot_id INTEGER, qty REAL, ref_type TEXT, ref_id TEXT, line_no INTEGER, status TEXT, expires_at TEXT)');
 $pdo->exec('CREATE TABLE stock_balance (id INTEGER PRIMARY KEY AUTOINCREMENT, material_id INTEGER, warehouse_id INTEGER, lot_id INTEGER, on_hand REAL, reserved REAL)');
+$pdo->exec('CREATE TABLE sc_service_charge (id INTEGER PRIMARY KEY AUTOINCREMENT, charge_no TEXT, order_no TEXT, charge_type TEXT, amount REAL, cost REAL, status TEXT, source_ref TEXT, note TEXT, created_by INTEGER, created_at TEXT)');
 $pdo->exec("INSERT INTO commission_rule (rule_key,version,category_id,seller_type,rate,min_fee,max_fee,effective_from,effective_to,status) VALUES ('default',1,NULL,'any',0.02,1,2000,'2026-01-01',NULL,'active')");
 $pdo->exec("INSERT INTO org_member (org_id,user_id,status) VALUES (4,2,'active')");
 $pdo->exec("INSERT INTO store (id,org_id) VALUES (6,9)");
@@ -41,6 +42,7 @@ co_check('库存不足拒绝', $bad);
 $paySvc = new OrderSettlementActionService($pdo);
 $paid = $paySvc->payOrder($out['order_no']);
 co_check('沙箱支付成功', ($paid['status'] ?? '') === 'succeeded');
+co_check('履约服务自动记账', (int) $pdo->query("SELECT COUNT(*) FROM sc_service_charge WHERE charge_type='fulfillment' AND order_no='" . $out['order_no'] . "'")->fetchColumn() === 1);
 co_check('支付消耗库存', (float) $pdo->query('SELECT on_hand FROM stock_balance WHERE material_id=1 AND warehouse_id=1')->fetchColumn() === 8.0 && (float) $pdo->query('SELECT reserved FROM stock_balance WHERE material_id=1 AND warehouse_id=1')->fetchColumn() === 0.0);
 co_check('订单变已支付', (string) $pdo->query('SELECT status FROM sales_order WHERE id=' . (int) $out['order_id'])->fetchColumn() === 'paid');
 $settled = $paySvc->settleOrder($out['order_no']);

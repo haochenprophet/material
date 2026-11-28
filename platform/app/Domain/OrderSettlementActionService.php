@@ -23,6 +23,10 @@ final class OrderSettlementActionService
         if ($externalId === '') { $externalId = 'SANDBOX-' . strtoupper(bin2hex(random_bytes(6))); }
         $result = (new OrderLifecycleService($this->pdo))->pay((string) $paymentNo, $externalId);
         $this->consumeReservations($orderNo);
+        try {
+            $scId = (new ServiceChargeService(new PdoServiceChargeRepository($this->pdo)))->fulfillmentForOrder($orderNo);
+            if ($scId !== null) { AppLog::info('service_charge.auto', ['order_no' => $orderNo, 'service_charge_id' => $scId, 'type' => 'fulfillment']); }
+        } catch (Throwable) { }
         return $result;
     }
 

@@ -5,6 +5,8 @@ final class ServiceChargeService
     public const TYPES = ['quality', 'fulfillment', 'storage', 'logistics'];
     public const QUALITY_FEE = 80.0;
     public const QUALITY_COST = 50.0;
+    public const FULFILLMENT_FEE = 10.0;
+    public const FULFILLMENT_COST = 6.0;
     public function __construct(private readonly PdoServiceChargeRepository $repo)
     {
     }
@@ -23,5 +25,15 @@ final class ServiceChargeService
         $sourceRef = 'inspection:' . $inspectionId;
         if ($this->repo->findBySourceRef($sourceRef) !== null) { return null; }
         return $this->repo->create('', 'quality', self::QUALITY_FEE, self::QUALITY_COST, 'IQC 检验 #' . $inspectionId . '（内控标准服务费）', $actorId, $sourceRef);
+    }
+
+    /** 订单支付后的履约服务收入；同一订单只记一次。 */
+    public function fulfillmentForOrder(string $orderNo, ?int $actorId = null): ?int
+    {
+        $orderNo = trim($orderNo);
+        if ($orderNo === '') { throw new InvalidArgumentException('订单号非法'); }
+        $sourceRef = 'order:' . $orderNo . ':fulfillment';
+        if ($this->repo->findBySourceRef($sourceRef) !== null) { return null; }
+        return $this->repo->create($orderNo, 'fulfillment', self::FULFILLMENT_FEE, self::FULFILLMENT_COST, '订单 ' . $orderNo . ' 履约服务（内控标准）', $actorId, $sourceRef);
     }
 }
