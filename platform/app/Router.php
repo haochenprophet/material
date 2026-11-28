@@ -752,8 +752,17 @@ final class CuiRouter
                     'description' => (string) ($_POST['description'] ?? ''),
                     'created_by' => (int) (Auth::id() ?? 0),
                 ]);
-                AppLog::info('material.canonical.create', ['user_id' => Auth::id(), 'material_id' => $id]);
-                Cui::flash('material_notice', '真实物料已创建：#' . $id);
+                $listingId = 0;
+                $price = (float) ($_POST['price'] ?? 0);
+                $qty = (float) ($_POST['qty'] ?? 0);
+                $storeId = (int) ($_POST['store_id'] ?? 0);
+                if ($price > 0 && $qty > 0 && $storeId > 0) {
+                    try {
+                        $listingId = (new PdoCanonicalMaterialRepository(Database::pdo()))->createDraftListing($id, $storeId, $price, $qty, (string) ($_POST['name'] ?? ''), (int) ($_POST['warehouse_id'] ?? 1) ?: 1, (int) (Auth::id() ?? 0));
+                    } catch (Throwable $e) { Cui::flash('material_error', '物料已创建，但 draft listing 失败：' . $e->getMessage()); }
+                }
+                AppLog::info('material.canonical.create', ['user_id' => Auth::id(), 'material_id' => $id, 'listing_id' => $listingId]);
+                Cui::flash('material_notice', '真实物料已创建：#' . $id . ($listingId > 0 ? '，draft listing #' . $listingId : ''));
             } catch (Throwable $e) { Cui::flash('material_error', '物料创建失败：' . $e->getMessage()); }
             header('Location: ' . Cui::url('/materials'));
             return;

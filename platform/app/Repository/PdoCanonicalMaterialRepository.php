@@ -24,6 +24,24 @@ final class PdoCanonicalMaterialRepository
         return (int) $this->pdo->lastInsertId();
     }
 
+    /** 为已存在 material 创建 draft listing（待审核），不重复建物料。 */
+    public function createDraftListing(int $materialId, int $storeId, float $price, float $qty, string $title = '', int $warehouseId = 1, ?int $actorId = null): int
+    {
+        if ($materialId < 1 || $storeId < 1 || $price <= 0 || $qty <= 0) { throw new InvalidArgumentException('物料/店铺/价格/数量非法'); }
+        $m = $this->pdo->prepare('SELECT id,name,category_id FROM material WHERE id=? AND deleted_at IS NULL LIMIT 1');
+        $m->execute([$materialId]);
+        $material = $m->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($material)) { throw new RuntimeException('物料不存在'); }
+        $s = $this->pdo->prepare('SELECT id FROM store WHERE id=? LIMIT 1');
+        $s->execute([$storeId]);
+        if ($s->fetchColumn() === false) { throw new RuntimeException('店铺不存在'); }
+        $title = trim($title) !== '' ? trim($title) : (string) ($material['name'] ?? '物料');
+        $uuid = sprintf('%s-%s-%s-%s-%s', bin2hex(random_bytes(4)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(6)));
+        $stmt = $this->pdo->prepare("INSERT INTO listing (uuid,store_id,material_id,category_id,title,description,item_condition,grade,qc_status,status,price_mode,price,currency,quantity,moq,uom_id,warehouse_id,location_id,lead_time_days,warranty_days,created_by) VALUES (?,?,?,?,?,'','surplus','NA','pending','pending_review','fixed',?,'CNY',?,1,1,?,1,3,30,?)");
+        $stmt->execute([$uuid, $storeId, $materialId, (int) ($material['category_id'] ?? 0) ?: null, mb_substr($title, 0, 200), $price, $qty, $warehouseId, $actorId]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function list(string $q = '', int $limit = 100): array
     {

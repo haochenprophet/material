@@ -67,6 +67,10 @@ if (!Auth::can('listing.create')) {
     echo '<div class="filter-group"><label for="cm-cat">品类 key</label><input class="input" id="cm-cat" name="category_key" placeholder="connector"></div>';
     echo '<div class="filter-group"><label for="cm-life">生命周期</label><select class="input" id="cm-life" name="lifecycle_status"><option value="active">active</option><option value="nrnd">nrnd</option><option value="eol">eol</option></select></div>';
     echo '<div class="filter-group"><label for="cm-desc">描述</label><input class="input" id="cm-desc" name="description"></div>';
+    echo '<div class="filter-group"><label for="cm-store">店铺 ID（选填上架）</label><input class="input" id="cm-store" name="store_id" type="number" min="0"></div>';
+    echo '<div class="filter-group"><label for="cm-wh">仓库 ID</label><input class="input" id="cm-wh" name="warehouse_id" type="number" min="1" value="1"></div>';
+    echo '<div class="filter-group"><label for="cm-price">价格</label><input class="input" id="cm-price" name="price" type="number" min="0" step="0.01" value="0"></div>';
+    echo '<div class="filter-group"><label for="cm-qty">数量</label><input class="input" id="cm-qty" name="qty" type="number" min="0" step="0.01" value="0"></div>';
     echo '<div class="filter-actions">' . CuiButton::render(['label' => '创建物料', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
 }
 echo '</section>';
