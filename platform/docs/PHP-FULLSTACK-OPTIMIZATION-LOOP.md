@@ -128,6 +128,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 68 | `app/Repository/PdoAfterSalesCaseRepository.php` `PdoContractRepository.php` | 售后单/合同关键词仍用反斜杠转义，SQLite 下放大结果 | 统一 `ESCAPE '!'` 转义 | 售后 113 / 合同 128 PASS |
 | 69 | `app/Repository/PdoRfqQuoteRepository.php` `PdoCreditAccountRepository.php` | RFQ/信用账户关键词仍用反斜杠转义，SQLite 下放大结果 | 统一 `ESCAPE '!'` 转义 | RFQ 134 / 信用 71 PASS |
 | 70 | `app/Data/SearchQueryParser.php` 及搜索/旧件仓储 | LIKE 模式用反斜杠转义，SQLite 不识别；SQL 也未声明 ESCAPE | 模式改为 `!` 转义，搜索/旧件全部 LIKE 加 `ESCAPE '!'` | parser 15 / search 27 / legacy 13 PASS |
+| 71 | 物料主数据/企业物料/企业公开名录仓储 | 关键词 LIKE 未转义通配符 | 统一 `ESCAPE '!'` 转义 | 物料 8 / 企业物料 14 / 企业 18 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

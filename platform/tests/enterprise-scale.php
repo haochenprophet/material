@@ -21,6 +21,7 @@ $pdo->exec("INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry
 $pdo->exec("INSERT INTO sc_enterprise (code,name,enterprise_type,status,industry,region,scale,credit_level) VALUES ('E3','待审企业','both','pending','电子','深圳','small','new')");
 $pdo->exec("INSERT INTO sc_enterprise_metric (enterprise_id,metric_date,gmv,order_count,response_rate,delivery_score) VALUES (1,'2026-11-24',12345.67,12,98.5,4.8)");
 $repo = new PdoEnterpriseRepository($pdo);
+ent_check('企业搜索通配符不放大', count($repo->publicDirectory('%', '', '', '', null, 10)['items']) === 0);
 $all = $repo->publicDirectory('', '', '', '', null, 10);
 ent_check('公开列表仅 active', count($all['items']) === 2);
 $buyers = $repo->publicDirectory('', 'buyer', '', '', null, 10);

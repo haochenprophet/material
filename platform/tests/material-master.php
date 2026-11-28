@@ -27,6 +27,7 @@ $service->upsert('STM32F103C8T6', 'MCU LQFP48', 'MCU', 'ST', 'pcs', '', 'nrnd', 
 $summary = $repo->summary();
 mat_check('物料汇总', $summary['total'] === 2 && $summary['active'] === 1 && $summary['nrnd'] === 1);
 mat_check('搜索', count($repo->materials('STM32')) === 1);
+mat_check('搜索通配符不放大', count($repo->materials('%')) === 0);
 $bad = false;
 try { $service->upsert('', '空料号'); } catch (InvalidArgumentException) { $bad = true; }
 mat_check('空料号拒绝', $bad);

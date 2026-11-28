@@ -17,8 +17,8 @@ final class PdoEnterpriseRepository
         $where = ["status='active'"];
         $args = [];
         if ($q !== '') {
-            $where[] = '(name LIKE ? OR public_summary LIKE ? OR industry LIKE ?)';
-            $like = '%' . $q . '%';
+            $where[] = "(name LIKE ? ESCAPE '!' OR public_summary LIKE ? ESCAPE '!' OR industry LIKE ? ESCAPE '!')";
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
             array_push($args, $like, $like, $like);
         }
         if (in_array($type, ['buyer', 'seller', 'both'], true)) { $where[] = 'enterprise_type=?'; $args[] = $type; }

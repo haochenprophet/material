@@ -13,8 +13,9 @@ final class PdoEnterpriseMaterialRepository
     {
         $q = trim($q);
         if ($q !== '') {
-            $stmt = $this->pdo->prepare("SELECT * FROM sc_material WHERE status='published' AND (part_no LIKE ? OR name LIKE ?) ORDER BY part_no LIMIT 100");
-            $stmt->execute(['%' . $q . '%', '%' . $q . '%']);
+            $stmt = $this->pdo->prepare("SELECT * FROM sc_material WHERE status='published' AND (part_no LIKE ? ESCAPE '!' OR name LIKE ? ESCAPE '!') ORDER BY part_no LIMIT 100");
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $stmt->execute([$like, $like]);
             return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
         }
         return $this->pdo->query("SELECT * FROM sc_material WHERE status='published' ORDER BY part_no LIMIT 100")->fetchAll(PDO::FETCH_ASSOC) ?: [];

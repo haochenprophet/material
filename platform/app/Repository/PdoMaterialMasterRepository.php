@@ -31,8 +31,8 @@ final class PdoMaterialMasterRepository
     public function materials(string $q = ''): array
     {
         if ($q !== '') {
-            $stmt = $this->pdo->prepare('SELECT * FROM sc_material WHERE part_no LIKE ? OR name LIKE ? ORDER BY id DESC LIMIT 100');
-            $like = '%' . $q . '%';
+            $stmt = $this->pdo->prepare("SELECT * FROM sc_material WHERE part_no LIKE ? ESCAPE '!' OR name LIKE ? ESCAPE '!' ORDER BY id DESC LIMIT 100");
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
             $stmt->execute([$like, $like]);
             return $stmt->fetchAll() ?: [];
         }

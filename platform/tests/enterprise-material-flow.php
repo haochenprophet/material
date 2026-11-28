@@ -15,6 +15,7 @@ $pdo->exec("INSERT INTO sc_material (part_no,name,category,unit,reference_price,
 $pdo->exec("INSERT INTO sc_alternative (project_id,primary_part,alternative_part,alternative_name,status) VALUES (1,'R-100','R-101','电阻替代','approved')");
 $repo=new PdoEnterpriseMaterialRepository($pdo);
 em_check('物料查询',count($repo->materials())===2&&count($repo->materials('电阻'))===1);
+em_check('物料通配符不放大',count($repo->materials('%'))===0);
 em_check('替代料',count($repo->alternatives('R-100'))===1&&$repo->alternatives('R-100')[0]['alternative_part']==='R-101');
 $id=$repo->createRequest(1,7,1,1,'R-100','电阻 10K',100,'2026-12-01','补料');
 em_check('创建申请',$id>0);
