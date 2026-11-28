@@ -2096,6 +2096,34 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/quality/inspection/create' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('qc.report')) {
+                http_response_code(403);
+                return;
+            }
+            try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $lotId = (int) ($_POST['lot_id'] ?? 0);
+                $qty = (float) ($_POST['quantity'] ?? 0);
+                $result = strtolower(trim((string) ($_POST['result'] ?? '')));
+                $inspector = trim((string) ($_POST['inspector'] ?? ''));
+                if ($lotId < 1 || $qty <= 0 || !in_array($result, ['pass', 'fail', 'concession'], true) || $inspector === '') {
+                    throw new InvalidArgumentException('批次、数量、结论、检验人必须有效');
+                }
+                $repo = new PdoSupplyChainRepository(Database::pdo());
+                $lot = $repo->findLot($lotId);
+                if ($lot === null) { throw new RuntimeException('批次不存在'); }
+                $id = $repo->inspect($lotId, (int) ($lot['project_id'] ?? 0), 'IQC', $qty, $result, $inspector, trim((string) ($_POST['defect_code'] ?? '')) ?: null, trim((string) ($_POST['notes'] ?? '')) ?: null);
+                AppLog::info('quality.inspection.create', ['user_id' => Auth::id(), 'inspection_id' => $id, 'lot_id' => $lotId, 'result' => $result]);
+                Cui::flash('quality_result', '质检记录已创建：#' . $id . '（' . $result . '）');
+            } catch (Throwable $e) {
+                Cui::flash('quality_error', '质检录入失败：' . $e->getMessage());
+            }
+            header('Location: ' . Cui::url('/quality/analytics'));
+            return;
+        }
+
         if ($path === '/admin/payments/create' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {

@@ -3,9 +3,16 @@ declare(strict_types=1);
 /** 质量分析：sc_inspection / sc_inventory_lot 只读聚合；空库显示 N/A。 */
 $summary = ['total' => 0, 'pass' => 0, 'fail' => 0, 'concession' => 0, 'rate' => null, 'defects' => [], 'lots' => []];
 $error = null;
+$lots = [];
 if (Database::configured()) {
-    try { $summary = (new QualityPageData(Database::pdo()))->summary(1000); } catch (Throwable $e) { $error = $e->getMessage(); }
+    try {
+        $pdo = Database::pdo();
+        $summary = (new QualityPageData($pdo))->summary(1000);
+        $lots = $pdo->query('SELECT id, lot_no, material_part, material_name, quantity, status FROM sc_inventory_lot ORDER BY id DESC LIMIT 100')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    } catch (Throwable $e) { $error = $e->getMessage(); }
 }
+$qualityOk = Cui::flash('quality_result');
+$qualityErr = Cui::flash('quality_error');
 echo CuiBreadcrumb::render([['label' => '质检', 'href' => '/quality/analytics'], ['label' => '质量分析']]);
 echo CuiPageHeader::render([
     'title' => '质量分析',
@@ -13,6 +20,8 @@ echo CuiPageHeader::render([
     'actions' => [CuiButton::render(['label' => '质检任务', 'href' => '/qc/1']), CuiButton::render(['label' => '供应商评分', 'href' => '/suppliers'])],
 ]);
 if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }
+if ($qualityOk !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($qualityOk) . '</div>'; }
+if ($qualityErr !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($qualityErr) . '</div>'; }
 echo '<div class="kpis">';
 echo '<div class="kpi"><b>' . (int) $summary['total'] . '</b><span>检验记录</span><em>sc_inspection</em></div>';
 echo '<div class="kpi"><b>' . (int) $summary['pass'] . '</b><span>合格</span></div>';
@@ -36,5 +45,24 @@ if ($summary['lots'] === []) {
     $rows = [];
     foreach ($summary['lots'] as $l) { $rows[] = [CuiHtml::e((string) $l['status']), (int) $l['c']]; }
     echo CuiTable::render(['批次状态', '数量'], $rows);
+}
+echo '</div>';
+echo '<div class="service-panel"><div class="section-head"><h2>录入 IQC 检验</h2><span>写入 sc_inspection，并联动批次状态</span></div>';
+if ($lots === []) {
+    echo '<p class="hint">暂无批次可检验；请先在供应链收货生成 sc_inventory_lot。</p>';
+} else {
+    echo '<form method="post" action="' . Cui::url('/quality/inspection/create') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><label for="qc-lot">批次</label><select class="input" id="qc-lot" name="lot_id" required>';
+    foreach ($lots as $l) {
+        echo '<option value="' . (int) $l['id'] . '">' . CuiHtml::e((string) $l['lot_no'] . ' · ' . (string) ($l['material_part'] ?? '') . ' · ' . (string) $l['status']) . '</option>';
+    }
+    echo '</select></div>';
+    echo '<div class="filter-group"><label for="qc-qty">检验数量</label><input class="input" id="qc-qty" type="number" name="quantity" min="0.01" step="0.01" required></div>';
+    echo '<div class="filter-group"><label for="qc-result">结论</label><select class="input" id="qc-result" name="result"><option value="pass">合格</option><option value="concession">让步接收</option><option value="fail">不合格</option></select></div>';
+    echo '<div class="filter-group"><label for="qc-inspector">检验人</label><input class="input" id="qc-inspector" name="inspector" required></div>';
+    echo '<div class="filter-group"><label for="qc-defect">缺陷码</label><input class="input" id="qc-defect" name="defect_code" placeholder="选填"></div>';
+    echo '<div class="filter-group"><label for="qc-notes">备注</label><input class="input" id="qc-notes" name="notes" placeholder="选填"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存检验', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+    echo '<p class="hint">结论 fail 会将批次置为 blocked；concession 置为 quarantine；pass 置为 available。</p>';
 }
 echo '</div>';

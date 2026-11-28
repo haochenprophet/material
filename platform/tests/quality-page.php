@@ -25,5 +25,9 @@ qp_check('缺陷码聚合', count($s['defects']) === 1 && $s['defects'][0]['defe
 qp_check('批次状态', count($s['lots']) === 1 && $s['lots'][0]['status'] === 'available');
 $empty = (new QualityPageData(new PDO('sqlite::memory:')))->summary();
 qp_check('空库 N/A', $empty['rate'] === null && $empty['total'] === 0);
+$routerSrc = (string) file_get_contents(dirname(__DIR__) . '/app/Router.php');
+$pageSrc = (string) file_get_contents(dirname(__DIR__) . '/views/pages/quality-analytics.php');
+qp_check('质检写入路由', str_contains($routerSrc, "'/quality/inspection/create'") && str_contains($routerSrc, 'quality.inspection.create'));
+qp_check('质检写入表单', str_contains($pageSrc, '/quality/inspection/create') && str_contains($pageSrc, 'Cui::csrfField()'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
