@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T19:03:27+08:00",
+    "generated_at": "2026-11-28T19:07:16+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1412,9 +1412,9 @@
             "mtime": "2026-11-26T15:51:53+08:00"
         },
         "app/Domain/ServiceChargeService.php": {
-            "size": 809,
-            "sha256": "a361eea29c110c7b513582e097cfbb5946260e3fa6422f139f90c2a6513da9eb",
-            "mtime": "2026-11-28T18:59:24+08:00"
+            "size": 1489,
+            "sha256": "ea48a8d81e301cceab840fddf228f9d21ed061eeae31cbd9f7e01b860e57e280",
+            "mtime": "2026-11-28T19:06:50+08:00"
         },
         "app/Domain/SettlementPlanService.php": {
             "size": 27697,
@@ -1852,9 +1852,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "app/Repository/PdoServiceChargeRepository.php": {
-            "size": 1711,
-            "sha256": "c5259c49c873060827f8eb8a393db65dfce00c92b14ed85075eeea2c8d868a45",
-            "mtime": "2026-11-28T18:59:24+08:00"
+            "size": 2250,
+            "sha256": "23807382dbbe43a3f45ad41057f088abe52a1acdaabac7f2095dc86d8d6999e1",
+            "mtime": "2026-11-28T19:06:50+08:00"
         },
         "app/Repository/PdoServiceTicketRepository.php": {
             "size": 5082,
@@ -1917,9 +1917,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 276462,
-            "sha256": "73f4bd4f204d8f5bb2ec5460dc49fe12caa8853cfa8bb65a6322de98958a5f0e",
-            "mtime": "2026-11-28T18:59:30+08:00"
+            "size": 276865,
+            "sha256": "f390796e0b85ecf71985d473a9d458677c27631afb560fe0e9291d60b132d4f5",
+            "mtime": "2026-11-28T19:06:55+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -4631,6 +4631,11 @@
             "sha256": "4cc9a65e124b3b72add10b43420a1a76cae1fbf44a032634e23fdc2f795c3d36",
             "mtime": "2026-11-28T18:59:57+08:00"
         },
+        "docs/EXECUTION-BATCH-35.md": {
+            "size": 968,
+            "sha256": "7161672af7687174b9ddad573970ab07a2a0e40e2b255da0fe589823171a2b0b",
+            "mtime": "2026-11-28T19:07:14+08:00"
+        },
         "docs/EXECUTION-BATCH-4.md": {
             "size": 1319,
             "sha256": "931948daf338463cb949b436892d41c58ec826a59abf16fe65f9297d91a144c9",
@@ -5264,7 +5269,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T19:00:34+08:00"
+            "mtime": "2026-11-28T19:03:58+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8677,9 +8682,9 @@
             "mtime": "2026-11-27T00:04:57+08:00"
         },
         "tests/service-charge.php": {
-            "size": 1530,
-            "sha256": "33830078abe4814d1d721590b1803f3ac4d77f9e6db19ae19ed9aa1ba49462da",
-            "mtime": "2026-11-28T18:59:35+08:00"
+            "size": 1681,
+            "sha256": "8c718bb97b71b39c8151648779fef49cac59ddb560bb04891075bb84b3fcca1d",
+            "mtime": "2026-11-28T19:07:08+08:00"
         },
         "tests/service-ticket.php": {
             "size": 2396,

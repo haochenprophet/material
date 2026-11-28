@@ -2152,6 +2152,10 @@ final class CuiRouter
                 (new PdoQualityInspectionRepository(Database::pdo()))->attachMetrics($id, (int) $plan['sample_size'], $defectQty, $aql, (string) $plan['level'], $disposition);
                 $supplierId = (int) ($_POST['supplier_id'] ?? 0);
                 if ($supplierId > 0) { (new PdoQualityInspectionRepository(Database::pdo()))->attachSupplier($id, $supplierId); }
+                try {
+                    $scId = (new ServiceChargeService(new PdoServiceChargeRepository(Database::pdo())))->qualityForInspection($id, (int) (Auth::id() ?? 0));
+                    if ($scId !== null) { AppLog::info('service_charge.auto', ['inspection_id' => $id, 'service_charge_id' => $scId, 'amount' => ServiceChargeService::QUALITY_FEE]); }
+                } catch (Throwable) { }
                 AppLog::info('quality.inspection.create', ['user_id' => Auth::id(), 'inspection_id' => $id, 'lot_id' => $lotId, 'result' => $result, 'sample_size' => (int) $plan['sample_size'], 'defect_qty' => $defectQty, 'aql' => $aql, 'supplier_id' => $supplierId]);
                 Cui::flash('quality_result', '质检记录已创建：#' . $id . '（' . $result . '）');
             } catch (Throwable $e) {

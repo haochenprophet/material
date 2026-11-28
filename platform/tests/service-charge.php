@@ -16,7 +16,10 @@ $bad = false; try { $svc->create('SO-1', 'bogus', 10, 1); } catch (Throwable) { 
 sc_check('非法类型拒绝', $bad);
 $bad = false; try { $svc->create('SO-1', 'quality', 0, 1); } catch (Throwable) { $bad = true; }
 sc_check('零收入拒绝', $bad);
+$q1 = $svc->qualityForInspection(5, 1);
+$q2 = $svc->qualityForInspection(5, 1);
+sc_check('IQC 自动服务单幂等', $q1 !== null && $q2 === null);
 $s = $repo->summary();
-sc_check('服务毛利汇总', $s['count'] === 1 && $s['amount'] === 80.0 && $s['cost'] === 50.0 && $s['margin'] === 30.0);
+sc_check('服务毛利汇总', $s['count'] === 2 && $s['amount'] === 160.0 && $s['cost'] === 100.0 && $s['margin'] === 60.0);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

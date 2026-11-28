@@ -8,12 +8,23 @@ final class PdoServiceChargeRepository
     {
     }
 
-    public function create(string $orderNo, string $type, float $amount, float $cost, string $note = '', ?int $actorId = null): int
+    public function create(string $orderNo, string $type, float $amount, float $cost, string $note = '', ?int $actorId = null, ?string $sourceRef = null): int
     {
         $chargeNo = 'SC-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 8));
+        $sourceRef = $sourceRef !== null && trim($sourceRef) !== '' ? trim($sourceRef) : ($orderNo !== '' ? 'order' : 'manual');
         $stmt = $this->pdo->prepare("INSERT INTO sc_service_charge (charge_no,order_no,charge_type,amount,cost,status,source_ref,note,created_by) VALUES (?,?,?,?,?,'billed',?,?,?)");
-        $stmt->execute([$chargeNo, $orderNo !== '' ? $orderNo : null, $type, $amount, $cost, $orderNo !== '' ? 'order' : 'manual', $note, $actorId]);
+        $stmt->execute([$chargeNo, $orderNo !== '' ? $orderNo : null, $type, $amount, $cost, $sourceRef, $note, $actorId]);
         return (int) $this->pdo->lastInsertId();
+    }
+
+    /** @return array<string,mixed>|null */
+    public function findBySourceRef(string $sourceRef): ?array
+    {
+        if (trim($sourceRef) === '') { return null; }
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_service_charge WHERE source_ref=? LIMIT 1');
+        $stmt->execute([trim($sourceRef)]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return is_array($row) ? $row : null;
     }
 
     /** @return array<int,array<string,mixed>> */
