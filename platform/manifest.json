@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T20:31:02+08:00",
+    "generated_at": "2026-11-28T20:37:15+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1687,9 +1687,9 @@
             "mtime": "2026-11-26T09:57:16+08:00"
         },
         "app/Repository/PdoLegacyPartRepository.php": {
-            "size": 8500,
-            "sha256": "27f75255d61c388dddf84d1193d3235cccdeae96f833d3be8f97c6fa9c3b7a72",
-            "mtime": "2026-11-26T12:11:01+08:00"
+            "size": 8560,
+            "sha256": "634caea34ba92b2dd1a65cce6ab1f92864d65bb1015912992370977aa9e273c5",
+            "mtime": "2026-11-28T20:36:12+08:00"
         },
         "app/Repository/PdoListingRepository.php": {
             "size": 5365,
@@ -2490,6 +2490,11 @@
             "size": 1775,
             "sha256": "6cfdd039eb0276e15482ab8fbe97f4fab523b59383f8bac95dd04de9b5fc16a8",
             "mtime": "2026-11-25T22:58:05+08:00"
+        },
+        "bin/php-audit.php": {
+            "size": 5712,
+            "sha256": "ef8a0d4d3dded569833cb40bcede20bb4282da3fad12b04d55e531384f0e10d4",
+            "mtime": "2026-11-28T20:36:49+08:00"
         },
         "bin/push-if-available.php": {
             "size": 1742,
@@ -5221,6 +5226,16 @@
             "sha256": "b4f0e69c5c2ec9d689c81773584fd58545249a3f5713a57f7ece2ed31dcb8415",
             "mtime": "2026-11-25T12:07:02+08:00"
         },
+        "docs/PHP-AUDIT-INVENTORY.csv": {
+            "size": 35351,
+            "sha256": "8fa23c2c616064709ea289c541909e56502a61595ff43131f1b2f54b6b374604",
+            "mtime": "2026-11-28T20:37:03+08:00"
+        },
+        "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
+            "size": 2409,
+            "sha256": "95f1a93dacd760161d3151bd7de964d3b3a3d78a32f4260198e0a9fe7a8d0539",
+            "mtime": "2026-11-28T20:37:03+08:00"
+        },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
             "sha256": "3d14d866f665403560263ac510e82d0fc854990de9aee1e1a677a1c74ecb3320",
@@ -5409,7 +5424,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T20:28:07+08:00"
+            "mtime": "2026-11-28T20:31:38+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,

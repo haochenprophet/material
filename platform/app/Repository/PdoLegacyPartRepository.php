@@ -88,7 +88,9 @@ final class PdoLegacyPartRepository
         [$where, $args] = $this->where($categoryKey, $sub, $q);
         $limit = max(1, min(100, $limit));
         $offset = max(0, $offset);
-        $stmt = $this->pdo->prepare("SELECT id,part_type,category_key,subcategory_key,part_number,greatwall_number,component_name,description,value,package_type FROM legacy_part WHERE {$where} ORDER BY part_number ASC, id ASC LIMIT {$limit} OFFSET {$offset}");
+        $args[] = $limit;
+        $args[] = $offset;
+        $stmt = $this->pdo->prepare("SELECT id,part_type,category_key,subcategory_key,part_number,greatwall_number,component_name,description,value,package_type FROM legacy_part WHERE {$where} ORDER BY part_number ASC, id ASC LIMIT ? OFFSET ?");
         $stmt->execute($args);
         return $stmt->fetchAll() ?: [];
     }
@@ -103,13 +105,13 @@ final class PdoLegacyPartRepository
         $limit = max(1, min(50, $limit));
         $boolean = $this->parser->booleanQuery($q);
         if ($boolean !== '' && mb_strlen($q) >= 2 && $this->hasNgram()) {
-            $stmt = $this->pdo->prepare("SELECT id,category_key,subcategory_key,part_number,component_name,description,value,package_type FROM legacy_part WHERE MATCH(part_number,component_name,description,value) AGAINST (? IN BOOLEAN MODE) ORDER BY part_number ASC LIMIT {$limit}");
-            $stmt->execute([$boolean]);
+            $stmt = $this->pdo->prepare("SELECT id,category_key,subcategory_key,part_number,component_name,description,value,package_type FROM legacy_part WHERE MATCH(part_number,component_name,description,value) AGAINST (? IN BOOLEAN MODE) ORDER BY part_number ASC LIMIT ?");
+            $stmt->execute([$boolean, $limit]);
             return $stmt->fetchAll() ?: [];
         }
         $like = $this->parser->likePattern($q);
-        $stmt = $this->pdo->prepare("SELECT id,category_key,subcategory_key,part_number,component_name,description,value,package_type FROM legacy_part WHERE part_number LIKE ? OR component_name LIKE ? OR description LIKE ? OR value LIKE ? ORDER BY part_number ASC LIMIT {$limit}");
-        $stmt->execute([$like, $like, $like, $like]);
+        $stmt = $this->pdo->prepare("SELECT id,category_key,subcategory_key,part_number,component_name,description,value,package_type FROM legacy_part WHERE part_number LIKE ? OR component_name LIKE ? OR description LIKE ? OR value LIKE ? ORDER BY part_number ASC LIMIT ?");
+        $stmt->execute([$like, $like, $like, $like, $limit]);
         return $stmt->fetchAll() ?: [];
     }
 
@@ -118,7 +120,8 @@ final class PdoLegacyPartRepository
     {
         [$where, $args] = $this->where($categoryKey, $sub, $q);
         $limit = max(1, min(1000, $limit));
-        $stmt = $this->pdo->prepare("SELECT part_number,greatwall_number,component_name,description,value,package_type,subcategory_key FROM legacy_part WHERE {$where} ORDER BY part_number ASC LIMIT {$limit}");
+        $args[] = $limit;
+        $stmt = $this->pdo->prepare("SELECT part_number,greatwall_number,component_name,description,value,package_type,subcategory_key FROM legacy_part WHERE {$where} ORDER BY part_number ASC LIMIT ?");
         $stmt->execute($args);
         return $stmt->fetchAll() ?: [];
     }
@@ -140,8 +143,8 @@ final class PdoLegacyPartRepository
         }
         $limit = max(1, min(20, $limit));
         $prefix = $this->parser->prefixPattern($q);
-        $stmt = $this->pdo->prepare("SELECT part_number FROM legacy_part WHERE part_number LIKE ? ORDER BY part_number LIMIT {$limit}");
-        $stmt->execute([$prefix]);
+        $stmt = $this->pdo->prepare("SELECT part_number FROM legacy_part WHERE part_number LIKE ? ORDER BY part_number LIMIT ?");
+        $stmt->execute([$prefix, $limit]);
         return array_values(array_filter(array_map('strval', $stmt->fetchAll(PDO::FETCH_COLUMN) ?: [])));
     }
 

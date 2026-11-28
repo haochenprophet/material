@@ -1,0 +1,88 @@
+# PHP 全栈逐文件优化循环（2026-11-28 → 2026-11-30 09:00）
+
+## 目标
+
+逐个扫描、研究、分析 `material/platform` 下每一个 PHP 文件，针对：
+
+- 代码逻辑；
+- 代码响应/性能；
+- 业务逻辑；
+- 全栈源码可维护性与安全边界；
+
+完成可验证的源码优化；完成一个继续下一个，直到 **2026-11-30 09:00（Asia/Shanghai）** 停止。
+
+## 扫描基线
+
+```text
+全部 PHP 文件：1,059
+总行数：138,342
+函数/方法：4,273
+网站生产代码：546 文件 / 97,947 行
+```
+
+生产代码范围：
+
+```text
+app / views / framework / public / config
+```
+
+测试与工具（tests/bin）单独统计，避免把 SQLite fixture 的 `DELETE`/SQL 字符串误判为生产风险。
+
+## 审计方法
+
+工具：
+
+```text
+php platform/bin/php-audit.php --include-tests
+```
+
+输出：
+
+```text
+storage/audit/php-audit.json
+docs/PHP-AUDIT-INVENTORY.csv
+```
+
+逐文件指标：
+
+- 行数/字节；
+- 函数数量；
+- 最长函数行数；
+- 高风险模式：eval/shell/unserialize/可变 include/header 注入/SQL 拼接/硬编码密钥；
+- 中风险模式：`$_REQUEST`、`md5`、直接 superglobal、裸 echo；
+- 人工复核假阳性（如 SQL 片段 `{$where}` 由内部白名单构建、`selected` 等词误匹配）。
+
+## 进度
+
+| 批次 | 文件 | 结论 | 优化 | 测试 |
+|---|---|---|---|---|
+| 1 | `app/Repository/PdoLegacyPartRepository.php` | 旧库只读搜索；LIMIT/OFFSET 原为字符串插值 | LIMIT/OFFSET 全部改为绑定参数；4 处 SQL 插值消除 | legacy-parts 13 PASS |
+
+## 队列（按审计风险/体量排序，逐批推进）
+
+1. `app/Repository/PdoIssueRepository.php`（1,398 行，11 high）
+2. `app/Data/RfqEngine.php`（3,049 行，最长函数 493 行）
+3. `app/Data/EntityInteractionService.php`（9 high）
+4. `app/Repository/PdoSearchEventRepository.php`
+5. `app/Data/EnterpriseSearchIndexer.php`
+6. `app/Domain/RollbackDrillService.php`
+7. `app/Repository/PdoFileRepository.php`
+8. `app/Router.php`（4,959 行；先做只读拆分评估，避免大爆炸重构）
+9. 其余 538 个生产 PHP 文件
+
+## 每文件验收
+
+```text
+1. php -l
+2. 相关 tests
+3. verify.php
+4. release-check.php
+5. git commit
+```
+
+## 约束
+
+- 不执行数据库删除；
+- 不做无测试的大重构；
+- 保持现有路由/接口/权限行为；
+- 每个优化必须说明“改了什么、为什么、如何验证”。
