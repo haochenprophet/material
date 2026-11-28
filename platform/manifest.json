@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T21:37:57+08:00",
+    "generated_at": "2026-11-28T21:42:38+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1817,9 +1817,9 @@
             "mtime": "2026-11-26T18:24:45+08:00"
         },
         "app/Repository/PdoReviewRepository.php": {
-            "size": 10859,
-            "sha256": "9e26d4c3a1efc6e8809bbbe133692ab91e4ecea5fdce38821cc7483e234690e5",
-            "mtime": "2026-11-26T21:47:06+08:00"
+            "size": 10887,
+            "sha256": "1038d094608e988d60e6eac02ddd49f8a237342dea2dea22dc121ac8573f2166",
+            "mtime": "2026-11-28T21:42:20+08:00"
         },
         "app/Repository/PdoRfqQuoteRepository.php": {
             "size": 35702,
@@ -2527,9 +2527,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 20575,
-            "sha256": "59dd40389746c0bbd939e3510ee3eae85f6fb1e6542e3e2ffa3131c4d9ebe874",
-            "mtime": "2026-11-28T21:23:46+08:00"
+            "size": 20650,
+            "sha256": "e7813f094018c1490717eb5e785f14cf2f43d921a81eebe4a8225c231190677b",
+            "mtime": "2026-11-28T21:42:32+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -5232,14 +5232,14 @@
             "mtime": "2026-11-25T12:07:02+08:00"
         },
         "docs/PHP-AUDIT-INVENTORY.csv": {
-            "size": 35398,
-            "sha256": "ddc8273fc684162c9d752c5a318bd296fc230e2e4142156f5fde85cf989d0cba",
-            "mtime": "2026-11-28T21:37:44+08:00"
+            "size": 35408,
+            "sha256": "87fec933c9f3aceb0ca1c4f206337681ad9ccbfc0f4b57b54a0b4e18436abb12",
+            "mtime": "2026-11-28T21:42:33+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 3721,
-            "sha256": "4e48878b7143ab7c1b1efe7421572f4d493f547bc68cbfaca3902c5b6eca07a3",
-            "mtime": "2026-11-28T21:37:39+08:00"
+            "size": 3919,
+            "sha256": "c21ac7650b0f1df0ce3c31ee480cc988515f77650f9f755aa4565230372f2517",
+            "mtime": "2026-11-28T21:42:32+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5429,7 +5429,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T21:33:09+08:00"
+            "mtime": "2026-11-28T21:38:36+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8220,6 +8220,11 @@
             "size": 1396,
             "sha256": "1a788876038c1ac92bf76f472baadce1a3493eb7c561738f4af0d5bf38eb44d9",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/review-rate-limit.php": {
+            "size": 1279,
+            "sha256": "ad4fd2f75d6006b9acb042e4c71aad4aeb4015c3550f60e5b6dfb95188c6091e",
+            "mtime": "2026-11-28T21:42:20+08:00"
         },
         "tests/review-reply.php": {
             "size": 2033,

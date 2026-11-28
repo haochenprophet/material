@@ -67,8 +67,9 @@ final class PdoReviewRepository
     public function recentCount(string $reviewerKey, int $minutes = 60): int
     {
         $minutes = max(1, min(1440, $minutes));
-        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM material_review WHERE reviewer_key=? AND created_at >= DATE_SUB(NOW(), INTERVAL {$minutes} MINUTE)");
-        $stmt->execute([$reviewerKey]);
+        $since = date('Y-m-d H:i:s', time() - $minutes * 60);
+        $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM material_review WHERE reviewer_key=? AND created_at >= ?');
+        $stmt->execute([$reviewerKey, $since]);
         return (int) $stmt->fetchColumn();
     }
 
