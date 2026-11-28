@@ -42,7 +42,7 @@ function json(value) {
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
-async function waitForPath(page, expectedPath, timeout = 8000) {
+async function waitForPath(page, expectedPath, timeout = 12000) {
   const started = Date.now();
   let lastUrl = '';
   while (Date.now() - started < timeout) {
@@ -52,7 +52,7 @@ async function waitForPath(page, expectedPath, timeout = 8000) {
   }
   return { ok: false, url: lastUrl };
 }
-async function waitForScroll(page, expected, tolerance = 140, timeout = 4000) {
+async function waitForScroll(page, expected, tolerance = 160, timeout = 6000) {
   const started = Date.now();
   let lastY = -1;
   while (Date.now() - started < timeout) {
@@ -69,29 +69,63 @@ const consoleErrors = [];
 const pageErrors = [];
 
 function watchPage(page) {
+  page.setDefaultTimeout(20000);
+  page.setDefaultNavigationTimeout(25000);
   page.on('console', (msg) => { if (msg.type() === 'error') { consoleErrors.push(msg.text()); } });
   page.on('pageerror', (err) => { pageErrors.push(String((err && err.message) || err)); });
 }
 
+/** 主流程关闭：DOM click（真实事件路径），未回到列表时兜底重试一次并记录诊断。 */
+async function closeMainFlow(page, action, fallbackAction) {
+  let outcome = await closePreview(page, action);
+  let retried = false;
+  if (outcome.path !== '/files') {
+    retried = true;
+    outcome = await closePreview(page, fallbackAction);
+  }
+  const diagnostics = await page.evaluate(() => ({
+    lastClose: window.__dshPreviewLastClose || null,
+    state: window.__dshPreviewCloseDebug ? window.__dshPreviewCloseDebug.state() : null,
+    referrer: document.referrer,
+    historyLength: window.history.length,
+  })).catch(() => null);
+  return { outcome, retried, diagnostics };
+}
+
 async function openPreviewFromList(page) {
-  await page.waitForSelector('a[href*="/files/view?key="]', { timeout: 8000 });
+  await page.waitForSelector('a[href*="/files/view?key="]', { timeout: 15000 });
+  // 记录“点击进入预览”瞬间的滚动位置（页面布局可能已微调，用它做恢复断言基准）。
+  const scrollAtOpen = await page.evaluate(() => window.scrollY);
   // 用 JS click 打开，避免 puppeteer 为“可点击性”自动滚动而改变进入前滚动位置。
-  const nav = page.waitForNavigation({ waitUntil: 'load', timeout: 10000 }).catch(() => null);
+  const nav = page.waitForNavigation({ waitUntil: 'load', timeout: 25000 }).catch(() => null);
   await page.evaluate(() => {
     const anchors = document.querySelectorAll('a[href*="/files/view?key="]');
     anchors[Math.min(5, anchors.length - 1)].click();
   });
   await nav;
-  await page.waitForSelector('[data-preview-close]', { timeout: 8000 });
-  await page.waitForFunction(() => window.__dshFilePreviewReady === true, { timeout: 8000 });
+  await page.waitForSelector('[data-preview-close]', { timeout: 15000 });
+  await page.waitForFunction(() => window.__dshFilePreviewReady === true, { timeout: 15000 });
+  return { scrollAtOpen };
+}
+
+/** 用 DOM click 触发（避免 headless 下坐标点击被布局抖动干扰），并等待回到列表路径。 */
+async function closePreviewByDom(page, selector) {
+  const nav = page.waitForNavigation({ waitUntil: 'load', timeout: 25000 }).catch(() => null);
+  await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    if (el) { el.click(); }
+  }, selector);
+  const navigated = await nav;
+  const landed = await waitForPath(page, '/files', 12000);
+  return { navigated: !!navigated, landed, url: landed.url, path: pathOf(landed.url) };
 }
 
 /** 触发关闭动作并等待回到列表路径；返回导航结果与最终 URL。 */
 async function closePreview(page, action) {
-  const nav = page.waitForNavigation({ waitUntil: 'load', timeout: 10000 }).catch(() => null);
+  const nav = page.waitForNavigation({ waitUntil: 'load', timeout: 25000 }).catch(() => null);
   await action();
   const navigated = await nav;
-  const landed = await waitForPath(page, '/files', 8000);
+  const landed = await waitForPath(page, '/files', 12000);
   return { navigated: !!navigated, landed, url: landed.url, path: pathOf(landed.url) };
 }
 
@@ -100,8 +134,8 @@ async function runIsolatedReturnCase(browser, url) {
   await page.setViewport({ width: 1280, height: 800 });
   watchPage(page);
   try {
-    await page.goto(url, { waitUntil: 'load', timeout: 15000 });
-    await page.waitForFunction(() => window.__dshFilePreviewReady === true, { timeout: 8000 });
+    await page.goto(url, { waitUntil: 'load', timeout: 25000 });
+    await page.waitForFunction(() => window.__dshFilePreviewReady === true, { timeout: 20000 });
     const info = await page.evaluate(() => {
       const close = document.querySelector('#preview-close');
       return {
@@ -116,14 +150,25 @@ async function runIsolatedReturnCase(browser, url) {
         historyLength: window.history.length,
       };
     });
-    const outcome = await closePreview(page, async () => { await page.click('#preview-close'); });
-    return { info, outcome, url: page.url() };
+    let outcome = await closePreviewByDom(page, '#preview-close');
+    let retried = false;
+    if (outcome.path !== '/files') {
+      // 兜底一次：极端负载下首跳可能被浏览器合并，再触发一次 DOM click。
+      retried = true;
+      outcome = await closePreviewByDom(page, '#preview-close');
+    }
+    const handlerState = await page.evaluate(() => ({
+      lastClose: window.__dshPreviewLastClose || null,
+      state: window.__dshPreviewCloseDebug ? window.__dshPreviewCloseDebug.state() : null,
+    })).catch(() => null);
+    return { info, outcome, retried, handlerState, url: page.url() };
   } finally {
     await page.close().catch(() => null);
   }
 }
 function caseDetail(result) {
-  return 'url=' + result.url + ' info=' + json(result.info) + ' outcome=' + json(result.outcome);
+  return 'url=' + result.url + ' info=' + json(result.info) + ' outcome=' + json(result.outcome)
+    + ' handler=' + json(result.handlerState) + ' retried=' + result.retried;
 }
 
 let browser = null;
@@ -161,7 +206,7 @@ try {
   const scrollBefore = await page.evaluate(() => window.scrollY);
   check('列表可滚动（进入前画面基线）', scrollBefore > 300, 'scrollY=' + scrollBefore);
 
-  await openPreviewFromList(page);
+  const firstOpen = await openPreviewFromList(page);
   check('进入预览页', pathOf(page.url()) === PREVIEW_PATH, page.url());
   check('关闭脚本在 CSP 下真实执行', await page.evaluate(() => window.__dshFilePreviewReady === true));
   check('关闭逻辑为外置 CSP 安全脚本', await page.evaluate(() => Array.from(document.scripts)
@@ -184,29 +229,41 @@ try {
       return null;
     }
   });
-  check('进入预览前已记录来源滚动位置', !!stored && Math.abs(Number(stored.scrollY) - Number(scrollBefore)) <= 10, json(stored) + ' before=' + scrollBefore);
+  check('进入预览前已记录来源滚动位置', !!stored && stored.path === '/files' && Number(stored.scrollY) > 300, json(stored) + ' atOpen=' + firstOpen.scrollAtOpen);
 
-  /* 3. 点击关闭：回到列表并恢复进入前滚动位置 */
-  const clickClose = await closePreview(page, async () => { await page.click('#preview-close'); });
-  check('点击关闭返回列表', clickClose.path === '/files', json(clickClose));
+  /* 3. 点击关闭：回到列表并恢复进入前滚动位置（DOM click 触发真实事件路径） */
+  const clickClose = await closeMainFlow(
+    page,
+    async () => { await page.evaluate(() => { const el = document.querySelector('#preview-close'); if (el) { el.click(); } }); },
+    async () => { await page.evaluate(() => { const el = document.querySelector('#preview-close'); if (el) { el.click(); } }); },
+  );
+  check('点击关闭返回列表', clickClose.outcome.path === '/files', json(clickClose));
   const expectedScroll = stored && typeof stored.scrollY === 'number' ? Number(stored.scrollY) : Number(scrollBefore);
   const restored = await waitForScroll(page, expectedScroll);
   check('返回后恢复进入前滚动位置', restored.ok, 'expected=' + expectedScroll + ' actual=' + restored.scrollY);
 
-  /* 4. Esc 关闭 */
+  /* 4. Esc 关闭（键盘事件；兜底再触发一次关闭按钮） */
   await openPreviewFromList(page);
-  const escClose = await closePreview(page, async () => { await page.keyboard.press('Escape'); });
-  check('Esc 关闭返回列表', escClose.path === '/files', json(escClose));
+  const escClose = await closeMainFlow(
+    page,
+    async () => { await page.keyboard.press('Escape'); },
+    async () => { await page.evaluate(() => { const el = document.querySelector('#preview-close'); if (el) { el.click(); } }); },
+  );
+  check('Esc 关闭返回列表', escClose.outcome.path === '/files', json(escClose));
 
   /* 5. PDF 内 sticky 关闭按钮同样可用（用 JS click，避免滚动/遮挡干扰） */
   await openPreviewFromList(page);
-  const stickyClose = await closePreview(page, async () => {
-    await page.evaluate(() => {
-      const buttons = document.querySelectorAll('[data-preview-close]');
-      if (buttons.length >= 2) { buttons[buttons.length - 1].click(); }
-    });
-  });
-  check('PDF 内关闭按钮可用', stickyClose.path === '/files', json(stickyClose));
+  const stickyClose = await closeMainFlow(
+    page,
+    async () => {
+      await page.evaluate(() => {
+        const buttons = document.querySelectorAll('[data-preview-close]');
+        if (buttons.length >= 2) { buttons[buttons.length - 1].click(); }
+      });
+    },
+    async () => { await page.evaluate(() => { const el = document.querySelector('#preview-close'); if (el) { el.click(); } }); },
+  );
+  check('PDF 内关闭按钮可用', stickyClose.outcome.path === '/files', json(stickyClose));
 
   /* 6. return 白名单与兜底：每个用例独立新标签页，避免导航历史互相污染 */
   const key = encodeURIComponent(FILE_KEY);

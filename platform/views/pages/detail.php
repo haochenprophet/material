@@ -294,7 +294,8 @@ if ($dbProduct !== null) {
 echo '</div>';
 
 echo '<div class="detail-specs">';
-echo CuiCard::render(CuiCard::header('规格参数', '查看手册') . CuiTable::render(['参数', '值'], array_map(static fn ($s) => [$s[0], $s[1]], $d['specs']), ['class' => 'compact static-table']));
+$specManualUrl = $dsPageUrl ?? ('/p/' . rawurlencode((string) ($id ?? 'p1')) . '/datasheet');
+echo CuiCard::render(CuiCard::header('规格参数', '', '<a class="link" href="' . CuiHtml::e(Cui::url($specManualUrl)) . '">查看手册</a>') . CuiTable::render(['参数', '值'], array_map(static fn ($s) => [$s[0], $s[1]], $d['specs']), ['class' => 'compact static-table']));
 echo '</div>';
 echo '</div>';
 
@@ -310,15 +311,17 @@ if ($materialId > 0) {
         $fileName = (string) ($mf['original_name'] ?? '');
         $roleLabel = FileLinkPolicy::roleLabel((string) ($mf['link_role'] ?? 'attachment'));
         $previewUrl = Cui::url('/files/view?key=' . rawurlencode($key) . '&return=' . rawurlencode($materialFilesReturn));
-        $preview = $key !== '' ? '<a href="' . $previewUrl . '">' . CuiHtml::e($fileName) . '</a>' : CuiHtml::e($fileName);
+        $downloadUrl = Cui::url('/files/download?key=' . rawurlencode($key));
+        $preview = $key !== '' ? '<a href="' . CuiHtml::e($previewUrl) . '" aria-label="预览文件：' . CuiHtml::e($fileName) . '">' . CuiHtml::e($fileName) . '</a>' : CuiHtml::e($fileName);
         if ((string) ($mf['mime_type'] ?? '') === 'image/png' || str_starts_with((string) ($mf['mime_type'] ?? ''), 'image/')) {
-            $preview = '<a href="' . $previewUrl . '"><img src="' . Cui::url('/files/raw?key=' . rawurlencode($key)) . '" alt="' . CuiHtml::e($fileName) . '" loading="lazy" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e5e5ea"></a>';
+            $preview = '<a href="' . CuiHtml::e($previewUrl) . '" aria-label="预览图片：' . CuiHtml::e($fileName) . '"><img src="' . Cui::url('/files/raw?key=' . rawurlencode($key)) . '" alt="' . CuiHtml::e($fileName) . '" loading="lazy" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e5e5ea"></a>';
         }
         $fileRows[] = [
             $preview,
             CuiHtml::e($roleLabel),
             CuiHtml::e(FilePolicy::formatBytes((int) ($mf['size_bytes'] ?? 0))),
-            '<a class="btn btn-sm" href="' . $previewUrl . '">预览</a>',
+            '<a class="btn btn-sm" href="' . CuiHtml::e($previewUrl) . '" aria-label="预览文件：' . CuiHtml::e($fileName) . '">预览</a>'
+                . ($key !== '' ? ' <a class="btn btn-sm" href="' . CuiHtml::e($downloadUrl) . '" aria-label="下载文件：' . CuiHtml::e($fileName) . '">下载</a>' : ''),
         ];
     }
     echo '<section class="service-panel" id="material-files"><div class="section-head"><h3>物料附件</h3><span>规格书 / 图纸 / 认证 / 图片 · ' . count($materialFiles) . ' 个文件</span></div>';

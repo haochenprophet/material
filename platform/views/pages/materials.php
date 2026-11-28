@@ -82,13 +82,17 @@ if ($canonicalRows === []) {
     $canonicalList = [];
     foreach ($canonicalRows as $m) {
         $listingId = (int) ($m['listing_id'] ?? 0);
+        $canonicalActions = $listingId > 0
+            ? '<a class="btn btn-sm" href="' . Cui::url('/p/' . $listingId) . '">查看商品</a> '
+                . '<a class="btn btn-sm" href="' . Cui::url('/p/' . $listingId . '/datasheet') . '">规格书</a>'
+            : '—';
         $canonicalList[] = [
             CuiHtml::e((string) ($m['part_number'] ?? '')),
             CuiHtml::e((string) ($m['name'] ?? '')),
             CuiHtml::e((string) ($m['category_key'] ?? '')),
             CuiBadge::render((string) ($m['lifecycle_status'] ?? 'unknown'), in_array((string) ($m['lifecycle_status'] ?? ''), ['active'], true) ? 'ok' : 'warn'),
             CuiBadge::render((string) ($m['datasheet_status'] ?? 'unknown'), in_array((string) ($m['datasheet_status'] ?? ''), ['available', 'uploaded', 'valid'], true) ? 'ok' : 'warn'),
-            $listingId > 0 ? '<a class="btn btn-sm" href="' . Cui::url('/p/' . $listingId) . '">查看商品</a>' : '—',
+            $canonicalActions,
             '<a class="btn btn-sm" href="' . Cui::url('/seller/listings/new?part_number=' . rawurlencode((string) ($m['part_number'] ?? '')) . '&title=' . rawurlencode((string) ($m['name'] ?? ''))) . '">上架</a>',
         ];
     }

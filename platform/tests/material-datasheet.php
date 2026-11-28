@@ -211,5 +211,52 @@ require PLATFORM_PATH . '/views/components/material-datasheet-panel.php';
 $emptyPanelHtml = (string) ob_get_clean();
 ds_check('面板无上传提示与生成版', str_contains($emptyPanelHtml, '暂无已上传规格书') && str_contains($emptyPanelHtml, '系统实时生成版'));
 
+/* ---------- 11. 规格书点击预览：文件名/按钮/历史附件全部可点 ---------- */
+$datasheet = MaterialDatasheet::panelData([], 1, 2, [[
+    'file_key' => 'k1', 'original_name' => '规格书.pdf', 'mime_type' => 'application/pdf', 'size_bytes' => 1024, 'link_role' => 'datasheet',
+]], [], [], '物料 A');
+ob_start();
+require PLATFORM_PATH . '/views/components/material-datasheet-panel.php';
+$previewPanelHtml = (string) ob_get_clean();
+ds_check('文件名可点击预览', str_contains($previewPanelHtml, 'aria-label="在线预览规格书：规格书.pdf"') && str_contains($previewPanelHtml, '/files/view?key=k1'));
+ds_check('预览链接带返回面板参数', str_contains($previewPanelHtml, 'return=%2Fp%2F2%23spec-sheet'));
+ds_check('上传文件同时提供预览与下载', str_contains($previewPanelHtml, '>预览</a>') && str_contains($previewPanelHtml, '>下载</a>') && str_contains($previewPanelHtml, '/files/download?key=k1'));
+ds_check('规格书面板不含内联脚本', !str_contains($previewPanelHtml, '<script'));
+
+$legacyPreviewPanel = MaterialDatasheet::panelData([], 42, 2, [], [], [
+    ['id' => 9, 'path' => '/uploads/materials/2026/11/a.pdf', 'mime' => 'application/pdf', 'size' => 100],
+    ['id' => 10, 'path' => '/uploads/materials/2026/11/b.html', 'mime' => 'text/html', 'size' => 200],
+], '物料 A');
+$datasheet = $legacyPreviewPanel;
+ob_start();
+require PLATFORM_PATH . '/views/components/material-datasheet-panel.php';
+$legacyPreviewHtml = (string) ob_get_clean();
+ds_check('历史附件可点击预览', str_contains($legacyPreviewHtml, '/p/2/datasheet?attachment=9') && str_contains($legacyPreviewHtml, 'aria-label="预览历史规格书：a.pdf"'));
+ds_check('历史附件预览带返回参数', str_contains($legacyPreviewHtml, 'return=%2Fp%2F2%23spec-sheet'));
+ds_check('历史附件可单独下载', str_contains($legacyPreviewHtml, 'attachment=9&amp;download=1') || str_contains($legacyPreviewHtml, 'attachment=9&download=1'));
+ds_check('历史非内联附件仍列出预览入口', str_contains($legacyPreviewHtml, '/p/2/datasheet?attachment=10') && str_contains($legacyPreviewHtml, 'HTML/Office/ZIP 不内联执行'));
+
+/* ---------- 12. 匿名只读：仅已上架物料的 public datasheet ---------- */
+$privateSha = str_repeat('d', 64);
+$privateFile = $fileRepo->create(1, 10, ['path' => substr($privateSha, 0, 2) . '/' . substr($privateSha, 2, 2) . '/' . $privateSha, 'size' => 301, 'sha256' => $privateSha, 'name' => '私有规格书.pdf', 'mime' => 'application/pdf'], 'material', 'private');
+$fileRepo->linkObject((int) $privateFile['id'], 'listing', '2', 'datasheet', false, 0, 1, '私有规格书', '/p/2');
+$publicSha = str_repeat('e', 64);
+$publicFile = $fileRepo->create(1, 10, ['path' => substr($publicSha, 0, 2) . '/' . substr($publicSha, 2, 2) . '/' . $publicSha, 'size' => 302, 'sha256' => $publicSha, 'name' => '公开规格书.pdf', 'mime' => 'application/pdf'], 'material', 'public');
+$fileRepo->linkObject((int) $publicFile['id'], 'listing', '2', 'datasheet', true, 0, 1, '公开规格书', '/p/2');
+$foundPublic = $fileRepo->findPublicDatasheet((string) $publicFile['file_key']);
+ds_check('公开已上架规格书匿名可预览', is_array($foundPublic) && (string) $foundPublic['file_key'] === (string) $publicFile['file_key']);
+ds_check('私有规格书匿名拒绝', $fileRepo->findPublicDatasheet((string) $privateFile['file_key']) === null);
+$pdo->exec("INSERT INTO listing (id,material_id,status) VALUES (99,42,'pending_review')");
+$pendingSha = str_repeat('f', 64);
+$pendingFile = $fileRepo->create(1, 10, ['path' => substr($pendingSha, 0, 2) . '/' . substr($pendingSha, 2, 2) . '/' . $pendingSha, 'size' => 303, 'sha256' => $pendingSha, 'name' => '待审规格书.pdf', 'mime' => 'application/pdf'], 'material', 'public');
+$fileRepo->linkObject((int) $pendingFile['id'], 'listing', '99', 'datasheet', true, 0, 1, '待审规格书', '/p/99');
+ds_check('未上架 listing 匿名拒绝', $fileRepo->findPublicDatasheet((string) $pendingFile['file_key']) === null);
+$manualSha = str_repeat('1', 64);
+$manualFile = $fileRepo->create(1, 10, ['path' => substr($manualSha, 0, 2) . '/' . substr($manualSha, 2, 2) . '/' . $manualSha, 'size' => 304, 'sha256' => $manualSha, 'name' => '手册.pdf', 'mime' => 'application/pdf'], 'material', 'public');
+$fileRepo->linkObject((int) $manualFile['id'], 'listing', '2', 'manual', true, 0, 1, '手册', '/p/2');
+ds_check('非 datasheet 角色匿名拒绝', $fileRepo->findPublicDatasheet((string) $manualFile['file_key']) === null);
+$emptyPdo = new PDO('sqlite::memory:');
+ds_check('缺表时匿名查询安全降级', (new PdoFileRepository($emptyPdo))->findPublicDatasheet('missing') === null);
+
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

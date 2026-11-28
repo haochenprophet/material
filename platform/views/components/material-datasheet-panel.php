@@ -17,6 +17,7 @@ $generated = (bool) ($datasheet['generated'] ?? true);
 $compat = (bool) ($datasheet['compat'] ?? false);
 $statusLabel = $hasUploaded ? '已上传规格书' : ($compat ? '历史资料兼容' : '暂无已上传规格书');
 $statusBadge = $hasUploaded ? CuiBadge::render($statusLabel, 'ok') : ($compat ? CuiBadge::render($statusLabel, 'warn') : CuiBadge::render($statusLabel, ''));
+$specSheetReturn = '/p/' . (int) ($datasheet['listing_id'] ?? 0) . '#spec-sheet';
 
 echo '<section class="service-panel" id="spec-sheet">';
 echo '<div class="section-head"><h3>规格书</h3><span>' . $statusBadge . ' · 文件中心优先</span></div>';
@@ -27,22 +28,30 @@ echo '<div class="buy-actions" style="margin:0 0 10px">'
 
 if ($hasUploaded) {
     $rows = [];
-    $specSheetReturn = '/p/' . (int) ($datasheet['listing_id'] ?? 0) . '#spec-sheet';
     foreach ($uploaded as $file) {
         $fileKey = (string) ($file['file_key'] ?? '');
         $name = (string) ($file['name'] ?? '规格书');
-        $viewLink = '<a class="btn btn-sm" href="' . CuiHtml::e(Cui::url('/files/view?key=' . rawurlencode($fileKey) . '&return=' . rawurlencode($specSheetReturn))) . '" aria-label="文件中心预览：' . CuiHtml::e($name) . '">文件中心预览</a>';
-        $downloadLink = '<a class="btn btn-sm" href="' . CuiHtml::e(Cui::url('/files/download?key=' . rawurlencode($fileKey))) . '" aria-label="下载规格书：' . CuiHtml::e($name) . '">下载</a>';
+        $viewUrl = Cui::url('/files/view?key=' . rawurlencode($fileKey) . '&return=' . rawurlencode($specSheetReturn));
+        $downloadUrl = Cui::url('/files/download?key=' . rawurlencode($fileKey));
+        $nameHtml = $fileKey !== ''
+            ? '<a href="' . CuiHtml::e($viewUrl) . '" aria-label="在线预览规格书：' . CuiHtml::e($name) . '">' . CuiHtml::e($name) . '</a>'
+            : CuiHtml::e($name);
+        $viewLink = $fileKey !== ''
+            ? '<a class="btn btn-sm" href="' . CuiHtml::e($viewUrl) . '" aria-label="文件中心预览：' . CuiHtml::e($name) . '">预览</a>'
+            : '';
+        $downloadLink = $fileKey !== ''
+            ? '<a class="btn btn-sm" href="' . CuiHtml::e($downloadUrl) . '" aria-label="下载规格书：' . CuiHtml::e($name) . '">下载</a>'
+            : '';
         $rows[] = [
-            CuiHtml::e($name),
+            $nameHtml,
             CuiHtml::e((string) ($file['mime'] ?? '')),
             FilePolicy::formatBytes((int) ($file['size'] ?? 0)),
             (string) ($file['source'] ?? '') === 'listing' ? '提报关联' : '物料关联',
-            $viewLink . ' ' . $downloadLink,
+            trim($viewLink . ' ' . $downloadLink),
         ];
     }
-    echo CuiTable::render(['规格书文件', '类型', '大小', '关联', '文件中心'], $rows, ['class' => 'static-table']);
-    echo '<p class="hint">已上传规格书优先：上方「查看/下载规格书」会打开文件中心（/files/view、/files/download）；文件中心同样支持在线预览与下载审计。</p>';
+    echo CuiTable::render(['规格书文件', '类型', '大小', '关联', '操作'], $rows, ['class' => 'static-table']);
+    echo '<p class="hint">点击文件名或「预览」打开文件中心在线预览；关闭预览会回到本页规格书面板。已上传规格书优先，下载走文件中心并保留审计。</p>';
 } else {
     echo '<div class="alert alert-info" role="status">暂无已上传规格书。</div>';
     if ($generated) {
@@ -54,11 +63,26 @@ if ($legacy !== [] || $external !== '') {
     echo '<div class="section-head" style="margin-top:12px"><h3 style="font-size:12.5px">历史资料兼容</h3><span>只读 · 保留不删除</span></div>';
     $rows = [];
     foreach ($legacy as $attachment) {
+        $attachmentId = (int) ($attachment['id'] ?? 0);
         $name = (string) ($attachment['name'] ?? '历史规格书');
-        $kind = (bool) ($attachment['external'] ?? false) ? '外部链接' : '历史附件';
-        $note = (bool) ($attachment['inline'] ?? false) ? '可在线查看' : '仅下载（HTML/Office/ZIP 不在浏览器内联执行）';
+        $isExternal = (bool) ($attachment['external'] ?? false);
+        $kind = $isExternal ? '外部链接' : '历史附件';
+        $note = $isExternal
+            ? '仅跳转，内容由第三方提供'
+            : ((bool) ($attachment['inline'] ?? false) ? '可在线预览' : '可查看信息并下载（HTML/Office/ZIP 不内联执行）');
         $size = (int) ($attachment['size'] ?? 0);
-        $rows[] = [CuiHtml::e($name), CuiHtml::e($kind), CuiHtml::e($note), $size > 0 ? FilePolicy::formatBytes($size) : '—'];
+        if ($isExternal) {
+            $url = (string) ($attachment['path'] ?? '');
+            $nameHtml = '<a href="' . CuiHtml::e($url) . '" target="_blank" rel="noopener noreferrer nofollow ugc" aria-label="外部数据手册（新标签打开）">' . CuiHtml::e($name) . '</a>';
+            $actions = '<a class="btn btn-sm" href="' . CuiHtml::e($url) . '" target="_blank" rel="noopener noreferrer nofollow ugc">打开</a>';
+        } else {
+            $previewUrl = Cui::url('/p/' . (int) ($datasheet['listing_id'] ?? 0) . '/datasheet?attachment=' . $attachmentId . '&return=' . rawurlencode($specSheetReturn));
+            $downloadUrl = Cui::url('/p/' . (int) ($datasheet['listing_id'] ?? 0) . '/datasheet?attachment=' . $attachmentId . '&download=1');
+            $nameHtml = '<a href="' . CuiHtml::e($previewUrl) . '" aria-label="预览历史规格书：' . CuiHtml::e($name) . '">' . CuiHtml::e($name) . '</a>';
+            $actions = '<a class="btn btn-sm" href="' . CuiHtml::e($previewUrl) . '" aria-label="预览历史规格书：' . CuiHtml::e($name) . '">预览</a>'
+                . ' <a class="btn btn-sm" href="' . CuiHtml::e($downloadUrl) . '" aria-label="下载历史规格书：' . CuiHtml::e($name) . '">下载</a>';
+        }
+        $rows[] = [$nameHtml, CuiHtml::e($kind), CuiHtml::e($note), $size > 0 ? FilePolicy::formatBytes($size) : '—', $actions];
     }
     if ($external !== '') {
         $rows[] = [
@@ -66,8 +90,10 @@ if ($legacy !== [] || $external !== '') {
             '外部链接',
             '仅跳转，内容由第三方提供',
             '—',
+            '<a class="btn btn-sm" href="' . CuiHtml::e($external) . '" target="_blank" rel="noopener noreferrer nofollow ugc">打开</a>',
         ];
     }
-    echo CuiTable::render(['资料', '来源', '说明', '大小'], $rows, ['class' => 'static-table']);
+    echo CuiTable::render(['资料', '来源', '说明', '大小', '操作'], $rows, ['class' => 'static-table']);
+    echo '<p class="hint">点击文件名或「预览」查看单份历史资料；关闭预览返回本面板。历史 HTML/Office/ZIP 只提供信息页与下载，不在浏览器内联执行。</p>';
 }
 echo '</section>';

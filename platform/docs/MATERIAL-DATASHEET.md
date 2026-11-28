@@ -44,6 +44,26 @@ sc_file_object_link(file_id, object_type='listing',  object_id=<listing.id>,  li
 待审核 listing 的规格书仅店主（`store_id` 匹配 `MerchantContext::storeId()`）或管理员可访问；
 已 `listed` 后按文件可见性公开。无权访问返回 404，避免泄露待审对象存在性。
 
+### 点击预览（全部规格书 / 文档）
+
+物料详情 `/p/{listing_id}` 的规格书与附件统一支持点击预览：
+
+- **文件中心已上传规格书**：面板中文件名和「预览」按钮都指向
+  `/files/view?key=...&return=/p/{id}#spec-sheet`；关闭预览回到规格书面板，
+  滚动位置由 `public/assets/js/file-preview.js` 恢复（外置脚本，无内联脚本）。
+- **历史 `material_attachment`**：每份资料可单独点击
+  `/p/{id}/datasheet?attachment=<attachment_id>` 预览；PDF/图片走内联 iframe，
+  文本/CSV/HTML 源码只读展示；`&raw=1` 内联读取，`&download=1` 单独下载。
+  HTML/Office/ZIP 只提供信息页与下载，不在浏览器内联执行。
+- **物料附件区**：`link_role` 为规格书/图纸/认证/图片/手册/附件的文件，文件名与
+  「预览」按钮均可点击，并带「下载」按钮；链接都带 `return=/p/{id}#material-files`。
+- **未登录访客**：仅「已上架物料的 public datasheet」可通过
+  `/files/view`、`/files/raw`、`/files/download` 只读预览/下载；普通文件仍跳登录。
+  未带 `return` 直接打开预览时，关闭回退到关联物料页（`/p/{id}#spec-sheet`），
+  不会落到 `/files` 登录页；`file-preview.js` 始终由预览页外置加载。
+- **列表入口**：物料主数据 `/materials` 的真实物料库、品类报价列表都增加「规格书」入口，
+  可直接进入 `/p/{id}/datasheet`。
+
 ## 3. 实时生成规格书（不伪造）
 
 `MaterialDatasheet::fields()` 只读取数据库已有字段：名称、型号/MPN、编码、品牌、生命周期、规格书状态、
@@ -90,15 +110,16 @@ RoHS、REACH、重量、尺寸、描述、属性摘要（JSON 展开）、数据
 ## 6. 测试
 
 ```text
-php platform/tests/material-datasheet.php       # 59 PASS：白名单/字段/生成 HTML/历史兼容/仓储/面板
-php platform/tests/file-management-e2e.php      # 111 PASS：真实 HTTP（含卖家提报规格书全链路）
-php platform/tests/a11y.php                     # 85 PASS：物料详情规格书面板与生成页可访问性
-php platform/bin/verify.php                     # 全量自检
+php platform/tests/material-datasheet.php       # 72 PASS：白名单/字段/生成 HTML/历史兼容/仓储/面板/点击预览/匿名只读
+php platform/tests/file-management-e2e.php      # 125 PASS：真实 HTTP（含卖家提报规格书、匿名预览、历史附件逐份预览）
+php platform/tests/a11y.php                     # 92 PASS：物料详情规格书面板与生成页可访问性
+php platform/bin/verify.php                     # 全量自检（新增/改动文件后需更新 manifest）
 php platform/bin/release-check.php              # 全量发布检查
 ```
 
 E2E 覆盖：提报表单含规格书字段 → multipart 上传 → `sc_file` + material/listing 两条 datasheet 关联 →
-店主查看/下载跳文件中心 → 他人 404 → listed 后匿名跳文件中心 → 无规格书时生成版查看/下载（含「未提供」）→
+店主查看/下载跳文件中心 → 他人 404 → listed 后匿名跳文件中心 → 匿名预览/内联/下载公开规格书 →
+匿名预览关闭回关联物料页 → 历史 `material_attachment` 逐份预览/内联/下载 → 无规格书时生成版查看/下载（含「未提供」）→
 CSRF 失败拒绝、买家无权限、非白名单文件拒绝且不产生物料。
 
 ## 7. 未完成 / 后续
@@ -107,4 +128,5 @@ CSRF 失败拒绝、买家无权限、非白名单文件拒绝且不产生物料
 2. 历史 `material_attachment` 未回填为 `sc_file`（需人工确认路径/哈希，按迁移台账执行，不在本轮）；
 3. 病毒扫描、对象存储、分片上传仍在 roadmap；
 4. 规格书版本对比/审阅流、供应商多语言规格书未实现；
-5. 物料列表页未展示「有规格书」标识（可加一次聚合查询）。
+5. 物料列表已提供「规格书」入口；批量覆盖统计/缩略图仍需一次聚合查询；
+6. 匿名只读仅限「public + 已上架 listing + datasheet 关联」；私有、待审、普通文件仍要求登录。

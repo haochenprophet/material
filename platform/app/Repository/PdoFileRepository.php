@@ -138,6 +138,41 @@ final class PdoFileRepository
         return is_array($r) ? $r : null;
     }
 
+    /**
+     * 匿名可只读预览的公开物料规格书：
+     * - 文件本身 public + active；
+     * - 关联角色为 datasheet，且所属 material/listing 已上架（status=listed）。
+     *
+     * 仅用于「物料规格书」的未登录预览；普通文件仍要求登录，避免扩大文件中心权限边界。
+     *
+     * @return array<string,mixed>|null
+     */
+    public function findPublicDatasheet(string $fileKey): ?array
+    {
+        $fileKey = trim($fileKey);
+        if ($fileKey === '') {
+            return null;
+        }
+        $sql = "SELECT f.* FROM sc_file f
+            WHERE f.file_key=? AND f.status='active' AND f.visibility='public'
+              AND EXISTS (
+                SELECT 1 FROM sc_file_object_link l
+                JOIN listing li ON li.deleted_at IS NULL AND li.status='listed'
+                  AND ((l.object_type='listing' AND li.id = l.object_id)
+                    OR (l.object_type='material' AND li.material_id = l.object_id))
+                WHERE l.file_id=f.id AND l.link_role='datasheet' AND l.unlinked_at IS NULL
+              )
+            LIMIT 1";
+        try {
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([$fileKey]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            return is_array($row) ? $row : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
     /** @return array<string,mixed>|null */
     public function findOwned(string $fileKey, int $userId, bool $includeTrashed = false): ?array
     {

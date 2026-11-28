@@ -140,7 +140,7 @@ if ($offers === []) {
         echo '<div class="offer-desc">' . CuiHtml::e((string) $o['description']) . '</div>';
         echo '<div class="offer-tags"><span>' . CuiHtml::e($subName) . '</span>' . ($pkg !== '' ? '<span>封装 ' . CuiHtml::e($pkg) . '</span>' : '') . '<span>批次 ' . CuiHtml::e((string) $o['grade']) . '</span><span>' . CuiHtml::e($condition) . '</span></div>';
         echo '<div class="offer-meta"><span>库存 <b>' . number_format((float) $o['quantity'], 0) . '</b></span><span>交期 <b>' . (int) $o['lead_time_days'] . ' 天</b></span><span>质保 ' . (int) $o['warranty_days'] . ' 天</span>' . ($param !== '' ? '<span class="offer-param">' . CuiHtml::e($param) . '</span>' : '') . '</div>';
-        echo '<div class="offer-foot"><span class="tiny">料号 ' . CuiHtml::e((string) $o['part_number']) . '</span><a class="link" href="' . Cui::url('/p/' . (int) $o['listing_id']) . '">查看参数与商家 →</a></div>';
+        echo '<div class="offer-foot"><span class="tiny">料号 ' . CuiHtml::e((string) $o['part_number']) . '</span><a class="link" href="' . Cui::url('/p/' . (int) $o['listing_id']) . '">查看参数与商家 →</a> <a class="link" href="' . Cui::url('/p/' . (int) $o['listing_id'] . '/datasheet') . '">规格书</a></div>';
         echo '</article>';
     }
     echo '</div>';

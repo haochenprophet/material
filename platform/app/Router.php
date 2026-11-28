@@ -1141,6 +1141,10 @@ final class CuiRouter
                     $userId,
                     $userId !== null ? $repo->enterpriseIdForUser($userId) : null
                 );
+                if ($access === null && $userId === null && trim((string) ($_GET['token'] ?? '')) === '') {
+                    // 物料规格书例外：已上架物料的 public datasheet 允许匿名只读下载。
+                    $access = self::publicDatasheetAccess($repo, (string) ($_GET['key'] ?? ''));
+                }
                 if ($access === null) {
                     // 分享令牌无效 → 404（资源不存在）；无凭证访问 → 401 触发登录语义。
                     http_response_code(trim((string) ($_GET['token'] ?? '')) !== '' ? 404 : ($userId === null ? 401 : 404));
@@ -1174,6 +1178,10 @@ final class CuiRouter
                     $userId,
                     $userId !== null ? $repo->enterpriseIdForUser($userId) : null
                 );
+                if ($access === null && $userId === null && trim((string) ($_GET['token'] ?? '')) === '') {
+                    // 物料规格书例外：已上架物料的 public datasheet 允许匿名只读内联。
+                    $access = self::publicDatasheetAccess($repo, (string) ($_GET['key'] ?? ''));
+                }
                 if ($access === null) {
                     // 分享令牌无效 → 404（资源不存在）；无凭证访问 → 401 触发登录语义。
                     http_response_code(trim((string) ($_GET['token'] ?? '')) !== '' ? 404 : ($userId === null ? 401 : 404));
@@ -1197,18 +1205,26 @@ final class CuiRouter
                 $key = trim((string) ($_GET['key'] ?? ''));
                 $shareToken = trim((string) ($_GET['token'] ?? ''));
                 $returnUrl = self::filePreviewReturnUrl();
+                $access = null;
                 if ($shareToken === '' && $userId === null) {
-                    $next = '/files/view?' . http_build_query(['key' => $key, 'return' => $returnUrl]);
-                    header('Location: ' . Cui::url('/login?next=' . rawurlencode($next)));
-                    return;
+                    // 物料规格书例外：已上架物料的 public datasheet 允许匿名只读预览；
+                    // 普通文件保持“未登录先登录”的原有边界。
+                    $access = self::publicDatasheetAccess($repo, $key);
+                    if ($access === null) {
+                        $next = '/files/view?' . http_build_query(['key' => $key, 'return' => $returnUrl]);
+                        header('Location: ' . Cui::url('/login?next=' . rawurlencode($next)));
+                        return;
+                    }
+                } else {
+                    $access = self::resolveFileAccess($repo, $key, $shareToken, $userId, $userId !== null ? $repo->enterpriseIdForUser($userId) : null, true);
                 }
-                $access = self::resolveFileAccess($repo, $key, $shareToken, $userId, $userId !== null ? $repo->enterpriseIdForUser($userId) : null, true);
                 if ($access === null) { CuiPage::notFound('文件不存在或无权访问'); return; }
                 $file = $access['file'];
                 $isOwner = (bool) $access['owner'];
-                // 分享访客没有文件管理权限：关闭预览默认回站点首页，避免落到登录页。
-                if ($returnUrl === '/files' && (bool) $access['via_share']) {
-                    $returnUrl = '/';
+                $links = $repo->objectsForFile((int) $file['id']);
+                // 分享访客/匿名规格书没有文件管理权限：关闭预览默认回关联物料或首页，避免落到登录页。
+                if ($returnUrl === '/files' && ((bool) $access['via_share'] || $userId === null)) {
+                    $returnUrl = self::fileViewFallbackReturn($links) ?: '/';
                 }
                 $trashed = (string) $file['status'] === 'trashed';
                 $kind = FilePolicy::previewKind((string) $file['original_name'], (string) $file['mime_type']);
@@ -1247,7 +1263,7 @@ final class CuiRouter
                     'csvPreview' => $csvPreview,
                     'previewError' => $previewError,
                     'versions' => $versions,
-                    'links' => $repo->objectsForFile((int) $file['id']),
+                    'links' => $links,
                     'rawUrl' => self::fileUrl('/files/raw', $file, $shareToken),
                     'downloadUrl' => self::fileUrl('/files/download', $file, $shareToken),
                     'editUrl' => $isOwner ? self::fileUrl('/files/edit', $file, '') : '',
@@ -3003,6 +3019,45 @@ final class CuiRouter
         return null;
     }
 
+    /**
+     * 匿名只读访问「已上架物料的公开规格书」；其他文件仍返回 null 并走登录流程。
+     *
+     * @return array{file:array<string,mixed>,share_id:?int,owner:bool,via_share:bool}|null
+     */
+    private static function publicDatasheetAccess(PdoFileRepository $repo, string $key): ?array
+    {
+        try {
+            $file = $repo->findPublicDatasheet($key);
+        } catch (Throwable) {
+            return null;
+        }
+        if ($file === null) {
+            return null;
+        }
+        return ['file' => $file, 'share_id' => null, 'owner' => false, 'via_share' => false];
+    }
+
+    /**
+     * 预览页关闭兜底：优先回到文件关联的物料页（/p/...），避免匿名/分享访客落到 /files 登录页。
+     *
+     * @param array<int,array<string,mixed>> $links
+     */
+    private static function fileViewFallbackReturn(array $links): string
+    {
+        foreach ($links as $link) {
+            $url = self::sanitizeFileReturnPath((string) ($link['object_url'] ?? ''));
+            if ($url === '') {
+                continue;
+            }
+            $path = (string) (parse_url($url, PHP_URL_PATH) ?: '');
+            if (!str_starts_with($path, '/p/')) {
+                continue;
+            }
+            return str_contains($url, '#') ? $url : $url . '#spec-sheet';
+        }
+        return '';
+    }
+
     /** 文件内容响应头：MIME 白名单校验 + attachment/inline + 防嗅探/防索引。 */
     private static function sendFileHeaders(array $file, string $path, bool $inline): void
     {
@@ -3150,6 +3205,13 @@ final class CuiRouter
                 'download' => $download,
             ];
 
+            // 0) 指定历史附件：支持逐份预览/下载，不再只能打开第一份。
+            $attachmentId = (int) ($_GET['attachment'] ?? 0);
+            if ($attachmentId > 0) {
+                self::materialLegacyPreview($panel, $attachmentId, $download, $title, $materialUrl, $logBase);
+                return;
+            }
+
             // 1) 文件中心已上传规格书：优先打开 /files/view 与 /files/download。
             if ($panel['uploaded'] !== []) {
                 $fileKey = (string) $panel['uploaded'][0]['file_key'];
@@ -3209,6 +3271,123 @@ final class CuiRouter
             AppLog::error(__FILE__, $e);
             CuiPage::notFound('规格书暂不可用');
         }
+    }
+
+    /**
+     * 历史规格书附件预览：按 material_attachment.id 精确打开单份资料，
+     * 复用文件预览页的关闭/返回契约（data-preview-close + return，无内联脚本）。
+     *
+     * @param array<string,mixed> $panel MaterialDatasheet::panelData 结果
+     * @param array<string,mixed> $logBase
+     */
+    private static function materialLegacyPreview(array $panel, int $attachmentId, bool $download, string $title, string $materialUrl, array $logBase): void
+    {
+        $attachment = null;
+        foreach ((array) ($panel['legacy'] ?? []) as $row) {
+            if (is_array($row) && (int) ($row['id'] ?? 0) === $attachmentId) {
+                $attachment = $row;
+                break;
+            }
+        }
+        if ($attachment === null) {
+            CuiPage::notFound('规格书附件不存在');
+            return;
+        }
+        $path = (string) ($attachment['path'] ?? '');
+        if (!empty($attachment['external'])) {
+            if (preg_match('#^https?://#i', $path) !== 1 || preg_match('/[\x00-\x1F\x7F\s]/', $path) === 1) {
+                CuiPage::notFound('规格书附件不可用');
+                return;
+            }
+            AppLog::info('material.datasheet.' . ($download ? 'download' : 'view'), $logBase + ['source' => 'legacy-external', 'attachment_id' => $attachmentId]);
+            header('Location: ' . $path);
+            return;
+        }
+        $localPath = MaterialDatasheet::localLegacyPath($path);
+        if ($localPath === null) {
+            CuiPage::notFound('规格书附件不可用');
+            return;
+        }
+        if ($download) {
+            AppLog::info('material.datasheet.download', $logBase + ['source' => 'legacy', 'attachment_id' => $attachmentId]);
+            self::sendLegacyDatasheet($localPath, $attachment, true);
+            return;
+        }
+        if (!empty($_GET['raw'])) {
+            // 供图片/PDF 预览页 iframe 内联读取；HTML/Office/ZIP 仍强制 attachment。
+            self::sendLegacyDatasheet($localPath, $attachment, false);
+            return;
+        }
+        $name = MaterialDatasheet::legacyFileName($attachment);
+        $mime = (string) ($attachment['mime'] ?? '');
+        $kind = FilePolicy::previewKind($name, $mime);
+        $rawUrl = $materialUrl . '/datasheet?attachment=' . $attachmentId . '&raw=1';
+        $downloadUrl = $materialUrl . '/datasheet?attachment=' . $attachmentId . '&download=1';
+        $returnUrl = self::sanitizeFileReturnPath((string) ($_GET['return'] ?? ''));
+        if ($returnUrl === '') {
+            $returnUrl = $materialUrl . '#spec-sheet';
+        }
+        $textPreview = null;
+        $csvPreview = null;
+        $previewError = null;
+        if (in_array($kind, ['text', 'csv', 'markup'], true)) {
+            try {
+                if ((int) ($attachment['size'] ?? 0) > FilePolicy::PREVIEW_MAX_BYTES) {
+                    $previewError = '文件大于 ' . FilePolicy::formatBytes(FilePolicy::PREVIEW_MAX_BYTES) . '，不提供在线预览，请下载查看。';
+                } else {
+                    $raw = (string) file_get_contents($localPath, false, null, 0, FilePolicy::PREVIEW_MAX_BYTES);
+                    $parsed = FilePreview::text($raw);
+                    if (!$parsed['ok']) {
+                        $previewError = '文件编码无法解析（' . $parsed['reason'] . '），请下载查看。';
+                    } else {
+                        $textPreview = $parsed;
+                        if ($kind === 'csv') {
+                            $csvPreview = FilePreview::csv($parsed['text']);
+                        }
+                    }
+                }
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                $previewError = '文件内容读取失败，请下载查看。';
+            }
+        }
+        AppLog::info('material.datasheet.view', $logBase + ['source' => 'legacy-preview', 'attachment_id' => $attachmentId]);
+        CuiPage::render('file-view', [
+            'fileInfo' => [
+                'file_key' => '',
+                'original_name' => $name,
+                'size_bytes' => (int) ($attachment['size'] ?? 0),
+                'mime_type' => $mime,
+                'sha256' => (string) ($attachment['sha256'] ?? ''),
+                'category' => 'material',
+                'visibility' => 'public',
+                'version' => 1,
+                'download_count' => 0,
+                'created_at' => '',
+                'updated_at' => '',
+            ],
+            'isOwner' => false,
+            'viaShare' => false,
+            'shareToken' => '',
+            'returnUrl' => $returnUrl,
+            'trashed' => false,
+            'kind' => $kind,
+            'textPreview' => $textPreview,
+            'csvPreview' => $csvPreview,
+            'previewError' => $previewError,
+            'versions' => [],
+            'links' => [[
+                'object_type' => 'material',
+                'object_id' => (string) ($panel['material_id'] ?? ''),
+                'object_label' => $title,
+                'object_url' => $materialUrl,
+                'link_role' => 'datasheet',
+                'is_primary' => 1,
+            ]],
+            'rawUrl' => $rawUrl,
+            'downloadUrl' => $downloadUrl,
+            'editUrl' => '',
+        ], ['title' => $name . ' · 规格书预览', 'active' => 'search', 'robots' => 'noindex,nofollow', 'description' => '物料历史规格书只读预览；关闭后返回物料详情。']);
     }
 
     /** 演示模式规格书：仅使用 DemoData 字段，明确标注演示数据。 */

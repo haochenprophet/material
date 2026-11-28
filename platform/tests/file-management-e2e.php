@@ -93,6 +93,8 @@ function fm_cleanup(): void
     }
     $filesRoot = (string) ($GLOBALS['filesRoot'] ?? '');
     if ($filesRoot !== '') { fm_rmdir($filesRoot); }
+    $legacyDir = (string) ($GLOBALS['legacyDir'] ?? '');
+    if ($legacyDir !== '') { fm_rmdir($legacyDir); }
 }
 
 /** 内部测试临时目录清理（只删本次运行自建文件，不触碰业务数据）。 */
@@ -580,6 +582,31 @@ try {
     fm_check('listed 后匿名下载跳文件中心', $dsAnonDownload['status'] === 302 && str_contains($dsAnonDownload['headers'], '/files/download?key=' . $sellKey));
     $dsFileView = fm_http('GET', $base . '/files/view?key=' . rawurlencode($sellKey), null, $daveJar);
     fm_check('规格书文件可在线预览', $dsFileView['status'] === 200 && str_contains($dsFileView['body'], 'fm-ds.pdf') && str_contains($dsFileView['body'], '<iframe'), 'status=' . $dsFileView['status']);
+    $dsAnonPreview = fm_http('GET', $base . '/files/view?key=' . rawurlencode($sellKey) . '&return=' . rawurlencode('/p/' . $listingId . '#spec-sheet'), null, $anonJar);
+    fm_check('匿名可预览已上架公开规格书', $dsAnonPreview['status'] === 200 && str_contains($dsAnonPreview['body'], 'fm-ds.pdf') && str_contains($dsAnonPreview['body'], '<iframe'), 'status=' . $dsAnonPreview['status']);
+    $dsAnonDirect = fm_http('GET', $base . '/files/view?key=' . rawurlencode($sellKey), null, $anonJar);
+    fm_check('匿名预览关闭回关联物料', $dsAnonDirect['status'] === 200 && str_contains($dsAnonDirect['body'], 'data-return="/p/' . $listingId . '#spec-sheet"') && str_contains($dsAnonDirect['body'], '/assets/js/file-preview.js'), 'status=' . $dsAnonDirect['status']);
+    $dsAnonRaw = fm_http('GET', $base . '/files/raw?key=' . rawurlencode($sellKey), null, $anonJar);
+    fm_check('匿名可内联读取公开规格书', $dsAnonRaw['status'] === 200 && str_contains($dsAnonRaw['headers'], 'inline'));
+    $dsAnonDownloadFile = fm_http('GET', $base . '/files/download?key=' . rawurlencode($sellKey), null, $anonJar);
+    fm_check('匿名可下载公开规格书', $dsAnonDownloadFile['status'] === 200 && str_contains($dsAnonDownloadFile['headers'], 'attachment'));
+
+    /* 18b. 历史 material_attachment：逐份预览/下载（不迁移、不删除） */
+    $legacyDir = $publicDir . '/uploads/fm-legacy-' . $runId;
+    if (!is_dir($legacyDir)) { mkdir($legacyDir, 0775, true); }
+    $GLOBALS['legacyDir'] = $legacyDir;
+    $legacyPdfPath = $legacyDir . '/legacy-spec.pdf';
+    file_put_contents($legacyPdfPath, "%PDF-1.4\n% legacy datasheet\n");
+    $legacyInsert = $pdo->prepare("INSERT INTO material_attachment (material_id,type,path,mime,size,is_primary,sort) VALUES (?,?,?,?,?,1,0)");
+    $legacyInsert->execute([$materialId, 'datasheet', '/uploads/fm-legacy-' . $runId . '/legacy-spec.pdf', 'application/pdf', (int) filesize($legacyPdfPath)]);
+    $legacyAttachId = (int) $pdo->lastInsertId();
+    $legacyPreview = fm_http('GET', $base . '/p/' . $listingId . '/datasheet?attachment=' . $legacyAttachId . '&return=' . rawurlencode('/p/' . $listingId . '#spec-sheet'), null, $anonJar);
+    fm_check('历史规格书可逐份预览', $legacyPreview['status'] === 200 && str_contains($legacyPreview['body'], 'legacy-spec.pdf') && str_contains($legacyPreview['body'], 'data-preview-close') && str_contains($legacyPreview['body'], '<iframe'), 'status=' . $legacyPreview['status']);
+    fm_check('历史规格书预览可返回物料', str_contains($legacyPreview['body'], 'data-return="/p/' . $listingId . '#spec-sheet"') && str_contains($legacyPreview['body'], '/assets/js/file-preview.js'));
+    $legacyRaw = fm_http('GET', $base . '/p/' . $listingId . '/datasheet?attachment=' . $legacyAttachId . '&raw=1', null, $anonJar);
+    fm_check('历史规格书可内联读取', $legacyRaw['status'] === 200 && str_contains($legacyRaw['headers'], 'inline'));
+    $legacyDownload = fm_http('GET', $base . '/p/' . $listingId . '/datasheet?attachment=' . $legacyAttachId . '&download=1', null, $anonJar);
+    fm_check('历史规格书可单独下载', $legacyDownload['status'] === 200 && str_contains($legacyDownload['headers'], 'attachment'));
 
     /* 19. 无已上传规格书：实时生成可查看/可下载（不造假） */
     $submit2 = fm_post_multipart($base, '/seller/listings', $daveJar, [
