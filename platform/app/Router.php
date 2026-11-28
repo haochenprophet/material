@@ -3406,6 +3406,14 @@ final class CuiRouter
                 $message = $result['awarded']
                     ? '授标完成（' . $result['mode'] . '）：合计 ¥' . number_format((float) ($result['totals']['total'] ?? 0), 2)
                     : '未授标：' . (string) ($result['award']['notice'] ?? '无有效报价');
+                if (($result['awarded'] ?? false) === true) {
+                    try {
+                        $orders = (new RfqOrderService($pdo))->convert($rfqNo, $result, $buyerId);
+                        if ($orders !== []) {
+                            $message .= '；订单 ' . implode('、', array_map(static fn (array $o): string => (string) $o['order_no'], $orders));
+                        }
+                    } catch (Throwable $e) { $message .= '；订单转换失败：' . $e->getMessage(); }
+                }
                 $redirect = '/buyer/rfqs?rfq_no=' . rawurlencode($rfqNo);
             } else {
                 throw ProcurementException::notFound('未知采购动作');
@@ -3737,6 +3745,14 @@ final class CuiRouter
                     $message = $result['awarded']
                         ? '授标完成（' . $result['mode'] . '）：合计 ¥' . number_format((float) ($result['totals']['total'] ?? 0), 2)
                         : '未授标：' . (string) ($result['award']['notice'] ?? '无有效报价');
+                    if (($result['awarded'] ?? false) === true) {
+                        try {
+                            $orders = (new RfqOrderService($pdo))->convert($rfqNo, $result, $buyerId);
+                            if ($orders !== []) {
+                                $message .= '；订单 ' . implode('、', array_map(static fn (array $o): string => (string) $o['order_no'], $orders));
+                            }
+                        } catch (Throwable $e) { $message .= '；订单转换失败：' . $e->getMessage(); }
+                    }
                     $redirect = '/buyer/comparisons?rfq_no=' . rawurlencode($rfqNo);
                 } else {
                     throw ProcurementException::notFound('未知比价动作');
