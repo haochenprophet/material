@@ -95,6 +95,20 @@ final class OrderLifecycleService
             $stmt->execute([$orderNo]);
             $o = $stmt->fetch(PDO::FETCH_ASSOC);
             if (!is_array($o)) { throw new RuntimeException('订单不存在'); }
+            $existing = $this->pdo->prepare('SELECT s.settlement_no,s.gross_amount,s.commission,s.service_fee,s.net_amount FROM settlement_line sl JOIN settlement s ON s.id=sl.settlement_id WHERE sl.order_id=? ORDER BY sl.id DESC LIMIT 1');
+            $existing->execute([(int) $o['id']]);
+            $dup = $existing->fetch(PDO::FETCH_ASSOC);
+            if (is_array($dup)) {
+                $this->pdo->commit();
+                return [
+                    'settlement_no' => (string) $dup['settlement_no'],
+                    'gross' => (float) $dup['gross_amount'],
+                    'commission' => (float) $dup['commission'],
+                    'service_fee' => (float) $dup['service_fee'],
+                    'net' => (float) $dup['net_amount'],
+                    'duplicate' => true,
+                ];
+            }
             if ((string) $o['status'] !== 'paid') { throw new RuntimeException('只有已支付订单可结算'); }
             $gross = (float) $o['total']; $commission = round($gross * 0.05, 4); $service = round($gross * 0.01, 4); $net = round($gross - $commission - $service, 4);
             $settleNo = 'ST-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 8));

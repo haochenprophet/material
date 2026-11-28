@@ -26,6 +26,8 @@ $s=$svc->settle($o['order_no'],'2026-11-01','2026-11-30');
 ol_check('结算',$s['gross']===1130.0&&$s['commission']===56.5);
 ol_check('净额',$s['net']===1062.2);
 ol_check('订单完成',$pdo->query('SELECT status FROM sales_order')->fetchColumn()==='completed');
+$s2=$svc->settle($o['order_no'],'2026-11-01','2026-11-30');
+ol_check('结算幂等返回既有值',$s2['duplicate']===true&&$s2['settlement_no']===$s['settlement_no']&&abs($s2['commission']-$s['commission'])<0.001);
 $dup=$svc->placeOrder(1,2,3,1,[['material_id'=>1,'qty'=>1,'unit_price'=>1]],'wechat','idem-e2e-1');
 ol_check('幂等下单',$dup['duplicate']===true);
 $bad=false;try{$svc->placeOrder(1,2,3,1,[['material_id'=>1,'qty'=>999,'unit_price'=>1]],'wechat','idem-bad');}catch(RuntimeException){$bad=true;}ol_check('库存不足拒绝',$bad);
