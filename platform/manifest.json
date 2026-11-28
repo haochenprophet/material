@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T00:26:29+08:00",
+    "generated_at": "2026-11-29T00:29:49+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1697,9 +1697,9 @@
             "mtime": "2026-11-27T00:53:29+08:00"
         },
         "app/Repository/PdoFileRepository.php": {
-            "size": 28981,
-            "sha256": "e64ce402cc2d0c17de240e6ff8f8ee980f6657c9d34fd270894e5ff278ffbb77",
-            "mtime": "2026-11-29T00:26:23+08:00"
+            "size": 29320,
+            "sha256": "2a4b0346ae5b43b906a83dfae45114ae57ac733b451e2ba31c7c429c84ac3cca",
+            "mtime": "2026-11-29T00:29:36+08:00"
         },
         "app/Repository/PdoFinanceRepository.php": {
             "size": 9968,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 10737,
-            "sha256": "abcca30de41646beb81038527a1c669ed09e3c26caf90563059b23a51744dd44",
-            "mtime": "2026-11-29T00:26:27+08:00"
+            "size": 10934,
+            "sha256": "f121c1ff956da265b97f8e58ef2a98ae08a1df5b964c1f9eefbc7d806742a77b",
+            "mtime": "2026-11-29T00:29:47+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T00:23:30+08:00"
+            "mtime": "2026-11-29T00:27:03+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7832,9 +7832,9 @@
             "mtime": "2026-11-28T21:12:29+08:00"
         },
         "tests/file-management.php": {
-            "size": 16477,
-            "sha256": "85a44d5e431cea5b04fe514cd320cbc1cb9fd88c8bfd3371cf2a95d9f54db764",
-            "mtime": "2026-11-29T00:26:23+08:00"
+            "size": 17173,
+            "sha256": "154e8e4f663048f5df36830c8c21c52054a86d6d12481e85495f2ec1c94bccea",
+            "mtime": "2026-11-29T00:29:43+08:00"
         },
         "tests/file-preview-browser.mjs": {
             "size": 15066,

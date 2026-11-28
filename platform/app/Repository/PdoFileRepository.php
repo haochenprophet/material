@@ -370,13 +370,21 @@ final class PdoFileRepository
     public function logDownload(int $fileId, ?int $userId, string $ip = '', ?int $shareId = null): void
     {
         $ip = substr(preg_replace('/[^0-9a-fA-F:.,]/', '', $ip) ?? '', 0, 64);
-        $stmt = $this->pdo->prepare('INSERT INTO sc_file_download (file_id,user_id,ip) VALUES (?,?,?)');
-        $stmt->execute([$fileId, $userId, $ip]);
-        $stmt = $this->pdo->prepare('UPDATE sc_file SET download_count=download_count+1 WHERE id=?');
-        $stmt->execute([$fileId]);
-        if ($shareId !== null && $shareId > 0) {
-            $stmt = $this->pdo->prepare('UPDATE sc_file_share SET download_count=download_count+1 WHERE id=?');
-            $stmt->execute([$shareId]);
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
+        try {
+            $stmt = $this->pdo->prepare('INSERT INTO sc_file_download (file_id,user_id,ip) VALUES (?,?,?)');
+            $stmt->execute([$fileId, $userId, $ip]);
+            $stmt = $this->pdo->prepare('UPDATE sc_file SET download_count=download_count+1 WHERE id=?');
+            $stmt->execute([$fileId]);
+            if ($shareId !== null && $shareId > 0) {
+                $stmt = $this->pdo->prepare('UPDATE sc_file_share SET download_count=download_count+1 WHERE id=?');
+                $stmt->execute([$shareId]);
+            }
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
         }
     }
 

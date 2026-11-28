@@ -98,6 +98,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 38 | `app/Repository/PdoIssueRepository.php` | `completeness` 也是先 LIMIT 再 PHP 过滤，缺失/不完整问题可能被截断 | completeness 下推到 SQL 子查询（无表时保持缺失语义） | issue-5w2h 11 PASS |
 | 39 | `app/Repository/PdoFileRepository.php` | 重复关联对象时更新已有行，`lastInsertId()` 为 0，调用方误判关联失败 | 插入 id 为 0 时回查关联行 id | file-management 82 PASS |
 | 40 | `app/Repository/PdoFileRepository.php` | `linkObject` 接受任意 object_url，javascript:/data: 可写入关联地址 | 只允许站内绝对路径或 http(s)，危险协议抛错 | file-management 83 PASS |
+| 41 | `app/Repository/PdoFileRepository.php` | 下载审计、文件计数、分享计数分 3 次写，无事务，失败会半写 | 包进事务，失败整体回滚 | file-management 84 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

@@ -176,4 +176,11 @@ file_check('文件关联撤销入口',$viewSrc!==''&&str_contains($viewSrc,'/fil
 $unsafe=$repo->create(6,60,$stored('b',100,"evil\r\nInjected.pdf"),'docs','private');
 $unsafeName=(string)$pdo->query('SELECT original_name FROM sc_file WHERE id='.(int)$unsafe['id'])->fetchColumn();
 file_check('文件名去除控制字符',!str_contains($unsafeName,"\r")&&!str_contains($unsafeName,"\n")&&str_contains($unsafeName,'evil'));
+$pdo2=new PDO('sqlite::memory:');$pdo2->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+$pdo2->exec('CREATE TABLE sc_file (id INTEGER PRIMARY KEY,download_count INTEGER DEFAULT 0)');
+$pdo2->exec('CREATE TABLE sc_file_download (id INTEGER PRIMARY KEY AUTOINCREMENT,file_id INTEGER,user_id INTEGER,ip TEXT)');
+$pdo2->exec('INSERT INTO sc_file (id,download_count) VALUES (1,0)');
+$repo2=new PdoFileRepository($pdo2,1000);
+try{$repo2->logDownload(1,1,'127.0.0.1',99);}catch(Throwable){}
+file_check('下载审计原子回滚',(int)$pdo2->query('SELECT COUNT(*) FROM sc_file_download')->fetchColumn()===0&&(int)$pdo2->query('SELECT download_count FROM sc_file WHERE id=1')->fetchColumn()===0);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
