@@ -152,6 +152,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 92 | `app/Repository/PdoMaterialMasterRepository.php` | 物料主数据汇总 4 次 COUNT 查询 | 改为 1 次多子查询聚合 | material-master 8 PASS |
 | 93 | `app/Repository/PdoReleasePipelineRepository.php` | 发布流水线汇总状态计数与 canary 数分 2 次查询 | canary 改为聚合子查询，合并为 1 次 | batch45-release-pipeline 115 PASS |
 | 94 | `app/Repository/PdoRollbackDrillRepository.php` | 回滚演练汇总状态计数与检查点统计分 2 次查询 | UNION ALL 合并为 1 次（最新演练仍单独查询） | batch45-rollback-drill 121 PASS |
+| 95 | `app/Repository/PdoBuyerCrmRepository.php` | saveCustomer 先查后插，并发首次创建撞唯一键直接抛 PDOException | 唯一键冲突回读并更新，保持保存语义幂等 | buyer-crm 8 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

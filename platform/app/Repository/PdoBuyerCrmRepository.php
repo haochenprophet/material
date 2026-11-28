@@ -21,8 +21,24 @@ final class PdoBuyerCrmRepository
             return (int) $id;
         }
         $stmt = $this->pdo->prepare('INSERT INTO sc_customer (code,name,customer_type,owner,status,credit_limit,email,phone) VALUES (?,?,?,?,\'active\',?,?,?)');
-        $stmt->execute([$code, $name, $type, $owner, $credit, $email, $phone]);
-        return (int) $this->pdo->lastInsertId();
+        try {
+            $stmt->execute([$code, $name, $type, $owner, $credit, $email, $phone]);
+            return (int) $this->pdo->lastInsertId();
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() !== '23000') {
+                throw $e;
+            }
+            // 并发首次创建撞唯一键：回读并更新，保持 saveCustomer 幂等。
+            $find = $this->pdo->prepare('SELECT id FROM sc_customer WHERE code=?');
+            $find->execute([$code]);
+            $id = $find->fetchColumn();
+            if ($id === false) {
+                throw $e;
+            }
+            $stmt = $this->pdo->prepare('UPDATE sc_customer SET name=?, customer_type=?, owner=?, email=?, phone=?, credit_limit=? WHERE id=?');
+            $stmt->execute([$name, $type, $owner, $email, $phone, $credit, (int) $id]);
+            return (int) $id;
+        }
     }
 
     public function addContact(int $customerId, string $name, string $role = '', string $email = '', string $phone = '', bool $primary = false): int
