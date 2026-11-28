@@ -563,7 +563,10 @@ final class PdoFileRepository
 
     private function normalizeName(string $name): string
     {
-        $name = trim(str_replace(['\\', "\0"], ['/', ''], $name));
+        $name = str_replace(['\\', "\0"], ['/', ''], $name);
+        // 文件名可能进入 Content-Disposition / HTML；统一去掉控制字符，防止头注入与显示破版。
+        $name = preg_replace('/[\x00-\x1F\x7F]/u', '', $name) ?? '';
+        $name = trim($name);
         $name = basename($name);
         if ($name === '') {
             return 'file';

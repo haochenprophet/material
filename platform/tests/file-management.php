@@ -169,4 +169,7 @@ $routerSrc=(string)file_get_contents(dirname(__DIR__).'/app/Router.php');
 $viewSrc=(string)file_get_contents(dirname(__DIR__).'/views/pages/file-view.php');
 file_check('文件关联撤销路由',str_contains($routerSrc,"'/files/unlink'")&&str_contains($routerSrc,'file.unlink'));
 file_check('文件关联撤销入口',$viewSrc!==''&&str_contains($viewSrc,'/files/unlink')&&str_contains($viewSrc,'撤销关联'));
+$unsafe=$repo->create(6,60,$stored('b',100,"evil\r\nInjected.pdf"),'docs','private');
+$unsafeName=(string)$pdo->query('SELECT original_name FROM sc_file WHERE id='.(int)$unsafe['id'])->fetchColumn();
+file_check('文件名去除控制字符',!str_contains($unsafeName,"\r")&&!str_contains($unsafeName,"\n")&&str_contains($unsafeName,'evil'));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
