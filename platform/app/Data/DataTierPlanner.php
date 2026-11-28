@@ -27,13 +27,19 @@ final class DataTierPlanner
         $col = self::ALLOWED[$table];
         $hot = date('Y-m-d H:i:s', strtotime($now . ' -' . $this->hotDays . ' days'));
         $warm = date('Y-m-d H:i:s', strtotime($now . ' -' . $this->warmDays . ' days'));
-        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM {$table} WHERE {$col} >= ?");
-        $stmt->execute([$hot]); $hotCount = (int) $stmt->fetchColumn();
-        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM {$table} WHERE {$col} < ? AND {$col} >= ?");
-        $stmt->execute([$hot, $warm]); $warmCount = (int) $stmt->fetchColumn();
-        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM {$table} WHERE {$col} < ?");
-        $stmt->execute([$warm]); $coldCount = (int) $stmt->fetchColumn();
-        $stmt = $this->pdo->query("SELECT COUNT(*) FROM {$table}"); $total = (int) $stmt->fetchColumn();
+        $stmt = $this->pdo->prepare(
+            "SELECT COUNT(*) AS total,
+                    COALESCE(SUM(CASE WHEN {$col} >= ? THEN 1 ELSE 0 END),0) AS hot_rows,
+                    COALESCE(SUM(CASE WHEN {$col} < ? AND {$col} >= ? THEN 1 ELSE 0 END),0) AS warm_rows,
+                    COALESCE(SUM(CASE WHEN {$col} < ? THEN 1 ELSE 0 END),0) AS cold_rows
+             FROM {$table}"
+        );
+        $stmt->execute([$hot, $hot, $warm, $warm]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+        $hotCount = (int) ($row['hot_rows'] ?? 0);
+        $warmCount = (int) ($row['warm_rows'] ?? 0);
+        $coldCount = (int) ($row['cold_rows'] ?? 0);
+        $total = (int) ($row['total'] ?? 0);
         return [
             'table' => $table, 'date_column' => $col,
             'hot_days' => $this->hotDays, 'warm_days' => $this->warmDays,
