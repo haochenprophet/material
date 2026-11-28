@@ -190,21 +190,22 @@ final class PdoPriceComparisonRepository
         $noAward = 0;
         $eligible = 0;
         $savings = 0.0;
-        $stmt = $this->pdo->query('SELECT award_mode,status,eligible_count,savings_amount FROM ' . self::TABLE);
+        $stmt = $this->pdo->query('SELECT award_mode,status,COUNT(*) AS cnt,COALESCE(SUM(eligible_count),0) AS eligible,COALESCE(SUM(savings_amount),0) AS savings FROM ' . self::TABLE . ' GROUP BY award_mode,status');
         foreach (($stmt === false ? [] : $stmt->fetchAll(PDO::FETCH_ASSOC)) ?: [] as $row) {
-            $total++;
+            $cnt = (int) ($row['cnt'] ?? 0);
+            $total += $cnt;
             $mode = (string) ($row['award_mode'] ?? 'auto');
             if (array_key_exists($mode, $byMode)) {
-                $byMode[$mode]++;
+                $byMode[$mode] += $cnt;
             }
             $status = (string) ($row['status'] ?? 'computed');
             if ($status === 'awarded') {
-                $awarded++;
+                $awarded += $cnt;
             } elseif ($status === 'no_award') {
-                $noAward++;
+                $noAward += $cnt;
             }
-            $eligible += (int) ($row['eligible_count'] ?? 0);
-            $savings += (float) ($row['savings_amount'] ?? 0);
+            $eligible += (int) ($row['eligible'] ?? 0);
+            $savings += (float) ($row['savings'] ?? 0);
         }
         return [
             'total' => $total,
