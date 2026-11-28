@@ -188,16 +188,19 @@ final class PdoReviewRepository
         if (!$allowed) {
             return false;
         }
-        $upd = $this->pdo->prepare('UPDATE material_review SET status=?, moderation_note=?, moderated_by=?, moderated_at=CURRENT_TIMESTAMP WHERE id=?');
-        $upd->execute([$to, $note !== '' ? mb_substr($note, 0, 500) : null, $actorId, $reviewId]);
+        $upd = $this->pdo->prepare('UPDATE material_review SET status=?, moderation_note=?, moderated_by=?, moderated_at=CURRENT_TIMESTAMP WHERE id=? AND status=?');
+        $upd->execute([$to, $note !== '' ? mb_substr($note, 0, 500) : null, $actorId, $reviewId, $before]);
+        if ($upd->rowCount() < 1) {
+            return false;
+        }
         try {
             $audit = $this->pdo->prepare('INSERT INTO audit_log (actor_id,actor_type,action,object_type,object_id,before_json,after_json,request_id) VALUES (?,?,?,?,?,?,?,?)');
             $audit->execute([$actorId, $actorId === null ? 'system' : 'user', $action, 'material_review', (string) $reviewId, json_encode(['status' => $before], JSON_UNESCAPED_UNICODE), json_encode(['status' => $to, 'note' => $note], JSON_UNESCAPED_UNICODE), defined('APP_REQUEST_ID') ? APP_REQUEST_ID : null]);
         } catch (Throwable) {
             // audit_log 在部分开发库可能不存在；状态更新仍生效，避免阻塞审核。
         }
-        if ($upd->rowCount() > 0) { SearchCacheInvalidator::search(); }
-        return $upd->rowCount() > 0;
+        SearchCacheInvalidator::search();
+        return true;
     }
 
     public function appeal(int $reviewId, string $reason): int

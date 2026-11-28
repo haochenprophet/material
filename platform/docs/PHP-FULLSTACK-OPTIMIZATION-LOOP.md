@@ -112,6 +112,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 52 | `app/Repository/PdoIssueRepository.php` | `addNote` 无条件 begin 事务；附件插入/事件/更新时间不在同一事务 | addNote 复用外层事务；附件写入/事件/更新时间事务化 | issue 29/11 PASS |
 | 53 | `app/Repository/PdoCommentRepository.php` | 评论新增无条件 begin 事务，嵌套调用失败；幂等命中会误 commit 外层事务 | 按外层事务复用，只有自持事务才 commit/rollback | comment 17/14 PASS |
 | 54 | `app/Repository/PdoCommentRepository.php` | 点赞先插 like 行再更新计数，无事务，更新失败会留下无计数点赞 | 插入+计数同一事务；唯一键冲突按幂等返回 | comment 17/14 PASS |
+| 55 | `app/Repository/PdoReviewRepository.php` | 审核只按 id 更新，并发覆盖；更新失败仍写 audit_log | WHERE 加 from 状态，成功后才写审计/失效缓存 | review 9/9 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
