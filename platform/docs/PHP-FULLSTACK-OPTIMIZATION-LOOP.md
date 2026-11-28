@@ -88,6 +88,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 28 | `app/Repository/PdoReviewRepository.php` | 点评列表每条 row 一个回复数相关子查询 | 改为 LEFT JOIN 聚合一次 | review-reply 7 PASS |
 | 29 | `app/Repository/PdoFinanceRepository.php` | 买家 GMV / 卖家成交包含 cancelled 订单，财务看板虚高 | 汇总排除 cancelled；件数/已付同步排除 | finance-summary 16 PASS |
 | 30 | `app/Domain/PlatformProfitability.php` | 盈利驾驶舱 GMV 仍包含 cancelled 订单 | 快照查询排除 cancelled | profitability 12 PASS |
+| 31 | `app/Repository/PdoFinanceRepository.php` | 卖家汇总 orders 与 settlement 分 2 次聚合查询 | settlement 存在时合并为 1 次 LEFT JOIN；缺表回退订单查询 | finance-summary 16 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
