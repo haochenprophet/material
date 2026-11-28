@@ -24,7 +24,9 @@ final class PdoStoreProductDirectoryRepository
     /** 幂等 upsert：按 (store_id, part_no) 命中则更新，否则插入。 */
     public function upsert(array $row): int
     {
-        return $this->upsertInternal($row);
+        $id = $this->upsertInternal($row);
+        SearchCacheInvalidator::search();
+        return $id;
     }
 
     /** @param bool|null $existed 批次调用时回传是否已存在，避免重复查询 */
@@ -97,6 +99,7 @@ final class PdoStoreProductDirectoryRepository
             if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             throw $e;
         }
+        if ($inserted > 0 || $updated > 0) { SearchCacheInvalidator::search(); }
         return ['ids' => $ids, 'inserted' => $inserted, 'updated' => $updated];
     }
 
@@ -242,6 +245,7 @@ final class PdoStoreProductDirectoryRepository
         if (!in_array($status, self::STATUSES, true)) { throw new InvalidArgumentException('商品状态非法'); }
         $stmt = $this->pdo->prepare('UPDATE sc_store_product_directory SET status=? WHERE id=?');
         $stmt->execute([$status, $id]);
+        if ($stmt->rowCount() > 0) { SearchCacheInvalidator::search(); }
         return $stmt->rowCount() > 0;
     }
 

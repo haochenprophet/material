@@ -90,6 +90,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 30 | `app/Domain/PlatformProfitability.php` | 盈利驾驶舱 GMV 仍包含 cancelled 订单 | 快照查询排除 cancelled | profitability 12 PASS |
 | 31 | `app/Repository/PdoFinanceRepository.php` | 卖家汇总 orders 与 settlement 分 2 次聚合查询 | settlement 存在时合并为 1 次 LEFT JOIN；缺表回退订单查询 | finance-summary 16 PASS |
 | 32 | `app/Repository/PdoIssueRepository.php` | sweepSla 选择后问题可能已关闭，apply 仍会落升级 | UPDATE 增加 state='open' EXISTS 条件，rowCount 后才写事件 | issue-operations 26 PASS |
+| 33 | `app/Repository/PdoStoreProductDirectoryRepository.php` | 商品 upsert/批量导入/上下架未失效搜索缓存，目录可能继续显示旧状态 | 写成功后失效 search 缓存 | batch16-store-products 73 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
