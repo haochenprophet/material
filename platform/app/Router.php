@@ -158,9 +158,13 @@ final class CuiRouter
             if ($secret === '') { Cui::json(['ok' => false, 'error' => 'webhook_not_configured'], 503); return; }
             $raw = (string) file_get_contents('php://input');
             $sig = (string) ($_SERVER['HTTP_X_LOGISTICS_SIGNATURE'] ?? '');
-            if (!LogisticsWebhookVerifier::verify($raw, $sig, $secret)) { Cui::json(['ok' => false, 'error' => 'invalid_signature'], 401); return; }
+            $sigV2 = (string) ($_SERVER['HTTP_X_LOGISTICS_SIGNATURE_V2'] ?? '');
             $ts = (int) ($_SERVER['HTTP_X_LOGISTICS_TIMESTAMP'] ?? 0);
             $nonce = trim((string) ($_SERVER['HTTP_X_LOGISTICS_NONCE'] ?? ''));
+            $sigOk = $sigV2 !== ''
+                ? LogisticsWebhookVerifier::verifyV2($raw, $ts, $nonce, $sigV2, $secret)
+                : LogisticsWebhookVerifier::verify($raw, $sig, $secret);
+            if (!$sigOk) { Cui::json(['ok' => false, 'error' => 'invalid_signature'], 401); return; }
             if (!LogisticsWebhookVerifier::timestampValid($ts, time(), 300)) { Cui::json(['ok' => false, 'error' => 'stale_timestamp'], 401); return; }
             if (!Database::configured()) { Cui::json(['ok' => false, 'error' => 'db_not_configured'], 503); return; }
             if (!(new PdoWebhookReplayGuard(Database::pdo()))->claim('logistics', $nonce)) { Cui::json(['ok' => false, 'error' => 'replay_detected'], 409); return; }

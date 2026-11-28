@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T20:13:44+08:00",
+    "generated_at": "2026-11-28T20:17:16+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1117,9 +1117,9 @@
             "mtime": "2026-11-26T09:38:39+08:00"
         },
         "app/Domain/LogisticsWebhookVerifier.php": {
-            "size": 812,
-            "sha256": "981d2d2d53493684d4df6515f39539582ed7fbfd4018b4f15ac7541caf1934d5",
-            "mtime": "2026-11-28T20:13:24+08:00"
+            "size": 1444,
+            "sha256": "8fca2658819c188bf2bed6907181f6cafa5dab0f41885276a080112c0d084aa4",
+            "mtime": "2026-11-28T20:17:00+08:00"
         },
         "app/Domain/MaterialArchiveService.php": {
             "size": 2434,
@@ -1942,9 +1942,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 283320,
-            "sha256": "ebbc6b56a76a5424d5af0b22c8065ace2ff302e5464a882b4cc684487cb41fde",
-            "mtime": "2026-11-28T20:13:24+08:00"
+            "size": 283551,
+            "sha256": "f1f7654a3a6ddde2809e98496f66d63e1bfea76e08ad0d126e0c150b84556274",
+            "mtime": "2026-11-28T20:17:06+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -4761,6 +4761,11 @@
             "sha256": "6984d8d35c9c1afc4c0b7f06519433f696460621c9466e2a4187e53eac5e12e9",
             "mtime": "2026-11-28T20:13:38+08:00"
         },
+        "docs/EXECUTION-BATCH-52.md": {
+            "size": 1008,
+            "sha256": "03b2b65361d622685d42abceed8800525b257f8b68eeaa9b1c53e1df4159acf4",
+            "mtime": "2026-11-28T20:17:15+08:00"
+        },
         "docs/EXECUTION-BATCH-6.md": {
             "size": 1353,
             "sha256": "917794225e33a4854db5784e9aab29910c568f646c5f8f8a248a6eafcb40f606",
@@ -5384,7 +5389,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T20:10:29+08:00"
+            "mtime": "2026-11-28T20:14:18+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8827,9 +8832,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/shipment-tracking.php": {
-            "size": 2705,
-            "sha256": "76c34368beed0bdd95d900f04d91b04bfff1940b9dbb7e9a4761a9503bd35c55",
-            "mtime": "2026-11-28T20:13:31+08:00"
+            "size": 2991,
+            "sha256": "3d83af0d9310b1889d5dfa693bf9489c6cac5e5e3edf2c764c113c0f4079a8d2",
+            "mtime": "2026-11-28T20:17:06+08:00"
         },
         "tests/sitemap-builder.php": {
             "size": 4048,

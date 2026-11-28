@@ -24,6 +24,8 @@ $sig = LogisticsWebhookVerifier::sign($payload, 'secret');
 st_check('webhook 签名通过', LogisticsWebhookVerifier::verify($payload, $sig, 'secret'));
 st_check('webhook 篡改拒绝', !LogisticsWebhookVerifier::verify($payload . 'x', $sig, 'secret') && !LogisticsWebhookVerifier::verify($payload, $sig, ''));
 st_check('webhook 时间窗', LogisticsWebhookVerifier::timestampValid(time(), time(), 300) && !LogisticsWebhookVerifier::timestampValid(time() - 301, time(), 300));
+$sigV2 = LogisticsWebhookVerifier::signV2($payload, time(), 'n-v2', 'secret');
+st_check('webhook v2 覆盖时间/nonce', LogisticsWebhookVerifier::verifyV2($payload, time(), 'n-v2', $sigV2, 'secret') && !LogisticsWebhookVerifier::verifyV2($payload, time(), 'other', $sigV2, 'secret'));
 $pdo->exec('CREATE TABLE webhook_nonce (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT, nonce TEXT, expires_at TEXT, UNIQUE(provider,nonce))');
 $guard = new PdoWebhookReplayGuard($pdo);
 st_check('nonce 首次接受', $guard->claim('logistics', 'n1'));

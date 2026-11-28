@@ -20,4 +20,16 @@ final class LogisticsWebhookVerifier
         if ($windowSeconds < 1) { return false; }
         return $timestamp > 0 && abs($now - $timestamp) <= $windowSeconds;
     }
+
+    /** v2：签名覆盖 timestamp 与 nonce，防止头被替换。 */
+    public static function signV2(string $payload, int $timestamp, string $nonce, string $secret): string
+    {
+        return 'sha256=' . hash_hmac('sha256', $timestamp . '.' . $nonce . '.' . $payload, $secret);
+    }
+
+    public static function verifyV2(string $payload, int $timestamp, string $nonce, string $signature, string $secret): bool
+    {
+        if ($secret === '' || $signature === '' || $timestamp < 1 || $nonce === '') { return false; }
+        return hash_equals(self::signV2($payload, $timestamp, $nonce, $secret), trim($signature));
+    }
 }
