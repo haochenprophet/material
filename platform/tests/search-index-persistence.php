@@ -29,4 +29,6 @@ $r->upsert('material','3','100% 纯度','A_B 规格','');
 si_check('百分号按字面搜索',count($r->search('100%'))===1);
 si_check('下划线按字面搜索',count($r->search('A_B'))===1);
 si_check('通配符不放大结果',count($r->search('%'))===1);
+si_check('联想百分号按字面',count($r->suggest('100%'))===1&&$r->suggest('100%')[0]==='100% 纯度');
+si_check('分面通配符不放大',array_sum($r->facets('%'))===count($r->search('%')));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

@@ -103,9 +103,9 @@ final class PdoSearchIndexRepository
             return [];
         }
         $limit = max(1, min(20, $limit));
-        $prefix = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
+        $prefix = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
         $stmt = $this->pdo->prepare(
-            "SELECT title FROM sc_search_index WHERE status='active' AND (title LIKE ? OR tags LIKE ?)
+            "SELECT title FROM sc_search_index WHERE status='active' AND (title LIKE ? ESCAPE '!' OR tags LIKE ? ESCAPE '!')
              ORDER BY updated_at DESC LIMIT {$limit}"
         );
         $stmt->execute([$prefix, $prefix]);
@@ -130,8 +130,8 @@ final class PdoSearchIndexRepository
         }
         $q = trim($q);
         if ($q !== '') {
-            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
-            $where[] = '(title LIKE ? OR body LIKE ? OR tags LIKE ?)';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $where[] = "(title LIKE ? ESCAPE '!' OR body LIKE ? ESCAPE '!' OR tags LIKE ? ESCAPE '!')";
             array_push($args, $like, $like, $like);
         }
         $stmt = $this->pdo->prepare('SELECT entity_type, COUNT(*) n FROM sc_search_index WHERE ' . implode(' AND ', $where) . ' GROUP BY entity_type ORDER BY n DESC');
