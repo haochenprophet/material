@@ -8,7 +8,7 @@ declare(strict_types=1);
 final class SupplierScorecardService
 {
     /** @return array<string,mixed> */
-    public function build(array $supplier, array $qualifications = [], array $kyc = [], ?string $today = null, ?array $qualityStats = null): array
+    public function build(array $supplier, array $qualifications = [], array $kyc = [], ?string $today = null, ?array $qualityStats = null, ?array $deliveryStats = null): array
     {
         $engine = new SupplierQualification();
         $today = $today ?? date('Y-m-d');
@@ -21,11 +21,17 @@ final class SupplierScorecardService
             $qualityScore = max(0, min(100, (float) $qualityStats['rate']));
             $qualitySamples = (int) $qualityStats['total'];
         }
+        $deliveryScore = null;
+        $deliverySamples = 0;
+        if (is_array($deliveryStats) && (int) ($deliveryStats['total'] ?? 0) > 0 && $deliveryStats['rate'] !== null) {
+            $deliveryScore = max(0, min(100, (float) $deliveryStats['rate']));
+            $deliverySamples = (int) $deliveryStats['total'];
+        }
         $dimensions = [
             'compliance' => max(0, 100 - (int) $risk['score']),
             'profile' => max(0, min(100, (int) $profile['score'])),
             'quality' => $qualityScore,
-            'delivery' => null,
+            'delivery' => $deliveryScore,
             'price' => null,
         ];
         $available = array_filter($dimensions, static fn ($v): bool => $v !== null);
@@ -47,7 +53,8 @@ final class SupplierScorecardService
             'certificate_expired' => count($alerts['expired']),
             'manual_rating' => (float) ($supplier['rating'] ?? 0),
             'quality_samples' => $qualitySamples,
-            'source_note' => '合规/档案/质量来自真实记录；交期、价格待接入跟单/报价数据。',
+            'delivery_samples' => $deliverySamples,
+            'source_note' => '合规/档案/质量/交期来自真实记录；价格待接入报价数据。',
         ];
     }
 }

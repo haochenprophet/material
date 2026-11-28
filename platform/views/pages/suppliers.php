@@ -13,7 +13,7 @@ if (Database::configured()) {
         $scorecardRepo = new PdoSupplierScorecardRepository(Database::pdo());
         foreach ($supplierRows as $s) {
             $qualifications[(int) $s['id']] = $repo->qualifications((int) $s['id']);
-            $scorecards[(int) $s['id']] = $scorecardService->build($s, $qualifications[(int) $s['id']], [], null, $scorecardRepo->qualityStats((int) $s['id']));
+            $scorecards[(int) $s['id']] = $scorecardService->build($s, $qualifications[(int) $s['id']], [], null, $scorecardRepo->qualityStats((int) $s['id']), $scorecardRepo->deliveryStats((int) $s['id']));
         }
     } catch (Throwable) {
         $supplierRows = [];
@@ -75,7 +75,7 @@ else {
 }
 echo '</section>';
 
-echo '<section class="service-panel"><div class="section-head"><h3>供应商评分卡</h3><span>合规/档案/质量真实计算；交期、价格待接入</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h3>供应商评分卡</h3><span>合规/档案/质量/交期真实计算；价格待接入</span></div>';
 if ($scorecards === []) {
     echo '<p class="hint">暂无供应商；评分卡不生成演示数据。</p>';
 } else {

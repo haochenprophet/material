@@ -211,6 +211,7 @@ $checks = [
     'profitability' => PLATFORM_PATH . '/tests/profitability.php',
     'finance_trace' => PLATFORM_PATH . '/tests/finance-trace.php',
     'supplier_scorecard' => PLATFORM_PATH . '/tests/supplier-scorecard.php',
+    'supplier_scorecard_repo' => PLATFORM_PATH . '/tests/supplier-scorecard-repo.php',
     'quality_page' => PLATFORM_PATH . '/tests/quality-page.php',
     'aql_sampling' => PLATFORM_PATH . '/tests/aql-sampling.php',
     'quality_inspection_persist' => PLATFORM_PATH . '/tests/quality-inspection-persist.php',
