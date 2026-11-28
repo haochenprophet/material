@@ -57,8 +57,19 @@ final class PdoFileRepository
             if ($this->usedBytesLocked($ownerUserId) + $size > $this->quotaBytes) {
                 throw new RuntimeException('存储配额不足');
             }
-            $stmt = $this->pdo->prepare("INSERT INTO sc_file (file_key,owner_user_id,enterprise_id,original_name,stored_path,mime_type,size_bytes,sha256,category,visibility,status,version) VALUES (?,?,?,?,?,?,?,?,?,?,'active',1)");
-            $stmt->execute([$key, $ownerUserId, $enterpriseId, $name, $stored['path'], $mime, $size, $sha, $category, $visibility]);
+            $stmt = $this->pdo->prepare("INSERT INTO sc_file (file_key,owner_user_id,enterprise_id,original_name,stored_path,mime_type,size_bytes,sha256,category,visibility,status,version)
+                SELECT ?,?,?,?,?,?,?,?,?,?,'active',1 FROM (SELECT 1) x
+                WHERE NOT EXISTS (SELECT 1 FROM sc_file WHERE owner_user_id=? AND sha256=? AND status='active')");
+            $stmt->execute([$key, $ownerUserId, $enterpriseId, $name, $stored['path'], $mime, $size, $sha, $category, $visibility, $ownerUserId, $sha]);
+            if ($stmt->rowCount() < 1) {
+                // 并发上传同一内容：另一事务已插入，回读既有文件，避免重复行/重复配额。
+                $existing = $this->findActiveBySha($ownerUserId, $sha);
+                if ($existing !== null) {
+                    $this->pdo->commit();
+                    return ['file_key' => $existing['file_key'], 'id' => $existing['id'], 'dedup' => true];
+                }
+                throw new RuntimeException('文件写入冲突');
+            }
             $id = (int) $this->pdo->lastInsertId();
             $stmt = $this->pdo->prepare('INSERT INTO sc_file_version (file_id,version,stored_path,size_bytes,sha256,created_by) VALUES (?,1,?,?,?,?)');
             $stmt->execute([$id, $stored['path'], $size, $sha, $ownerUserId]);
