@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T21:19:26+08:00",
+    "generated_at": "2026-11-28T21:26:15+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2527,9 +2527,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 20494,
-            "sha256": "505315d7610451e72726617677d6950d5d8ba9efc0c8a2e23da8009d366f704a",
-            "mtime": "2026-11-28T20:05:59+08:00"
+            "size": 20575,
+            "sha256": "59dd40389746c0bbd939e3510ee3eae85f6fb1e6542e3e2ffa3131c4d9ebe874",
+            "mtime": "2026-11-28T21:23:46+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -2692,9 +2692,9 @@
             "mtime": "2026-11-25T15:08:48+08:00"
         },
         "bin/verify.php": {
-            "size": 46452,
-            "sha256": "7ebe0f2762dcdcc68327a0d3ea186b9e014efde75e9a03a7039a6aa56c575b5f",
-            "mtime": "2026-11-28T20:20:55+08:00"
+            "size": 46602,
+            "sha256": "d5610bb53026f47cfc77cffe8a2f5faa216fc664ac0752d3da2602f13fa9c52a",
+            "mtime": "2026-11-28T21:23:46+08:00"
         },
         "bin/wave-execute.php": {
             "size": 3470,
@@ -4841,6 +4841,11 @@
             "sha256": "fdfd654ec1ad42393288106038c29688e56723ca4b60c80dc31047c15bfac1b1",
             "mtime": "2026-11-28T11:50:39+08:00"
         },
+        "docs/FILE-PREVIEW-CLOSE.md": {
+            "size": 6283,
+            "sha256": "dd728b8c6d3bb4ce7eeea85b0ca1b1888eaf5c1a6b96dbe89261e347701b0b7d",
+            "mtime": "2026-11-28T21:23:46+08:00"
+        },
         "docs/FILE-UPLOAD-WIRING.md": {
             "size": 400,
             "sha256": "ffa4662c3c1f3a0e4fedb72b9d1d54224a28067ea3016ec41cb2cebc78bf79f7",
@@ -5424,7 +5429,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T21:15:51+08:00"
+            "mtime": "2026-11-28T21:25:06+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7747,14 +7752,14 @@
             "mtime": "2026-11-28T17:30:45+08:00"
         },
         "tests/file-preview-browser.mjs": {
-            "size": 14872,
-            "sha256": "bc061e777fae641683e6c84f449ebb62ba2a78d04e567bc5850a3a9665bb57be",
-            "mtime": "2026-11-28T21:19:23+08:00"
+            "size": 15066,
+            "sha256": "d1654bd97e90bdc253416691988735ee48028b6e3715a29a51634795219df4fb",
+            "mtime": "2026-11-28T21:21:16+08:00"
         },
         "tests/file-preview-browser.php": {
-            "size": 10383,
-            "sha256": "b32469542ce52c4e698b88e556fd853e8428cc76d210726897e355eefca36ab9",
-            "mtime": "2026-11-28T20:44:07+08:00"
+            "size": 11588,
+            "sha256": "155a7af9a9c34d77c7bfb06daa5dcb182a7eff2bccf49049346b2ea0de595158",
+            "mtime": "2026-11-28T21:21:13+08:00"
         },
         "tests/file-upload-wiring.php": {
             "size": 1029,

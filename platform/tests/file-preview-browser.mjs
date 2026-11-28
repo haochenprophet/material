@@ -20,6 +20,8 @@ const puppeteer = require(process.env.PUPPETEER_CORE || 'puppeteer-core');
 
 const BASE = String(process.env.BASE_URL || '');
 const FILE_KEY = String(process.env.FILE_KEY || '');
+// return 白名单用例用轻量 CSV 预览页，避免 PDF 插件进程抖动影响导航断言。
+const TEXT_FILE_KEY = String(process.env.TEXT_FILE_KEY || process.env.FILE_KEY || '');
 const CHROME = String(process.env.CHROME_PATH || '');
 const ORIGIN = new URL(BASE).origin;
 const PREVIEW_PATH = '/files/view';
@@ -172,7 +174,9 @@ function caseDetail(result) {
 }
 
 let browser = null;
+let step = 'init';
 try {
+  step = 'launch';
   browser = await puppeteer.launch({
     executablePath: CHROME,
     headless: 'new',
@@ -180,6 +184,7 @@ try {
   });
 
   /* 1. 登录（默认 BrowserContext，Cookie 供后续所有标签页共享） */
+  step = 'login';
   const loginPage = await browser.newPage();
   await loginPage.setViewport({ width: 1280, height: 800 });
   watchPage(loginPage);
@@ -193,6 +198,7 @@ try {
   check('登录成功（DB 账号）', pathOf(loginPage.url()) !== '/login', loginPage.url());
 
   const page = loginPage;
+  step = 'list-load';
   await page.goto(BASE + '/files', { waitUntil: 'load' });
   const sourceReady = await page.evaluate(() => window.__dshPreviewSourceReady === true);
   check('列表页加载预览返回脚本', sourceReady === true);
@@ -206,6 +212,7 @@ try {
   const scrollBefore = await page.evaluate(() => window.scrollY);
   check('列表可滚动（进入前画面基线）', scrollBefore > 300, 'scrollY=' + scrollBefore);
 
+  step = 'open-preview-1';
   const firstOpen = await openPreviewFromList(page);
   check('进入预览页', pathOf(page.url()) === PREVIEW_PATH, page.url());
   check('关闭脚本在 CSP 下真实执行', await page.evaluate(() => window.__dshFilePreviewReady === true));
@@ -232,6 +239,7 @@ try {
   check('进入预览前已记录来源滚动位置', !!stored && stored.path === '/files' && Number(stored.scrollY) > 300, json(stored) + ' atOpen=' + firstOpen.scrollAtOpen);
 
   /* 3. 点击关闭：回到列表并恢复进入前滚动位置（DOM click 触发真实事件路径） */
+  step = 'close-click';
   const clickClose = await closeMainFlow(
     page,
     async () => { await page.evaluate(() => { const el = document.querySelector('#preview-close'); if (el) { el.click(); } }); },
@@ -243,7 +251,9 @@ try {
   check('返回后恢复进入前滚动位置', restored.ok, 'expected=' + expectedScroll + ' actual=' + restored.scrollY);
 
   /* 4. Esc 关闭（键盘事件；兜底再触发一次关闭按钮） */
+  step = 'close-esc-open';
   await openPreviewFromList(page);
+  step = 'close-esc';
   const escClose = await closeMainFlow(
     page,
     async () => { await page.keyboard.press('Escape'); },
@@ -252,7 +262,9 @@ try {
   check('Esc 关闭返回列表', escClose.outcome.path === '/files', json(escClose));
 
   /* 5. PDF 内 sticky 关闭按钮同样可用（用 JS click，避免滚动/遮挡干扰） */
+  step = 'close-sticky-open';
   await openPreviewFromList(page);
+  step = 'close-sticky';
   const stickyClose = await closeMainFlow(
     page,
     async () => {
@@ -266,7 +278,7 @@ try {
   check('PDF 内关闭按钮可用', stickyClose.outcome.path === '/files', json(stickyClose));
 
   /* 6. return 白名单与兜底：每个用例独立新标签页，避免导航历史互相污染 */
-  const key = encodeURIComponent(FILE_KEY);
+  const key = encodeURIComponent(TEXT_FILE_KEY);
   const cases = [
     { label: '无来源无 return 兜底 /files', params: '', expectPath: '/files', expectSearch: '' },
     { label: '外站 return 被拒绝（不跳外站）', params: '&return=' + encodeURIComponent('https://evil.example/x'), expectPath: '/files', expectSearch: '' },
@@ -275,6 +287,7 @@ try {
     { label: '显式站内 return 生效', params: '&return=' + encodeURIComponent('/files?pv=1'), expectPath: '/files', expectSearch: '?pv=1' },
   ];
   for (const item of cases) {
+    step = 'case:' + item.label;
     const result = await runIsolatedReturnCase(browser, BASE + '/files/view?key=' + key + item.params);
     const ok = result.outcome.path === item.expectPath
       && searchOf(result.url) === item.expectSearch
@@ -288,7 +301,7 @@ try {
   check('无 CSP 拦截错误', cspErrors.length === 0, cspErrors.slice(0, 2).join(' | '));
   check('无未捕获脚本错误', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 } catch (err) {
-  check('浏览器用例执行异常', false, String((err && err.stack) || err));
+  check('浏览器用例执行异常', false, 'step=' + step + ' ' + String((err && err.stack) || err));
 } finally {
   if (browser) { await browser.close().catch(() => null); }
 }

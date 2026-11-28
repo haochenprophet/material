@@ -149,6 +149,18 @@ try {
         $fileId = (int) $pdo->lastInsertId();
         $pdo->prepare('INSERT INTO sc_file_version (file_id,version,stored_path,size_bytes,sha256,created_by) VALUES (?,1,?,?,?,?)')->execute([$fileId, $storedPath, strlen($pdf), $sha, $uid]);
     }
+    /* 轻量 CSV 预览页：return 白名单用例使用，避免 PDF 插件进程抖动影响导航断言。 */
+    $csv = "part_no,qty\nPV-001,10\nPV-002,20\n";
+    $csvSha = hash('sha256', $csv);
+    $csvStored = substr($csvSha, 0, 2) . '/' . substr($csvSha, 2, 2) . '/' . $csvSha;
+    $csvDir = $filesRoot . '/' . substr($csvSha, 0, 2) . '/' . substr($csvSha, 2, 2);
+    if (!is_dir($csvDir) && !mkdir($csvDir, 0775, true) && !is_dir($csvDir)) { throw new RuntimeException('无法创建测试 CSV 存储目录'); }
+    file_put_contents($filesRoot . '/' . $csvStored, $csv);
+    $textKey = bin2hex(random_bytes(16));
+    $pdo->prepare("INSERT INTO sc_file (file_key,owner_user_id,original_name,stored_path,mime_type,size_bytes,sha256,category,visibility,status) VALUES (?,?,?,?,'text/csv',?,?,'material','public','active')")
+        ->execute([$textKey, $uid, 'return-check.csv', $csvStored, strlen($csv), $csvSha]);
+    $textFileId = (int) $pdo->lastInsertId();
+    $pdo->prepare('INSERT INTO sc_file_version (file_id,version,stored_path,size_bytes,sha256,created_by) VALUES (?,1,?,?,?,?)')->execute([$textFileId, $csvStored, strlen($csv), $csvSha, $uid]);
 
     /* 2. 内置服务器（隔离 DB + 隔离文件根） */
     $sock = @stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr);
@@ -190,6 +202,7 @@ try {
     /* 3. 真实浏览器用例（node + puppeteer-core） */
     putenv('BASE_URL=' . $base);
     putenv('FILE_KEY=' . $firstKey);
+    putenv('TEXT_FILE_KEY=' . $textKey);
     putenv('PUPPETEER_CORE=' . $puppeteerCore);
     putenv('CHROME_PATH=' . $chrome);
     $output = [];
