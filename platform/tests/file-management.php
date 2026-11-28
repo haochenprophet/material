@@ -151,6 +151,10 @@ $verRepo->trash($vfile['file_key'],7);
 $trashedEdit=false;try{$verRepo->addVersion($vfile['file_key'],7,$stored('9',10),str_repeat('8',64));}catch(RuntimeException){$trashedEdit=true;}
 file_check('回收站不可编辑',$trashedEdit);
 $verRepo->restore($vfile['file_key'],7);
+$vfileId=(int)$pdo->query('SELECT id FROM sc_file WHERE file_key='.$pdo->quote($vfile['file_key']))->fetchColumn();
+$pdo->exec('INSERT INTO sc_file_version (file_id,version,stored_path,size_bytes,sha256,created_by) VALUES ('.(int)$vfileId.',3,'.$pdo->quote(str_repeat('a',64)).',10,'.$pdo->quote(str_repeat('a',64)).',7)');
+$versionConflict=false;try{$verRepo->addVersion($vfile['file_key'],7,$stored('b',20),str_repeat('8',64));}catch(PDOException){}catch(RuntimeException){$versionConflict=true;}
+file_check('版本冲突映射为业务异常',$versionConflict);
 $bigRow=$pdo->query('SELECT sha256 FROM sc_file WHERE file_key='.$pdo->quote($big['file_key']))->fetchColumn();
 $quotaEdit=false;try{$quotaRepo->addVersion($big['file_key'],5,$stored('a',1050),(string)$bigRow);}catch(RuntimeException){$quotaEdit=true;}
 file_check('编辑后配额校验',$quotaEdit);

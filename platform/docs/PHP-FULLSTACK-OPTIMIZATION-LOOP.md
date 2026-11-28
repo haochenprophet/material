@@ -116,6 +116,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 56 | `app/Repository/PdoIssueRepository.php` | `rebuildDailyMetrics` 批量写无事务，失败返回 0 但留下部分指标 | 重建设为原子事务，失败整体回滚 | issue-operations 29 PASS |
 | 57 | `app/Repository/PdoSearchFallbackRepository.php` | `summary` 强依赖 health 表，health 未迁移时整个快照统计 500 | health 缺失时回退只统计快照，health=0 | batch17-search-degradation 108 PASS |
 | 58 | `app/Repository/PdoFileRepository.php` | 并发上传同一 sha 时“查重→插入”存在窗口，可能产生重复文件与重复配额 | INSERT ... WHERE NOT EXISTS 原子插入；未插入则回读既有文件 | file 84/125 PASS |
+| 59 | `app/Repository/PdoFileRepository.php` | 并发编辑同一基线时版本唯一键冲突直接冒泡为 PDOException | 唯一键冲突映射为“版本冲突”业务异常并回滚 | file-management 85 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

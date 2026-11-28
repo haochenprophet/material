@@ -284,7 +284,14 @@ final class PdoFileRepository
             }
             $version = (int) $file['version'] + 1;
             $stmt = $this->pdo->prepare('INSERT INTO sc_file_version (file_id,version,stored_path,size_bytes,sha256,created_by) VALUES (?,?,?,?,?,?)');
-            $stmt->execute([(int) $file['id'], $version, $path, $size, $sha, $userId]);
+            try {
+                $stmt->execute([(int) $file['id'], $version, $path, $size, $sha, $userId]);
+            } catch (PDOException $e) {
+                if ((string) $e->getCode() === '23000') {
+                    throw new RuntimeException('文件版本冲突，请刷新后重试', 0, $e);
+                }
+                throw $e;
+            }
             $stmt = $this->pdo->prepare('UPDATE sc_file SET stored_path=?,size_bytes=?,sha256=?,version=?,updated_at=CURRENT_TIMESTAMP WHERE id=?');
             $stmt->execute([$path, $size, $sha, $version, (int) $file['id']]);
             $this->pdo->commit();
