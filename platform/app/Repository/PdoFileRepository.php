@@ -419,6 +419,10 @@ final class PdoFileRepository
         if ($fileId < 1 || $objectId === '' || mb_strlen($objectId) > 80) {
             throw new InvalidArgumentException('文件或关联对象非法');
         }
+        if (in_array($objectType, ['material', 'listing'], true) && ctype_digit($objectId) !== true) {
+            // material/listing 主键是数字；拒绝非数字 object_id，避免 MySQL 隐式类型转换把 '123abc' 当成 123。
+            throw new InvalidArgumentException('物料/商品关联 ID 必须为数字');
+        }
         if ($url !== '' && !str_starts_with($url, '/') && preg_match('#^https?://#i', $url) !== 1) {
             // 关联地址只允许站内绝对路径或 http(s)；阻断 javascript:/data: 等危险协议。
             throw new InvalidArgumentException('关联地址协议非法');
