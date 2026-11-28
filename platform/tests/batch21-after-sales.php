@@ -217,6 +217,7 @@ as_check('按状态过滤', count($repo->listCases(['status' => 'pending'], null
 as_check('按类型过滤', count($repo->listCases(['type' => 'return'], null, 10)['items']) === 2);
 as_check('按优先级过滤', count($repo->listCases(['priority' => 'urgent'], null, 10)['items']) === 1);
 as_check('按订单过滤', count($repo->listCases(['order_no' => 'SO-20261126-0002'], null, 10)['items']) === 1);
+as_check('关键词通配符不放大', count($repo->listCases(['q' => '%'], null, 10)['items']) === 0);
 as_check('非法状态过滤拒绝', as_throws(static fn () => $repo->listCases(['status' => 'weird'])));
 $summary = $repo->summary();
 as_check('汇总总数与类型分布', $summary['total'] === 4 && $summary['by_type']['refund'] === 1);

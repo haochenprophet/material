@@ -224,6 +224,7 @@ ct_check('按状态过滤', count($repo->listContracts(['status' => 'draft'], nu
 ct_check('按签署方式过滤', count($repo->listContracts(['sign_mode' => 'seal'], null, 10)['items']) === 1);
 ct_check('按买家过滤', count($repo->listContracts(['buyer_id' => 7], null, 10)['items']) === 1);
 ct_check('关键词过滤（编号/标题/供应商）', count($repo->listContracts(['q' => '连接器'], null, 10)['items']) === 1 && count($repo->listContracts(['q' => '苏州'], null, 10)['items']) === 1);
+ct_check('关键词通配符不放大', count($repo->listContracts(['q' => '%'], null, 10)['items']) === 0);
 ct_check('非法状态过滤拒绝', ct_throws(static fn () => $repo->listContracts(['status' => 'weird'])));
 ct_check('超长查询词拒绝', ct_throws(static fn () => $repo->listContracts(['q' => str_repeat('长', 61)])));
 
