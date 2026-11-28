@@ -991,21 +991,51 @@ final class CuiRouter
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
             if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/files')); return; }
+            $uid = (int) (Auth::user()['id'] ?? 0);
             try {
-                $uid = (int) (Auth::user()['id'] ?? 0);
+                if ($uid < 1 || !Database::configured()) { throw new RuntimeException('文件管理需要数据库账号登录（演示账号无文件空间）'); }
                 $repo = new PdoFileRepository(Database::pdo());
+                $enterpriseId = $repo->enterpriseIdForUser($uid);
                 $action = (string) ($_POST['action'] ?? '');
+                $fileKey = (string) ($_POST['file_key'] ?? '');
                 if ($action === 'upload') {
-                    $storage = new LocalFileStorage(PLATFORM_PATH . '/storage/files');
-                    $stored = $storage->store($_FILES['file'] ?? [], (string) ($_FILES['file']['type'] ?? ''));
-                    $res = $repo->create($uid, null, $stored, (string) ($_POST['category'] ?? 'general'), (string) ($_POST['visibility'] ?? 'private'));
-                    Cui::flash('file_notice', $res['dedup'] ? '文件已存在，秒传完成' : '文件上传成功');
+                    $upload = $_FILES['file'] ?? null;
+                    if (!is_array($upload)) { throw new RuntimeException('未选择文件'); }
+                    $storage = new LocalFileStorage(FilePolicy::storageRoot());
+                    $stored = $storage->store($upload, (string) ($upload['type'] ?? ''));
+                    $res = $repo->create(
+                        $uid,
+                        $enterpriseId,
+                        $stored,
+                        FilePolicy::normalizeCategory((string) ($_POST['category'] ?? 'general')),
+                        FilePolicy::normalizeVisibility((string) ($_POST['visibility'] ?? 'private'))
+                    );
+                    AppLog::info('file.upload', [
+                        'user_id' => $uid,
+                        'file_key' => (string) $res['file_key'],
+                        'size' => (int) $stored['size'],
+                        'sha256' => (string) $stored['sha256'],
+                        'dedup' => (bool) $res['dedup'],
+                    ]);
+                    Cui::flash('file_notice', $res['dedup'] ? '文件已存在，秒传完成（未重复占用配额）' : '文件上传成功');
                 } elseif ($action === 'share') {
-                    $share = $repo->share((string) ($_POST['file_key'] ?? ''), $uid, 24);
-                    Cui::flash('file_notice', '分享链接：' . Cui::url('/files/download?token=' . $share));
+                    $share = $repo->share($fileKey, $uid, FilePolicy::SHARE_TTL_HOURS);
+                    AppLog::info('file.share', ['user_id' => $uid, 'file_key' => $fileKey, 'ttl_hours' => FilePolicy::SHARE_TTL_HOURS]);
+                    Cui::flash('file_notice', '分享链接（' . FilePolicy::SHARE_TTL_HOURS . ' 小时有效，仅所有者可创建）：' . Cui::url('/files/download?token=' . $share));
+                } elseif ($action === 'unshare') {
+                    $revoked = $repo->revokeSharesForFile($fileKey, $uid);
+                    AppLog::info('file.unshare', ['user_id' => $uid, 'file_key' => $fileKey, 'revoked' => $revoked]);
+                    Cui::flash('file_notice', $revoked > 0 ? '已撤销 ' . $revoked . ' 个分享链接' : '该文件当前没有有效分享链接');
                 } elseif ($action === 'trash') {
-                    $repo->trash((string) ($_POST['file_key'] ?? ''), $uid);
-                    Cui::flash('file_notice', '已移入回收站');
+                    $repo->trash($fileKey, $uid);
+                    AppLog::info('file.trash', ['user_id' => $uid, 'file_key' => $fileKey]);
+                    Cui::flash('file_notice', '已移入回收站（软删除，磁盘文件与记录均保留）');
+                } elseif ($action === 'restore') {
+                    $repo->restore($fileKey, $uid);
+                    AppLog::info('file.restore', ['user_id' => $uid, 'file_key' => $fileKey]);
+                    Cui::flash('file_notice', '已从回收站恢复');
+                } else {
+                    throw new RuntimeException('未知的文件操作');
                 }
             } catch (Throwable $e) { Cui::flash('file_error', $e->getMessage()); }
             header('Location: ' . Cui::url('/files'));
@@ -1014,23 +1044,211 @@ final class CuiRouter
 
         if ($path === '/files/download' && $method === 'GET') {
             try {
+                if (!Database::configured()) { http_response_code(404); return; }
                 $repo = new PdoFileRepository(Database::pdo());
-                $key = (string) ($_GET['key'] ?? '');
-                $shareToken = (string) ($_GET['token'] ?? '');
-                $file = $shareToken !== '' ? $repo->resolveShare($shareToken) : null;
-                if ($file === null && $key !== '') {
-                    if (!Auth::check()) { http_response_code(401); return; }
-                    $file = $repo->findForUser($key, (int) (Auth::user()['id'] ?? 0), null);
+                $userId = self::fileUserId();
+                $access = self::resolveFileAccess(
+                    $repo,
+                    (string) ($_GET['key'] ?? ''),
+                    (string) ($_GET['token'] ?? ''),
+                    $userId,
+                    $userId !== null ? $repo->enterpriseIdForUser($userId) : null
+                );
+                if ($access === null) {
+                    // 分享令牌无效 → 404（资源不存在）；无凭证访问 → 401 触发登录语义。
+                    http_response_code(trim((string) ($_GET['token'] ?? '')) !== '' ? 404 : ($userId === null ? 401 : 404));
+                    return;
                 }
-                if ($file === null) { http_response_code(404); return; }
-                $storage = new LocalFileStorage(PLATFORM_PATH . '/storage/files');
+                $file = $access['file'];
+                $storage = new LocalFileStorage(FilePolicy::storageRoot());
                 $path = $storage->read((string) $file['stored_path']);
-                $repo->logDownload((int) $file['id'], Auth::check() ? (int) (Auth::user()['id'] ?? 0) : null, (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
-                header('Content-Type: ' . (string) $file['mime_type']);
-                header('Content-Length: ' . filesize($path));
-                header('Content-Disposition: attachment; filename="' . rawurlencode((string) $file['original_name']) . '"');
+                $repo->logDownload((int) $file['id'], $userId, (string) ($_SERVER['REMOTE_ADDR'] ?? ''), $access['share_id']);
+                AppLog::info('file.download', [
+                    'user_id' => $userId,
+                    'file_id' => (int) $file['id'],
+                    'share_id' => $access['share_id'],
+                ]);
+                self::sendFileHeaders($file, $path, false);
                 readfile($path);
             } catch (Throwable) { http_response_code(404); }
+            return;
+        }
+
+        /* 原始内容：用于 <img>/<iframe> 内联预览；只对白名单类型 inline，其余强制下载。 */
+        if ($path === '/files/raw' && $method === 'GET') {
+            try {
+                if (!Database::configured()) { http_response_code(404); return; }
+                $repo = new PdoFileRepository(Database::pdo());
+                $userId = self::fileUserId();
+                $access = self::resolveFileAccess(
+                    $repo,
+                    (string) ($_GET['key'] ?? ''),
+                    (string) ($_GET['token'] ?? ''),
+                    $userId,
+                    $userId !== null ? $repo->enterpriseIdForUser($userId) : null
+                );
+                if ($access === null) {
+                    // 分享令牌无效 → 404（资源不存在）；无凭证访问 → 401 触发登录语义。
+                    http_response_code(trim((string) ($_GET['token'] ?? '')) !== '' ? 404 : ($userId === null ? 401 : 404));
+                    return;
+                }
+                $file = $access['file'];
+                $storage = new LocalFileStorage(FilePolicy::storageRoot());
+                $path = $storage->read((string) $file['stored_path']);
+                self::sendFileHeaders($file, $path, FilePolicy::isInlineMime((string) $file['mime_type']));
+                readfile($path);
+            } catch (Throwable) { http_response_code(404); }
+            return;
+        }
+
+        /* 文件预览页：文本/CSV 服务端渲染，图片/PDF 走 /files/raw 内联。 */
+        if ($path === '/files/view' && $method === 'GET') {
+            try {
+                if (!Database::configured()) { CuiPage::notFound('文件功能未启用'); return; }
+                $repo = new PdoFileRepository(Database::pdo());
+                $userId = self::fileUserId();
+                $key = trim((string) ($_GET['key'] ?? ''));
+                $shareToken = trim((string) ($_GET['token'] ?? ''));
+                if ($shareToken === '' && $userId === null) {
+                    $next = '/files/view?' . http_build_query(['key' => $key]);
+                    header('Location: ' . Cui::url('/login?next=' . rawurlencode($next)));
+                    return;
+                }
+                $access = self::resolveFileAccess($repo, $key, $shareToken, $userId, $userId !== null ? $repo->enterpriseIdForUser($userId) : null, true);
+                if ($access === null) { CuiPage::notFound('文件不存在或无权访问'); return; }
+                $file = $access['file'];
+                $isOwner = (bool) $access['owner'];
+                $trashed = (string) $file['status'] === 'trashed';
+                $kind = FilePolicy::previewKind((string) $file['original_name'], (string) $file['mime_type']);
+                $textPreview = null;
+                $csvPreview = null;
+                $previewError = null;
+                if ($kind === 'text' || $kind === 'csv') {
+                    try {
+                        if ((int) $file['size_bytes'] > FilePolicy::PREVIEW_MAX_BYTES) {
+                            $previewError = '文件大于 ' . FilePolicy::formatBytes(FilePolicy::PREVIEW_MAX_BYTES) . '，不提供在线预览，请下载查看。';
+                        } else {
+                            $raw = (new LocalFileStorage(FilePolicy::storageRoot()))->readContents((string) $file['stored_path'], FilePolicy::PREVIEW_MAX_BYTES);
+                            $parsed = FilePreview::text($raw);
+                            if (!$parsed['ok']) {
+                                $previewError = '文件编码无法解析（' . $parsed['reason'] . '），请下载查看。';
+                            } else {
+                                $textPreview = $parsed;
+                                if ($kind === 'csv') { $csvPreview = FilePreview::csv($parsed['text']); }
+                            }
+                        }
+                    } catch (Throwable $e) {
+                        AppLog::warning(__FILE__, $e);
+                        $previewError = '文件内容读取失败，请下载查看。';
+                    }
+                }
+                $versions = $isOwner ? $repo->versionsForFile((string) $file['file_key'], (int) $userId) : [];
+                CuiPage::render('file-view', [
+                    'fileInfo' => $file,
+                    'isOwner' => $isOwner,
+                    'viaShare' => (bool) $access['via_share'],
+                    'shareToken' => $shareToken,
+                    'trashed' => $trashed,
+                    'kind' => $kind,
+                    'textPreview' => $textPreview,
+                    'csvPreview' => $csvPreview,
+                    'previewError' => $previewError,
+                    'versions' => $versions,
+                    'rawUrl' => self::fileUrl('/files/raw', $file, $shareToken),
+                    'downloadUrl' => self::fileUrl('/files/download', $file, $shareToken),
+                    'editUrl' => $isOwner ? self::fileUrl('/files/edit', $file, '') : '',
+                ], ['title' => (string) $file['original_name'] . ' · 文件预览', 'active' => 'files', 'description' => '在线预览文件内容、版本与元数据。']);
+            } catch (Throwable $e) {
+                AppLog::error(__FILE__, $e);
+                CuiPage::notFound('文件预览不可用');
+            }
+            return;
+        }
+
+        /* 在线编辑页：仅所有者、可编辑文本类型、active 文件。 */
+        if ($path === '/files/edit' && $method === 'GET') {
+            try {
+                if (!Database::configured()) { CuiPage::notFound('文件功能未启用'); return; }
+                $repo = new PdoFileRepository(Database::pdo());
+                $userId = self::fileUserId();
+                $key = trim((string) ($_GET['key'] ?? ''));
+                if ($userId === null) {
+                    header('Location: ' . Cui::url('/login?next=' . rawurlencode('/files/edit?key=' . rawurlencode($key))));
+                    return;
+                }
+                $access = self::resolveFileAccess($repo, $key, '', $userId, $repo->enterpriseIdForUser($userId), true);
+                if ($access === null) { CuiPage::notFound('文件不存在或无权访问'); return; }
+                $file = $access['file'];
+                $blocked = null;
+                if (!(bool) $access['owner']) { $blocked = '只有文件所有者可以在线编辑。'; }
+                elseif ((string) $file['status'] !== 'active') { $blocked = '回收站中的文件不可编辑，请先恢复。'; }
+                elseif (!FilePolicy::isEditable((string) $file['original_name'], (string) $file['mime_type'])) { $blocked = '该文件类型不支持在线编辑（当前支持 TXT / CSV 纯文本）。'; }
+                elseif ((int) $file['size_bytes'] > FilePolicy::EDIT_MAX_BYTES) { $blocked = '文件超过在线编辑上限 ' . FilePolicy::formatBytes(FilePolicy::EDIT_MAX_BYTES) . '。'; }
+                $content = '';
+                if ($blocked === null) {
+                    try {
+                        $raw = (new LocalFileStorage(FilePolicy::storageRoot()))->readContents((string) $file['stored_path'], FilePolicy::EDIT_MAX_BYTES);
+                        $parsed = FilePreview::text($raw);
+                        if (!$parsed['ok']) { $blocked = '文件编码无法解析（' . $parsed['reason'] . '），暂不支持编辑。'; }
+                        else { $content = $parsed['text']; }
+                    } catch (Throwable $e) {
+                        AppLog::warning(__FILE__, $e);
+                        $blocked = '文件内容读取失败：' . $e->getMessage();
+                    }
+                }
+                CuiPage::render('file-edit', [
+                    'fileInfo' => $file,
+                    'blocked' => $blocked,
+                    'content' => $content,
+                    'language' => FilePolicy::editorLanguage((string) $file['original_name']),
+                    'baseSha' => (string) $file['sha256'],
+                    'maxBytes' => FilePolicy::EDIT_MAX_BYTES,
+                    'viewUrl' => self::fileUrl('/files/view', $file, ''),
+                    'downloadUrl' => self::fileUrl('/files/download', $file, ''),
+                    'notice' => Cui::flash('file_notice'),
+                    'error' => Cui::flash('file_error'),
+                ], ['title' => '编辑 · ' . (string) $file['original_name'], 'active' => 'files', 'description' => '在线文本编辑，保存后自动生成新版本。']);
+            } catch (Throwable $e) {
+                AppLog::error(__FILE__, $e);
+                CuiPage::notFound('编辑页不可用');
+            }
+            return;
+        }
+
+        if ($path === '/files/edit' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/files')); return; }
+            $key = trim((string) ($_POST['file_key'] ?? ''));
+            $editUrl = '/files/edit?key=' . rawurlencode($key);
+            $redirect = $editUrl;
+            try {
+                $uid = self::fileUserId();
+                if ($uid === null || !Database::configured()) { throw new RuntimeException('文件管理需要数据库账号登录'); }
+                $repo = new PdoFileRepository(Database::pdo());
+                $file = $repo->findOwned($key, $uid);
+                if ($file === null) { throw new RuntimeException('文件不存在或无权限'); }
+                if (!FilePolicy::isEditable((string) $file['original_name'], (string) $file['mime_type'])) { throw new RuntimeException('该文件类型不支持在线编辑'); }
+                $content = (string) ($_POST['content'] ?? '');
+                $bytes = strlen($content);
+                if ($bytes < 1) { throw new RuntimeException('内容不能为空'); }
+                if ($bytes > FilePolicy::EDIT_MAX_BYTES) { throw new RuntimeException('内容超过在线编辑上限 ' . FilePolicy::formatBytes(FilePolicy::EDIT_MAX_BYTES)); }
+                $storage = new LocalFileStorage(FilePolicy::storageRoot());
+                $stored = $storage->storeContents($content, FilePolicy::extensionOf((string) $file['original_name']));
+                $res = $repo->addVersion($key, $uid, $stored, (string) ($_POST['base_sha256'] ?? ''));
+                AppLog::info('file.edit', [
+                    'user_id' => $uid,
+                    'file_key' => $key,
+                    'version' => $res['version'],
+                    'size' => (int) $stored['size'],
+                    'sha256' => (string) $stored['sha256'],
+                ]);
+                Cui::flash('file_notice', '已保存为 v' . $res['version'] . '（历史版本保留，可回看下载）');
+                $redirect = '/files/view?key=' . rawurlencode($key);
+            } catch (Throwable $e) {
+                Cui::flash('file_error', $e->getMessage());
+            }
+            header('Location: ' . Cui::url($redirect));
             return;
         }
 
@@ -2396,9 +2614,69 @@ final class CuiRouter
         return $out;
     }
 
-    private function match(string $pattern, string $path): ?array
+    /** 当前文件用户的数据库 ID（演示会话 id=null 视为未登录文件空间）。 */
+    private static function fileUserId(): ?int
     {
-        if ($pattern === $path) {
+        if (!Auth::check()) { return null; }
+        $id = (int) (Auth::user()['id'] ?? 0);
+        return $id > 0 ? $id : null;
+    }
+
+    /**
+     * 统一解析文件访问权限：分享令牌优先，其次登录用户按可见性查询。
+     * @return array{file:array<string,mixed>,share_id:?int,owner:bool,via_share:bool}|null
+     */
+    private static function resolveFileAccess(PdoFileRepository $repo, string $key, string $shareToken, ?int $userId, ?int $enterpriseId, bool $ownerIncludeTrashed = false): ?array
+    {
+        $shareToken = trim($shareToken);
+        if ($shareToken !== '') {
+            $access = $repo->findShareAccess($shareToken);
+            if ($access === null) { return null; }
+            return ['file' => $access['file'], 'share_id' => (int) $access['share_id'], 'owner' => false, 'via_share' => true];
+        }
+        $key = trim($key);
+        if ($key === '' || $userId === null) { return null; }
+        $file = $repo->findForUser($key, $userId, $enterpriseId);
+        if ($file !== null) {
+            return ['file' => $file, 'share_id' => null, 'owner' => (int) $file['owner_user_id'] === $userId, 'via_share' => false];
+        }
+        if ($ownerIncludeTrashed) {
+            $owned = $repo->findOwned($key, $userId, true);
+            if ($owned !== null) {
+                return ['file' => $owned, 'share_id' => null, 'owner' => true, 'via_share' => false];
+            }
+        }
+        return null;
+    }
+
+    /** 文件内容响应头：MIME 白名单校验 + attachment/inline + 防嗅探/防索引。 */
+    private static function sendFileHeaders(array $file, string $path, bool $inline): void
+    {
+        $mime = strtolower((string) ($file['mime_type'] ?? ''));
+        if (preg_match('#^[a-z0-9][a-z0-9.+-]*/[a-z0-9][a-z0-9.+-]*$#', $mime) !== 1) { $mime = 'application/octet-stream'; }
+        $name = basename(str_replace('\\', '/', (string) ($file['original_name'] ?? '')));
+        if ($name === '' || $name === '.' || $name === '..') { $name = 'download'; }
+        $asciiName = preg_replace('/[^A-Za-z0-9._-]+/', '_', $name) ?: 'download';
+        $size = @filesize($path);
+        header('Content-Type: ' . $mime);
+        if (is_int($size) && $size >= 0) { header('Content-Length: ' . $size); }
+        header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . '; filename="' . $asciiName . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+        header('Cache-Control: private, no-store, max-age=0');
+        header('Pragma: no-cache');
+        header('X-Robots-Tag: noindex, nofollow');
+    }
+
+    /** 文件子页面 URL：有分享令牌时用 token，否则用 file key。 */
+    private static function fileUrl(string $base, array $file, string $shareToken): string
+    {
+        if (trim($shareToken) !== '') {
+            return Cui::url($base . '?token=' . rawurlencode($shareToken));
+        }
+        return Cui::url($base . '?key=' . rawurlencode((string) ($file['file_key'] ?? '')));
+    }
+
+    private function match(string $pattern, string $path): ?array
+    {        if ($pattern === $path) {
             return [];
         }
         $regex = preg_replace('#\{([a-z_]+)\}#', '(?P<$1>[^/]+)', $pattern);
