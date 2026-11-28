@@ -25,7 +25,7 @@ final class FilePolicy
     public const MAX_PAGE_LIMIT = 200;
 
     /** 允许的分类（与 views/pages/files.php 下拉一致）。 */
-    public const CATEGORIES = ['general', 'docs', 'image', 'contract', 'quality'];
+    public const CATEGORIES = ['general', 'docs', 'image', 'contract', 'quality', 'material'];
 
     /** 可见性：private=仅自己；tenant=同企业；public=公开。 */
     public const VISIBILITIES = ['private', 'tenant', 'public'];
@@ -56,6 +56,7 @@ final class FilePolicy
         'image' => '图片',
         'contract' => '合同',
         'quality' => '质检',
+        'material' => '物料文件',
     ];
 
     /** @var array<string,string> */

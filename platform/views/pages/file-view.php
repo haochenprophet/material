@@ -111,6 +111,24 @@ foreach ($metaRows as $row) {
 }
 echo '</div></section>';
 
+if (($links ?? []) !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h3>关联对象</h3><span>' . count($links) . ' 个 · 文件与业务数据双向关联</span></div>';
+    $linkRows = [];
+    foreach ($links as $link) {
+        $url = trim((string) ($link['object_url'] ?? ''));
+        $label = (string) ($link['object_label'] ?? '');
+        if ($label === '') { $label = FileLinkPolicy::objectLabel((string) ($link['object_type'] ?? '')) . ' ' . (string) ($link['object_id'] ?? ''); }
+        $linkRows[] = [
+            FileLinkPolicy::objectLabel((string) ($link['object_type'] ?? '')),
+            $url !== '' ? '<a href="' . CuiHtml::e(Cui::url($url)) . '">' . CuiHtml::e($label) . '</a>' : CuiHtml::e($label),
+            CuiHtml::e(FileLinkPolicy::roleLabel((string) ($link['link_role'] ?? 'attachment'))),
+            (string) (int) ($link['is_primary'] ?? 0) === '1' ? '主文件' : '',
+        ];
+    }
+    echo CuiTable::render(['对象类型', '对象', '用途', '标记'], $linkRows, ['class' => 'static-table']);
+    echo '</section>';
+}
+
 /* 版本历史（仅所有者可见） */
 if ($isOwner) {
     echo '<section class="service-panel"><div class="section-head"><h3>版本历史</h3><span>' . count($versions) . ' 个版本 · 保留不删除</span></div>';

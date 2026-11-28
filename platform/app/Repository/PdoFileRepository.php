@@ -348,6 +348,88 @@ final class PdoFileRepository
     /**
      * 配额占用（默认包含回收站，防止软删除绕过配额）。
      */
+    /** 关联文件到业务对象；同一对象角色重复时恢复旧关联，不物理删除。 */
+    public function linkObject(int $fileId, string $objectType, string $objectId, string $role = 'attachment', bool $primary = false, int $sort = 0, ?int $actorId = null, string $label = '', string $url = ''): int
+    {
+        $objectType = FileLinkPolicy::objectType($objectType);
+        $objectId = trim($objectId);
+        $role = FileLinkPolicy::role($role);
+        if ($fileId < 1 || $objectId === '' || mb_strlen($objectId) > 80) {
+            throw new InvalidArgumentException('文件或关联对象非法');
+        }
+        $exists = $this->pdo->prepare('SELECT id FROM sc_file WHERE id=? AND status=? LIMIT 1');
+        $exists->execute([$fileId, 'active']);
+        if ($exists->fetchColumn() === false) { throw new RuntimeException('文件不存在或已回收'); }
+        $this->pdo->beginTransaction();
+        try {
+            if ($primary) {
+                $this->pdo->prepare('UPDATE sc_file_object_link SET is_primary=0, updated_at=CURRENT_TIMESTAMP WHERE object_type=? AND object_id=? AND unlinked_at IS NULL')->execute([$objectType, $objectId]);
+            }
+            $update = $this->pdo->prepare('UPDATE sc_file_object_link SET object_label=?, object_url=?, is_primary=?, sort=?, unlinked_at=NULL, updated_at=CURRENT_TIMESTAMP WHERE file_id=? AND object_type=? AND object_id=? AND link_role=?');
+            $update->execute([mb_substr($label, 0, 255), mb_substr($url, 0, 500), $primary ? 1 : 0, $sort, $fileId, $objectType, $objectId, $role]);
+            if ($update->rowCount() === 0) {
+                try {
+                    $this->pdo->prepare('INSERT INTO sc_file_object_link (file_id,object_type,object_id,object_label,object_url,link_role,is_primary,sort,created_by) VALUES (?,?,?,?,?,?,?,?,?)')
+                        ->execute([$fileId, $objectType, $objectId, mb_substr($label, 0, 255), mb_substr($url, 0, 500), $role, $primary ? 1 : 0, $sort, $actorId]);
+                } catch (Throwable) {
+                    $this->pdo->prepare('UPDATE sc_file_object_link SET object_label=?, object_url=?, is_primary=?, sort=?, unlinked_at=NULL, updated_at=CURRENT_TIMESTAMP WHERE file_id=? AND object_type=? AND object_id=? AND link_role=?')
+                        ->execute([mb_substr($label, 0, 255), mb_substr($url, 0, 500), $primary ? 1 : 0, $sort, $fileId, $objectType, $objectId, $role]);
+                }
+            }
+            $linkId = (int) $this->pdo->lastInsertId();
+            $this->pdo->commit();
+            return $linkId;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+    }
+
+    /** 软移除文件对象关联；文件与目标对象本身不被删除。 */
+    public function unlinkObject(int $fileId, string $objectType, string $objectId, ?int $actorId = null): int
+    {
+        $stmt = $this->pdo->prepare('UPDATE sc_file_object_link SET unlinked_at=CURRENT_TIMESTAMP, updated_at=CURRENT_TIMESTAMP WHERE file_id=? AND object_type=? AND object_id=? AND unlinked_at IS NULL');
+        $stmt->execute([$fileId, FileLinkPolicy::objectType($objectType), trim($objectId)]);
+        return $stmt->rowCount();
+    }
+
+    /**
+     * 目标对象可见的文件（public / 同企业 / 文件所有者）；未登录只返回 public。
+     * @return array<int,array<string,mixed>>
+     */
+    public function filesForObject(string $objectType, string $objectId, ?int $userId = null, ?int $enterpriseId = null, int $limit = FilePolicy::PAGE_LIMIT, bool $isAdmin = false): array
+    {
+        $objectType = FileLinkPolicy::objectType($objectType);
+        $objectId = trim($objectId);
+        if ($objectId === '') { return []; }
+        $limit = FilePolicy::clampLimit($limit);
+        $sql = "SELECT f.*, l.id AS link_id, l.link_role, l.is_primary, l.sort AS link_sort, l.object_label, l.object_url
+            FROM sc_file_object_link l JOIN sc_file f ON f.id=l.file_id
+            WHERE l.object_type=? AND l.object_id=? AND l.unlinked_at IS NULL AND f.status='active'
+            AND (f.visibility='public'";
+        $params = [$objectType, $objectId];
+        if ($isAdmin) { $sql .= ' OR 1=1'; }
+        if ($userId !== null && $userId > 0) { $sql .= ' OR f.owner_user_id=?'; $params[] = $userId; }
+        if ($enterpriseId !== null && $enterpriseId > 0) { $sql .= " OR (f.visibility='tenant' AND f.enterprise_id=?)"; $params[] = $enterpriseId; }
+        $sql .= ') ORDER BY l.is_primary DESC, l.sort ASC, l.id ASC LIMIT ' . $limit;
+        try {
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute($params);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) { return []; }
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function objectsForFile(int $fileId): array
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_file_object_link WHERE file_id=? AND unlinked_at IS NULL ORDER BY object_type, is_primary DESC, sort, id');
+            $stmt->execute([$fileId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) { return []; }
+    }
+
+    /** @return array<int,array<string,mixed>> */
     public function usedBytes(int $userId, bool $includeTrashed = true): int
     {
         $sql = $includeTrashed

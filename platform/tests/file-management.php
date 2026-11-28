@@ -10,6 +10,7 @@ $pdo->exec("CREATE TABLE sc_file (id INTEGER PRIMARY KEY AUTOINCREMENT,file_key 
 $pdo->exec("CREATE TABLE sc_file_version (id INTEGER PRIMARY KEY AUTOINCREMENT,file_id INTEGER,version INTEGER,stored_path TEXT,size_bytes INTEGER,sha256 TEXT,created_by INTEGER,created_at TEXT,UNIQUE(file_id,version))");
 $pdo->exec("CREATE TABLE sc_file_share (id INTEGER PRIMARY KEY AUTOINCREMENT,file_id INTEGER,token TEXT UNIQUE,created_by INTEGER,expires_at TEXT,download_count INTEGER DEFAULT 0,created_at TEXT)");
 $pdo->exec("CREATE TABLE sc_file_download (id INTEGER PRIMARY KEY AUTOINCREMENT,file_id INTEGER,user_id INTEGER,ip TEXT,created_at TEXT)");
+$pdo->exec("CREATE TABLE sc_file_object_link (id INTEGER PRIMARY KEY AUTOINCREMENT,file_id INTEGER,object_type TEXT,object_id TEXT,object_label TEXT,object_url TEXT,link_role TEXT,is_primary INTEGER DEFAULT 0,sort INTEGER DEFAULT 0,created_by INTEGER,created_at TEXT,updated_at TEXT,unlinked_at TEXT,UNIQUE(file_id,object_type,object_id,link_role))");
 $pdo->exec("CREATE TABLE sc_enterprise_member (id INTEGER PRIMARY KEY AUTOINCREMENT,enterprise_id INTEGER,user_id INTEGER,member_role TEXT DEFAULT 'owner',status TEXT DEFAULT 'active')");
 $pdo->exec("INSERT INTO sc_enterprise_member (enterprise_id,user_id,status) VALUES (10,1,'active')");
 $repo=new PdoFileRepository($pdo, 1000);
@@ -26,6 +27,13 @@ file_check('我的文件',count($repo->listForOwner(1))===1);
 file_check('我的文件/可见文件口径一致',count($repo->listForUser(1,10))===1);
 file_check('他人不可见',count($repo->listForUser(2,20))===0);
 if ($repo->findOwned($f['file_key'],1)===null) { file_check('所有者可定位',false); } else { file_check('所有者可定位',true); }
+$linkId=$repo->linkObject((int)$f['id'],'material','123','datasheet',true,0,1,'物料 A','/p/123');
+file_check('文件关联对象',$linkId>0&&count($repo->filesForObject('material','123',1,10))===1&&$repo->filesForObject('material','123',1,10)[0]['link_role']==='datasheet');
+file_check('关联对象不可跨权限暴露',count($repo->filesForObject('material','123',2,20))===0);
+file_check('文件反查对象',count($repo->objectsForFile((int)$f['id']))===1&&$repo->objectsForFile((int)$f['id'])[0]['object_url']==='/p/123');
+$repo->unlinkObject((int)$f['id'],'material','123');
+file_check('关联软移除',count($repo->objectsForFile((int)$f['id']))===0);
+file_check('文件关联类型与角色',FileLinkPolicy::objectType('material')==='material'&&FileLinkPolicy::role('datasheet')==='datasheet'&&FilePolicy::categoryLabel('material')==='物料文件');
 $share=$repo->share($f['file_key'],1,1);
 file_check('分享链接',$share!==''&&preg_match('/^[a-f0-9]{32}$/',$share)===1&&$repo->resolveShare($share)!==null);
 $access=$repo->findShareAccess($share);

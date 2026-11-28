@@ -96,6 +96,10 @@ $history = [];
 $historyPoints = [];
 $historySpark = '';
 $uid = Auth::check() ? (int) (Auth::id() ?? 0) : 0;
+$materialId = 0;
+$materialFiles = [];
+$materialFileRepo = null;
+$canUploadMaterial = false;
 $commentEntityType = 'material';
 $commentEntityId = '';
 $commentEntityLabel = '';
@@ -120,6 +124,9 @@ if ($dbProduct !== null && Database::configured()) {
     $reviewRepo = new PdoReviewRepository($pdo);
     $reviews = $reviewRepo->forMaterial($materialId, 20);
     $distribution = $reviewRepo->distribution($materialId);
+    $materialFileRepo = new PdoFileRepository($pdo);
+    $materialFiles = $materialFileRepo->filesForObject('material', (string) $materialId, $uid > 0 ? $uid : null, $uid > 0 ? $materialFileRepo->enterpriseIdForUser($uid) : null, FilePolicy::PAGE_LIMIT, Auth::role() === 'admin');
+    $canUploadMaterial = Auth::check() && (Auth::can('listing.create') || Auth::role() === 'admin');
     $credit = (new PdoCreditRepository($pdo))->material($materialId);
     $history = (new PdoCreditRepository($pdo))->history('material', $materialId, 10);
     $historyPoints = (new CreditHistory())->points($history);
@@ -213,6 +220,40 @@ echo '<div class="detail-specs">';
 echo CuiCard::render(CuiCard::header('规格参数', '查看手册') . CuiTable::render(['参数', '值'], array_map(static fn ($s) => [$s[0], $s[1]], $d['specs']), ['class' => 'compact static-table']));
 echo '</div>';
 echo '</div>';
+
+if ($materialId > 0) {
+    $fileRows = [];
+    foreach ($materialFiles as $mf) {
+        $key = (string) ($mf['file_key'] ?? '');
+        $fileName = (string) ($mf['original_name'] ?? '');
+        $roleLabel = FileLinkPolicy::roleLabel((string) ($mf['link_role'] ?? 'attachment'));
+        $preview = $key !== '' ? '<a href="' . Cui::url('/files/view?key=' . rawurlencode($key)) . '">' . CuiHtml::e($fileName) . '</a>' : CuiHtml::e($fileName);
+        if ((string) ($mf['mime_type'] ?? '') === 'image/png' || str_starts_with((string) ($mf['mime_type'] ?? ''), 'image/')) {
+            $preview = '<a href="' . Cui::url('/files/view?key=' . rawurlencode($key)) . '"><img src="' . Cui::url('/files/raw?key=' . rawurlencode($key)) . '" alt="' . CuiHtml::e($fileName) . '" loading="lazy" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e5e5ea"></a>';
+        }
+        $fileRows[] = [
+            $preview,
+            CuiHtml::e($roleLabel),
+            CuiHtml::e(FilePolicy::formatBytes((int) ($mf['size_bytes'] ?? 0))),
+            '<a class="btn btn-sm" href="' . Cui::url('/files/view?key=' . rawurlencode($key)) . '">预览</a>',
+        ];
+    }
+    echo '<section class="service-panel" id="material-files"><div class="section-head"><h3>物料附件</h3><span>规格书 / 图纸 / 认证 / 图片 · ' . count($materialFiles) . ' 个文件</span></div>';
+    if ($materialFiles === []) {
+        echo '<p class="hint">暂无通过文件中心关联的附件。已有物料图片见上方图库。</p>';
+    } else {
+        echo CuiTable::render(['文件', '用途', '大小', '操作'], $fileRows, ['class' => 'static-table']);
+    }
+    if ($canUploadMaterial) {
+        echo '<form method="post" action="' . Cui::url('/files') . '" enctype="multipart/form-data" class="cat-filter" style="margin-top:12px">' . Cui::csrfField();
+        echo '<input type="hidden" name="action" value="link_upload"><input type="hidden" name="object_type" value="material"><input type="hidden" name="object_id" value="' . (int) $materialId . '"><input type="hidden" name="object_label" value="' . CuiHtml::e((string) ($d['title'] ?? '')) . '"><input type="hidden" name="return" value="/p/' . (int) ($dbProduct['listing_id'] ?? 0) . '#material-files">';
+        echo '<div class="filter-group"><label for="material-file-input">文件</label><input class="input" id="material-file-input" type="file" name="file" required accept="' . CuiHtml::e(FilePolicy::acceptAttribute()) . '"></div>';
+        echo '<div class="filter-group"><label for="material-file-role">用途</label><select class="input" id="material-file-role" name="link_role"><option value="datasheet">规格书</option><option value="drawing">图纸</option><option value="certificate">认证</option><option value="image">图片</option><option value="manual">手册</option><option value="attachment">其他附件</option></select></div>';
+        echo '<div class="filter-group"><label for="material-file-visibility">可见性</label><select class="input" id="material-file-visibility" name="visibility"><option value="public">公开</option><option value="tenant">同企业</option></select></div>';
+        echo '<div class="filter-actions">' . CuiButton::render(['label' => '上传并关联', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+    }
+    echo '</section>';
+}
 
 if ($prov !== null) {
     echo '<div class="commerce-section">' . CuiCard::render(CuiCard::header('物料溯源', '可核验') . '<div class="kv"><b>溯源码</b><span><code>' . CuiHtml::e((string) $prov['trace_code']) . '</code></span><b>来源</b><span>' . CuiHtml::e((string) $prov['source_name']) . '</span><b>批次</b><span>' . CuiHtml::e((string) ($prov['batch_no'] ?? '—')) . '</span><b>原产国</b><span>' . CuiHtml::e((string) ($prov['country'] ?? '—')) . '</span><b>采购日期</b><span>' . CuiHtml::e((string) ($prov['purchase_date'] ?? '—')) . '</span><b>质保</b><span>' . (int) $prov['warranty_days'] . ' 天</span></div><p class="small muted">来源/批次/认证由商家提报并留痕；后续接入扫码验真与检测报告。</p>') . '</div>';

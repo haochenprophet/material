@@ -998,7 +998,26 @@ final class CuiRouter
                 $enterpriseId = $repo->enterpriseIdForUser($uid);
                 $action = (string) ($_POST['action'] ?? '');
                 $fileKey = (string) ($_POST['file_key'] ?? '');
-                if ($action === 'upload') {
+                $redirect = '/files';
+                if ($action === 'link_upload') {
+                    $objectType = FileLinkPolicy::objectType((string) ($_POST['object_type'] ?? ''));
+                    $objectId = trim((string) ($_POST['object_id'] ?? ''));
+                    if ($objectId === '' || $objectId !== (string) (int) $objectId) { throw new InvalidArgumentException('关联对象非法'); }
+                    if (!Auth::can('listing.create') && Auth::role() !== 'admin') { throw new RuntimeException('没有物料附件上传权限'); }
+                    $upload = $_FILES['file'] ?? null;
+                    if (!is_array($upload)) { throw new RuntimeException('未选择文件'); }
+                    $storage = new LocalFileStorage(FilePolicy::storageRoot());
+                    $stored = $storage->store($upload, (string) ($upload['type'] ?? ''));
+                    $res = $repo->create($uid, $enterpriseId, $stored, 'material', FilePolicy::normalizeVisibility((string) ($_POST['visibility'] ?? 'public')));
+                    $fileId = (int) ($res['id'] ?? 0);
+                    if ($fileId < 1) { $row = $repo->findOwned((string) $res['file_key'], $uid); $fileId = (int) ($row['id'] ?? 0); }
+                    $rawReturn = (string) ($_POST['return'] ?? '/files');
+                    $safeReturn = Cui::safeInternalPath($rawReturn, '/files');
+                    $redirect = (str_starts_with($safeReturn, '/') && !str_starts_with($safeReturn, '//')) ? $safeReturn : '/files';
+                    $repo->linkObject($fileId, $objectType, $objectId, (string) ($_POST['link_role'] ?? 'attachment'), !empty($_POST['is_primary']), 0, $uid, (string) ($_POST['object_label'] ?? ''), $safeReturn);
+                    AppLog::info('file.link_upload', ['user_id' => $uid, 'file_key' => (string) $res['file_key'], 'object_type' => $objectType, 'object_id' => $objectId]);
+                    Cui::flash('file_notice', '附件已上传并关联到' . FileLinkPolicy::objectLabel($objectType));
+                } elseif ($action === 'upload') {
                     $upload = $_FILES['file'] ?? null;
                     if (!is_array($upload)) { throw new RuntimeException('未选择文件'); }
                     $storage = new LocalFileStorage(FilePolicy::storageRoot());
@@ -1038,7 +1057,7 @@ final class CuiRouter
                     throw new RuntimeException('未知的文件操作');
                 }
             } catch (Throwable $e) { Cui::flash('file_error', $e->getMessage()); }
-            header('Location: ' . Cui::url('/files'));
+            header('Location: ' . Cui::url($redirect));
             return;
         }
 
@@ -1154,6 +1173,7 @@ final class CuiRouter
                     'csvPreview' => $csvPreview,
                     'previewError' => $previewError,
                     'versions' => $versions,
+                    'links' => $repo->objectsForFile((int) $file['id']),
                     'rawUrl' => self::fileUrl('/files/raw', $file, $shareToken),
                     'downloadUrl' => self::fileUrl('/files/download', $file, $shareToken),
                     'editUrl' => $isOwner ? self::fileUrl('/files/edit', $file, '') : '',
