@@ -38,6 +38,9 @@ check('备注/审核人', $pdo->query('SELECT moderation_note FROM material_revi
 check('审计写入', (int) $pdo->query("SELECT COUNT(*) FROM audit_log WHERE object_id='1'")->fetchColumn() === 1);
 check('隐藏 visible', $repo->hide(2, 9, '广告') === true);
 check('隐藏后申诉', $repo->appeal(2, '该点评是恶意差评') > 0);
+$firstAppeal = $repo->appeal(2, '该点评是恶意差评');
+$repeatAppeal = $repo->appeal(2, '重复申诉理由');
+check('重复申诉幂等', $repeatAppeal === $firstAppeal);
 $appeals = $repo->appeals();
 check('申诉列表', count($appeals) === 1 && $appeals[0]['status'] === 'pending');
 check('处理申诉', $repo->resolveAppeal((int) $appeals[0]['id'], 'accepted', 9) === true);

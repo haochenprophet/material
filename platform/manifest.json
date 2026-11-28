@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T02:38:41+08:00",
+    "generated_at": "2026-11-29T02:42:06+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1872,9 +1872,9 @@
             "mtime": "2026-11-29T02:15:31+08:00"
         },
         "app/Repository/PdoReviewRepository.php": {
-            "size": 11025,
-            "sha256": "79120ba1f2f047d2980d78b691be743899396c142523ff353d28bb75659b77e9",
-            "mtime": "2026-11-29T01:16:10+08:00"
+            "size": 11330,
+            "sha256": "3595748f80ef77a65c33093180f3869ffae2591cc85ea0c735bac34551ccc27a",
+            "mtime": "2026-11-29T02:41:53+08:00"
         },
         "app/Repository/PdoRfqQuoteRepository.php": {
             "size": 37454,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 19523,
-            "sha256": "e98c7dfced55a01dc53064acdaf3c134f588c5828a7ac10e8c8276c7a5fd1f00",
-            "mtime": "2026-11-29T02:38:39+08:00"
+            "size": 19709,
+            "sha256": "3b95d9aa6559271abfd5f60a893c9dab2aa2bb14424bb2e01921712bfc225a26",
+            "mtime": "2026-11-29T02:42:04+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T02:35:59+08:00"
+            "mtime": "2026-11-29T02:39:16+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8302,9 +8302,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/review-moderation.php": {
-            "size": 2765,
-            "sha256": "e6da0fcb1ef07683146a003f70788ee067baa782080512d5ff6f4044f268b0bf",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 2943,
+            "sha256": "fc68307d39e421f8bc1c1071f21f94fda503dfb3de241a21af0616163e0bfaf7",
+            "mtime": "2026-11-29T02:42:00+08:00"
         },
         "tests/review-policy.php": {
             "size": 1396,

@@ -215,6 +215,12 @@ final class PdoReviewRepository
         if ($storeId === false) {
             throw new InvalidArgumentException('仅可对已隐藏点评申诉');
         }
+        $pending = $this->pdo->prepare("SELECT id FROM review_appeal WHERE review_id=? AND status='pending' ORDER BY id DESC LIMIT 1");
+        $pending->execute([$reviewId]);
+        $pendingId = $pending->fetchColumn();
+        if ($pendingId !== false) {
+            return (int) $pendingId;
+        }
         $ins = $this->pdo->prepare("INSERT INTO review_appeal (review_id,store_id,reason,status) VALUES (?,?,?,'pending')");
         $ins->execute([$reviewId, $storeId ?: null, $reason]);
         return (int) $this->pdo->lastInsertId();
