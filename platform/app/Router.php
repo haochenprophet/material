@@ -739,6 +739,26 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/materials/canonical/create' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.create')) { http_response_code(403); return; }
+            try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $id = (new PdoCanonicalMaterialRepository(Database::pdo()))->create([
+                    'part_number' => (string) ($_POST['part_number'] ?? ''),
+                    'name' => (string) ($_POST['name'] ?? ''),
+                    'category_key' => (string) ($_POST['category_key'] ?? ''),
+                    'lifecycle_status' => (string) ($_POST['lifecycle_status'] ?? 'active'),
+                    'description' => (string) ($_POST['description'] ?? ''),
+                    'created_by' => (int) (Auth::id() ?? 0),
+                ]);
+                AppLog::info('material.canonical.create', ['user_id' => Auth::id(), 'material_id' => $id]);
+                Cui::flash('material_notice', '真实物料已创建：#' . $id);
+            } catch (Throwable $e) { Cui::flash('material_error', '物料创建失败：' . $e->getMessage()); }
+            header('Location: ' . Cui::url('/materials'));
+            return;
+        }
+
         if ($path === '/suppliers' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }

@@ -8,6 +8,22 @@ final class PdoCanonicalMaterialRepository
     {
     }
 
+    /** @param array<string,mixed> $data */
+    public function create(array $data): int
+    {
+        $part = trim((string) ($data['part_number'] ?? ''));
+        $name = trim((string) ($data['name'] ?? ''));
+        if ($part === '' || $name === '') { throw new InvalidArgumentException('料号/名称不能为空'); }
+        $dup = $this->pdo->prepare('SELECT id FROM material WHERE part_number=? AND deleted_at IS NULL LIMIT 1');
+        $dup->execute([$part]);
+        if ($dup->fetchColumn() !== false) { throw new RuntimeException('料号已存在'); }
+        $uuid = sprintf('%s-%s-%s-%s-%s', bin2hex(random_bytes(4)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(6)));
+        $code = trim((string) ($data['code'] ?? '')) ?: 'M-' . strtoupper(substr(hash('sha256', $part), 0, 10));
+        $stmt = $this->pdo->prepare("INSERT INTO material (uuid,code,part_number,name,description,category_id,category_key,uom_id,lifecycle_status,datasheet_status,created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)");
+        $stmt->execute([$uuid, $code, $part, $name, (string) ($data['description'] ?? ''), (int) ($data['category_id'] ?? 0) ?: null, trim((string) ($data['category_key'] ?? '')) ?: null, 1, (string) ($data['lifecycle_status'] ?? 'active'), (string) ($data['datasheet_status'] ?? 'unknown'), (int) ($data['created_by'] ?? 0) ?: null]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function list(string $q = '', int $limit = 100): array
     {

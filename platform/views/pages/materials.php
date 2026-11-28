@@ -57,6 +57,20 @@ else {
 }
 echo '</section>';
 
+echo '<section class="service-panel"><div class="section-head"><h3>新增真实物料</h3><span>写入 material 主数据</span></div>';
+if (!Auth::can('listing.create')) {
+    echo '<p class="hint">需要物料提报权限。</p>';
+} else {
+    echo '<form method="post" action="' . Cui::url('/materials/canonical/create') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><label for="cm-part">料号</label><input class="input" id="cm-part" name="part_number" required placeholder="MPN-..."></div>';
+    echo '<div class="filter-group"><label for="cm-name">名称</label><input class="input" id="cm-name" name="name" required></div>';
+    echo '<div class="filter-group"><label for="cm-cat">品类 key</label><input class="input" id="cm-cat" name="category_key" placeholder="connector"></div>';
+    echo '<div class="filter-group"><label for="cm-life">生命周期</label><select class="input" id="cm-life" name="lifecycle_status"><option value="active">active</option><option value="nrnd">nrnd</option><option value="eol">eol</option></select></div>';
+    echo '<div class="filter-group"><label for="cm-desc">描述</label><input class="input" id="cm-desc" name="description"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '创建物料', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
+}
+echo '</section>';
+
 echo '<section class="service-panel"><div class="section-head"><h3>平台真实物料库</h3><span>material 表 · ' . (int) $canonicalSummary['total'] . ' 条 · 已上架 ' . (int) $canonicalSummary['listed'] . ' · 有规格书 ' . (int) $canonicalSummary['with_datasheet'] . ' · 文件覆盖 ' . ($canonicalSummary['coverage'] === null ? 'N/A' : (float) $canonicalSummary['coverage'] . '%') . '</span></div>';
 if ($canonicalRows === []) {
     echo '<p class="hint">真实物料库暂无记录。</p>';
