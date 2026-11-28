@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T21:42:38+08:00",
+    "generated_at": "2026-11-28T21:46:59+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1672,9 +1672,9 @@
             "mtime": "2026-11-28T18:00:38+08:00"
         },
         "app/Repository/PdoIssueRepository.php": {
-            "size": 76958,
-            "sha256": "a42fbe34ea73163b9676e22bbc041a2ea7ffe63ff9bcf07068e4bdebdd19c76c",
-            "mtime": "2026-11-28T20:40:53+08:00"
+            "size": 77001,
+            "sha256": "af9222d0286752849939d054483492f27d854a777c1a88c5f1d4151de174e992",
+            "mtime": "2026-11-28T21:46:53+08:00"
         },
         "app/Repository/PdoLeadRepository.php": {
             "size": 2841,
@@ -5237,9 +5237,9 @@
             "mtime": "2026-11-28T21:42:33+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 3919,
-            "sha256": "c21ac7650b0f1df0ce3c31ee480cc988515f77650f9f755aa4565230372f2517",
-            "mtime": "2026-11-28T21:42:32+08:00"
+            "size": 4115,
+            "sha256": "edc435ec83345a03a3188e75665d16d89d0201ab5920dc84995050489ae87254",
+            "mtime": "2026-11-28T21:46:57+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5429,7 +5429,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T21:38:36+08:00"
+            "mtime": "2026-11-28T21:43:22+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7852,9 +7852,9 @@
             "mtime": "2026-11-27T11:33:41+08:00"
         },
         "tests/issue-operations.php": {
-            "size": 8579,
-            "sha256": "facd4227e859da32694a8a3e20364b931cd76309b09dc87e5c24cb7e8fc2f401",
-            "mtime": "2026-11-28T20:40:53+08:00"
+            "size": 8649,
+            "sha256": "800ab10f3db25bbb70968438ffb913bc0ba8a34e2ac7984d84354001978337b5",
+            "mtime": "2026-11-28T21:46:53+08:00"
         },
         "tests/issue-trace.php": {
             "size": 8163,

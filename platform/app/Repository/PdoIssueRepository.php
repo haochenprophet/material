@@ -685,8 +685,9 @@ final class PdoIssueRepository
     {
         $days = max(1, min(365, $days));
         try {
-            $stmt = $this->pdo->prepare("SELECT * FROM sc_issue_metric_daily WHERE metric_day >= DATE_SUB(CURDATE(), INTERVAL ? DAY) ORDER BY metric_day DESC, scope_key, issue_type LIMIT 500");
-            $stmt->execute([$days]);
+            $since = date('Y-m-d', strtotime('-' . ($days - 1) . ' days'));
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_metric_daily WHERE metric_day >= ? ORDER BY metric_day DESC, scope_key, issue_type LIMIT 500');
+            $stmt->execute([$since]);
             return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
         } catch (Throwable) { return []; }
     }

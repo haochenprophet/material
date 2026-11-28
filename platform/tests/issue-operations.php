@@ -69,6 +69,7 @@ io_check('新增附件', $aid > 0 && count($repo->attachments($id)) === 1);
 $repo->assign($id, 2, 1);
 io_check('分派写入通知队列', (int) $pdo->query("SELECT COUNT(*) FROM sc_notification_outbox")->fetchColumn() > 0);
 io_check('重建日指标', $repo->rebuildDailyMetrics(30) > 0);
+io_check('日指标跨驱动可读', $repo->dailyMetrics(30) !== []);
 try { $repo->addAttachment($id, 1, ['url' => 'javascript:alert(1)']); } catch (Throwable) { $badAttachment = true; }
 io_check('附件地址校验', $badAttachment);
 $migration = (string) file_get_contents(PLATFORM_PATH . '/database/091_issue_operations.sql');
