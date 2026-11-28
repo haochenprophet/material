@@ -484,16 +484,22 @@ final class PdoIssueRepository
             }
         }
         $closes = (bool) self::STATUSES[$status][2];
-        $this->pdo->beginTransaction();
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         try {
-            $stmt = $this->pdo->prepare("UPDATE sc_issue SET status_code=?, state=?, resolved_at=CASE WHEN ?='done' THEN COALESCE(resolved_at,CURRENT_TIMESTAMP) ELSE resolved_at END, closed_at=CASE WHEN ?=1 THEN COALESCE(closed_at,CURRENT_TIMESTAMP) ELSE NULL END, reopen_count=reopen_count+CASE WHEN ?='todo' AND state='closed' THEN 1 ELSE 0 END, updated_at=CURRENT_TIMESTAMP WHERE id=?");
+            $stmt = $this->pdo->prepare("UPDATE sc_issue SET status_code=?, state=?, resolved_at=CASE WHEN ?='done' THEN COALESCE(resolved_at,CURRENT_TIMESTAMP) ELSE resolved_at END, closed_at=CASE WHEN ?=1 THEN COALESCE(closed_at,CURRENT_TIMESTAMP) ELSE NULL END, reopen_count=reopen_count+CASE WHEN ?='todo' AND state='closed' THEN 1 ELSE 0 END, updated_at=CURRENT_TIMESTAMP WHERE id=? AND status_code=? AND state=?");
             $stmt->bindValue(1, $status, PDO::PARAM_STR);
             $stmt->bindValue(2, $closes ? 'closed' : 'open', PDO::PARAM_STR);
             $stmt->bindValue(3, $status, PDO::PARAM_STR);
             $stmt->bindValue(4, $closes ? 1 : 0, PDO::PARAM_INT);
             $stmt->bindValue(5, $status, PDO::PARAM_STR);
             $stmt->bindValue(6, $issueId, PDO::PARAM_INT);
+            $stmt->bindValue(7, $from, PDO::PARAM_STR);
+            $stmt->bindValue(8, (string) $issue['state'], PDO::PARAM_STR);
             $stmt->execute();
+            if ($stmt->rowCount() < 1) {
+                throw new RuntimeException('问题状态已变化，请刷新后重试');
+            }
             $this->event($issueId, $actorId, 'status_changed', ['status_code' => $from], ['status_code' => $status], $note !== '' ? mb_substr($note, 0, 500) : '状态变更');
             if ($this->hasW5H2()) {
                 if ($status === 'done') {
@@ -502,9 +508,12 @@ final class PdoIssueRepository
                     $this->pdo->prepare("UPDATE sc_issue_5w2h SET closed_at=NULL, closed_by=NULL, verify_result='pending', updated_at=CURRENT_TIMESTAMP WHERE issue_id=?")->execute([$issueId]);
                 }
             }
-            $this->pdo->commit();
-            $this->notifyStakeholders($issueId, $actorId, 'status:' . $status . ':' . $issueId);
-        } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+        $this->notifyStakeholders($issueId, $actorId, 'status:' . $status . ':' . $issueId);
     }
 
     public function setPriority(int $issueId, string $priority, string $severity, ?int $actorId = null): void
