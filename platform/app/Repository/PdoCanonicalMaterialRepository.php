@@ -45,15 +45,24 @@ final class PdoCanonicalMaterialRepository
         $title = trim($title) !== '' ? trim($title) : (string) ($material['name'] ?? '物料');
         $uuid = sprintf('%s-%s-%s-%s-%s', bin2hex(random_bytes(4)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(6)));
         $stmt = $this->pdo->prepare("INSERT INTO listing (uuid,store_id,material_id,category_id,title,description,item_condition,grade,qc_status,status,price_mode,price,currency,quantity,moq,uom_id,warehouse_id,location_id,lead_time_days,warranty_days,created_by) VALUES (?,?,?,?,?,'','surplus','NA','pending','pending_review','fixed',?,'CNY',?,1,1,?,1,3,30,?)");
-        $stmt->execute([$uuid, $storeId, $materialId, (int) ($material['category_id'] ?? 0) ?: null, mb_substr($title, 0, 200), $price, $qty, $warehouseId, $actorId]);
-        $listingId = (int) $this->pdo->lastInsertId();
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         try {
+            $stmt->execute([$uuid, $storeId, $materialId, (int) ($material['category_id'] ?? 0) ?: null, mb_substr($title, 0, 200), $price, $qty, $warehouseId, $actorId]);
+            $listingId = (int) $this->pdo->lastInsertId();
+            // 审核队列与 listing 必须同时成功，避免 pending_review 商品不进审核队列。
             $this->pdo->prepare("INSERT INTO listing_review (listing_id,reviewer_id,action,reason) VALUES (?,NULL,'submit',NULL)")->execute([$listingId]);
-        } catch (Throwable) { }
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
         try {
             $this->pdo->prepare("INSERT INTO audit_log (actor_id,actor_type,action,object_type,object_id,after_json,request_id) VALUES (?, 'user', 'listing.submit', 'listing', ?, ?, ?)")
                 ->execute([$actorId, (string) $listingId, json_encode(['status' => 'pending_review', 'source' => 'canonical_material'], JSON_UNESCAPED_UNICODE), 'canonical-material']);
-        } catch (Throwable) { }
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+        }
         return $listingId;
     }
 
