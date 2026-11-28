@@ -14,7 +14,7 @@ final class PdoListingReview
     /** @return array<int, array<string, mixed>> */
     public function pending(): array
     {
-        $sql = 'SELECT l.id, l.title, l.price, l.quantity, l.created_at,
+        $sql = 'SELECT l.id, l.material_id, l.title, l.price, l.quantity, l.created_at,
                        m.part_number
                 FROM listing l
                 JOIN material m ON m.id = l.material_id

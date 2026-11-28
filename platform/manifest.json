@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T19:37:30+08:00",
+    "generated_at": "2026-11-28T19:41:23+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1682,9 +1682,9 @@
             "mtime": "2026-11-28T14:55:04+08:00"
         },
         "app/Repository/PdoListingReview.php": {
-            "size": 3288,
-            "sha256": "9fafc15a0122319cc91cd842bab1c62e12f93ba6755d3f34a55909d46fe4eb16",
-            "mtime": "2026-11-26T21:37:37+08:00"
+            "size": 3303,
+            "sha256": "5db6b870879b97139f5c0a49358a335c588101482b799d3ee0834380f2605b31",
+            "mtime": "2026-11-28T19:41:05+08:00"
         },
         "app/Repository/PdoListingWriter.php": {
             "size": 8849,
@@ -4686,6 +4686,11 @@
             "sha256": "229458ce6c258484a145db9d62556f3d948f00a42bc64e465990a16bb3bbef68",
             "mtime": "2026-11-28T19:37:28+08:00"
         },
+        "docs/EXECUTION-BATCH-44.md": {
+            "size": 710,
+            "sha256": "31bb9e8a199f0027b4f7501dddef6f04591b2ac9ba9f468f7621119a7707606c",
+            "mtime": "2026-11-28T19:41:21+08:00"
+        },
         "docs/EXECUTION-BATCH-5.md": {
             "size": 1290,
             "sha256": "112744e267e2e5123e1a1e75255f692285e9e03062fbeedba0702a853efa0355",
@@ -5314,7 +5319,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T19:34:27+08:00"
+            "mtime": "2026-11-28T19:38:03+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9067,9 +9072,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "views/pages/admin-listings.php": {
-            "size": 2670,
-            "sha256": "6c7734996996f09a17f1966d12ac2455e2c9fca6dfff03d83330258d05c9639e",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 2793,
+            "sha256": "8fab930cb45e3bad9763e1f345bfea60d968aadbd9d8ea479875b6facd8535ba",
+            "mtime": "2026-11-28T19:41:12+08:00"
         },
         "views/pages/admin-payments.php": {
             "size": 4178,

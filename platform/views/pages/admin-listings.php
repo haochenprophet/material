@@ -39,13 +39,13 @@ if (!$dbReady) {
         $rows[] = [
             '#' . (int) $p['id'],
             CuiHtml::e((string) $p['title']),
-            CuiHtml::e((string) $p['part_number']),
+            '<a href="' . Cui::url('/materials?q=' . rawurlencode((string) $p['part_number'])) . '"><code>' . CuiHtml::e((string) $p['part_number']) . '</code></a>',
             '¥' . number_format((float) $p['price'], 2),
             number_format((float) $p['quantity'], 0),
             $form,
         ];
     }
-    echo CuiCard::render(CuiCard::header('待审 ' . count($pending) . ' 条', '上架前不会进入首页') . CuiTable::render(['ID', '标题', 'MPN', '价格', '数量', '操作'], $rows));
+    echo CuiCard::render(CuiCard::header('待审 ' . count($pending) . ' 条', '上架前不会进入首页') . CuiTable::render(['ID', '标题', 'MPN / 物料', '价格', '数量', '操作'], $rows));
 }
 
 echo CuiCard::render('<div class="notice">' . Cui::icon('alert') . ' 审核只改 listing.status；不删除、不覆盖原始提报。上架后公开目录只读 status=listed。</div>');
