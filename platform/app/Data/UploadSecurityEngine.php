@@ -16,6 +16,9 @@ final class UploadSecurityEngine
         'zip' => ['application/zip', "504B0304"],
         'docx' => ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', "504B0304"],
         'xlsx' => ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', "504B0304"],
+        // HTML 规格书：仅作为「下载/转义预览」资料，永远不内联渲染（见 FilePolicy::INLINE_MIMES）。
+        'html' => ['text/html', null],
+        'htm' => ['text/html', null],
     ];
 
     public function validate(string $filename, int $size, string $mime, string $headBytes, int $maxBytes = 52428800): array

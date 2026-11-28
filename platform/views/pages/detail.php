@@ -127,6 +127,28 @@ if ($dbProduct !== null && Database::configured()) {
     $materialFileRepo = new PdoFileRepository($pdo);
     $materialFiles = $materialFileRepo->filesForObject('material', (string) $materialId, $uid > 0 ? $uid : null, $uid > 0 ? $materialFileRepo->enterpriseIdForUser($uid) : null, FilePolicy::PAGE_LIMIT, Auth::role() === 'admin');
     $canUploadMaterial = Auth::check() && (Auth::can('listing.create') || Auth::role() === 'admin');
+    /* 规格书：文件中心上传优先 + 历史附件/外链兼容 + 无上传时实时生成。 */
+    $datasheetPanel = null;
+    $dsPageId = (int) ($dbProduct['listing_id'] ?? 0);
+    if ($dsPageId > 0) {
+        try {
+            $dsRepo = new MaterialDatasheetRepository($pdo);
+            $dsMaterial = $dsRepo->material($materialId) ?? [];
+            $listingFiles = $materialFileRepo->filesForObject('listing', (string) $dsPageId, $uid > 0 ? $uid : null, $uid > 0 ? $materialFileRepo->enterpriseIdForUser($uid) : null, FilePolicy::PAGE_LIMIT, Auth::role() === 'admin', 'datasheet');
+            $datasheetPanel = MaterialDatasheet::panelData(
+                $dsMaterial,
+                $materialId,
+                $dsPageId,
+                $materialFiles,
+                $listingFiles,
+                $dsRepo->legacyAttachments($materialId),
+                (string) ($d['title'] ?? ''),
+                $dsRepo->brandName((int) ($dsMaterial['brand_id'] ?? 0))
+            );
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+        }
+    }
     $credit = (new PdoCreditRepository($pdo))->material($materialId);
     $history = (new PdoCreditRepository($pdo))->history('material', $materialId, 10);
     $historyPoints = (new CreditHistory())->points($history);
@@ -154,6 +176,20 @@ if ($dbProduct === null && (($id ?? 'p1') !== 'p1')) {
     $d['badges'] = [[$p['badge'] ?? '在售', 'ok'], ['寄售', 'blue'], [$p['location'] ?? '', '']];
     $d['stock'] = $p['stock'];
 }
+/* 规格书入口：无数据库/演示模式仅提供实时生成版。 */
+$dsPageId = $dsPageId ?? '';
+if ((string) $dsPageId === '') {
+    $demoPageId = (string) ($id ?? $d['id'] ?? 'p1');
+    $demoData = MaterialDatasheet::demoData($d);
+    $datasheetPanel = MaterialDatasheet::panelData($demoData['material'], 0, 0, [], [], [], (string) ($d['title'] ?? '物料'), '');
+    if ($demoPageId !== '') {
+        $dsPageUrl = '/p/' . rawurlencode($demoPageId) . '/datasheet';
+        $dsDownloadUrl = $dsPageUrl . '?download=1';
+    }
+} else {
+    $dsPageUrl = '/p/' . (int) $dsPageId . '/datasheet';
+    $dsDownloadUrl = $dsPageUrl . '?download=1';
+}
 
 $commentCount = 0;
 $commentEntityId = (string) ($dbProduct['material_id'] ?? $d['id']);
@@ -169,6 +205,7 @@ echo CuiPageHeader::render([
     'title' => $d['title'],
     'subtitle' => '检测报告随货 · 30 天质保 · 寄售/撮合均可开票',
     'actions' => [
+        CuiButton::render(['label' => '规格书', 'icon' => 'file', 'href' => $dsPageUrl ?? ('/p/' . rawurlencode((string) ($id ?? 'p1')) . '/datasheet')]),
         CuiButton::render(['label' => '评论 ' . $commentCount, 'icon' => 'chat', 'href' => '/comments?entity_type=material&entity_id=' . rawurlencode($commentEntityId)]),
         CuiButton::render(['label' => '分享', 'icon' => 'share', 'data' => ['action' => 'toast', 'toast' => '已复制分享链接']]),
     ],
@@ -220,6 +257,10 @@ echo '<div class="detail-specs">';
 echo CuiCard::render(CuiCard::header('规格参数', '查看手册') . CuiTable::render(['参数', '值'], array_map(static fn ($s) => [$s[0], $s[1]], $d['specs']), ['class' => 'compact static-table']));
 echo '</div>';
 echo '</div>';
+
+if (isset($datasheetPanel) && is_array($datasheetPanel) && isset($dsPageUrl, $dsDownloadUrl)) {
+    require PLATFORM_PATH . '/views/components/material-datasheet-panel.php';
+}
 
 if ($materialId > 0) {
     $fileRows = [];

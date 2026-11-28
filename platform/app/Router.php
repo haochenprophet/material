@@ -1779,6 +1779,13 @@ final class CuiRouter
             return;
         }
 
+        /* 物料规格书：文件中心已上传优先；兼容历史附件/外链；否则服务端实时生成。 */
+        if (preg_match('#^/p/([^/]+)/datasheet$#', $path, $m) === 1 && $method === 'GET') {
+            $downloadFlag = (string) ($_GET['download'] ?? '');
+            self::materialDatasheet((string) $m[1], $downloadFlag !== '' && $downloadFlag !== '0');
+            return;
+        }
+
         if (preg_match('#^/p/(\d+)/reviews$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
@@ -2331,7 +2338,14 @@ final class CuiRouter
                         $basePrice = (float) $tiers[0]['price'];
                     }
                 }
-                $id = (new PdoListingWriter(Database::pdo()))->create([
+                // 规格书先做服务端校验与落盘：文件非法/超限则整个提报失败，不产生半成品 listing。
+                $storedDatasheet = null;
+                $datasheetFile = $_FILES['datasheet'] ?? null;
+                if (is_array($datasheetFile) && (int) ($datasheetFile['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                    $storedDatasheet = (new LocalFileStorage(FilePolicy::storageRoot()))->store($datasheetFile, (string) ($datasheetFile['type'] ?? ''));
+                }
+                $writer = new PdoListingWriter(Database::pdo());
+                $id = $writer->create([
                     'part_number' => (string) ($_POST['part_number'] ?? ''),
                     'title' => (string) ($_POST['title'] ?? ''),
                     'qty' => (float) ($_POST['qty'] ?? 0),
@@ -2341,7 +2355,40 @@ final class CuiRouter
                     'tiers' => $tiers,
                     'store_id' => $storeId,
                 ], (string) ($_POST['idempotency_key'] ?? ''));
-                Cui::flash('seller_result', '已提交审核，listing id=' . $id);
+                $datasheetNote = '';
+                if ($storedDatasheet !== null) {
+                    try {
+                        $uid = (int) (Auth::id() ?? 0);
+                        if ($uid < 1) { throw new RuntimeException('规格书上传需要数据库用户'); }
+                        $fileRepo = new PdoFileRepository(Database::pdo());
+                        $res = $fileRepo->create($uid, $fileRepo->enterpriseIdForUser($uid), $storedDatasheet, 'material', 'public');
+                        $fileId = (int) ($res['id'] ?? 0);
+                        if ($fileId < 1) {
+                            $row = $fileRepo->findOwned((string) $res['file_key'], $uid);
+                            $fileId = (int) ($row['id'] ?? 0);
+                        }
+                        if ($fileId < 1) { throw new RuntimeException('规格书元数据写入失败'); }
+                        $materialId = $writer->materialIdForListing($id);
+                        if ($materialId > 0) {
+                            $fileRepo->linkObject($fileId, 'material', (string) $materialId, 'datasheet', true, 0, $uid, '规格书', '/p/' . $id);
+                        }
+                        $fileRepo->linkObject($fileId, 'listing', (string) $id, 'datasheet', true, 0, $uid, '规格书', '/p/' . $id);
+                        AppLog::info('material.datasheet_upload', [
+                            'user_id' => $uid,
+                            'listing_id' => $id,
+                            'material_id' => $materialId,
+                            'file_key' => (string) $res['file_key'],
+                            'sha256' => (string) $storedDatasheet['sha256'],
+                            'size' => (int) $storedDatasheet['size'],
+                            'path' => 'seller_listing',
+                        ]);
+                        $datasheetNote = '；规格书已上传并关联';
+                    } catch (Throwable $e) {
+                        AppLog::error(__FILE__, $e);
+                        $datasheetNote = '；规格书关联失败，请联系运营';
+                    }
+                }
+                Cui::flash('seller_result', '已提交审核，listing id=' . $id . $datasheetNote);
             } catch (Throwable $e) {
                 Cui::flash('seller_error', '提交失败：' . (APP_DEBUG ? $e->getMessage() : '请稍后重试'));
             }
@@ -2695,8 +2742,200 @@ final class CuiRouter
         return Cui::url($base . '?key=' . rawurlencode((string) ($file['file_key'] ?? '')));
     }
 
+    /**
+     * 物料规格书入口：文件中心上传优先 → 历史附件 → 历史外链 → 实时生成。
+     * $download=true 时对生成版下发 attachment HTML；对上传文件跳文件中心 /files/download。
+     */
+    private static function materialDatasheet(string $rawId, bool $download): void
+    {
+        $rawId = trim($rawId);
+        if ($rawId === '') {
+            CuiPage::notFound('物料不存在');
+            return;
+        }
+        try {
+            if (!Database::configured()) {
+                self::materialDatasheetDemo($rawId, $download);
+                return;
+            }
+            $listingId = (int) ltrim($rawId, 'pP');
+            if ($listingId < 1) {
+                CuiPage::notFound('物料不存在');
+                return;
+            }
+            $pdo = Database::pdo();
+            $dsRepo = new MaterialDatasheetRepository($pdo);
+            $found = $dsRepo->listing($listingId);
+            if ($found === null) {
+                CuiPage::notFound('物料不存在或已下架');
+                return;
+            }
+            $listing = $found['listing'];
+            $material = $found['material'] ?? [];
+            $userId = self::fileUserId();
+            $isAdmin = Auth::role() === 'admin';
+            $listed = strtolower((string) ($listing['status'] ?? '')) === 'listed';
+            if (!$listed) {
+                $storeId = MerchantContext::storeId();
+                $owns = $userId !== null && $storeId !== null && (int) ($listing['store_id'] ?? 0) === $storeId;
+                if (!$owns && !$isAdmin) {
+                    // 审核中 listing 的规格书仅店主/管理员可见；用 404 避免泄露待审对象存在性。
+                    CuiPage::notFound('物料不存在或无权访问');
+                    return;
+                }
+            }
+            $materialId = (int) ($material['id'] ?? $listing['material_id'] ?? 0);
+            $title = trim((string) ($listing['title'] ?? ''));
+            if ($title === '') {
+                $title = MaterialDatasheet::displayTitle($material);
+            }
+            $fileRepo = new PdoFileRepository($pdo);
+            $enterpriseId = $userId !== null ? $fileRepo->enterpriseIdForUser($userId) : null;
+            $materialFiles = $materialId > 0
+                ? $fileRepo->filesForObject('material', (string) $materialId, $userId, $enterpriseId, FilePolicy::PAGE_LIMIT, $isAdmin, 'datasheet')
+                : [];
+            $listingFiles = $fileRepo->filesForObject('listing', (string) $listingId, $userId, $enterpriseId, FilePolicy::PAGE_LIMIT, $isAdmin, 'datasheet');
+            $brandName = $dsRepo->brandName((int) ($material['brand_id'] ?? 0));
+            $legacy = $materialId > 0 ? $dsRepo->legacyAttachments($materialId) : [];
+            $panel = MaterialDatasheet::panelData($material, $materialId, $listingId, $materialFiles, $listingFiles, $legacy, $title, $brandName);
+            $materialUrl = '/p/' . $listingId;
+            $logBase = [
+                'listing_id' => $listingId,
+                'material_id' => $materialId,
+                'user_id' => $userId,
+                'download' => $download,
+            ];
+
+            // 1) 文件中心已上传规格书：优先打开 /files/view 与 /files/download。
+            if ($panel['uploaded'] !== []) {
+                $fileKey = (string) $panel['uploaded'][0]['file_key'];
+                AppLog::info('material.datasheet.' . ($download ? 'download' : 'view'), $logBase + ['source' => 'file', 'file_key' => $fileKey]);
+                header('Location: ' . Cui::url(($download ? '/files/download' : '/files/view') . '?key=' . rawurlencode($fileKey)));
+                return;
+            }
+            // 2) 历史 material_attachment：仅在 public/uploads 内、经 realpath 校验后下发/内联。
+            foreach ($panel['legacy'] as $attachment) {
+                $path = (string) ($attachment['path'] ?? '');
+                if (!empty($attachment['external'])) {
+                    if (preg_match('#^https?://#i', $path) !== 1 || preg_match('/[\x00-\x1F\x7F\s]/', $path) === 1) {
+                        continue;
+                    }
+                    AppLog::info('material.datasheet.' . ($download ? 'download' : 'view'), $logBase + ['source' => 'legacy-external']);
+                    header('Location: ' . $path);
+                    return;
+                }
+                $localPath = MaterialDatasheet::localLegacyPath($path);
+                if ($localPath === null) {
+                    continue;
+                }
+                AppLog::info('material.datasheet.' . ($download ? 'download' : 'view'), $logBase + ['source' => 'legacy']);
+                self::sendLegacyDatasheet($localPath, $attachment, $download);
+                return;
+            }
+            // 3) 历史 datasheet_url：只接受 http(s)，直接跳转。
+            if ($panel['external'] !== '') {
+                AppLog::info('material.datasheet.' . ($download ? 'download' : 'view'), $logBase + ['source' => 'external-url']);
+                header('Location: ' . $panel['external']);
+                return;
+            }
+            // 4) 实时生成：基于物料数据库已有字段，不推断、不补造。
+            AppLog::info('material.datasheet.' . ($download ? 'download' : 'view'), $logBase + ['source' => 'generated']);
+            $context = ['title' => $title, 'brand_name' => $brandName];
+            if ($download) {
+                self::sendGeneratedDatasheet($material, $context);
+                return;
+            }
+            CuiPage::render('datasheet', [
+                'material' => $material,
+                'context' => $context,
+                'fieldRows' => MaterialDatasheet::fields($material, $context),
+                'title' => $title,
+                'generatedAt' => date('Y-m-d H:i:s'),
+                'downloadUrl' => $materialUrl . '/datasheet?download=1',
+                'materialUrl' => $materialUrl,
+                'hasUploaded' => false,
+                'uploadedCount' => 0,
+            ], ['title' => $title . ' · 规格书', 'active' => 'search', 'robots' => 'noindex,nofollow', 'description' => '物料规格书：文件中心优先，无上传时基于物料数据库字段实时生成。']);
+        } catch (Throwable $e) {
+            AppLog::error(__FILE__, $e);
+            CuiPage::notFound('规格书暂不可用');
+        }
+    }
+
+    /** 演示模式规格书：仅使用 DemoData 字段，明确标注演示数据。 */
+    private static function materialDatasheetDemo(string $rawId, bool $download): void
+    {
+        $demoId = preg_match('/^p?(\d+)$/i', $rawId, $m) === 1 ? 'p' . $m[1] : $rawId;
+        $product = DemoData::product($demoId) ?? DemoData::product($rawId);
+        if ($product === null) {
+            CuiPage::notFound('物料不存在');
+            return;
+        }
+        $demo = MaterialDatasheet::demoData([
+            'title' => (string) ($product['title'] ?? ''),
+            'package' => (string) ($product['spec'] ?? ''),
+            'price' => (string) ($product['price'] ?? ''),
+            'stock' => (string) ($product['stock'] ?? ''),
+            'specs' => [],
+        ]);
+        $title = (string) ($product['title'] ?? '演示物料');
+        $materialUrl = '/p/' . rawurlencode($demoId);
+        AppLog::info('material.datasheet.' . ($download ? 'download' : 'view'), ['source' => 'generated', 'demo' => true, 'listing_id' => $demoId, 'download' => $download]);
+        if ($download) {
+            self::sendGeneratedDatasheet($demo['material'], $demo['context']);
+            return;
+        }
+        CuiPage::render('datasheet', [
+            'material' => $demo['material'],
+            'context' => $demo['context'],
+            'fieldRows' => MaterialDatasheet::fields($demo['material'], $demo['context']),
+            'title' => $title,
+            'generatedAt' => date('Y-m-d H:i:s'),
+            'downloadUrl' => $materialUrl . '/datasheet?download=1',
+            'materialUrl' => $materialUrl,
+            'hasUploaded' => false,
+            'uploadedCount' => 0,
+        ], ['title' => $title . ' · 规格书', 'active' => 'search', 'robots' => 'noindex,nofollow', 'description' => '演示模式物料规格书（基于 DemoData 字段实时生成）。']);
+    }
+
+    /** 生成版 HTML 下载：attachment + nosniff + no-store，文件名 ASCII/RFC5987 双写。 */
+    private static function sendGeneratedDatasheet(array $material, array $context): void
+    {
+        $html = MaterialDatasheet::standaloneHtml($material, $context);
+        $name = MaterialDatasheet::filename($material);
+        $ascii = preg_replace('/[^A-Za-z0-9._-]+/', '_', $name) ?: 'datasheet.html';
+        header('Content-Type: text/html; charset=UTF-8');
+        header('Content-Length: ' . strlen($html));
+        header('Content-Disposition: attachment; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+        header('Cache-Control: private, no-store, max-age=0');
+        header('X-Robots-Tag: noindex, nofollow');
+        echo $html;
+    }
+
+    /** 历史附件下发：安全内联仅限 PDF/图片/纯文本；HTML/Office/ZIP 强制 attachment。 */
+    private static function sendLegacyDatasheet(string $path, array $attachment, bool $download): void
+    {
+        $mime = strtolower(trim((string) ($attachment['mime'] ?? '')));
+        if (preg_match('#^[a-z0-9][a-z0-9.+-]*/[a-z0-9][a-z0-9.+-]*$#', $mime) !== 1) {
+            $mime = 'application/octet-stream';
+        }
+        $inline = !$download && !empty($attachment['inline']) && $mime !== 'text/html' && $mime !== 'application/xhtml+xml';
+        $name = MaterialDatasheet::legacyFileName($attachment);
+        $ascii = preg_replace('/[^A-Za-z0-9._-]+/', '_', $name) ?: 'datasheet';
+        $size = @filesize($path);
+        header('Content-Type: ' . $mime);
+        if (is_int($size) && $size >= 0) {
+            header('Content-Length: ' . $size);
+        }
+        header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . '; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+        header('Cache-Control: private, no-store, max-age=0');
+        header('X-Robots-Tag: noindex, nofollow');
+        readfile($path);
+    }
+
     private function match(string $pattern, string $path): ?array
-    {        if ($pattern === $path) {
+    {
+        if ($pattern === $path) {
             return [];
         }
         $regex = preg_replace('#\{([a-z_]+)\}#', '(?P<$1>[^/]+)', $pattern);

@@ -113,9 +113,12 @@ $basicCard = CuiCard::render(
 );
 
 $mediaCard = CuiCard::render(
-    CuiCard::header('图片与资料', '建议 4–8 张主图')
+    CuiCard::header('图片与资料', '建议 4–8 张主图 · 规格书可选')
     . CuiField::render(['label' => '实物图片 / 视频 / 手册', 'name' => 'media_note', 'type' => 'textarea', 'value' => '已传 1 张主图；建议 4–8 张。', 'rows' => 2])
     . CuiUploader::render(['label' => '上传媒体', 'capture' => true, 'multiple' => true, 'count' => 1])
+    . '<div class="field"><label for="seller-datasheet">规格书（PDF / 图片 / HTML / Office，单文件 ≤ 50MB）</label>'
+    . '<input class="input" id="seller-datasheet" type="file" name="datasheet" accept="' . CuiHtml::e(FilePolicy::acceptAttribute()) . '" aria-describedby="seller-datasheet-help">'
+    . '<div class="field-help" id="seller-datasheet-help">可选。提交后自动关联到物料与本次提报（角色=规格书），买家在物料详情页可查看/下载；HTML 规格书只提供源码预览与下载，浏览器不内联执行。</div></div>'
 );
 
 $previewCard = CuiCard::render(

@@ -397,7 +397,7 @@ final class PdoFileRepository
      * 目标对象可见的文件（public / 同企业 / 文件所有者）；未登录只返回 public。
      * @return array<int,array<string,mixed>>
      */
-    public function filesForObject(string $objectType, string $objectId, ?int $userId = null, ?int $enterpriseId = null, int $limit = FilePolicy::PAGE_LIMIT, bool $isAdmin = false): array
+    public function filesForObject(string $objectType, string $objectId, ?int $userId = null, ?int $enterpriseId = null, int $limit = FilePolicy::PAGE_LIMIT, bool $isAdmin = false, ?string $role = null): array
     {
         $objectType = FileLinkPolicy::objectType($objectType);
         $objectId = trim($objectId);
@@ -405,9 +405,13 @@ final class PdoFileRepository
         $limit = FilePolicy::clampLimit($limit);
         $sql = "SELECT f.*, l.id AS link_id, l.link_role, l.is_primary, l.sort AS link_sort, l.object_label, l.object_url
             FROM sc_file_object_link l JOIN sc_file f ON f.id=l.file_id
-            WHERE l.object_type=? AND l.object_id=? AND l.unlinked_at IS NULL AND f.status='active'
-            AND (f.visibility='public'";
+            WHERE l.object_type=? AND l.object_id=? AND l.unlinked_at IS NULL AND f.status='active'";
         $params = [$objectType, $objectId];
+        if ($role !== null && trim($role) !== '') {
+            $sql .= ' AND l.link_role=?';
+            $params[] = FileLinkPolicy::role($role);
+        }
+        $sql .= " AND (f.visibility='public'";
         if ($isAdmin) { $sql .= ' OR 1=1'; }
         if ($userId !== null && $userId > 0) { $sql .= ' OR f.owner_user_id=?'; $params[] = $userId; }
         if ($enterpriseId !== null && $enterpriseId > 0) { $sql .= " OR (f.visibility='tenant' AND f.enterprise_id=?)"; $params[] = $enterpriseId; }

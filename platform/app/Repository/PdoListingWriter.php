@@ -177,9 +177,20 @@ final class PdoListingWriter
         return $rows;
     }
 
+    /** 提报写入的物料 ID（供规格书等附件关联使用）；不存在返回 0。 */
+    public function materialIdForListing(int $listingId): int
+    {
+        if ($listingId < 1) {
+            return 0;
+        }
+        $stmt = $this->pdo->prepare('SELECT material_id FROM listing WHERE id=? LIMIT 1');
+        $stmt->execute([$listingId]);
+        $id = $stmt->fetchColumn();
+        return $id !== false ? (int) $id : 0;
+    }
+
     private function existing(string $key): ?int
-    {        $stmt = $this->pdo->prepare("SELECT response FROM idempotency_key WHERE `key`=:k AND scope='listing.create' LIMIT 1");
-        $stmt->execute(['k' => mb_substr($key, 0, 128)]);
+    {        $stmt = $this->pdo->prepare("SELECT response FROM idempotency_key WHERE `key`=:k AND scope='listing.create' LIMIT 1");        $stmt->execute(['k' => mb_substr($key, 0, 128)]);
         $raw = $stmt->fetchColumn();
         if (!is_string($raw)) {
             return null;

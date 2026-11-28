@@ -135,6 +135,14 @@ check('评论多媒体入口', str_contains($comments, '文字、图片、视频
 $files = render('/files');
 check('文件管理页 h1', substr_count($files, '<h1') === 1);
 check('文件管理登录提示', str_contains($files, '文件管理') && str_contains($files, '请先登录'));
+$pdpDatasheet = render('/p/p1');
+check('物料详情规格书面板', str_contains($pdpDatasheet, 'id="spec-sheet"') && str_contains($pdpDatasheet, '查看规格书') && str_contains($pdpDatasheet, '暂无已上传规格书'));
+check('物料详情无正 tabindex', preg_match('/tabindex="[1-9]/', $pdpDatasheet) === 0);
+$datasheetPage = render('/p/p1/datasheet');
+check('规格书页 h1', substr_count($datasheetPage, '<h1') === 1);
+check('规格书页生成说明', str_contains($datasheetPage, '未提供') && str_contains($datasheetPage, '不推断'));
+check('规格书页按钮有 type', preg_match_all('/<button(?![^>]*type=)/', $datasheetPage) === 0);
+check('规格书页无正 tabindex', preg_match('/tabindex="[1-9]/', $datasheetPage) === 0);
 $tasks = render('/tasks', true);
 check('任务中心页 h1', substr_count($tasks, '<h1') === 1);
 check('任务计划能力', str_contains($tasks, '任务计划中心') && str_contains($tasks, '优先级'));

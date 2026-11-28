@@ -30,8 +30,11 @@ final class FilePolicy
     /** 可见性：private=仅自己；tenant=同企业；public=公开。 */
     public const VISIBILITIES = ['private', 'tenant', 'public'];
 
-    /** 允许的上传扩展名（与 UploadSecurityEngine / LocalFileStorage 白名单一致）。 */
-    public const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'pdf', 'csv', 'txt', 'zip', 'docx', 'xlsx'];
+    /**
+     * 允许的上传扩展名（与 UploadSecurityEngine / LocalFileStorage 白名单一致）。
+     * html/htm 仅用于「规格书」类资料：预览走转义源码、下载强制 attachment，绝不在浏览器内联执行。
+     */
+    public const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'pdf', 'csv', 'txt', 'zip', 'docx', 'xlsx', 'html', 'htm'];
 
     /** 允许在浏览器内联渲染的类型；其余类型强制 attachment 下载。 */
     public const INLINE_MIMES = [
@@ -168,7 +171,7 @@ final class FilePolicy
             && ($mime === 'text/plain' || $mime === 'text/csv');
     }
 
-    /** 预览类型：image / pdf / text / csv / other。 */
+    /** 预览类型：image / pdf / text / csv / markup / other。 */
     public static function previewKind(string $filename, string $mime): string
     {
         $mime = strtolower(trim($mime));
@@ -184,6 +187,10 @@ final class FilePolicy
         }
         if ($ext === 'txt' && in_array($mime, ['text/plain'], true)) {
             return 'text';
+        }
+        // HTML 规格书只做「转义源码」预览，永远不内联执行/渲染。
+        if (in_array($ext, ['html', 'htm'], true) && $mime === 'text/html') {
+            return 'markup';
         }
         return 'other';
     }

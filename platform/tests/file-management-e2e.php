@@ -87,7 +87,7 @@ function fm_cleanup(): void
     $e2eDir = (string) ($GLOBALS['e2eDir'] ?? '');
     $runId = (string) ($GLOBALS['runId'] ?? '');
     if ($e2eDir !== '' && $runId !== '') {
-        foreach (['-tenant.csv', '-evil.php', '-spec.pdf', '-preview.png'] as $suffix) {
+        foreach (['-tenant.csv', '-evil.php', '-spec.pdf', '-preview.png', '-seller-spec.pdf'] as $suffix) {
             fm_unlink($e2eDir . '/fm-' . $runId . $suffix);
         }
     }
@@ -131,10 +131,8 @@ function fm_http(string $method, string $url, array|string|null $fields = null, 
             $opts[CURLOPT_HTTPHEADER] = ['Content-Type: application/json'];
         }
     } elseif (is_array($fields)) {
+        // 数组交给 curl 编码：含 CURLFile → multipart，否则同样 multipart（PHP 可正确解析 $_POST）。
         $opts[CURLOPT_POSTFIELDS] = $fields;
-        $hasFile = false;
-        foreach ($fields as $v) { if ($v instanceof CURLFile) { $hasFile = true; break; } }
-        if (!$hasFile) { $opts[CURLOPT_HTTPHEADER] = ['Content-Type: application/x-www-form-urlencoded']; }
     }
     curl_setopt_array($ch, $opts);
     $raw = curl_exec($ch);
@@ -193,6 +191,23 @@ function fm_action(string $base, string $jar, string $action, string $fileKey): 
     ]), $jar);
 }
 
+/**
+ * multipart 表单提交（自动取页面 CSRF；可覆盖以测试 CSRF 失败）。
+ * @param array<string,string> $files name => [本地路径, MIME, 文件名]
+ */
+function fm_post_multipart(string $base, string $path, string $jar, array $fields, array $files = [], ?string $csrfOverride = null, ?string $pagePath = null): array
+{
+    if ($csrfOverride === null) {
+        $fields['_csrf'] = fm_page_csrf($base, $pagePath ?? $path, $jar);
+    } else {
+        $fields['_csrf'] = $csrfOverride;
+    }
+    foreach ($files as $name => $spec) {
+        $fields[$name] = new CURLFile($spec[0], $spec[1], $spec[2]);
+    }
+    return fm_http('POST', $base . $path, $fields, $jar);
+}
+
 $base = '';
 try {
     /* 1. 隔离测试库：user/role/org_member 供 DB 登录，sc_* 为文件域表（仅测试临时库）。 */
@@ -203,25 +218,38 @@ try {
     ]);
     $pdo->exec('CREATE TABLE user (id INTEGER PRIMARY KEY AUTOINCREMENT,email TEXT,phone TEXT,display_name TEXT,password_hash TEXT,status TEXT DEFAULT \'active\',deleted_at TEXT NULL)');
     $pdo->exec('CREATE TABLE role (id INTEGER PRIMARY KEY,code TEXT)');
-    $pdo->exec('CREATE TABLE org_member (id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER,role_id INTEGER,status TEXT DEFAULT \'active\')');
+    $pdo->exec('CREATE TABLE org_member (id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER,role_id INTEGER,org_id INTEGER,status TEXT DEFAULT \'active\')');
+    $pdo->exec('CREATE TABLE store (id INTEGER PRIMARY KEY,org_id INTEGER,name TEXT,slug TEXT,grade TEXT DEFAULT \'A\',rating REAL DEFAULT 4.8,status TEXT DEFAULT \'active\')');
     $pdo->exec('CREATE TABLE sc_enterprise_member (id INTEGER PRIMARY KEY AUTOINCREMENT,enterprise_id INTEGER,user_id INTEGER,member_role TEXT DEFAULT \'owner\',status TEXT DEFAULT \'active\')');
     $pdo->exec('CREATE TABLE sc_file (id INTEGER PRIMARY KEY AUTOINCREMENT,file_key TEXT UNIQUE,owner_user_id INTEGER,enterprise_id INTEGER,original_name TEXT,stored_path TEXT,mime_type TEXT,size_bytes INTEGER,sha256 TEXT,category TEXT,visibility TEXT,status TEXT DEFAULT \'active\',version INTEGER DEFAULT 1,download_count INTEGER DEFAULT 0,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP)');
     $pdo->exec('CREATE TABLE sc_file_version (id INTEGER PRIMARY KEY AUTOINCREMENT,file_id INTEGER,version INTEGER,stored_path TEXT,size_bytes INTEGER,sha256 TEXT,created_by INTEGER,created_at TEXT DEFAULT CURRENT_TIMESTAMP,UNIQUE(file_id,version))');
     $pdo->exec('CREATE TABLE sc_file_share (id INTEGER PRIMARY KEY AUTOINCREMENT,file_id INTEGER,token TEXT UNIQUE,created_by INTEGER,expires_at TEXT,download_count INTEGER DEFAULT 0,created_at TEXT DEFAULT CURRENT_TIMESTAMP)');
     $pdo->exec('CREATE TABLE sc_file_download (id INTEGER PRIMARY KEY AUTOINCREMENT,file_id INTEGER,user_id INTEGER,ip TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)');
+    $pdo->exec('CREATE TABLE sc_file_object_link (id INTEGER PRIMARY KEY AUTOINCREMENT,file_id INTEGER,object_type TEXT,object_id TEXT,object_label TEXT,object_url TEXT,link_role TEXT,is_primary INTEGER DEFAULT 0,sort INTEGER DEFAULT 0,created_by INTEGER,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP,unlinked_at TEXT NULL,UNIQUE(file_id,object_type,object_id,link_role))');
+    /* 提报物料 + 规格书路由所需的最小列集（仅测试临时库）。 */
+    $pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY AUTOINCREMENT,uuid TEXT,code TEXT,part_number TEXT,name TEXT,description TEXT,category_id INTEGER DEFAULT 11,uom_id INTEGER DEFAULT 1,brand_id INTEGER DEFAULT 1,manufacturer_id INTEGER DEFAULT 1,package_id INTEGER DEFAULT 1,lifecycle_status TEXT DEFAULT \'active\',datasheet_status TEXT DEFAULT \'unknown\',datasheet_url TEXT,rohs TEXT DEFAULT \'unknown\',reach TEXT DEFAULT \'unknown\',weight_g REAL,dimensions TEXT,attributes_summary TEXT,created_by INTEGER,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP,deleted_at TEXT NULL)');
+    $pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY AUTOINCREMENT,uuid TEXT,store_id INTEGER,material_id INTEGER,category_id INTEGER,title TEXT,description TEXT,item_condition TEXT,grade TEXT,qc_status TEXT,status TEXT,price_mode TEXT,price REAL,currency TEXT,quantity REAL,moq REAL,uom_id INTEGER,warehouse_id INTEGER,location_id INTEGER,lead_time_days INTEGER,warranty_days INTEGER,expires_at TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,deleted_at TEXT NULL)');
+    $pdo->exec('CREATE TABLE listing_tier_price (id INTEGER PRIMARY KEY AUTOINCREMENT,listing_id INTEGER,min_qty REAL,max_qty REAL,price REAL,currency TEXT)');
+    $pdo->exec('CREATE TABLE listing_review (id INTEGER PRIMARY KEY AUTOINCREMENT,listing_id INTEGER,reviewer_id INTEGER,action TEXT,reason TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)');
+    $pdo->exec('CREATE TABLE audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT,actor_id INTEGER,actor_type TEXT,action TEXT,object_type TEXT,object_id TEXT,after_json TEXT,request_id TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)');
+    $pdo->exec('CREATE TABLE idempotency_key (id INTEGER PRIMARY KEY AUTOINCREMENT,key TEXT,scope TEXT,response TEXT,expires_at TEXT)');
+    $pdo->exec('CREATE TABLE material_attachment (id INTEGER PRIMARY KEY AUTOINCREMENT,material_id INTEGER,type TEXT,path TEXT,mime TEXT,size INTEGER,sha256 TEXT,is_primary INTEGER DEFAULT 0,sort INTEGER DEFAULT 0,created_at TEXT DEFAULT CURRENT_TIMESTAMP,deleted_at TEXT NULL)');
     $pdo->exec("INSERT INTO role (id,code) VALUES (1,'buyer_admin')");
+    $pdo->exec("INSERT INTO role (id,code) VALUES (2,'seller_admin')");
+    $pdo->exec("INSERT INTO store (id,org_id,name,slug,grade,rating,status) VALUES (6,60,'E2E 卖家店','e2e-shop','A',4.8,'active')");
     $hash = password_hash('fm-test-pass', PASSWORD_BCRYPT);
     $users = [
-        ['alice@fm.test', 'Alice 采购', 100],
-        ['bob@fm.test', 'Bob 采购', 100],
-        ['carol@fm.test', 'Carol 采购', 200],
+        ['alice@fm.test', 'Alice 采购', 100, 1, 10],
+        ['bob@fm.test', 'Bob 采购', 100, 1, 10],
+        ['carol@fm.test', 'Carol 采购', 200, 1, 20],
+        ['dave@fm.test', 'Dave 卖家', 100, 2, 60],
     ];
     $ids = [];
     foreach ($users as $u) {
         $stmt = $pdo->prepare('INSERT INTO user (email,display_name,password_hash,status) VALUES (?,?,?,\'active\')');
         $stmt->execute([$u[0], $u[1], $hash]);
         $uid = (int) $pdo->lastInsertId();
-        $pdo->prepare('INSERT INTO org_member (user_id,role_id,status) VALUES (?,1,\'active\')')->execute([$uid]);
+        $pdo->prepare('INSERT INTO org_member (user_id,role_id,org_id,status) VALUES (?,?,?,\'active\')')->execute([$uid, $u[3], $u[4]]);
         $pdo->prepare('INSERT INTO sc_enterprise_member (enterprise_id,user_id,member_role,status) VALUES (?,?,\'owner\',\'active\')')->execute([$u[2], $uid]);
         $ids[$u[0]] = $uid;
     }
@@ -262,6 +290,7 @@ try {
     $aliceJar = $jarPrefix . 'alice.txt';
     $bobJar = $jarPrefix . 'bob.txt';
     $carolJar = $jarPrefix . 'carol.txt';
+    $daveJar = $jarPrefix . 'dave.txt';
     $anonJar = $jarPrefix . 'anon.txt';
 
     /* 3. 登录 + 页面基本能力 */
@@ -484,6 +513,93 @@ try {
     fm_check('数据库账号不显示演示提示', !str_contains($finalPage['body'], '文件空间未启用'));
     fm_check('页面包含安全说明', str_contains($finalPage['body'], '分享链接仅所有者可创建') && str_contains($finalPage['body'], 'FilePolicy'));
     fm_check('列表含编辑入口', str_contains($finalPage['body'], '/files/edit?key='));
+
+    /* 17. 提报物料：规格书上传 + 关联（权限/CSRF/文件中心） */
+    $daveLogin = fm_login($base, 'dave@fm.test', 'fm-test-pass', $daveJar);
+    fm_check('卖家登录', $daveLogin['status'] === 200);
+    $sellerForm = fm_http('GET', $base . '/seller/listings/new', null, $daveJar);
+    fm_check('提报表单可访问', $sellerForm['status'] === 200 && str_contains($sellerForm['body'], '提报物料'));
+    fm_check('提报表单含规格书上传字段', str_contains($sellerForm['body'], 'name="datasheet"') && str_contains($sellerForm['body'], 'enctype="multipart/form-data"') && str_contains($sellerForm['body'], '规格书'));
+    $sellerPdfPath = $e2eDir . '/fm-' . $runId . '-seller-spec.pdf';
+    $sellerPdf = "%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n";
+    file_put_contents($sellerPdfPath, $sellerPdf);
+    $tokenForm = fm_csrf($sellerForm['body']);
+    $tokenFresh = fm_page_csrf($base, '/seller/listings/new', $daveJar);
+    fm_check('提报表单 CSRF 会话一致', $tokenForm !== '' && $tokenForm === $tokenFresh, 'form=' . substr($tokenForm, 0, 8) . ' fresh=' . substr($tokenFresh, 0, 8));
+    $submit = fm_post_multipart($base, '/seller/listings', $daveJar, [
+        'idempotency_key' => 'e2e-ds-' . bin2hex(random_bytes(6)),
+        'part_number' => 'FM-DS-001',
+        'title' => 'FM 规格书测试物料',
+        'qty' => '10',
+        'price' => '18.50',
+        'moq' => '1',
+        'spec' => '4Pin · 2.54mm',
+    ], ['datasheet' => [$sellerPdfPath, 'application/pdf', 'fm-ds.pdf']], null, '/seller/listings/new');
+    fm_check('带规格书提报成功', str_contains($submit['body'], '已提交审核') && str_contains($submit['body'], '规格书已上传并关联'), preg_match('/alert alert-error[^>]*>(.*?)<\//s', $submit['body'], $em) === 1 ? trim(strip_tags($em[1])) : mb_substr(strip_tags($submit['body']), 0, 160));
+    $listingId = preg_match('/listing id=(\d+)/', $submit['body'], $lm) === 1 ? (int) $lm[1] : 0;
+    fm_check('提报返回 listing id', $listingId > 0);
+    $listingRow = $pdo->query('SELECT * FROM listing WHERE id=' . $listingId)->fetch();
+    fm_check('listing 落库待审核', is_array($listingRow) && (string) $listingRow['status'] === 'pending_review' && (int) $listingRow['store_id'] === 6);
+    $materialRow = $pdo->query('SELECT * FROM material WHERE part_number=' . $pdo->quote('FM-DS-001'))->fetch();
+    $materialId = is_array($materialRow) ? (int) $materialRow['id'] : 0;
+    fm_check('material 落库', $materialId > 0);
+    $sellFile = $pdo->query('SELECT * FROM sc_file WHERE owner_user_id=' . (int) $ids['dave@fm.test'] . ' ORDER BY id DESC LIMIT 1')->fetch();
+    fm_check('规格书入库 category=material/public', is_array($sellFile) && (string) $sellFile['category'] === 'material' && (string) $sellFile['visibility'] === 'public' && (string) $sellFile['original_name'] === 'fm-ds.pdf');
+    $sellFileId = is_array($sellFile) ? (int) $sellFile['id'] : 0;
+    $sellKey = is_array($sellFile) ? (string) $sellFile['file_key'] : '';
+    $links = $sellFileId > 0 ? $pdo->query('SELECT object_type,object_id,link_role FROM sc_file_object_link WHERE file_id=' . $sellFileId)->fetchAll() : [];
+    $linkMap = [];
+    foreach ($links as $l) { $linkMap[(string) $l['object_type'] . ':' . (string) $l['object_id']] = (string) $l['link_role']; }
+    fm_check('规格书关联 material role=datasheet', ($linkMap['material:' . $materialId] ?? '') === 'datasheet');
+    fm_check('规格书关联 listing role=datasheet', ($linkMap['listing:' . $listingId] ?? '') === 'datasheet');
+    fm_check('规格书内容寻址落盘', is_array($sellFile) && is_file($filesRoot . '/' . (string) $sellFile['stored_path']) && (int) $pdo->query('SELECT COUNT(*) FROM sc_file_version WHERE file_id=' . $sellFileId)->fetchColumn() >= 1);
+
+    /* 18. 物料规格书入口：文件中心优先；待审 listing 仅店主可见 */
+    $dsPath = '/p/' . $listingId . '/datasheet';
+    $dsOwnerView = fm_http('GET', $base . $dsPath, null, $daveJar, false);
+    fm_check('店主查看规格书跳文件中心预览', $dsOwnerView['status'] === 302 && str_contains($dsOwnerView['headers'], '/files/view?key=' . $sellKey), 'status=' . $dsOwnerView['status']);
+    $dsOwnerDownload = fm_http('GET', $base . $dsPath . '?download=1', null, $daveJar, false);
+    fm_check('店主下载规格书跳文件中心下载', $dsOwnerDownload['status'] === 302 && str_contains($dsOwnerDownload['headers'], '/files/download?key=' . $sellKey));
+    $dsOther = fm_http('GET', $base . $dsPath, null, $bobJar, false);
+    fm_check('待审 listing 规格书对他人不可见', $dsOther['status'] === 404);
+    $pdo->prepare("UPDATE listing SET status='listed' WHERE id=?")->execute([$listingId]);
+    $dsAnon = fm_http('GET', $base . $dsPath, null, $anonJar, false);
+    fm_check('listed 后匿名预览跳文件中心', $dsAnon['status'] === 302 && str_contains($dsAnon['headers'], '/files/view?key=' . $sellKey));
+    $dsAnonDownload = fm_http('GET', $base . $dsPath . '?download=1', null, $anonJar, false);
+    fm_check('listed 后匿名下载跳文件中心', $dsAnonDownload['status'] === 302 && str_contains($dsAnonDownload['headers'], '/files/download?key=' . $sellKey));
+    $dsFileView = fm_http('GET', $base . '/files/view?key=' . rawurlencode($sellKey), null, $daveJar);
+    fm_check('规格书文件可在线预览', $dsFileView['status'] === 200 && str_contains($dsFileView['body'], 'fm-ds.pdf') && str_contains($dsFileView['body'], '<iframe'), 'status=' . $dsFileView['status']);
+
+    /* 19. 无已上传规格书：实时生成可查看/可下载（不造假） */
+    $submit2 = fm_post_multipart($base, '/seller/listings', $daveJar, [
+        'idempotency_key' => 'e2e-ds2-' . bin2hex(random_bytes(6)),
+        'part_number' => 'FM-DS-002',
+        'title' => 'FM 无规格书物料',
+        'qty' => '5',
+        'price' => '3.20',
+        'moq' => '1',
+        'spec' => '0402 · 100nF',
+    ], [], null, '/seller/listings/new');
+    fm_check('无规格书提报成功', str_contains($submit2['body'], '已提交审核') && !str_contains($submit2['body'], '规格书已上传'));
+    $listingId2 = preg_match('/listing id=(\d+)/', $submit2['body'], $lm2) === 1 ? (int) $lm2[1] : 0;
+    $genPath = '/p/' . $listingId2 . '/datasheet';
+    $genView = fm_http('GET', $base . $genPath, null, $daveJar);
+    fm_check('无规格书提供生成版查看', $genView['status'] === 200 && str_contains($genView['body'], '暂无已上传规格书') && str_contains($genView['body'], '未提供') && str_contains($genView['body'], '系统实时生成'));
+    fm_check('生成版页面单一 h1', substr_count($genView['body'], '<h1') === 1);
+    fm_check('生成版含下载/打印入口', str_contains($genView['body'], 'download=1') && str_contains($genView['body'], 'print-datasheet'));
+    $genDownload = fm_http('GET', $base . $genPath . '?download=1', null, $daveJar);
+    fm_check('生成版可下载 HTML', $genDownload['status'] === 200 && str_contains($genDownload['headers'], 'Content-Disposition: attachment') && str_contains($genDownload['headers'], 'filename*=UTF-8') && str_contains($genDownload['body'], '<!doctype html'));
+    fm_check('生成版内容不伪造', str_contains($genDownload['body'], '未提供') && str_contains($genDownload['body'], '不做推断') && str_contains($genDownload['body'], 'FM-DS-002'));
+
+    /* 20. 权限与 CSRF 防护 */
+    $matCount = (int) $pdo->query('SELECT COUNT(*) FROM material')->fetchColumn();
+    $badCsrf = fm_post_multipart($base, '/seller/listings', $daveJar, ['part_number' => 'FM-DS-X', 'title' => 'x', 'qty' => '1', 'price' => '1'], [], 'bad-token', '/seller/listings/new');
+    fm_check('提报 CSRF 失败拒绝', str_contains($badCsrf['body'], 'CSRF 校验失败') && (int) $pdo->query('SELECT COUNT(*) FROM material')->fetchColumn() === $matCount);
+    $bobSubmit = fm_post_multipart($base, '/seller/listings', $bobJar, ['part_number' => 'FM-DS-Y', 'title' => 'y', 'qty' => '1', 'price' => '1'], [], null, '/seller/listings/new');
+    fm_check('买家无提报权限', !str_contains($bobSubmit['body'], '已提交审核') && (int) $pdo->query('SELECT COUNT(*) FROM material')->fetchColumn() === $matCount);
+    $badUpload = fm_post_multipart($base, '/seller/listings', $daveJar, ['part_number' => 'FM-DS-Z', 'title' => 'z', 'qty' => '1', 'price' => '1'], ['datasheet' => [$badFile, 'text/x-php', 'evil.php']], null, '/seller/listings/new');
+    fm_check('规格书类型校验拒绝且不产生物料', str_contains($badUpload['body'], '提交失败') && (int) $pdo->query('SELECT COUNT(*) FROM material')->fetchColumn() === $matCount);
+
 } catch (Throwable $e) {
     fm_check('E2E 执行异常', false, $e->getMessage());
 } finally {

@@ -20,6 +20,7 @@ $typeLabel = match ($kind) {
     'pdf' => 'PDF',
     'csv' => 'CSV 表格',
     'text' => '纯文本',
+    'markup' => 'HTML 源文件',
     default => '其他 / 二进制',
 };
 
@@ -52,7 +53,7 @@ if ($trashed) {
 if ($viaShare) {
     echo '<div class="alert alert-info" role="status">你正在通过分享链接查看该文件；分享链接仅授予查看/下载权限。</div>';
 }
-if ($kind !== 'text' && $kind !== 'csv' && $kind !== 'image' && $kind !== 'pdf') {
+if ($kind !== 'text' && $kind !== 'csv' && $kind !== 'image' && $kind !== 'pdf' && $kind !== 'markup') {
     echo '<div class="notice" role="status">该类型（' . CuiHtml::e($mime !== '' ? $mime : '未知') . '）不支持在线预览，请下载后用本地应用打开。</div>';
 }
 if ($previewError !== null) {
@@ -60,7 +61,7 @@ if ($previewError !== null) {
 }
 
 /* 预览主体 */
-echo '<section class="service-panel"><div class="section-head"><h3>预览</h3><span>' . CuiHtml::e($typeLabel) . ($kind === 'text' || $kind === 'csv' ? ' · 只读' : '') . '</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h3>预览</h3><span>' . CuiHtml::e($typeLabel) . (in_array($kind, ['text', 'csv', 'markup'], true) ? ' · 只读' : '') . '</span></div>';
 if ($kind === 'image') {
     echo '<figure style="margin:0">';
     echo '<img src="' . CuiHtml::e($rawUrl) . '" alt="文件预览：' . CuiHtml::e($name) . '" style="max-width:100%;max-height:70vh;height:auto;border-radius:10px;border:1px solid #e5e5ea;background:#f8fafc">';
@@ -86,6 +87,9 @@ if ($kind === 'image') {
 } elseif ($kind === 'text' && $textPreview !== null) {
     echo '<pre aria-label="文件内容" style="margin:0;padding:14px;background:#0f172a;color:#e2e8f0;border-radius:10px;overflow:auto;max-height:70vh;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word">' . CuiHtml::e((string) $textPreview['text']) . '</pre>';
     echo '<p class="hint">' . (int) $textPreview['lines'] . ' 行 · ' . CuiHtml::e($textPreview['encoding']) . ($textPreview['truncated'] ? ' · 内容超限已截断' : '') . ' · 只读预览</p>';
+} elseif ($kind === 'markup' && $textPreview !== null) {
+    echo '<pre aria-label="HTML 源文件内容（转义）" style="margin:0;padding:14px;background:#0f172a;color:#e2e8f0;border-radius:10px;overflow:auto;max-height:70vh;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word">' . CuiHtml::e((string) $textPreview['text']) . '</pre>';
+    echo '<p class="hint">HTML 源文件仅转义展示，浏览器不会执行；如需查看排版效果请下载后用本地应用打开。' . (int) $textPreview['lines'] . ' 行' . ($textPreview['truncated'] ? ' · 内容超限已截断' : '') . '</p>';
 } elseif ($kind === 'csv' && $previewError === null) {
     echo '<p class="hint">CSV 内容为空或无法解析。</p>';
 } else {

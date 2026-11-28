@@ -79,6 +79,17 @@ listing.create 或 admin
 4. P1 可做一次性回填：对历史 `material_attachment` 静态路径创建 `sc_file` 记录并关联，但必须先人工确认路径可读、SHA 可计算；
 5. 生产执行前备份并人工确认迁移台账。
 
+### 2.6 规格书（datasheet）入口
+
+`link_role=datasheet` 是物料/商品规格书的统一角色：
+
+- 物料详情 `/p/{id}` 提供「规格书」面板与统一入口 `/p/{id}/datasheet`（查看）/ `?download=1`（下载）；
+- 有文件中心上传时优先跳 `/files/view`、`/files/download`；
+- 兼容历史 `material_attachment.type=datasheet` 与 `material.datasheet_url`；
+- 无上传时基于物料数据库字段实时生成 HTML（缺失字段「未提供」，不推断/不补造）；
+- 卖家提报表单（`/seller/listings/new`、`/seller`）可随提报上传规格书，同一文件同时关联 material 与 listing；
+- 详见 `MATERIAL-DATASHEET.md`。
+
 ## 3. 验收标准
 
 ```text
@@ -89,6 +100,7 @@ listing.create 或 admin
 分享链接 → 匿名只读，不暴露私有文件
 回收站 → 物料关联保留但文件只读/不可下载
 删除 → 无物理删除，link 软移除
+规格书 → 上传优先文件中心，缺省实时生成，历史附件/外链兼容
 ```
 
 ## 4. 风险与边界
