@@ -52,12 +52,28 @@ final class PdoInventoryForecastRepository
         $costs = array_fill(0, 30, $cost);
         $engine = new InventoryForecastEngine();
         $result = $engine->forecast($usage, $prices, $costs, $this->stock($part, $warehouse), $leadDays, $safetyDays, $horizons);
+        $driver = (string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
         foreach ($result['horizons'] as $h) {
-            $stmt = $this->pdo->prepare("INSERT INTO sc_inventory_forecast (material_part,warehouse,horizon_days,qty_forecast,price_forecast,cost_forecast,confidence,method,recommendation,generated_at) VALUES (?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP) ON DUPLICATE KEY UPDATE qty_forecast=VALUES(qty_forecast),price_forecast=VALUES(price_forecast),cost_forecast=VALUES(cost_forecast),confidence=VALUES(confidence),recommendation=VALUES(recommendation),generated_at=CURRENT_TIMESTAMP");
-            try { $stmt->execute([$part, $warehouse, (int) $h['horizon_days'], $h['qty_forecast'], $h['price_forecast'], $h['cost_forecast'], $result['confidence'], 'linear_trend', $h['recommendation'] . ' / 建议采购 ' . $h['order_qty']]); }
-            catch (Throwable $e) {
-                // SQLite 测试库不支持 ON DUPLICATE KEY；MySQL 失败必须显式暴露。
-                if ((string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') { throw $e; }
+            $recommendation = $h['recommendation'] . ' / 建议采购 ' . $h['order_qty'];
+            $values = [$part, $warehouse, (int) $h['horizon_days'], $h['qty_forecast'], $h['price_forecast'], $h['cost_forecast'], $result['confidence'], 'linear_trend', $recommendation];
+            if ($driver === 'mysql') {
+                $stmt = $this->pdo->prepare("INSERT INTO sc_inventory_forecast (material_part,warehouse,horizon_days,qty_forecast,price_forecast,cost_forecast,confidence,method,recommendation,generated_at) VALUES (?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP) ON DUPLICATE KEY UPDATE qty_forecast=VALUES(qty_forecast),price_forecast=VALUES(price_forecast),cost_forecast=VALUES(cost_forecast),confidence=VALUES(confidence),recommendation=VALUES(recommendation),generated_at=CURRENT_TIMESTAMP");
+                $stmt->execute($values);
+                continue;
+            }
+            $existing = $this->pdo->prepare('SELECT id FROM sc_inventory_forecast WHERE material_part=? AND warehouse=? AND horizon_days=? LIMIT 1');
+            $existing->execute([$part, $warehouse, (int) $h['horizon_days']]);
+            $id = $existing->fetchColumn();
+            if ($id !== false) {
+                $this->pdo->prepare('UPDATE sc_inventory_forecast SET qty_forecast=?,price_forecast=?,cost_forecast=?,confidence=?,method=?,recommendation=?,generated_at=CURRENT_TIMESTAMP WHERE id=?')
+                    ->execute([$h['qty_forecast'], $h['price_forecast'], $h['cost_forecast'], $result['confidence'], 'linear_trend', $recommendation, (int) $id]);
+                continue;
+            }
+            try {
+                $this->pdo->prepare("INSERT INTO sc_inventory_forecast (material_part,warehouse,horizon_days,qty_forecast,price_forecast,cost_forecast,confidence,method,recommendation,generated_at) VALUES (?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)")->execute($values);
+            } catch (PDOException $e) {
+                $this->pdo->prepare('UPDATE sc_inventory_forecast SET qty_forecast=?,price_forecast=?,cost_forecast=?,confidence=?,method=?,recommendation=?,generated_at=CURRENT_TIMESTAMP WHERE material_part=? AND warehouse=? AND horizon_days=?')
+                    ->execute([$h['qty_forecast'], $h['price_forecast'], $h['cost_forecast'], $result['confidence'], 'linear_trend', $recommendation, $part, $warehouse, (int) $h['horizon_days']]);
             }
         }
         return $result;
