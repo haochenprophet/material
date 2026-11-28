@@ -21,7 +21,8 @@ final class PdoQualityInspectionRepository
         }
         $stmt = $this->pdo->prepare('UPDATE sc_inspection SET sample_size=?, defect_qty=?, aql=?, inspection_level=?, disposition=? WHERE id=?');
         $stmt->execute([$sampleSize, $defectQty, $aql, $level, $disposition, $inspectionId]);
-        return $stmt->rowCount() > 0;
+        if ($stmt->rowCount() > 0) { return true; }
+        return $this->inspectionExists($inspectionId);
     }
 
     public function attachSupplier(int $inspectionId, ?int $supplierId): bool
@@ -30,7 +31,8 @@ final class PdoQualityInspectionRepository
         if ($supplierId !== null && $supplierId < 1) { throw new InvalidArgumentException('供应商非法'); }
         $stmt = $this->pdo->prepare('UPDATE sc_inspection SET supplier_id=? WHERE id=?');
         $stmt->execute([$supplierId, $inspectionId]);
-        return $stmt->rowCount() > 0;
+        if ($stmt->rowCount() > 0) { return true; }
+        return $this->inspectionExists($inspectionId);
     }
 
     public function attachSpecVerification(int $inspectionId, string $status, string $fileKey, int $revision, ?int $actorId = null): bool
@@ -38,6 +40,14 @@ final class PdoQualityInspectionRepository
         if ($inspectionId < 1 || $status === '') { throw new InvalidArgumentException('规格书验真参数非法'); }
         $stmt = $this->pdo->prepare('UPDATE sc_inspection SET spec_verified_status=?,spec_file_key=?,spec_revision=?,spec_verified_by=?,spec_verified_at=CURRENT_TIMESTAMP WHERE id=?');
         $stmt->execute([$status, $fileKey !== '' ? $fileKey : null, $revision > 0 ? $revision : null, $actorId, $inspectionId]);
-        return $stmt->rowCount() > 0;
+        if ($stmt->rowCount() > 0) { return true; }
+        return $this->inspectionExists($inspectionId);
+    }
+
+    private function inspectionExists(int $inspectionId): bool
+    {
+        $stmt = $this->pdo->prepare('SELECT 1 FROM sc_inspection WHERE id=? LIMIT 1');
+        $stmt->execute([$inspectionId]);
+        return $stmt->fetchColumn() !== false;
     }
 }

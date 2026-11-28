@@ -176,6 +176,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 116 | `app/Repository/PdoServiceTicketRepository.php` | setStatus 对不存在工单静默成功 | rowCount=0 时回查，不存在抛“工单不存在” | service-ticket 14 PASS |
 | 117 | `app/Repository/PdoStoreRepository.php` `PdoEnterpriseRepository.php` | 店铺同状态更新 MySQL 返回 false；企业状态更新对不存在企业静默成功 | 店铺 rowCount=0 回查同状态幂等；企业不存在抛异常 | storefront 9 / enterprise-scale 19 PASS |
 | 118 | `app/Repository/PdoShardRegistryRepository.php` | 分片同状态更新 MySQL 返回 false；不存在分片静默 false | rowCount=0 回查状态：同状态幂等，不存在抛异常 | batch6-shard 13 PASS |
+| 119 | `app/Repository/PdoQualityInspectionRepository.php` | AQL/供应商/规格书更新同值 MySQL 返回 false，页面误报失败 | rowCount=0 时回查记录：存在即幂等 true，不存在 false | quality-inspection-persist 10 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

@@ -22,5 +22,7 @@ qi_check('AQL 越界拒绝', $bad);
 $bad = false; try { $repo->attachMetrics(1, 10, 0, 1.0, 'II', 'unknown'); } catch (Throwable) { $bad = true; }
 qi_check('处置非法拒绝', $bad);
 qi_check('不存在的记录返回 false', $repo->attachMetrics(999, 10, 0, 1.0, 'II', 'accept') === false);
+qi_check('同值更新幂等', $repo->attachMetrics(1, 13, 1, 1.0, 'II', 'accept') === true && $repo->attachSupplier(1, 7) === true && $repo->attachSpecVerification(1, 'verified', 'sha-key', 3, 9) === true);
+qi_check('不存在记录关联返回 false', $repo->attachSupplier(999, 7) === false && $repo->attachSpecVerification(999, 'verified', 'k', 1) === false);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
