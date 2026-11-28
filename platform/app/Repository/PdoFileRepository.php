@@ -389,8 +389,13 @@ final class PdoFileRepository
         $objectType = FileLinkPolicy::objectType($objectType);
         $objectId = trim($objectId);
         $role = FileLinkPolicy::role($role);
+        $url = trim($url);
         if ($fileId < 1 || $objectId === '' || mb_strlen($objectId) > 80) {
             throw new InvalidArgumentException('文件或关联对象非法');
+        }
+        if ($url !== '' && !str_starts_with($url, '/') && preg_match('#^https?://#i', $url) !== 1) {
+            // 关联地址只允许站内绝对路径或 http(s)；阻断 javascript:/data: 等危险协议。
+            throw new InvalidArgumentException('关联地址协议非法');
         }
         $exists = $this->pdo->prepare('SELECT id FROM sc_file WHERE id=? AND status=? LIMIT 1');
         $exists->execute([$fileId, 'active']);

@@ -97,6 +97,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 37 | `app/Repository/PdoIssueRepository.php` | `sla=at_risk` 先 LIMIT 再 PHP 过滤，排在后面的临期问题会漏掉 | at_risk 下推到 SQL 时间窗口，过滤在 LIMIT 前生效 | issue-operations 27 PASS |
 | 38 | `app/Repository/PdoIssueRepository.php` | `completeness` 也是先 LIMIT 再 PHP 过滤，缺失/不完整问题可能被截断 | completeness 下推到 SQL 子查询（无表时保持缺失语义） | issue-5w2h 11 PASS |
 | 39 | `app/Repository/PdoFileRepository.php` | 重复关联对象时更新已有行，`lastInsertId()` 为 0，调用方误判关联失败 | 插入 id 为 0 时回查关联行 id | file-management 82 PASS |
+| 40 | `app/Repository/PdoFileRepository.php` | `linkObject` 接受任意 object_url，javascript:/data: 可写入关联地址 | 只允许站内绝对路径或 http(s)，危险协议抛错 | file-management 83 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
