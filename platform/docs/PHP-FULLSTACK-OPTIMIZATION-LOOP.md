@@ -62,6 +62,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 2 | `app/Repository/PdoIssueRepository.php` | SLA 扫描会把已关闭问题继续升级 | 查询只取 `state='open'` 的问题；LEFT JOIN 改 JOIN，避免孤儿 SLA 行被升级 | issue-operations 24 PASS |
 | 3 | `app/Data/EntityInteractionService.php` | 非数字 BOM ID 一律视为存在，任意 code 可互动 | 非数字 BOM 改为按 `sc_bom.code` 校验；显式保留 `demo-bom` 演示页 | entity-interactions 33 PASS |
 | 4 | `framework/components/IssueFeedbackFab.php` | 全站反馈 FAB 把原始 query 写入 `source_ref_id`，外部 return URL 也会被反射进页面 | 只使用规范化 path，不再回显 query | file-management-e2e 117 PASS |
+| 5 | `app/Repository/PdoSearchEventRepository.php` | `q` 过滤的 LIKE 转义依赖 MySQL 反斜杠，SQLite/其他驱动通配符行为不一致 | 改用 `ESCAPE '!'` 跨驱动转义 `! % _` | batch17-search-analytics 94 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

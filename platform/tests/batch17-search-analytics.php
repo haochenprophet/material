@@ -233,6 +233,8 @@ $ddlStatements = preg_replace('/^\s*--.*$/m', '', $ddl) ?? $ddl;
 $ddlSafe = preg_match('/^\s*(DROP|TRUNCATE|DELETE)\b/im', $ddlStatements) !== 1 && preg_match('/ALTER\s+TABLE[^;]*DROP/i', $ddlStatements) !== 1;
 sa_check('DDL 仅新增且无删除语句', $ddlSafe && str_contains($ddl, 'CREATE TABLE IF NOT EXISTS sc_search_event'));
 sa_check('DDL 幂等唯一键与游标索引', str_contains($ddl, 'UNIQUE KEY uk_sc_search_event_event_id') && str_contains($ddl, 'KEY idx_sc_search_event_cursor'));
+$repo->record(['event_id' => 'evt_batch17_0007', 'event' => 'search_query', 'query' => '100%电阻', 'surface' => 'search', 'occurred_at' => $t(20)]);
+sa_check('LIKE 通配符转义', $repo->count(['q' => '100%']) === 1);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 $buffered = (string) ob_get_clean();

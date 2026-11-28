@@ -317,9 +317,9 @@ final class PdoSearchEventRepository
         }
         $q = trim((string) ($filters['q'] ?? ''));
         if ($q !== '') {
-            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_substr($q, 0, 120)) . '%';
-            $where[] = 'query_text LIKE ?';
-            $args[] = $like;
+            $escaped = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], mb_substr($q, 0, 120));
+            $where[] = "query_text LIKE ? ESCAPE '!'";
+            $args[] = '%' . $escaped . '%';
         }
         foreach (['since' => '>=', 'until' => '<='] as $key => $op) {
             $value = trim((string) ($filters[$key] ?? ''));
