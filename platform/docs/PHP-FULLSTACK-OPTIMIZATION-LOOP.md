@@ -104,6 +104,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 44 | `app/Repository/PdoRfqQuoteRepository.php` | RFQ 汇总 RFQ 状态 + 报价统计分 2 次查询 | UNION ALL 合并为 1 次查询 | rfq 相关 85/133 PASS |
 | 45 | `app/Repository/PdoIssueRepository.php` | `resumeSla` 无条件结算，并发恢复会重复累计暂停时长/重复事件 | 事务 + `paused_at IS NOT NULL` 条件更新，rowCount 才结算 | issue-operations 28 PASS |
 | 46 | `app/Repository/PdoIssueRepository.php` | `transition` 只按 id 更新，并发流转会覆盖状态并重复事件 | WHERE 加 from 状态/state 条件，rowCount 才写事件；事务按外层复用 | issue 相关 28/11 PASS |
+| 47 | `app/Repository/PdoRfqQuoteRepository.php` | RFQ/报价状态更新只按编号，并发流转会覆盖并可能重复计数 | 目标状态变化时 WHERE 加 from 状态，冲突抛错；同状态保留幂等 | rfq 133/7 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

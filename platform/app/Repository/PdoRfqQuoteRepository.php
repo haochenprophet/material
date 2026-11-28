@@ -203,8 +203,13 @@ final class PdoRfqQuoteRepository
         $awardedAt = (bool) ($change['awarded'] ?? false) ? $now : ($current['awarded_at'] ?? null);
         $quoteCount = array_key_exists('quote_count', $change) ? max(0, (int) $change['quote_count']) : (int) $current['quote_count'];
         $stmt = $this->pdo->prepare('UPDATE ' . self::RFQ_TABLE
-            . ' SET status=?,quote_count=?,updated_at=?,closed_at=?,awarded_at=? WHERE rfq_no=?');
-        $stmt->execute([$status, $quoteCount, $now, $closedAt, $awardedAt, $rfqNo]);
+            . ' SET status=?,quote_count=?,updated_at=?,closed_at=?,awarded_at=? WHERE rfq_no=?' . ($status !== (string) $current['status'] ? ' AND status=?' : ''));
+        $args = [$status, $quoteCount, $now, $closedAt, $awardedAt, $rfqNo];
+        if ($status !== (string) $current['status']) { $args[] = (string) $current['status']; }
+        $stmt->execute($args);
+        if ($status !== (string) $current['status'] && $stmt->rowCount() < 1) {
+            throw new RuntimeException('RFQ 状态已变化，请刷新后重试');
+        }
         $fresh = $this->findRfq($rfqNo);
         if ($fresh === null) {
             throw new RuntimeException('RFQ 状态更新后读取失败');
@@ -349,8 +354,13 @@ final class PdoRfqQuoteRepository
         if (!in_array($status, self::QUOTE_STATUSES, true)) {
             throw new InvalidArgumentException('报价目标状态非法');
         }
-        $stmt = $this->pdo->prepare('UPDATE ' . self::QUOTE_TABLE . ' SET status=?,updated_at=? WHERE quote_no=?');
-        $stmt->execute([$status, date('Y-m-d H:i:s'), strtoupper(trim($quoteNo))]);
+        $stmt = $this->pdo->prepare('UPDATE ' . self::QUOTE_TABLE . ' SET status=?,updated_at=? WHERE quote_no=?' . ($status !== (string) $current['status'] ? ' AND status=?' : ''));
+        $args = [$status, date('Y-m-d H:i:s'), strtoupper(trim($quoteNo))];
+        if ($status !== (string) $current['status']) { $args[] = (string) $current['status']; }
+        $stmt->execute($args);
+        if ($status !== (string) $current['status'] && $stmt->rowCount() < 1) {
+            throw new RuntimeException('报价状态已变化，请刷新后重试');
+        }
         $fresh = $this->findQuote($quoteNo);
         if ($fresh === null) {
             throw new RuntimeException('报价状态更新后读取失败');
