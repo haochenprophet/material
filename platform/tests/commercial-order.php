@@ -18,6 +18,8 @@ $pdo->exec('CREATE TABLE sales_order_line (id INTEGER PRIMARY KEY AUTOINCREMENT,
 $pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT UNIQUE, order_id INTEGER, channel TEXT, amount REAL, currency TEXT, status TEXT, idempotency_key TEXT UNIQUE, external_id TEXT, paid_at TEXT)');
 $pdo->exec('CREATE TABLE settlement (id INTEGER PRIMARY KEY AUTOINCREMENT, settlement_no TEXT UNIQUE, seller_org_id INTEGER, period_start TEXT, period_end TEXT, status TEXT, gross_amount REAL, commission REAL, service_fee REAL, refund_amount REAL, net_amount REAL, created_at TEXT)');
 $pdo->exec('CREATE TABLE settlement_line (id INTEGER PRIMARY KEY AUTOINCREMENT, settlement_id INTEGER, order_id INTEGER, gross_amount REAL, commission REAL, service_fee REAL, refund_amount REAL, net_amount REAL)');
+$pdo->exec('CREATE TABLE commission_rule (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_key TEXT, version INTEGER, category_id INTEGER, seller_type TEXT, rate REAL, min_fee REAL, max_fee REAL, effective_from TEXT, effective_to TEXT, status TEXT)');
+$pdo->exec("INSERT INTO commission_rule (rule_key,version,category_id,seller_type,rate,min_fee,max_fee,effective_from,effective_to,status) VALUES ('default',1,NULL,'any',0.02,1,2000,'2026-01-01',NULL,'active')");
 $pdo->exec("INSERT INTO org_member (org_id,user_id,status) VALUES (4,2,'active')");
 $pdo->exec("INSERT INTO store (id,org_id) VALUES (6,9)");
 $pdo->exec("INSERT INTO material (id,deleted_at) VALUES (1,NULL)");
@@ -38,7 +40,7 @@ $paid = $paySvc->payOrder($out['order_no']);
 co_check('沙箱支付成功', ($paid['status'] ?? '') === 'succeeded');
 co_check('订单变已支付', (string) $pdo->query('SELECT status FROM sales_order WHERE id=' . (int) $out['order_id'])->fetchColumn() === 'paid');
 $settled = $paySvc->settleOrder($out['order_no']);
-co_check('结算生成', ($settled['settlement_no'] ?? '') !== '' && (float) $settled['net'] === 212.44);
+co_check('结算生成', ($settled['settlement_no'] ?? '') !== '' && (float) $settled['net'] === 219.22);
 co_check('订单变完成', (string) $pdo->query('SELECT status FROM sales_order WHERE id=' . (int) $out['order_id'])->fetchColumn() === 'completed');
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

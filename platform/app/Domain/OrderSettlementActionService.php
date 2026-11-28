@@ -30,6 +30,6 @@ final class OrderSettlementActionService
         if ($orderNo === '') { throw new InvalidArgumentException('订单号非法'); }
         $periodStart = date('Y-m-01');
         $periodEnd = date('Y-m-t');
-        return (new OrderLifecycleService($this->pdo))->settle($orderNo, $periodStart, $periodEnd);
+        return (new CommissionSettlementService($this->pdo))->settle($orderNo, $periodStart, $periodEnd);
     }
 }
