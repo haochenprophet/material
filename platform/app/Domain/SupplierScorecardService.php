@@ -8,7 +8,7 @@ declare(strict_types=1);
 final class SupplierScorecardService
 {
     /** @return array<string,mixed> */
-    public function build(array $supplier, array $qualifications = [], array $kyc = [], ?string $today = null, ?array $qualityStats = null, ?array $deliveryStats = null): array
+    public function build(array $supplier, array $qualifications = [], array $kyc = [], ?string $today = null, ?array $qualityStats = null, ?array $deliveryStats = null, ?array $priceStats = null): array
     {
         $engine = new SupplierQualification();
         $today = $today ?? date('Y-m-d');
@@ -27,12 +27,18 @@ final class SupplierScorecardService
             $deliveryScore = max(0, min(100, (float) $deliveryStats['rate']));
             $deliverySamples = (int) $deliveryStats['total'];
         }
+        $priceScore = null;
+        $priceSamples = 0;
+        if (is_array($priceStats) && (int) ($priceStats['samples'] ?? 0) > 0 && $priceStats['rate'] !== null) {
+            $priceScore = max(0, min(100, (float) $priceStats['rate']));
+            $priceSamples = (int) $priceStats['samples'];
+        }
         $dimensions = [
             'compliance' => max(0, 100 - (int) $risk['score']),
             'profile' => max(0, min(100, (int) $profile['score'])),
             'quality' => $qualityScore,
             'delivery' => $deliveryScore,
-            'price' => null,
+            'price' => $priceScore,
         ];
         $available = array_filter($dimensions, static fn ($v): bool => $v !== null);
         $score = $available === [] ? null : round(array_sum($available) / count($available), 1);
@@ -54,7 +60,8 @@ final class SupplierScorecardService
             'manual_rating' => (float) ($supplier['rating'] ?? 0),
             'quality_samples' => $qualitySamples,
             'delivery_samples' => $deliverySamples,
-            'source_note' => '合规/档案/质量/交期来自真实记录；价格待接入报价数据。',
+            'price_samples' => $priceSamples,
+            'source_note' => '合规/档案/质量/交期/价格均来自真实记录。',
         ];
     }
 }

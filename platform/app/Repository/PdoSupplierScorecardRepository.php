@@ -21,8 +21,39 @@ final class PdoSupplierScorecardRepository
         } catch (Throwable) { return ['total' => 0, 'pass' => 0, 'fail' => 0, 'concession' => 0, 'rate' => null]; }
     }
 
-    /** @return array{total:int,on_time:int,late:int,rate:?float} */
-    public function deliveryStats(int $supplierId): array
+    /** @return array{total:int,samples:int,rate:?float} */
+    public function priceStats(string $supplierCode): array
+    {
+        $supplierCode = strtoupper(trim($supplierCode));
+        if ($supplierCode === '') { return ['total' => 0, 'samples' => 0, 'rate' => null]; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT q.lines_json,l.line_no,l.target_price FROM sc_rfq_quote q JOIN sc_rfq_line l ON l.rfq_no=q.rfq_no WHERE q.supplier_code=? AND q.status IN (\'submitted\',\'accepted\')');
+            $stmt->execute([$supplierCode]);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+            $total = count($rows);
+            $sum = 0.0;
+            $samples = 0;
+            foreach ($rows as $row) {
+                $target = (float) ($row['target_price'] ?? 0);
+                if ($target <= 0) { continue; }
+                $lines = json_decode((string) ($row['lines_json'] ?? '[]'), true);
+                if (!is_array($lines)) { continue; }
+                $quote = 0.0;
+                foreach ($lines as $line) {
+                    if (!is_array($line)) { continue; }
+                    if ((int) ($line['line_no'] ?? 0) !== (int) ($row['line_no'] ?? 0)) { continue; }
+                    $quote = (float) ($line['unit_price'] ?? $line['price'] ?? 0);
+                    break;
+                }
+                if ($quote <= 0) { continue; }
+                $sum += min(100.0, $target / $quote * 100.0);
+                $samples++;
+            }
+            return ['total' => $total, 'samples' => $samples, 'rate' => $samples > 0 ? round($sum / $samples, 2) : null];
+        } catch (Throwable) { return ['total' => 0, 'samples' => 0, 'rate' => null]; }
+    }
+
+    /** @return array{total:int,on_time:int,late:int,rate:?float} */    public function deliveryStats(int $supplierId): array
     {
         if ($supplierId < 1) { return ['total' => 0, 'on_time' => 0, 'late' => 0, 'rate' => null]; }
         try {
