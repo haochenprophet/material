@@ -83,6 +83,7 @@ ed_check('关键词超长拒绝', ed_throws(static fn () => $repo->list(['q' => 
 ed_check('筛选 type=buyer 命中', $repo->count(['type' => 'buyer']) === 1 && $repo->list(['type' => 'buyer'])['items'][0]['code'] === 'E0002');
 ed_check('筛选 industry/region', $repo->count(['industry' => '电子', 'region' => '深圳', 'status' => 'all']) === 1);
 ed_check('筛选 q 模糊命中', $repo->count(['q' => '买家']) === 1);
+ed_check('关键词通配符不放大', $repo->count(['q' => '%']) === 0);
 $facets = $repo->facets();
 ed_check('分面：行业计数', $facets['industries'][0]['value'] === '电子' && $facets['industries'][0]['count'] === 1);
 ed_check('分面：类型/规模', count($facets['types']) === 2 && count($facets['scales']) === 2);

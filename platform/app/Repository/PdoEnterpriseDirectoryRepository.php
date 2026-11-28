@@ -261,8 +261,8 @@ final class PdoEnterpriseDirectoryRepository
         $q = trim((string) ($filters['q'] ?? ''));
         if ($q !== '') {
             if (mb_strlen($q) > 60) { throw new InvalidArgumentException('关键词超长'); }
-            $where[] = '(name LIKE ? OR public_summary LIKE ? OR industry LIKE ?)';
-            $like = '%' . $q . '%';
+            $where[] = "(name LIKE ? ESCAPE '!' OR public_summary LIKE ? ESCAPE '!' OR industry LIKE ? ESCAPE '!')";
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
             array_push($args, $like, $like, $like);
         }
         if ($where === []) { $where[] = '1=1'; }

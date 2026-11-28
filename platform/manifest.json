@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T01:52:13+08:00",
+    "generated_at": "2026-11-29T01:55:20+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1682,9 +1682,9 @@
             "mtime": "2026-11-26T15:02:07+08:00"
         },
         "app/Repository/PdoEnterpriseDirectoryRepository.php": {
-            "size": 13937,
-            "sha256": "f0992d9984f2a2162f79459ce1518984b31574236d0e2a216937e07c3f7aaebe",
-            "mtime": "2026-11-29T00:04:39+08:00"
+            "size": 14020,
+            "sha256": "559d234e4155109b8ba71bd22153e5b4fe7035a2b802e76479ba2424c2341a38",
+            "mtime": "2026-11-29T01:55:13+08:00"
         },
         "app/Repository/PdoEnterpriseMaterialRepository.php": {
             "size": 7864,
@@ -1947,9 +1947,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "app/Repository/PdoStoreProductDirectoryRepository.php": {
-            "size": 14770,
-            "sha256": "3978590d6d5cd37c4e87c7e4999b07a5c5335595d1c15a662b528ba065551de0",
-            "mtime": "2026-11-29T00:07:47+08:00"
+            "size": 14853,
+            "sha256": "5f2e52371b5808c26817d74d23b1951ef097e5405aef7ad2ae8f161b5e4d860e",
+            "mtime": "2026-11-29T01:55:13+08:00"
         },
         "app/Repository/PdoStoreRepository.php": {
             "size": 4175,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 16515,
-            "sha256": "b91bbd7ab55e0cf3fb06b1d482976960e33fe57aa93ee25dd54cc9fe5de7afe2",
-            "mtime": "2026-11-29T01:52:11+08:00"
+            "size": 16729,
+            "sha256": "61917c6823efcf9451128787a8d587398412d6a38074bca8eccd91ce7374c024",
+            "mtime": "2026-11-29T01:55:18+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T01:49:37+08:00"
+            "mtime": "2026-11-29T01:52:47+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7437,9 +7437,9 @@
             "mtime": "2026-11-26T17:03:25+08:00"
         },
         "tests/batch16-enterprise-directory.php": {
-            "size": 16349,
-            "sha256": "d9884197234d4eb5ec16d9e925c0704dc7a1ad860fd35bbbb1fc00fdb964f3f9",
-            "mtime": "2026-11-28T22:53:26+08:00"
+            "size": 16424,
+            "sha256": "f8aa452292c4bfb1786230dd2b4ef1de30a1a8bf05e9bdf9ce272739c65dd78b",
+            "mtime": "2026-11-29T01:55:13+08:00"
         },
         "tests/batch16-search-suggest.php": {
             "size": 12325,
@@ -7447,9 +7447,9 @@
             "mtime": "2026-11-26T17:27:30+08:00"
         },
         "tests/batch16-store-products.php": {
-            "size": 18033,
-            "sha256": "4f9c599d645469c34f8191a998e91a4e0f374b125da1bb8eb12cb674ddc73e91",
-            "mtime": "2026-11-27T09:28:13+08:00"
+            "size": 18108,
+            "sha256": "cc18e6b04ab371dca32431b5045a2c27f0837a9df2831ae5d2a84b1a8bd4af6a",
+            "mtime": "2026-11-29T01:55:13+08:00"
         },
         "tests/batch17-search-analytics.php": {
             "size": 19777,

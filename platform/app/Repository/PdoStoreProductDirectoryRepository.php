@@ -270,8 +270,8 @@ final class PdoStoreProductDirectoryRepository
         $q = trim((string) ($filters['q'] ?? ''));
         if ($q !== '') {
             if (mb_strlen($q) > 60) { throw new InvalidArgumentException('关键词超长'); }
-            $like = '%' . $q . '%';
-            $where[] = '(title LIKE ? OR part_no LIKE ? OR brand LIKE ?)';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $where[] = "(title LIKE ? ESCAPE '!' OR part_no LIKE ? ESCAPE '!' OR brand LIKE ? ESCAPE '!')";
             array_push($args, $like, $like, $like);
         }
         if ($where === []) { $where[] = '1=1'; }

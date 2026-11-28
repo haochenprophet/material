@@ -83,6 +83,7 @@ sp_check('非法状态筛选拒绝', sp_throws(static fn () => $repo->listProduc
 sp_check('关键词超长拒绝', sp_throws(static fn () => $repo->listProducts(['q' => str_repeat('长', 61)])));
 sp_check('类目/店铺筛选', $repo->count(['category' => '电容']) === 1 && $repo->count(['store_slug' => 'hqb-industrial']) === 2);
 sp_check('关键词模糊命中', $repo->count(['q' => '电阻']) === 1);
+sp_check('关键词通配符不放大', $repo->count(['q' => '%']) === 0);
 sp_check('状态 all 统计', $repo->count(['status' => 'all']) === 4 && $repo->count([]) === 3);
 $stores = $repo->listStores([], null, 1);
 sp_check('店铺分组游标', count($stores['items']) === 1 && $stores['items'][0]['product_count'] >= 1 && $stores['next_cursor'] !== null);
