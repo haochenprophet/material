@@ -495,7 +495,7 @@ final class PdoIssueRepository
         $forcedMissing = null;
         // 5W2H 闭环门禁：进入 done 前必须补齐七维画像、根因、纠正措施与验证结果。
         if ($status === 'done' && $this->hasW5H2()) {
-            $gate = Issue5W2H::closureGate($this->w5h2($issueId));
+            $gate = Issue5W2H::closureGate($this->w5h2For($issueId, $issue));
             if (!$gate['ok']) {
                 if (!$force) {
                     throw new RuntimeException('闭环资料不完整：' . implode('、', $gate['missing']));
@@ -878,7 +878,12 @@ final class PdoIssueRepository
     /** @return array<string,mixed> */
     public function w5h2(int $issueId): array
     {
-        $issue = $this->find($issueId);
+        return $this->w5h2For($issueId, $this->find($issueId));
+    }
+
+    /** @param array<string,mixed>|null $issue 已加载的问题行，避免重复查询 */
+    private function w5h2For(int $issueId, ?array $issue): array
+    {
         $w = Issue5W2H::empty();
         $row = [];
         if ($this->hasW5H2()) {
@@ -1015,7 +1020,7 @@ final class PdoIssueRepository
     {
         $issue = $this->find($issueId);
         if ($issue === null) { throw new RuntimeException('问题不存在'); }
-        $w = $this->w5h2($issueId);
+        $w = $this->w5h2For($issueId, $issue);
         return [
             'issue' => $issue,
             'w5h2' => $w,
@@ -1249,7 +1254,7 @@ final class PdoIssueRepository
         $exists = $this->pdo->prepare('SELECT COUNT(*) FROM sc_issue_trace WHERE issue_id=?');
         $exists->execute([$issueId]);
         if ((int) $exists->fetchColumn() > 0) { return false; }
-        $w = $this->w5h2($issueId);
+        $w = $this->w5h2For($issueId, $issue);
         $what = trim((string) $issue['title']);
         if ($what === '') { $what = (string) $issue['issue_no']; }
         $why = trim((string) ($w['why_reason'] ?? ''));

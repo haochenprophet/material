@@ -179,6 +179,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 119 | `app/Repository/PdoQualityInspectionRepository.php` | AQL/供应商/规格书更新同值 MySQL 返回 false，页面误报失败 | rowCount=0 时回查记录：存在即幂等 true，不存在 false | quality-inspection-persist 10 PASS |
 | 120 | `app/Repository/PdoCommissionRuleRepository.php` | disable 重复停用返回 false，后台重复点击报失败 | rowCount=0 时回查：已 disabled 即幂等 true | commission 12 PASS |
 | 121 | `app/Repository/PdoTaskRepository.php` | hasPath 每访问一个依赖节点都重新 prepare 同一 SQL | prepare 移到循环外复用 | task-management 14 / project-task-board 51 PASS |
+| 122 | `app/Repository/PdoIssueRepository.php` | transition/tracking/ensureTraceSeed 已加载 issue，再调 w5h2 重复 find | 抽出 w5h2For(id, issue)，三条路径复用已加载行；批量 seed 每个少 1 次查询 | issue-5w2h 11 / issue-trace 21 / issue-operations 30 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
