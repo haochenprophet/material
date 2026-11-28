@@ -73,10 +73,27 @@ final class PdoInventoryForecastRepository
 
     public function savePolicy(string $part, string $warehouse, int $leadDays, int $safetyDays, float $serviceLevel = 95.0): void
     {
-        $stmt = $this->pdo->prepare('INSERT INTO sc_inventory_policy (material_part,warehouse,lead_days,safety_days,service_level) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE lead_days=VALUES(lead_days),safety_days=VALUES(safety_days),service_level=VALUES(service_level)');
-        try { $stmt->execute([$part, $warehouse, $leadDays, $safetyDays, $serviceLevel]); }
-        catch (Throwable $e) {
-            if ((string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') { throw $e; }
+        $driver = (string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+        if ($driver === 'mysql') {
+            $stmt = $this->pdo->prepare('INSERT INTO sc_inventory_policy (material_part,warehouse,lead_days,safety_days,service_level) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE lead_days=VALUES(lead_days),safety_days=VALUES(safety_days),service_level=VALUES(service_level)');
+            $stmt->execute([$part, $warehouse, $leadDays, $safetyDays, $serviceLevel]);
+            return;
+        }
+        $existing = $this->pdo->prepare('SELECT id FROM sc_inventory_policy WHERE material_part=? AND warehouse=? LIMIT 1');
+        $existing->execute([$part, $warehouse]);
+        $id = $existing->fetchColumn();
+        if ($id !== false) {
+            $this->pdo->prepare('UPDATE sc_inventory_policy SET lead_days=?,safety_days=?,service_level=? WHERE id=?')
+                ->execute([$leadDays, $safetyDays, $serviceLevel, (int) $id]);
+            return;
+        }
+        try {
+            $this->pdo->prepare('INSERT INTO sc_inventory_policy (material_part,warehouse,lead_days,safety_days,service_level) VALUES (?,?,?,?,?)')
+                ->execute([$part, $warehouse, $leadDays, $safetyDays, $serviceLevel]);
+        } catch (PDOException $e) {
+            // 并发唯一键冲突：转为更新。
+            $this->pdo->prepare('UPDATE sc_inventory_policy SET lead_days=?,safety_days=?,service_level=? WHERE material_part=? AND warehouse=?')
+                ->execute([$leadDays, $safetyDays, $serviceLevel, $part, $warehouse]);
         }
     }
 
