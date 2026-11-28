@@ -2211,6 +2211,21 @@ final class CuiRouter
                 $supplierId = (int) ($_POST['supplier_id'] ?? 0);
                 if ($supplierId > 0) { (new PdoQualityInspectionRepository(Database::pdo()))->attachSupplier($id, $supplierId); }
                 try {
+                    $pdo = Database::pdo();
+                    $m = $pdo->prepare('SELECT id FROM material WHERE part_number=? AND deleted_at IS NULL LIMIT 1');
+                    $m->execute([(string) ($lot['material_part'] ?? '')]);
+                    $materialId = (int) $m->fetchColumn();
+                    if ($materialId > 0) {
+                        $uid = (int) (Auth::id() ?? 0);
+                        $fr = new PdoFileRepository($pdo);
+                        $files = $fr->filesForObject('material', (string) $materialId, $uid > 0 ? $uid : null, $uid > 0 ? $fr->enterpriseIdForUser($uid) : null, 20, Auth::role() === 'admin');
+                        $specFile = null;
+                        foreach ($files as $f) { if ((string) ($f['link_role'] ?? '') === 'datasheet') { $specFile = $f; break; } }
+                        $sv = (new SpecVerificationService())->verify($specFile);
+                        (new PdoQualityInspectionRepository($pdo))->attachSpecVerification($id, (string) $sv['status'], (string) ($specFile['file_key'] ?? ''), (int) $sv['version'], $uid > 0 ? $uid : null);
+                    }
+                } catch (Throwable) { }
+                try {
                     $scId = (new ServiceChargeService(new PdoServiceChargeRepository(Database::pdo())))->qualityForInspection($id, (int) (Auth::id() ?? 0));
                     if ($scId !== null) { AppLog::info('service_charge.auto', ['inspection_id' => $id, 'service_charge_id' => $scId, 'amount' => ServiceChargeService::QUALITY_FEE]); }
                 } catch (Throwable) { }

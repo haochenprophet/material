@@ -25,6 +25,7 @@ $typeLabel = match ($kind) {
 };
 
 $actions = [];
+$actions[] = '<button type="button" class="btn btn-secondary" id="preview-close" data-preview-close data-fallback="' . CuiHtml::e(Cui::url('/files')) . '" aria-label="关闭预览并返回">✕ 关闭预览</button>';
 if ($trashed) {
     $actions[] = CuiButton::render(['label' => '文件管理', 'href' => '/files']);
 } else {
@@ -61,7 +62,7 @@ if ($previewError !== null) {
 }
 
 /* 预览主体 */
-echo '<section class="service-panel"><div class="section-head"><h3>预览</h3><span>' . CuiHtml::e($typeLabel) . (in_array($kind, ['text', 'csv', 'markup'], true) ? ' · 只读' : '') . '</span></div>';
+echo '<section class="service-panel" id="file-preview"><div class="section-head"><h3>预览</h3><span>' . CuiHtml::e($typeLabel) . (in_array($kind, ['text', 'csv', 'markup'], true) ? ' · 只读' : '') . '</span></div>';
 if ($kind === 'image') {
     echo '<figure style="margin:0">';
     echo '<img src="' . CuiHtml::e($rawUrl) . '" alt="文件预览：' . CuiHtml::e($name) . '" style="max-width:100%;max-height:70vh;height:auto;border-radius:10px;border:1px solid #e5e5ea;background:#f8fafc">';
@@ -69,6 +70,7 @@ if ($kind === 'image') {
     echo '</figure>';
 } elseif ($kind === 'pdf') {
     echo '<p class="hint">PDF 使用浏览器内置阅读器预览；若浏览器不支持内嵌，请 <a href="' . CuiHtml::e($rawUrl) . '" target="_blank" rel="noopener noreferrer">在新标签打开</a> 或下载。</p>';
+    echo '<div style="position:sticky;top:8px;z-index:5;display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn btn-secondary" data-preview-close data-fallback="' . CuiHtml::e(Cui::url('/files')) . '" aria-label="关闭预览并返回">✕ 关闭预览</button></div>';
     echo '<iframe src="' . CuiHtml::e($rawUrl) . '" title="PDF 预览：' . CuiHtml::e($name) . '" style="width:100%;min-height:70vh;border:1px solid #e5e5ea;border-radius:10px;background:#fff"></iframe>';
 } elseif ($kind === 'csv' && $csvPreview !== null) {
     $rows = [];
@@ -166,3 +168,31 @@ echo '<li><b>PDF / 图片</b>：浏览器内只读预览，不支持在线编辑
 echo '<li><b>Office（docx/xlsx）</b>：服务端不做 OOXML 富文本编辑；生产建议接入 OnlyOffice / Collabora Online（或 WPS 开放平台）实现多人协同与版式保真，见 <code>docs/FILE-ONLINE-EDIT.md</code>。</li>';
 echo '<li>权限：只有文件所有者可以编辑；分享链接、同企业可见、公开可见均为只读。</li>';
 echo '</ul></section>';
+?>
+<script>
+(function () {
+  var closing = false;
+  function closePreview() {
+    if (closing) { return; }
+    closing = true;
+    var fallback = '/files';
+    var trigger = document.querySelector('[data-preview-close]');
+    if (trigger && trigger.getAttribute('data-fallback')) { fallback = trigger.getAttribute('data-fallback'); }
+    var ref = '';
+    try { ref = document.referrer || ''; } catch (e) { ref = ''; }
+    var sameOrigin = ref !== '' && ref.indexOf(window.location.origin) === 0;
+    if (sameOrigin && window.history.length > 1) {
+      window.history.back();
+      window.setTimeout(function () { window.location.href = fallback; }, 400);
+    } else {
+      window.location.href = fallback;
+    }
+  }
+  document.querySelectorAll('[data-preview-close]').forEach(function (btn) {
+    btn.addEventListener('click', closePreview);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closePreview(); }
+  });
+})();
+</script>

@@ -32,4 +32,12 @@ final class PdoQualityInspectionRepository
         $stmt->execute([$supplierId, $inspectionId]);
         return $stmt->rowCount() > 0;
     }
+
+    public function attachSpecVerification(int $inspectionId, string $status, string $fileKey, int $revision, ?int $actorId = null): bool
+    {
+        if ($inspectionId < 1 || $status === '') { throw new InvalidArgumentException('规格书验真参数非法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_inspection SET spec_verified_status=?,spec_file_key=?,spec_revision=?,spec_verified_by=?,spec_verified_at=CURRENT_TIMESTAMP WHERE id=?');
+        $stmt->execute([$status, $fileKey !== '' ? $fileKey : null, $revision > 0 ? $revision : null, $actorId, $inspectionId]);
+        return $stmt->rowCount() > 0;
+    }
 }

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T20:21:03+08:00",
+    "generated_at": "2026-11-28T20:31:02+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1797,9 +1797,9 @@
             "mtime": "2026-11-26T18:39:55+08:00"
         },
         "app/Repository/PdoQualityInspectionRepository.php": {
-            "size": 1862,
-            "sha256": "af06c575d2c901065862138e87d327e353c3cfe9d6cfa54222207cb225c56cf9",
-            "mtime": "2026-11-28T18:36:08+08:00"
+            "size": 2485,
+            "sha256": "092e7b6a9799f2badd4eec00e6a40a62699a652582e3c9e4dfd7fd13c25ea0ae",
+            "mtime": "2026-11-28T20:24:27+08:00"
         },
         "app/Repository/PdoRecommendationEventRepository.php": {
             "size": 2483,
@@ -1942,9 +1942,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 283718,
-            "sha256": "d7b13f2f35ab9e712ca5a8fbbe0577ec904b942ce38b39b2de857974cf2ad919",
-            "mtime": "2026-11-28T20:20:53+08:00"
+            "size": 284911,
+            "sha256": "5b07fa7f0ddf451904623ee3648626ea3aa06a964dd45a97bfefdb35dffcb3f2",
+            "mtime": "2026-11-28T20:24:27+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -3220,6 +3220,11 @@
             "size": 550,
             "sha256": "29134173bbc74620eeb1696e437638b6e4ff89ca15af1d5e33f58b90ace6220a",
             "mtime": "2026-11-28T20:13:13+08:00"
+        },
+        "database/105_inspection_spec.sql": {
+            "size": 427,
+            "sha256": "1840aed1179ddcaf9d1067920acf177851d3d921d7e6b3c3d27db07464bb516a",
+            "mtime": "2026-11-28T20:24:15+08:00"
         },
         "database/README.md": {
             "size": 371,
@@ -4771,6 +4776,16 @@
             "sha256": "403078704d61ee5eaff5cdecccc4ba509812cc34f812cb918e8b278385c09e36",
             "mtime": "2026-11-28T20:21:01+08:00"
         },
+        "docs/EXECUTION-BATCH-54.md": {
+            "size": 1018,
+            "sha256": "062c8171b727ab5c23ba76c9b56022278f7e039b194a1cc5eca9b39788c36a8b",
+            "mtime": "2026-11-28T20:27:32+08:00"
+        },
+        "docs/EXECUTION-BATCH-55.md": {
+            "size": 771,
+            "sha256": "15ba19f2781e1a081d452127621b6e66d5a2de2ee847fde4fe64fb468b199d24",
+            "mtime": "2026-11-28T20:27:32+08:00"
+        },
         "docs/EXECUTION-BATCH-6.md": {
             "size": 1353,
             "sha256": "917794225e33a4854db5784e9aab29910c568f646c5f8f8a248a6eafcb40f606",
@@ -5394,7 +5409,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T20:17:49+08:00"
+            "mtime": "2026-11-28T20:28:07+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8097,9 +8112,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/quality-inspection-persist.php": {
-            "size": 2261,
-            "sha256": "04dc3594c95d0ddf23cb8717950be0f5705c3485c18d70e5b900c804990b6643",
-            "mtime": "2026-11-28T18:36:39+08:00"
+            "size": 2689,
+            "sha256": "b55acfb37f079722de9aeb9c3e62dff00f7f419800cf57ed782a4a0211efa3e5",
+            "mtime": "2026-11-28T20:24:37+08:00"
         },
         "tests/quality-page.php": {
             "size": 3242,
@@ -9327,9 +9342,9 @@
             "mtime": "2026-11-28T11:49:03+08:00"
         },
         "views/pages/file-view.php": {
-            "size": 10890,
-            "sha256": "8e879b9c5473dc9c14ea09582c95e23cfbefcf16cfea3cbd11a758eaa13c90b9",
-            "mtime": "2026-11-28T17:30:34+08:00"
+            "size": 12405,
+            "sha256": "50e149fe0a96029031af8acdf69fc84050f390e8b16d88dd416746837e3917e9",
+            "mtime": "2026-11-28T20:26:53+08:00"
         },
         "views/pages/files.php": {
             "size": 11932,
