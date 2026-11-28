@@ -39,7 +39,15 @@ final class PdoCanonicalMaterialRepository
         $uuid = sprintf('%s-%s-%s-%s-%s', bin2hex(random_bytes(4)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(6)));
         $stmt = $this->pdo->prepare("INSERT INTO listing (uuid,store_id,material_id,category_id,title,description,item_condition,grade,qc_status,status,price_mode,price,currency,quantity,moq,uom_id,warehouse_id,location_id,lead_time_days,warranty_days,created_by) VALUES (?,?,?,?,?,'','surplus','NA','pending','pending_review','fixed',?,'CNY',?,1,1,?,1,3,30,?)");
         $stmt->execute([$uuid, $storeId, $materialId, (int) ($material['category_id'] ?? 0) ?: null, mb_substr($title, 0, 200), $price, $qty, $warehouseId, $actorId]);
-        return (int) $this->pdo->lastInsertId();
+        $listingId = (int) $this->pdo->lastInsertId();
+        try {
+            $this->pdo->prepare("INSERT INTO listing_review (listing_id,reviewer_id,action,reason) VALUES (?,NULL,'submit',NULL)")->execute([$listingId]);
+        } catch (Throwable) { }
+        try {
+            $this->pdo->prepare("INSERT INTO audit_log (actor_id,actor_type,action,object_type,object_id,after_json,request_id) VALUES (?, 'user', 'listing.submit', 'listing', ?, ?, ?)")
+                ->execute([$actorId, (string) $listingId, json_encode(['status' => 'pending_review', 'source' => 'canonical_material'], JSON_UNESCAPED_UNICODE), 'canonical-material']);
+        } catch (Throwable) { }
+        return $listingId;
     }
 
     /** @return array<int,array<string,mixed>> */
