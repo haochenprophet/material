@@ -21,7 +21,26 @@ final class OrderSettlementActionService
         if ($paymentNo === false || (string) $paymentNo === '') { throw new RuntimeException('没有可支付的支付单'); }
         $externalId = trim($externalId);
         if ($externalId === '') { $externalId = 'SANDBOX-' . strtoupper(bin2hex(random_bytes(6))); }
-        return (new OrderLifecycleService($this->pdo))->pay((string) $paymentNo, $externalId);
+        $result = (new OrderLifecycleService($this->pdo))->pay((string) $paymentNo, $externalId);
+        $this->consumeReservations($orderNo);
+        return $result;
+    }
+
+    private function consumeReservations(string $orderNo): void
+    {
+        try {
+            $order = $this->pdo->prepare('SELECT id FROM sales_order WHERE order_no=? LIMIT 1');
+            $order->execute([$orderNo]);
+            $orderId = (int) $order->fetchColumn();
+            if ($orderId < 1) { return; }
+            $rows = $this->pdo->prepare("SELECT material_id,warehouse_id,qty FROM stock_reservation WHERE ref_type='order' AND ref_id=? AND status='active'");
+            $rows->execute([$orderNo]);
+            foreach ($rows->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) {
+                $this->pdo->prepare('UPDATE stock_balance SET on_hand=CASE WHEN on_hand>=? THEN on_hand-? ELSE 0 END, reserved=CASE WHEN reserved>=? THEN reserved-? ELSE 0 END WHERE material_id=? AND warehouse_id=? AND lot_id=0')
+                    ->execute([(float) $r['qty'], (float) $r['qty'], (float) $r['qty'], (float) $r['qty'], (int) $r['material_id'], (int) $r['warehouse_id']]);
+            }
+            $this->pdo->prepare("UPDATE stock_reservation SET status='consumed' WHERE ref_type='order' AND ref_id=? AND status='active'")->execute([$orderNo]);
+        } catch (Throwable) { }
     }
 
     public function settleOrder(string $orderNo): array

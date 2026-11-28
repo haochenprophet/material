@@ -48,6 +48,10 @@ final class PdoSalesOrderRepository
                     if ($upd->rowCount() !== 1) { throw new RuntimeException('库存不足，无法预占 listing #' . $listingId); }
                     $this->pdo->prepare("INSERT INTO stock_reservation (material_id,warehouse_id,lot_id,qty,ref_type,ref_id,line_no,status,expires_at) VALUES (?,?,0,?,'order',?,?,'active',?)")
                         ->execute([(int) $it['material_id'], $warehouseId, $qty, $orderNo, $i + 1, date('Y-m-d H:i:s', time() + 86400)]);
+                    try {
+                        $this->pdo->prepare('UPDATE stock_balance SET reserved=reserved+? WHERE material_id=? AND warehouse_id=? AND lot_id=0')
+                            ->execute([$qty, (int) $it['material_id'], $warehouseId]);
+                    } catch (Throwable) { }
                 }
             }
             $this->pdo->commit();

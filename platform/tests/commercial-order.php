@@ -26,6 +26,7 @@ $pdo->exec("INSERT INTO org_member (org_id,user_id,status) VALUES (4,2,'active')
 $pdo->exec("INSERT INTO store (id,org_id) VALUES (6,9)");
 $pdo->exec("INSERT INTO material (id,deleted_at) VALUES (1,NULL)");
 $pdo->exec("INSERT INTO listing (id,material_id,store_id,warehouse_id,title,price,quantity,status,deleted_at) VALUES (1,1,6,1,'测试物料',100,10,'listed',NULL)");
+$pdo->exec("INSERT INTO stock_balance (material_id,warehouse_id,lot_id,on_hand,reserved) VALUES (1,1,0,10,0)");
 $svc = new CommercialOrderService($pdo);
 $out = $svc->placeFromListing(1, 2, 2, 'sandbox', 'test:order:1');
 co_check('创建订单', $out['duplicate'] === false && $out['order_id'] > 0 && $out['order_no'] !== '');
@@ -40,6 +41,7 @@ co_check('库存不足拒绝', $bad);
 $paySvc = new OrderSettlementActionService($pdo);
 $paid = $paySvc->payOrder($out['order_no']);
 co_check('沙箱支付成功', ($paid['status'] ?? '') === 'succeeded');
+co_check('支付消耗库存', (float) $pdo->query('SELECT on_hand FROM stock_balance WHERE material_id=1 AND warehouse_id=1')->fetchColumn() === 8.0 && (float) $pdo->query('SELECT reserved FROM stock_balance WHERE material_id=1 AND warehouse_id=1')->fetchColumn() === 0.0);
 co_check('订单变已支付', (string) $pdo->query('SELECT status FROM sales_order WHERE id=' . (int) $out['order_id'])->fetchColumn() === 'paid');
 $settled = $paySvc->settleOrder($out['order_no']);
 co_check('结算生成', ($settled['settlement_no'] ?? '') !== '' && (float) $settled['net'] === 219.22);
