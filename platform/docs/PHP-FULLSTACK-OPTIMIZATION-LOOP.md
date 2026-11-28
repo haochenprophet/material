@@ -146,6 +146,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 86 | 企业名录/店铺商品 `setStatus` | MySQL 同状态更新 rowCount=0 返回 false，后台重复点击报失败 | rowCount=0 时回查并比对目标状态，存在即幂等成功 | 企业 77 / 店铺 75 PASS |
 | 87 | 企业名录/店铺商品分面 | UNION 各分组无 LIMIT，PHP 再截断，分面值多时传输/内存偏大 | 每个派生分面内 LIMIT 12 后再 UNION | 企业 77 / 店铺 75 PASS |
 | 88 | `app/Repository/PdoSearchEventRepository.php` | 搜索埋点汇总分 2 次查询（事件分组 + 独立词数） | UNION ALL 合并为 1 次查询 | batch17-search-analytics 95 PASS |
+| 89 | `app/Repository/PdoEnterpriseMaterialRepository.php` | 企业物料汇总请求统计与采购额分 2 次查询 | 采购额改为聚合子查询，合并为 1 次 | enterprise-material-flow 14 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

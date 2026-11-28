@@ -130,8 +130,7 @@ final class PdoEnterpriseMaterialRepository
     /** @return array{requests:int,pending:int,approved:int,ordered:int,procurements:float} */
     public function summary(): array
     {
-        $r = $this->pdo->query("SELECT COUNT(*) AS requests, COALESCE(SUM(status='submitted'),0) AS pending, COALESCE(SUM(status='approved'),0) AS approved, COALESCE(SUM(status='ordered'),0) AS ordered FROM sc_material_request")->fetch(PDO::FETCH_ASSOC) ?: [];
-        $p = (float) $this->pdo->query("SELECT COALESCE(SUM(amount),0) FROM sc_material_procurement WHERE status<>'cancelled'")->fetchColumn();
-        return ['requests' => (int) ($r['requests'] ?? 0), 'pending' => (int) ($r['pending'] ?? 0), 'approved' => (int) ($r['approved'] ?? 0), 'ordered' => (int) ($r['ordered'] ?? 0), 'procurements' => round($p, 2)];
+        $r = $this->pdo->query("SELECT COUNT(*) AS requests, COALESCE(SUM(status='submitted'),0) AS pending, COALESCE(SUM(status='approved'),0) AS approved, COALESCE(SUM(status='ordered'),0) AS ordered, (SELECT COALESCE(SUM(amount),0) FROM sc_material_procurement WHERE status<>'cancelled') AS procurements FROM sc_material_request")->fetch(PDO::FETCH_ASSOC) ?: [];
+        return ['requests' => (int) ($r['requests'] ?? 0), 'pending' => (int) ($r['pending'] ?? 0), 'approved' => (int) ($r['approved'] ?? 0), 'ordered' => (int) ($r['ordered'] ?? 0), 'procurements' => round((float) ($r['procurements'] ?? 0), 2)];
     }
 }
