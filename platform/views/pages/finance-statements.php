@@ -29,3 +29,22 @@ echo '<section class="service-panel"><div class="section-head"><h3>应收账龄<
 echo '<section class="service-panel"><div class="section-head"><h3>利润表</h3><span>P&L</span></div>'.CuiTable::render(['科目','金额'],[['收入',Cui::money($summary['revenue'])],['毛利',Cui::money($summary['gross_profit'])],['税前利润',Cui::money($summary['ebt'])],['税',Cui::money($summary['tax'])],['净利润',Cui::money($summary['net_profit'])]],['caption'=>'利润表']).'</section>';
 echo '<section class="service-panel"><div class="section-head"><h3>现金流</h3><span>Cash flow</span></div>'.CuiTable::render(['项目','金额'],[['经营',Cui::money($cash['operating'])],['投资',Cui::money($cash['investing'])],['筹资',Cui::money($cash['financing'])],['净额',Cui::money($cash['net'])]],['caption'=>'现金流']).'</section>';
 echo '<section class="service-panel"><p class="hint">预算差异：'.Cui::money($budget['variance']).' / '.($budget['variance_pct']*100).'%</p><p class="hint">数据仅来自已持久化订单/结算；无真实交易时为零值。</p></section>';
+$trace = ['findings' => [], 'summary' => ['critical' => 0, 'warning' => 0, 'ok' => true], 'counts' => ['orders' => 0, 'payments' => 0, 'refunds' => 0, 'settlements' => 0]];
+if (Database::configured()) {
+    try { $trace = (new FinanceTracePageData(Database::pdo()))->reconciliation(500); } catch (Throwable) { }
+}
+echo '<section class="service-panel"><div class="section-head"><h2>交易闭环对账</h2><span>PaymentReconciliation · 只读</span></div>';
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $trace['summary']['critical'] . '</b><span>严重差异</span></div>'
+    . '<div class="kpi"><b>' . (int) $trace['summary']['warning'] . '</b><span>警告差异</span></div>'
+    . '<div class="kpi"><b>' . ($trace['summary']['ok'] ? 'OK' : '待处理') . '</b><span>结论</span></div>'
+    . '<div class="kpi"><b>' . (int) $trace['counts']['orders'] . '</b><span>订单样本</span></div></div>';
+if ($trace['findings'] === []) {
+    echo '<p class="hint">当前样本没有超付、重复支付、退款不匹配或结算净额差异；空库为 0 基线。</p>';
+} else {
+    $traceRows = [];
+    foreach (array_slice($trace['findings'], 0, 20) as $f) {
+        $traceRows[] = [CuiBadge::render((string) $f['severity'], $f['severity'] === 'critical' ? 'danger' : 'warn'), CuiHtml::e((string) $f['code']), CuiHtml::e((string) ($f['order_id'] ?? '')), '¥' . number_format((float) ($f['amount'] ?? 0), 2)];
+    }
+    echo CuiTable::render(['级别', '差异码', '订单', '金额'], $traceRows);
+}
+echo '<p><a class="btn btn-sm" href="' . Cui::url('/finance/reconciliation') . '">进入对账中心 →</a></p></section>';

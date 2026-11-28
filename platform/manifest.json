@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T15:38:02+08:00",
+    "generated_at": "2026-11-28T15:42:47+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -4436,6 +4436,11 @@
             "sha256": "1a4312d9d21bc5001e31d3480dcadd42c4918ed384e6a8db5814e0f1a9b91b1a",
             "mtime": "2026-11-28T15:37:57+08:00"
         },
+        "docs/EXECUTION-BATCH-9.md": {
+            "size": 913,
+            "sha256": "27fdbf0f00d8872afa91facb413011ac39ed6c7d5297d2886909ae8728832627",
+            "mtime": "2026-11-28T15:42:43+08:00"
+        },
         "docs/FAILURE-DRILL.md": {
             "size": 594,
             "sha256": "1e67c36799bba91a2a63391ba4b893224b39aa41dc8405a38053816cae7b24cf",
@@ -5039,7 +5044,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T15:31:38+08:00"
+            "mtime": "2026-11-28T15:38:53+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6337,14 +6342,14 @@
             "mtime": "2026-11-27T09:30:43+08:00"
         },
         "docs/UI-PROCESS-OPTIMIZATION-1000.csv": {
-            "size": 204811,
-            "sha256": "5ace618272b3ba84a2c77cdcd82c7b63320c65515fb8481711a9f106e628e3ae",
-            "mtime": "2026-11-28T15:24:55+08:00"
+            "size": 204808,
+            "sha256": "2861ee4dfdb020d6e4158a8a00625fee4a8bcae5510c41554040dc9de2256d44",
+            "mtime": "2026-11-28T15:42:43+08:00"
         },
         "docs/UI-PROCESS-OPTIMIZATION-1000.md": {
-            "size": 209267,
-            "sha256": "300576611e586729af0aaa39dd161cb41464730ea8fb767ad63db434d4ca6d6a",
-            "mtime": "2026-11-28T15:24:55+08:00"
+            "size": 209264,
+            "sha256": "a86748a0c8903f29e0e5194db432555d7583bd26db123b87399d1ff17744f21b",
+            "mtime": "2026-11-28T15:42:43+08:00"
         },
         "docs/UI-PROGRESS.md": {
             "size": 6816,
@@ -8927,9 +8932,9 @@
             "mtime": "2026-11-28T15:30:14+08:00"
         },
         "views/pages/finance-statements.php": {
-            "size": 3793,
-            "sha256": "24e1e73b7f9db11659cf1147510239907f591bf63aaecddbf07dc6f5b4921685",
-            "mtime": "2026-11-26T20:40:10+08:00"
+            "size": 5430,
+            "sha256": "7a432529e44b56b8e94f96cf5b49553be7be5d5809527025a048d59ad52fbaa5",
+            "mtime": "2026-11-28T15:42:33+08:00"
         },
         "views/pages/finance.php": {
             "size": 6775,

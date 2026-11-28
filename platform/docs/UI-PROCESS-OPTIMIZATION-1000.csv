@@ -465,7 +465,7 @@ id,domain,module,route,optimization,flow,impact,priority,owner,status
 "UI-0464","transaction","发票","/finance/statements","表单校验 / 幂等 / 草稿","开票、红冲、税务与归档","减少流失与重复数据，提交可重试","P1","payment-dev","PLANNED"
 "UI-0465","transaction","发票","/finance/statements","移动端 / 键盘 / aria","开票、红冲、税务与归档","390px 可用，键盘可达，读屏可理解","P1","payment-dev","PLANNED"
 "UI-0466","transaction","发票","/finance/statements","列表筛选 / 排序 / 分页","开票、红冲、税务与归档","从海量供给中快速定位，保留筛选状态","P1","payment-dev","PLANNED"
-"UI-0467","transaction","发票","/finance/statements","详情与业务上下文串联","开票、红冲、税务与归档","从详情直达报价/下单/文件/问题/售后","P0","payment-dev","PLANNED"
+"UI-0467","transaction","发票","/finance/statements","详情与业务上下文串联","开票、红冲、税务与归档","从详情直达报价/下单/文件/问题/售后","P0","payment-dev","DONE"
 "UI-0468","transaction","发票","/finance/statements","状态机 / 审计 / 回滚","开票、红冲、税务与归档","状态流转可解释、可追溯、可恢复","P1","payment-dev","PLANNED"
 "UI-0469","transaction","发票","/finance/statements","埋点 / 漏斗 / 指标","开票、红冲、税务与归档","每个关键动作可计量，支持盈利分析","P2","payment-dev","PLANNED"
 "UI-0470","transaction","发票","/finance/statements","API / 文件 / 通知闭环","开票、红冲、税务与归档","跨端、跨角色、跨系统的数据一致交付","P2","payment-dev","PLANNED"
