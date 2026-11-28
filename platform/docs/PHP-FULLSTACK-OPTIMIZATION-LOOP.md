@@ -140,6 +140,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 80 | `app/Domain/InvoiceActionService.php` | 作废/红冲 UPDATE 不校验影响行数，并发重复操作可静默成功/重复红冲 | UPDATE 带原状态与 red_amount 条件，rowCount=0 抛状态已变化 | invoice-action 5 PASS |
 | 81 | `app/Repository/PdoReviewRepository.php` | 同一点评可重复提交多条 pending 申诉 | 已有 pending 申诉时返回既有 id，保持幂等 | review-moderation 10 PASS |
 | 82 | `app/Repository/PdoSalesOrderRepository.php` | 订单号唯一键冲突直接冒泡 PDOException | 唯一键冲突映射为“订单号已存在”业务异常 | sales-order-persistence 14 PASS |
+| 83 | `app/Repository/PdoFileRepository.php` | 公开规格书/对象文件/反查关联异常被静默吞掉，页面只显示空 | 失败写 warning 日志，保留空结果降级 | file-management 86 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

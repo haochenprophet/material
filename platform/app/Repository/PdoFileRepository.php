@@ -179,7 +179,8 @@ final class PdoFileRepository
             $stmt->execute([$fileKey]);
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
             return is_array($row) ? $row : null;
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
             return null;
         }
     }
@@ -495,7 +496,10 @@ final class PdoFileRepository
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute($params);
             return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
-        } catch (Throwable) { return []; }
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+            return [];
+        }
     }
 
     /** @return array<int,array<string,mixed>> */
@@ -505,7 +509,10 @@ final class PdoFileRepository
             $stmt = $this->pdo->prepare('SELECT * FROM sc_file_object_link WHERE file_id=? AND unlinked_at IS NULL ORDER BY object_type, is_primary DESC, sort, id');
             $stmt->execute([$fileId]);
             return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
-        } catch (Throwable) { return []; }
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+            return [];
+        }
     }
 
     /** @return array<int,array<string,mixed>> */
