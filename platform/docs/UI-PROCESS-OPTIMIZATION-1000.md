@@ -66,7 +66,7 @@
 | UI-0058 | buyer | BOM 配单 | `/bom` | 状态机 / 审计 / 回滚 | 上传 BOM、匹配、缺料替代、报价 | 状态流转可解释、可追溯、可恢复 | P1 | douyin-research | PLANNED |
 | UI-0059 | buyer | BOM 配单 | `/bom` | 埋点 / 漏斗 / 指标 | 上传 BOM、匹配、缺料替代、报价 | 每个关键动作可计量，支持盈利分析 | P2 | douyin-research | PLANNED |
 | UI-0060 | buyer | BOM 配单 | `/bom` | API / 文件 / 通知闭环 | 上传 BOM、匹配、缺料替代、报价 | 跨端、跨角色、跨系统的数据一致交付 | P2 | douyin-research | PLANNED |
-| UI-0061 | buyer | 询价对比 | `/quotes/compare` | 首屏价值主张与主 CTA | 多供应商报价与总成本比较 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | market-research | PLANNED |
+| UI-0061 | buyer | 询价对比 | `/quotes/compare` | 首屏价值主张与主 CTA | 多供应商报价与总成本比较 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | market-research | DONE |
 | UI-0062 | buyer | 询价对比 | `/quotes/compare` | 空态 / 错误态 / 加载态 | 多供应商报价与总成本比较 | 异常可恢复，避免白屏与重复提交 | P1 | market-research | PLANNED |
 | UI-0063 | buyer | 询价对比 | `/quotes/compare` | 角色可见性与越权拒绝 | 多供应商报价与总成本比较 | 每个角色只看到可执行动作，服务端二次校验 | P1 | market-research | PLANNED |
 | UI-0064 | buyer | 询价对比 | `/quotes/compare` | 表单校验 / 幂等 / 草稿 | 多供应商报价与总成本比较 | 减少流失与重复数据，提交可重试 | P1 | market-research | PLANNED |
@@ -142,7 +142,7 @@
 | UI-0134 | seller | 物料图片 | `/seller/images` | 表单校验 / 幂等 / 草稿 | 主图、详情图、视频与规格书 | 减少流失与重复数据，提交可重试 | P1 | merchant-enterprise-research | PLANNED |
 | UI-0135 | seller | 物料图片 | `/seller/images` | 移动端 / 键盘 / aria | 主图、详情图、视频与规格书 | 390px 可用，键盘可达，读屏可理解 | P1 | merchant-enterprise-research | PLANNED |
 | UI-0136 | seller | 物料图片 | `/seller/images` | 列表筛选 / 排序 / 分页 | 主图、详情图、视频与规格书 | 从海量供给中快速定位，保留筛选状态 | P1 | merchant-enterprise-research | PLANNED |
-| UI-0137 | seller | 物料图片 | `/seller/images` | 详情与业务上下文串联 | 主图、详情图、视频与规格书 | 从详情直达报价/下单/文件/问题/售后 | P0 | merchant-enterprise-research | PLANNED |
+| UI-0137 | seller | 物料图片 | `/seller/images` | 详情与业务上下文串联 | 主图、详情图、视频与规格书 | 从详情直达报价/下单/文件/问题/售后 | P0 | merchant-enterprise-research | DONE |
 | UI-0138 | seller | 物料图片 | `/seller/images` | 状态机 / 审计 / 回滚 | 主图、详情图、视频与规格书 | 状态流转可解释、可追溯、可恢复 | P1 | merchant-enterprise-research | PLANNED |
 | UI-0139 | seller | 物料图片 | `/seller/images` | 埋点 / 漏斗 / 指标 | 主图、详情图、视频与规格书 | 每个关键动作可计量，支持盈利分析 | P2 | merchant-enterprise-research | PLANNED |
 | UI-0140 | seller | 物料图片 | `/seller/images` | API / 文件 / 通知闭环 | 主图、详情图、视频与规格书 | 跨端、跨角色、跨系统的数据一致交付 | P2 | merchant-enterprise-research | PLANNED |

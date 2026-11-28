@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T15:05:53+08:00",
+    "generated_at": "2026-11-28T15:09:50+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -295,6 +295,11 @@
             "size": 15130,
             "sha256": "35751a141a00586dd505f2b1b02f568b99aebb0f662ed0c4a2a0d44d77b42110",
             "mtime": "2026-11-26T22:48:57+08:00"
+        },
+        "app/Data/FinanceTracePageData.php": {
+            "size": 6066,
+            "sha256": "7bc7b69347439b65107074f58d232139f6d4b186c11017b49b06df75b5301ef1",
+            "mtime": "2026-11-28T15:04:08+08:00"
         },
         "app/Data/FinancialStatementsEngine.php": {
             "size": 2917,
@@ -4386,6 +4391,16 @@
             "sha256": "e3bd51bff6d2c51c32dc154e505536f57dbf9c72e3815bbb874dbefeecc09a91",
             "mtime": "2026-11-28T14:55:59+08:00"
         },
+        "docs/EXECUTION-BATCH-2.md": {
+            "size": 1945,
+            "sha256": "cd5205cc2b12bec4c864986846ca0570d5cee71ffff5d5458e55e2ca7ce5b0d9",
+            "mtime": "2026-11-28T15:09:02+08:00"
+        },
+        "docs/EXECUTION-BATCH-3.md": {
+            "size": 1178,
+            "sha256": "98e97a033daa02f88226be7fccc02069ca1f76ac9c41db359890b0240ed0c89c",
+            "mtime": "2026-11-28T15:09:46+08:00"
+        },
         "docs/FAILURE-DRILL.md": {
             "size": 594,
             "sha256": "1e67c36799bba91a2a63391ba4b893224b39aa41dc8405a38053816cae7b24cf",
@@ -4989,7 +5004,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T14:56:53+08:00"
+            "mtime": "2026-11-28T15:06:22+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6287,14 +6302,14 @@
             "mtime": "2026-11-27T09:30:43+08:00"
         },
         "docs/UI-PROCESS-OPTIMIZATION-1000.csv": {
-            "size": 204829,
-            "sha256": "95cf9193d441ee1ad2e1517416395c626cd023d14987f5d7f012e2cc70592341",
-            "mtime": "2026-11-28T15:05:35+08:00"
+            "size": 204823,
+            "sha256": "9549bacba44e4b2b063644db8e8b76250e7712ca102e8e23d9c87d1fbd064314",
+            "mtime": "2026-11-28T15:09:46+08:00"
         },
         "docs/UI-PROCESS-OPTIMIZATION-1000.md": {
-            "size": 209285,
-            "sha256": "01475bc6ac365639efd819f1313f6aeae5956e44df919ca553c7890314013fd8",
-            "mtime": "2026-11-28T15:05:35+08:00"
+            "size": 209279,
+            "sha256": "3435285855a7cd546c71a4b142f715f0955370464d8c473827e10e1f856efb67",
+            "mtime": "2026-11-28T15:09:46+08:00"
         },
         "docs/UI-PROGRESS.md": {
             "size": 6816,
@@ -7300,6 +7315,11 @@
             "size": 4148,
             "sha256": "9c626f97eee9eeb1c4662c797f3090a60c020506d1b372874504f685df54e8c6",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/finance-trace.php": {
+            "size": 4022,
+            "sha256": "aaed361c2d6375952988d78c99af6bfe2ce824faea0f9a84f7242cc3bc62f72f",
+            "mtime": "2026-11-28T15:04:51+08:00"
         },
         "tests/finance.php": {
             "size": 3660,
@@ -8846,6 +8866,16 @@
             "sha256": "e22719671115173dcd1dd8e54018ecba1405913410302531e58f7875e30603a9",
             "mtime": "2026-11-26T19:44:47+08:00"
         },
+        "views/pages/finance-invoices.php": {
+            "size": 3050,
+            "sha256": "213cf8898ff0e53bcd02eb52676e82b44508d4371289832346f3dbfff50e29c0",
+            "mtime": "2026-11-28T15:04:08+08:00"
+        },
+        "views/pages/finance-reconciliation.php": {
+            "size": 3184,
+            "sha256": "ea9ccae2376d981cdff74dd614f2beb414c526ff6dedf9c2c26c68b8901d7a42",
+            "mtime": "2026-11-28T15:04:08+08:00"
+        },
         "views/pages/finance-settlements.php": {
             "size": 14969,
             "sha256": "67d0463e173ec6d866e0e17acaeb832f6165f829fe4c3d13bc86f6a899d1a5bb",
@@ -8982,9 +9012,9 @@
             "mtime": "2026-11-27T17:00:42+08:00"
         },
         "views/pages/quote-compare.php": {
-            "size": 2257,
-            "sha256": "cb5493f4651b39cfc04b6ab469882f4177c6eebcbca43df6d1a3756092b0cf64",
-            "mtime": "2026-11-26T15:51:53+08:00"
+            "size": 2933,
+            "sha256": "d87ba852378ab41dd698cdfc3e6ae54801d990cb7d5993f61dff852881795fe8",
+            "mtime": "2026-11-28T15:09:32+08:00"
         },
         "views/pages/quote.php": {
             "size": 1905,
@@ -9007,9 +9037,9 @@
             "mtime": "2026-11-26T21:29:03+08:00"
         },
         "views/pages/seller-images.php": {
-            "size": 3358,
-            "sha256": "56c049a9b918a351bd9993b3c8b2ffbb5ff04de8c4f9b0bc73a0f6c13436a588",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 5121,
+            "sha256": "8e479b0d46bdecb9189703fb57e70ab7ce293dc1b42147f3f4acfa38cddb1de9",
+            "mtime": "2026-11-28T15:09:33+08:00"
         },
         "views/pages/seller-kyc.php": {
             "size": 3816,
@@ -9025,6 +9055,11 @@
             "size": 2024,
             "sha256": "253e92d891fccdbb0895327f8ee6d26716ca95dde62349d2e179f4e815c47fe7",
             "mtime": "2026-11-26T15:51:53+08:00"
+        },
+        "views/pages/seller-workbench.php": {
+            "size": 4807,
+            "sha256": "bfedc5815146f6756da1c129fb1d6c03adafa74de0c2f3aae82700d657199972",
+            "mtime": "2026-11-28T15:04:08+08:00"
         },
         "views/pages/seller.php": {
             "size": 14471,
