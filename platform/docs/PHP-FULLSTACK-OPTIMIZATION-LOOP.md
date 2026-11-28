@@ -111,6 +111,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 51 | `app/Repository/PdoIssueRepository.php` | 强制关闭事件在事务外先写；assign 无条件 begin 事务，嵌套调用会失败 | 强制事件移入事务成功后写；assign 按外层事务复用 | issue 29/11 PASS |
 | 52 | `app/Repository/PdoIssueRepository.php` | `addNote` 无条件 begin 事务；附件插入/事件/更新时间不在同一事务 | addNote 复用外层事务；附件写入/事件/更新时间事务化 | issue 29/11 PASS |
 | 53 | `app/Repository/PdoCommentRepository.php` | 评论新增无条件 begin 事务，嵌套调用失败；幂等命中会误 commit 外层事务 | 按外层事务复用，只有自持事务才 commit/rollback | comment 17/14 PASS |
+| 54 | `app/Repository/PdoCommentRepository.php` | 点赞先插 like 行再更新计数，无事务，更新失败会留下无计数点赞 | 插入+计数同一事务；唯一键冲突按幂等返回 | comment 17/14 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

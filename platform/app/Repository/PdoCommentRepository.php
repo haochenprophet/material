@@ -168,15 +168,26 @@ final class PdoCommentRepository
         $stmt = $this->pdo->prepare('SELECT id FROM sc_comment_like WHERE comment_id=? AND user_id=?');
         $stmt->execute([$commentId, $userId]);
         if ($stmt->fetchColumn() !== false) { return; }
-        $stmt = $this->pdo->prepare('INSERT INTO sc_comment_like (comment_id,user_id) VALUES (?,?)');
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         try {
-            $stmt->execute([$commentId, $userId]);
-        } catch (PDOException $e) {
-            if ((string) $e->getCode() === '23000') { return; }
+            $stmt = $this->pdo->prepare('INSERT INTO sc_comment_like (comment_id,user_id) VALUES (?,?)');
+            try {
+                $stmt->execute([$commentId, $userId]);
+            } catch (PDOException $e) {
+                if ((string) $e->getCode() === '23000') {
+                    if ($own) { $this->pdo->commit(); }
+                    return;
+                }
+                throw $e;
+            }
+            $stmt = $this->pdo->prepare('UPDATE sc_comment SET like_count=like_count+1 WHERE id=?');
+            $stmt->execute([$commentId]);
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             throw $e;
         }
-        $stmt = $this->pdo->prepare('UPDATE sc_comment SET like_count=like_count+1 WHERE id=?');
-        $stmt->execute([$commentId]);
     }
 
     public function softDelete(int $commentId, int $userId): void
