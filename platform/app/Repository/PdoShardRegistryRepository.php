@@ -51,7 +51,14 @@ final class PdoShardRegistryRepository
         }
         $st = $this->pdo->prepare('UPDATE sc_shard_map SET status = ?, updated_at = ? WHERE id = ?');
         $st->execute([$status, date('Y-m-d H:i:s'), $id]);
-        return $st->rowCount() > 0;
+        if ($st->rowCount() > 0) {
+            return true;
+        }
+        $cur = $this->pdo->prepare('SELECT status FROM sc_shard_map WHERE id=? LIMIT 1');
+        $cur->execute([$id]);
+        $current = $cur->fetchColumn();
+        if ($current === false) { throw new RuntimeException('分片不存在'); }
+        return (string) $current === $status;
     }
 
     /** @return array{online:int,planned:int,offline:int,total:int} */

@@ -19,6 +19,9 @@ b6('注册幂等', $id1 === $id2 && count($repo->of('enterprise')) === 1);
 b6('非法状态拒绝', (static function () use ($repo): bool { try { $repo->setStatus(1, 'gone'); } catch (InvalidArgumentException) { return true; } return false; })());
 $repo->setStatus($id1, 'draining');
 b6('状态迁移', $repo->of('enterprise')[0]['status'] === 'draining');
+b6('同状态幂等', $repo->setStatus($id1, 'draining') === true);
+$missingShard=false;try{$repo->setStatus(99999,'online');}catch(RuntimeException){$missingShard=true;}
+b6('不存在分片拒绝', $missingShard);
 $repo->register('material', 0, 'm0', 'planned');
 $s = $repo->summary();
 b6('汇总统计', $s['total'] === 2 && $s['planned'] === 1);
