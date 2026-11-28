@@ -168,8 +168,8 @@ final class PdoTradeRiskRepository
             if (mb_strlen($q) > 60) {
                 throw new InvalidArgumentException('查询词最长 60 字符');
             }
-            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
-            $clause .= ' AND (event_no LIKE ? OR order_no LIKE ? OR buyer_name LIKE ? OR reason LIKE ?)';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $clause .= " AND (event_no LIKE ? ESCAPE '!' OR order_no LIKE ? ESCAPE '!' OR buyer_name LIKE ? ESCAPE '!' OR reason LIKE ? ESCAPE '!')";
             $args[] = $like;
             $args[] = $like;
             $args[] = $like;

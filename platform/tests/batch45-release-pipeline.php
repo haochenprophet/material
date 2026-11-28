@@ -144,6 +144,7 @@ rp_check('批次第二页无重叠', count($page2['items']) === 1 && $page2['ite
 rp_check('批次状态过滤', count($repo->listRuns(['status' => 'PLANNED'], null, 10)['items']) === 2);
 rp_check('批次环境过滤', count($repo->listRuns(['environment' => 'staging'], null, 10)['items']) === 1);
 rp_check('批次关键词过滤', count($repo->listRuns(['q' => '3.45'], null, 10)['items']) === 1);
+rp_check('批次关键词通配符不放大', count($repo->listRuns(['q' => '%'], null, 10)['items']) === 0);
 rp_check('批次非法游标拒绝', rp_throws(static fn () => $repo->listRuns([], 'bad-cursor', 10)));
 rp_check('批次非法状态过滤拒绝', rp_throws(static fn () => $repo->listRuns(['status' => 'WEIRD'])));
 $ev1 = $repo->appendEvent(['run_key' => 'rel_batch45_0001', 'event_type' => 'created', 'stage' => 'build', 'message' => '批次创建', 'actor' => 'tests', 'dedupe_key' => 'rel_batch45_0001:created']);

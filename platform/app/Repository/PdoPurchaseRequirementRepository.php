@@ -173,8 +173,8 @@ final class PdoPurchaseRequirementRepository
             if (mb_strlen($q) > 60) {
                 throw new InvalidArgumentException('查询词最长 60 字符');
             }
-            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
-            $clause .= ' AND (req_no LIKE ? OR title LIKE ? OR category LIKE ?)';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $clause .= " AND (req_no LIKE ? ESCAPE '!' OR title LIKE ? ESCAPE '!' OR category LIKE ? ESCAPE '!')";
             $args[] = $like;
             $args[] = $like;
             $args[] = $like;

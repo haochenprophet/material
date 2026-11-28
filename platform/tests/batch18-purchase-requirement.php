@@ -203,6 +203,7 @@ pr_check('按状态过滤', count($repo->listRequirements(['status' => 'draft'],
 pr_check('按优先级过滤', count($repo->listRequirements(['priority' => 'urgent'], null, 10)['items']) === 1);
 pr_check('按买家过滤', count($repo->listRequirements(['buyer_id' => 7], null, 10)['items']) === 1);
 pr_check('关键词过滤（编号/标题/类目）', count($repo->listRequirements(['q' => '连接器'], null, 10)['items']) === 1 && count($repo->listRequirements(['q' => '结构件'], null, 10)['items']) === 1);
+pr_check('关键词通配符不放大', count($repo->listRequirements(['q' => '%'], null, 10)['items']) === 0);
 pr_check('非法状态过滤拒绝', pr_throws(static fn () => $repo->listRequirements(['status' => 'weird'])));
 pr_check('超长查询词拒绝', pr_throws(static fn () => $repo->listRequirements(['q' => str_repeat('长', 61)])));
 

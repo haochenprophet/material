@@ -131,8 +131,8 @@ final class PdoReleasePipelineRepository
             if (mb_strlen($q) > 60) {
                 throw new InvalidArgumentException('查询词最长 60 字符');
             }
-            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
-            $clause .= ' AND (run_key LIKE ? OR version LIKE ?)';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $clause .= " AND (run_key LIKE ? ESCAPE '!' OR version LIKE ? ESCAPE '!')";
             $args[] = $like;
             $args[] = $like;
         }

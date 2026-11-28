@@ -213,6 +213,7 @@ rk_check('非法游标拒绝', rk_throws(static fn () => $repo->listEvents([], '
 rk_check('按决策过滤', count($repo->listEvents(['decision' => 'review'], null, 10)['items']) === 1);
 rk_check('按状态过滤', count($repo->listEvents(['status' => 'blocked'], null, 10)['items']) === 1);
 rk_check('按风险等级过滤', count($repo->listEvents(['risk_level' => 'high'], null, 10)['items']) === 1);
+rk_check('风控关键词通配符不放大', count($repo->listEvents(['q' => '%'], null, 10)['items']) === 0);
 rk_check('非法状态过滤拒绝', rk_throws(static fn () => $repo->listEvents(['status' => 'weird'])));
 $summary = $repo->summary();
 rk_check('汇总总数/拦截金额/复核金额', $summary['total'] === 3 && abs((float) $summary['blocked_amount'] - 300000.0) < 0.01 && abs((float) $summary['review_amount'] - 60000.0) < 0.01);

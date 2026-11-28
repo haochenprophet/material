@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T02:12:21+08:00",
+    "generated_at": "2026-11-29T02:15:46+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1847,9 +1847,9 @@
             "mtime": "2026-11-26T18:41:16+08:00"
         },
         "app/Repository/PdoPurchaseRequirementRepository.php": {
-            "size": 27612,
-            "sha256": "44ed9cee27a95156735b799aa260e018343ffaf7bd9695bd621f22a87230658c",
-            "mtime": "2026-11-26T18:39:55+08:00"
+            "size": 27640,
+            "sha256": "eddd1b445a07f732597fb82c4397fda0b454f58385c439bebbf3fca7903b5a8b",
+            "mtime": "2026-11-29T02:15:31+08:00"
         },
         "app/Repository/PdoQualityInspectionRepository.php": {
             "size": 2485,
@@ -1867,9 +1867,9 @@
             "mtime": "2026-11-26T09:57:16+08:00"
         },
         "app/Repository/PdoReleasePipelineRepository.php": {
-            "size": 24808,
-            "sha256": "8c475c1f794382665ec22cf746e45c821a6aab519411dcb5f0ffd61c25e0145d",
-            "mtime": "2026-11-26T18:24:45+08:00"
+            "size": 24825,
+            "sha256": "b184d6ead4a40483366e996d8f3af2829224a9850938f1f7c7dfc0e0f0c57f90",
+            "mtime": "2026-11-29T02:15:31+08:00"
         },
         "app/Repository/PdoReviewRepository.php": {
             "size": 11025,
@@ -1982,9 +1982,9 @@
             "mtime": "2026-11-25T22:20:26+08:00"
         },
         "app/Repository/PdoTradeRiskRepository.php": {
-            "size": 24258,
-            "sha256": "1b34604c6b279a09dca07de8e229a05eaaf3ca3cf02713f420820578f55d93b3",
-            "mtime": "2026-11-26T19:42:53+08:00"
+            "size": 24297,
+            "sha256": "707fc8a8dc91c31025aeba26f6292cc5e9aa0cf639726223ae4a6a953b27fe8f",
+            "mtime": "2026-11-29T02:15:31+08:00"
         },
         "app/Repository/PdoWebhookReplayGuard.php": {
             "size": 820,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 17779,
-            "sha256": "34edcc70139271029080af3c7c49c0cbe7765b35ba6cb1d91393c5a5fdd58163",
-            "mtime": "2026-11-29T02:12:18+08:00"
+            "size": 17951,
+            "sha256": "af9ecaef733968ace35bbe7310ed11fdac41cfca51b99f8d1f17f3ad95ce08f4",
+            "mtime": "2026-11-29T02:15:41+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T02:09:42+08:00"
+            "mtime": "2026-11-29T02:12:54+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7477,9 +7477,9 @@
             "mtime": "2026-11-26T18:51:26+08:00"
         },
         "tests/batch18-purchase-requirement.php": {
-            "size": 28024,
-            "sha256": "04c886281285d3269b9369d501e9d5bbd2aff349fa67d41380141fa79c8c86cb",
-            "mtime": "2026-11-26T18:48:17+08:00"
+            "size": 28136,
+            "sha256": "9cb03eaf6040fee948d1c60e8332173c4a0089df8b68ad3936609d5e214b50f7",
+            "mtime": "2026-11-29T02:15:31+08:00"
         },
         "tests/batch18-rfq-quote.php": {
             "size": 33288,
@@ -7542,14 +7542,14 @@
             "mtime": "2026-11-29T02:12:13+08:00"
         },
         "tests/batch22-risk-control.php": {
-            "size": 25776,
-            "sha256": "9c401e137610d016216b0d02d2e8e81c8e04d0c30609a369ccfa1e68944ec7d7",
-            "mtime": "2026-11-26T19:49:18+08:00"
+            "size": 25888,
+            "sha256": "11602cd0631d95f5d641e247c2ccbae23adab1b31ce403fe3fbb7a6ebc170625",
+            "mtime": "2026-11-29T02:15:31+08:00"
         },
         "tests/batch45-release-pipeline.php": {
-            "size": 27670,
-            "sha256": "3afc4b26c220eb08967f26872314ce38a72f621e9f2947b245f09b59aa68f82c",
-            "mtime": "2026-11-26T18:29:24+08:00"
+            "size": 27780,
+            "sha256": "770b11c778d1edd265b82c8e5be8ff1e8f8e45dcdd8971089b6986de0694cb11",
+            "mtime": "2026-11-29T02:15:31+08:00"
         },
         "tests/batch45-rollback-drill.php": {
             "size": 29182,
