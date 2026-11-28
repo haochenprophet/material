@@ -165,4 +165,8 @@ $readLimit=false;try{$fs->readContents($put['path'],3);}catch(RuntimeException){
 file_check('读取上限',$readLimit);
 foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($fsRoot,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST) as $item){$item->isDir()?@rmdir($item->getPathname()):@unlink($item->getPathname());}
 @rmdir($fsRoot);
+$routerSrc=(string)file_get_contents(dirname(__DIR__).'/app/Router.php');
+$viewSrc=(string)file_get_contents(dirname(__DIR__).'/views/pages/file-view.php');
+file_check('文件关联撤销路由',str_contains($routerSrc,"'/files/unlink'")&&str_contains($routerSrc,'file.unlink'));
+file_check('文件关联撤销入口',$viewSrc!==''&&str_contains($viewSrc,'/files/unlink')&&str_contains($viewSrc,'撤销关联'));
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

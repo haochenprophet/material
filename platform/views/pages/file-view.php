@@ -127,9 +127,14 @@ if (($links ?? []) !== []) {
             $url !== '' ? '<a href="' . CuiHtml::e(Cui::url($url)) . '">' . CuiHtml::e($label) . '</a>' : CuiHtml::e($label),
             CuiHtml::e(FileLinkPolicy::roleLabel((string) ($link['link_role'] ?? 'attachment'))),
             (string) (int) ($link['is_primary'] ?? 0) === '1' ? '主文件' : '',
+            $isOwner ? '<form method="post" action="' . Cui::url('/files/unlink') . '" style="display:inline">' . Cui::csrfField()
+                . '<input type="hidden" name="file_key" value="' . CuiHtml::e((string) ($fileInfo['file_key'] ?? '')) . '">'
+                . '<input type="hidden" name="object_type" value="' . CuiHtml::e((string) ($link['object_type'] ?? '')) . '">'
+                . '<input type="hidden" name="object_id" value="' . CuiHtml::e((string) ($link['object_id'] ?? '')) . '">'
+                . '<button class="btn btn-sm" type="submit">撤销关联</button></form>' : '—',
         ];
     }
-    echo CuiTable::render(['对象类型', '对象', '用途', '标记'], $linkRows, ['class' => 'static-table']);
+    echo CuiTable::render(['对象类型', '对象', '用途', '标记', '操作'], $linkRows, ['class' => 'static-table']);
     echo '</section>';
 }
 

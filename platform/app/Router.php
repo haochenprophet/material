@@ -1280,6 +1280,29 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/files/unlink' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/files')); return; }
+            $key = trim((string) ($_POST['file_key'] ?? ''));
+            $objectType = FileLinkPolicy::objectType((string) ($_POST['object_type'] ?? ''));
+            $objectId = trim((string) ($_POST['object_id'] ?? ''));
+            $redirect = '/files/view?key=' . rawurlencode($key);
+            try {
+                if ($key === '' || $objectId === '') { throw new RuntimeException('文件或关联对象非法'); }
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $repo = new PdoFileRepository(Database::pdo());
+                $uid = (int) (Auth::id() ?? 0);
+                $file = $repo->findOwned($key, $uid);
+                if ($file === null) { throw new RuntimeException('文件不存在或无权限'); }
+                $n = $repo->unlinkObject((int) $file['id'], $objectType, $objectId, $uid);
+                AppLog::info('file.unlink', ['user_id' => $uid, 'file_key' => $key, 'object_type' => $objectType, 'object_id' => $objectId, 'removed' => $n]);
+                Cui::flash($n > 0 ? 'file_notice' : 'file_error', $n > 0 ? '已撤销关联（软移除，文件与对象均保留）' : '关联不存在或已撤销');
+            } catch (Throwable $e) { Cui::flash('file_error', $e->getMessage()); }
+            header('Location: ' . Cui::url($redirect));
+            return;
+        }
+
         if ($path === '/comments' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
