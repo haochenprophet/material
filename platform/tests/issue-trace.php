@@ -89,5 +89,9 @@ tr_check('Trace seed 幂等', $repo->ensureTraceSeed($seedIssueId, 2) === false 
 tr_check('Trace 最近更新时间', (string) $repo->traceSummary($seedIssueId)['last_updated_at'] !== '');
 $migration = (string) file_get_contents(PLATFORM_PATH . '/database/090_issue_trace.sql');
 tr_check('090 additive DDL', str_contains($migration, 'CREATE TABLE IF NOT EXISTS sc_issue_trace') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $migration)) !== 1);
+$pdo->exec("INSERT INTO sc_issue (issue_no,title,description,state,priority,created_at) VALUES ('ISS-BULK','bulk seed','desc','open','normal','2026-11-01 00:00:00')");
+$bulkId = (int) $pdo->lastInsertId();
+$bulkCreated = $repo->ensureTraceSeeds([$bulkId, 99999], 2);
+tr_check('批量补建 Trace', $bulkCreated === 1 && count($repo->traces($bulkId)) === 1);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

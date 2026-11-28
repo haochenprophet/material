@@ -884,14 +884,24 @@ final class PdoIssueRepository
     /** @param array<string,mixed>|null $issue 已加载的问题行，避免重复查询 */
     private function w5h2For(int $issueId, ?array $issue): array
     {
-        $w = Issue5W2H::empty();
-        $row = [];
+        $row = null;
         if ($this->hasW5H2()) {
             $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_5w2h WHERE issue_id=?');
             $stmt->execute([$issueId]);
             $fetched = $stmt->fetch(PDO::FETCH_ASSOC);
-            if (is_array($fetched)) { $row = $fetched; $w = Issue5W2H::normalize($row); }
+            if (is_array($fetched)) { $row = $fetched; }
         }
+        return $this->w5h2Build($issue, $row);
+    }
+
+    /**
+     * @param array<string,mixed>|null $issue
+     * @param array<string,mixed>|null $row 已加载的 5W2H 行
+     * @return array<string,mixed>
+     */
+    private function w5h2Build(?array $issue, ?array $row): array
+    {
+        $w = $row !== null ? Issue5W2H::normalize($row) : Issue5W2H::empty();
         $w['completeness'] = Issue5W2H::completeness($w)['score'];
         $w['closure_quality'] = Issue5W2H::closureQuality($w)['score'];
         $w['gate_stage'] = $issue !== null ? Issue5W2H::stage($issue, $w)['code'] : 'intake';
@@ -1255,6 +1265,13 @@ final class PdoIssueRepository
         $exists->execute([$issueId]);
         if ((int) $exists->fetchColumn() > 0) { return false; }
         $w = $this->w5h2For($issueId, $issue);
+        return $this->seedTraceFor($issue, $w, $actorId);
+    }
+
+    /** @param array<string,mixed> $issue @param array<string,mixed> $w */
+    private function seedTraceFor(array $issue, array $w, ?int $actorId): bool
+    {
+        $issueId = (int) $issue['id'];
         $what = trim((string) $issue['title']);
         if ($what === '') { $what = (string) $issue['issue_no']; }
         $why = trim((string) ($w['why_reason'] ?? ''));
@@ -1299,10 +1316,37 @@ final class PdoIssueRepository
             $stmt->execute($chunk);
             foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) ?: [] as $id) { $existing[(int) $id] = true; }
         }
-        $created = 0;
+        $missing = [];
         foreach ($ids as $id) {
-            if (isset($existing[$id])) { continue; }
-            if ($this->ensureTraceSeed($id, $actorId)) { $created++; }
+            if (!isset($existing[$id])) { $missing[] = $id; }
+        }
+        if ($missing === []) { return 0; }
+
+        $issues = [];
+        $w5h2Rows = [];
+        $withW5H2 = $this->hasW5H2();
+        foreach (array_chunk($missing, 500) as $chunk) {
+            $in = implode(',', array_fill(0, count($chunk), '?'));
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_issue WHERE id IN (' . $in . ')');
+            $stmt->execute($chunk);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $issues[(int) $row['id']] = $row;
+            }
+            if ($withW5H2) {
+                $stmt = $this->pdo->prepare('SELECT * FROM sc_issue_5w2h WHERE issue_id IN (' . $in . ')');
+                $stmt->execute($chunk);
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                    $w5h2Rows[(int) $row['issue_id']] = $row;
+                }
+            }
+        }
+
+        $created = 0;
+        foreach ($missing as $id) {
+            $issue = $issues[$id] ?? null;
+            if ($issue === null) { continue; }
+            $w = $this->w5h2Build($issue, $w5h2Rows[$id] ?? null);
+            if ($this->seedTraceFor($issue, $w, $actorId)) { $created++; }
         }
         return $created;
     }

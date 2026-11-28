@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T05:07:54+08:00",
+    "generated_at": "2026-11-29T05:11:20+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1727,9 +1727,9 @@
             "mtime": "2026-11-28T18:00:38+08:00"
         },
         "app/Repository/PdoIssueRepository.php": {
-            "size": 81407,
-            "sha256": "8ab4f9d689bdd3f9ce1b13d43ffbec5e395f90028429b4dda7fb0acafaf694e1",
-            "mtime": "2026-11-29T05:07:48+08:00"
+            "size": 83088,
+            "sha256": "f98ff1f14b32b7f67e3da7896b07282e845e60b839a8094e08b5e3402d4c427e",
+            "mtime": "2026-11-29T05:10:59+08:00"
         },
         "app/Repository/PdoLeadRepository.php": {
             "size": 3629,
@@ -5307,9 +5307,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 29565,
-            "sha256": "ef30dd155fd13136dc1f7b5948a6ef7bd0fdc667642d7ed63a145f0155998c15",
-            "mtime": "2026-11-29T05:07:52+08:00"
+            "size": 29835,
+            "sha256": "7a8a10d549e729fe2f9f00119652acd210eca930a1ecc98a8a2361b0eb12eaec",
+            "mtime": "2026-11-29T05:11:18+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5499,7 +5499,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T05:04:49+08:00"
+            "mtime": "2026-11-29T05:08:23+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7952,9 +7952,9 @@
             "mtime": "2026-11-29T01:52:06+08:00"
         },
         "tests/issue-trace.php": {
-            "size": 8163,
-            "sha256": "4c96e16ba3e964faf3236c3b409f999be43eba822bd3ae0eff9bcde002f384cf",
-            "mtime": "2026-11-27T16:39:29+08:00"
+            "size": 8521,
+            "sha256": "ec9e6a909d2e87c98bca80dd266c3683b9bd6fdb67631fe5c58fecedb8c67ec1",
+            "mtime": "2026-11-29T05:11:13+08:00"
         },
         "tests/key-rotation.php": {
             "size": 1859,

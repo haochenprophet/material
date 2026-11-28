@@ -180,6 +180,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 120 | `app/Repository/PdoCommissionRuleRepository.php` | disable 重复停用返回 false，后台重复点击报失败 | rowCount=0 时回查：已 disabled 即幂等 true | commission 12 PASS |
 | 121 | `app/Repository/PdoTaskRepository.php` | hasPath 每访问一个依赖节点都重新 prepare 同一 SQL | prepare 移到循环外复用 | task-management 14 / project-task-board 51 PASS |
 | 122 | `app/Repository/PdoIssueRepository.php` | transition/tracking/ensureTraceSeed 已加载 issue，再调 w5h2 重复 find | 抽出 w5h2For(id, issue)，三条路径复用已加载行；批量 seed 每个少 1 次查询 | issue-5w2h 11 / issue-trace 21 / issue-operations 30 PASS |
+| 123 | `app/Repository/PdoIssueRepository.php` | 批量 ensureTraceSeeds 逐条 find/exists/查 5W2H/insert，最多 500×(4+) 查询 | 批量预加载 issue 与 5W2H 行，复用 seedTraceFor；仅插入/事件按条执行 | issue-trace 22 / issue-center-ui 53 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
