@@ -42,7 +42,7 @@ final class PdoFileRepository
 
         $existing = $this->findActiveBySha($ownerUserId, $sha);
         if ($existing !== null) {
-            return $this->refreshDedupMetadata($existing, $name, $mime, $category, $visibility, $enterpriseId);
+            return ['file_key' => $existing['file_key'], 'id' => $existing['id'], 'dedup' => true];
         }
 
         $key = bin2hex(random_bytes(16));
@@ -52,7 +52,7 @@ final class PdoFileRepository
             $existing = $this->findActiveBySha($ownerUserId, $sha);
             if ($existing !== null) {
                 $this->pdo->commit();
-                return $this->refreshDedupMetadata($existing, $name, $mime, $category, $visibility, $enterpriseId);
+                return ['file_key' => $existing['file_key'], 'id' => $existing['id'], 'dedup' => true];
             }
             if ($this->usedBytesLocked($ownerUserId) + $size > $this->quotaBytes) {
                 throw new RuntimeException('存储配额不足');
@@ -561,22 +561,9 @@ final class PdoFileRepository
         }
     }
 
-    /**
-     * 秒传命中时应用本次上传的元数据（名称/分类/可见性/企业），
-     * 避免“同内容再次上传后仍是旧可见性/旧名称”的静默逻辑错误。
-     *
-     * @param array<string,mixed> $existing
-     * @return array{file_key:string,id:int,dedup:bool}
-     */
-    private function refreshDedupMetadata(array $existing, string $name, string $mime, string $category, string $visibility, ?int $enterpriseId): array
-    {
-        $this->pdo->prepare('UPDATE sc_file SET original_name=?,mime_type=?,category=?,visibility=?,enterprise_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
-            ->execute([$name, $mime, $category, $visibility, $enterpriseId, (int) $existing['id']]);
-        return ['file_key' => (string) $existing['file_key'], 'id' => (int) $existing['id'], 'dedup' => true];
-    }
-
     private function normalizeName(string $name): string
-    {        $name = str_replace(['\\', "\0"], ['/', ''], $name);
+    {
+        $name = str_replace(['\\', "\0"], ['/', ''], $name);
         // 文件名可能进入 Content-Disposition / HTML；统一去掉控制字符，防止头注入与显示破版。
         $name = preg_replace('/[\x00-\x1F\x7F]/u', '', $name) ?? '';
         $name = trim($name);
