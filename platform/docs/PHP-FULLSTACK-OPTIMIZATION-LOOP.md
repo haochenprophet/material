@@ -123,6 +123,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 63 | `app/Repository/PdoSearchIndexRepository.php` | SQLite 下 LIKE 通配符未跨驱动转义；并发 upsert 唯一键冲突直接抛错 | 统一 `ESCAPE '!'`；唯一键冲突回读更新保持幂等 | search-index-persistence 16 PASS |
 | 64 | `app/Repository/PdoSearchIndexRepository.php` | `suggest` 与 `facets` 仍用反斜杠转义，SQLite 下 `_`/`%` 放大结果 | 两处统一 `ESCAPE '!'` 转义 | search-index-persistence 18 PASS |
 | 65 | `app/Repository/PdoCanonicalMaterialRepository.php` | 物料列表 q 直接拼 `%q%`，`%`/`_` 被当通配符放大结果 | 统一 `ESCAPE '!'` 转义通配符 | canonical-materials 8 PASS |
+| 66 | `app/Repository/PdoIssueRepository.php` | 问题列表与相似问题搜索 LIKE 未转义，`%`/`_` 放大结果 | 两处统一 `ESCAPE '!'` 转义 | issue-operations 30 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

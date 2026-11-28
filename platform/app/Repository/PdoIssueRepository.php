@@ -376,8 +376,8 @@ final class PdoIssueRepository
         }
         $q = trim((string) ($filters['q'] ?? ''));
         if ($q !== '') {
-            $where[] = '(title LIKE ? OR description LIKE ? OR issue_no LIKE ?)';
-            $like = '%' . $q . '%';
+            $where[] = "(title LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!' OR issue_no LIKE ? ESCAPE '!')";
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
             $args[] = $like; $args[] = $like; $args[] = $like;
         }
         $select = $this->hasW5H2()
@@ -1090,8 +1090,8 @@ final class PdoIssueRepository
         $title = trim($title);
         if ($title === '') { return []; }
         $keyword = mb_substr($title, 0, 12);
-        $sql = "SELECT id,issue_no,title,state,status_code,priority,severity,created_at FROM sc_issue WHERE state='open' AND id<>? AND (title LIKE ? OR description LIKE ?) ORDER BY updated_at DESC LIMIT 5";
-        $like = '%' . $keyword . '%';
+        $sql = "SELECT id,issue_no,title,state,status_code,priority,severity,created_at FROM sc_issue WHERE state='open' AND id<>? AND (title LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!') ORDER BY updated_at DESC LIMIT 5";
+        $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $keyword) . '%';
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$excludeId, $like, '%' . mb_substr(trim($description), 0, 12) . '%']);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
