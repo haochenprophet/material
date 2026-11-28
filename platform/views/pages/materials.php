@@ -2,12 +2,17 @@
 declare(strict_types=1);
 $rows = [];
 $summary = ['total' => 0, 'active' => 0, 'nrnd' => 0, 'eol' => 0];
+$canonicalRows = [];
+$canonicalSummary = ['total' => 0, 'listed' => 0, 'with_datasheet' => 0, 'missing_datasheet' => 0];
 $q = trim((string) ($_GET['q'] ?? ''));
 if (Database::configured()) {
     try {
         $repo = new PdoMaterialMasterRepository(Database::pdo());
         $rows = $repo->materials($q);
         $summary = $repo->summary();
+        $canonicalRepo = new PdoCanonicalMaterialRepository(Database::pdo());
+        $canonicalRows = $canonicalRepo->list($q, 100);
+        $canonicalSummary = $canonicalRepo->summary();
     } catch (Throwable) {
         $rows = [];
     }
@@ -49,5 +54,26 @@ else {
         $list[] = [CuiHtml::e((string) $m['part_no']), CuiHtml::e((string) $m['name']), CuiHtml::e((string) ($m['category'] ?? '')), CuiHtml::e((string) ($m['brand'] ?? '')), CuiHtml::e((string) $m['unit']), '¥' . number_format((float) $m['reference_price'], 4), CuiBadge::render((string) $m['lifecycle'], in_array((string) $m['lifecycle'], ['active'], true) ? 'ok' : 'warn')];
     }
     echo CuiTable::render(['料号', '名称', '分类', '品牌', '单位', '参考价', '生命周期'], $list);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>平台真实物料库</h3><span>material 表 · ' . (int) $canonicalSummary['total'] . ' 条 · 已上架 ' . (int) $canonicalSummary['listed'] . ' · 有规格书 ' . (int) $canonicalSummary['with_datasheet'] . '</span></div>';
+if ($canonicalRows === []) {
+    echo '<p class="hint">真实物料库暂无记录。</p>';
+} else {
+    $canonicalList = [];
+    foreach ($canonicalRows as $m) {
+        $listingId = (int) ($m['listing_id'] ?? 0);
+        $canonicalList[] = [
+            CuiHtml::e((string) ($m['part_number'] ?? '')),
+            CuiHtml::e((string) ($m['name'] ?? '')),
+            CuiHtml::e((string) ($m['category_key'] ?? '')),
+            CuiBadge::render((string) ($m['lifecycle_status'] ?? 'unknown'), in_array((string) ($m['lifecycle_status'] ?? ''), ['active'], true) ? 'ok' : 'warn'),
+            CuiBadge::render((string) ($m['datasheet_status'] ?? 'unknown'), in_array((string) ($m['datasheet_status'] ?? ''), ['available', 'uploaded', 'valid'], true) ? 'ok' : 'warn'),
+            $listingId > 0 ? '<a class="btn btn-sm" href="' . Cui::url('/p/' . $listingId) . '">查看商品</a>' : '—',
+        ];
+    }
+    echo CuiTable::render(['料号', '名称', '品类', '生命周期', '规格书', '入口'], $canonicalList);
+    echo '<p class="hint">真实物料库按 material 表只读展示；新增/更新仍走上方 sc_material 表单，后续可合并为单一主数据写入口。</p>';
 }
 echo '</section>';
