@@ -24,6 +24,9 @@ final class ArchivePlanner
     {
         if (!isset(self::ALLOWED[$table])) { throw new InvalidArgumentException('不允许归档该表'); }
         if ($retentionDays < 1) { throw new InvalidArgumentException('保留天数非法'); }
+        $cutoffTs = strtotime($cutoff);
+        if ($cutoffTs === false) { throw new InvalidArgumentException('归档截止时间格式非法'); }
+        $cutoff = date('Y-m-d H:i:s', $cutoffTs);
         $dateCol = self::ALLOWED[$table];
         $where = "{$dateCol} < ?";
         $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM {$table} WHERE {$where}");

@@ -69,6 +69,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 9 | `app/Data/DataConsistencyChecker.php` | Outbox/Inbox 卡死检查使用 MySQL `DATE_SUB(NOW())`，SQLite/跨驱动被 skip | `add()` 支持参数绑定，截止时间由 PHP 计算 | data-consistency 8 PASS |
 | 10 | `app/Repository/PdoInventoryForecastRepository.php` | `usageHistory` 使用 MySQL `DATE_SUB(NOW())`，SQLite/测试驱动失效 | 截止时间由 PHP 计算 + 绑定参数 | inventory-forecast-repo 6 PASS |
 | 11 | `app/Repository/PdoSearchFallbackRepository.php` | `q` 过滤依赖 MySQL 反斜杠转义；`countSnapshots()` 完全忽略 `q`，计数与列表不一致 | 改用 `ESCAPE '!'`；`countSnapshots()` 支持 `q` | batch17-search-degradation 107 PASS |
+| 12 | `app/Data/DataTierPlanner.php` / `ArchivePlanner.php` | 非法 `now`/`cutoff` 被静默当成 1970 时间，冷热分层/归档统计错误 | 显式校验时间格式并抛 InvalidArgumentException | tier-planner 9 PASS / archive-planner 9 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

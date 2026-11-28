@@ -20,4 +20,6 @@ $bad=false;try{$planner->classify('user','2026-11-25');}catch(InvalidArgumentExc
 tier_check('不允许表拒绝',$bad);
 $badDays=false;try{new DataTierPlanner($pdo,30,30);}catch(InvalidArgumentException){$badDays=true;}
 tier_check('天数校验',$badDays);
+$badNow=false;try{$planner->classify('sales_order','not-a-date');}catch(InvalidArgumentException){$badNow=true;}
+tier_check('now 格式校验',$badNow);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

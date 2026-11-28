@@ -21,6 +21,9 @@ final class DataTierPlanner
     public function classify(string $table, string $now): array
     {
         if (!isset(self::ALLOWED[$table])) { throw new InvalidArgumentException('不允许分层的表'); }
+        $ts = strtotime($now);
+        if ($ts === false) { throw new InvalidArgumentException('now 时间格式非法'); }
+        $now = date('Y-m-d H:i:s', $ts);
         $col = self::ALLOWED[$table];
         $hot = date('Y-m-d H:i:s', strtotime($now . ' -' . $this->hotDays . ' days'));
         $warm = date('Y-m-d H:i:s', strtotime($now . ' -' . $this->warmDays . ' days'));

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T22:41:54+08:00",
+    "generated_at": "2026-11-28T22:46:40+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -117,9 +117,9 @@
             "mtime": "2026-11-25T21:44:01+08:00"
         },
         "app/Data/ArchivePlanner.php": {
-            "size": 2350,
-            "sha256": "423efebfce2213e964b145a384fdb78a65ecad6b4130e3da84d9f49a76ef5e17",
-            "mtime": "2026-11-25T21:02:30+08:00"
+            "size": 2547,
+            "sha256": "8560f740c1867ee348c927f062eb4420716b411d0521fec9425c029c8cc5f064",
+            "mtime": "2026-11-28T22:46:10+08:00"
         },
         "app/Data/AuditChainEngine.php": {
             "size": 2641,
@@ -232,9 +232,9 @@
             "mtime": "2026-11-25T22:31:15+08:00"
         },
         "app/Data/DataTierPlanner.php": {
-            "size": 2454,
-            "sha256": "a5574fe2f15d57a77f2723145a83627beb6954b9ee59e92af40001afb9edff34",
-            "mtime": "2026-11-25T21:04:30+08:00"
+            "size": 2619,
+            "sha256": "09a40e1a21bad67a345fadf7428b6df7e3f34b6c3c92f440c1ee80e1ef72f1c4",
+            "mtime": "2026-11-28T22:46:10+08:00"
         },
         "app/Data/DataWarehouseEngine.php": {
             "size": 2441,
@@ -5297,14 +5297,14 @@
             "mtime": "2026-11-25T12:07:02+08:00"
         },
         "docs/PHP-AUDIT-INVENTORY.csv": {
-            "size": 35438,
-            "sha256": "dd86030c9006e0c6309069eb24577a577f0b89b96ddc3d08ea8745785afe4c58",
-            "mtime": "2026-11-28T22:41:49+08:00"
+            "size": 35323,
+            "sha256": "18c26288a9f416d237b1f20621a6e645434edbdb0f8cf7382c5123ccf3c73008",
+            "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 4800,
-            "sha256": "2e5f090ca0ece6254443c7749f3b999e2ec5d648ea25cb32846d174fcb8e028c",
-            "mtime": "2026-11-28T22:41:48+08:00"
+            "size": 5054,
+            "sha256": "56c1db51d65c468e5c67d7d66aa205d384ebcfc59bc5b1d4f5fe8fa5aeeec772",
+            "mtime": "2026-11-28T22:46:18+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T22:38:10+08:00"
+            "mtime": "2026-11-28T22:42:28+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7357,9 +7357,9 @@
             "mtime": "2026-11-28T15:50:04+08:00"
         },
         "tests/archive-planner.php": {
-            "size": 1846,
-            "sha256": "fc3f0b1a0e3c94457b7fd2260090e4ebdde069bac3e0c48a4f2162624a3e1430",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 2010,
+            "sha256": "b273b44da761f95af77101635ab12acfcaa37eef366bc456ec7e53c3623bbce0",
+            "mtime": "2026-11-28T22:46:10+08:00"
         },
         "tests/audit-chain-persistence.php": {
             "size": 1932,
@@ -9082,9 +9082,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/tier-planner.php": {
-            "size": 1462,
-            "sha256": "753c2cc59e83bd49f05ffefb889e5f925c2fbdc21ee625c28c13495191817d61",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 1615,
+            "sha256": "314e9f7cb7f69e57dcc6577084b745fb85d945f573f59b3e49c9b93462117586",
+            "mtime": "2026-11-28T22:46:10+08:00"
         },
         "tests/trade.php": {
             "size": 3147,

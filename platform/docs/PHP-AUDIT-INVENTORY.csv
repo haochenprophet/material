@@ -9,8 +9,8 @@
 "app\Repository\PdoFileRepository.php","545","46","6","0","pending"
 "app\Repository\PdoReviewRepository.php","252","34","6","0","optimized-batch-7"
 "app\Repository\PdoFinanceRepository.php","127","32","4","0","pending"
-"app\Data\ArchivePlanner.php","64","7","4","0","pending"
-"app\Data\DataTierPlanner.php","54","7","4","0","pending"
+
+
 "app\Router.php","4959","2776","3","624","pending"
 "app\Repository\PdoCommentRepository.php","237","80","3","0","pending"
 "app\Repository\PdoSearchFallbackRepository.php","478","59","3","0","optimized-batch-11"

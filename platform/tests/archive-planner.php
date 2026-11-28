@@ -23,4 +23,6 @@ $bad=false;try{$planner->plan('user','2025-01-01');}catch(InvalidArgumentExcepti
 ap_check('不允许表拒绝',$bad);
 $badDays=false;try{$planner->plan('sales_order','2025-01-01',0);}catch(InvalidArgumentException){$badDays=true;}
 ap_check('非法保留天数拒绝',$badDays);
+$badCutoff=false;try{$planner->plan('sales_order','not-a-date');}catch(InvalidArgumentException){$badCutoff=true;}
+ap_check('非法截止时间拒绝',$badCutoff);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
