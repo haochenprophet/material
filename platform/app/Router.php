@@ -176,8 +176,8 @@ final class CuiRouter
                 $r = (new ShipmentTrackingService(Database::pdo()))->append((string) ($data['order_no'] ?? ''), (string) ($data['status'] ?? ''), (string) ($data['note'] ?? ''), 'carrier');
                 AppLog::info('logistics.webhook', ['order_no' => (string) ($data['order_no'] ?? ''), 'status' => $r['status'] ?? '', 'event_id' => $r['event_id'] ?? 0, 'nonce' => substr($nonce, 0, 12)]);
                 Cui::json(['ok' => true] + $r);
-            } catch (InvalidArgumentException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 422); }
-            catch (RuntimeException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 404); }
+            } catch (InvalidArgumentException $e) { Cui::json(['ok' => false, 'error' => UserError::message($e, '操作失败')], 422); }
+            catch (RuntimeException $e) { Cui::json(['ok' => false, 'error' => UserError::message($e, '操作失败')], 404); }
             return;
         }
 
@@ -190,8 +190,8 @@ final class CuiRouter
                     Auth::check() ? (int) (Auth::id() ?? 0) : 0
                 );
                 Cui::json(['ok' => true] + $state);
-            } catch (InvalidArgumentException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 422); }
-            catch (RuntimeException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 404); }
+            } catch (InvalidArgumentException $e) { Cui::json(['ok' => false, 'error' => UserError::message($e, '操作失败')], 422); }
+            catch (RuntimeException $e) { Cui::json(['ok' => false, 'error' => UserError::message($e, '操作失败')], 404); }
             return;
         }
 
@@ -233,8 +233,8 @@ final class CuiRouter
                     Cui::flash('interaction_notice', $result['active'] ? '已' . ($result['action'] === 'like' ? '点赞' : '收藏') : '已取消');
                 }
             } catch (Throwable $e) {
-                if ($accept) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 422); return; }
-                Cui::flash('interaction_error', $e->getMessage());
+                if ($accept) { Cui::json(['ok' => false, 'error' => UserError::message($e, '操作失败')], 422); return; }
+                Cui::flash('interaction_error', UserError::message($e, '操作失败'));
             }
             header('Location: ' . Cui::url($return));
             return;
@@ -589,10 +589,10 @@ final class CuiRouter
                 }
             } catch (Throwable $e) {
                 if ($wantsJson) {
-                    Cui::json(['ok' => false, 'error' => ['code' => 'invalid_request', 'message' => $e->getMessage()]], 422);
+                    Cui::json(['ok' => false, 'error' => ['code' => 'invalid_request', 'message' => UserError::message($e, '操作失败')]], 422);
                     return;
                 }
-                Cui::flash('release_error', '发布操作失败：' . $e->getMessage());
+                Cui::flash('release_error', '发布操作失败：' . UserError::message($e, '请稍后重试'));
             }
             header('Location: ' . Cui::url('/admin/release-pipeline'));
             return;
@@ -713,10 +713,10 @@ final class CuiRouter
                 }
             } catch (Throwable $e) {
                 if ($wantsJson) {
-                    Cui::json(['ok' => false, 'error' => ['code' => 'invalid_request', 'message' => $e->getMessage()]], 422);
+                    Cui::json(['ok' => false, 'error' => ['code' => 'invalid_request', 'message' => UserError::message($e, '操作失败')]], 422);
                     return;
                 }
-                Cui::flash('drill_error', '演练操作失败：' . $e->getMessage());
+                Cui::flash('drill_error', '演练操作失败：' . UserError::message($e, '请稍后重试'));
             }
             header('Location: ' . Cui::url('/admin/rollback-drill'));
             return;
@@ -743,7 +743,7 @@ final class CuiRouter
                     $repo->addDemand((int) $m[1], $part, $name, $qty, ($_POST['need_date'] ?? null) ?: null);
                     Cui::flash('project_notice', '需求已创建：' . $part . ' × ' . $qty);
                 } catch (Throwable $e) {
-                    Cui::flash('project_error', $e->getMessage());
+                    Cui::flash('project_error', UserError::message($e, '操作失败'));
                 }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
@@ -764,7 +764,7 @@ final class CuiRouter
                         (float) ($_POST['reference_price'] ?? 0)
                     );
                     Cui::flash('material_notice', '物料已保存');
-                } catch (Throwable $e) { Cui::flash('material_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('material_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/materials'));
             return;
@@ -790,11 +790,11 @@ final class CuiRouter
                 if ($price > 0 && $qty > 0 && $storeId > 0) {
                     try {
                         $listingId = (new PdoCanonicalMaterialRepository(Database::pdo()))->createDraftListing($id, $storeId, $price, $qty, (string) ($_POST['name'] ?? ''), (int) ($_POST['warehouse_id'] ?? 1) ?: 1, (int) (Auth::id() ?? 0));
-                    } catch (Throwable $e) { Cui::flash('material_error', '物料已创建，但 draft listing 失败：' . $e->getMessage()); }
+                    } catch (Throwable $e) { Cui::flash('material_error', '物料已创建，但 draft listing 失败：' . UserError::message($e, '请稍后重试')); }
                 }
                 AppLog::info('material.canonical.create', ['user_id' => Auth::id(), 'material_id' => $id, 'listing_id' => $listingId]);
                 Cui::flash('material_notice', '真实物料已创建：#' . $id . ($listingId > 0 ? '，draft listing #' . $listingId : ''));
-            } catch (Throwable $e) { Cui::flash('material_error', '物料创建失败：' . $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('material_error', '物料创建失败：' . UserError::message($e, '请稍后重试')); }
             header('Location: ' . Cui::url('/materials'));
             return;
         }
@@ -812,7 +812,7 @@ final class CuiRouter
                         '', '', (int) ($_POST['org_id'] ?? 0) ?: null, (int) ($_POST['store_id'] ?? 0) ?: null
                     );
                     Cui::flash('supplier_notice', '供应商已保存');
-                } catch (Throwable $e) { Cui::flash('supplier_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('supplier_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/suppliers'));
             return;
@@ -828,7 +828,7 @@ final class CuiRouter
                         (string) ($_POST['certificate_no'] ?? ''), ($_POST['valid_until'] ?? null) ?: null
                     );
                     Cui::flash('supplier_notice', '资质已保存');
-                } catch (Throwable $e) { Cui::flash('supplier_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('supplier_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/suppliers'));
             return;
@@ -846,7 +846,7 @@ final class CuiRouter
                         (string) ($_POST['email'] ?? ''), '', (float) ($_POST['credit_limit'] ?? 0)
                     );
                     Cui::flash('crm_notice', '客户已保存');
-                } catch (Throwable $e) { Cui::flash('crm_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('crm_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/customers'));
             return;
@@ -862,7 +862,7 @@ final class CuiRouter
                         (string) ($_POST['stage'] ?? 'lead'), (float) ($_POST['amount'] ?? 0)
                     );
                     Cui::flash('crm_notice', '商机已保存');
-                } catch (Throwable $e) { Cui::flash('crm_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('crm_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/customers'));
             return;
@@ -929,7 +929,7 @@ final class CuiRouter
                         (int) ($_POST['score'] ?? 0)
                     );
                     Cui::flash('lead_notice', '线索已保存');
-                } catch (Throwable $e) { Cui::flash('lead_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('lead_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/leads'));
             return;
@@ -1028,7 +1028,7 @@ final class CuiRouter
                         header('Location: ' . Cui::url('/messages?c=' . $cid));
                         return;
                     }
-                } catch (Throwable $e) { Cui::flash('msg_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('msg_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/messages'));
             return;
@@ -1048,7 +1048,7 @@ final class CuiRouter
                     $repo->update((int) ($_POST['task_id'] ?? 0), (string) ($_POST['status'] ?? 'todo'), (int) ($_POST['progress'] ?? 0), $uid, (string) ($_POST['note'] ?? ''));
                     Cui::flash('task_notice', '任务已更新');
                 }
-            } catch (Throwable $e) { Cui::flash('task_error', $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('task_error', UserError::message($e, '操作失败')); }
             header('Location: ' . Cui::url('/tasks'));
             return;
         }
@@ -1126,7 +1126,7 @@ final class CuiRouter
                 } else {
                     throw new RuntimeException('未知的文件操作');
                 }
-            } catch (Throwable $e) { Cui::flash('file_error', $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('file_error', UserError::message($e, '操作失败')); }
             header('Location: ' . Cui::url($redirect));
             return;
         }
@@ -1358,7 +1358,7 @@ final class CuiRouter
                 Cui::flash('file_notice', '已保存为 v' . $res['version'] . '（历史版本保留，可回看下载）');
                 $redirect = '/files/view?key=' . rawurlencode($key) . '&return=' . rawurlencode('/files');
             } catch (Throwable $e) {
-                Cui::flash('file_error', $e->getMessage());
+                Cui::flash('file_error', UserError::message($e, '操作失败'));
             }
             header('Location: ' . Cui::url($redirect));
             return;
@@ -1383,7 +1383,7 @@ final class CuiRouter
                 $n = $repo->unlinkObject((int) $file['id'], $objectType, $objectId, $uid);
                 AppLog::info('file.unlink', ['user_id' => $uid, 'file_key' => $key, 'object_type' => $objectType, 'object_id' => $objectId, 'removed' => $n]);
                 Cui::flash($n > 0 ? 'file_notice' : 'file_error', $n > 0 ? '已撤销关联（软移除，文件与对象均保留）' : '关联不存在或已撤销');
-            } catch (Throwable $e) { Cui::flash('file_error', $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('file_error', UserError::message($e, '操作失败')); }
             header('Location: ' . Cui::url($redirect));
             return;
         }
@@ -1417,7 +1417,7 @@ final class CuiRouter
                     $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', $media, 0, ((string) ($_POST['client_token'] ?? '')) ?: null);
                     Cui::flash('comment_notice', '评论已发布');
                 }
-            } catch (Throwable $e) { Cui::flash('comment_error', $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('comment_error', UserError::message($e, '操作失败')); }
             $rawReturn = trim((string) ($_POST['return'] ?? ''));
             $return = $rawReturn !== '' ? Cui::safeInternalPath($rawReturn) : '';
             $redirect = ($return !== '' && str_starts_with($return, '/') && !str_starts_with($return, '//'))
@@ -1435,7 +1435,7 @@ final class CuiRouter
             $error = null;
             try {
                 if (!$repo->submitCsat($token, $score, $comment)) { $error = '该评价已提交或链接无效'; }
-            } catch (Throwable $e) { $error = $e->getMessage(); }
+            } catch (Throwable $e) { $error = UserError::message($e, '操作失败'); }
             CuiPage::render('issue-csat', ['token' => $token, 'csat' => $repo->csatByToken($token), 'error' => $error], ['title' => '满意度评价', 'layout' => 'auth']);
             return;
         }
@@ -1597,7 +1597,7 @@ final class CuiRouter
                     }
                 }
             } catch (Throwable $e) {
-                Cui::flash('issue_error', $e->getMessage());
+                Cui::flash('issue_error', UserError::message($e, '操作失败'));
             }
             $trackActions = ['save_5w2h', 'verify', 'close_5w2h', 'reopen', 'pause_sla', 'resume_sla', 'participant_add', 'participant_remove'];
             $issueId = (int) ($_POST['issue_id'] ?? 0);
@@ -1655,7 +1655,7 @@ final class CuiRouter
                         header('Location: ' . Cui::url('/support?t=' . $ticketId));
                         return;
                     }
-                } catch (Throwable $e) { Cui::flash('sv_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('sv_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/support'));
             return;
@@ -1675,7 +1675,7 @@ final class CuiRouter
                     $repo->savePolicy($part, $warehouse, $lead, $safety);
                     $repo->generate($part, $warehouse, [7, 30, 90, 180, 365], $lead, $safety);
                     Cui::flash('inv_notice', '预测已生成');
-                } catch (Throwable $e) { Cui::flash('inv_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('inv_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/inventory?part=' . urlencode((string) ($_POST['part'] ?? '')) . '&warehouse=' . urlencode((string) ($_POST['warehouse'] ?? 'DEFAULT'))));
             return;
@@ -1702,7 +1702,7 @@ final class CuiRouter
                         header('Location: ' . Cui::url('/enterprise/followup?c=' . (int) ($_POST['case_id'] ?? 0)));
                         return;
                     }
-                } catch (Throwable $e) { Cui::flash('fu_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('fu_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/enterprise/followup'));
             return;
@@ -1729,7 +1729,7 @@ final class CuiRouter
                         $repo->procure((int) ($_POST['request_id'] ?? 0), null, (float) ($_POST['qty'] ?? 0), (float) ($_POST['unit_price'] ?? 0), ($_POST['expected_at'] ?? '') !== '' ? (string) $_POST['expected_at'] : null, $enterpriseId);
                         Cui::flash('em_notice', '采购单已生成');
                     }
-                } catch (Throwable $e) { Cui::flash('em_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('em_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/enterprise/materials'));
             return;
@@ -1749,7 +1749,7 @@ final class CuiRouter
                     $bomId = $service->bom((int) $m[1], $code, $version);
                     if ($component !== '' && $qty > 0) { $service->bomLine($bomId, $component, (string) ($_POST['component_name'] ?? ''), $qty); }
                     Cui::flash('project_notice', 'BOM 已保存：' . $code . ' v' . $version);
-                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('project_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
             return;
@@ -1766,7 +1766,7 @@ final class CuiRouter
                     $amount = (float) ($_POST['amount'] ?? 0);
                     (new SupplyChainService(new PdoSupplyChainRepository(Database::pdo())))->contract((int) $m[1], $no, $supplier, $amount, ($_POST['start_date'] ?? null) ?: null, ($_POST['end_date'] ?? null) ?: null, (string) ($_POST['terms'] ?? ''));
                     Cui::flash('project_notice', '合同已保存：' . $no);
-                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('project_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
             return;
@@ -1780,7 +1780,7 @@ final class CuiRouter
                 try {
                     $result = (new SupplyChainService(new PdoSupplyChainRepository(Database::pdo())))->autoAllocate((int) $m[1]);
                     Cui::flash('project_notice', '自动分配 ' . $result['allocations'] . ' 条 / ' . $result['quantity']);
-                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('project_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
             return;
@@ -1798,7 +1798,7 @@ final class CuiRouter
                     $confidence = (float) ($_POST['confidence'] ?? 60);
                     (new SupplyChainService(new PdoSupplyChainRepository(Database::pdo())))->forecast((int) $m[1], $part, $period, $qty, $confidence);
                     Cui::flash('project_notice', '预测已保存：' . $part . ' / ' . $period);
-                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('project_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
             return;
@@ -1812,7 +1812,7 @@ final class CuiRouter
                 try {
                     (new SupplyChainService(new PdoSupplyChainRepository(Database::pdo())))->refreshShortages((int) $m[1]);
                     Cui::flash('project_notice', '缺口已刷新');
-                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('project_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
             return;
@@ -1829,7 +1829,7 @@ final class CuiRouter
                     if ($primary === '' || $alt === '') { throw new InvalidArgumentException('主料/替代料必填'); }
                     (new SupplyChainService(new PdoSupplyChainRepository(Database::pdo())))->proposeAlternative((int) $m[1], $primary, $alt, (string) ($_POST['alternative_name'] ?? ''), (string) ($_POST['reason'] ?? ''));
                     Cui::flash('project_notice', '替代料已创建：' . $primary . ' → ' . $alt);
-                } catch (Throwable $e) { Cui::flash('project_error', $e->getMessage()); }
+                } catch (Throwable $e) { Cui::flash('project_error', UserError::message($e, '操作失败')); }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
             return;
@@ -1858,7 +1858,7 @@ final class CuiRouter
                     ]], ($_POST['valid_until'] ?? null) ?: null, $lead);
                     Cui::flash('project_notice', '报价已创建：' . $supplier . ' / ' . $part);
                 } catch (Throwable $e) {
-                    Cui::flash('project_error', $e->getMessage());
+                    Cui::flash('project_error', UserError::message($e, '操作失败'));
                 }
             }
             header('Location: ' . Cui::url('/projects/' . (int) $m[1]));
@@ -1884,7 +1884,7 @@ final class CuiRouter
                     (new PdoReviewRepository($pdo))->reply((int) $m[1], Auth::user() ?? [], (string) ($_POST['content'] ?? ''));
                     Cui::flash('review_result', '商家回复已发布');
                 } catch (Throwable $e) {
-                    Cui::flash('review_error', '回复失败：' . $e->getMessage());
+                    Cui::flash('review_error', '回复失败：' . UserError::message($e, '请稍后重试'));
                 }
                 if ($listingId > 0) {
                     header('Location: ' . Cui::url('/p/' . $listingId . '#reviews'));
@@ -1973,7 +1973,7 @@ final class CuiRouter
                     (new PdoStoreRepository(Database::pdo()))->setStatus((int) $m[1], (string) ($_POST['status'] ?? 'paused'));
                     Cui::flash('credit_result', '商家状态已更新');
                 } catch (Throwable $e) {
-                    Cui::flash('credit_error', '更新失败：' . $e->getMessage());
+                    Cui::flash('credit_error', '更新失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/admin/credits'));
@@ -2019,7 +2019,7 @@ final class CuiRouter
                     (new PdoReviewRepository(Database::pdo()))->appeal((int) $m[1], (string) ($_POST['reason'] ?? ''));
                     Cui::flash('credit_result', '申诉已提交');
                 } catch (Throwable $e) {
-                    Cui::flash('credit_error', '申诉失败：' . $e->getMessage());
+                    Cui::flash('credit_error', '申诉失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/admin/credits'));
@@ -2037,7 +2037,7 @@ final class CuiRouter
                     (new PdoReviewRepository(Database::pdo()))->resolveAppeal((int) $m[1], (string) ($_POST['status'] ?? ''), Auth::id());
                     Cui::flash('credit_result', '申诉已处理');
                 } catch (Throwable $e) {
-                    Cui::flash('credit_error', '申诉处理失败：' . $e->getMessage());
+                    Cui::flash('credit_error', '申诉处理失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/admin/credits'));
@@ -2110,7 +2110,7 @@ final class CuiRouter
                     );
                     Cui::flash('comment_result', '评论已发布');
                 } catch (Throwable $e) {
-                    Cui::flash('comment_error', '评论失败：' . $e->getMessage());
+                    Cui::flash('comment_error', '评论失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/p/' . (int) $m[1] . '#comments'));
@@ -2181,7 +2181,7 @@ final class CuiRouter
                     $service->handle((int) $m[1], $_FILES['image'] ?? [], isset($_POST['is_primary']));
                     Cui::flash('image_result', '图片已上传');
                 } catch (Throwable $e) {
-                    Cui::flash('image_error', '上传失败：' . $e->getMessage());
+                    Cui::flash('image_error', '上传失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/seller/images?material_id=' . (int) $m[1]));
@@ -2257,7 +2257,7 @@ final class CuiRouter
                 AppLog::info('quality.inspection.create', ['user_id' => Auth::id(), 'inspection_id' => $id, 'lot_id' => $lotId, 'result' => $result, 'sample_size' => (int) $plan['sample_size'], 'defect_qty' => $defectQty, 'aql' => $aql, 'supplier_id' => $supplierId]);
                 Cui::flash('quality_result', '质检记录已创建：#' . $id . '（' . $result . '）');
             } catch (Throwable $e) {
-                Cui::flash('quality_error', '质检录入失败：' . $e->getMessage());
+                Cui::flash('quality_error', '质检录入失败：' . UserError::message($e, '请稍后重试'));
             }
             header('Location: ' . Cui::url('/quality/analytics'));
             return;
@@ -2279,7 +2279,7 @@ final class CuiRouter
                     Cui::flash('invoice_notice', '红冲已登记：' . (string) $r['invoice_no'] . ' · 状态 ' . (string) $r['status']);
                 }
                 AppLog::info('invoice.action', ['user_id' => Auth::id(), 'invoice_id' => $invoiceId, 'action' => $action]);
-            } catch (Throwable $e) { Cui::flash('invoice_error', '发票操作失败：' . $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('invoice_error', '发票操作失败：' . UserError::message($e, '请稍后重试')); }
             header('Location: ' . Cui::url('/finance/invoices'));
             return;
         }
@@ -2297,7 +2297,7 @@ final class CuiRouter
                 );
                 AppLog::info('invoice.issue', ['user_id' => Auth::id(), 'invoice_no' => $result['invoice_no'] ?? '', 'duplicate' => (bool) ($result['duplicate'] ?? false)]);
                 Cui::flash('invoice_notice', ($result['duplicate'] ?? false) ? '该订单已开票：' . (string) $result['invoice_no'] : '发票已生成：' . (string) $result['invoice_no']);
-            } catch (Throwable $e) { Cui::flash('invoice_error', '开票失败：' . $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('invoice_error', '开票失败：' . UserError::message($e, '请稍后重试')); }
             header('Location: ' . Cui::url('/finance/invoices'));
             return;
         }
@@ -2322,7 +2322,7 @@ final class CuiRouter
                 header('Location: ' . Cui::url('/orders/' . rawurlencode((string) $result['order_no'])));
                 return;
             } catch (Throwable $e) {
-                Cui::flash('order_error', '下单失败：' . $e->getMessage());
+                Cui::flash('order_error', '下单失败：' . UserError::message($e, '请稍后重试'));
             }
             header('Location: ' . Cui::url($back));
             return;
@@ -2364,7 +2364,7 @@ final class CuiRouter
                         Cui::flash('order_notice', '结算已生成：' . (string) ($r['settlement_no'] ?? ''));
                     }
                 }
-            } catch (Throwable $e) { Cui::flash('order_error', '订单操作失败：' . $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('order_error', '订单操作失败：' . UserError::message($e, '请稍后重试')); }
             header('Location: ' . Cui::url('/orders/' . rawurlencode($om[1])));
             return;
         }
@@ -2376,7 +2376,7 @@ final class CuiRouter
                 if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
                 $n = (new NotificationQueue(Database::pdo()))->retryFailed(100);
                 Cui::flash('notification_notice', '已重投 ' . $n . ' 条失败通知');
-            } catch (Throwable $e) { Cui::flash('notification_error', '重投失败：' . $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('notification_error', '重投失败：' . UserError::message($e, '请稍后重试')); }
             header('Location: ' . Cui::url('/admin/notifications'));
             return;
         }
@@ -2392,7 +2392,7 @@ final class CuiRouter
                 );
                 AppLog::info('service_charge.create', ['user_id' => Auth::id(), 'id' => $id]);
                 Cui::flash('service_charge_notice', '服务单已创建');
-            } catch (Throwable $e) { Cui::flash('service_charge_error', '服务单创建失败：' . $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('service_charge_error', '服务单创建失败：' . UserError::message($e, '请稍后重试')); }
             header('Location: ' . Cui::url('/admin/service-charges'));
             return;
         }
@@ -2413,7 +2413,7 @@ final class CuiRouter
                     );
                     Cui::flash('pay_result', '沙箱支付已创建');
                 } catch (Throwable $e) {
-                    Cui::flash('pay_error', '创建失败：' . $e->getMessage());
+                    Cui::flash('pay_error', '创建失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/admin/payments'));
@@ -2437,7 +2437,7 @@ final class CuiRouter
                         Cui::flash('pay_result', '退款已记录');
                     }
                 } catch (Throwable $e) {
-                    Cui::flash('pay_error', '操作失败：' . $e->getMessage());
+                    Cui::flash('pay_error', '操作失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/admin/payments'));
@@ -2456,7 +2456,7 @@ final class CuiRouter
                 MaterialCategory::saveSettings($enabled, $sort);
                 Cui::flash('category_admin_result', '品类设置已保存');
             } catch (Throwable $e) {
-                Cui::flash('category_admin_error', '保存失败：' . $e->getMessage());
+                Cui::flash('category_admin_error', '保存失败：' . UserError::message($e, '请稍后重试'));
             }
             header('Location: ' . Cui::url('/admin/categories'));
             return;
@@ -2475,7 +2475,7 @@ final class CuiRouter
                     Cui::flash('api_token_plain', $created['token']);
                     Cui::flash('api_result', 'Token 已创建');
                 } catch (Throwable $e) {
-                    Cui::flash('api_error', '创建失败：' . $e->getMessage());
+                    Cui::flash('api_error', '创建失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/admin/api-tokens'));
@@ -2517,7 +2517,7 @@ final class CuiRouter
                     ]);
                     Cui::flash('commission_result', '规则版本已创建');
                 } catch (Throwable $e) {
-                    Cui::flash('commission_error', '创建失败：' . $e->getMessage());
+                    Cui::flash('commission_error', '创建失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/admin/commission'));
@@ -2569,7 +2569,7 @@ final class CuiRouter
                     ]);
                     Cui::flash('kyc_result', '认证资料已提交，等待审核');
                 } catch (Throwable $e) {
-                    Cui::flash('kyc_error', '提交失败：' . $e->getMessage());
+                    Cui::flash('kyc_error', '提交失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/seller/kyc'));
@@ -2587,7 +2587,7 @@ final class CuiRouter
                     (new PdoMerchantKycRepository(Database::pdo()))->review((int) $m[1], (string) ($_POST['status'] ?? ''), Auth::id(), (string) ($_POST['note'] ?? ''));
                     Cui::flash('kyc_result', '认证状态已更新');
                 } catch (Throwable $e) {
-                    Cui::flash('kyc_error', '更新失败：' . $e->getMessage());
+                    Cui::flash('kyc_error', '更新失败：' . UserError::message($e, '请稍后重试'));
                 }
             }
             header('Location: ' . Cui::url('/admin/kyc'));
@@ -3542,7 +3542,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return PurchaseRequirementPageData::build(PurchaseRequirementPageData::emptyDashboard(), $query, [
                 'state' => PurchaseRequirementPageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -3612,7 +3612,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return RfqQuotePageData::build(RfqQuotePageData::emptyDashboard(), $query, [
                 'state' => RfqQuotePageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -3785,14 +3785,14 @@ final class CuiRouter
                         if ($orders !== []) {
                             $message .= '；订单 ' . implode('、', array_map(static fn (array $o): string => (string) $o['order_no'], $orders));
                         }
-                    } catch (Throwable $e) { $message .= '；订单转换失败：' . $e->getMessage(); }
+                    } catch (Throwable $e) { $message .= '；订单转换失败：' . UserError::message($e, '请稍后重试'); }
                 }
                 $redirect = '/buyer/rfqs?rfq_no=' . rawurlencode($rfqNo);
             } else {
                 throw ProcurementException::notFound('未知采购动作');
             }
         } catch (ProcurementException $e) {
-            $error = $e->getMessage();
+            $error = UserError::message($e, '操作失败');
         } catch (Throwable) {
             $error = '采购动作执行失败，请稍后重试';
         }
@@ -3919,7 +3919,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return BuyerComparisonPageData::build(BuyerComparisonPageData::emptyDashboard(), $query, [
                 'state' => BuyerComparisonPageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -3983,7 +3983,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return ContractPageData::build(ContractPageData::emptyDashboard(), $query, [
                 'state' => ContractPageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -4124,7 +4124,7 @@ final class CuiRouter
                             if ($orders !== []) {
                                 $message .= '；订单 ' . implode('、', array_map(static fn (array $o): string => (string) $o['order_no'], $orders));
                             }
-                        } catch (Throwable $e) { $message .= '；订单转换失败：' . $e->getMessage(); }
+                        } catch (Throwable $e) { $message .= '；订单转换失败：' . UserError::message($e, '请稍后重试'); }
                     }
                     $redirect = '/buyer/comparisons?rfq_no=' . rawurlencode($rfqNo);
                 } else {
@@ -4132,7 +4132,7 @@ final class CuiRouter
                 }
             }
         } catch (ProcurementException $e) {
-            $error = $e->getMessage();
+            $error = UserError::message($e, '操作失败');
         } catch (Throwable) {
             $error = '动作执行失败，请稍后重试';
         }
@@ -4245,7 +4245,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return BuyerOrderPageData::build(BuyerOrderPageData::emptyDashboard(), $query, [
                 'state' => BuyerOrderPageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -4301,7 +4301,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return PaymentPageData::build(PaymentPageData::emptyDashboard(), $query, [
                 'state' => PaymentPageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -4448,7 +4448,7 @@ final class CuiRouter
                 }
             }
         } catch (ProcurementException $e) {
-            $error = $e->getMessage();
+            $error = UserError::message($e, '操作失败');
         } catch (Throwable) {
             $error = '动作执行失败，请稍后重试';
         }
@@ -4548,7 +4548,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return AfterSalesPageData::build(AfterSalesPageData::emptyDashboard(), $query, [
                 'state' => AfterSalesPageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -4615,7 +4615,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return SettlementPageData::build(SettlementPageData::emptyDashboard(), $query, [
                 'state' => SettlementPageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -4761,7 +4761,7 @@ final class CuiRouter
                 }
             }
         } catch (ProcurementException $e) {
-            $error = $e->getMessage();
+            $error = UserError::message($e, '操作失败');
         } catch (Throwable) {
             $error = '动作执行失败，请稍后重试';
         }
@@ -4872,7 +4872,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return CreditAccountPageData::build(CreditAccountPageData::emptyDashboard(), $query, [
                 'state' => CreditAccountPageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -4939,7 +4939,7 @@ final class CuiRouter
         } catch (ProcurementException $e) {
             return TradeRiskPageData::build(TradeRiskPageData::emptyDashboard(), $query, [
                 'state' => TradeRiskPageData::STATE_ERROR,
-                'error' => $e->getMessage(),
+                'error' => UserError::message($e, '操作失败'),
                 'source' => 'error',
             ]);
         } catch (Throwable) {
@@ -5104,7 +5104,7 @@ final class CuiRouter
                 }
             }
         } catch (ProcurementException $e) {
-            $error = $e->getMessage();
+            $error = UserError::message($e, '操作失败');
         } catch (Throwable) {
             $error = '动作执行失败，请稍后重试';
         }
