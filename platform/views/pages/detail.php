@@ -252,6 +252,21 @@ echo '</div>';
 $buy = '<div class="meta-row">' . $badges . '</div>';
 $buy .= '<h2 class="title-lg">' . CuiHtml::e($d['title']) . '</h2>';
 $buy .= '<div class="price-lg">' . CuiHtml::e($d['price']) . ' <small>/ ' . CuiHtml::e($d['unit']) . '（' . CuiHtml::e($d['tax']) . '）</small></div>';
+/* 关键规格摘要：工程师先确认“是不是我要的规格”，再决定询价 */
+$specPanel = MaterialSpecPanel::build([
+    'title' => (string) ($d['title'] ?? ''),
+    'package' => (string) ($d['package'] ?? ''),
+    'specs' => (array) ($d['specs'] ?? []),
+    'description' => (string) ($dbProduct['description'] ?? ''),
+    'category_key' => (string) ($dbProduct['category_key'] ?? ''),
+], (string) ($dbProduct['category_key'] ?? ''));
+if (($specPanel['strip'] ?? []) !== []) {
+    $buy .= '<div class="spec-strip" aria-label="关键规格">';
+    foreach ($specPanel['strip'] as $sp) {
+        $buy .= '<span class="spec-pill"><span>' . CuiHtml::e((string) $sp['label']) . '</span><b>' . CuiHtml::e((string) $sp['value']) . '</b></span>';
+    }
+    $buy .= '</div>';
+}
 $buy .= CuiTable::render(['数量', '单价'], array_map(static fn ($t) => [$t[0], $t[1]], $d['tier']), ['class' => 'tier-table static-table compact']);
 $buy .= '<div class="kv"><b>库存</b><span>' . CuiHtml::e($d['stock']) . '</span><b>交期</b><span>' . CuiHtml::e($d['lead']) . '</span><b>质保</b><span>' . CuiHtml::e($d['warranty']) . '</span><b>封装</b><span>' . CuiHtml::e($d['package']) . '</span><b>卖家</b><span>' . CuiHtml::e($d['seller']) . '</span></div>';
 if ($dbProduct !== null && $quoteAllowed) {
@@ -295,7 +310,29 @@ echo '</div>';
 
 echo '<div class="detail-specs">';
 $specManualUrl = $dsPageUrl ?? ('/p/' . rawurlencode((string) ($id ?? 'p1')) . '/datasheet');
-echo CuiCard::render(CuiCard::header('规格参数', '', '<a class="link" href="' . CuiHtml::e(Cui::url($specManualUrl)) . '">查看手册</a>') . CuiTable::render(['参数', '值'], array_map(static fn ($s) => [$s[0], $s[1]], $d['specs']), ['class' => 'compact static-table']));
+$specHtml = '';
+foreach ((array) ($specPanel['groups'] ?? []) as $group) {
+    if (($group['key'] ?? '') === 'buyer' || ($group['rows'] ?? []) === []) {
+        continue; // 采购维度在右侧报价卡，避免重复
+    }
+    $dt = '';
+    foreach ((array) $group['rows'] as $row) {
+        $dt .= '<dt>' . CuiHtml::e((string) $row[0]) . '</dt><dd>' . CuiHtml::e((string) $row[1]) . '</dd>';
+    }
+    $specHtml .= '<div class="spec-group"><h4>' . CuiHtml::e((string) $group['title']) . '</h4><dl class="spec-kv">' . $dt . '</dl></div>';
+}
+if ($specHtml === '') {
+    $specHtml = CuiTable::render(['参数', '值'], array_map(static fn ($s) => [$s[0], $s[1]], $d['specs']), ['class' => 'compact static-table']);
+}
+$sameLinks = '';
+foreach ((array) ($specPanel['same'] ?? []) as $link) {
+    $sameLinks .= '<a class="link" href="' . Cui::url((string) $link['href']) . '">' . CuiHtml::e((string) $link['label']) . '</a> ';
+}
+echo CuiCard::render(
+    CuiCard::header('规格参数', '按角色分组', '<a class="link" href="' . CuiHtml::e(Cui::url($specManualUrl)) . '">查看手册</a>')
+    . '<div class="spec-groups">' . $specHtml . '</div>'
+    . ($sameLinks !== '' ? '<p class="small" style="margin:10px 0 0">' . $sameLinks . '</p>' : '')
+);
 echo '</div>';
 echo '</div>';
 

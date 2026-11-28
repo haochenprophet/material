@@ -67,6 +67,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 7 | `app/Repository/PdoReviewRepository.php` | `recentCount` 使用 MySQL `DATE_SUB(NOW())`，SQLite/测试与跨驱动失效 | 改为 PHP 计算 since + 绑定参数 | review-rate-limit 3 PASS |
 | 8 | `app/Repository/PdoIssueRepository.php` | `dailyMetrics` 使用 MySQL `DATE_SUB(CURDATE())`，SQLite 下静默返回空 | 改为 PHP 计算日期 + 绑定参数 | issue-operations 25 PASS |
 | 9 | `app/Data/DataConsistencyChecker.php` | Outbox/Inbox 卡死检查使用 MySQL `DATE_SUB(NOW())`，SQLite/跨驱动被 skip | `add()` 支持参数绑定，截止时间由 PHP 计算 | data-consistency 8 PASS |
+| 10 | `app/Repository/PdoInventoryForecastRepository.php` | `usageHistory` 使用 MySQL `DATE_SUB(NOW())`，SQLite/测试驱动失效 | 截止时间由 PHP 计算 + 绑定参数 | inventory-forecast-repo 6 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

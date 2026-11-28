@@ -340,7 +340,7 @@
 "app\Data\CommentText.php","28","19","0","0","pending"
 "app\Data\ScaleApiFacade.php","108","18","0","0","pending"
 "app\Domain\PiiMasker.php","95","18","0","0","pending"
-"app\Repository\PdoInventoryForecastRepository.php","95","18","0","0","pending"
+"app\Repository\PdoInventoryForecastRepository.php","95","18","0","0","optimized-batch-10"
 "app\Data\OrderShardGateway.php","82","18","0","0","pending"
 "app\Domain\SearchDegradationPolicy.php","61","18","0","0","pending"
 "app\Repository\PdoAuditChainRepository.php","60","18","0","0","pending"

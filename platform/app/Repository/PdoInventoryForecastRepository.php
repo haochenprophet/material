@@ -33,8 +33,9 @@ final class PdoInventoryForecastRepository
     public function usageHistory(string $part, int $days = 30): array
     {
         $days = max(7, min(365, $days));
-        $stmt = $this->pdo->prepare("SELECT DATE(t.created_at) d, SUM(t.quantity) q FROM sc_inventory_txn t JOIN sc_inventory_lot l ON l.id=t.lot_id WHERE l.material_part=? AND t.txn_type='issue' AND t.created_at>=DATE_SUB(NOW(), INTERVAL ? DAY) GROUP BY DATE(t.created_at) ORDER BY d");
-        $stmt->execute([$part, $days]);
+        $since = date('Y-m-d 00:00:00', strtotime('-' . ($days - 1) . ' days'));
+        $stmt = $this->pdo->prepare("SELECT DATE(t.created_at) d, SUM(t.quantity) q FROM sc_inventory_txn t JOIN sc_inventory_lot l ON l.id=t.lot_id WHERE l.material_part=? AND t.txn_type='issue' AND t.created_at>=? GROUP BY DATE(t.created_at) ORDER BY d");
+        $stmt->execute([$part, $since]);
         $byDate = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) { $byDate[(string) $r['d']] = (float) $r['q']; }
         $out = [];

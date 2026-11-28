@@ -42,6 +42,25 @@ echo '</div>';
 echo '<div class="cat-hub-foot"><span><b>' . count($categories) . '</b> 个品类</span><span><b>' . number_format($categoryTotal) . '</b> 条旧库样本</span><span>价格为演示参考 · 支持 BOM 配单</span></div>';
 echo '</section>';
 
+/* 按规格找料：每类取旧库样本中最高频的规格特征，点一下直达已筛选品类页 */
+echo '<section class="spec-quick" aria-labelledby="spec-quick-head">';
+echo '<div class="spec-quick-head"><h2 id="spec-quick-head">按规格找料</h2><p>24 个大类的高频规格特征，点击直接进入已筛选结果，省去逐层点选</p></div>';
+echo '<div class="spec-quick-grid">';
+foreach ($categories as $key => $c) {
+    $chips = MaterialFacetSource::highlights((string) $key, 3, false);
+    echo '<a class="spec-quick-card" style="--cat:' . CuiHtml::e((string) $c['color']) . '" href="' . Cui::url('/category/' . rawurlencode((string) $key)) . '">';
+    echo '<span class="spec-quick-top"><i class="spec-quick-dot"></i><span class="spec-quick-name">' . CuiHtml::e((string) $c['name']) . '</span><span class="spec-quick-en">' . CuiHtml::e(substr((string) $c['en'], 0, 18)) . '</span></span>';
+    echo '<span class="spec-quick-chips">';
+    if ($chips === []) {
+        echo '<span class="spec-quick-chip">暂无规格样本</span>';
+    }
+    foreach ($chips as $chip) {
+        echo '<span class="spec-quick-chip">' . CuiHtml::e((string) $chip['label']) . '</span>';
+    }
+    echo '</span></a>';
+}
+echo '</div></section>';
+
 echo '<section class="role-portals" aria-labelledby="role-heading">';
 echo '<div class="role-head"><div><span class="cat-kicker">TRADE ROLES</span><h2 id="role-heading">让每一种角色都更快成交</h2><p>买家、卖家、企业、商家共用一套物料数据、报价与履约基础设施。</p></div><a class="link" href="' . Cui::url('/shops') . '">进入物料商城 →</a></div>';
 echo '<div class="role-grid">';

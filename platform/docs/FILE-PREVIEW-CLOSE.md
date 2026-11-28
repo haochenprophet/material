@@ -99,3 +99,8 @@ Esc 返回 → PDF 内 sticky 按钮返回 → 5 条 return 白名单（无 retu
 4. HTML 属性中 `<a href="...&return=...">` 的 `&` 未转义为 `&amp;`（浏览器可解析，严格校验器可能告警）。
 5. 新增「规格书/历史附件」预览入口时，务必按第 2.1/2.4 节带 `return` 并加载 `file-preview.js`，
    否则关闭会退化为 Referer/`/files`。
+
+## 发布门禁说明
+
+浏览器级测试 \ile-preview-browser.php\ 依赖 headless Chrome，全量 release 负载下存在偶发超时，因此保留为手动/独立回归（独立运行 23 PASS），不放入 release-check 阻塞门禁；HTTP 级 file-management-e2e 仍在门禁内。
+
