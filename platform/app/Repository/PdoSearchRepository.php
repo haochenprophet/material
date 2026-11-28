@@ -278,16 +278,16 @@ final class PdoSearchRepository
         $ngram = $this->hasNgram('listing');
         $boolean = (string) ($parsed['boolean'] ?? '');
         $like = $this->parser->likePattern((string) $parsed['normalized']);
-        $partPrefix = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], (string) $parsed['normalized']) . '%';
+        $partPrefix = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], (string) $parsed['normalized']) . '%';
         if ($boolean !== '' && $ngram) {
             // 有 FULLTEXT 时不再用前后通配 LIKE 扫描全表：
             // 标题/描述走 MATCH，料号保留“精确 + 前缀”命中（可使用普通索引）。
-            $where[] = '(MATCH(l.title,l.description) AGAINST (? IN BOOLEAN MODE) OR m.part_number = ? OR m.part_number LIKE ?)';
+            $where[] = "(MATCH(l.title,l.description) AGAINST (? IN BOOLEAN MODE) OR m.part_number = ? OR m.part_number LIKE ? ESCAPE '!')";
             $args[] = $boolean;
             $args[] = (string) $parsed['normalized'];
             $args[] = $partPrefix;
         } else {
-            $where[] = '(l.title LIKE ? OR l.description LIKE ? OR m.part_number LIKE ? OR m.name LIKE ?)';
+            $where[] = "(l.title LIKE ? ESCAPE '!' OR l.description LIKE ? ESCAPE '!' OR m.part_number LIKE ? ESCAPE '!' OR m.name LIKE ? ESCAPE '!')";
             array_push($args, $like, $like, $like, $like);
         }
         if (($options['category'] ?? '') !== '') {
@@ -340,7 +340,7 @@ final class PdoSearchRepository
             $where[] = "MATCH({$columns}) AGAINST (? IN BOOLEAN MODE)";
             $args[] = $boolean;
         } else {
-            $where[] = '(title LIKE ? OR body LIKE ?)';
+            $where[] = "(title LIKE ? ESCAPE '!' OR body LIKE ? ESCAPE '!')";
             array_push($args, $like, $like);
         }
         if (($options['entity_type'] ?? '') !== '') {
@@ -383,7 +383,7 @@ final class PdoSearchRepository
             $where[] = 'MATCH(part_number,component_name,description,value) AGAINST (? IN BOOLEAN MODE)';
             $args[] = $boolean;
         } else {
-            $where[] = '(part_number LIKE ? OR component_name LIKE ? OR description LIKE ? OR value LIKE ?)';
+            $where[] = "(part_number LIKE ? ESCAPE '!' OR component_name LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!' OR value LIKE ? ESCAPE '!')";
             array_push($args, $like, $like, $like, $like);
         }
         if (($options['category'] ?? '') !== '') {
@@ -431,7 +431,7 @@ final class PdoSearchRepository
             $where[] = 'MATCH(name,public_summary,industry) AGAINST (? IN BOOLEAN MODE)';
             $args[] = (string) ($parsed['boolean'] ?? '');
         } else {
-            $where[] = '(name LIKE ? OR public_summary LIKE ? OR industry LIKE ?)';
+            $where[] = "(name LIKE ? ESCAPE '!' OR public_summary LIKE ? ESCAPE '!' OR industry LIKE ? ESCAPE '!')";
             array_push($args, $like, $like, $like);
         }
         if (($options['industry'] ?? '') !== '') {
@@ -551,19 +551,19 @@ final class PdoSearchRepository
             $sql = "SELECT l.title FROM listing l JOIN material m ON m.id=l.material_id
                     WHERE l.status='listed' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
                       AND (l.expires_at IS NULL OR l.expires_at > ?)
-                      AND (m.part_number LIKE ? OR l.title LIKE ?) ORDER BY l.id DESC LIMIT 6";
+                      AND (m.part_number LIKE ? ESCAPE '!' OR l.title LIKE ? ESCAPE '!') ORDER BY l.id DESC LIMIT 6";
             foreach ($this->fetch($sql, [date('Y-m-d H:i:s'), $pattern, $pattern]) as $row) {
                 $out[] = (string) ($row['title'] ?? '');
             }
         }
         if ($this->hasTable('legacy_part')) {
-            $sql = 'SELECT part_number FROM legacy_part WHERE part_number LIKE ? ORDER BY part_number LIMIT 5';
+            $sql = "SELECT part_number FROM legacy_part WHERE part_number LIKE ? ESCAPE '!' ORDER BY part_number LIMIT 5";
             foreach ($this->fetch($sql, [$pattern]) as $row) {
                 $out[] = (string) ($row['part_number'] ?? '');
             }
         }
         if ($this->hasTable('sc_enterprise')) {
-            $sql = "SELECT name FROM sc_enterprise WHERE status='active' AND name LIKE ? ORDER BY id DESC LIMIT 4";
+            $sql = "SELECT name FROM sc_enterprise WHERE status='active' AND name LIKE ? ESCAPE '!' ORDER BY id DESC LIMIT 4";
             foreach ($this->fetch($sql, [$pattern]) as $row) {
                 $out[] = (string) ($row['name'] ?? '');
             }

@@ -32,16 +32,16 @@ final class PdoLegacyPartRepository
         if ($meta !== null && !empty($meta['virtual'])) {
             $ors = [];
             foreach (($meta['keywords'] ?? []) as $kw) {
-                $ors[] = '(component_name LIKE ? OR description LIKE ? OR value LIKE ?)';
-                $like = '%' . $kw . '%';
+                $ors[] = "(component_name LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!' OR value LIKE ? ESCAPE '!')";
+                $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], (string) $kw) . '%';
                 array_push($args, $like, $like, $like);
             }
             $where[] = $ors === [] ? '1=0' : '(' . implode(' OR ', $ors) . ')';
             if ($sub !== '' && isset($meta['sub_keywords'][$sub]) && $meta['sub_keywords'][$sub] !== []) {
                 $subOrs = [];
                 foreach ((array) $meta['sub_keywords'][$sub] as $kw) {
-                    $subOrs[] = '(component_name LIKE ? OR description LIKE ?)';
-                    $like = '%' . $kw . '%';
+                    $subOrs[] = "(component_name LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!')";
+                    $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], (string) $kw) . '%';
                     $args[] = $like;
                     $args[] = $like;
                 }
@@ -79,7 +79,7 @@ final class PdoLegacyPartRepository
             return ['MATCH(part_number,component_name,description,value) AGAINST (? IN BOOLEAN MODE)', [$boolean]];
         }
         $like = $this->parser->likePattern($q);
-        return ['(part_number LIKE ? OR component_name LIKE ? OR description LIKE ? OR value LIKE ?)', [$like, $like, $like, $like]];
+        return ["(part_number LIKE ? ESCAPE '!' OR component_name LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!' OR value LIKE ? ESCAPE '!')", [$like, $like, $like, $like]];
     }
 
     /** @return array<int, array<string, mixed>> */
@@ -110,7 +110,7 @@ final class PdoLegacyPartRepository
             return $stmt->fetchAll() ?: [];
         }
         $like = $this->parser->likePattern($q);
-        $stmt = $this->pdo->prepare("SELECT id,category_key,subcategory_key,part_number,component_name,description,value,package_type FROM legacy_part WHERE part_number LIKE ? OR component_name LIKE ? OR description LIKE ? OR value LIKE ? ORDER BY part_number ASC LIMIT ?");
+        $stmt = $this->pdo->prepare("SELECT id,category_key,subcategory_key,part_number,component_name,description,value,package_type FROM legacy_part WHERE part_number LIKE ? ESCAPE '!' OR component_name LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!' OR value LIKE ? ESCAPE '!' ORDER BY part_number ASC LIMIT ?");
         $stmt->execute([$like, $like, $like, $like, $limit]);
         return $stmt->fetchAll() ?: [];
     }
@@ -143,7 +143,7 @@ final class PdoLegacyPartRepository
         }
         $limit = max(1, min(20, $limit));
         $prefix = $this->parser->prefixPattern($q);
-        $stmt = $this->pdo->prepare("SELECT part_number FROM legacy_part WHERE part_number LIKE ? ORDER BY part_number LIMIT ?");
+        $stmt = $this->pdo->prepare("SELECT part_number FROM legacy_part WHERE part_number LIKE ? ESCAPE '!' ORDER BY part_number LIMIT ?");
         $stmt->execute([$prefix, $limit]);
         return array_values(array_filter(array_map('strval', $stmt->fetchAll(PDO::FETCH_COLUMN) ?: [])));
     }

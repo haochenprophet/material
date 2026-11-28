@@ -191,14 +191,14 @@ final class SearchQueryParser
     public function likePattern(string $text): string
     {
         $text = $this->normalize($text);
-        $text = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $text);
+        $text = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $text);
         return '%' . $text . '%';
     }
 
     public function prefixPattern(string $text): string
     {
         $text = $this->normalize($text);
-        $text = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $text);
+        $text = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $text);
         return $text . '%';
     }
 

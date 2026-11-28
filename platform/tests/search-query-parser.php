@@ -35,8 +35,8 @@ $boolean = $p->booleanQuery('连接器 +电阻 -芯片 "贴片 电容"');
 sqp_check('布尔式去除操作符', !str_contains($boolean, '+') && !str_contains($boolean, '-'), $boolean);
 sqp_check('布尔式含 token', str_contains($boolean, '连接器'), $boolean);
 
-sqp_check('LIKE 转义 %', str_contains($p->likePattern('100%'), '\\%'), $p->likePattern('100%'));
-sqp_check('LIKE 转义 _', str_contains($p->likePattern('a_b'), '\\_'), $p->likePattern('a_b'));
+sqp_check('LIKE 转义 %', str_contains($p->likePattern('100%'), '!%'), $p->likePattern('100%'));
+sqp_check('LIKE 转义 _', str_contains($p->likePattern('a_b'), '!_'), $p->likePattern('a_b'));
 sqp_check('前缀模式', str_ends_with($p->prefixPattern('te'), '%'));
 
 $typos = $p->typoVariants('capacitr', ['capacitor', 'resistor', 'connector']);
