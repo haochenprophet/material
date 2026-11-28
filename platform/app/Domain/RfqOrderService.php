@@ -44,10 +44,23 @@ final class RfqOrderService
             $lst = $this->pdo->prepare("SELECT l.id,l.warehouse_id,s.org_id AS seller_org_id FROM listing l JOIN store s ON s.id=l.store_id WHERE l.material_id=? AND l.status='listed' AND l.deleted_at IS NULL AND l.quantity>=? ORDER BY l.price ASC,l.id DESC LIMIT 1");
             $lst->execute([$materialId, $qty]);
             $listing = $lst->fetch(PDO::FETCH_ASSOC);
+            $supplier = strtoupper((string) ($lineAward['supplier_code'] ?? ''));
+            $supplierOrg = null;
+            try {
+                $supplierStmt = $this->pdo->prepare('SELECT org_id FROM sc_supplier WHERE code=? AND org_id IS NOT NULL LIMIT 1');
+                $supplierStmt->execute([$supplier]);
+                $so = $supplierStmt->fetchColumn();
+                if ($so !== false && (int) $so > 0) { $supplierOrg = (int) $so; }
+            } catch (Throwable) { $supplierOrg = null; }
+            if ($supplierOrg !== null) {
+                $preferred = $this->pdo->prepare("SELECT l.id,l.warehouse_id,s.org_id AS seller_org_id FROM listing l JOIN store s ON s.id=l.store_id WHERE l.material_id=? AND s.org_id=? AND l.status='listed' AND l.deleted_at IS NULL AND l.quantity>=? ORDER BY l.price ASC,l.id DESC LIMIT 1");
+                $preferred->execute([$materialId, $supplierOrg, $qty]);
+                $preferredRow = $preferred->fetch(PDO::FETCH_ASSOC);
+                if (is_array($preferredRow)) { $listing = $preferredRow; }
+            }
             if (!is_array($listing)) { throw new RuntimeException('没有可售 listing 覆盖中标数量：' . $part); }
             $sellerOrg = (int) ($listing['seller_org_id'] ?? 0);
             if ($sellerOrg < 1) { throw new RuntimeException('中标行卖家组织缺失'); }
-            $supplier = strtoupper((string) ($lineAward['supplier_code'] ?? ''));
             $groups[$sellerOrg][] = [
                 'material_id' => $materialId,
                 'listing_id' => (int) $listing['id'],

@@ -38,6 +38,8 @@ if (!Auth::check()) { echo '<p class="hint">需要登录。</p>'; } else {
     echo '<div class="filter-group"><span>评分</span><input class="input" name="rating" type="number" min="0" max="5" step="0.01" value="0"></div>';
     echo '<div class="filter-group"><span>交期(天)</span><input class="input" name="lead_days" type="number" min="0" value="0"></div>';
     echo '<div class="filter-group"><span>账期(天)</span><input class="input" name="credit_days" type="number" min="0" value="0"></div>';
+    echo '<div class="filter-group"><span>组织 ID</span><input class="input" name="org_id" type="number" min="0" placeholder="org_id"></div>';
+    echo '<div class="filter-group"><span>店铺 ID</span><input class="input" name="store_id" type="number" min="0" placeholder="store_id"></div>';
     echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存供应商', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
 }
 echo '</section>';

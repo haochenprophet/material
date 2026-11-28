@@ -747,7 +747,8 @@ final class CuiRouter
                     (new SupplierService(new PdoSupplierRepository(Database::pdo())))->supplier(
                         (string) ($_POST['code'] ?? ''), (string) ($_POST['name'] ?? ''),
                         (string) ($_POST['supplier_type'] ?? 'distributor'), (string) ($_POST['owner'] ?? ''),
-                        (float) ($_POST['rating'] ?? 0), (int) ($_POST['lead_days'] ?? 0), (int) ($_POST['credit_days'] ?? 0)
+                        (float) ($_POST['rating'] ?? 0), (int) ($_POST['lead_days'] ?? 0), (int) ($_POST['credit_days'] ?? 0),
+                        '', '', (int) ($_POST['org_id'] ?? 0) ?: null, (int) ($_POST['store_id'] ?? 0) ?: null
                     );
                     Cui::flash('supplier_notice', '供应商已保存');
                 } catch (Throwable $e) { Cui::flash('supplier_error', $e->getMessage()); }

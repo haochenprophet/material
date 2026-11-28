@@ -8,7 +8,7 @@ final class PdoSupplierRepository
     {
     }
 
-    public function saveSupplier(string $code, string $name, string $type = 'distributor', string $owner = '', float $rating = 0, int $leadDays = 0, int $creditDays = 0, string $email = '', string $phone = ''): int
+    public function saveSupplier(string $code, string $name, string $type = 'distributor', string $owner = '', float $rating = 0, int $leadDays = 0, int $creditDays = 0, string $email = '', string $phone = '', ?int $orgId = null, ?int $storeId = null): int
     {
         $code = trim($code); $name = trim($name);
         if ($code === '' || $name === '') { throw new InvalidArgumentException('供应商编码/名称不能为空'); }
@@ -17,12 +17,12 @@ final class PdoSupplierRepository
         $stmt->execute([$code]);
         $id = $stmt->fetchColumn();
         if ($id !== false) {
-            $stmt = $this->pdo->prepare('UPDATE sc_supplier SET name=?, supplier_type=?, owner=?, rating=?, lead_days=?, credit_days=?, email=?, phone=? WHERE id=?');
-            $stmt->execute([$name, $type, $owner, $rating, $leadDays, $creditDays, $email, $phone, (int) $id]);
+            $stmt = $this->pdo->prepare('UPDATE sc_supplier SET name=?, supplier_type=?, owner=?, rating=?, lead_days=?, credit_days=?, email=?, phone=?, org_id=?, store_id=? WHERE id=?');
+            $stmt->execute([$name, $type, $owner, $rating, $leadDays, $creditDays, $email, $phone, $orgId, $storeId, (int) $id]);
             return (int) $id;
         }
-        $stmt = $this->pdo->prepare('INSERT INTO sc_supplier (code,name,supplier_type,owner,status,rating,lead_days,credit_days,email,phone) VALUES (?,?,?,?,\'prospect\',?,?,?,?,?)');
-        $stmt->execute([$code, $name, $type, $owner, $rating, $leadDays, $creditDays, $email, $phone]);
+        $stmt = $this->pdo->prepare('INSERT INTO sc_supplier (code,name,supplier_type,owner,status,rating,lead_days,credit_days,email,phone,org_id,store_id) VALUES (?,?,?,?,\'prospect\',?,?,?,?,?,?,?)');
+        $stmt->execute([$code, $name, $type, $owner, $rating, $leadDays, $creditDays, $email, $phone, $orgId, $storeId]);
         return (int) $this->pdo->lastInsertId();
     }
 
