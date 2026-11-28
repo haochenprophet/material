@@ -11,7 +11,7 @@ $interactionState = null;
 $interactionError = '';
 if (Database::configured()) {
     try { $interactionState = (new EntityInteractionService(Database::pdo()))->state($interactionType, $interactionId, $interactionUserId); }
-    catch (Throwable $e) { $interactionError = $e->getMessage(); }
+    catch (Throwable $e) { $interactionError = UserError::message($e, '数据读取失败'); }
 } else {
     $interactionError = '数据库未配置';
 }

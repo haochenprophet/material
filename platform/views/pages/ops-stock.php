@@ -16,7 +16,7 @@ if (Database::configured()) {
             $summary['reserved'] += (float) $r['reserved'];
             $summary['available'] += max(0.0, (float) $r['on_hand'] - (float) $r['reserved']);
         }
-    } catch (Throwable $e) { $error = $e->getMessage(); }
+    } catch (Throwable $e) { $error = UserError::message($e, '数据读取失败'); }
 }
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => '库存账本']]);
 echo CuiPageHeader::render(['title' => '库存账本', 'subtitle' => 'stock_balance 实账 + stock_reservation 预占；支付消耗、取消释放。', 'actions' => [CuiButton::render(['label' => '质量分析', 'href' => '/quality/analytics']), CuiButton::render(['label' => '采购/跟单', 'href' => '/supply-chain'])]]);

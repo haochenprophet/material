@@ -10,7 +10,7 @@ if (Database::configured()) {
         $queue = new NotificationQueue($pdo);
         $stats = $queue->stats();
         $rows = $pdo->query('SELECT id,channel,template,recipient,status,attempts,last_error,created_at FROM sc_notification_outbox ORDER BY id DESC LIMIT 50')->fetchAll(PDO::FETCH_ASSOC) ?: [];
-    } catch (Throwable $e) { $error = $e->getMessage(); }
+    } catch (Throwable $e) { $error = UserError::message($e, '数据读取失败'); }
 }
 $notice = Cui::flash('notification_notice');
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => '通知队列']]);

@@ -8,7 +8,7 @@ if (Database::configured()) {
     try {
         $numeric = ctype_digit($id) ? (int) $id : (int) preg_replace('/\D+/', '', $id);
         $record = $numeric > 0 ? (new QualityPageData(Database::pdo()))->inspection($numeric) : null;
-    } catch (Throwable $e) { $error = $e->getMessage(); }
+    } catch (Throwable $e) { $error = UserError::message($e, '数据读取失败'); }
 }
 if (!Database::configured()) {
     $qc = DemoData::qc();

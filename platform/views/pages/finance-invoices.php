@@ -9,7 +9,7 @@ if (Database::configured()) {
         $pdo = Database::pdo();
         $data = (new FinanceTracePageData($pdo))->invoices(100);
         $orders = $pdo->query("SELECT order_no,total,currency,status FROM sales_order WHERE status IN ('paid','completed') ORDER BY id DESC LIMIT 50")->fetchAll(PDO::FETCH_ASSOC) ?: [];
-    } catch (Throwable $e) { $error = $e->getMessage(); }
+    } catch (Throwable $e) { $error = UserError::message($e, '数据读取失败'); }
 }
 $notice = Cui::flash('invoice_notice');
 $invoiceError = Cui::flash('invoice_error');

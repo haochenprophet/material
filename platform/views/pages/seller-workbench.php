@@ -15,7 +15,7 @@ if ($dbReady) {
         $sellerOrg = $financeRepo->resolveSellerOrg((int) (Auth::id() ?? 0));
         if ($sellerOrg !== null) { $finance = $financeRepo->sellerSummary($sellerOrg); }
     } catch (Throwable $e) {
-        $notice = '卖家数据读取失败：' . $e->getMessage();
+        $notice = '卖家数据读取失败：' . UserError::message($e, '数据读取失败');
     }
 }
 $pending = 0; $rejected = 0; $listed = 0;

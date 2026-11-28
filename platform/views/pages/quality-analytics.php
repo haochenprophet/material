@@ -11,7 +11,7 @@ if (Database::configured()) {
         $summary = (new QualityPageData($pdo))->summary(1000);
         $lots = $pdo->query('SELECT id, lot_no, material_part, material_name, quantity, status FROM sc_inventory_lot ORDER BY id DESC LIMIT 100')->fetchAll(PDO::FETCH_ASSOC) ?: [];
         $suppliers = $pdo->query('SELECT id,code,name FROM sc_supplier ORDER BY id DESC LIMIT 100')->fetchAll(PDO::FETCH_ASSOC) ?: [];
-    } catch (Throwable $e) { $error = $e->getMessage(); }
+    } catch (Throwable $e) { $error = UserError::message($e, '数据读取失败'); }
 }
 $qualityOk = Cui::flash('quality_result');
 $qualityErr = Cui::flash('quality_error');

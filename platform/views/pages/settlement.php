@@ -14,7 +14,7 @@ if (Database::configured()) {
             $rows = $repo->recentSettlements($sellerOrg, 20);
             $summary = $repo->sellerSummary($sellerOrg);
         }
-    } catch (Throwable $e) { $error = $e->getMessage(); }
+    } catch (Throwable $e) { $error = UserError::message($e, '数据读取失败'); }
 }
 $paid = 0.0; $pending = 0.0; $commission = 0.0; $net = 0.0;
 foreach ($rows as $r) {

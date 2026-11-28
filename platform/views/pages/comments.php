@@ -15,7 +15,7 @@ if ($entityId !== '' && Database::configured()) {
         [$entityType, $entityId] = $service->normalize($entityType, $entityId);
         $entityLabel = $service->entityLabel($entityType, $entityId);
         $comments = $service->commentsThread($entityType, $entityId, $before, 20, $uid);
-    } catch (Throwable $e) { $invalid = $e->getMessage(); }
+    } catch (Throwable $e) { $invalid = UserError::message($e, '数据读取失败'); }
 }
 $notice = Cui::flash('comment_notice'); $error = Cui::flash('comment_error') ?? ($invalid !== '' ? $invalid : null);
 $backMap = ['store' => '/shops', 'material' => '/search', 'enterprise' => '/enterprises/' . (int) $entityId, 'buyer' => '/account', 'seller' => '/seller', 'bom' => '/bom', 'ui' => '/ui'];

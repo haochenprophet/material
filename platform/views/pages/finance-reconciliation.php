@@ -4,7 +4,7 @@ declare(strict_types=1);
 $data = ['findings' => [], 'summary' => ['critical' => 0, 'warning' => 0, 'ok' => true], 'counts' => ['orders' => 0, 'payments' => 0, 'refunds' => 0, 'settlements' => 0]];
 $error = null;
 if (Database::configured()) {
-    try { $data = (new FinanceTracePageData(Database::pdo()))->reconciliation(500); } catch (Throwable $e) { $error = $e->getMessage(); }
+    try { $data = (new FinanceTracePageData(Database::pdo()))->reconciliation(500); } catch (Throwable $e) { $error = UserError::message($e, '数据读取失败'); }
 }
 $summary = $data['summary'];
 echo CuiBreadcrumb::render([['label' => '财务中心', 'href' => '/finance'], ['label' => '对账中心']]);

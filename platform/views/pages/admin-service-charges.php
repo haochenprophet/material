@@ -6,7 +6,7 @@ $rows = [];
 $summary = ['count' => 0, 'amount' => 0.0, 'cost' => 0.0, 'margin' => 0.0];
 $error = null;
 if (Database::configured()) {
-    try { $repo = new PdoServiceChargeRepository(Database::pdo()); $rows = $repo->list(100); $summary = $repo->summary(); } catch (Throwable $e) { $error = $e->getMessage(); }
+    try { $repo = new PdoServiceChargeRepository(Database::pdo()); $rows = $repo->list(100); $summary = $repo->summary(); } catch (Throwable $e) { $error = UserError::message($e, '数据读取失败'); }
 }
 $notice = Cui::flash('service_charge_notice');
 $err = Cui::flash('service_charge_error');
