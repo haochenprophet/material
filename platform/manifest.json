@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T01:45:53+08:00",
+    "generated_at": "2026-11-29T01:49:02+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1637,9 +1637,9 @@
             "mtime": "2026-11-25T19:11:43+08:00"
         },
         "app/Repository/PdoCanonicalMaterialRepository.php": {
-            "size": 6603,
-            "sha256": "45712e360eaa7b19efc945462947ec40288a6fe0389afeb2cf063398f5e882f7",
-            "mtime": "2026-11-29T00:53:17+08:00"
+            "size": 6675,
+            "sha256": "25821981c5c6d52428ee8a9042c1bd41a568d83d0dbc984ea5930144e9804bab",
+            "mtime": "2026-11-29T01:48:55+08:00"
         },
         "app/Repository/PdoCategoryCatalogRepository.php": {
             "size": 5602,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 16131,
-            "sha256": "97823418e7084446769ff6d2e8d4be7419a951c7d8724432af4bc206fdf99948",
-            "mtime": "2026-11-29T01:45:51+08:00"
+            "size": 16330,
+            "sha256": "cd0ed846d18fa3edf2940ecfcd515ec7173f7c3ea264b2adb8b414f060960531",
+            "mtime": "2026-11-29T01:49:00+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T01:43:22+08:00"
+            "mtime": "2026-11-29T01:46:27+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7587,9 +7587,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/canonical-materials.php": {
-            "size": 3650,
-            "sha256": "6311ca8850d9c827d2cc76876c28929900cbc496f0ff688ff8317bc671a01acb",
-            "mtime": "2026-11-28T19:37:23+08:00"
+            "size": 3752,
+            "sha256": "3ca855ca6d8151467d29bad086589b2b723f00019fd0317ef0c7547d65cbcbee",
+            "mtime": "2026-11-29T01:48:55+08:00"
         },
         "tests/capacity-report.php": {
             "size": 1251,

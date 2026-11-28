@@ -22,6 +22,7 @@ $repo = new PdoCanonicalMaterialRepository($pdo);
 $rows = $repo->list();
 cm_check('真实物料列表', count($rows) === 2 && (int) $rows[1]['listing_id'] === 1);
 cm_check('搜索过滤', count($repo->list('MPN-1')) === 1);
+cm_check('搜索通配符不放大', count($repo->list('%')) === 0 && count($repo->list('_')) === 0);
 $s = $repo->summary();
 $newId = $repo->create(['part_number' => 'MPN-3', 'name' => '物料三', 'category_key' => 'connector', 'created_by' => 1]);
 cm_check('创建真实物料', $newId > 0 && (int) $pdo->query('SELECT COUNT(*) FROM material')->fetchColumn() === 3);

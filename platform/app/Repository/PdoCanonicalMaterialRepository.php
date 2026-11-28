@@ -68,7 +68,7 @@ final class PdoCanonicalMaterialRepository
                     AND NOT EXISTS (SELECT 1 FROM listing l2 WHERE l2.material_id=m.id AND l2.deleted_at IS NULL AND l2.id>l.id)
                 WHERE m.deleted_at IS NULL';
         $args = [];
-        if ($q !== '') { $sql .= ' AND (m.part_number LIKE ? OR m.name LIKE ?)'; $like = '%' . $q . '%'; $args = [$like, $like]; }
+        if ($q !== '') { $sql .= " AND (m.part_number LIKE ? ESCAPE '!' OR m.name LIKE ? ESCAPE '!')"; $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%'; $args = [$like, $like]; }
         $sql .= ' ORDER BY m.id DESC LIMIT ' . $limit;
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($args);
