@@ -53,6 +53,13 @@ io_check('SLA 升级落库', (int) ($repo->slaInfo($id)['escalation_level'] ?? 0
 $closedId = $repo->create(['title' => '已关闭问题', 'description' => '不应再升级', 'issue_type' => 'quality', 'reporter_user_id' => 7], 7);
 $pdo->exec("UPDATE sc_issue SET state='closed' WHERE id=" . (int) $closedId);
 $pdo->exec("UPDATE sc_issue_sla SET resolution_due_at='2000-01-01 00:00:00' WHERE issue_id=" . (int) $closedId);
+$overdueId = $repo->create(['title' => '已逾期问题', 'description' => '排在前面', 'issue_type' => 'order', 'reporter_user_id' => 7], 7);
+$riskId = $repo->create(['title' => '临期问题', 'description' => '应被 at_risk 命中', 'issue_type' => 'order', 'reporter_user_id' => 7], 7);
+$pdo->exec("UPDATE sc_issue SET sla_due_at=" . $pdo->quote(date('Y-m-d H:i:s', time() - 3600)) . " WHERE id=" . (int) $overdueId);
+$pdo->exec("UPDATE sc_issue SET sla_due_at=" . $pdo->quote(date('Y-m-d H:i:s', time() + 3600)) . " WHERE id=" . (int) $riskId);
+$pdo->exec("UPDATE sc_issue SET sla_due_at=" . $pdo->quote(date('Y-m-d H:i:s', time() + 259200)) . " WHERE id NOT IN (" . (int) $overdueId . "," . (int) $riskId . ")");
+$atRisk = $repo->listForUser(7, 'admin', ['sla' => 'at_risk'], 1);
+io_check('临期过滤在 LIMIT 前生效', count($atRisk) === 1 && (int) $atRisk[0]['id'] === (int) $riskId);
 $closedCandidates = $repo->sweepSla(false);
 io_check('已关闭问题不再升级', !array_filter($closedCandidates, static fn (array $r): bool => (int) $r['issue_id'] === (int) $closedId));
 $repo->sweepSla(true);

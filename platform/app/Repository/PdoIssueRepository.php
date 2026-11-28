@@ -322,6 +322,12 @@ final class PdoIssueRepository
         if (($filters['overdue'] ?? '') === '1' || ($filters['sla'] ?? '') === 'breached') {
             $where[] = "state='open' AND sla_due_at IS NOT NULL AND sla_due_at<CURRENT_TIMESTAMP";
         }
+        if (trim((string) ($filters['sla'] ?? '')) === 'at_risk') {
+            // 在 SQL 层过滤，避免“先 LIMIT 再 PHP 过滤”漏掉排在后面的临期问题。
+            $where[] = "state='open' AND sla_due_at IS NOT NULL AND sla_due_at>? AND sla_due_at<=?";
+            $args[] = date('Y-m-d H:i:s');
+            $args[] = date('Y-m-d H:i:s', time() + 7200);
+        }
         $q = trim((string) ($filters['q'] ?? ''));
         if ($q !== '') {
             $where[] = '(title LIKE ? OR description LIKE ? OR issue_no LIKE ?)';
@@ -349,10 +355,6 @@ final class PdoIssueRepository
                 $row['trace_key'] = (int) ($stat['key'] ?? 0);
             }
             unset($row);
-        }
-        $slaState = trim((string) ($filters['sla'] ?? ''));
-        if ($slaState === 'at_risk') {
-            $rows = array_values(array_filter($rows, static fn (array $r): bool => (string) $r['sla_state'] === 'at_risk'));
         }
         $completeness = trim((string) ($filters['completeness'] ?? ''));
         if ($completeness !== '') {
