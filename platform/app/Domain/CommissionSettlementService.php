@@ -26,7 +26,7 @@ final class CommissionSettlementService
         if (is_array($dup)) {
             return ['settlement_no' => (string) $dup['settlement_no'], 'gross' => (float) $order['total'], 'commission' => 0.0, 'service_fee' => 0.0, 'net' => (float) $dup['net_amount'], 'duplicate' => true];
         }
-        if ((string) $order['status'] !== 'paid') { throw new RuntimeException('只有已支付订单可结算'); }
+        if (!in_array((string) $order['status'], ['paid', 'shipped', 'received'], true)) { throw new RuntimeException('只有已支付/已发货/已收货订单可结算'); }
         $gross = (float) $order['total'];
         $categoryId = null;
         try {
@@ -49,7 +49,7 @@ final class CommissionSettlementService
             $sid = (int) $this->pdo->lastInsertId();
             $this->pdo->prepare('INSERT INTO settlement_line (settlement_id,order_id,gross_amount,commission,service_fee,refund_amount,net_amount) VALUES (?,?,?,?,?,0,?)')
                 ->execute([$sid, (int) $order['id'], $gross, (float) $calc['commission'], $serviceFee, $net]);
-            $this->pdo->prepare("UPDATE sales_order SET status='completed',completed_at=CURRENT_TIMESTAMP WHERE id=? AND status='paid'")->execute([(int) $order['id']]);
+            $this->pdo->prepare("UPDATE sales_order SET status='completed',completed_at=CURRENT_TIMESTAMP WHERE id=? AND status IN ('paid','shipped','received')")->execute([(int) $order['id']]);
             $this->pdo->commit();
         } catch (Throwable $e) {
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }

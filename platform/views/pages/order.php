@@ -74,8 +74,10 @@ if ($trace !== null) {
     if ($hasCreatedPayment && in_array($orderStatus, ['pending_payment'], true)) {
         $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/pay') . '" style="display:inline">' . Cui::csrfField() . '<button class="btn btn-primary" type="submit">沙箱支付</button></form>';
     }
-    if ($orderStatus === 'paid') {
+    if (in_array($orderStatus, ['paid', 'shipped', 'received'], true)) {
         $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/settle') . '" style="display:inline">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit">生成结算</button></form>';
+    }
+    if ($orderStatus === 'paid') {
         $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/ship') . '" class="cat-filter" style="display:inline-flex;gap:4px">' . Cui::csrfField() . '<input class="input" name="carrier" placeholder="承运商" required style="width:90px"><input class="input" name="tracking_no" placeholder="运单号" required style="width:110px"><button class="btn btn-sm" type="submit">发货</button></form>';
     }
     if ($orderStatus === 'shipped') {
