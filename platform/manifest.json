@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T22:10:08+08:00",
+    "generated_at": "2026-11-28T22:16:34+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1167,9 +1167,9 @@
             "mtime": "2026-11-28T22:06:04+08:00"
         },
         "app/Domain/MaterialFacetSource.php": {
-            "size": 6079,
-            "sha256": "9faf0a4f387e574ba7f580c0d55e8002e601f3d7ed440f77e4dc8db410a514c8",
-            "mtime": "2026-11-28T22:01:53+08:00"
+            "size": 6335,
+            "sha256": "c5ef603a69ffe883b76062f564159ed6357bfedf6e42bc21c774a7cba30dde87",
+            "mtime": "2026-11-28T22:10:42+08:00"
         },
         "app/Domain/MaterialImportOpsService.php": {
             "size": 1673,
@@ -1481,10 +1481,15 @@
             "sha256": "32becda486e5d8a1b5931df2867a71422969baee60ec67be21a79a9b1ee5d22f",
             "mtime": "2026-11-26T17:02:52+08:00"
         },
+        "app/Domain/SpecFinderSimulator.php": {
+            "size": 16629,
+            "sha256": "eb6a8f7d0afebe051ba942f3f6a1f71d451b693cb482edbb84aadaaac8454e66",
+            "mtime": "2026-11-28T22:11:41+08:00"
+        },
         "app/Domain/SpecQueryParser.php": {
-            "size": 9794,
-            "sha256": "a976fed2b8e6ce0bdf3e1b4b75e19b760d254aa6bf929ed1b6e29e48f66b5355",
-            "mtime": "2026-11-28T22:09:21+08:00"
+            "size": 9894,
+            "sha256": "2c5d8fdc09e6591c3061349836c54e9c55e4e7558a8fc3d36c5171d6db21eb69",
+            "mtime": "2026-11-28T22:11:02+08:00"
         },
         "app/Domain/SpecVerificationService.php": {
             "size": 1749,
@@ -2701,6 +2706,11 @@
             "sha256": "c4c56047702679fbc5ac53b42a613f490b1ddd1c7be48325305ee69beef6a81c",
             "mtime": "2026-11-25T14:54:50+08:00"
         },
+        "bin/spec-finder-train.php": {
+            "size": 8958,
+            "sha256": "b70252a19351193cd3c9eaab4355edcd8c6cbc8fa315b6d659f0b8c6d5d185c1",
+            "mtime": "2026-11-28T22:11:58+08:00"
+        },
         "bin/status.php": {
             "size": 2124,
             "sha256": "22d41e24c4ce446828cc8fc7a1b8a6ff4bb2d90690a119313b2db098a24656a8",
@@ -2800,6 +2810,11 @@
             "size": 61,
             "sha256": "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba",
             "mtime": "2026-11-26T14:09:50+08:00"
+        },
+        "config/facet-policy.php": {
+            "size": 4220,
+            "sha256": "e2b5dedfed81643137eaf6118d7c95a667907067239ab3ca16b058b12f26cab4",
+            "mtime": "2026-11-28T22:11:13+08:00"
         },
         "database/007_commerce.sql": {
             "size": 3636,
@@ -5469,7 +5484,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T22:00:47+08:00"
+            "mtime": "2026-11-28T22:10:50+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
