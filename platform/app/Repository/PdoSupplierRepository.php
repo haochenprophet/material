@@ -78,6 +78,27 @@ final class PdoSupplierRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    /**
+     * 批量资质，避免供应商列表逐行查询。
+     * @param array<int,int> $supplierIds
+     * @return array<int,array<int,array<string,mixed>>>
+     */
+    public function qualificationsBatch(array $supplierIds): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $supplierIds), static fn (int $v): bool => $v > 0)));
+        $out = [];
+        foreach ($ids as $id) { $out[$id] = []; }
+        if ($ids === []) { return $out; }
+        $ph = implode(',', array_fill(0, count($ids), '?'));
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_supplier_qualification WHERE supplier_id IN (' . $ph . ') ORDER BY id DESC');
+        $stmt->execute($ids);
+        foreach ($stmt->fetchAll() ?: [] as $row) {
+            $sid = (int) ($row['supplier_id'] ?? 0);
+            if (isset($out[$sid])) { $out[$sid][] = $row; }
+        }
+        return $out;
+    }
+
     /** @return array{suppliers:int,qualified:int,valid_qualifications:int,avg_rating:float} */
     public function summary(): array
     {

@@ -23,5 +23,11 @@ sdr_check('交期统计', $d['total'] === 2 && $d['on_time'] === 1 && $d['late']
 $p = $repo->priceStats('S1');
 sdr_check('价格统计', $p['total'] === 1 && $p['samples'] === 1 && $p['rate'] === 90.0);
 sdr_check('空供应商 N/A', $repo->qualityStats(99)['rate'] === null && $repo->deliveryStats(99)['rate'] === null && $repo->priceStats('S9')['rate'] === null);
+$qb = $repo->qualityStatsBatch([7, 99]);
+$db = $repo->deliveryStatsBatch([7, 99]);
+$pb = $repo->priceStatsBatch(['S1', 'S9']);
+sdr_check('批量质量统计与单条一致', $qb[7] === $q && $qb[99]['total'] === 0);
+sdr_check('批量交期统计与单条一致', $db[7] === $d && $db[99]['rate'] === null);
+sdr_check('批量价格统计与单条一致', $pb['S1'] === $p && $pb['S9']['rate'] === null);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T04:25:36+08:00",
+    "generated_at": "2026-11-29T04:35:57+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1962,14 +1962,14 @@
             "mtime": "2026-11-27T00:29:31+08:00"
         },
         "app/Repository/PdoSupplierRepository.php": {
-            "size": 5176,
-            "sha256": "9ea1d796923de1400ee9d09d5f377f6b8605d24dc72edd1d0ce8b9dd2750e79d",
-            "mtime": "2026-11-29T04:25:30+08:00"
+            "size": 6088,
+            "sha256": "0a93bc801d0aa42ee012379a860028633da12db56b7d8b090db4eb5eb526569b",
+            "mtime": "2026-11-29T04:28:42+08:00"
         },
         "app/Repository/PdoSupplierScorecardRepository.php": {
-            "size": 4029,
-            "sha256": "959795907725db6ee7c61de88534c67e2b68bb9d2b97e47b2ef6db8a9249cd00",
-            "mtime": "2026-11-28T18:47:47+08:00"
+            "size": 8708,
+            "sha256": "b78b74858bd6ac647e06fd930361cd105d9c6a7f5e34620567d53524393a6d1e",
+            "mtime": "2026-11-29T04:34:49+08:00"
         },
         "app/Repository/PdoSupplyChainRepository.php": {
             "size": 28912,
@@ -5307,9 +5307,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 26868,
-            "sha256": "8c6d0a1de01759f9de9faa73ffba65de9e8a91147e226250225496a6775b4b45",
-            "mtime": "2026-11-29T04:25:34+08:00"
+            "size": 27156,
+            "sha256": "d6992176664c9c767602c8473a8b05969cc93fc5ad7f2c0bb9e2782686a91a2c",
+            "mtime": "2026-11-29T04:29:15+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5499,7 +5499,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T04:23:02+08:00"
+            "mtime": "2026-11-29T04:29:45+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9027,9 +9027,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/supplier-master.php": {
-            "size": 2769,
-            "sha256": "0e14230ea1f1fb57761e0cf915d2e4588e23b041e070be0fdc4f4ff3433c9932",
-            "mtime": "2026-11-29T03:48:29+08:00"
+            "size": 2915,
+            "sha256": "46c0c1b24ca2f6941d8d5779014b1fe4f0357f3b179e07fa97550ff3ea1cd1e4",
+            "mtime": "2026-11-29T04:29:07+08:00"
         },
         "tests/supplier-qualification.php": {
             "size": 11395,
@@ -9042,9 +9042,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/supplier-scorecard-repo.php": {
-            "size": 2205,
-            "sha256": "c2db5373cb0b2a684b014dc768f351b854ea38ba075f6ed8fba55f0a22ea0e4a",
-            "mtime": "2026-11-28T18:47:59+08:00"
+            "size": 2608,
+            "sha256": "c07dc99b5b120895242e869e5d2f70908caa67fb98de591361033b856abbad59",
+            "mtime": "2026-11-29T04:29:07+08:00"
         },
         "tests/supplier-scorecard.php": {
             "size": 2666,
@@ -9737,9 +9737,9 @@
             "mtime": "2026-11-27T09:20:12+08:00"
         },
         "views/pages/suppliers.php": {
-            "size": 7456,
-            "sha256": "6ddb83cde683764f4fcc82a6e3dfe6e63e48857e30e295666007d37acf3dc821",
-            "mtime": "2026-11-29T04:25:30+08:00"
+            "size": 7838,
+            "sha256": "61ef9c6ed54b137469200497b718593e7a93bd9ba450fa584da03d76032c90c1",
+            "mtime": "2026-11-29T04:29:02+08:00"
         },
         "views/pages/supply-chain.php": {
             "size": 3182,

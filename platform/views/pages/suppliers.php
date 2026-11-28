@@ -11,9 +11,15 @@ if (Database::configured()) {
         $summary = $repo->summary();
         $scorecardService = new SupplierScorecardService();
         $scorecardRepo = new PdoSupplierScorecardRepository(Database::pdo());
+        $supplierIds = array_map(static fn (array $s): int => (int) $s['id'], $supplierRows);
+        $supplierCodes = array_map(static fn (array $s): string => (string) ($s['code'] ?? ''), $supplierRows);
+        $qualifications = $repo->qualificationsBatch($supplierIds);
+        $qualityStats = $scorecardRepo->qualityStatsBatch($supplierIds);
+        $deliveryStats = $scorecardRepo->deliveryStatsBatch($supplierIds);
+        $priceStats = $scorecardRepo->priceStatsBatch($supplierCodes);
         foreach ($supplierRows as $s) {
-            $qualifications[(int) $s['id']] = $repo->qualifications((int) $s['id']);
-            $scorecards[(int) $s['id']] = $scorecardService->build($s, $qualifications[(int) $s['id']], [], null, $scorecardRepo->qualityStats((int) $s['id']), $scorecardRepo->deliveryStats((int) $s['id']), $scorecardRepo->priceStats((string) ($s['code'] ?? '')));
+            $sid = (int) $s['id'];
+            $scorecards[$sid] = $scorecardService->build($s, $qualifications[$sid] ?? [], [], null, $qualityStats[$sid] ?? [], $deliveryStats[$sid] ?? [], $priceStats[(string) ($s['code'] ?? '')] ?? []);
         }
     } catch (Throwable) {
         $supplierRows = [];

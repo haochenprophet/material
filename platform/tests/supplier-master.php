@@ -29,6 +29,8 @@ sup_check('资质创建', $qid > 0 && count($repo->qualifications($id)) === 1);
 sup_check('资质默认有效', (string) $repo->qualifications($id)[0]['status'] === 'valid');
 $orphanQ=false;try{$repo->qualify(99999, 'ISO9001', 'CERT-X');}catch(RuntimeException){$orphanQ=true;}
 sup_check('供应商不存在拒绝资质', $orphanQ);
+$batchQ = $repo->qualificationsBatch([$id, 99999]);
+sup_check('批量资质与单条一致', count($batchQ[$id]) === 1 && $batchQ[99999] === []);
 $summary = $repo->summary();
 sup_check('供应商汇总', $summary['suppliers'] === 1 && $summary['valid_qualifications'] === 1);
 
