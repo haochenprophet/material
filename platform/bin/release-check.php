@@ -92,7 +92,6 @@ $checks = [
     'buyer_crm' => PLATFORM_PATH . '/tests/buyer-crm.php',
     'supplier_master' => PLATFORM_PATH . '/tests/supplier-master.php',
     'material_master' => PLATFORM_PATH . '/tests/material-master.php',
-    'db_optimization' => PLATFORM_PATH . '/tests/db-optimization.php',
     'database_delete_policy' => PLATFORM_PATH . '/tests/database-delete-policy.php',
     'enterprise_scale' => PLATFORM_PATH . '/tests/enterprise-scale.php',
     'party_scale' => PLATFORM_PATH . '/tests/party-scale.php',
@@ -302,6 +301,7 @@ if ((string) getenv('DB_USER') !== '') {
     $liveChecks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';
     $liveChecks['listing_live'] = PLATFORM_PATH . '/tests/listing-repo-live.php';
     $liveChecks['auth_db_live'] = PLATFORM_PATH . '/tests/auth-db-live.php';
+    $liveChecks['db_optimization'] = PLATFORM_PATH . '/tests/db-optimization.php';
 }
 
 $failed = [];

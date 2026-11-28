@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T03:40:01+08:00",
+    "generated_at": "2026-11-29T03:41:30+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2582,9 +2582,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 21671,
-            "sha256": "5e4162ac9c5a9b242782e1921007e2e65c77f292944e9486b546c5992bedf017",
-            "mtime": "2026-11-29T03:34:11+08:00"
+            "size": 21683,
+            "sha256": "4e2ad7ab8d8bb6ffca4180d37105b063f054be46b7f946583b318b1cdb282c6c",
+            "mtime": "2026-11-29T03:41:24+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -7977,9 +7977,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/listing-repo.php": {
-            "size": 3844,
-            "sha256": "649a8e6817425895ab18bfd914c2461d9e2c4b2e85fa8181e331c5379a0a938b",
-            "mtime": "2026-11-26T23:57:03+08:00"
+            "size": 4488,
+            "sha256": "35c75fca2df2655dba42cc97c99b9d182e3e6851a08befe60b2d236b9fe208af",
+            "mtime": "2026-11-29T03:41:11+08:00"
         },
         "tests/listing-review.php": {
             "size": 3301,
@@ -9077,9 +9077,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/throttle.php": {
-            "size": 1797,
-            "sha256": "7551975af953a3e924265286b3baf9939b72c8a1e123f476015544a33feed00e",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 1570,
+            "sha256": "50d89eaf954c929192fbd74751ef43919facea64199cd563f5800d29c7125c09",
+            "mtime": "2026-11-29T03:40:45+08:00"
         },
         "tests/tier-planner.php": {
             "size": 1615,

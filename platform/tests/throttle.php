@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * 登录限流测试（显式时间，无 sleep）。
+ * 登录失败限流测试（文件状态，按 key 隔离；当前 LoginThrottle API）。
  * 用法：php platform/tests/throttle.php
  */
 if (PHP_SAPI !== 'cli') {
@@ -15,47 +15,37 @@ require dirname(__DIR__) . '/app/bootstrap.php';
 
 $pass = 0;
 $fail = 0;
-function check(string $name, bool $cond, string $detail = ''): void
+function throttle_check(string $label, bool $ok): void
 {
     global $pass, $fail;
-    if ($cond) {
-        $pass++;
-        echo "  PASS  {$name}" . PHP_EOL;
-    } else {
-        $fail++;
-        echo "  FAIL  {$name}" . ($detail !== '' ? "  ({$detail})" : '') . PHP_EOL;
-    }
+    if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; }
+    else { $fail++; echo '  FAIL  ' . $label . PHP_EOL; }
 }
 
 echo '格物致知 login throttle tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
-$t = new LoginThrottle();
-$account = 'user@example.com';
-$t->clear($account);
-check('初始允许', $t->check($account, 1000)['allowed'] === true);
-for ($i = 1; $i <= 4; $i++) {
-    $t->failure($account, 1000 + $i);
-}
-check('4 次仍允许', $t->check($account, 1005)['allowed'] === true);
-$t->failure($account, 1006);
-$locked = $t->check($account, 1007);
-check('第 5 次锁定', $locked['allowed'] === false && $locked['retry_after'] > 0);
-check('锁定剩余 900 内', $locked['retry_after'] <= LoginThrottle::LOCK_SECONDS);
+$dir = sys_get_temp_dir() . '/dsh-throttle-' . bin2hex(random_bytes(4));
+$t = new LoginThrottle($dir);
+$key = 'buyer@demo|127.0.0.1';
+$other = 'buyer@demo|10.0.0.2';
 
-$t->clear($account);
-check('clear 后允许', $t->check($account, 1008)['allowed'] === true);
-
-for ($i = 1; $i <= 5; $i++) {
-    $t->failure($account, 2000 + $i);
+throttle_check('初始不阻塞', !$t->blocked($key));
+for ($i = 0; $i < 4; $i++) {
+    $t->fail($key);
 }
-check('锁定期满后窗口重置', $t->check($account, 3000)['allowed'] === true);
-
-$t2 = new LoginThrottle();
-$t2->clear('a@example.com');
-$t2->clear('b@example.com');
-for ($i = 1; $i <= 5; $i++) {
-    $t2->failure('a@example.com', 3000 + $i);
+throttle_check('4 次仍不阻塞', !$t->blocked($key));
+$t->fail($key);
+throttle_check('第 5 次阻塞', $t->blocked($key));
+throttle_check('不同 key 不受影响', !$t->blocked($other));
+$t->clear($key);
+throttle_check('clear 后恢复', !$t->blocked($key));
+for ($i = 0; $i < 5; $i++) {
+    $t->fail($other);
 }
-check('账号隔离', $t2->check('b@example.com', 3006)['allowed'] === true);
+throttle_check('另一 key 独立达到阈值', $t->blocked($other) && !$t->blocked($key));
+throttle_check('未命中 key 保持放行', !$t->blocked('nobody@demo|127.0.0.1'));
+
+foreach (glob($dir . '/*') ?: [] as $file) { @unlink($file); }
+@rmdir($dir);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);
