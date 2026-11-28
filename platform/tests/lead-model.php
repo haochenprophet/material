@@ -23,5 +23,7 @@ $bad=false;try{$repo->createLead(null,'   ');}catch(InvalidArgumentException){$b
 lead_check('空标题拒绝',$bad);
 $badStatus=false;try{$repo->updateStage($id,'x','bad');}catch(InvalidArgumentException){$badStatus=true;}
 lead_check('非法状态拒绝',$badStatus);
+$missing=false;try{$repo->updateStage(99999,'won','won');}catch(RuntimeException){$missing=true;}
+lead_check('不存在线索拒绝',$missing);
 lead_check('最多200条限制',count($repo->leads('open'))<=200);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

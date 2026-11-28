@@ -33,6 +33,14 @@ final class PdoLeadRepository
         if (!in_array($status, ['open', 'won', 'lost'], true)) { throw new InvalidArgumentException('线索状态非法'); }
         $stmt = $this->pdo->prepare('UPDATE sc_opportunity SET stage=?, status=? WHERE id=?');
         $stmt->execute([trim($stage), $status, $id]);
+        if ($stmt->rowCount() < 1) {
+            // MySQL 同值更新可能返回 0，用存在性区分“无变化”和“不存在”。
+            $exists = $this->pdo->prepare('SELECT 1 FROM sc_opportunity WHERE id=? LIMIT 1');
+            $exists->execute([$id]);
+            if ($exists->fetchColumn() === false) {
+                throw new RuntimeException('线索不存在');
+            }
+        }
     }
 
     /** @return array{total:int,open:int,won:int,lost:int,pipeline:float,conversion:float} */
