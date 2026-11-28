@@ -56,6 +56,7 @@ final class CuiRouter
             '/admin/risk-control' => ['view' => 'admin-risk-control', 'permission' => 'admin.view', 'layout' => ['title' => '交易风控', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
+            '/admin/profitability' => ['view' => 'admin-profitability', 'permission' => 'admin.view', 'layout' => ['title' => '盈利驾驶舱', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
             '/admin/categories' => ['view' => 'admin-categories', 'permission' => 'admin.view', 'layout' => ['title' => '品类管理', 'active' => 'admin-categories', 'variant' => 'admin']],
             '/admin/api-tokens' => ['view' => 'admin-api-tokens', 'permission' => 'admin.view', 'layout' => ['title' => 'API Token', 'active' => 'admin-api-tokens', 'variant' => 'admin']],

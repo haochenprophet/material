@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T13:11:42+08:00",
+    "generated_at": "2026-11-28T14:41:47+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1206,6 +1206,11 @@
             "sha256": "a4c1969cb8b524d47a5795101626146e274fa1c31e1ea53f8c8fc880b8e89e67",
             "mtime": "2026-11-26T15:08:04+08:00"
         },
+        "app/Domain/PlatformProfitability.php": {
+            "size": 4547,
+            "sha256": "35d4d0035ede02c9b3f552b5386ccf1b153a86dea7118a855788e5175332fca5",
+            "mtime": "2026-11-28T14:38:48+08:00"
+        },
         "app/Domain/PriceComparisonService.php": {
             "size": 24683,
             "sha256": "22f9d2377bf25f94a7b215c878f294aa27de3a99b3ad0e3c270c329184575cfb",
@@ -1827,9 +1832,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 261906,
-            "sha256": "004daffff7d5744452b88f381155f31d337b6da1faa62c978ab6ba2508362beb",
-            "mtime": "2026-11-28T13:09:52+08:00"
+            "size": 262096,
+            "sha256": "8767e386cfa9bcade49916225cdbd4f0d946728a4062a479719ad9c10638eac2",
+            "mtime": "2026-11-28T14:39:01+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -2407,9 +2412,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 19259,
-            "sha256": "f145eccb7e7810350be26b40342d174f413ac315e892a519f4919bf744d75977",
-            "mtime": "2026-11-28T13:10:56+08:00"
+            "size": 19326,
+            "sha256": "1e24749a45bcd8966168473002d5417272fb67e200bfa10b3c8e10029478b94d",
+            "mtime": "2026-11-28T14:38:54+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -3751,6 +3756,11 @@
             "sha256": "ace86705cb186f6f42684ddceb6fb4f4aed6d34b4ad9b309e6a6f0c6bb8c6568",
             "mtime": "2026-11-25T21:25:19+08:00"
         },
+        "docs/AGENT-1000-OPTIMIZATION-DISTRIBUTION.md": {
+            "size": 2893,
+            "sha256": "6ff72d8b7b1867e21fe1b501b22b51142d5b879efe20d5b0c37a31469ae1bf33",
+            "mtime": "2026-11-28T14:38:03+08:00"
+        },
         "docs/AGENT-TEAM-BOOT.md": {
             "size": 2028,
             "sha256": "b0436c1af520cc1b7fb34b9c9b3a60acb3c19ade603c14b0c9f6196ab89ec16d",
@@ -3895,6 +3905,11 @@
             "size": 80982,
             "sha256": "6244cf859e802bdc96927a1f884e590dc26d234e1eec8bbd0d92cf870dec2603",
             "mtime": "2026-11-25T22:12:36+08:00"
+        },
+        "docs/BUSINESS-PROFITABILITY-STRATEGY-2026.md": {
+            "size": 6548,
+            "sha256": "f6fb215a4bba9f736ac2dc1fd8bae4d5a79f84b3192961f46bb1009d186f4414",
+            "mtime": "2026-11-28T14:37:29+08:00"
         },
         "docs/BUYER-SELLER-SERVICE-RESEARCH.md": {
             "size": 74819,
@@ -4969,7 +4984,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T12:45:31+08:00"
+            "mtime": "2026-11-28T13:17:43+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6266,6 +6281,16 @@
             "sha256": "304902b72c8cf6a1d77d3f543cec3abdc8254514818e9cb20979811a3f8df799",
             "mtime": "2026-11-27T09:30:43+08:00"
         },
+        "docs/UI-PROCESS-OPTIMIZATION-1000.csv": {
+            "size": 204850,
+            "sha256": "1043044bf02bc9766457182cff4e1b6468440a1298550f9ce00e18df00c3655a",
+            "mtime": "2026-11-28T14:38:03+08:00"
+        },
+        "docs/UI-PROCESS-OPTIMIZATION-1000.md": {
+            "size": 209306,
+            "sha256": "8672d2d7a4d9ae897a529c6bdc6422c683551d59e8bdde90dff1e4ad26e54fb3",
+            "mtime": "2026-11-28T14:38:03+08:00"
+        },
         "docs/UI-PROGRESS.md": {
             "size": 6816,
             "sha256": "1e1c6dd734c39dfdb6a4bbd4ff5475ef4c64becc195ac2c188d552113e5c9775",
@@ -6497,9 +6522,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "framework/CuiSidebar.php": {
-            "size": 9554,
-            "sha256": "58cafa72e04c2e3f1fd70a2e834c3647655ee71ce7facd106cb63dad358e2e53",
-            "mtime": "2026-11-27T17:59:56+08:00"
+            "size": 9686,
+            "sha256": "0bb96aa763c41604f5b38791c84dfee5f3fb7355060484fb64468f3e07b3b1be",
+            "mtime": "2026-11-28T14:39:07+08:00"
         },
         "framework/CuiTheme.php": {
             "size": 974,
@@ -6722,9 +6747,9 @@
             "mtime": "2026-11-26T11:52:04+08:00"
         },
         "tests/a11y.php": {
-            "size": 10083,
-            "sha256": "ad72ce15d48c368ada20cfb6c848da5f308bbae8532c95172afb85bfd3c81cfe",
-            "mtime": "2026-11-28T13:10:55+08:00"
+            "size": 10306,
+            "sha256": "0e5a8db6c55a643d1228dc8f9ee4e0224310a794608c32c2a566d64da9542af7",
+            "mtime": "2026-11-28T14:40:23+08:00"
         },
         "tests/access-control.php": {
             "size": 2102,
@@ -7605,6 +7630,11 @@
             "size": 2275,
             "sha256": "c65d49e61a1cb00ae4b37bf29e00faf63221df603371629cda8a139d043cdc71",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/profitability.php": {
+            "size": 1980,
+            "sha256": "402ef747c6df5c9fbdc704c1c4d04433d0d4a487a84e3767bbe4dc3771c2ca7a",
+            "mtime": "2026-11-28T14:38:48+08:00"
         },
         "tests/project-portfolio.php": {
             "size": 1942,
@@ -8645,6 +8675,11 @@
             "size": 4178,
             "sha256": "a9b47fed4afb3f26eac232d3bf0adbed32a879af73ea3fa946d9079c9a50adbf",
             "mtime": "2026-11-25T10:50:22+08:00"
+        },
+        "views/pages/admin-profitability.php": {
+            "size": 4861,
+            "sha256": "b151ae2a40f09d83c4f98987fce2a145bab7c88148750c805e7b6be8ef5870b6",
+            "mtime": "2026-11-28T14:38:48+08:00"
         },
         "views/pages/admin-release-pipeline.php": {
             "size": 20677,

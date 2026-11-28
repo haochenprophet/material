@@ -38,6 +38,7 @@ final class CuiSidebar
                 ['label' => '商家认证', 'href' => '/admin/kyc', 'icon' => 'user', 'key' => 'admin-kyc'],
                 ['label' => '沙箱支付', 'href' => '/admin/payments', 'icon' => 'card', 'key' => 'admin-payments'],
                 ['label' => '佣金规则', 'href' => '/admin/commission', 'icon' => 'settings', 'key' => 'admin-commission'],
+                ['label' => '盈利驾驶舱', 'href' => '/admin/profitability', 'icon' => 'card', 'key' => 'admin-profitability'],
                 ['label' => 'API Token', 'href' => '/admin/api-tokens', 'icon' => 'scan', 'key' => 'admin-api-tokens'],
                 ['label' => '品类管理', 'href' => '/admin/categories', 'icon' => 'settings', 'key' => 'admin-categories'],
                 ['label' => '品类数据质量', 'href' => '/admin/category-quality', 'icon' => 'check', 'key' => 'admin-quality'],

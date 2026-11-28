@@ -127,8 +127,11 @@ check('问题中心 h1', substr_count($issues, '<h1') === 1);
 check('问题中心提报入口', !str_contains($issues, 'issue-create-form') && str_contains($issues, '/issues/new') && str_contains($issues, '提报问题'));
 $issueNew = render('/issues/new', true);
 check('提报问题页表单', str_contains($issueNew, 'issue-new-form') && str_contains($issueNew, 'name="description"') && str_contains($issueNew, 'name="what_issue"'));
+$profitability = render('/admin/profitability', true);
+check('盈利驾驶舱 h1', substr_count($profitability, '<h1') === 1);
 check('问题中心无正 tabindex', preg_match('/tabindex="[1-9]/', $issues) === 0);
 foreach (['/issues/new','/issues/board','/issues/overview','/issues/report','/issues/1/track'] as $issuePath) { $page = render($issuePath, true); check('问题子页 h1 ' . $issuePath, substr_count($page, '<h1') === 1); check('问题子页无正 tabindex ' . $issuePath, preg_match('/tabindex="[1-9]/', $page) === 0); }
+check('盈利驾驶舱无正 tabindex', preg_match('/tabindex="[1-9]/', $profitability) === 0);
 $comments = render('/comments?entity_type=material&entity_id=p1');
 check('评论页 h1', substr_count($comments, '<h1') === 1);
 check('评论多媒体入口', str_contains($comments, '文字、图片、视频、文件、表情与超链接'));
