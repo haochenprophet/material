@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+echo '<div class="dev-page">';
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '技术资源']]);
 echo CuiPageHeader::render([
     'title' => '技术资源',
@@ -43,3 +44,5 @@ foreach ($notes as [$k, $v]) { echo '<div><b>' . CuiHtml::e($k) . '</b><p>' . Cu
 echo '</div></section>';
 
 echo '<div class="dev-footer-links"><a href="/api/v1/health">GET /api/v1/health</a><a href="/api/v1/categories">GET /api/v1/categories</a><a href="/sitemap.xml">sitemap.xml</a><a href="/service">需要接入支持？</a></div>';
+
+echo '</div>';
