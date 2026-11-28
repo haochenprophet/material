@@ -73,6 +73,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 13 | `app/Repository/PdoSearchEventRepository.php` | `since/until` 用 `createFromFormat` 接受溢出日期（如 2 月 30 日）并自动归一，查询窗口被静默改写 | 增加格式化回读校验，非法日期拒绝 | batch17-search-analytics 95 PASS |
 | 14 | `app/Repository/PdoEnterpriseDirectoryRepository.php` | `both` 型企业不计入 buyers/sellers，名录 KPI 少算 | summary 将 `both` 同时计入买卖家 | batch16-enterprise-directory 75 PASS |
 | 15 | `app/Data/DataTierPlanner.php` | 冷热分层用 4 次全表 COUNT 查询 | 合并为 1 次条件聚合查询 | tier-planner 9 PASS |
+| 16 | `app/Data/ArchivePlanner.php` | 归档计划用 2 次全表 COUNT 查询 | 合并为 1 次条件聚合查询 | archive-planner 9 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

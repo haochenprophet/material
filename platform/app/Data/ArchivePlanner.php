@@ -29,11 +29,11 @@ final class ArchivePlanner
         $cutoff = date('Y-m-d H:i:s', $cutoffTs);
         $dateCol = self::ALLOWED[$table];
         $where = "{$dateCol} < ?";
-        $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM {$table} WHERE {$where}");
+        $stmt = $this->pdo->prepare("SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN {$dateCol} < ? THEN 1 ELSE 0 END),0) AS eligible FROM {$table}");
         $stmt->execute([$cutoff]);
-        $eligible = (int) $stmt->fetchColumn();
-        $stmt = $this->pdo->query("SELECT COUNT(*) FROM {$table}");
-        $total = (int) $stmt->fetchColumn();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+        $eligible = (int) ($row['eligible'] ?? 0);
+        $total = (int) ($row['total'] ?? 0);
         $archive = 'archive_' . $table;
         $ddl = "CREATE TABLE IF NOT EXISTS {$archive} LIKE {$table};";
         $move = "INSERT INTO {$archive} SELECT * FROM {$table} WHERE {$where};";

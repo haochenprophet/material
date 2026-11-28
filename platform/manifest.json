@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T22:56:47+08:00",
+    "generated_at": "2026-11-28T22:59:57+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -117,9 +117,9 @@
             "mtime": "2026-11-25T21:44:01+08:00"
         },
         "app/Data/ArchivePlanner.php": {
-            "size": 2547,
-            "sha256": "8560f740c1867ee348c927f062eb4420716b411d0521fec9425c029c8cc5f064",
-            "mtime": "2026-11-28T22:46:10+08:00"
+            "size": 2602,
+            "sha256": "b7ed56a63db9daa5d3926aa30a368f00d554ef6bad324b53c2e760694d409c09",
+            "mtime": "2026-11-28T22:59:49+08:00"
         },
         "app/Data/AuditChainEngine.php": {
             "size": 2641,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 5669,
-            "sha256": "f6bb3fcb196643c881fae26f6f1748811997b1a96dfd074d9ade003a14d8c246",
-            "mtime": "2026-11-28T22:56:45+08:00"
+            "size": 5812,
+            "sha256": "f7bb657215a814aeaaff6c86afea608c1319c3e8580e024f1b708f148c654ffb",
+            "mtime": "2026-11-28T22:59:55+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T22:54:07+08:00"
+            "mtime": "2026-11-28T22:57:21+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
