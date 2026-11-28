@@ -14,7 +14,7 @@ function sup_check(string $label, bool $ok): void
 echo '格物致知 supplier master tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$pdo->exec('CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, name TEXT NOT NULL, supplier_type TEXT DEFAULT \'distributor\', owner TEXT, status TEXT DEFAULT \'prospect\', rating REAL DEFAULT 0, lead_days INTEGER DEFAULT 0, credit_days INTEGER DEFAULT 0, email TEXT, phone TEXT, note TEXT, created_at TEXT, updated_at TEXT)');
+$pdo->exec('CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, name TEXT NOT NULL, supplier_type TEXT DEFAULT \'distributor\', owner TEXT, status TEXT DEFAULT \'prospect\', rating REAL DEFAULT 0, lead_days INTEGER DEFAULT 0, credit_days INTEGER DEFAULT 0, email TEXT, phone TEXT, org_id INTEGER, store_id INTEGER, note TEXT, created_at TEXT, updated_at TEXT)');
 $pdo->exec('CREATE TABLE sc_supplier_qualification (id INTEGER PRIMARY KEY AUTOINCREMENT, supplier_id INTEGER NOT NULL, qualification_type TEXT NOT NULL, certificate_no TEXT, valid_until TEXT, status TEXT DEFAULT \'pending\', note TEXT, created_at TEXT)');
 
 $repo = new PdoSupplierRepository($pdo);

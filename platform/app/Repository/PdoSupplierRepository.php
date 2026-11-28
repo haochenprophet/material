@@ -22,8 +22,24 @@ final class PdoSupplierRepository
             return (int) $id;
         }
         $stmt = $this->pdo->prepare('INSERT INTO sc_supplier (code,name,supplier_type,owner,status,rating,lead_days,credit_days,email,phone,org_id,store_id) VALUES (?,?,?,?,\'prospect\',?,?,?,?,?,?,?)');
-        $stmt->execute([$code, $name, $type, $owner, $rating, $leadDays, $creditDays, $email, $phone, $orgId, $storeId]);
-        return (int) $this->pdo->lastInsertId();
+        try {
+            $stmt->execute([$code, $name, $type, $owner, $rating, $leadDays, $creditDays, $email, $phone, $orgId, $storeId]);
+            return (int) $this->pdo->lastInsertId();
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() !== '23000') {
+                throw $e;
+            }
+            // 并发首次创建撞唯一键：回读并更新，保持 saveSupplier 幂等。
+            $find = $this->pdo->prepare('SELECT id FROM sc_supplier WHERE code=?');
+            $find->execute([$code]);
+            $id = $find->fetchColumn();
+            if ($id === false) {
+                throw $e;
+            }
+            $stmt = $this->pdo->prepare('UPDATE sc_supplier SET name=?, supplier_type=?, owner=?, rating=?, lead_days=?, credit_days=?, email=?, phone=?, org_id=?, store_id=? WHERE id=?');
+            $stmt->execute([$name, $type, $owner, $rating, $leadDays, $creditDays, $email, $phone, $orgId, $storeId, (int) $id]);
+            return (int) $id;
+        }
     }
 
     public function qualify(int $supplierId, string $type, string $certificate = '', ?string $validUntil = null, string $status = 'valid', string $note = ''): int
