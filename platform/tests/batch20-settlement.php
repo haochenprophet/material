@@ -132,6 +132,7 @@ st_check('按状态过滤', count($repo->listPlans(['status' => 'draft'], null, 
 st_check('按周期过滤', count($repo->listPlans(['cycle' => 'T+7'], null, 10)['items']) === 1);
 st_check('按订单过滤', count($repo->listPlans(['order_no' => 'SO-20261126-0002'], null, 10)['items']) === 1);
 st_check('关键词过滤', count($repo->listPlans(['q' => '苏州'], null, 10)['items']) === 1);
+st_check('关键词通配符不放大', count($repo->listPlans(['q' => '%'], null, 10)['items']) === 0);
 st_check('非法状态过滤拒绝', st_throws(static fn () => $repo->listPlans(['status' => 'weird'])));
 $summary = $repo->summary();
 st_check('汇总总数与周期分布', $summary['total'] === 3 && $summary['by_cycle']['T+7'] === 1);

@@ -143,6 +143,7 @@ od_check('按状态过滤', count($repo->listOrders(['status' => 'pending_confir
 od_check('按合同号过滤', count($repo->listOrders(['contract_no' => 'CT-20261126-0001'], null, 10)['items']) === 1);
 od_check('按买家过滤', count($repo->listOrders(['buyer_id' => 7], null, 10)['items']) === 1);
 od_check('关键词过滤（编号/标题/供应商）', count($repo->listOrders(['q' => '连接器'], null, 10)['items']) === 1 && count($repo->listOrders(['q' => '苏州'], null, 10)['items']) === 1);
+od_check('关键词通配符不放大', count($repo->listOrders(['q' => '%'], null, 10)['items']) === 0);
 od_check('非法状态过滤拒绝', od_throws(static fn () => $repo->listOrders(['status' => 'weird'])));
 od_check('超长查询词拒绝', od_throws(static fn () => $repo->listOrders(['q' => str_repeat('长', 61)])));
 

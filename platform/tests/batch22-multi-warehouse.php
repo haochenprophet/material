@@ -129,6 +129,7 @@ mw_check('第二页不重叠', count($page2['items']) === 1 && array_intersect(a
 mw_check('非法游标拒绝', mw_throws(static fn () => $repo->listBalances([], 'bad', 5)));
 mw_check('按仓库过滤', count($repo->listBalances(['warehouse_code' => 'WH-DG-02'], null, 10)['items']) === 1);
 mw_check('按 SKU 过滤', count($repo->listBalances(['sku' => 'MCU-STM32F103'], null, 10)['items']) === 1);
+mw_check('关键词通配符不放大', count($repo->listBalances(['q' => '%'], null, 10)['items']) === 0);
 $summary = $repo->summary();
 mw_check('汇总仓库数/SKU 数/合计', $summary['warehouses'] === 2 && $summary['skus'] === 3 && abs($summary['on_hand_total'] - 2420.0) < 0.0001);
 mw_check('按仓分布 2 条', count($summary['by_warehouse']) === 2);
