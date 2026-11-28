@@ -8,9 +8,9 @@ declare(strict_types=1);
 return array (
   'meta' => 
   array (
-    'generated_at' => '2026-11-28T22:23:21+08:00',
-    'rounds' => 120,
-    'seed' => 5,
+    'generated_at' => '2026-11-28T22:27:01+08:00',
+    'rounds' => 1200,
+    'seed' => 20261128,
     'baseline' => 
     array (
       'reward' => 0.64153,
@@ -22,26 +22,26 @@ return array (
     ),
     'best' => 
     array (
-      'reward' => 0.70087,
+      'reward' => 0.70976,
       'success' => 0.75,
-      'steps' => 1.166,
-      'top1' => 0.6944,
+      'steps' => 1.073,
+      'top1' => 0.8056,
       'unreachable' => 0.25,
       'n' => 480,
     ),
-    'improvement' => 9.2,
+    'improvement' => 10.6,
     'knobs' => 
     array (
-      'query' => false,
+      'query' => true,
       'chips' => 3,
-      'visible' => 8,
+      'visible' => 4,
       'order' => 'gain',
       'rank' => 'persona',
     ),
   ),
-  'query' => false,
+  'query' => true,
   'chips' => 3,
-  'visible' => 8,
+  'visible' => 4,
   'rank' => 'persona',
   'spec_order' => 
   array (

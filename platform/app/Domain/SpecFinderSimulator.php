@@ -122,7 +122,7 @@ final class SpecFinderSimulator
                 $parsed = SpecQueryParser::parse($q, $cat);
                 $cost = 1.0;
                 $path[] = 'q:' . $q;
-                $candidates = MaterialFacetIndex::filter($rows, $cat, $parsed['selected']);
+                $candidates = self::filterSim($rows, $cat, (array) $parsed['selected']);
                 $ranked = self::rank($candidates, $persona, $policy);
                 foreach (array_slice($ranked, 0, 3) as $i => $row) {
                     if (self::satisfies($row, $constraints, $cat)) {
@@ -346,6 +346,39 @@ final class SpecFinderSimulator
         $out = [];
         foreach ($rows as $row) {
             if (self::matchFacet($row, $cat, $facetKey, $id)) {
+                $out[] = $row;
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * 按 MaterialFacetIndex 的 selected 结构过滤（多组 AND、组内 OR）。
+     * @param array<string,array<int,string>> $selected
+     * @return array<int,array<string,mixed>>
+     */
+    private static function filterSim(array $rows, string $cat, array $selected): array
+    {
+        if ($selected === []) {
+            return $rows;
+        }
+        $out = [];
+        foreach ($rows as $row) {
+            $ok = true;
+            foreach ($selected as $facetKey => $ids) {
+                $hit = false;
+                foreach ($ids as $id) {
+                    if (self::matchFacet($row, $cat, (string) $facetKey, (string) $id)) {
+                        $hit = true;
+                        break;
+                    }
+                }
+                if (!$hit) {
+                    $ok = false;
+                    break;
+                }
+            }
+            if ($ok) {
                 $out[] = $row;
             }
         }

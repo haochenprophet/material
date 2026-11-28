@@ -33,6 +33,7 @@ final class MaterialFacetIndex
         }
 
         $defs = MaterialFacetSchema::ordered($categoryKey, $role);
+        $defs = self::applyPolicyOrder($defs, $categoryKey);
         $groups = [];
         $matchedRows = 0;
         foreach ($parsed as $facts) {
@@ -162,6 +163,44 @@ final class MaterialFacetIndex
             $facts = self::facts($row, $categoryKey);
             if (self::matchesAll($facts, $selected, $categoryKey)) {
                 $out[] = $row;
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * 应用训练得到的规格顺序（只重排 spec 组，交易/质量组保持角色顺序）。
+     * @param array<int,array<string,mixed>> $defs
+     * @return array<int,array<string,mixed>>
+     */
+    private static function applyPolicyOrder(array $defs, string $categoryKey): array
+    {
+        if (!class_exists('MaterialFacetPolicy')) {
+            return $defs;
+        }
+        $order = MaterialFacetPolicy::specOrder($categoryKey);
+        if ($order === []) {
+            return $defs;
+        }
+        $pos = array_flip($order);
+        $spec = [];
+        foreach ($defs as $def) {
+            if (($def['group'] ?? 'spec') === 'spec') {
+                $spec[] = $def;
+            }
+        }
+        if (count($spec) < 2) {
+            return $defs;
+        }
+        usort($spec, static fn (array $a, array $b): int => ($pos[(string) $a['key']] ?? 999) <=> ($pos[(string) $b['key']] ?? 999));
+        $out = [];
+        $i = 0;
+        foreach ($defs as $def) {
+            if (($def['group'] ?? 'spec') === 'spec') {
+                $out[] = $spec[$i] ?? $def;
+                $i++;
+            } else {
+                $out[] = $def;
             }
         }
         return $out;

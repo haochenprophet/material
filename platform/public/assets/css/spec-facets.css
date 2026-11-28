@@ -37,8 +37,22 @@
 .sf-parse-ok { color: #166534; }
 .sf-parse-bad { color: var(--danger); }
 
-.sf-active { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.sf-active-label { font-size: 11.5px; color: var(--muted); margin-right: 2px; }
+.sf-quick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.sf-quick-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.sf-quick-chip {
+  display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 9px;
+  border: 1px solid #d7e7fb; border-radius: 8px; background: linear-gradient(180deg, #f7fbff, #eef6ff);
+  color: #0b4c8c; font-size: 12px; font-weight: 600;
+}
+.sf-quick-chip span { font-size: 10.5px; color: #5b7fa6; font-weight: 500; }
+.sf-quick-chip b { font-weight: 700; }
+.sf-quick-chip em {
+  font-style: normal; font-size: 10px; color: #5b7fa6; background: #fff;
+  border-radius: 4px; padding: 0 3px;
+}
+.sf-quick-chip:hover { text-decoration: none; border-color: var(--brand); background: #e8f2ff; }
+
+.sf-active { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }.sf-active-label { font-size: 11.5px; color: var(--muted); margin-right: 2px; }
 .sf-chip {
   display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
   border: 1px solid #bfdbfe; border-radius: 999px; background: var(--soft-blue);

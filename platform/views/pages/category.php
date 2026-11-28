@@ -56,7 +56,7 @@ $metaSubs = is_array($meta['subs'] ?? null) ? $meta['subs'] : [];
 $facet = MaterialFacetIndex::build($facetRows, $slug, $selected, $roleKey, $metaSubs);
 $filtered = MaterialFacetIndex::filter($facetRows, $slug, $selected);
 
-/* 排序（PHP 侧，规模受 MaterialFacetIndex::MAX_ROWS 约束） */
+/* 排序：recommended 用训练得到的“角色排序”，其余按用户显式选择 */
 $sortRows = static function (array $rows, string $sort): array {
     usort($rows, static function (array $a, array $b) use ($sort): int {
         $pa = isset($a['price']) && is_numeric($a['price']) ? (float) $a['price'] : INF;
@@ -72,7 +72,9 @@ $sortRows = static function (array $rows, string $sort): array {
     });
     return $rows;
 };
-$filtered = $sortRows($filtered, $sort);
+$filtered = $sort === 'recommended'
+    ? MaterialFacetRanker::sort($filtered, MaterialFacetPolicy::rank(), $roleKey)
+    : $sortRows($filtered, $sort);
 
 $totalFiltered = count($filtered);
 $totalPages = max(1, (int) ceil($totalFiltered / $perPage));

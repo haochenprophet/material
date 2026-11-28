@@ -29,6 +29,33 @@ foreach ($selected as $ids) {
 $matched = (int) ($facet['matched'] ?? 0);
 $total = (int) ($facet['total'] ?? 0);
 $whoLabel = ['engineer' => '工程师', 'buyer' => '采购', 'quality' => '质检', 'warehouse' => '仓库', 'seller' => '卖家', 'boss' => '老板', 'finance' => '财务'];
+/* 训练得到的策略：首屏 chips 数量、单组可见项数 */
+$visibleLimit = class_exists('MaterialFacetPolicy') ? MaterialFacetPolicy::visible() : 6;
+$chipLimit = class_exists('MaterialFacetPolicy') ? MaterialFacetPolicy::chips() : 0;
+$queryEnabled = class_exists('MaterialFacetPolicy') ? MaterialFacetPolicy::queryEnabled() : true;
+$quickChips = [];
+if ($chipLimit > 0) {
+    foreach ($facet['groups'] as $g) {
+        if ((string) ($g['group'] ?? 'spec') !== 'spec' || (array) $g['options'] === []) {
+            continue;
+        }
+        foreach ((array) $g['options'] as $o) {
+            if ((int) $o['count'] > 0 && empty($o['selected'])) {
+                $quickChips[] = [
+                    'group' => (string) $g['key'],
+                    'label' => (string) $g['label'],
+                    'id' => (string) $o['id'],
+                    'text' => (string) $o['label'],
+                    'count' => (int) $o['count'],
+                ];
+                break;
+            }
+        }
+        if (count($quickChips) >= $chipLimit) {
+            break;
+        }
+    }
+}
 ?>
 <section class="spec-facets" aria-label="规格快筛">
   <header class="sf-head">
@@ -53,6 +80,19 @@ $whoLabel = ['engineer' => '工程师', 'buyer' => '采购', 'quality' => '质�
     <span class="sf-role-hint"><?= CuiHtml::e((string) ($roles[$role]['hint'] ?? '')) ?></span>
   </div>
 
+  <?php if ($quickChips !== []): ?>
+    <div class="sf-quick" aria-label="高频规格一键直达">
+      <span class="sf-quick-label">一键规格</span>
+      <?php foreach ($quickChips as $qc): ?>
+        <a class="sf-quick-chip"
+           href="<?= CuiHtml::e($facetUrl(MaterialFacetIndex::toggled($selected, $qc['group'], $qc['id']), ['role' => $role, 'specq' => ''])) ?>">
+          <span><?= CuiHtml::e($qc['label']) ?></span><b><?= CuiHtml::e($qc['text']) ?></b><em><?= (int) $qc['count'] ?></em>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+
+  <?php if ($queryEnabled): ?>
   <form class="sf-fast" method="get" action="<?= CuiHtml::e('/category/' . rawurlencode($slug)) ?>" role="search">
     <input type="hidden" name="role" value="<?= CuiHtml::e($role) ?>">
     <?php if (($meta['subs'] ?? []) !== [] && (string) ($_GET['sub'] ?? '') !== ''): ?>
@@ -65,6 +105,7 @@ $whoLabel = ['engineer' => '工程师', 'buyer' => '采购', 'quality' => '质�
     <?= CuiButton::render(['label' => '定位', 'type' => 'submit', 'variant' => 'primary']) ?>
     <a class="sf-fast-help" href="<?= CuiHtml::e(Cui::url('/service')) ?>">怎么用</a>
   </form>
+  <?php endif; ?>
   <?php if ($specQuery['matched'] !== [] || $specQuery['unmatched'] !== []): ?>
     <div class="sf-parse" role="status">
       <?php if ($specQuery['matched'] !== []): ?>
@@ -109,9 +150,9 @@ $whoLabel = ['engineer' => '工程师', 'buyer' => '采购', 'quality' => '质�
     <?php foreach ($facet['groups'] as $gi => $g): ?>
       <?php
       $opts = (array) $g['options'];
-      $isLong = count($opts) > 6;
-      $show = $isLong ? array_slice($opts, 0, 6) : $opts;
-      $hide = $isLong ? array_slice($opts, 6) : [];
+      $isLong = count($opts) > $visibleLimit;
+      $show = $isLong ? array_slice($opts, 0, $visibleLimit) : $opts;
+      $hide = $isLong ? array_slice($opts, $visibleLimit) : [];
       ?>
       <div class="sf-group" data-group="<?= CuiHtml::e((string) $g['key']) ?>" data-kind="<?= CuiHtml::e((string) $g['group']) ?>">
         <div class="sf-group-head">
@@ -157,5 +198,8 @@ $whoLabel = ['engineer' => '工程师', 'buyer' => '采购', 'quality' => '质�
 
   <?php if (!empty($facet['capped'])): ?>
     <p class="sf-note">规格统计基于该品类最近 <?= number_format(MaterialFacetIndex::MAX_ROWS) ?> 条报价，更大规模下建议改用预聚合索引。</p>
+  <?php endif; ?>
+  <?php if (class_exists('MaterialFacetPolicy') && MaterialFacetPolicy::meta() !== []): ?>
+    <p class="sf-note">筛选项顺序与一键规格由离线模拟搜索生成（<?= CuiHtml::e(MaterialFacetPolicy::summary()) ?>），不读取个人隐私数据。</p>
   <?php endif; ?>
 </section>

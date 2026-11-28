@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T22:24:59+08:00",
+    "generated_at": "2026-11-28T22:32:06+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1157,9 +1157,19 @@
             "mtime": "2026-11-26T15:13:48+08:00"
         },
         "app/Domain/MaterialFacetIndex.php": {
-            "size": 18115,
-            "sha256": "cb5043b95aed6620251c9e405eba8f30fc04577ea218574e433f33c6e35d67df",
-            "mtime": "2026-11-28T22:09:53+08:00"
+            "size": 19400,
+            "sha256": "9ae59b29ff6c3e1e6a0119c0dd7e8c24112bb1bab6e85c3f2e3eff7d626bca93",
+            "mtime": "2026-11-28T22:27:30+08:00"
+        },
+        "app/Domain/MaterialFacetPolicy.php": {
+            "size": 3001,
+            "sha256": "1be8fd976b1687ddc2910345bc2bac4783384381859dc73731e52e227c613b18",
+            "mtime": "2026-11-28T22:27:12+08:00"
+        },
+        "app/Domain/MaterialFacetRanker.php": {
+            "size": 2350,
+            "sha256": "d142445535e401e746decd8404c83630c4331a9391eb057111d8fe4efc71618c",
+            "mtime": "2026-11-28T22:27:16+08:00"
         },
         "app/Domain/MaterialFacetSchema.php": {
             "size": 28391,
@@ -1482,9 +1492,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "app/Domain/SpecFinderSimulator.php": {
-            "size": 17246,
-            "sha256": "ec680b3dc538185a6edb6ef51c5be15bf4729b82009061746031adeedff9e109",
-            "mtime": "2026-11-28T22:22:48+08:00"
+            "size": 18237,
+            "sha256": "bc2e4de0476300966cdb2f0a45426cf862f3d17d14df0684add67172dc1b3077",
+            "mtime": "2026-11-28T22:25:14+08:00"
         },
         "app/Domain/SpecQueryParser.php": {
             "size": 11068,
@@ -2572,9 +2582,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 20860,
-            "sha256": "e7e9245691f042cfac8014074d1d206aa0c2511aba2b42e7807b0d00bca99c5c",
-            "mtime": "2026-11-28T22:05:20+08:00"
+            "size": 20923,
+            "sha256": "d19d23809d7fb953c9ba9fab19aaf87514fb7b9819b92808ca61dc1ebc21c8a1",
+            "mtime": "2026-11-28T22:30:18+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -2812,9 +2822,9 @@
             "mtime": "2026-11-26T14:09:50+08:00"
         },
         "config/facet-policy.php": {
-            "size": 4219,
-            "sha256": "7a276ca14c25717bbc2655f7f1446a51abf1545873e3f5c6634ac21d3d2426cb",
-            "mtime": "2026-11-28T22:23:21+08:00"
+            "size": 4226,
+            "sha256": "6f0e2347a55d64f6b2f5a02a4da5db71aebd3ab23165cc332bc5f0cc04c60d76",
+            "mtime": "2026-11-28T22:27:01+08:00"
         },
         "database/007_commerce.sql": {
             "size": 3636,
@@ -5484,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T22:17:30+08:00"
+            "mtime": "2026-11-28T22:26:13+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6631,6 +6641,11 @@
             "sha256": "9acec175c4224c8885698b3857193ce4b668c7bfa482096b7d05ca737326d9f6",
             "mtime": "2026-11-28T22:05:30+08:00"
         },
+        "docs/SPEC-FINDER-POLICY.md": {
+            "size": 5152,
+            "sha256": "2b812b9d9f23451a7af4cb9545ef5ff96d8c0dd5a20b3346342a7fbf10f109af",
+            "mtime": "2026-11-28T22:29:35+08:00"
+        },
         "docs/STATUS.md": {
             "size": 537,
             "sha256": "b78d3998849ea250427de1452fa89fcc1d9de0fb7137e0bede8212e566477cac",
@@ -7152,9 +7167,9 @@
             "mtime": "2026-11-27T10:33:36+08:00"
         },
         "public/assets/css/spec-facets.css": {
-            "size": 7593,
-            "sha256": "705d2716832669c9c4b01e7e5d0a14dcc230dfd9c09ed9dce566b35264e4c268",
-            "mtime": "2026-11-28T22:04:46+08:00"
+            "size": 8384,
+            "sha256": "2ca6cc7753d6378e3d451172203ed6289398a0d0ce5b22498daf636688a4751f",
+            "mtime": "2026-11-28T22:28:06+08:00"
         },
         "public/assets/img/app-icon.svg": {
             "size": 296,
@@ -8977,9 +8992,14 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/spec-facets.php": {
-            "size": 14190,
-            "sha256": "851a0341d9b4a644a57494c198e9ae6cbf8ab25774c989cf47cdedcaa928269f",
-            "mtime": "2026-11-28T22:06:05+08:00"
+            "size": 17348,
+            "sha256": "71da445be56556cb5324d1189ad15ff20c2d4344b3eeafb6b8f478d4f62878b5",
+            "mtime": "2026-11-28T22:29:20+08:00"
+        },
+        "tests/spec-finder.php": {
+            "size": 3112,
+            "sha256": "3f6b64aae155ae2935331b6e7ace65a45198b8455f9b49fe3ade0a3826ff98ef",
+            "mtime": "2026-11-28T22:30:08+08:00"
         },
         "tests/spec-verification.php": {
             "size": 1148,
@@ -9237,9 +9257,9 @@
             "mtime": "2026-11-27T10:32:04+08:00"
         },
         "views/components/spec-facets.php": {
-            "size": 8835,
-            "sha256": "8f98916e1ecc4f412eca2caaaa8551526227fc5eb4be7861b30b93c7d45ab564",
-            "mtime": "2026-11-28T22:04:44+08:00"
+            "size": 10877,
+            "sha256": "4df06aadfb11e75063e5b7cecf8159bbca2a1375f9a630d803e4f4d1aab72c2e",
+            "mtime": "2026-11-28T22:29:57+08:00"
         },
         "views/pages/accessibility.php": {
             "size": 1586,
@@ -9397,9 +9417,9 @@
             "mtime": "2026-11-26T18:44:31+08:00"
         },
         "views/pages/category.php": {
-            "size": 19083,
-            "sha256": "1e27f8ebf5b7d7a1cebddcf02a1777ea7e4e8225ae7efa391de4d0a72056c962",
-            "mtime": "2026-11-28T22:08:05+08:00"
+            "size": 19215,
+            "sha256": "3d9ad6222d35695a1284b52a4fc383c5c99cbb7693e5409cb11ba5f03166d40d",
+            "mtime": "2026-11-28T22:28:19+08:00"
         },
         "views/pages/comments.php": {
             "size": 3755,

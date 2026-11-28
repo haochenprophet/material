@@ -243,5 +243,43 @@ sf_check('按价格带筛选命中 1 条', $idxPrice['matched'] === 1, (string) 
 $idxCond = MaterialFacetIndex::build($dbRows, 'resistor', ['condition' => ['new']], 'quality', $subs);
 sf_check('按成色筛选命中 1 条', $idxCond['matched'] === 1, (string) $idxCond['matched']);
 
+// -------------------------------------------------- 7. 查询理解 / 策略 / 排序
+echo PHP_EOL . '[7/7] 查询理解与训练策略' . PHP_EOL;
+$num = static fn (string $t): array => SpecQueryParser::number($t) ?? [NAN, '?'];
+sf_check('RKM 4k7 → 4700Ω', abs($num('4k7')[0] - 4700.0) < 1e-6, json_encode($num('4k7')));
+sf_check('RKM 2R2 → 2.2Ω', abs($num('2R2')[0] - 2.2) < 1e-6, json_encode($num('2R2')));
+sf_check('RKM 1n0 → 1nF', abs($num('1n0')[0] - 1e-9) < 1e-15, json_encode($num('1n0')));
+sf_check('RKM 0r1 → 0.1Ω', abs($num('0r1')[0] - 0.1) < 1e-9, json_encode($num('0r1')));
+sf_check('大小写区分 M/m', abs($num('2.5M')[0] - 2.5e6) < 1.0 && abs($num('2.5m')[0] - 2.5e-3) < 1e-9, json_encode([$num('2.5M'), $num('2.5m')]));
+sf_check('容量 512mb → 512Mb', abs($num('512mb')[0] - 5.12e8) < 1.0, json_encode($num('512mb')));
+sf_check('sot23 识别封装', MaterialSpecParser::footprint('sot23') === 'SOT-23');
+$q4 = MaterialFacetIndex::fromQuery('4k7 0603', 'resistor');
+sf_check('4k7 进入 1k–10k 档', ($q4['selected']['resistance'] ?? []) === ['1k_10k'], json_encode($q4['selected']));
+sf_check('0603 进入封装档', ($q4['selected']['footprint'] ?? []) === ['0603']);
+$q5 = MaterialFacetIndex::fromQuery('512mb bga84', 'memory');
+sf_check('512mb 进入 256Mb–1Gb 档', ($q5['selected']['capacity'] ?? []) === ['256m_1g'], json_encode($q5['selected']));
+
+sf_check('策略可读取', is_array(MaterialFacetPolicy::all()) && MaterialFacetPolicy::chips() >= 0);
+sf_check('策略有 24 类顺序', count(MaterialFacetPolicy::specOrder('resistor')) > 0 && MaterialFacetPolicy::specOrder('connector') !== []);
+sf_check('策略摘要含轮次', str_contains(MaterialFacetPolicy::summary(), '轮'), MaterialFacetPolicy::summary());
+sf_check('排序模式合法', in_array(MaterialFacetPolicy::rank(), ['price', 'lead', 'persona'], true), MaterialFacetPolicy::rank());
+
+$rankRows = [
+    ['price' => 9.0, 'lead_time_days' => 9, 'grade' => 'C', 'item_condition' => 'used'],
+    ['price' => 5.0, 'lead_time_days' => 2, 'grade' => 'A', 'item_condition' => 'new'],
+    ['price' => 7.0, 'lead_time_days' => 5, 'grade' => 'B', 'item_condition' => 'surplus'],
+];
+$buyerRank = MaterialFacetRanker::sort($rankRows, 'persona', 'buyer');
+sf_check('采购排序：交期优先', $buyerRank[0]['lead_time_days'] === 2, (string) $buyerRank[0]['lead_time_days']);
+$qualityRank = MaterialFacetRanker::sort($rankRows, 'persona', 'quality');
+sf_check('质检排序：A 级优先', $qualityRank[0]['grade'] === 'A', (string) $qualityRank[0]['grade']);
+$engineerRank = MaterialFacetRanker::sort($rankRows, 'persona', 'engineer');
+sf_check('工程师排序：A 级优先', $engineerRank[0]['grade'] === 'A');
+$priceRank = MaterialFacetRanker::sort($rankRows, 'price');
+sf_check('显式价格排序不受角色影响', $priceRank[0]['price'] === 5.0);
+$learned = MaterialFacetPolicy::specOrder('resistor');
+$idxPolicy = MaterialFacetIndex::build($rows, 'resistor', [], 'engineer', $subs);
+sf_check('分面首组遵循学到的顺序', ($idxPolicy['groups'][0]['key'] ?? '') === ($learned[0] ?? ''), (string) ($idxPolicy['groups'][0]['key'] ?? ''));
+
 echo PHP_EOL . '结果：' . $pass . ' 通过 / ' . $fail . ' 失败' . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
