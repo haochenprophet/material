@@ -804,7 +804,11 @@ final class PdoIssueRepository
             $this->pdo->prepare('INSERT INTO sc_issue_saved_view (owner_user_id,name,scope_type,filters_json,visibility) VALUES (?,?,?,?,?)')
                 ->execute([$userId, $name, $scope, $json, $visibility]);
             return (int) $this->pdo->lastInsertId();
-        } catch (Throwable $e) { throw new RuntimeException('保存视图失败：' . $e->getMessage()); }
+        } catch (Throwable $e) {
+            // 不把底层 SQL/连接错误原文返回给调用方；日志保留完整堆栈。
+            AppLog::warning(__FILE__, $e);
+            throw new RuntimeException('保存视图失败', 0, $e);
+        }
     }
 
     /** @return array<int,array<string,mixed>> */
