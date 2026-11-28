@@ -60,11 +60,16 @@ final class PdoSupplierRepository
     /** @return array{suppliers:int,qualified:int,valid_qualifications:int,avg_rating:float} */
     public function summary(): array
     {
+        $row = $this->pdo->query("SELECT
+            (SELECT COUNT(*) FROM sc_supplier) AS suppliers,
+            (SELECT COUNT(*) FROM sc_supplier WHERE status IN ('qualified','active')) AS qualified,
+            (SELECT COUNT(*) FROM sc_supplier_qualification WHERE status='valid') AS valid_qualifications,
+            (SELECT COALESCE(AVG(rating),0) FROM sc_supplier) AS avg_rating")->fetch(PDO::FETCH_ASSOC) ?: [];
         return [
-            'suppliers' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_supplier')->fetchColumn(),
-            'qualified' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_supplier WHERE status IN ('qualified','active')")->fetchColumn(),
-            'valid_qualifications' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_supplier_qualification WHERE status='valid'")->fetchColumn(),
-            'avg_rating' => (float) $this->pdo->query('SELECT COALESCE(AVG(rating),0) FROM sc_supplier')->fetchColumn(),
+            'suppliers' => (int) ($row['suppliers'] ?? 0),
+            'qualified' => (int) ($row['qualified'] ?? 0),
+            'valid_qualifications' => (int) ($row['valid_qualifications'] ?? 0),
+            'avg_rating' => (float) ($row['avg_rating'] ?? 0),
         ];
     }
 }

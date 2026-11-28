@@ -78,11 +78,16 @@ final class PdoBuyerCrmRepository
     /** @return array{customers:int,contacts:int,open_opportunities:int,pipeline:float} */
     public function summary(): array
     {
+        $row = $this->pdo->query("SELECT
+            (SELECT COUNT(*) FROM sc_customer) AS customers,
+            (SELECT COUNT(*) FROM sc_contact) AS contacts,
+            (SELECT COUNT(*) FROM sc_opportunity WHERE status='open') AS open_opportunities,
+            (SELECT COALESCE(SUM(amount),0) FROM sc_opportunity WHERE status='open') AS pipeline")->fetch(PDO::FETCH_ASSOC) ?: [];
         return [
-            'customers' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_customer')->fetchColumn(),
-            'contacts' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_contact')->fetchColumn(),
-            'open_opportunities' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_opportunity WHERE status='open'")->fetchColumn(),
-            'pipeline' => (float) $this->pdo->query("SELECT COALESCE(SUM(amount),0) FROM sc_opportunity WHERE status='open'")->fetchColumn(),
+            'customers' => (int) ($row['customers'] ?? 0),
+            'contacts' => (int) ($row['contacts'] ?? 0),
+            'open_opportunities' => (int) ($row['open_opportunities'] ?? 0),
+            'pipeline' => (float) ($row['pipeline'] ?? 0),
         ];
     }
 }
