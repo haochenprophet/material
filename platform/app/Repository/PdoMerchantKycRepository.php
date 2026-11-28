@@ -19,11 +19,13 @@ final class PdoMerchantKycRepository
     }
 
     /** @return array<int, array<string, mixed>> */
-    public function all(): array
+    public function all(int $limit = 500): array
     {
+        $limit = max(1, min(1000, $limit));
         $sql = 'SELECT k.*, s.name AS store_name, s.slug, s.status AS store_status
                 FROM merchant_kyc k JOIN store s ON s.id=k.store_id
-                ORDER BY k.status=\'pending\' DESC, k.id ASC';
+                ORDER BY k.status=\'pending\' DESC, k.id ASC
+                LIMIT ' . $limit;
         return $this->pdo->query($sql)->fetchAll() ?: [];
     }
 

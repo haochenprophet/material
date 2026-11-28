@@ -182,6 +182,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 122 | `app/Repository/PdoIssueRepository.php` | transition/tracking/ensureTraceSeed 已加载 issue，再调 w5h2 重复 find | 抽出 w5h2For(id, issue)，三条路径复用已加载行；批量 seed 每个少 1 次查询 | issue-5w2h 11 / issue-trace 21 / issue-operations 30 PASS |
 | 123 | `app/Repository/PdoIssueRepository.php` | 批量 ensureTraceSeeds 逐条 find/exists/查 5W2H/insert，最多 500×(4+) 查询 | 批量预加载 issue 与 5W2H 行，复用 seedTraceFor；仅插入/事件按条执行 | issue-trace 22 / issue-center-ui 53 PASS |
 | 124 | `app/Repository/PdoEnterprise360Repository.php` | 角色查询与成员计数分 2 次；上次直接 UNION 又因测试库无成员表回退 | 先探测成员表：存在时角色+成员 UNION 合并，缺失时只查角色；角色顺序用子查询保留 | enterprise-360 30 PASS |
+| 125 | `app/Repository/PdoMerchantKycRepository.php` | 后台 KYC 列表全量拉取并渲染，认证记录增长后页面膨胀 | all() 增加默认 LIMIT 500（上限1000） | merchant-kyc 9 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
