@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+/** 质检 AQL 字段持久化（只更新已存在的 sc_inspection 记录，不删除）。 */
+final class PdoQualityInspectionRepository
+{
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    public function attachMetrics(int $inspectionId, ?int $sampleSize, ?int $defectQty, ?float $aql, ?string $level, ?string $disposition): bool
+    {
+        if ($inspectionId < 1) { throw new InvalidArgumentException('检验记录非法'); }
+        if ($sampleSize !== null && $sampleSize < 0) { throw new InvalidArgumentException('样本量非法'); }
+        if ($defectQty !== null && ($defectQty < 0 || ($sampleSize !== null && $defectQty > $sampleSize))) {
+            throw new InvalidArgumentException('不良数不能超过样本量');
+        }
+        if ($aql !== null && ($aql <= 0 || $aql > 10)) { throw new InvalidArgumentException('AQL 非法'); }
+        if ($disposition !== null && !in_array($disposition, ['accept', 'concession', 'reject'], true)) {
+            throw new InvalidArgumentException('处置结论非法');
+        }
+        $stmt = $this->pdo->prepare('UPDATE sc_inspection SET sample_size=?, defect_qty=?, aql=?, inspection_level=?, disposition=? WHERE id=?');
+        $stmt->execute([$sampleSize, $defectQty, $aql, $level, $disposition, $inspectionId]);
+        return $stmt->rowCount() > 0;
+    }
+}

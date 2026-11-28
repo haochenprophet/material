@@ -2114,8 +2114,14 @@ final class CuiRouter
                 $repo = new PdoSupplyChainRepository(Database::pdo());
                 $lot = $repo->findLot($lotId);
                 if ($lot === null) { throw new RuntimeException('批次不存在'); }
+                $aql = (float) ($_POST['aql'] ?? 1.0);
+                $defectQty = max(0, (int) ($_POST['defect_qty'] ?? 0));
+                $plan = (new AqlSamplingService())->plan(max(1, (int) ($lot['quantity'] ?? 1)), $aql);
+                if ($defectQty > $plan['sample_size']) { throw new InvalidArgumentException('不良数不能超过建议样本量'); }
+                $disposition = $result === 'pass' ? 'accept' : ($result === 'concession' ? 'concession' : 'reject');
                 $id = $repo->inspect($lotId, (int) ($lot['project_id'] ?? 0), 'IQC', $qty, $result, $inspector, trim((string) ($_POST['defect_code'] ?? '')) ?: null, trim((string) ($_POST['notes'] ?? '')) ?: null);
-                AppLog::info('quality.inspection.create', ['user_id' => Auth::id(), 'inspection_id' => $id, 'lot_id' => $lotId, 'result' => $result]);
+                (new PdoQualityInspectionRepository(Database::pdo()))->attachMetrics($id, (int) $plan['sample_size'], $defectQty, $aql, (string) $plan['level'], $disposition);
+                AppLog::info('quality.inspection.create', ['user_id' => Auth::id(), 'inspection_id' => $id, 'lot_id' => $lotId, 'result' => $result, 'sample_size' => (int) $plan['sample_size'], 'defect_qty' => $defectQty, 'aql' => $aql]);
                 Cui::flash('quality_result', '质检记录已创建：#' . $id . '（' . $result . '）');
             } catch (Throwable $e) {
                 Cui::flash('quality_error', '质检录入失败：' . $e->getMessage());

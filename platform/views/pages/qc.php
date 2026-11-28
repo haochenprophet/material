@@ -36,6 +36,8 @@ if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($erro
 echo '<div class="kpis">';
 echo '<div class="kpi"><b>' . CuiHtml::e($resultLabel) . '</b><span>检验结论</span><em>' . CuiHtml::e((string) ($record['inspection_type'] ?? '')) . '</em></div>';
 echo '<div class="kpi"><b>' . (int) ($record['quantity'] ?? 0) . '</b><span>检验数量</span></div>';
+echo '<div class="kpi"><b>' . ($record['sample_size'] !== null ? (int) $record['sample_size'] : 'N/A') . '</b><span>样本量</span><em>' . ($record['aql'] !== null ? 'AQL ' . CuiHtml::e((string) $record['aql']) : '未记录 AQL') . '</em></div>';
+echo '<div class="kpi"><b>' . ($record['defect_qty'] !== null ? (int) $record['defect_qty'] : 'N/A') . '</b><span>不良数</span><em>' . CuiHtml::e((string) ($record['disposition'] ?? '未判定')) . '</em></div>';
 echo '<div class="kpi"><b>' . CuiHtml::e((string) ($record['inspector'] ?? '未指定')) . '</b><span>检验人</span></div>';
 echo '<div class="kpi"><b>' . CuiHtml::e((string) ($record['defect_code'] ?? '无')) . '</b><span>缺陷码</span></div>';
 echo '</div>';

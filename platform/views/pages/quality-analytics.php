@@ -65,6 +65,8 @@ if ($lots === []) {
     echo '<div class="filter-group"><label for="qc-result">结论</label><select class="input" id="qc-result" name="result"><option value="pass">合格</option><option value="concession">让步接收</option><option value="fail">不合格</option></select></div>';
     echo '<div class="filter-group"><label for="qc-inspector">检验人</label><input class="input" id="qc-inspector" name="inspector" required></div>';
     echo '<div class="filter-group"><label for="qc-defect">缺陷码</label><input class="input" id="qc-defect" name="defect_code" placeholder="选填"></div>';
+    echo '<div class="filter-group"><label for="qc-aql">AQL</label><input class="input" id="qc-aql" type="number" name="aql" min="0.01" max="10" step="0.01" value="1.0"></div>';
+    echo '<div class="filter-group"><label for="qc-defect-qty">不良数</label><input class="input" id="qc-defect-qty" type="number" name="defect_qty" min="0" step="1" value="0"></div>';
     echo '<div class="filter-group"><label for="qc-notes">备注</label><input class="input" id="qc-notes" name="notes" placeholder="选填"></div>';
     echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存检验', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
     echo '<p class="hint">结论 fail 会将批次置为 blocked；concession 置为 quarantine；pass 置为 available。</p>';
