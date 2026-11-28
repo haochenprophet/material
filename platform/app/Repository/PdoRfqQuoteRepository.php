@@ -165,8 +165,8 @@ final class PdoRfqQuoteRepository
             if (mb_strlen($q) > 60) {
                 throw new InvalidArgumentException('查询词最长 60 字符');
             }
-            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
-            $clause .= ' AND (rfq_no LIKE ? OR title LIKE ?)';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $clause .= " AND (rfq_no LIKE ? ESCAPE '!' OR title LIKE ? ESCAPE '!')";
             $args[] = $like;
             $args[] = $like;
         }

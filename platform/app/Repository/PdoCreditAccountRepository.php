@@ -155,8 +155,8 @@ final class PdoCreditAccountRepository
             if (mb_strlen($q) > 60) {
                 throw new InvalidArgumentException('查询词最长 60 字符');
             }
-            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
-            $clause .= ' AND (account_no LIKE ? OR buyer_name LIKE ? OR org_name LIKE ?)';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $clause .= " AND (account_no LIKE ? ESCAPE '!' OR buyer_name LIKE ? ESCAPE '!' OR org_name LIKE ? ESCAPE '!')";
             $args[] = $like;
             $args[] = $like;
             $args[] = $like;

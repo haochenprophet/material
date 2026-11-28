@@ -215,6 +215,7 @@ rq_check('RFQ 第二页不重叠', count($page2['items']) === 1 && array_interse
 rq_check('RFQ 非法游标拒绝', rq_throws(static fn () => $repo->listRfqs([], 'bad-cursor', 5)));
 rq_check('RFQ 状态过滤', count($repo->listRfqs(['status' => 'open'], null, 10)['items']) === 1);
 rq_check('RFQ 关键词过滤', count($repo->listRfqs(['q' => '电阻'], null, 10)['items']) === 1);
+rq_check('RFQ 关键词通配符不放大', count($repo->listRfqs(['q' => '%'], null, 10)['items']) === 0);
 rq_check('RFQ 来源需求过滤', count($repo->listRfqs(['requirement_no' => 'PR-20261126-0001'], null, 10)['items']) === 1);
 rq_check('RFQ 非法状态过滤拒绝', rq_throws(static fn () => $repo->listRfqs(['status' => 'weird'])));
 

@@ -135,6 +135,7 @@ ca_check('第二页不重叠', count($page2['items']) === 1 && array_intersect(a
 ca_check('非法游标拒绝', ca_throws(static fn () => $repo->listAccounts([], 'bad', 5)));
 ca_check('按风险等级过滤', count($repo->listAccounts(['risk_level' => 'high'], null, 10)['items']) === 1);
 ca_check('按买家过滤', count($repo->listAccounts(['buyer_id' => 7], null, 10)['items']) === 1);
+ca_check('信用账户关键词通配符不放大', count($repo->listAccounts(['q' => '%'], null, 10)['items']) === 0);
 ca_check('非法状态过滤拒绝', ca_throws(static fn () => $repo->listAccounts(['status' => 'weird'])));
 $summary = $repo->summary();
 ca_check('汇总总数与额度口径', $summary['total'] === 3 && abs($summary['limit_total'] - 820000.0) < 0.01 && abs($summary['available_total'] - 544000.0) < 0.01);
