@@ -59,6 +59,7 @@ final class CuiRouter
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
             '/admin/profitability' => ['view' => 'admin-profitability', 'permission' => 'admin.view', 'layout' => ['title' => '盈利驾驶舱', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/service-charges' => ['view' => 'admin-service-charges', 'permission' => 'admin.view', 'layout' => ['title' => '服务收入', 'active' => 'admin', 'variant' => 'admin']],
+            '/admin/notifications' => ['view' => 'admin-notifications', 'permission' => 'admin.view', 'layout' => ['title' => '通知队列', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
             '/admin/categories' => ['view' => 'admin-categories', 'permission' => 'admin.view', 'layout' => ['title' => '品类管理', 'active' => 'admin-categories', 'variant' => 'admin']],
             '/admin/api-tokens' => ['view' => 'admin-api-tokens', 'permission' => 'admin.view', 'layout' => ['title' => 'API Token', 'active' => 'admin-api-tokens', 'variant' => 'admin']],
@@ -2283,6 +2284,18 @@ final class CuiRouter
                 }
             } catch (Throwable $e) { Cui::flash('order_error', $om[2] === 'pay' ? '支付失败：' . $e->getMessage() : ($om[2] === 'cancel' ? '取消失败：' . $e->getMessage() : '结算失败：' . $e->getMessage())); }
             header('Location: ' . Cui::url('/orders/' . rawurlencode($om[1])));
+            return;
+        }
+
+        if ($path === '/admin/notifications/retry' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) { http_response_code(403); return; }
+            try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $n = (new NotificationQueue(Database::pdo()))->retryFailed(100);
+                Cui::flash('notification_notice', '已重投 ' . $n . ' 条失败通知');
+            } catch (Throwable $e) { Cui::flash('notification_error', '重投失败：' . $e->getMessage()); }
+            header('Location: ' . Cui::url('/admin/notifications'));
             return;
         }
 
