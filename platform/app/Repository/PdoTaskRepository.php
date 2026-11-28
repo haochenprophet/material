@@ -40,7 +40,13 @@ final class PdoTaskRepository
         $progress = max(0, min(100, $progress));
         $stmt = $this->pdo->prepare('UPDATE sc_task SET status=?,progress=?,updated_at=CURRENT_TIMESTAMP WHERE id=?');
         $stmt->execute([$status, $progress, $id]);
-        if ($stmt->rowCount() === 0) { throw new RuntimeException('任务不存在'); }
+        if ($stmt->rowCount() === 0) {
+            // MySQL 同秒同值更新可能返回 0；用存在性区分“无变化”和“不存在”。
+            $exists = $this->pdo->prepare('SELECT 1 FROM sc_task WHERE id=? LIMIT 1');
+            $exists->execute([$id]);
+            if ($exists->fetchColumn() === false) { throw new RuntimeException('任务不存在'); }
+            return;
+        }
         $this->log($id, $userId, $status, $note);
     }
 
