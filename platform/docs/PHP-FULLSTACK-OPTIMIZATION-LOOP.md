@@ -149,6 +149,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 89 | `app/Repository/PdoEnterpriseMaterialRepository.php` | 企业物料汇总请求统计与采购额分 2 次查询 | 采购额改为聚合子查询，合并为 1 次 | enterprise-material-flow 14 PASS |
 | 90 | `app/Repository/PdoBuyerCrmRepository.php` `PdoSupplierRepository.php` | 买家 CRM/供应商汇总各 4 次 COUNT/SUM 查询 | 改为 1 次多子查询聚合 | buyer-crm 8 / supplier-qualification 32 PASS |
 | 91 | `app/Repository/PdoPriceComparisonRepository.php` | 比价汇总把全部比价行拉回 PHP 逐行累加 | 改为 SQL GROUP BY 聚合后只处理少量分组 | batch18-price-comparison 69 PASS |
+| 92 | `app/Repository/PdoMaterialMasterRepository.php` | 物料主数据汇总 4 次 COUNT 查询 | 改为 1 次多子查询聚合 | material-master 8 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

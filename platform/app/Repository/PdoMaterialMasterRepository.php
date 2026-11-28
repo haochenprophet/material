@@ -51,11 +51,16 @@ final class PdoMaterialMasterRepository
     /** @return array{total:int,active:int,nrnd:int,eol:int} */
     public function summary(): array
     {
+        $row = $this->pdo->query("SELECT
+            (SELECT COUNT(*) FROM sc_material) AS total,
+            (SELECT COUNT(*) FROM sc_material WHERE lifecycle='active') AS active,
+            (SELECT COUNT(*) FROM sc_material WHERE lifecycle='nrnd') AS nrnd,
+            (SELECT COUNT(*) FROM sc_material WHERE lifecycle IN ('eol','obsolete')) AS eol")->fetch(PDO::FETCH_ASSOC) ?: [];
         return [
-            'total' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_material')->fetchColumn(),
-            'active' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_material WHERE lifecycle='active'")->fetchColumn(),
-            'nrnd' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_material WHERE lifecycle='nrnd'")->fetchColumn(),
-            'eol' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_material WHERE lifecycle IN ('eol','obsolete')")->fetchColumn(),
+            'total' => (int) ($row['total'] ?? 0),
+            'active' => (int) ($row['active'] ?? 0),
+            'nrnd' => (int) ($row['nrnd'] ?? 0),
+            'eol' => (int) ($row['eol'] ?? 0),
         ];
     }
 }
