@@ -442,17 +442,18 @@ final class PdoIssueRepository
         if (!in_array($type, ['public', 'internal'], true)) { throw new InvalidArgumentException('评论类型非法'); }
         $issue = $this->find($issueId);
         if ($issue === null || (string) $issue['state'] === 'closed') { throw new RuntimeException('问题不存在或已关闭'); }
-        $this->pdo->beginTransaction();
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         try {
             $stmt = $this->pdo->prepare('INSERT INTO sc_issue_note (issue_id,user_id,note_type,body,meta_json) VALUES (?,?,?,?,?)');
             $stmt->execute([$issueId, $userId, $type, $body, $meta === [] ? null : json_encode($meta, JSON_UNESCAPED_UNICODE)]);
             $id = (int) $this->pdo->lastInsertId();
             $this->pdo->prepare('UPDATE sc_issue SET first_response_at=COALESCE(first_response_at,CURRENT_TIMESTAMP),updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
             $this->event($issueId, $userId, 'note_added', [], ['note_id' => $id, 'type' => $type], $type === 'internal' ? '内部备注' : '公开回复');
-            $this->pdo->commit();
+            if ($own) { $this->pdo->commit(); }
             $this->notifyStakeholders($issueId, $userId, 'note:' . $id);
             return $id;
-        } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
+        } catch (Throwable $e) { if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
     }
 
     public function assign(int $issueId, int $assigneeId, ?int $actorId = null): void
@@ -642,19 +643,27 @@ final class PdoIssueRepository
         $url = trim((string) ($media['url'] ?? ''));
         if (!str_starts_with($url, '/uploads/')) { throw new InvalidArgumentException('附件地址非法'); }
         if (!in_array($visibility, ['public', 'internal'], true)) { $visibility = 'public'; }
-        $stmt = $this->pdo->prepare('INSERT INTO sc_issue_attachment (issue_id,uploader_user_id,kind,url,original_name,mime,size_bytes,sha256,visibility) VALUES (?,?,?,?,?,?,?,?,?)');
-        $stmt->execute([
-            $issueId, $userId,
-            in_array((string) ($media['type'] ?? ''), ['image', 'video', 'file'], true) ? (string) $media['type'] : 'file',
-            $url, mb_substr((string) ($media['name'] ?? 'attachment'), 0, 255),
-            mb_substr((string) ($media['mime'] ?? ''), 0, 120), (int) ($media['size'] ?? 0),
-            (string) ($media['sha256'] ?? '') !== '' ? (string) $media['sha256'] : null,
-            $visibility,
-        ]);
-        $id = (int) $this->pdo->lastInsertId();
-        $this->event($issueId, $userId, 'attachment_added', [], ['attachment_id' => $id, 'name' => (string) ($media['name'] ?? ''), 'visibility' => $visibility], '新增附件');
-        $this->pdo->prepare('UPDATE sc_issue SET updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
-        return $id;
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
+        try {
+            $stmt = $this->pdo->prepare('INSERT INTO sc_issue_attachment (issue_id,uploader_user_id,kind,url,original_name,mime,size_bytes,sha256,visibility) VALUES (?,?,?,?,?,?,?,?,?)');
+            $stmt->execute([
+                $issueId, $userId,
+                in_array((string) ($media['type'] ?? ''), ['image', 'video', 'file'], true) ? (string) $media['type'] : 'file',
+                $url, mb_substr((string) ($media['name'] ?? 'attachment'), 0, 255),
+                mb_substr((string) ($media['mime'] ?? ''), 0, 120), (int) ($media['size'] ?? 0),
+                (string) ($media['sha256'] ?? '') !== '' ? (string) $media['sha256'] : null,
+                $visibility,
+            ]);
+            $id = (int) $this->pdo->lastInsertId();
+            $this->event($issueId, $userId, 'attachment_added', [], ['attachment_id' => $id, 'name' => (string) ($media['name'] ?? ''), 'visibility' => $visibility], '新增附件');
+            $this->pdo->prepare('UPDATE sc_issue SET updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$issueId]);
+            if ($own) { $this->pdo->commit(); }
+            return $id;
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
     }
 
     /** 重建最近 N 天的日粒度问题指标；只写预聚合表，不删业务数据。 */
