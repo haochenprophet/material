@@ -61,6 +61,7 @@ $checks = [
     'category_pages' => PLATFORM_PATH . '/tests/category-pages.php',
     'spec_facets' => PLATFORM_PATH . '/tests/spec-facets.php',
     'spec_finder' => PLATFORM_PATH . '/tests/spec-finder.php',
+    'category_visuals' => PLATFORM_PATH . '/tests/category-visuals.php',
     'category_admin' => PLATFORM_PATH . '/tests/category-admin.php',
     'legacy_parts' => PLATFORM_PATH . '/tests/legacy-parts.php',
     'automation_queue' => PLATFORM_PATH . '/tests/automation-queue.php',

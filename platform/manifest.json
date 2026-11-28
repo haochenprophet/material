@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T22:37:06+08:00",
+    "generated_at": "2026-11-28T22:37:21+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2582,9 +2582,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 20923,
-            "sha256": "d19d23809d7fb953c9ba9fab19aaf87514fb7b9819b92808ca61dc1ebc21c8a1",
-            "mtime": "2026-11-28T22:30:18+08:00"
+            "size": 20996,
+            "sha256": "ac471c2c1b97032a8c242ff94aecb5954b337d6d44ac6dccd9d9f041d02d77aa",
+            "mtime": "2026-11-28T22:37:09+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
