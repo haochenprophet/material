@@ -198,20 +198,30 @@ final class PdoIssueRepository
         $rows = $this->pdo->query("SELECT s.*, i.issue_no, i.state, i.status_code, i.sla_due_at FROM sc_issue_sla s JOIN sc_issue i ON i.id=s.issue_id WHERE i.state='open' AND s.paused_at IS NULL AND s.escalation_level < 3")->fetchAll(PDO::FETCH_ASSOC) ?: [];
         $out = [];
         $now = time();
-        foreach ($rows as $row) {
-            $due = strtotime((string) ($row['resolution_due_at'] ?: $row['sla_due_at'] ?: ''));
-            if ($due === false) { continue; }
-            $level = $now >= $due ? 3 : ($now >= $due - 3600 ? 2 : ($now >= $due - 14400 ? 1 : 0));
-            if ($level <= (int) ($row['escalation_level'] ?? 0)) { continue; }
-            $out[] = ['issue_id' => (int) $row['issue_id'], 'issue_no' => (string) ($row['issue_no'] ?? ''), 'level' => $level];
-            if ($apply) {
+        $own = $apply && $rows !== [] && !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
+        try {
+            foreach ($rows as $row) {
+                $due = strtotime((string) ($row['resolution_due_at'] ?: $row['sla_due_at'] ?: ''));
+                if ($due === false) { continue; }
+                $level = $now >= $due ? 3 : ($now >= $due - 3600 ? 2 : ($now >= $due - 14400 ? 1 : 0));
+                if ($level <= (int) ($row['escalation_level'] ?? 0)) { continue; }
+                if (!$apply) {
+                    $out[] = ['issue_id' => (int) $row['issue_id'], 'issue_no' => (string) ($row['issue_no'] ?? ''), 'level' => $level];
+                    continue;
+                }
                 // 选择与落库之间问题可能已关闭：更新条件再次校验 state，避免给已关闭问题记升级。
                 $upd = $this->pdo->prepare("UPDATE sc_issue_sla SET escalation_level=?, last_escalated_at=CURRENT_TIMESTAMP WHERE issue_id=? AND escalation_level<? AND EXISTS (SELECT 1 FROM sc_issue WHERE id=? AND state='open')");
                 $upd->execute([$level, (int) $row['issue_id'], $level, (int) $row['issue_id']]);
                 if ($upd->rowCount() > 0) {
                     $this->event((int) $row['issue_id'], null, 'sla_escalated', ['level' => (int) $row['escalation_level']], ['level' => $level], 'SLA 升级到 L' . $level);
+                    $out[] = ['issue_id' => (int) $row['issue_id'], 'issue_no' => (string) ($row['issue_no'] ?? ''), 'level' => $level];
                 }
             }
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
         }
         return $out;
     }
