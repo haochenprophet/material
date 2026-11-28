@@ -80,6 +80,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 20 | `app/Repository/PdoFinanceRepository.php` | 买家汇总 orders 与 items 分 2 次查询 | 合并为 1 次，items 用子查询 | finance-summary 14 PASS |
 | 21 | `app/Repository/PdoCanonicalMaterialRepository.php` | 列表每行 2 个相关子查询取最新 listing | 改为 LEFT JOIN + NOT EXISTS 单次连接 | canonical-materials 7 PASS |
 | 22 | `app/Data/DataConsistencyChecker.php` | 关键检查 SQL 执行失败被降级为 warning，数据一致性仍可能显示 ok | 保留原 severity；关键检查 skipped 计入 critical，不再误报通过 | data-consistency 9 PASS |
+| 23 | `app/Repository/PdoCanonicalMaterialRepository.php` | 物料覆盖率 summary 分 3 次查询 | 合并为 1 次聚合 + 子查询 | canonical-materials 7 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
