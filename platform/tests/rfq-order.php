@@ -20,6 +20,7 @@ $pdo->exec('CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT, uuid
 $pdo->exec('CREATE TABLE sales_order_line (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER, line_no INTEGER, material_id INTEGER, listing_id INTEGER, qty REAL, unit_price REAL, tax_rate REAL, amount REAL, status TEXT)');
 $pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT UNIQUE, order_id INTEGER, channel TEXT, amount REAL, currency TEXT, status TEXT, idempotency_key TEXT UNIQUE, external_id TEXT, paid_at TEXT)');
 $pdo->exec('CREATE TABLE stock_reservation (id INTEGER PRIMARY KEY AUTOINCREMENT, material_id INTEGER, warehouse_id INTEGER, lot_id INTEGER, qty REAL, ref_type TEXT, ref_id TEXT, line_no INTEGER, status TEXT, expires_at TEXT)');
+$pdo->exec('CREATE TABLE stock_balance (material_id INTEGER, warehouse_id INTEGER, lot_id INTEGER, on_hand REAL, reserved REAL)');
 $pdo->exec("INSERT INTO org_member (org_id,user_id,status) VALUES (4,2,'active')");
 $pdo->exec("INSERT INTO store (id,org_id) VALUES (6,9)");
 $pdo->exec("INSERT INTO sc_supplier (code,org_id) VALUES ('S1',9)");
@@ -34,6 +35,7 @@ ro_check('授标生成订单', count($orders) === 1 && $orders[0]['duplicate'] =
 ro_check('订单归属供应商组织', $orders[0]['seller_org_id'] === 9);
 ro_check('订单落库', (int) $pdo->query('SELECT COUNT(*) FROM sales_order')->fetchColumn() === 1);
 ro_check('listing 预占', (float) $pdo->query('SELECT quantity FROM listing WHERE id=1')->fetchColumn() === 8.0);
+ro_check('stock_balance 自动建账', (float) $pdo->query('SELECT reserved FROM stock_balance WHERE material_id=1 AND warehouse_id=1')->fetchColumn() === 2.0);
 $again = $svc->convert('RFQ-1', $award, 2);
 ro_check('重复授标不重复下单', count($again) === 1 && $again[0]['duplicate'] === true && (int) $pdo->query('SELECT COUNT(*) FROM sales_order')->fetchColumn() === 1);
 $bad = false; try { $svc->convert('RFQ-1', ['awarded' => false], 2); } catch (Throwable) { $bad = true; }

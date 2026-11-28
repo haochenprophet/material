@@ -40,17 +40,29 @@ final class PdoSalesOrderRepository
                     $listingId = (int) ($it['listing_id'] ?? 0);
                     if ($listingId < 1) { continue; }
                     $qty = (float) $it['qty'];
-                    $wh = $this->pdo->prepare('SELECT warehouse_id FROM listing WHERE id=? AND deleted_at IS NULL LIMIT 1');
+                    $wh = $this->pdo->prepare('SELECT warehouse_id,quantity FROM listing WHERE id=? AND deleted_at IS NULL LIMIT 1');
                     $wh->execute([$listingId]);
-                    $warehouseId = (int) ($wh->fetchColumn() ?: 0);
+                    $listingRow = $wh->fetch(PDO::FETCH_ASSOC);
+                    if (!is_array($listingRow)) { throw new RuntimeException('listing 不存在：#' . $listingId); }
+                    $warehouseId = (int) ($listingRow['warehouse_id'] ?? 0);
+                    $listingQty = (float) ($listingRow['quantity'] ?? 0);
                     $upd = $this->pdo->prepare('UPDATE listing SET quantity=quantity-? WHERE id=? AND quantity>=? AND deleted_at IS NULL');
                     $upd->execute([$qty, $listingId, $qty]);
                     if ($upd->rowCount() !== 1) { throw new RuntimeException('库存不足，无法预占 listing #' . $listingId); }
                     $this->pdo->prepare("INSERT INTO stock_reservation (material_id,warehouse_id,lot_id,qty,ref_type,ref_id,line_no,status,expires_at) VALUES (?,?,0,?,'order',?,?,'active',?)")
                         ->execute([(int) $it['material_id'], $warehouseId, $qty, $orderNo, $i + 1, date('Y-m-d H:i:s', time() + 86400)]);
                     try {
-                        $this->pdo->prepare('UPDATE stock_balance SET reserved=reserved+? WHERE material_id=? AND warehouse_id=? AND lot_id=0')
-                            ->execute([$qty, (int) $it['material_id'], $warehouseId]);
+                        $bal = $this->pdo->prepare('UPDATE stock_balance SET reserved=reserved+? WHERE material_id=? AND warehouse_id=? AND lot_id=0');
+                        $bal->execute([$qty, (int) $it['material_id'], $warehouseId]);
+                        if ($bal->rowCount() === 0) {
+                            try {
+                                $this->pdo->prepare('INSERT INTO stock_balance (material_id,warehouse_id,lot_id,on_hand,reserved) VALUES (?,?,0,?,?)')
+                                    ->execute([(int) $it['material_id'], $warehouseId, $listingQty, $qty]);
+                            } catch (Throwable) {
+                                $this->pdo->prepare('UPDATE stock_balance SET reserved=reserved+? WHERE material_id=? AND warehouse_id=? AND lot_id=0')
+                                    ->execute([$qty, (int) $it['material_id'], $warehouseId]);
+                            }
+                        }
                     } catch (Throwable) { }
                 }
             }
