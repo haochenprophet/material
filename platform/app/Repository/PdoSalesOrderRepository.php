@@ -111,7 +111,12 @@ final class PdoSalesOrderRepository
         if (!in_array($status, $allowed, true)) { throw new InvalidArgumentException('订单状态非法'); }
         $stmt = $this->pdo->prepare('UPDATE sales_order SET status=? WHERE order_no=?');
         $stmt->execute([$status, $orderNo]);
-        if ($stmt->rowCount() === 0) { throw new RuntimeException('订单不存在'); }
+        if ($stmt->rowCount() === 0) {
+            // MySQL 对“状态未变化”的 UPDATE 返回 0；与“订单不存在”区分开。
+            if ($this->find($orderNo) === null) {
+                throw new RuntimeException('订单不存在');
+            }
+        }
     }
 
     /** @return array<int,array<string,mixed>> */
