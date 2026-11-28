@@ -1326,3 +1326,42 @@ body.emoji-open{overflow:hidden}
 
 @media(max-width:1280px){.dev-page .dev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dev-page .dev-card{min-height:120px}}
 @media(max-width:1280px) and (min-width:821px){.dev-page .dev-hero{grid-template-columns:minmax(0,1fr) auto}.dev-page .dev-metrics{gap:14px}}
+
+/* 全部问题一览：页面容器、宽屏收敛、移动端表格卡片化 */
+.issue-overview-page{max-width:1360px;margin:0 auto}
+.issue-overview-page .overview-kpis{gap:10px}
+.issue-overview-page .issue-overview-filters{align-items:end}
+.issue-overview-page .issue-overview-filters .field{flex:1 1 145px;min-width:132px}
+.issue-overview-page .trace-overview-wrap{max-width:100%}
+@media(max-width:760px){
+ .issue-overview-page .trace-overview-wrap{overflow:visible;border:0;background:transparent}
+ .issue-overview-page .overview-table{min-width:0;width:100%;display:block;border:0;background:transparent}
+ .issue-overview-page .overview-table thead{display:none}
+ .issue-overview-page .overview-table tbody{display:flex;flex-direction:column;gap:8px}
+ .issue-overview-page .overview-table tr{display:block;border:1px solid #e5e5ea;border-radius:10px;background:#fff;padding:6px 9px}
+ .issue-overview-page .overview-table td{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;padding:6px 0;text-align:right;font-size:11px}
+ .issue-overview-page .overview-table td:before{content:"";color:#64748b;font-weight:700;font-size:10px;text-align:left;flex:0 0 auto}
+ .issue-overview-page .overview-table td:nth-child(1):before{content:"ISS"}
+ .issue-overview-page .overview-table td:nth-child(2):before{content:"标题"}
+ .issue-overview-page .overview-table td:nth-child(3):before{content:"类型 / 角色"}
+ .issue-overview-page .overview-table td:nth-child(4):before{content:"状态"}
+ .issue-overview-page .overview-table td:nth-child(5):before{content:"优先级"}
+ .issue-overview-page .overview-table td:nth-child(6):before{content:"Trace 进度"}
+ .issue-overview-page .overview-table td:nth-child(7):before{content:"阻塞"}
+ .issue-overview-page .overview-table td:nth-child(8):before{content:"关键"}
+ .issue-overview-page .overview-table td:nth-child(9):before{content:"5W2H"}
+ .issue-overview-page .overview-table td:nth-child(10):before{content:"更新时间"}
+ .issue-overview-page .overview-table td:nth-child(11):before{content:"操作"}
+ .issue-overview-page .overview-table td:nth-child(2),.issue-overview-page .overview-table td:nth-child(9){display:block;text-align:left}
+ .issue-overview-page .overview-table td:nth-child(2):before,.issue-overview-page .overview-table td:nth-child(9):before{display:block;margin-bottom:3px}
+ .issue-overview-page .overview-table td:nth-child(6) .overview-trace-row{flex:1}
+ .issue-overview-page .overview-table td:nth-child(11){border-top:1px dashed #e5e5ea;margin-top:2px;padding-top:8px;justify-content:flex-end}
+ .issue-overview-page .overview-table td:nth-child(11):before{display:none}
+}
+
+.issue-overview-page .issue-overview-filters{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.issue-overview-page .issue-overview-filter-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.issue-overview-page .issue-overview-filter-fields .field{min-width:0;margin:0}
+.issue-overview-page .issue-overview-filters .filter-actions{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:1100px){.issue-overview-page .issue-overview-filter-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.issue-overview-page .issue-overview-filter-fields{grid-template-columns:1fr}.issue-overview-page .issue-overview-filters .filter-actions .btn{flex:1}}

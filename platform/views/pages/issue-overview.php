@@ -100,6 +100,7 @@ $kpiUrl = static function (array $params): string {
     $query = array_filter($params, static fn ($v): bool => $v !== '' && $v !== 'all');
     return '/issues/overview' . ($query === [] ? '' : '?' . http_build_query($query));
 };
+echo '<div class="issue-overview-page">';
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => '全部问题一览']]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
 echo CuiPageHeader::render([
@@ -132,6 +133,7 @@ if ($uid < 1) {
 <section class="service-panel">
   <div class="section-head"><h2>筛选与排序</h2><span>共 <?= count($filtered) ?> / <?= count($rows) ?> 个问题<?= count($rows) > 200 ? '（表格最多显示前 200 个）' : '' ?></span></div>
   <form method="get" action="<?= Cui::url('/issues/overview') ?>" class="issue-overview-filters">
+    <div class="issue-overview-filter-fields">
     <label class="field"><span>搜索</span><input class="input" name="q" value="<?= CuiHtml::e($filters['q']) ?>" placeholder="ISS 号 / 标题"></label>
     <label class="field"><span>状态</span><select class="input" name="status"><option value="">全部</option><?php foreach ($statusOptions as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['status'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
     <label class="field"><span>类型</span><select class="input" name="type"><option value="">全部</option><?php foreach (PdoIssueRepository::TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['type'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
@@ -140,6 +142,7 @@ if ($uid < 1) {
     <label class="field"><span>Trace</span><select class="input" name="trace"><?php foreach ($traceFilterLabels as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['trace'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
     <label class="field"><span>5W2H</span><select class="input" name="w5h2"><?php foreach ($w5h2Labels as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['w5h2'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
     <label class="field"><span>排序</span><select class="input" name="sort"><?php foreach ($sortLabels as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['sort'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
+    </div>
     <div class="filter-actions"><?= CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) ?><a class="btn" href="<?= Cui::url('/issues/overview') ?>">重置</a></div>
   </form>
 </section>
@@ -177,3 +180,5 @@ if ($uid < 1) {
     </div>
   <?php endif; ?>
 </section>
+
+<?php echo '</div>'; ?>
