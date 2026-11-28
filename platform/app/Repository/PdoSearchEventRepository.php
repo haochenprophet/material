@@ -327,7 +327,7 @@ final class PdoSearchEventRepository
                 continue;
             }
             $parsed = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $value);
-            if ($parsed === false) {
+            if ($parsed === false || $parsed->format('Y-m-d H:i:s') !== $value) {
                 throw new InvalidArgumentException($key . ' 时间格式非法');
             }
             $where[] = 'occurred_at ' . $op . ' ?';

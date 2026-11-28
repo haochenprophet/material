@@ -135,6 +135,7 @@ sa_check('非法游标拒绝', sa_throws(static fn () => $repo->list([], 'not-a-
 sa_check('非法事件类型拒绝', sa_throws(static fn () => $repo->record(['event_id' => 'evt_bad_0001', 'event' => 'unknown'])));
 sa_check('非法 event_id 拒绝', sa_throws(static fn () => $repo->record(['event_id' => 'x', 'event' => 'search_query'])));
 sa_check('非法 occurred_at 拒绝', sa_throws(static fn () => $repo->record(['event_id' => 'evt_bad_0002', 'event' => 'search_query', 'occurred_at' => '2026/01/01'])));
+sa_check('非法日期筛选拒绝', sa_throws(static fn () => $repo->count(['since' => '2026-02-30 00:00:00'])));
 sa_check('position 上限拒绝', sa_throws(static fn () => $repo->record(['event_id' => 'evt_bad_0003', 'event' => 'result_click', 'position' => 5000])));
 $summary = $repo->summary();
 sa_check('汇总事件分类', $summary['total'] === 6 && $summary['by_event']['search_query'] === 3 && $summary['by_event']['result_click'] === 1 && $summary['by_event']['zero_result'] === 2);
