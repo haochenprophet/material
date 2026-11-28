@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T19:00:01+08:00",
+    "generated_at": "2026-11-28T19:03:27+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5264,7 +5264,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T18:56:29+08:00"
+            "mtime": "2026-11-28T19:00:34+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7483,13 +7483,13 @@
         },
         "tests/db-live.php": {
             "size": 2398,
-            "sha256": "6f4ee0938d492ad05bd708008b67518cb718a67ae970497cbde275be8b34e94b",
-            "mtime": "2026-11-28T12:42:28+08:00"
+            "sha256": "7ea3c8a73bfd8d1cc804a02887bb08886fe0a25ba3cdee421402cf1d1fac9e5f",
+            "mtime": "2026-11-28T19:03:26+08:00"
         },
         "tests/db-optimization.php": {
             "size": 3541,
-            "sha256": "8c941d2f0e936ea3e8c678e3526e99f75e38534d7674b0c1fb3c02049d024039",
-            "mtime": "2026-11-28T12:42:28+08:00"
+            "sha256": "531a24bec812eae085f4b0b062e426a2317befd25b739285f5df28dbac45b3d4",
+            "mtime": "2026-11-28T19:03:26+08:00"
         },
         "tests/db-php-consistency.php": {
             "size": 3718,
