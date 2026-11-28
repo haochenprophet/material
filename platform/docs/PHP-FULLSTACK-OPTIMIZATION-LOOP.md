@@ -102,6 +102,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 42 | `app/Repository/PdoFileRepository.php` | 关联行未变化时 rowCount=0，`lastInsertId()` 可能是旧值，返回错误 link id | 关联写入后统一回查实际 id，失败显式抛错 | file-management 84 PASS |
 | 43 | `app/Repository/PdoSearchFallbackRepository.php` | `latestHealth` 时间损坏时 age_seconds=0，监控误判为刚刚探活 | 严格校验时间，损坏时 age_seconds=null | batch17-search-degradation 108 PASS |
 | 44 | `app/Repository/PdoRfqQuoteRepository.php` | RFQ 汇总 RFQ 状态 + 报价统计分 2 次查询 | UNION ALL 合并为 1 次查询 | rfq 相关 85/133 PASS |
+| 45 | `app/Repository/PdoIssueRepository.php` | `resumeSla` 无条件结算，并发恢复会重复累计暂停时长/重复事件 | 事务 + `paused_at IS NOT NULL` 条件更新，rowCount 才结算 | issue-operations 28 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

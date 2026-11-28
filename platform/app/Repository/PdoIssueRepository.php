@@ -122,13 +122,27 @@ final class PdoIssueRepository
         if ($info === null || empty($info['paused_at'])) { return false; }
         $paused = max(0, time() - (int) strtotime((string) $info['paused_at']));
         $seconds = (int) ($info['paused_seconds'] ?? 0) + $paused;
-        $this->pdo->prepare('UPDATE sc_issue_sla SET paused_at=NULL, paused_seconds=?, pause_reason=NULL WHERE issue_id=?')->execute([$seconds, $issueId]);
-        $due = strtotime((string) ($info['resolution_due_at'] ?? '')) + $paused;
-        if ($due > 0) {
-            $this->pdo->prepare('UPDATE sc_issue SET sla_due_at=? WHERE id=?')->execute([date('Y-m-d H:i:s', $due), $issueId]);
-            $this->pdo->prepare('UPDATE sc_issue_sla SET resolution_due_at=? WHERE issue_id=?')->execute([date('Y-m-d H:i:s', $due), $issueId]);
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
+        try {
+            // 条件更新防并发双重恢复：只有仍处于暂停态的那次调用才能结算 paused_seconds。
+            $stmt = $this->pdo->prepare('UPDATE sc_issue_sla SET paused_at=NULL, paused_seconds=?, pause_reason=NULL WHERE issue_id=? AND paused_at IS NOT NULL');
+            $stmt->execute([$seconds, $issueId]);
+            if ($stmt->rowCount() < 1) {
+                if ($own) { $this->pdo->commit(); }
+                return false;
+            }
+            $due = strtotime((string) ($info['resolution_due_at'] ?? '')) + $paused;
+            if ($due > 0) {
+                $this->pdo->prepare('UPDATE sc_issue SET sla_due_at=? WHERE id=?')->execute([date('Y-m-d H:i:s', $due), $issueId]);
+                $this->pdo->prepare('UPDATE sc_issue_sla SET resolution_due_at=? WHERE issue_id=?')->execute([date('Y-m-d H:i:s', $due), $issueId]);
+            }
+            $this->event($issueId, $actorId, 'sla_resumed', [], ['paused_seconds' => $seconds], $reason !== '' ? $reason : 'SLA 恢复');
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
         }
-        $this->event($issueId, $actorId, 'sla_resumed', [], ['paused_seconds' => $seconds], $reason !== '' ? $reason : 'SLA 恢复');
         return true;
     }
 

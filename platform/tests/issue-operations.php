@@ -35,6 +35,7 @@ io_check('SLA 暂停', $repo->pauseSla($id, 1, '等物流') && $repo->slaInfo($i
 $before = $repo->find($id)['sla_due_at'];
 io_check('SLA 恢复', $repo->resumeSla($id, 1, '物流恢复'));
 io_check('SLA 恢复延长截止', strtotime((string) $repo->find($id)['sla_due_at']) >= strtotime((string) $before));
+io_check('SLA 重复恢复不重复结算', !$repo->resumeSla($id, 1, '重复恢复'));
 $id2 = $repo->create(['title' => '质检异常', 'description' => '批次划伤', 'issue_type' => 'quality', 'priority' => 'urgent', 'severity' => 'S1', 'reporter_user_id' => 7], 7);
 io_check('紧急问题升级队列', $repo->find($id2)['queue_code'] === 'escalation');
 $token = $repo->inviteCsat($id);
