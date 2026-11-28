@@ -35,7 +35,11 @@ final class InvoiceActionService
         $samePeriod = $issuedAt === '' || substr($issuedAt, 0, 7) === date('Y-m');
         $result = $engine->transition($invoice, InvoiceTaxEngine::ACTION_VOID, ['reason' => $reason, 'voided_at' => date('Y-m-d H:i:s'), 'same_period' => $samePeriod]);
         if (!$result['ok']) { throw new RuntimeException((string) $result['message']); }
-        $this->pdo->prepare("UPDATE invoice SET status='void', red_reason=? WHERE id=? AND status='issued'")->execute([$reason, $id]);
+        $voidStmt = $this->pdo->prepare("UPDATE invoice SET status='void', red_reason=? WHERE id=? AND status='issued'");
+        $voidStmt->execute([$reason, $id]);
+        if ($voidStmt->rowCount() < 1) {
+            throw new RuntimeException('发票状态已变化，请刷新后重试');
+        }
         return ['invoice_no' => (string) $row['invoice_no'], 'status' => 'void', 'reason' => $reason];
     }
 
@@ -56,7 +60,11 @@ final class InvoiceActionService
         $result = $engine->transition($invoice, InvoiceTaxEngine::ACTION_RED, ['red_gross' => $amount, 'reason' => $reason, 'red_at' => date('Y-m-d H:i:s')]);
         if (!$result['ok']) { throw new RuntimeException((string) $result['message']); }
         $updated = (array) ($result['invoice'] ?? $invoice);
-        $this->pdo->prepare('UPDATE invoice SET status=?, red_amount=?, red_reason=? WHERE id=?')->execute([(string) ($updated['status'] ?? 'red'), (float) ($updated['red_amount'] ?? $amount), $reason, $id]);
+        $stmt = $this->pdo->prepare('UPDATE invoice SET status=?, red_amount=?, red_reason=? WHERE id=? AND status=? AND red_amount=?');
+        $stmt->execute([(string) ($updated['status'] ?? 'red'), (float) ($updated['red_amount'] ?? $amount), $reason, $id, (string) ($invoice['status'] ?? ''), (float) ($invoice['red_amount'] ?? 0)]);
+        if ($stmt->rowCount() < 1) {
+            throw new RuntimeException('发票状态已变化，请刷新后重试');
+        }
         return ['invoice_no' => (string) $row['invoice_no'], 'status' => (string) ($updated['status'] ?? 'red'), 'red_amount' => (float) ($updated['red_amount'] ?? $amount)];
     }
 }

@@ -137,6 +137,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 77 | `app/Domain/OrderSettlementActionService.php` | 支付后库存核销/服务费失败被静默吞掉，无补偿线索 | 失败写 warning 日志留痕，不误回滚已支付资金 | order-lifecycle 12 PASS |
 | 78 | `app/Domain/CommissionSettlementService.php` | 结算幂等命中时返回 commission/service_fee=0，与真实结算不一致 | 回读既有 settlement 的佣金/服务费/净额返回 | order-fulfillment 6 PASS |
 | 79 | `app/Data/OrderLifecycleService.php` | 订单已完成后再结算直接抛错，无幂等返回 | 先按订单查既有 settlement_line，命中返回真实结算值 + duplicate | order-lifecycle 13 PASS |
+| 80 | `app/Domain/InvoiceActionService.php` | 作废/红冲 UPDATE 不校验影响行数，并发重复操作可静默成功/重复红冲 | UPDATE 带原状态与 red_amount 条件，rowCount=0 抛状态已变化 | invoice-action 5 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
