@@ -2149,7 +2149,9 @@ final class CuiRouter
                 $disposition = $result === 'pass' ? 'accept' : ($result === 'concession' ? 'concession' : 'reject');
                 $id = $repo->inspect($lotId, (int) ($lot['project_id'] ?? 0), 'IQC', $qty, $result, $inspector, trim((string) ($_POST['defect_code'] ?? '')) ?: null, trim((string) ($_POST['notes'] ?? '')) ?: null);
                 (new PdoQualityInspectionRepository(Database::pdo()))->attachMetrics($id, (int) $plan['sample_size'], $defectQty, $aql, (string) $plan['level'], $disposition);
-                AppLog::info('quality.inspection.create', ['user_id' => Auth::id(), 'inspection_id' => $id, 'lot_id' => $lotId, 'result' => $result, 'sample_size' => (int) $plan['sample_size'], 'defect_qty' => $defectQty, 'aql' => $aql]);
+                $supplierId = (int) ($_POST['supplier_id'] ?? 0);
+                if ($supplierId > 0) { (new PdoQualityInspectionRepository(Database::pdo()))->attachSupplier($id, $supplierId); }
+                AppLog::info('quality.inspection.create', ['user_id' => Auth::id(), 'inspection_id' => $id, 'lot_id' => $lotId, 'result' => $result, 'sample_size' => (int) $plan['sample_size'], 'defect_qty' => $defectQty, 'aql' => $aql, 'supplier_id' => $supplierId]);
                 Cui::flash('quality_result', '质检记录已创建：#' . $id . '（' . $result . '）');
             } catch (Throwable $e) {
                 Cui::flash('quality_error', '质检录入失败：' . $e->getMessage());

@@ -67,7 +67,7 @@ echo '<div class="kv"><b>状态</b><span>' . CuiHtml::e((string) $specVerificati
 if ($specFileKey !== '') { echo '<p><a class="btn btn-sm" href="' . Cui::url('/files/view?key=' . rawurlencode($specFileKey)) . '">查看规格书文件 →</a></p>'; }
 echo '<p class="hint">仅对比文件中心 datasheet 的 SHA-256 与版本；不读取外部证书、不做 OCR/签章验证。</p></section>';
 echo '<div class="dev-columns"><section class="service-panel"><div class="section-head"><h2>批次信息</h2><span>只读</span></div><div class="kv">';
-foreach (['物料' => (string) ($record['material_name'] ?? $record['material_part'] ?? '未提供'), '批次号' => (string) ($record['lot_no'] ?? '未关联'), '项目' => (string) ($record['project_name'] ?? '未关联'), '批次状态' => (string) ($record['lot_status'] ?? '未知'), '检验时间' => (string) ($record['created_at'] ?? '')] as $k => $v) {
+foreach (['物料' => (string) ($record['material_name'] ?? $record['material_part'] ?? '未提供'), '供应商' => (string) ($record['supplier_name'] ?? '未关联'), '批次号' => (string) ($record['lot_no'] ?? '未关联'), '项目' => (string) ($record['project_name'] ?? '未关联'), '批次状态' => (string) ($record['lot_status'] ?? '未知'), '检验时间' => (string) ($record['created_at'] ?? '')] as $k => $v) {
     echo '<b>' . CuiHtml::e($k) . '</b><span>' . CuiHtml::e($v !== '' ? $v : '未提供') . '</span>';
 }
 echo '</div><p class="hint">检测项、照片和抽样方案（AQL）仍待接入；规格书验真只校验文件 SHA/版本，不生成演示结论。</p></section>';

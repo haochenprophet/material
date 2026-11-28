@@ -23,4 +23,13 @@ final class PdoQualityInspectionRepository
         $stmt->execute([$sampleSize, $defectQty, $aql, $level, $disposition, $inspectionId]);
         return $stmt->rowCount() > 0;
     }
+
+    public function attachSupplier(int $inspectionId, ?int $supplierId): bool
+    {
+        if ($inspectionId < 1) { throw new InvalidArgumentException('检验记录非法'); }
+        if ($supplierId !== null && $supplierId < 1) { throw new InvalidArgumentException('供应商非法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_inspection SET supplier_id=? WHERE id=?');
+        $stmt->execute([$supplierId, $inspectionId]);
+        return $stmt->rowCount() > 0;
+    }
 }

@@ -4,11 +4,13 @@ declare(strict_types=1);
 $summary = ['total' => 0, 'pass' => 0, 'fail' => 0, 'concession' => 0, 'rate' => null, 'defects' => [], 'lots' => []];
 $error = null;
 $lots = [];
+$suppliers = [];
 if (Database::configured()) {
     try {
         $pdo = Database::pdo();
         $summary = (new QualityPageData($pdo))->summary(1000);
         $lots = $pdo->query('SELECT id, lot_no, material_part, material_name, quantity, status FROM sc_inventory_lot ORDER BY id DESC LIMIT 100')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $suppliers = $pdo->query('SELECT id,code,name FROM sc_supplier ORDER BY id DESC LIMIT 100')->fetchAll(PDO::FETCH_ASSOC) ?: [];
     } catch (Throwable $e) { $error = $e->getMessage(); }
 }
 $qualityOk = Cui::flash('quality_result');
@@ -63,6 +65,9 @@ if ($lots === []) {
     echo '</select></div>';
     echo '<div class="filter-group"><label for="qc-qty">检验数量</label><input class="input" id="qc-qty" type="number" name="quantity" min="0.01" step="0.01" required></div>';
     echo '<div class="filter-group"><label for="qc-result">结论</label><select class="input" id="qc-result" name="result"><option value="pass">合格</option><option value="concession">让步接收</option><option value="fail">不合格</option></select></div>';
+    echo '<div class="filter-group"><label for="qc-supplier">供应商</label><select class="input" id="qc-supplier" name="supplier_id"><option value="0">未关联</option>';
+    foreach ($suppliers as $sp) { echo '<option value="' . (int) $sp['id'] . '">' . CuiHtml::e((string) $sp['code'] . ' · ' . (string) $sp['name']) . '</option>'; }
+    echo '</select></div>';
     echo '<div class="filter-group"><label for="qc-inspector">检验人</label><input class="input" id="qc-inspector" name="inspector" required></div>';
     echo '<div class="filter-group"><label for="qc-defect">缺陷码</label><input class="input" id="qc-defect" name="defect_code" placeholder="选填"></div>';
     echo '<div class="filter-group"><label for="qc-aql">AQL</label><input class="input" id="qc-aql" type="number" name="aql" min="0.01" max="10" step="0.01" value="1.0"></div>';

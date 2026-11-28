@@ -8,17 +8,23 @@ declare(strict_types=1);
 final class SupplierScorecardService
 {
     /** @return array<string,mixed> */
-    public function build(array $supplier, array $qualifications = [], array $kyc = [], ?string $today = null): array
+    public function build(array $supplier, array $qualifications = [], array $kyc = [], ?string $today = null, ?array $qualityStats = null): array
     {
         $engine = new SupplierQualification();
         $today = $today ?? date('Y-m-d');
         $risk = $engine->riskScore($supplier, $kyc, $qualifications, ['today' => $today]);
         $profile = $engine->profileCompleteness($supplier);
         $alerts = $engine->expiryAlerts($qualifications, $today);
+        $qualityScore = null;
+        $qualitySamples = 0;
+        if (is_array($qualityStats) && (int) ($qualityStats['total'] ?? 0) > 0 && $qualityStats['rate'] !== null) {
+            $qualityScore = max(0, min(100, (float) $qualityStats['rate']));
+            $qualitySamples = (int) $qualityStats['total'];
+        }
         $dimensions = [
             'compliance' => max(0, 100 - (int) $risk['score']),
             'profile' => max(0, min(100, (int) $profile['score'])),
-            'quality' => null,
+            'quality' => $qualityScore,
             'delivery' => null,
             'price' => null,
         ];
@@ -40,7 +46,8 @@ final class SupplierScorecardService
             'certificate_expiring' => count($alerts['expiring']),
             'certificate_expired' => count($alerts['expired']),
             'manual_rating' => (float) ($supplier['rating'] ?? 0),
-            'source_note' => '合规/档案为真实计算；质量、交期、价格待接入检验/跟单/报价数据。',
+            'quality_samples' => $qualitySamples,
+            'source_note' => '合规/档案/质量来自真实记录；交期、价格待接入跟单/报价数据。',
         ];
     }
 }

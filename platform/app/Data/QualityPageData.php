@@ -14,7 +14,7 @@ final class QualityPageData
         $id = (int) $id;
         if ($id <= 0) { return null; }
         try {
-            $stmt = $this->pdo->prepare('SELECT i.*, l.material_part, l.material_name, l.lot_no, l.quantity AS lot_quantity, l.status AS lot_status, p.name AS project_name FROM sc_inspection i LEFT JOIN sc_inventory_lot l ON l.id=i.lot_id LEFT JOIN project p ON p.id=i.project_id WHERE i.id=? LIMIT 1');
+            $stmt = $this->pdo->prepare('SELECT i.*, l.material_part, l.material_name, l.lot_no, l.quantity AS lot_quantity, l.status AS lot_status, p.name AS project_name, sp.name AS supplier_name FROM sc_inspection i LEFT JOIN sc_inventory_lot l ON l.id=i.lot_id LEFT JOIN project p ON p.id=i.project_id LEFT JOIN sc_supplier sp ON sp.id=i.supplier_id WHERE i.id=? LIMIT 1');
             $stmt->execute([$id]);
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
             return is_array($row) ? $row : null;
