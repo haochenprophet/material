@@ -463,3 +463,5 @@ if ($dbProduct !== null && $commentEntityId !== '') {
 echo '</div>';
 
 echo '<div class="sticky-buy"><div class="price-lg">' . CuiHtml::e($d['price']) . ' <small>/ ' . CuiHtml::e($d['unit']) . '</small></div>' . CuiButton::render(['label' => '询价', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 询价')]) . CuiButton::render(['label' => '购买咨询', 'variant' => 'primary', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 购买咨询')]) . '</div>';
+?>
+<script src="<?= CuiHtml::e(Cui::asset('js/file-preview.js')) ?>" defer></script>

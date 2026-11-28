@@ -182,3 +182,5 @@ echo '<li>下载走鉴权：未登录只能通过分享令牌下载；公开文�
 echo '<li>每次下载写入审计表 sc_file_download，并累计文件/分享下载次数。</li>';
 echo '<li>所有可见性、分类、大小限制与配额由 FilePolicy 统一约束，超限拒绝且不落元数据。</li>';
 echo '</ul></section>';
+?>
+<script src="<?= CuiHtml::e(Cui::asset('js/file-preview.js')) ?>" defer></script>

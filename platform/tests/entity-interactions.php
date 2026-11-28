@@ -70,4 +70,9 @@ foreach (['store'=>'1','buyer'=>'7','seller'=>'3','enterprise'=>'6','material'=>
     $st = $s->state($t, $i, 7);
     ei_check('实体解析 ' . $t, $st['entity_type'] === $t && $st['entity_id'] === $i);
 }
+$demoBom = $s->state('bom', 'demo-bom', 7);
+ei_check('演示 BOM 互动保留', $demoBom['entity_id'] === 'demo-bom');
+$badBom = false;
+try { $s->state('bom', 'not-a-real-bom-code', 7); } catch (Throwable) { $badBom = true; }
+ei_check('不存在的 BOM code 拒绝', $badBom);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

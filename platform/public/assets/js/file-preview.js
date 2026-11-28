@@ -114,13 +114,15 @@
     closing = true;
     var trigger = document.querySelector('[data-preview-close]');
     var target = resolveTarget(trigger);
+    var useBack = canGoBack(target);
+    window.__dshPreviewLastClose = { target: target, canBack: useBack, at: Date.now() };
 
     if (window.opener && !window.opener.closed) {
       try { window.close(); } catch (err) { /* 继续走页面内返回 */ }
     }
 
     var before = window.location.href;
-    if (canGoBack(target)) {
+    if (useBack) {
       window.history.back();
       // 部分浏览器/场景（无 bfcache、历史被替换）back 不生效：600ms 后仍在预览页则显式 replace。
       window.setTimeout(function () {
@@ -134,6 +136,11 @@
   }
 
   function bind() {
+    var previewMode = !!document.querySelector('[data-preview-close]');
+    if (!previewMode) {
+      bindSourcePage();
+      return;
+    }
     var buttons = document.querySelectorAll('[data-preview-close]');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener('click', function (event) {
@@ -156,6 +163,105 @@
       closing = false;
     });
     window.__dshFilePreviewReady = true;
+    // 只读诊断入口：自动化测试/排障用，不改变任何行为。
+    window.__dshPreviewCloseDebug = {
+      resolve: function () {
+        var trigger = document.querySelector('[data-preview-close]');
+        var target = resolveTarget(trigger);
+        return {
+          ready: window.__dshFilePreviewReady === true,
+          target: target,
+          canBack: canGoBack(target),
+          referrer: document.referrer || '',
+          historyLength: window.history.length,
+        };
+      },
+      state: function () {
+        return {
+          closing: closing,
+          href: window.location.href,
+          lastClose: window.__dshPreviewLastClose || null,
+        };
+      },
+    };
+  }
+
+  /* ------------------------------------------------------------------
+   * 来源页：记录“进入预览前的滚动位置”，关闭预览回来后精确还原。
+   * 不依赖 bfcache（headless/部分浏览器会整页重载），也不改 URL。
+   * ------------------------------------------------------------------ */
+  var SCROLL_KEY = 'dshFilePreviewScroll';
+  var restoring = false;
+
+  function pageKey() {
+    return window.location.pathname + window.location.search;
+  }
+
+  function rememberScroll() {
+    try {
+      window.sessionStorage.setItem(SCROLL_KEY, JSON.stringify({
+        path: pageKey(),
+        scrollY: window.scrollY || window.pageYOffset || 0,
+        at: Date.now(),
+      }));
+    } catch (err) { /* 隐私模式/禁用存储时静默降级 */ }
+  }
+
+  function restoreScroll() {
+    if (restoring) { return; }
+    try {
+      var raw = window.sessionStorage.getItem(SCROLL_KEY);
+      if (!raw) { return; }
+      var saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') { window.sessionStorage.removeItem(SCROLL_KEY); return; }
+      if (String(saved.path || '') !== pageKey()) { return; }
+      if (Date.now() - Number(saved.at || 0) > 120000) { window.sessionStorage.removeItem(SCROLL_KEY); return; }
+      // 带锚点返回时交给浏览器定位到锚点（如 /p/{id}#spec-sheet），不强行覆盖。
+      if (window.location.hash) { window.sessionStorage.removeItem(SCROLL_KEY); return; }
+      restoring = true;
+      var target = Math.max(0, Number(saved.scrollY) || 0);
+      var tries = 0;
+      (function apply() {
+        window.scrollTo(0, target);
+        tries++;
+        if (tries < 4) {
+          // 浏览器可能在本轮事件后再恢复一次滚动，多次校正直到稳定。
+          window.setTimeout(apply, 120);
+        } else {
+          try { window.sessionStorage.removeItem(SCROLL_KEY); } catch (err) { /* ignore */ }
+          restoring = false;
+        }
+      })();
+    } catch (err) { restoring = false; }
+  }
+
+  function scheduleRestore() {
+    window.requestAnimationFrame(function () {
+      window.setTimeout(restoreScroll, 0);
+    });
+  }
+
+  function bindSourcePage() {
+    // 捕获阶段记录点击时的滚动位置（不阻止默认导航）。
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest) { return; }
+      var link = target.closest('a[href]');
+      if (!link) { return; }
+      var href = link.getAttribute('href') || '';
+      if (href.indexOf('/files/view') === -1) { return; }
+      rememberScroll();
+    }, true);
+    // 同页 bfcache 恢复、正常加载、以及本函数绑定时都尝试还原。
+    window.addEventListener('pageshow', scheduleRestore);
+    window.addEventListener('load', scheduleRestore);
+    scheduleRestore();
+    window.__dshPreviewSourceReady = true;
+    window.__dshPreviewSourceDebug = function () {
+      var raw = null;
+      try { raw = window.sessionStorage.getItem(SCROLL_KEY); } catch (err) { raw = null; }
+      return { path: pageKey(), stored: raw, scrollY: window.scrollY || 0 };
+    };
   }
 
   if (document.readyState === 'loading') {

@@ -40,9 +40,13 @@ final class EntityInteractionService
         [$type, $id] = $this->normalize($type, $id);
         if ($type === 'ui') { return true; }
         if ($type === 'bom') {
-            if (!ctype_digit($id)) { return true; }
-            try { $s = $this->pdo->prepare('SELECT 1 FROM sc_bom WHERE id=? LIMIT 1'); $s->execute([(int) $id]); return $s->fetchColumn() !== false; }
-            catch (Throwable) { return false; }
+            // 演示 BOM 没有数据库行；仅显式 demo-bom 允许互动，其余非数字按 code 校验。
+            if ($id === 'demo-bom') { return true; }
+            try {
+                if (ctype_digit($id)) { $s = $this->pdo->prepare('SELECT 1 FROM sc_bom WHERE id=? LIMIT 1'); $s->execute([(int) $id]); }
+                else { $s = $this->pdo->prepare('SELECT 1 FROM sc_bom WHERE code=? LIMIT 1'); $s->execute([$id]); }
+                return $s->fetchColumn() !== false;
+            } catch (Throwable) { return false; }
         }
         try {
             if ($type === 'store') {

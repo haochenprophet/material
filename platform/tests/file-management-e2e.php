@@ -406,13 +406,24 @@ try {
 
     /* 12. 文件名超链接 + 预览页 + 原始内容 */
     $listPage = fm_http('GET', $base . '/files', null, $aliceJar);
-    fm_check('文件名渲染为预览链接', preg_match('#<a href="/files/view\?key=[a-f0-9]{32}"[^>]*>spec-e2e\.csv</a>#', $listPage['body']) === 1);
+    fm_check('文件名渲染为预览链接', preg_match('#<a href="/files/view\?key=[a-f0-9]{32}[^"]*"[^>]*>spec-e2e\.csv</a>#', $listPage['body']) === 1);
+    fm_check('列表预览链接携带 return 参数', str_contains($listPage['body'], '&return=%2Ffiles'));
     $viewUrl = '/files/view?key=' . rawurlencode($fileKey);
     $viewPage = fm_http('GET', $base . $viewUrl, null, $aliceJar);
     fm_check('预览页可访问', $viewPage['status'] === 200 && str_contains($viewPage['body'], '预览'));
     fm_check('预览页渲染 CSV 内容', str_contains($viewPage['body'], 'FM-E2E-001') && str_contains($viewPage['body'], '<table'));
     fm_check('预览页含版本历史与在线编辑入口', str_contains($viewPage['body'], '版本历史') && str_contains($viewPage['body'], '在线编辑'));
     fm_check('预览页单一 h1', substr_count($viewPage['body'], '<h1') === 1);
+    fm_check('预览页加载 CSP 安全关闭脚本', str_contains($viewPage['body'], '/assets/js/file-preview.js') && !preg_match('#<script(?![^>]*\bsrc=)(?![^>]*\bnonce=)[^>]*>#', $viewPage['body']));
+    fm_check('关闭按钮带服务端 return', str_contains($viewPage['body'], 'data-preview-close') && str_contains($viewPage['body'], 'data-return="/files"'));
+    $evilReturn = fm_http('GET', $base . '/files/view?key=' . rawurlencode($fileKey) . '&return=' . rawurlencode('https://evil.example/x'), null, $aliceJar);
+    $evilDetail = '';
+    if (preg_match_all('/.{0,100}evil\.example.{0,100}/s', $evilReturn['body'], $evilMatches) > 0) { $evilDetail = implode(' | ', array_slice($evilMatches[0], 0, 2)); }
+    fm_check('外站 return 被服务端拒绝', str_contains($evilReturn['body'], 'data-return="/files"') && !str_contains($evilReturn['body'], 'evil.example'), $evilDetail);
+    $selfReturn = fm_http('GET', $base . '/files/view?key=' . rawurlencode($fileKey) . '&return=' . rawurlencode('/files/view?key=x'), null, $aliceJar);
+    fm_check('自引用 return 被服务端拒绝', str_contains($selfReturn['body'], 'data-return="/files"'));
+    $customReturn = fm_http('GET', $base . '/files/view?key=' . rawurlencode($fileKey) . '&return=' . rawurlencode('/files?pv=1'), null, $aliceJar);
+    fm_check('显式 return 透传到关闭按钮', str_contains($customReturn['body'], 'data-return="/files?pv=1"'));
     $rawResp = fm_http('GET', $base . '/files/raw?key=' . rawurlencode($fileKey), null, $aliceJar);
     fm_check('raw 内联返回原文', $rawResp['status'] === 200 && $rawResp['body'] === $content && str_contains($rawResp['headers'], 'Content-Disposition: inline'));
     $anonView = fm_http('GET', $base . $viewUrl, null, $anonJar, false);
@@ -557,14 +568,14 @@ try {
     /* 18. 物料规格书入口：文件中心优先；待审 listing 仅店主可见 */
     $dsPath = '/p/' . $listingId . '/datasheet';
     $dsOwnerView = fm_http('GET', $base . $dsPath, null, $daveJar, false);
-    fm_check('店主查看规格书跳文件中心预览', $dsOwnerView['status'] === 302 && str_contains($dsOwnerView['headers'], '/files/view?key=' . $sellKey), 'status=' . $dsOwnerView['status']);
+    fm_check('店主查看规格书跳文件中心预览', $dsOwnerView['status'] === 302 && str_contains($dsOwnerView['headers'], '/files/view?key=' . $sellKey) && str_contains($dsOwnerView['headers'], 'return='), 'status=' . $dsOwnerView['status']);
     $dsOwnerDownload = fm_http('GET', $base . $dsPath . '?download=1', null, $daveJar, false);
     fm_check('店主下载规格书跳文件中心下载', $dsOwnerDownload['status'] === 302 && str_contains($dsOwnerDownload['headers'], '/files/download?key=' . $sellKey));
     $dsOther = fm_http('GET', $base . $dsPath, null, $bobJar, false);
     fm_check('待审 listing 规格书对他人不可见', $dsOther['status'] === 404);
     $pdo->prepare("UPDATE listing SET status='listed' WHERE id=?")->execute([$listingId]);
     $dsAnon = fm_http('GET', $base . $dsPath, null, $anonJar, false);
-    fm_check('listed 后匿名预览跳文件中心', $dsAnon['status'] === 302 && str_contains($dsAnon['headers'], '/files/view?key=' . $sellKey));
+    fm_check('listed 后匿名预览跳文件中心', $dsAnon['status'] === 302 && str_contains($dsAnon['headers'], '/files/view?key=' . $sellKey) && str_contains($dsAnon['headers'], 'return='));
     $dsAnonDownload = fm_http('GET', $base . $dsPath . '?download=1', null, $anonJar, false);
     fm_check('listed 后匿名下载跳文件中心', $dsAnonDownload['status'] === 302 && str_contains($dsAnonDownload['headers'], '/files/download?key=' . $sellKey));
     $dsFileView = fm_http('GET', $base . '/files/view?key=' . rawurlencode($sellKey), null, $daveJar);

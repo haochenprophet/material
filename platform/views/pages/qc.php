@@ -75,3 +75,5 @@ foreach (['物料' => (string) ($record['material_name'] ?? $record['material_pa
 }
 echo '</div><p class="hint">检测项、照片和抽样方案（AQL）仍待接入；规格书验真只校验文件 SHA/版本，不生成演示结论。</p></section>';
 echo '<section class="service-panel"><div class="section-head"><h2>备注</h2><span>检验记录</span></div><p>' . CuiHtml::e((string) ($record['notes'] ?? '无备注')) . '</p></section></div>';
+?>
+<script src="<?= CuiHtml::e(Cui::asset('js/file-preview.js')) ?>" defer></script>

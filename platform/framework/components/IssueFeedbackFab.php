@@ -10,11 +10,11 @@ final class IssueFeedbackFab
         $path = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
         if (preg_match('#^/(issues|login|logout|health|ui|accessibility)(?:/|$)#', $path) === 1) { return ''; }
         [$channel, $refType, $label] = self::context($path);
-        $refId = trim((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_QUERY));
+        $refId = mb_substr($path, 0, 80);
         $query = [
             'source_channel' => $channel,
             'source_ref_type' => $refType,
-            'source_ref_id' => $refId !== '' ? mb_substr($refId, 0, 80) : mb_substr($path, 0, 80),
+            'source_ref_id' => $refId,
             'title' => '页面问题反馈：' . $label,
             'description' => '来自页面 ' . $path . ' 的问题反馈。',
         ];

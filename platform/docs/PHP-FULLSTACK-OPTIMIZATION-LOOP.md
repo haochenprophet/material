@@ -60,6 +60,8 @@ docs/PHP-AUDIT-INVENTORY.csv
 |---|---|---|---|---|
 | 1 | `app/Repository/PdoLegacyPartRepository.php` | 旧库只读搜索；LIMIT/OFFSET 原为字符串插值 | LIMIT/OFFSET 全部改为绑定参数；4 处 SQL 插值消除 | legacy-parts 13 PASS |
 | 2 | `app/Repository/PdoIssueRepository.php` | SLA 扫描会把已关闭问题继续升级 | 查询只取 `state='open'` 的问题；LEFT JOIN 改 JOIN，避免孤儿 SLA 行被升级 | issue-operations 24 PASS |
+| 3 | `app/Data/EntityInteractionService.php` | 非数字 BOM ID 一律视为存在，任意 code 可互动 | 非数字 BOM 改为按 `sc_bom.code` 校验；显式保留 `demo-bom` 演示页 | entity-interactions 33 PASS |
+| 4 | `framework/components/IssueFeedbackFab.php` | 全站反馈 FAB 把原始 query 写入 `source_ref_id`，外部 return URL 也会被反射进页面 | 只使用规范化 path，不再回显 query | file-management-e2e 117 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
