@@ -460,15 +460,16 @@ final class PdoIssueRepository
         if ($assigneeId < 1) { throw new InvalidArgumentException('处理人非法'); }
         $issue = $this->find($issueId);
         if ($issue === null) { throw new RuntimeException('问题不存在'); }
-        $this->pdo->beginTransaction();
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         try {
             $this->pdo->prepare('UPDATE sc_issue SET assignee_user_id=?, status_code=CASE WHEN status_code=\'triage\' THEN \'todo\' ELSE status_code END, updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$assigneeId, $issueId]);
             $this->watch($issueId, $assigneeId);
             $this->event($issueId, $actorId, 'assigned', ['assignee_user_id' => $issue['assignee_user_id'] ?? null], ['assignee_user_id' => $assigneeId], '分派问题');
             $this->todo($assigneeId, $issueId, 'assigned', 'issue:' . $issueId . ':assigned:' . $assigneeId);
             $this->notify($assigneeId, $issue, 'issue_assigned', ['issue_no' => (string) $issue['issue_no'], 'title' => (string) $issue['title'], 'link' => '/issues/' . $issueId]);
-            $this->pdo->commit();
-        } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) { if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
     }
 
     public function transition(int $issueId, string $status, ?int $actorId = null, string $note = '', bool $force = false): void
@@ -480,6 +481,7 @@ final class PdoIssueRepository
         if ($from !== $status && !in_array($status, self::TRANSITIONS[$from] ?? [], true)) {
             throw new RuntimeException('状态流转不允许');
         }
+        $forcedMissing = null;
         // 5W2H 闭环门禁：进入 done 前必须补齐七维画像、根因、纠正措施与验证结果。
         if ($status === 'done' && $this->hasW5H2()) {
             $gate = Issue5W2H::closureGate($this->w5h2($issueId));
@@ -487,7 +489,7 @@ final class PdoIssueRepository
                 if (!$force) {
                     throw new RuntimeException('闭环资料不完整：' . implode('、', $gate['missing']));
                 }
-                $this->event($issueId, $actorId, 'closure_forced', ['missing' => $gate['missing']], ['status_code' => $status], '强制关闭：闭环资料不完整');
+                $forcedMissing = $gate['missing'];
             }
         }
         $closes = (bool) self::STATUSES[$status][2];
@@ -508,6 +510,9 @@ final class PdoIssueRepository
                 throw new RuntimeException('问题状态已变化，请刷新后重试');
             }
             $this->event($issueId, $actorId, 'status_changed', ['status_code' => $from], ['status_code' => $status], $note !== '' ? mb_substr($note, 0, 500) : '状态变更');
+            if ($forcedMissing !== null) {
+                $this->event($issueId, $actorId, 'closure_forced', ['missing' => $forcedMissing], ['status_code' => $status], '强制关闭：闭环资料不完整');
+            }
             if ($this->hasW5H2()) {
                 if ($status === 'done') {
                     $this->pdo->prepare("UPDATE sc_issue_5w2h SET closed_by=?, closed_at=COALESCE(closed_at,CURRENT_TIMESTAMP), updated_by=?, updated_at=CURRENT_TIMESTAMP WHERE issue_id=?")->execute([$actorId, $actorId, $issueId]);

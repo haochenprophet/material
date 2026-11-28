@@ -108,6 +108,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 48 | `app/Repository/PdoCanonicalMaterialRepository.php` | 并发创建同料号时唯一键异常直接冒泡为 PDOException | 唯一键冲突映射为“料号已存在”业务异常 | canonical-materials 7 PASS |
 | 49 | `app/Repository/PdoIssueRepository.php` | 创建问题先提交事务再写 watcher/事件；并发同幂等键直接 PDOException | watcher/事件并入创建事务；唯一键冲突回查幂等键返回既有问题 | issue-operations 29 PASS |
 | 50 | `app/Repository/PdoRfqQuoteRepository.php` | RFQ 主表与需求行分批插入无事务；报价唯一键冲突只回查编号，不回查 dedupe_key | RFQ+行事务化；报价冲突回查编号或 dedupe_key | rfq 133/7 PASS |
+| 51 | `app/Repository/PdoIssueRepository.php` | 强制关闭事件在事务外先写；assign 无条件 begin 事务，嵌套调用会失败 | 强制事件移入事务成功后写；assign 按外层事务复用 | issue 29/11 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
