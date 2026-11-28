@@ -367,23 +367,27 @@ final class PdoRfqQuoteRepository
     {
         $byStatus = array_fill_keys(RfqQuoteService::RFQ_STATUSES, 0);
         $rfqTotal = 0;
-        $stmt = $this->pdo->query('SELECT status,COUNT(*) AS cnt FROM ' . self::RFQ_TABLE . ' GROUP BY status');
-        foreach (($stmt === false ? [] : $stmt->fetchAll(PDO::FETCH_ASSOC)) ?: [] as $row) {
-            $status = (string) ($row['status'] ?? '');
-            if (array_key_exists($status, $byStatus)) {
-                $byStatus[$status] += (int) ($row['cnt'] ?? 0);
-            }
-            $rfqTotal += (int) ($row['cnt'] ?? 0);
-        }
         $quoteTotal = 0;
         $validTotal = 0;
         $lowest = 0.0;
-        $qStmt = $this->pdo->query('SELECT COUNT(*) AS cnt,COALESCE(SUM(valid),0) AS valid_cnt,MIN(CASE WHEN valid=1 THEN total_amount END) AS lowest FROM ' . self::QUOTE_TABLE);
-        $qRow = $qStmt === false ? false : $qStmt->fetch(PDO::FETCH_ASSOC);
-        if (is_array($qRow)) {
-            $quoteTotal = (int) ($qRow['cnt'] ?? 0);
-            $validTotal = (int) ($qRow['valid_cnt'] ?? 0);
-            $lowest = round((float) ($qRow['lowest'] ?? 0), 2);
+        $stmt = $this->pdo->query(
+            'SELECT status,COUNT(*) AS cnt,NULL AS quote_total,NULL AS valid_cnt,NULL AS lowest FROM ' . self::RFQ_TABLE . ' GROUP BY status'
+            . ' UNION ALL '
+            . 'SELECT NULL AS status,0 AS cnt,COUNT(*) AS quote_total,COALESCE(SUM(valid),0) AS valid_cnt,MIN(CASE WHEN valid=1 THEN total_amount END) AS lowest FROM ' . self::QUOTE_TABLE
+        );
+        foreach (($stmt === false ? [] : $stmt->fetchAll(PDO::FETCH_ASSOC)) ?: [] as $row) {
+            $status = $row['status'] ?? null;
+            if ($status !== null) {
+                $status = (string) $status;
+                if (array_key_exists($status, $byStatus)) {
+                    $byStatus[$status] += (int) ($row['cnt'] ?? 0);
+                }
+                $rfqTotal += (int) ($row['cnt'] ?? 0);
+                continue;
+            }
+            $quoteTotal = (int) ($row['quote_total'] ?? 0);
+            $validTotal = (int) ($row['valid_cnt'] ?? 0);
+            $lowest = round((float) ($row['lowest'] ?? 0), 2);
         }
         return [
             'rfq_total' => $rfqTotal,
