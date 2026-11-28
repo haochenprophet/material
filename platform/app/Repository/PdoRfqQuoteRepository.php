@@ -51,40 +51,52 @@ final class PdoRfqQuoteRepository
         if ($existing !== null) {
             return ['id' => (int) $existing['id'], 'rfq_no' => (string) $existing['rfq_no'], 'created' => false, 'duplicate' => true, 'row' => $existing];
         }
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         try {
-            $stmt = $this->pdo->prepare('INSERT INTO ' . self::RFQ_TABLE
-                . ' (rfq_no,requirement_no,buyer_id,title,currency,status,deadline,invited_count,quote_count,dedupe_key,note,created_at,updated_at,closed_at,awarded_at)'
-                . ' VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-            $stmt->execute([
-                $normalized['rfq_no'],
-                $normalized['requirement_no'],
-                $normalized['buyer_id'],
-                $normalized['title'],
-                $normalized['currency'],
-                $normalized['status'],
-                $normalized['deadline'],
-                count($normalized['supplier_codes']),
-                0,
-                $normalized['dedupe_key'],
-                $normalized['note'],
-                $normalized['created_at'],
-                $normalized['updated_at'],
-                null,
-                null,
-            ]);
-        } catch (PDOException) {
-            $again = $this->findRfq($normalized['rfq_no']);
-            if ($again !== null) {
-                return ['id' => (int) $again['id'], 'rfq_no' => (string) $again['rfq_no'], 'created' => false, 'duplicate' => true, 'row' => $again];
+            try {
+                $stmt = $this->pdo->prepare('INSERT INTO ' . self::RFQ_TABLE
+                    . ' (rfq_no,requirement_no,buyer_id,title,currency,status,deadline,invited_count,quote_count,dedupe_key,note,created_at,updated_at,closed_at,awarded_at)'
+                    . ' VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+                $stmt->execute([
+                    $normalized['rfq_no'],
+                    $normalized['requirement_no'],
+                    $normalized['buyer_id'],
+                    $normalized['title'],
+                    $normalized['currency'],
+                    $normalized['status'],
+                    $normalized['deadline'],
+                    count($normalized['supplier_codes']),
+                    0,
+                    $normalized['dedupe_key'],
+                    $normalized['note'],
+                    $normalized['created_at'],
+                    $normalized['updated_at'],
+                    null,
+                    null,
+                ]);
+            } catch (PDOException $e) {
+                $again = $this->findRfq($normalized['rfq_no']);
+                if ($again === null && $normalized['dedupe_key'] !== null) {
+                    $again = $this->findByDedupeKey((string) $normalized['dedupe_key']);
+                }
+                if ($again !== null) {
+                    if ($own) { $this->pdo->rollBack(); }
+                    return ['id' => (int) $again['id'], 'rfq_no' => (string) $again['rfq_no'], 'created' => false, 'duplicate' => true, 'row' => $again];
+                }
+                throw new RuntimeException('RFQ 写入失败', 0, $e);
             }
-            throw new RuntimeException('RFQ 写入失败');
-        }
-        foreach ($normalized['lines'] as $line) {
-            $this->insertLine($normalized['rfq_no'], $line);
-        }
-        $row = $this->findRfq($normalized['rfq_no']);
-        if ($row === null) {
-            throw new RuntimeException('RFQ 写入后读取失败');
+            foreach ($normalized['lines'] as $line) {
+                $this->insertLine($normalized['rfq_no'], $line);
+            }
+            $row = $this->findRfq($normalized['rfq_no']);
+            if ($row === null) {
+                throw new RuntimeException('RFQ 写入后读取失败');
+            }
+            if ($own) { $this->pdo->commit(); }
+        } catch (Throwable $e) {
+            if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
         }
         return ['id' => (int) $row['id'], 'rfq_no' => (string) $row['rfq_no'], 'created' => true, 'duplicate' => false, 'row' => $row];
     }
@@ -259,12 +271,15 @@ final class PdoRfqQuoteRepository
                 $normalized['submitted_at'],
                 $normalized['updated_at'],
             ]);
-        } catch (PDOException) {
+        } catch (PDOException $e) {
             $again = $this->findQuote($normalized['quote_no']);
+            if ($again === null && $normalized['dedupe_key'] !== null) {
+                $again = $this->findQuoteByDedupeKey((string) $normalized['dedupe_key']);
+            }
             if ($again !== null) {
                 return ['id' => (int) $again['id'], 'quote_no' => (string) $again['quote_no'], 'created' => false, 'duplicate' => true, 'row' => $again];
             }
-            throw new RuntimeException('报价写入失败');
+            throw new RuntimeException('报价写入失败', 0, $e);
         }
         $row = $this->findQuote($normalized['quote_no']);
         if ($row === null) {
