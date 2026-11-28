@@ -27,6 +27,8 @@ crm_check('客户编码幂等', $same === $id && count($repo->customers()) === 1
 crm_check('客户更新', abs((float) $repo->findCustomer($id)['credit_limit'] - 80000.0) < 0.001);
 $contact = $service->contact($id, '张工', '采购', 'zhang@demo', '13800000000', true);
 crm_check('联系人', $contact > 0 && count($repo->contacts($id)) === 1);
+$orphan=false;try{$repo->addContact(99999,'孤儿');}catch(RuntimeException){$orphan=true;}
+crm_check('客户不存在拒绝联系人', $orphan);
 $opp = $service->opportunity($id, null, '智能网关年度框架', 'quotation', 120000);
 $summary = $repo->summary();
 crm_check('商机创建', $opp > 0 && count($repo->opportunities($id)) === 1);

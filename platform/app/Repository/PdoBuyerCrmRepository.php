@@ -44,6 +44,7 @@ final class PdoBuyerCrmRepository
     public function addContact(int $customerId, string $name, string $role = '', string $email = '', string $phone = '', bool $primary = false): int
     {
         if (trim($name) === '') { throw new InvalidArgumentException('联系人姓名不能为空'); }
+        $this->assertCustomer($customerId);
         $stmt = $this->pdo->prepare('INSERT INTO sc_contact (customer_id,name,role,email,phone,primary_flag) VALUES (?,?,?,?,?,?)');
         $stmt->execute([$customerId, trim($name), $role, $email, $phone, $primary ? 1 : 0]);
         return (int) $this->pdo->lastInsertId();
@@ -52,9 +53,18 @@ final class PdoBuyerCrmRepository
     public function addOpportunity(int $customerId, ?int $projectId, string $title, string $stage = 'lead', float $amount = 0, ?string $expected = null): int
     {
         if (trim($title) === '') { throw new InvalidArgumentException('商机标题不能为空'); }
+        $this->assertCustomer($customerId);
         $stmt = $this->pdo->prepare('INSERT INTO sc_opportunity (customer_id,project_id,title,stage,amount,status,expected_date) VALUES (?,?,?,?,?,\'open\',?)');
         $stmt->execute([$customerId, $projectId, trim($title), $stage, $amount, $expected]);
         return (int) $this->pdo->lastInsertId();
+    }
+
+    private function assertCustomer(int $customerId): void
+    {
+        if ($customerId < 1) { throw new InvalidArgumentException('客户 ID 非法'); }
+        $stmt = $this->pdo->prepare('SELECT 1 FROM sc_customer WHERE id=? LIMIT 1');
+        $stmt->execute([$customerId]);
+        if ($stmt->fetchColumn() === false) { throw new RuntimeException('客户不存在'); }
     }
 
     /** @return array<int, array<string,mixed>> */

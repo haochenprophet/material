@@ -45,6 +45,10 @@ final class PdoSupplierRepository
     public function qualify(int $supplierId, string $type, string $certificate = '', ?string $validUntil = null, string $status = 'valid', string $note = ''): int
     {
         if (!in_array($status, ['pending', 'valid', 'expired', 'rejected'], true)) { throw new InvalidArgumentException('资质状态非法'); }
+        if ($supplierId < 1) { throw new InvalidArgumentException('供应商 ID 非法'); }
+        $exists = $this->pdo->prepare('SELECT 1 FROM sc_supplier WHERE id=? LIMIT 1');
+        $exists->execute([$supplierId]);
+        if ($exists->fetchColumn() === false) { throw new RuntimeException('供应商不存在'); }
         $stmt = $this->pdo->prepare('INSERT INTO sc_supplier_qualification (supplier_id,qualification_type,certificate_no,valid_until,status,note) VALUES (?,?,?,?,?,?)');
         $stmt->execute([$supplierId, trim($type), $certificate, $validUntil, $status, $note]);
         return (int) $this->pdo->lastInsertId();
