@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T19:10:53+08:00",
+    "generated_at": "2026-11-28T19:14:27+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -552,9 +552,9 @@
             "mtime": "2026-11-26T18:43:37+08:00"
         },
         "app/Data/QualityPageData.php": {
-            "size": 2771,
-            "sha256": "576be4a23c458c029aacb651bc6b3f6f19ead396f5261ec8f9b19f9b14fe6b8b",
-            "mtime": "2026-11-28T18:36:32+08:00"
+            "size": 3364,
+            "sha256": "2813cedeac2afd87f0f092169d1d812ba9f70d55e5081ae3c7f48c27313e8902",
+            "mtime": "2026-11-28T19:14:19+08:00"
         },
         "app/Data/QueryAuditReport.php": {
             "size": 3395,
@@ -4641,6 +4641,11 @@
             "sha256": "f19f20284a691ae03cefa73410730854a6bb3b2aec107f069d1fdc14ff6dabdf",
             "mtime": "2026-11-28T19:10:50+08:00"
         },
+        "docs/EXECUTION-BATCH-37.md": {
+            "size": 784,
+            "sha256": "e6d668f87a07ed9fe2e71b4d86acde1483ca7264babb259a49aeebb5c79e2258",
+            "mtime": "2026-11-28T19:14:25+08:00"
+        },
         "docs/EXECUTION-BATCH-4.md": {
             "size": 1319,
             "sha256": "931948daf338463cb949b436892d41c58ec826a59abf16fe65f9297d91a144c9",
@@ -5274,7 +5279,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T19:07:49+08:00"
+            "mtime": "2026-11-28T19:11:24+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9347,9 +9352,9 @@
             "mtime": "2026-11-28T18:36:32+08:00"
         },
         "views/pages/quality-analytics.php": {
-            "size": 7527,
-            "sha256": "f2dac7216ed1f3679e8a141c25a2b8631b64df665bb8c354fa0fab2f01a4823f",
-            "mtime": "2026-11-28T18:36:22+08:00"
+            "size": 8239,
+            "sha256": "b04d79a5ecc98f9078388785e0d2376be5328b404767debdaa9f28033d1f094e",
+            "mtime": "2026-11-28T19:14:20+08:00"
         },
         "views/pages/quote-compare.php": {
             "size": 2933,

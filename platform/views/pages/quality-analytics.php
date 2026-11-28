@@ -53,6 +53,19 @@ if ($summary['lots'] === []) {
     echo CuiTable::render(['批次状态', '数量'], $rows);
 }
 echo '</div>';
+echo '<div class="service-panel"><div class="section-head"><h2>供应商质量分布</h2><span>按 supplier_id 聚合</span></div>';
+if (($summary['by_supplier'] ?? []) === []) {
+    echo '<p class="hint">暂无按供应商归集的检验记录。</p>';
+} else {
+    $rows = [];
+    foreach ($summary['by_supplier'] as $row) {
+        $total = (int) $row['total'];
+        $rate = $total > 0 ? round((int) $row['pass'] / $total * 100, 2) : null;
+        $rows[] = [CuiHtml::e((string) $row['supplier']), $total, (int) $row['pass'], (int) $row['fail'], $rate === null ? 'N/A' : $rate . '%'];
+    }
+    echo CuiTable::render(['供应商', '检验数', '合格', '不合格', '合格率'], $rows);
+}
+echo '</div>';
 echo '<div class="service-panel"><div class="section-head"><h2>录入 IQC 检验</h2><span>写入 sc_inspection，并联动批次状态</span></div>';
 if ($lots === []) {
     echo '<p class="hint">暂无批次可检验；请先在供应链收货生成 sc_inventory_lot。</p>';

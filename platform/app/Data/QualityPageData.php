@@ -21,7 +21,7 @@ final class QualityPageData
         } catch (Throwable) { return null; }
     }
 
-    /** @return array{total:int,pass:int,fail:int,concession:int,rate:?float,defects:array<int,array<string,mixed>>,lots:array<int,array<string,mixed>>} */
+    /** @return array{total:int,pass:int,fail:int,concession:int,rate:?float,defects:array<int,array<string,mixed>>,lots:array<int,array<string,mixed>>,by_supplier:array<int,array<string,mixed>>} */
     public function summary(int $limit = 500): array
     {
         $limit = max(1, min(2000, $limit));
@@ -44,6 +44,9 @@ final class QualityPageData
         try {
             $out['lots'] = $this->pdo->query('SELECT status, COUNT(*) AS c FROM sc_inventory_lot GROUP BY status ORDER BY c DESC')->fetchAll(PDO::FETCH_ASSOC) ?: [];
         } catch (Throwable) { }
+        try {
+            $out['by_supplier'] = $this->pdo->query("SELECT COALESCE(sp.name,'未关联供应商') AS supplier, COUNT(*) AS total, SUM(CASE WHEN i.result IN ('pass','passed','ok','qualified') THEN 1 ELSE 0 END) AS pass, SUM(CASE WHEN i.result IN ('fail','failed','reject','rejected') THEN 1 ELSE 0 END) AS fail FROM sc_inspection i LEFT JOIN sc_supplier sp ON sp.id=i.supplier_id GROUP BY i.supplier_id, sp.name ORDER BY total DESC LIMIT 20")->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) { $out['by_supplier'] = []; }
         return $out;
     }
 }
