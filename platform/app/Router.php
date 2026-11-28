@@ -1008,6 +1008,10 @@ final class CuiRouter
                     $objectId = trim((string) ($_POST['object_id'] ?? ''));
                     if ($objectId === '' || $objectId !== (string) (int) $objectId) { throw new InvalidArgumentException('关联对象非法'); }
                     if (!Auth::can('listing.create') && Auth::role() !== 'admin') { throw new RuntimeException('没有物料附件上传权限'); }
+                    if (!FileLinkAccessPolicy::canAttach(Database::pdo(), $uid, Auth::role(), $objectType, $objectId)) {
+                        AppLog::info('file.link_denied', ['user_id' => $uid, 'object_type' => $objectType, 'object_id' => $objectId, 'role' => Auth::role()]);
+                        throw new RuntimeException('无权关联该对象');
+                    }
                     $upload = $_FILES['file'] ?? null;
                     if (!is_array($upload)) { throw new RuntimeException('未选择文件'); }
                     $storage = new LocalFileStorage(FilePolicy::storageRoot());

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T15:53:49+08:00",
+    "generated_at": "2026-11-28T17:27:38+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1021,6 +1021,11 @@
             "sha256": "5d7564251761b2d04ec1a8a4d2ec34cc3681f18d986decbd099226d3eb3dd0cc",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
+        "app/Domain/FileLinkAccessPolicy.php": {
+            "size": 2835,
+            "sha256": "410fcb6b2b89595a48cdc5a5672531b826eb4b3f3d714cb13452deb2d871a2c9",
+            "mtime": "2026-11-28T17:27:18+08:00"
+        },
         "app/Domain/FileLinkPolicy.php": {
             "size": 1929,
             "sha256": "23e19baaaaf3bad5a9842ffe8f950199a545b4540075b11faed2e7b27821d16d",
@@ -1857,9 +1862,9 @@
             "mtime": "2026-11-25T20:56:18+08:00"
         },
         "app/Router.php": {
-            "size": 265232,
-            "sha256": "016894c6f207dbf676d082d98c0470ed77602ae9477a626ac5f6f42d3770b9d3",
-            "mtime": "2026-11-28T15:53:34+08:00"
+            "size": 265611,
+            "sha256": "04c763e7eea74d4d6700cde7914b338945ab0cd342384d4e381e3691596dec36",
+            "mtime": "2026-11-28T17:27:22+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -2437,9 +2442,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 19693,
-            "sha256": "6758be4bd57dcafe12cf191bc3d861baabffb4747b92fb937d13f7aa3571dcb4",
-            "mtime": "2026-11-28T15:53:41+08:00"
+            "size": 19766,
+            "sha256": "4663c3369063c42a53640c490ecd3b3b5bcf8008b2a7da8cc9b0512300e4788e",
+            "mtime": "2026-11-28T17:27:28+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -4431,6 +4436,11 @@
             "sha256": "ffe25f02f6cfc4fcf8b1c8a5a3091848b55c258b57adae1f5d6a5ef53a5281ee",
             "mtime": "2026-11-28T15:53:47+08:00"
         },
+        "docs/EXECUTION-BATCH-13.md": {
+            "size": 1323,
+            "sha256": "b7765f2861d409c6f8aafe5bee69120d875867811e768f85cee2b03736de0373",
+            "mtime": "2026-11-28T17:27:34+08:00"
+        },
         "docs/EXECUTION-BATCH-2.md": {
             "size": 1945,
             "sha256": "cd5205cc2b12bec4c864986846ca0570d5cee71ffff5d5458e55e2ca7ce5b0d9",
@@ -5074,7 +5084,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T15:50:57+08:00"
+            "mtime": "2026-11-28T15:54:18+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7365,6 +7375,11 @@
             "size": 1547,
             "sha256": "1093ad49455d629dfd636245a3fc40f0192a92f0f3781bae867da7137824be77",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/file-link-access.php": {
+            "size": 2393,
+            "sha256": "18d2da4a0988cc637a77061846454cb07aa571eb79f7063962606ea15ced1344",
+            "mtime": "2026-11-28T17:27:18+08:00"
         },
         "tests/file-management-e2e.php": {
             "size": 44680,
