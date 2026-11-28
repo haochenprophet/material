@@ -34,6 +34,8 @@ $r3=$checker->run();
 $stuck = 0;
 foreach ($r3['checks'] as $c) { if (str_contains((string) $c['name'], 'Outbox') && str_contains((string) $c['name'], 'processing')) { $stuck = (int) $c['count']; } }
 dc_check('Outbox 卡死可检测', $stuck >= 1);
+$broken = new DataConsistencyChecker(new PDO('sqlite::memory:'));
+dc_check('关键检查无法执行时不报 ok', $broken->run()['ok'] === false);
 $names=array_column($r2['checks'],'count','name');
 dc_check('库存超预留',($names['库存超预留/负数']??0)>=1);
 dc_check('流水孤儿',($names['库存流水孤儿']??0)>=1);
