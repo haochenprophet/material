@@ -33,7 +33,7 @@ w5p_check('驳回模板 sanitize', $reject['ok'] === true && !str_contains($reje
 $badTpl = false;
 try { NotificationTemplate::render('nope', 'email'); } catch (InvalidArgumentException) { $badTpl = true; }
 w5p_check('未知模板拒绝', $badTpl);
-w5p_check('模板清单含告警', NotificationTemplate::templates() === ['party_invitation', 'kyc_verified', 'kyc_rejected', 'scale_alert', 'issue_assigned', 'issue_updated']);
+w5p_check('模板清单含告警', NotificationTemplate::templates() === ['party_invitation', 'kyc_verified', 'kyc_rejected', 'scale_alert', 'issue_assigned', 'issue_updated', 'listing_reviewed']);
 
 // -------------------------------------------------- KYC 审核页数据
 $kycRows = [
