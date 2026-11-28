@@ -331,7 +331,10 @@ final class PdoTradeRiskRepository
         $stmt = $this->pdo->prepare('UPDATE ' . self::RULE_TABLE . ' SET status=?,updated_at=? WHERE rule_key=?');
         $stmt->execute([$status, date('Y-m-d H:i:s'), $ruleKey]);
         if ($stmt->rowCount() < 1) {
-            throw new InvalidArgumentException('规则不存在');
+            // MySQL 同状态更新 rowCount=0，不能据此判定规则不存在。
+            if ($this->findRule($ruleKey) === null) {
+                throw new InvalidArgumentException('规则不存在');
+            }
         }
         $row = $this->findRule($ruleKey);
         if ($row === null) {

@@ -176,6 +176,7 @@ $service = new TradeRiskService($repo);
 $seeded = $repo->seedRules(TradeRiskService::defaultRules());
 rk_check('默认规则落库 4 条', $seeded === 4 && count($repo->listRules()) === 4);
 rk_check('规则落库幂等', $repo->seedRules(TradeRiskService::defaultRules()) === 0);
+rk_check('规则同状态更新幂等', $repo->setRuleStatus('amount_extreme', 'active')['status'] === 'active');
 
 // 评估三档
 $allow = $service->evaluate(['event_no' => 'RK-20261126-0001', 'order_no' => 'SO-20261126-0001', 'amount' => 1000, 'channel' => 'web', 'buyer_name' => '深圳华芯电子', 'dedupe_key' => 'so-20261126-0001-risk']);
