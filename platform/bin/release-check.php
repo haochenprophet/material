@@ -297,26 +297,45 @@ $checks = [
     'pricing_engine' => PLATFORM_PATH . '/tests/pricing-engine.php',
     'warehouse_allocator' => PLATFORM_PATH . '/tests/warehouse-allocator.php',
 ];
+$liveChecks = [];
 if ((string) getenv('DB_USER') !== '') {
-    $checks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';
-    $checks['listing_live'] = PLATFORM_PATH . '/tests/listing-repo-live.php';
-    $checks['auth_db_live'] = PLATFORM_PATH . '/tests/auth-db-live.php';
+    $liveChecks['db_live'] = PLATFORM_PATH . '/tests/db-live.php';
+    $liveChecks['listing_live'] = PLATFORM_PATH . '/tests/listing-repo-live.php';
+    $liveChecks['auth_db_live'] = PLATFORM_PATH . '/tests/auth-db-live.php';
 }
 
 $failed = [];
-foreach ($checks as $name => $script) {
-    if (!is_file($script)) {
-        echo str_pad($name, 24) . 'SKIP' . PHP_EOL;
-        continue;
+$runChecks = static function (array $list) use ($php, &$failed): void {
+    foreach ($list as $name => $script) {
+        if (!is_file($script)) {
+            echo str_pad($name, 24) . 'SKIP' . PHP_EOL;
+            continue;
+        }
+        $output = [];
+        $code = 0;
+        exec($php . ' ' . escapeshellarg($script) . ' 2>&1', $output, $code);
+        echo str_pad($name, 24) . ($code === 0 ? 'PASS' : 'FAIL') . '  ' . end($output) . PHP_EOL;
+        if ($code !== 0) {
+            $failed[] = $name;
+        }
     }
-    $output = [];
-    $code = 0;
-    exec($php . ' ' . escapeshellarg($script) . ' 2>&1', $output, $code);
-    echo str_pad($name, 24) . ($code === 0 ? 'PASS' : 'FAIL') . '  ' . end($output) . PHP_EOL;
-    if ($code !== 0) {
-        $failed[] = $name;
+};
+
+// 离线测试必须隔离真实数据库环境；否则部分测试会切到 MySQL 并误报 500。
+$dbEnvKeys = ['DB_USER', 'DB_PASS', 'DB_NAME', 'DB_HOST', 'DB_PORT', 'DB_SOCKET', 'DB_CHARSET', 'CATALOG_SOURCE', 'AUTH_SOURCE'];
+$savedEnv = [];
+foreach ($dbEnvKeys as $key) {
+    $value = getenv($key);
+    if ($value !== false) {
+        $savedEnv[$key] = $value;
+        putenv($key);
     }
 }
+$runChecks($checks);
+foreach ($savedEnv as $key => $value) {
+    putenv($key . '=' . $value);
+}
+$runChecks($liveChecks);
 
 echo PHP_EOL . 'legacy: ';
 foreach (['class/mysql.php', 'material.php', '.git'] as $rel) {

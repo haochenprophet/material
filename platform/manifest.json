@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T03:31:00+08:00",
+    "generated_at": "2026-11-29T03:37:04+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2582,9 +2582,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 20996,
-            "sha256": "ac471c2c1b97032a8c242ff94aecb5954b337d6d44ac6dccd9d9f041d02d77aa",
-            "mtime": "2026-11-28T22:37:09+08:00"
+            "size": 21671,
+            "sha256": "5e4162ac9c5a9b242782e1921007e2e65c77f292944e9486b546c5992bedf017",
+            "mtime": "2026-11-29T03:34:11+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T03:28:29+08:00"
+            "mtime": "2026-11-29T03:34:39+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
