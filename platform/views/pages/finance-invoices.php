@@ -68,4 +68,24 @@ if ($orders === []) {
     echo '<div class="filter-actions">' . CuiButton::render(['label' => '开具发票', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
 }
 echo '</div>';
-echo '<div class="service-panel"><div class="section-head"><h2>边界</h2><span>只读</span></div><ul class="hint"><li>不生成税控发票号，不替代税务系统。</li><li>红冲、作废、跨期处理需先补 schema 与审批链。</li><li>发票金额/税率口径以财务确认后的 invoice 字段为准。</li></ul></div>';
+echo '<div class="service-panel"><div class="section-head"><h2>作废 / 红冲</h2><span>仅 issued 发票；需结算审批权限</span></div>';
+$issuedRows = array_values(array_filter($data['rows'], static fn (array $r): bool => (string) ($r['status'] ?? '') === 'issued'));
+if ($issuedRows === []) {
+    echo '<p class="hint">没有可操作的已开票发票。</p>';
+} else {
+    echo '<div class="dev-columns">';
+    echo '<form method="post" action="' . Cui::url('/finance/invoices/void') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><label for="void-id">作废发票</label><select class="input" id="void-id" name="invoice_id">';
+    foreach ($issuedRows as $r) { echo '<option value="' . (int) $r['id'] . '">' . CuiHtml::e((string) $r['invoice_no']) . '</option>'; }
+    echo '</select></div><div class="filter-group"><label for="void-reason">原因</label><input class="input" id="void-reason" name="reason" required></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '作废', 'type' => 'submit']) . '</div></form>';
+    echo '<form method="post" action="' . Cui::url('/finance/invoices/red') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><label for="red-id">发票</label><select class="input" id="red-id" name="invoice_id">';
+    foreach ($issuedRows as $r) { echo '<option value="' . (int) $r['id'] . '">' . CuiHtml::e((string) $r['invoice_no']) . '</option>'; }
+    echo '</select></div>';
+    echo '<div class="filter-group"><label>红冲金额</label><input class="input" name="red_amount" type="number" min="0.01" step="0.01" required></div>';
+    echo '<div class="filter-group"><label>原因</label><input class="input" name="reason" required></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '红冲', 'type' => 'submit']) . '</div></form>';
+    echo '</div>';
+}
+echo '</div>';

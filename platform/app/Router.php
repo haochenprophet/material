@@ -2157,6 +2157,27 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/finance/invoices/(?:(\d+)/)?(void|red)$#', $path, $im) === 1 && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('settlement.approve')) { http_response_code(403); return; }
+            $invoiceId = (int) ($im[1] ?? 0) ?: (int) ($_POST['invoice_id'] ?? 0);
+            $action = (string) ($im[2] ?? '');
+            try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $svc = new InvoiceActionService(Database::pdo());
+                if ($action === 'void') {
+                    $r = $svc->void($invoiceId, trim((string) ($_POST['reason'] ?? '')));
+                    Cui::flash('invoice_notice', '发票已作废：' . (string) $r['invoice_no']);
+                } else {
+                    $r = $svc->red($invoiceId, (float) ($_POST['red_amount'] ?? 0), trim((string) ($_POST['reason'] ?? '')));
+                    Cui::flash('invoice_notice', '红冲已登记：' . (string) $r['invoice_no'] . ' · 状态 ' . (string) $r['status']);
+                }
+                AppLog::info('invoice.action', ['user_id' => Auth::id(), 'invoice_id' => $invoiceId, 'action' => $action]);
+            } catch (Throwable $e) { Cui::flash('invoice_error', '发票操作失败：' . $e->getMessage()); }
+            header('Location: ' . Cui::url('/finance/invoices'));
+            return;
+        }
+
         if ($path === '/finance/invoices/create' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('settlement.approve')) { http_response_code(403); return; }
