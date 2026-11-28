@@ -91,14 +91,15 @@ final class PdoBuyerCrmRepository
     }
 
     /** @return array<int, array<string,mixed>> */
-    public function opportunities(int $customerId = 0): array
+    public function opportunities(int $customerId = 0, int $limit = 200): array
     {
+        $limit = max(1, min(500, $limit));
         if ($customerId > 0) {
-            $stmt = $this->pdo->prepare('SELECT * FROM sc_opportunity WHERE customer_id=? ORDER BY id DESC');
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_opportunity WHERE customer_id=? ORDER BY id DESC LIMIT ' . $limit);
             $stmt->execute([$customerId]);
             return $stmt->fetchAll() ?: [];
         }
-        return $this->pdo->query('SELECT * FROM sc_opportunity ORDER BY id DESC')->fetchAll() ?: [];
+        return $this->pdo->query('SELECT * FROM sc_opportunity ORDER BY id DESC LIMIT ' . $limit)->fetchAll() ?: [];
     }
 
     /** @return array{customers:int,contacts:int,open_opportunities:int,pipeline:float} */

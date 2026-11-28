@@ -65,7 +65,7 @@ else {
 }
 echo '</section>';
 
-echo '<section class="service-panel"><div class="section-head"><h3>商机管道</h3><span>' . count($opportunities) . ' 条</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h3>商机管道</h3><span>' . count($opportunities) . ' 条（最近）</span></div>';
 if ($opportunities === []) { echo '<p class="hint">暂无商机。</p>'; }
 else {
     $rows = [];

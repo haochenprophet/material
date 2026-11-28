@@ -167,6 +167,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 107 | `app/Infra/UserError.php` `app/Router.php` | 大量路由 catch 直接回显 `$e->getMessage()`，PDO 异常会泄露 SQL/路径 | 新增 UserError：PDO 异常生产环境回退业务提示并记日志，业务异常原样保留；Router 75 处接入 | file-management-e2e 125 / issue-center-ui 53 / material-datasheet 72 PASS |
 | 108 | `app/Repository/MaterialDatasheetRepository.php` | 物料/listing/品牌查询异常静默返回 null/空串，规格书页面只显示空 | 保留降级，同时写 warning 日志 | material-datasheet 72 PASS |
 | 109 | `MaterialRepository::all` `PdoListingRepository` `views/pages/home.php` | 首页调用 all() 拉取全部真实 listing 并逐条渲染，商品多时响应体线性膨胀 | all(int $limit=0) 支持上限；首页只取 12 条推荐，Demo 同步切片 | listing-repo 14 / catalog-source 6 / ui-system 46 / a11y 92 PASS |
+| 110 | `app/Repository/PdoBuyerCrmRepository.php` `views/pages/customers.php` | 商机管道一次拉全表并全部渲染，商机多时页面线性膨胀 | opportunities 默认 LIMIT 200（上限500），页面标注“最近” | buyer-crm 9 / ui-system 46 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
