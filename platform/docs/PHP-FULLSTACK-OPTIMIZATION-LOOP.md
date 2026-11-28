@@ -71,6 +71,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 11 | `app/Repository/PdoSearchFallbackRepository.php` | `q` 过滤依赖 MySQL 反斜杠转义；`countSnapshots()` 完全忽略 `q`，计数与列表不一致 | 改用 `ESCAPE '!'`；`countSnapshots()` 支持 `q` | batch17-search-degradation 107 PASS |
 | 12 | `app/Data/DataTierPlanner.php` / `ArchivePlanner.php` | 非法 `now`/`cutoff` 被静默当成 1970 时间，冷热分层/归档统计错误 | 显式校验时间格式并抛 InvalidArgumentException | tier-planner 9 PASS / archive-planner 9 PASS |
 | 13 | `app/Repository/PdoSearchEventRepository.php` | `since/until` 用 `createFromFormat` 接受溢出日期（如 2 月 30 日）并自动归一，查询窗口被静默改写 | 增加格式化回读校验，非法日期拒绝 | batch17-search-analytics 95 PASS |
+| 14 | `app/Repository/PdoEnterpriseDirectoryRepository.php` | `both` 型企业不计入 buyers/sellers，名录 KPI 少算 | summary 将 `both` 同时计入买卖家 | batch16-enterprise-directory 75 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

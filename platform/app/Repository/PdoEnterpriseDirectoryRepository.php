@@ -195,8 +195,8 @@ final class PdoEnterpriseDirectoryRepository
         return [
             'total' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_enterprise')->fetchColumn(),
             'active' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active'")->fetchColumn(),
-            'buyers' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active' AND enterprise_type='buyer'")->fetchColumn(),
-            'sellers' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active' AND enterprise_type='seller'")->fetchColumn(),
+            'buyers' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active' AND enterprise_type IN ('buyer','both')")->fetchColumn(),
+            'sellers' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active' AND enterprise_type IN ('seller','both')")->fetchColumn(),
         ];
     }
 
