@@ -75,6 +75,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 15 | `app/Data/DataTierPlanner.php` | 冷热分层用 4 次全表 COUNT 查询 | 合并为 1 次条件聚合查询 | tier-planner 9 PASS |
 | 16 | `app/Data/ArchivePlanner.php` | 归档计划用 2 次全表 COUNT 查询 | 合并为 1 次条件聚合查询 | archive-planner 9 PASS |
 | 17 | `app/Repository/PdoEnterpriseDirectoryRepository.php` | 企业名录 summary 用 4 次 COUNT 查询 | 合并为 1 次条件聚合查询 | batch16-enterprise-directory 75 PASS |
+| 18 | `app/Repository/PdoStoreProductDirectoryRepository.php` | 店铺商品 summary 用 4 次 COUNT 查询 | 合并为 1 次条件聚合查询 | batch16-store-products 73 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

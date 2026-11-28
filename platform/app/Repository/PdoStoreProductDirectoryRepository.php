@@ -223,11 +223,16 @@ final class PdoStoreProductDirectoryRepository
     /** @return array{products:int,stores:int,listed:int,out_of_stock:int} */
     public function summary(): array
     {
+        $row = $this->pdo->query("SELECT COUNT(*) AS products,
+            COUNT(DISTINCT store_id) AS stores,
+            COALESCE(SUM(CASE WHEN status='listed' THEN 1 ELSE 0 END),0) AS listed,
+            COALESCE(SUM(CASE WHEN status='listed' AND quantity<=0 THEN 1 ELSE 0 END),0) AS out_of_stock
+            FROM sc_store_product_directory")->fetch(PDO::FETCH_ASSOC) ?: [];
         return [
-            'products' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_store_product_directory')->fetchColumn(),
-            'stores' => (int) $this->pdo->query('SELECT COUNT(DISTINCT store_id) FROM sc_store_product_directory')->fetchColumn(),
-            'listed' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_store_product_directory WHERE status='listed'")->fetchColumn(),
-            'out_of_stock' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_store_product_directory WHERE status='listed' AND quantity<=0")->fetchColumn(),
+            'products' => (int) ($row['products'] ?? 0),
+            'stores' => (int) ($row['stores'] ?? 0),
+            'listed' => (int) ($row['listed'] ?? 0),
+            'out_of_stock' => (int) ($row['out_of_stock'] ?? 0),
         ];
     }
 
