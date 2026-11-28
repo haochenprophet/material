@@ -26,4 +26,6 @@ $zero=$r->create(1,null,3,[['material_id'=>2,'qty'=>3,'unit_price'=>0]],'CNY',0,
 so_check('零元订单',$zero['total']===0.0);
 so_check('税务计算',$r->find($o['order_no'])['tax']===26.0);
 so_check('订单行金额',$r->find($o['order_no'])['lines'][0]['amount']===200.0);
+$dupConflict=false;try{$r->create(1,2,3,[['material_id'=>10,'qty'=>1,'unit_price'=>1]],'CNY',0,0,null,$o['order_no']);}catch(PDOException){}catch(RuntimeException){$dupConflict=true;}
+so_check('订单号冲突映射为业务异常',$dupConflict);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

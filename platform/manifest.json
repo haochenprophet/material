@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T02:42:06+08:00",
+    "generated_at": "2026-11-29T02:45:12+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1887,9 +1887,9 @@
             "mtime": "2026-11-26T18:30:15+08:00"
         },
         "app/Repository/PdoSalesOrderRepository.php": {
-            "size": 9666,
-            "sha256": "b88d9869a71aebfa503786ebf735f74156fabbb7475e5d37c7a5e3d1165ed55a",
-            "mtime": "2026-11-29T02:25:27+08:00"
+            "size": 9837,
+            "sha256": "6944fda18974e0b2185f658f4051414a25f76de41cf81e8cde430beaff9768ed",
+            "mtime": "2026-11-29T02:45:07+08:00"
         },
         "app/Repository/PdoSandboxPaymentRepository.php": {
             "size": 6842,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 19709,
-            "sha256": "3b95d9aa6559271abfd5f60a893c9dab2aa2bb14424bb2e01921712bfc225a26",
-            "mtime": "2026-11-29T02:42:04+08:00"
+            "size": 19912,
+            "sha256": "5d29ca7df572bf867d699fdf7310f9eca38bb36204a8569dea733f4f66f77eb5",
+            "mtime": "2026-11-29T02:45:10+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T02:39:16+08:00"
+            "mtime": "2026-11-29T02:42:41+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8357,9 +8357,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/sales-order-persistence.php": {
-            "size": 2722,
-            "sha256": "8dbcdfc2b104de9dcf0cbadadc2f5090a7b69d762e045e5327b657af9864108c",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 2969,
+            "sha256": "9104b7c6ad881e953f059c2fffe3820bd7709383880a6d47cdf68a95b867ae7f",
+            "mtime": "2026-11-29T02:45:07+08:00"
         },
         "tests/scale-features/INDEX.md": {
             "size": 6938,

@@ -86,6 +86,9 @@ final class PdoSalesOrderRepository
             return ['id' => $orderId, 'order_no' => $orderNo, 'total' => round($total, 4), 'status' => 'pending_payment'];
         } catch (Throwable $e) {
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            if ($e instanceof PDOException && (string) $e->getCode() === '23000') {
+                throw new RuntimeException('订单号已存在', 0, $e);
+            }
             throw $e;
         }
     }
