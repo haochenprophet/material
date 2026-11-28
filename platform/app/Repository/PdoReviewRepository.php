@@ -15,8 +15,9 @@ final class PdoReviewRepository
     {
         $limit = max(1, min(100, $limit));
         $stmt = $this->pdo->prepare(
-            "SELECT r.*, (SELECT COUNT(*) FROM review_reply rr WHERE rr.review_id = r.id) AS reply_count
+            "SELECT r.*, COALESCE(rr.reply_count,0) AS reply_count
              FROM material_review r
+             LEFT JOIN (SELECT review_id, COUNT(*) AS reply_count FROM review_reply GROUP BY review_id) rr ON rr.review_id=r.id
              WHERE r.material_id = :mid AND r.status = 'visible'
              ORDER BY r.created_at DESC, r.id DESC LIMIT {$limit}"
         );

@@ -84,6 +84,8 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 24 | `app/Repository/PdoInventoryForecastRepository.php` | SQLite/测试下 `savePolicy` 的 `ON DUPLICATE KEY` 失败被静默吞掉，策略不落库 | MySQL 保留 upsert；其他驱动显式查询-更新/插入 | inventory-forecast-repo 8 PASS |
 | 25 | `app/Repository/PdoInventoryForecastRepository.php` | `generate` 同样依赖 `ON DUPLICATE KEY`，SQLite 下预测不落库 | 按驱动分流：MySQL upsert；其他驱动查询-更新/插入 | inventory-forecast-repo 10 PASS |
 | 26 | `app/Repository/PdoFileRepository.php` | 文件名只去 NUL/反斜杠，CR/LF 等控制字符可进入 Content-Disposition/HTML | 归一化时移除全部控制字符 | file-management 81 PASS |
+| 27 | `app/Repository/PdoFileRepository.php` | 秒传命中时刷新元数据会改变已有文件名称/可见性，E2E 证明原内容寻址语义正确 | 回滚该“优化”，保留秒传幂等语义 | file-management-e2e 125 PASS |
+| 28 | `app/Repository/PdoReviewRepository.php` | 点评列表每条 row 一个回复数相关子查询 | 改为 LEFT JOIN 聚合一次 | review-reply 7 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
