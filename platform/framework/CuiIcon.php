@@ -35,25 +35,30 @@ final class CuiIcon
         'connector'=> '<path d="M4 7h16v10H4z"/><path d="M8 7V4M12 7V4M16 7V4M8 17v3M12 17v3M16 17v3"/>',
         'discrete' => '<path d="M4 12h5l3-6 4 12 2-6h2"/><circle cx="5" cy="18" r="1"/>',
         'chip'     => '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/>',
-        'cpu'      => '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+        'cpu'      => '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M15 9h-6v6"/><path d="M8 4v2M12 4v2M16 4v2M8 18v2M12 18v2M16 18v2M4 8h2M4 12h2M4 16h2M18 8h2M18 12h2M18 16h2"/>',
         'power'    => '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
-        'memory'   => '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 6V3M12 6V3M16 6V3M8 18v3M12 18v3M16 18v3"/>',
-        'programmable' => '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+        'memory'   => '<rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 16v3M11 16v3M15 16v3M18 16v3"/><rect x="7" y="10" width="3" height="4"/><rect x="12" y="10" width="3" height="4"/>',
+        'programmable' => '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h2v2H8zM14 8h2v2h-2zM8 14h2v2H8zM14 14h2v2h-2z"/>',
         'wireless' => '<path d="M5 12a7 7 0 0 1 14 0"/><path d="M8 15a4 4 0 0 1 8 0"/><circle cx="12" cy="19" r="1"/><path d="M2 9a10 10 0 0 1 20 0"/>',
         'motor'    => '<circle cx="12" cy="12" r="6"/><path d="M12 6V3M12 21v-3M6 12H3M21 12h-3M7.8 7.8L5.6 5.6M18.4 18.4l-2.2-2.2"/>',
-        'mechanical' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/>',
-        'opto' => '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
+        'mechanical' => '<path d="M12 3l7 4v10l-7 4-7-4V7z"/><circle cx="12" cy="12" r="3.5"/>',
+        'opto' => '<path d="M4 12h5l4-5v10l-4-5H4z"/><path d="M16 9l4-3M16 15l4 3"/>',
         'phone' => '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 5h4M11 19h2"/>',
         'car' => '<path d="M4 16l1.5-5h13L20 16"/><path d="M3 16h18v4H3z"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',
         'robot' => '<rect x="5" y="7" width="14" height="12" rx="3"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M12 3v4M8 19v2M16 19v2M3 12h2M19 12h2"/>',
         'appliance' => '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h.01M16 6h.01"/>',
-        'iot' => '<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/>',
+        'iot' => '<circle cx="12" cy="12" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.5 6.5L10 10M17.5 6.5L14 10M6.5 17.5L10 14M17.5 17.5L14 14"/>',
         'battery' => '<rect x="4" y="7" width="15" height="10" rx="2"/><path d="M19 10h2v4h-2M7 10v4M11 10v4"/>',
-        'sensor' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+        'sensor' => '<circle cx="12" cy="6" r="3"/><path d="M12 9v12M8 21h8M5 13h4M15 13h4M5 17h4M15 17h4"/>',
         'display' => '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
         'antenna' => '<path d="M12 21V8"/><path d="M8 8a5 5 0 0 1 8 0"/><path d="M5 5a9 9 0 0 1 14 0"/><circle cx="12" cy="21" r="1"/>',
         'cable' => '<path d="M4 7h8a4 4 0 0 1 4 4v2a3 3 0 0 0 3 3h1"/><path d="M4 4v6M7 4v6M18 12v6M21 12v6"/>',
     ];
+
+    public static function exists(string $name): bool
+    {
+        return isset(self::PATHS[$name]);
+    }
 
     public static function render(string $name, string $class = 'ic'): string
     {

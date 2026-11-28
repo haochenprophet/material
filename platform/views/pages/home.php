@@ -26,9 +26,10 @@ echo '</form>';
 echo '<div class="cat-hub-head"><div><span class="cat-kicker">品类寻料 · CATEGORY HUB</span><h2>按品类快速找料</h2><p>24 个物料大类，覆盖 25,270 条旧库样本；按商家、价格、交期、参数快速缩小范围。</p></div><a class="link" href="' . Cui::url('/search') . '">全站搜索 →</a></div>';
 echo '<div class="cat-hub-grid">';
 foreach ($categories as $key => $c) {
-    echo '<a class="cat-hub-card" href="' . Cui::url('/category/' . rawurlencode((string) $key)) . '" style="--cat:' . CuiHtml::e($c['color']) . ';--cat-soft:' . CuiHtml::e($c['soft']) . '">';
-    echo '<span class="cat-hub-icon">' . Cui::icon((string) $c['icon']) . '</span>';
-    echo '<span class="cat-hub-name">' . CuiHtml::e((string) $c['name']) . '</span>';
+    $visual = MaterialCategory::visual((string) $key);
+    echo '<a class="cat-hub-card" href="' . Cui::url('/category/' . rawurlencode((string) $key)) . '" style="--cat:' . CuiHtml::e($visual['color']) . ';--cat-soft:' . CuiHtml::e($visual['soft']) . '" aria-label="' . CuiHtml::e((string) $c['name']) . ' 品类">';
+    echo '<span class="cat-hub-icon">' . Cui::icon($visual['icon']) . '</span>';
+    echo '<span class="cat-hub-name">' . CuiHtml::e((string) $c['name']) . '<i class="cat-code" aria-hidden="true">' . CuiHtml::e($visual['code']) . '</i></span>';
     echo '<span class="cat-hub-en">' . CuiHtml::e((string) $c['en']) . '</span>';
     echo '<span class="cat-hub-count">' . number_format((int) $c['count']) . ' <i>样本</i></span>';
     echo '<span class="cat-hub-tagline">' . CuiHtml::e((string) $c['tagline']) . '</span>';
@@ -47,17 +48,27 @@ echo '<section class="spec-quick" aria-labelledby="spec-quick-head">';
 echo '<div class="spec-quick-head"><h2 id="spec-quick-head">按规格找料</h2><p>24 个大类的高频规格特征，点击直接进入已筛选结果，省去逐层点选</p></div>';
 echo '<div class="spec-quick-grid">';
 foreach ($categories as $key => $c) {
+    $visual = MaterialCategory::visual((string) $key);
     $chips = MaterialFacetSource::highlights((string) $key, 3, false);
-    echo '<a class="spec-quick-card" style="--cat:' . CuiHtml::e((string) $c['color']) . '" href="' . Cui::url('/category/' . rawurlencode((string) $key)) . '">';
-    echo '<span class="spec-quick-top"><i class="spec-quick-dot"></i><span class="spec-quick-name">' . CuiHtml::e((string) $c['name']) . '</span><span class="spec-quick-en">' . CuiHtml::e(substr((string) $c['en'], 0, 18)) . '</span></span>';
-    echo '<span class="spec-quick-chips">';
+    $catUrl = Cui::url('/category/' . rawurlencode((string) $key));
+    echo '<article class="spec-quick-card" style="--cat:' . CuiHtml::e($visual['color']) . ';--cat-soft:' . CuiHtml::e($visual['soft']) . '">';
+    echo '<a class="spec-quick-top" href="' . $catUrl . '" aria-label="' . CuiHtml::e((string) $c['name']) . ' 全部在售">';
+    echo '<span class="spec-quick-icon">' . Cui::icon($visual['icon']) . '</span>';
+    echo '<span class="spec-quick-name">' . CuiHtml::e((string) $c['name']) . '<i class="spec-quick-code" aria-hidden="true">' . CuiHtml::e($visual['code']) . '</i></span>';
+    echo '<span class="spec-quick-en">' . CuiHtml::e(substr((string) $c['en'], 0, 22)) . '</span>';
+    echo '<span class="spec-quick-go" aria-hidden="true">全部 →</span>';
+    echo '</a>';
+    echo '<div class="spec-quick-chips">';
     if ($chips === []) {
-        echo '<span class="spec-quick-chip">暂无规格样本</span>';
+        echo '<span class="spec-quick-empty">暂无规格样本</span>';
     }
     foreach ($chips as $chip) {
-        echo '<span class="spec-quick-chip">' . CuiHtml::e((string) $chip['label']) . '</span>';
+        echo '<a class="spec-quick-chip" href="' . Cui::url((string) $chip['href']) . '" aria-label="' . CuiHtml::e((string) $c['name'] . ' · ' . (string) $chip['label']) . '，查看该规格在售">';
+        echo CuiHtml::e((string) $chip['label']);
+        echo '<em>' . number_format((int) ($chip['count'] ?? 0)) . '</em>';
+        echo '</a>';
     }
-    echo '</span></a>';
+    echo '</div></article>';
 }
 echo '</div></section>';
 

@@ -135,4 +135,62 @@ final class MaterialCategory
         }
         return (string) (($meta['subs'][$subKey] ?? $subKey));
     }
+
+    /**
+     * 品类视觉标识：24 类各自唯一的图标 / 颜色 / 代码。
+     *
+     * 目的：避免用户在中枢宫格与「按规格找料」卡片之间点错——
+     * 同一品类在任何页面都用同一套图标+颜色+代码，且 24 类两两不同。
+     *
+     * @return array{icon:string,color:string,soft:string,code:string}
+     */
+    public static function visual(string $key): array
+    {
+        $table = self::visualTable();
+        if (isset($table[$key])) {
+            return $table[$key];
+        }
+        $meta = self::find($key);
+        $icon = (string) ($meta['icon'] ?? 'box');
+        if (!CuiIcon::exists($icon)) {
+            $icon = 'box';
+        }
+        return [
+            'icon' => $icon,
+            'color' => (string) ($meta['color'] ?? '#0071e3'),
+            'soft' => (string) ($meta['soft'] ?? '#eff6ff'),
+            'code' => mb_strtoupper(mb_substr((string) ($meta['name'] ?? $key), 0, 2)),
+        ];
+    }
+
+    /** @return array<string, array{icon:string,color:string,soft:string,code:string}> */
+    public static function visualTable(): array
+    {
+        return [
+            'resistor' => ['icon' => 'resistor', 'color' => '#e4572e', 'soft' => '#fff2ec', 'code' => 'R'],
+            'capacitor' => ['icon' => 'capacitor', 'color' => '#d97706', 'soft' => '#fff8e7', 'code' => 'C'],
+            'inductor' => ['icon' => 'inductor', 'color' => '#7c3aed', 'soft' => '#f5f0ff', 'code' => 'L'],
+            'connector' => ['icon' => 'connector', 'color' => '#2563eb', 'soft' => '#edf4ff', 'code' => 'CN'],
+            'discrete' => ['icon' => 'discrete', 'color' => '#dc2626', 'soft' => '#fff1f1', 'code' => 'D'],
+            'ic' => ['icon' => 'chip', 'color' => '#0891b2', 'soft' => '#ecfeff', 'code' => 'IC'],
+            'cpu' => ['icon' => 'cpu', 'color' => '#4f46e5', 'soft' => '#eef0ff', 'code' => 'CPU'],
+            'chipset' => ['icon' => 'power', 'color' => '#0d9488', 'soft' => '#e8faf6', 'code' => 'PM'],
+            'memory' => ['icon' => 'memory', 'color' => '#059669', 'soft' => '#e9fbf2', 'code' => 'MEM'],
+            'programmable' => ['icon' => 'programmable', 'color' => '#c026d3', 'soft' => '#fdf0ff', 'code' => 'PGM'],
+            'communication' => ['icon' => 'wireless', 'color' => '#0284c7', 'soft' => '#edf8ff', 'code' => 'COM'],
+            'system' => ['icon' => 'motor', 'color' => '#475569', 'soft' => '#f1f5f9', 'code' => 'SYS'],
+            'mechanical' => ['icon' => 'mechanical', 'color' => '#78716c', 'soft' => '#f5f5f4', 'code' => 'MEC'],
+            'optoelectronics' => ['icon' => 'opto', 'color' => '#db2777', 'soft' => '#fdf2f8', 'code' => 'OPT'],
+            'mobile-parts' => ['icon' => 'phone', 'color' => '#0369a1', 'soft' => '#eff8ff', 'code' => 'MOB'],
+            'automotive' => ['icon' => 'car', 'color' => '#9f1239', 'soft' => '#fff1f2', 'code' => 'AUTO'],
+            'robotics' => ['icon' => 'robot', 'color' => '#6d28d9', 'soft' => '#f5f3ff', 'code' => 'ROB'],
+            'home-appliances' => ['icon' => 'appliance', 'color' => '#0f766e', 'soft' => '#f0fdfa', 'code' => 'HA'],
+            'iot' => ['icon' => 'iot', 'color' => '#155e75', 'soft' => '#f0f9ff', 'code' => 'IOT'],
+            'power-battery' => ['icon' => 'battery', 'color' => '#a16207', 'soft' => '#fefce8', 'code' => 'PWR'],
+            'sensors' => ['icon' => 'sensor', 'color' => '#c2410c', 'soft' => '#fff7ed', 'code' => 'SNS'],
+            'display-touch' => ['icon' => 'display', 'color' => '#1d4ed8', 'soft' => '#eff6ff', 'code' => 'LCD'],
+            'rf-antenna' => ['icon' => 'antenna', 'color' => '#5b21b6', 'soft' => '#f5f3ff', 'code' => 'ANT'],
+            'cable-wire' => ['icon' => 'cable', 'color' => '#854d0e', 'soft' => '#fffbeb', 'code' => 'CBL'],
+        ];
+    }
 }
