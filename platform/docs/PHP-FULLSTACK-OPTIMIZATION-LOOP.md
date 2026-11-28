@@ -77,6 +77,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 17 | `app/Repository/PdoEnterpriseDirectoryRepository.php` | 企业名录 summary 用 4 次 COUNT 查询 | 合并为 1 次条件聚合查询 | batch16-enterprise-directory 75 PASS |
 | 18 | `app/Repository/PdoStoreProductDirectoryRepository.php` | 店铺商品 summary 用 4 次 COUNT 查询 | 合并为 1 次条件聚合查询 | batch16-store-products 73 PASS |
 | 19 | `app/Repository/PdoSearchFallbackRepository.php` | 降级仓储 summary 用 3 次 COUNT 查询 | 合并为 1 次聚合 + 子查询 | batch17-search-degradation 107 PASS |
+| 20 | `app/Repository/PdoFinanceRepository.php` | 买家汇总 orders 与 items 分 2 次查询 | 合并为 1 次，items 用子查询 | finance-summary 14 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

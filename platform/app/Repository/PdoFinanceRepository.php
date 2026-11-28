@@ -22,13 +22,12 @@ final class PdoFinanceRepository
         $stmt = $this->pdo->prepare("SELECT COUNT(*) AS orders, COALESCE(SUM(total),0) AS total, COALESCE(SUM(paid_amount),0) AS paid, COALESCE(SUM(refund_amount),0) AS refunds,
             COALESCE(SUM(CASE WHEN status IN ('completed','received') THEN 1 ELSE 0 END),0) AS completed,
             COALESCE(SUM(CASE WHEN status='pending_payment' THEN 1 ELSE 0 END),0) AS pending_orders,
-            COALESCE(SUM(CASE WHEN status IN ('pending_payment','after_sales') THEN CASE WHEN total-paid_amount-refund_amount>0 THEN total-paid_amount-refund_amount ELSE 0 END ELSE 0 END),0) AS outstanding
+            COALESCE(SUM(CASE WHEN status IN ('pending_payment','after_sales') THEN CASE WHEN total-paid_amount-refund_amount>0 THEN total-paid_amount-refund_amount ELSE 0 END ELSE 0 END),0) AS outstanding,
+            (SELECT COALESCE(SUM(l.qty),0) FROM sales_order_line l JOIN sales_order lo ON lo.id=l.order_id WHERE lo.{$where}) AS items
             FROM sales_order WHERE {$where}");
-        $stmt->execute([$arg]);
+        $stmt->execute([$arg, $arg]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
-        $stmt = $this->pdo->prepare("SELECT COALESCE(SUM(l.qty),0) AS items FROM sales_order_line l JOIN sales_order o ON o.id=l.order_id WHERE o.{$where}");
-        $stmt->execute([$arg]);
-        $items = (float) $stmt->fetchColumn();
+        $items = (float) ($row['items'] ?? 0);
         return [
             'orders' => (int) ($row['orders'] ?? 0),
             'order_total' => (float) ($row['total'] ?? 0),
