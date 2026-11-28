@@ -68,6 +68,9 @@ final class PdoCommissionRuleRepository
     {
         $stmt = $this->pdo->prepare("UPDATE commission_rule SET status='disabled' WHERE id=? AND status='active'");
         $stmt->execute([$id]);
-        return $stmt->rowCount() > 0;
+        if ($stmt->rowCount() > 0) { return true; }
+        $cur = $this->pdo->prepare('SELECT status FROM commission_rule WHERE id=? LIMIT 1');
+        $cur->execute([$id]);
+        return (string) $cur->fetchColumn() === 'disabled';
     }
 }

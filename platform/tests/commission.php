@@ -48,6 +48,7 @@ check('新版本创建', $id > 0);
 $new = $repo->resolve(11, 'company', '2026-12-02');
 check('新规则按日期生效', abs((float) $new['rate'] - 0.08) < 0.001);
 check('停用规则', $repo->disable($id) === true);
+check('重复停用幂等', $repo->disable($id) === true);
 check('停用不回退旧规则日期', $repo->resolve(11, 'company', '2026-12-02')['rule_key'] === 'connector');
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
