@@ -49,5 +49,8 @@ $bc = $repo->buyerSummary(101);
 $sc = $repo->sellerSummary(201);
 fin_check('取消订单不计入买家 GMV', $bc['orders'] === 3 && abs($bc['order_total'] - 1800.0) < 0.001 && abs($bc['paid'] - 1300.0) < 0.001);
 fin_check('取消订单不计入卖家成交', $sc['orders'] === 2 && abs($sc['gross'] - 1500.0) < 0.001);
+$pdo->exec("INSERT INTO settlement (settlement_no,seller_org_id,status,gross_amount,commission,service_fee,refund_amount,net_amount,period_start,period_end) VALUES ('S3',999,'paid',200,10,2,0,188,'2026-11-01','2026-11-30')");
+$orphan=$repo->sellerSummary(999);
+fin_check('无订单卖家仍显示结算', $orphan['orders'] === 0 && abs($orphan['settle_gross'] - 200.0) < 0.001 && abs($orphan['net'] - 188.0) < 0.001);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

@@ -93,6 +93,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 33 | `app/Repository/PdoStoreProductDirectoryRepository.php` | 商品 upsert/批量导入/上下架未失效搜索缓存，目录可能继续显示旧状态 | 写成功后失效 search 缓存 | batch16-store-products 73 PASS |
 | 34 | `app/Repository/PdoEnterpriseDirectoryRepository.php` | 企业分面 4 次查询（行业/地区/类型/规模） | 合并为 1 次 UNION ALL，PHP 侧每组截断 12 条 | batch16-enterprise-directory 75 PASS |
 | 35 | `app/Repository/PdoStoreProductDirectoryRepository.php` | 店铺商品分面 3 次查询（品类/品牌/店铺） | 合并为 1 次 UNION ALL，PHP 侧每组截断 12 条 | batch16-store-products 73 PASS |
+| 36 | `app/Repository/PdoFinanceRepository.php` | 卖家订单+结算合并查询后，无订单但有结算的卖家 KPI 归零 | 无订单时单独取结算汇总，保留历史结算 | finance-summary 17 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

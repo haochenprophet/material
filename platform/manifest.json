@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T00:07:54+08:00",
+    "generated_at": "2026-11-29T00:11:16+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1702,9 +1702,9 @@
             "mtime": "2026-11-28T23:39:01+08:00"
         },
         "app/Repository/PdoFinanceRepository.php": {
-            "size": 8900,
-            "sha256": "3946c806f8c7e52380104701fade8309b1b9cb719cc4c651e5449df98af78eba",
-            "mtime": "2026-11-28T23:53:33+08:00"
+            "size": 9968,
+            "sha256": "ded829555180414f14c2953de5774fe3f2bd2d05686c84e8b827da5ca8c246b3",
+            "mtime": "2026-11-29T00:11:10+08:00"
         },
         "app/Repository/PdoInventoryForecastRepository.php": {
             "size": 7761,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 9646,
-            "sha256": "60507a3851e8e5c49ccd2f637eb4c386da8952d754164b72e665dbb264dd2d00",
-            "mtime": "2026-11-29T00:07:52+08:00"
+            "size": 9861,
+            "sha256": "480d2cccf9cad839843c3e771ee6f0c8be2baaf36043b2223b0b3b239db1d1f0",
+            "mtime": "2026-11-29T00:11:14+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T00:05:19+08:00"
+            "mtime": "2026-11-29T00:08:28+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7857,9 +7857,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/finance-summary.php": {
-            "size": 4666,
-            "sha256": "48d3d163181ae9c4c5e8eba20ff728d61c30b3054db0545e4c00064346d48c1d",
-            "mtime": "2026-11-28T23:46:24+08:00"
+            "size": 5084,
+            "sha256": "eea0fadfe4f0445ff7d023a4441bf9d89b0d805946f0fbd219eb720169bb680c",
+            "mtime": "2026-11-29T00:11:10+08:00"
         },
         "tests/finance-trace.php": {
             "size": 4022,

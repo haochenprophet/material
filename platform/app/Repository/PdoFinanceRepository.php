@@ -81,15 +81,20 @@ final class PdoFinanceRepository
                 WHERE o.seller_org_id=? AND o.status<>'cancelled'");
             $stmt->execute([$sellerOrgId, $sellerOrgId]);
             $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
-            $settle = [
-                'gross' => (float) ($row['settle_gross'] ?? 0),
-                'commission' => (float) ($row['settle_commission'] ?? 0),
-                'service' => (float) ($row['settle_service'] ?? 0),
-                'refund' => (float) ($row['settle_refund'] ?? 0),
-                'net' => (float) ($row['settle_net'] ?? 0),
-                'paid' => (float) ($row['settle_paid'] ?? 0),
-                'pending' => (float) ($row['settle_pending'] ?? 0),
-            ];
+            if ((int) ($row['orders'] ?? 0) === 0) {
+                // 订单已归档但仍有结算：LEFT JOIN 无驱动行，单独取结算汇总，避免 KPI 归零。
+                $settle = $this->settlementTotals($sellerOrgId);
+            } else {
+                $settle = [
+                    'gross' => (float) ($row['settle_gross'] ?? 0),
+                    'commission' => (float) ($row['settle_commission'] ?? 0),
+                    'service' => (float) ($row['settle_service'] ?? 0),
+                    'refund' => (float) ($row['settle_refund'] ?? 0),
+                    'net' => (float) ($row['settle_net'] ?? 0),
+                    'paid' => (float) ($row['settle_paid'] ?? 0),
+                    'pending' => (float) ($row['settle_pending'] ?? 0),
+                ];
+            }
         } else {
             $stmt = $this->pdo->prepare("SELECT COUNT(*) AS orders, COALESCE(SUM(total),0) AS gross, COALESCE(SUM(paid_amount),0) AS paid, COALESCE(SUM(refund_amount),0) AS refunds,
                 COALESCE(SUM(CASE WHEN status IN ('completed','received') THEN 1 ELSE 0 END),0) AS completed,
@@ -113,6 +118,13 @@ final class PdoFinanceRepository
             'settled_paid' => (float) $settle['paid'],
             'settle_pending' => (float) $settle['pending'],
         ];
+    }
+
+    private function settlementTotals(int $sellerOrgId): array
+    {
+        $stmt = $this->pdo->prepare("SELECT COALESCE(SUM(gross_amount),0) AS gross, COALESCE(SUM(commission),0) AS commission, COALESCE(SUM(service_fee),0) AS service, COALESCE(SUM(refund_amount),0) AS refund, COALESCE(SUM(net_amount),0) AS net, COALESCE(SUM(CASE WHEN status='paid' THEN net_amount ELSE 0 END),0) AS paid, COALESCE(SUM(CASE WHEN status IN ('pending','frozen','approved') THEN net_amount ELSE 0 END),0) AS pending FROM settlement WHERE seller_org_id=?");
+        $stmt->execute([$sellerOrgId]);
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: ['gross' => 0.0, 'commission' => 0.0, 'service' => 0.0, 'refund' => 0.0, 'net' => 0.0, 'paid' => 0.0, 'pending' => 0.0];
     }
 
     private function settlementAvailable(): bool
