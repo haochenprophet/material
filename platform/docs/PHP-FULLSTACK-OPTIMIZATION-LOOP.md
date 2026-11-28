@@ -99,6 +99,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 39 | `app/Repository/PdoFileRepository.php` | 重复关联对象时更新已有行，`lastInsertId()` 为 0，调用方误判关联失败 | 插入 id 为 0 时回查关联行 id | file-management 82 PASS |
 | 40 | `app/Repository/PdoFileRepository.php` | `linkObject` 接受任意 object_url，javascript:/data: 可写入关联地址 | 只允许站内绝对路径或 http(s)，危险协议抛错 | file-management 83 PASS |
 | 41 | `app/Repository/PdoFileRepository.php` | 下载审计、文件计数、分享计数分 3 次写，无事务，失败会半写 | 包进事务，失败整体回滚 | file-management 84 PASS |
+| 42 | `app/Repository/PdoFileRepository.php` | 关联行未变化时 rowCount=0，`lastInsertId()` 可能是旧值，返回错误 link id | 关联写入后统一回查实际 id，失败显式抛错 | file-management 84 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

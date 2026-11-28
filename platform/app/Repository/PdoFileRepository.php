@@ -424,11 +424,11 @@ final class PdoFileRepository
                         ->execute([mb_substr($label, 0, 255), mb_substr($url, 0, 500), $primary ? 1 : 0, $sort, $fileId, $objectType, $objectId, $role]);
                 }
             }
-            $linkId = (int) $this->pdo->lastInsertId();
+            $find = $this->pdo->prepare('SELECT id FROM sc_file_object_link WHERE file_id=? AND object_type=? AND object_id=? AND link_role=? LIMIT 1');
+            $find->execute([$fileId, $objectType, $objectId, $role]);
+            $linkId = (int) $find->fetchColumn();
             if ($linkId < 1) {
-                $find = $this->pdo->prepare('SELECT id FROM sc_file_object_link WHERE file_id=? AND object_type=? AND object_id=? AND link_role=? LIMIT 1');
-                $find->execute([$fileId, $objectType, $objectId, $role]);
-                $linkId = (int) $find->fetchColumn();
+                throw new RuntimeException('文件关联写入失败');
             }
             $this->pdo->commit();
             return $linkId;
