@@ -166,7 +166,7 @@
 | UI-0158 | seller | 卖家订单 | `/seller/orders` | 状态机 / 审计 / 回滚 | 接单、发货、售后与对账 | 状态流转可解释、可追溯、可恢复 | P1 | aftersales-dev | PLANNED |
 | UI-0159 | seller | 卖家订单 | `/seller/orders` | 埋点 / 漏斗 / 指标 | 接单、发货、售后与对账 | 每个关键动作可计量，支持盈利分析 | P2 | aftersales-dev | PLANNED |
 | UI-0160 | seller | 卖家订单 | `/seller/orders` | API / 文件 / 通知闭环 | 接单、发货、售后与对账 | 跨端、跨角色、跨系统的数据一致交付 | P2 | aftersales-dev | PLANNED |
-| UI-0161 | seller | 卖家结算 | `/seller/settlements` | 首屏价值主张与主 CTA | 结算单、佣金、服务费、回款 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | merchant-enterprise-research | PLANNED |
+| UI-0161 | seller | 卖家结算 | `/seller/settlements` | 首屏价值主张与主 CTA | 结算单、佣金、服务费、回款 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | merchant-enterprise-research | DONE |
 | UI-0162 | seller | 卖家结算 | `/seller/settlements` | 空态 / 错误态 / 加载态 | 结算单、佣金、服务费、回款 | 异常可恢复，避免白屏与重复提交 | P1 | merchant-enterprise-research | PLANNED |
 | UI-0163 | seller | 卖家结算 | `/seller/settlements` | 角色可见性与越权拒绝 | 结算单、佣金、服务费、回款 | 每个角色只看到可执行动作，服务端二次校验 | P1 | merchant-enterprise-research | PLANNED |
 | UI-0164 | seller | 卖家结算 | `/seller/settlements` | 表单校验 / 幂等 / 草稿 | 结算单、佣金、服务费、回款 | 减少流失与重复数据，提交可重试 | P1 | merchant-enterprise-research | PLANNED |

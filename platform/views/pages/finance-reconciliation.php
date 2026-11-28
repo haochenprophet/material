@@ -32,15 +32,17 @@ if ($data['findings'] === []) {
 } else {
     $rows = [];
     foreach ($data['findings'] as $f) {
+        $order = (string) ($f['order_id'] ?? '');
         $rows[] = [
             CuiBadge::render((string) $f['severity'], $f['severity'] === 'critical' ? 'danger' : 'warn'),
             CuiHtml::e((string) $f['code']),
-            CuiHtml::e((string) ($f['order_id'] ?? '')),
+            CuiHtml::e($order),
             '¥' . number_format((float) ($f['amount'] ?? 0), 2),
             CuiHtml::e((string) ($f['message'] ?? '')),
+            $order !== '' ? '<a class="btn btn-sm" href="' . Cui::url('/issues/new?source_channel=reconciliation&source_ref_type=order&source_ref_id=' . rawurlencode($order) . '&title=' . rawurlencode('对账差异 ' . $order)) . '">提问题</a>' : '',
         ];
     }
-    echo CuiTable::render(['级别', '差异码', '订单', '金额', '说明'], $rows);
+    echo CuiTable::render(['级别', '差异码', '订单', '金额', '说明', '处理'], $rows);
 }
 echo '</div>';
 echo '<div class="service-panel"><div class="section-head"><h2>数据链路</h2><span>只读来源</span></div><ul class="hint"><li>订单：sales_order + sales_order_line</li><li>支付：payment</li><li>退款：refund</li><li>结算：settlement + settlement_line</li><li>对账引擎：PaymentReconciliation（容差 0.01）</li></ul></div>';
