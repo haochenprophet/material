@@ -12,6 +12,12 @@ final class PdoLeadRepository
     {
         if (trim($title) === '') { throw new InvalidArgumentException('线索标题不能为空'); }
         if ($amount < 0 || $score < 0) { throw new InvalidArgumentException('金额/评分不能为负'); }
+        if ($customerId !== null) {
+            if ($customerId < 1) { throw new InvalidArgumentException('客户 ID 非法'); }
+            $exists = $this->pdo->prepare('SELECT 1 FROM sc_customer WHERE id=? LIMIT 1');
+            $exists->execute([$customerId]);
+            if ($exists->fetchColumn() === false) { throw new RuntimeException('客户不存在'); }
+        }
         $stmt = $this->pdo->prepare("INSERT INTO sc_opportunity (customer_id,project_id,title,stage,amount,status,expected_date,note,source,campaign,score,contact_name,contact_phone,owner) VALUES (?,NULL,?,'lead',?,'open',NULL,NULL,?,?,?,?,?,?)");
         $stmt->execute([$customerId, trim($title), $amount, $source, $campaign, $score, $contactName, $contactPhone, $owner]);
         return (int) $this->pdo->lastInsertId();

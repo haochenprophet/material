@@ -158,6 +158,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 98 | `tests/listing-repo.php` `tests/throttle.php` `bin/release-check.php` | listing-repo 测试表缺 store 及 listing 新列；throttle 测试仍调用旧 LoginThrottle API；db-optimization 为 live 测试却放在离线段 | 补表结构、按当前 API 重写 throttle 7 条、db-optimization 移入 liveChecks | release 全量无 Internal Server Error：listing 14、throttle 7、db_optimization 24 PASS |
 | 99 | `app/Repository/PdoLeadRepository.php` | updateStage 对不存在线索静默成功 | rowCount=0 时回查，不存在抛“线索不存在” | lead-model 9 PASS |
 | 100 | `app/Repository/PdoBuyerCrmRepository.php` `PdoSupplierRepository.php` | 联系人/商机可挂到不存在客户；资质可挂到不存在供应商 | 写入前校验父记录存在，缺失抛业务异常 | buyer-crm 9 / supplier-master 9 PASS |
+| 101 | `app/Repository/PdoLeadRepository.php` | createLead 可绑定不存在客户 | customerId 非空时校验客户存在 | lead-model 10 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

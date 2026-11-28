@@ -6,6 +6,7 @@ $pass=0;$fail=0;
 function lead_check(string $label,bool $ok):void{global $pass,$fail;if($ok){$pass++;echo '  PASS  '.$label.PHP_EOL;}else{$fail++;echo '  FAIL  '.$label.PHP_EOL;}}
 echo '广告/线索模型 tests · v'.APP_VERSION.PHP_EOL.PHP_EOL;
 $pdo=new PDO('sqlite::memory:');$pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+$pdo->exec("CREATE TABLE sc_customer (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, name TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_opportunity (id INTEGER PRIMARY KEY AUTOINCREMENT, customer_id INTEGER, project_id INTEGER, title TEXT NOT NULL, stage TEXT DEFAULT 'lead', amount REAL DEFAULT 0, status TEXT DEFAULT 'open', expected_date TEXT, note TEXT, source TEXT, campaign TEXT, score INTEGER DEFAULT 0, contact_name TEXT, contact_phone TEXT, owner TEXT, created_at TEXT, updated_at TEXT)");
 $repo=new PdoLeadRepository($pdo);
 $id=$repo->createLead(null,'Q4 连接器采购','ad','Q4-connector',50000,'张工','13800000000','sales01',80);
@@ -25,5 +26,7 @@ $badStatus=false;try{$repo->updateStage($id,'x','bad');}catch(InvalidArgumentExc
 lead_check('非法状态拒绝',$badStatus);
 $missing=false;try{$repo->updateStage(99999,'won','won');}catch(RuntimeException){$missing=true;}
 lead_check('不存在线索拒绝',$missing);
+$orphanLead=false;try{$repo->createLead(99999,'孤儿线索');}catch(RuntimeException){$orphanLead=true;}
+lead_check('客户不存在拒绝线索',$orphanLead);
 lead_check('最多200条限制',count($repo->leads('open'))<=200);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);
