@@ -132,18 +132,23 @@ final class PdoSearchEventRepository
         [$where, $args] = $this->where($filters);
         $clause = implode(' AND ', $where);
         $byEvent = ['search_query' => 0, 'result_click' => 0, 'zero_result' => 0];
-        $stmt = $this->pdo->prepare('SELECT event_type,COUNT(*) n FROM ' . self::TABLE . ' WHERE ' . $clause . ' GROUP BY event_type');
-        $stmt->execute($args);
+        $sql = 'SELECT event_type,COUNT(*) AS n,NULL AS unique_queries FROM ' . self::TABLE . ' WHERE ' . $clause . ' GROUP BY event_type'
+            . ' UNION ALL '
+            . 'SELECT NULL AS event_type,0 AS n,COUNT(DISTINCT query_text) AS unique_queries FROM ' . self::TABLE . " WHERE {$clause} AND query_text<>''";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(array_merge($args, $args));
         $total = 0;
+        $uniqueQueries = 0;
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            if ($row['event_type'] === null) {
+                $uniqueQueries = (int) $row['unique_queries'];
+                continue;
+            }
             $type = (string) $row['event_type'];
             $count = (int) $row['n'];
             $byEvent[$type] = ($byEvent[$type] ?? 0) + $count;
             $total += $count;
         }
-        $stmt = $this->pdo->prepare('SELECT COUNT(DISTINCT query_text) FROM ' . self::TABLE . " WHERE {$clause} AND query_text<>''");
-        $stmt->execute($args);
-        $uniqueQueries = (int) $stmt->fetchColumn();
         $searches = (int) ($byEvent['search_query'] ?? 0);
         return [
             'total' => $total,
