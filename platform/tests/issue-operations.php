@@ -82,6 +82,10 @@ io_check('重建日指标', $repo->rebuildDailyMetrics(30) > 0);
 io_check('日指标跨驱动可读', $repo->dailyMetrics(30) !== []);
 try { $repo->addAttachment($id, 1, ['url' => 'javascript:alert(1)']); } catch (Throwable) { $badAttachment = true; }
 io_check('附件地址校验', $badAttachment);
+$idem = 'IDEM-' . bin2hex(random_bytes(4));
+$idemA = $repo->create(['title' => '幂等问题', 'description' => '重复提交', 'issue_type' => 'order', 'reporter_user_id' => 7, 'idempotency_key' => $idem], 7);
+$idemB = $repo->create(['title' => '幂等问题', 'description' => '重复提交', 'issue_type' => 'order', 'reporter_user_id' => 7, 'idempotency_key' => $idem], 7);
+io_check('幂等键返回既有问题', $idemA === $idemB);
 $migration = (string) file_get_contents(PLATFORM_PATH . '/database/091_issue_operations.sql');
 io_check('091 additive DDL', str_contains($migration, 'CREATE TABLE IF NOT EXISTS sc_issue_sla') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $migration)) !== 1);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

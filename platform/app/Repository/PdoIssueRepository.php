@@ -268,14 +268,21 @@ final class PdoIssueRepository
                 $idempotency !== '' ? hash('sha256', $idempotency) : null,
             ]);
             $id = (int) $this->pdo->lastInsertId();
+            $reporter = (int) ($data['reporter_user_id'] ?? $actorId ?? 0);
+            if ($reporter > 0) { $this->watch($id, $reporter); }
+            $this->event($id, $actorId, 'created', [], ['status_code' => 'triage', 'priority' => $priority, 'severity' => $severity], '创建问题');
+            $this->pdo->commit();
         } catch (Throwable $e) {
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            // 并发幂等创建：另一个请求已插入相同 idempotency_key，返回既有问题。
+            if ($idempotency !== '' && $e instanceof PDOException && (string) $e->getCode() === '23000') {
+                $stmt = $this->pdo->prepare('SELECT id FROM sc_issue WHERE idempotency_key=? LIMIT 1');
+                $stmt->execute([hash('sha256', $idempotency)]);
+                $existing = $stmt->fetchColumn();
+                if ($existing !== false) { return (int) $existing; }
+            }
             throw $e;
         }
-        $reporter = (int) ($data['reporter_user_id'] ?? $actorId ?? 0);
-        if ($reporter > 0) { $this->watch($id, $reporter); }
-        $this->event($id, $actorId, 'created', [], ['status_code' => 'triage', 'priority' => $priority, 'severity' => $severity], '创建问题');
-        $this->pdo->commit();
         try { $this->ensureSlaSnapshot($id); } catch (Throwable) { /* optional 091 */ }
         if (!empty($data['assignee_user_id'])) {
             $this->assign($id, (int) $data['assignee_user_id'], $actorId);

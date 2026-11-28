@@ -106,6 +106,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 46 | `app/Repository/PdoIssueRepository.php` | `transition` 只按 id 更新，并发流转会覆盖状态并重复事件 | WHERE 加 from 状态/state 条件，rowCount 才写事件；事务按外层复用 | issue 相关 28/11 PASS |
 | 47 | `app/Repository/PdoRfqQuoteRepository.php` | RFQ/报价状态更新只按编号，并发流转会覆盖并可能重复计数 | 目标状态变化时 WHERE 加 from 状态，冲突抛错；同状态保留幂等 | rfq 133/7 PASS |
 | 48 | `app/Repository/PdoCanonicalMaterialRepository.php` | 并发创建同料号时唯一键异常直接冒泡为 PDOException | 唯一键冲突映射为“料号已存在”业务异常 | canonical-materials 7 PASS |
+| 49 | `app/Repository/PdoIssueRepository.php` | 创建问题先提交事务再写 watcher/事件；并发同幂等键直接 PDOException | watcher/事件并入创建事务；唯一键冲突回查幂等键返回既有问题 | issue-operations 29 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
