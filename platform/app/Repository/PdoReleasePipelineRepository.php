@@ -397,18 +397,14 @@ final class PdoReleasePipelineRepository
     public function summary(): array
     {
         $byStatus = array_fill_keys(ReleasePipelineService::STATUSES, 0);
-        $stmt = $this->pdo->query('SELECT status,COUNT(*) AS c FROM ' . self::RUN_TABLE . ' GROUP BY status');
+        $canary = 0;
+        $stmt = $this->pdo->query('SELECT status,COUNT(*) AS c,(SELECT COUNT(*) FROM ' . self::RUN_TABLE . ' WHERE canary_percent>0) AS canary FROM ' . self::RUN_TABLE . ' GROUP BY status');
         foreach (($stmt !== false ? $stmt->fetchAll(PDO::FETCH_ASSOC) : []) ?: [] as $row) {
             $byStatus[(string) $row['status']] = (int) $row['c'];
+            $canary = (int) $row['canary'];
         }
         $total = array_sum($byStatus);
         $latest = $this->listRuns([], null, 1)['items'][0] ?? null;
-        $canary = 0;
-        $stmt = $this->pdo->query('SELECT COUNT(*) AS c FROM ' . self::RUN_TABLE . ' WHERE canary_percent>0');
-        $row = $stmt !== false ? $stmt->fetch(PDO::FETCH_ASSOC) : false;
-        if (is_array($row)) {
-            $canary = (int) $row['c'];
-        }
         return [
             'runs_total' => $total,
             'by_status' => $byStatus,
