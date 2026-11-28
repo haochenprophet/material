@@ -154,6 +154,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 94 | `app/Repository/PdoRollbackDrillRepository.php` | 回滚演练汇总状态计数与检查点统计分 2 次查询 | UNION ALL 合并为 1 次（最新演练仍单独查询） | batch45-rollback-drill 121 PASS |
 | 95 | `app/Repository/PdoBuyerCrmRepository.php` | saveCustomer 先查后插，并发首次创建撞唯一键直接抛 PDOException | 唯一键冲突回读并更新，保持保存语义幂等 | buyer-crm 8 PASS |
 | 96 | `app/Repository/PdoSupplierRepository.php` | saveSupplier 同样先查后插，并发首次创建撞唯一键冒泡；supplier-master 测试表缺 org_id/store_id | 唯一键冲突回读并更新；测试表补列，恢复 supplier-master | supplier-master 8 / qualification 32 PASS |
+| 97 | `bin/release-check.php` | 离线测试继承 DB_USER/DB_PASS 等 live 环境，SQLite 测试误切 MySQL，17 个测试显示 Internal Server Error | 离线检查前清除 DB_* 环境，live 检查后再恢复；拆分 offline/live 两段执行 | verify 1142；原 500 测试恢复：batch17 95/108/60、batch45 115/121、batch18 125/134 等 |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
