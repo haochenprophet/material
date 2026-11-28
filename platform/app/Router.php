@@ -2222,7 +2222,7 @@ final class CuiRouter
             return;
         }
 
-        if (preg_match('#^/orders/([A-Za-z0-9-]{4,40})/(pay|settle)$#', $path, $om) === 1 && $method === 'POST') {
+        if (preg_match('#^/orders/([A-Za-z0-9-]{4,40})/(pay|settle|cancel)$#', $path, $om) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
             if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/orders/' . rawurlencode($om[1]))); return; }
@@ -2235,12 +2235,16 @@ final class CuiRouter
                     $r = $svc->payOrder($om[1]);
                     AppLog::info('order.sandbox_pay', ['user_id' => Auth::id(), 'order_no' => $om[1], 'payment_no' => $r['payment_no'] ?? '']);
                     Cui::flash('order_notice', '沙箱支付成功：' . (string) ($r['payment_no'] ?? ''));
+                } elseif ($om[2] === 'cancel') {
+                    $svc->cancelOrder($om[1]);
+                    AppLog::info('order.cancel', ['user_id' => Auth::id(), 'order_no' => $om[1]]);
+                    Cui::flash('order_notice', '订单已取消');
                 } else {
                     $r = $svc->settleOrder($om[1]);
                     AppLog::info('order.settle', ['user_id' => Auth::id(), 'order_no' => $om[1], 'settlement_no' => $r['settlement_no'] ?? '']);
                     Cui::flash('order_notice', '结算已生成：' . (string) ($r['settlement_no'] ?? ''));
                 }
-            } catch (Throwable $e) { Cui::flash('order_error', $om[2] === 'pay' ? '支付失败：' . $e->getMessage() : '结算失败：' . $e->getMessage()); }
+            } catch (Throwable $e) { Cui::flash('order_error', $om[2] === 'pay' ? '支付失败：' . $e->getMessage() : ($om[2] === 'cancel' ? '取消失败：' . $e->getMessage() : '结算失败：' . $e->getMessage())); }
             header('Location: ' . Cui::url('/orders/' . rawurlencode($om[1])));
             return;
         }

@@ -32,4 +32,11 @@ final class OrderSettlementActionService
         $periodEnd = date('Y-m-t');
         return (new CommissionSettlementService($this->pdo))->settle($orderNo, $periodStart, $periodEnd);
     }
+
+    public function cancelOrder(string $orderNo): void
+    {
+        $orderNo = trim($orderNo);
+        if ($orderNo === '') { throw new InvalidArgumentException('订单号非法'); }
+        (new OrderLifecycleService($this->pdo))->cancel($orderNo);
+    }
 }

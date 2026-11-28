@@ -19,6 +19,7 @@ $pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_
 $pdo->exec('CREATE TABLE settlement (id INTEGER PRIMARY KEY AUTOINCREMENT, settlement_no TEXT UNIQUE, seller_org_id INTEGER, period_start TEXT, period_end TEXT, status TEXT, gross_amount REAL, commission REAL, service_fee REAL, refund_amount REAL, net_amount REAL, created_at TEXT)');
 $pdo->exec('CREATE TABLE settlement_line (id INTEGER PRIMARY KEY AUTOINCREMENT, settlement_id INTEGER, order_id INTEGER, gross_amount REAL, commission REAL, service_fee REAL, refund_amount REAL, net_amount REAL)');
 $pdo->exec('CREATE TABLE commission_rule (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_key TEXT, version INTEGER, category_id INTEGER, seller_type TEXT, rate REAL, min_fee REAL, max_fee REAL, effective_from TEXT, effective_to TEXT, status TEXT)');
+$pdo->exec('CREATE TABLE stock_reservation (id INTEGER PRIMARY KEY AUTOINCREMENT, material_id INTEGER, warehouse_id INTEGER, lot_id INTEGER, qty REAL, ref_type TEXT, ref_id TEXT, line_no INTEGER, status TEXT, expires_at TEXT)');
 $pdo->exec("INSERT INTO commission_rule (rule_key,version,category_id,seller_type,rate,min_fee,max_fee,effective_from,effective_to,status) VALUES ('default',1,NULL,'any',0.02,1,2000,'2026-01-01',NULL,'active')");
 $pdo->exec("INSERT INTO org_member (org_id,user_id,status) VALUES (4,2,'active')");
 $pdo->exec("INSERT INTO store (id,org_id) VALUES (6,9)");
@@ -42,5 +43,9 @@ co_check('订单变已支付', (string) $pdo->query('SELECT status FROM sales_or
 $settled = $paySvc->settleOrder($out['order_no']);
 co_check('结算生成', ($settled['settlement_no'] ?? '') !== '' && (float) $settled['net'] === 219.22);
 co_check('订单变完成', (string) $pdo->query('SELECT status FROM sales_order WHERE id=' . (int) $out['order_id'])->fetchColumn() === 'completed');
+$cancelOut = $svc->placeFromListing(1, 2, 2, 'sandbox', 'test:order:cancel');
+$paySvc->cancelOrder($cancelOut['order_no']);
+co_check('订单可取消', (string) $pdo->query('SELECT status FROM sales_order WHERE id=' . (int) $cancelOut['order_id'])->fetchColumn() === 'cancelled');
+co_check('取消后支付失败', (string) $pdo->query("SELECT status FROM payment WHERE order_id=" . (int) $cancelOut['order_id'])->fetchColumn() === 'failed');
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

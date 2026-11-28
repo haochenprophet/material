@@ -77,6 +77,9 @@ if ($trace !== null) {
     if ($orderStatus === 'paid') {
         $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/settle') . '" style="display:inline">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit">生成结算</button></form>';
     }
+    if ($orderStatus === 'pending_payment') {
+        $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/cancel') . '" style="display:inline" onsubmit="return confirm(\'确认取消该订单？\')">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit">取消订单</button></form>';
+    }
 }
 echo CuiCard::render('<div class="pay-summary"><div class="total"><span>应付</span><b>' . CuiHtml::e($o['amount']) . '</b></div><div class="actions">' . $orderActions . CuiButton::render(['label' => '确认收货', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：确认收货']]) . '</div></div>');
 
