@@ -89,6 +89,10 @@ sr_check('总数覆盖全部候选', $broad['total'] > 2 && $broad['next_cursor'
 
 $empty = $repo->search('');
 sr_check('空查询返回推荐', $empty['total'] >= 1 && $empty['query']['raw'] === '');
+$emptyEnterprise = $repo->search('', ['type' => 'enterprise', 'limit' => 10]);
+sr_check('空查询遵守企业类型过滤', $emptyEnterprise['total'] >= 1 && array_reduce($emptyEnterprise['items'], static fn(bool $ok, array $it): bool => $ok && ($it['source'] ?? '') === 'enterprise', true), json_encode(array_column($emptyEnterprise['items'], 'source')));
+$emptyDoc = $repo->search('', ['type' => 'doc', 'limit' => 10]);
+sr_check('空查询文档类型无推荐混入', $emptyDoc['total'] === 0);
 
 $listingItem = null;
 foreach ($result['items'] as $candidateItem) {

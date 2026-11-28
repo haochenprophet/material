@@ -52,6 +52,9 @@ final class PdoSearchRepository
             'category' => (string) ($options['category'] ?? ''),
             'stock' => !empty($options['stock']),
             'grade' => (string) ($options['grade'] ?? ''),
+            'industry' => (string) ($options['industry'] ?? ''),
+            'region' => (string) ($options['region'] ?? ''),
+            'entity_type' => (string) ($options['entity_type'] ?? ''),
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         $offset = $this->decodeCursor((string) ($options['cursor'] ?? ''), $hash);
         $type = (string) ($options['type'] ?? 'all');
@@ -59,10 +62,13 @@ final class PdoSearchRepository
 
         $candidates = [];
         if ($parsed['empty']) {
-            $candidates = array_merge(
-                $this->fetchListingTop($recall),
-                $this->fetchEnterpriseCandidates($parsed, $options, 4)
-            );
+            // 空查询也遵守 type 过滤：type=enterprise 不应混入 listing 推荐。
+            if ($type === 'all' || $type === 'listing') {
+                $candidates = array_merge($candidates, $this->fetchListingTop($recall));
+            }
+            if (($type === 'all' || $type === 'enterprise') && $this->hasTable('sc_enterprise')) {
+                $candidates = array_merge($candidates, $this->fetchEnterpriseCandidates($parsed, $options, 4));
+            }
         } else {
             if ($type === 'all' || $type === 'listing') {
                 $candidates = array_merge($candidates, $this->fetchListingCandidates($parsed, $options, $recall));
