@@ -67,7 +67,8 @@ final class PdoCommentRepository
             $p = $stmt->fetch(PDO::FETCH_ASSOC);
             if (!is_array($p) || $p['entity_type'] !== $entityType || $p['entity_id'] !== $entityId || $p['status'] !== 'visible') { throw new RuntimeException('父评论非法'); }
         }
-        $this->pdo->beginTransaction();
+        $own = !$this->pdo->inTransaction();
+        if ($own) { $this->pdo->beginTransaction(); }
         try {
             $stmt = $this->pdo->prepare('INSERT INTO sc_comment (entity_type,entity_id,parent_id,user_id,body,content_type,media_json,client_token,status) VALUES (?,?,?,?,?,?,?,?,\'visible\')');
             try { $stmt->execute([$entityType, $entityId, $parentId, $userId, $body, $contentType, $clean === [] ? null : json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $clientToken]); }
@@ -76,7 +77,7 @@ final class PdoCommentRepository
                     $dup = $this->pdo->prepare('SELECT id FROM sc_comment WHERE entity_type=? AND entity_id=? AND user_id=? AND client_token=? LIMIT 1');
                     $dup->execute([$entityType, $entityId, $userId, $clientToken]);
                     $existing = $dup->fetchColumn();
-                    if ($existing !== false) { $this->pdo->commit(); return (int) $existing; }
+                    if ($existing !== false) { if ($own) { $this->pdo->commit(); } return (int) $existing; }
                 }
                 throw $e;
             }
@@ -85,9 +86,9 @@ final class PdoCommentRepository
                 $stmt = $this->pdo->prepare('UPDATE sc_comment SET reply_count=reply_count+1 WHERE id=?');
                 $stmt->execute([$parentId]);
             }
-            $this->pdo->commit();
+            if ($own) { $this->pdo->commit(); }
             return $id;
-        } catch (Throwable $e) { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
+        } catch (Throwable $e) { if ($own && $this->pdo->inTransaction()) { $this->pdo->rollBack(); } throw $e; }
     }
 
     /** @return array{items:array<int,array<string,mixed>>,next:int,count:int} */
