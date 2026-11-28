@@ -146,6 +146,9 @@ sd_check('快照 payload 非法拒绝', sd_throws(static fn () => $repo->upsertS
 $sum = $repo->summary();
 sd_check('仓储汇总计数', $sum['snapshots_total'] === 2 && $sum['snapshots_active'] === 1 && $sum['snapshots_expired'] === 1 && $sum['health_snapshots'] === 2);
 sd_check('快照计数', $repo->countSnapshots() === 2);
+$keyC = SearchCachePolicy::key(['q' => '100%测试', 'surface' => 'search', 'role' => 'public']);
+$repo->upsertSnapshot(['cache_key' => $keyC, 'query' => '100%测试', 'mode' => 'cache_only', 'items' => [], 'ttl' => 30]);
+sd_check('快照 LIKE 通配符转义', count($repo->listSnapshots(['q' => '100%'], null, 10)['items']) === 1 && $repo->countSnapshots(['q' => '100%']) === 1);
 sd_check('仓储健康检查', $repo->healthCheck() === true);
 sd_check('保留策略不自动删除', $repo->retentionPolicy()['auto_delete'] === false);
 

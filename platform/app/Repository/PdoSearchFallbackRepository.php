@@ -223,9 +223,9 @@ final class PdoSearchFallbackRepository
         }
         $q = trim((string) ($filters['q'] ?? ''));
         if ($q !== '') {
-            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_substr($q, 0, 120)) . '%';
-            $where[] = 'query_text LIKE ?';
-            $args[] = $like;
+            $escaped = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], mb_substr($q, 0, 120));
+            $where[] = "query_text LIKE ? ESCAPE '!'";
+            $args[] = '%' . $escaped . '%';
         }
         $stmt = $this->pdo->prepare('SELECT ' . self::SNAPSHOT_COLUMNS . ' FROM ' . self::SNAPSHOT_TABLE . ' WHERE ' . implode(' AND ', $where)
             . ' ORDER BY id DESC LIMIT ' . ($limit + 1));
@@ -260,6 +260,12 @@ final class PdoSearchFallbackRepository
             }
             $where[] = 'mode=?';
             $args[] = $mode;
+        }
+        $q = trim((string) ($filters['q'] ?? ''));
+        if ($q !== '') {
+            $escaped = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], mb_substr($q, 0, 120));
+            $where[] = "query_text LIKE ? ESCAPE '!'";
+            $args[] = '%' . $escaped . '%';
         }
         $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM ' . self::SNAPSHOT_TABLE . ' WHERE ' . implode(' AND ', $where));
         $stmt->execute($args);
