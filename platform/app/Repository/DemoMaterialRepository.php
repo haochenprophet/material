@@ -6,9 +6,10 @@ declare(strict_types=1);
  */
 final class DemoMaterialRepository implements MaterialRepository
 {
-    public function all(): array
+    public function all(int $limit = 0): array
     {
-        return DemoData::products();
+        $rows = DemoData::products();
+        return $limit > 0 ? array_slice($rows, 0, $limit) : $rows;
     }
 
     public function find(string $id): ?array

@@ -11,8 +11,12 @@ final class PdoListingRepository implements MaterialRepository
     {
     }
 
-    public function all(): array
+    public function all(int $limit = 0): array
     {
+        $limitSql = '';
+        if ($limit > 0) {
+            $limitSql = ' LIMIT ' . max(1, min(100, $limit));
+        }
         $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days, l.warranty_days, l.moq, l.qc_status, l.item_condition, l.certifications, l.expires_at,
                        m.part_number, m.description, b.name AS brand_name, s.name AS store_name, mc.avg_rating, mc.review_count,
                        (SELECT ma.path FROM material_attachment ma WHERE ma.material_id=m.id AND ma.type=\'image\' AND ma.deleted_at IS NULL ORDER BY ma.is_primary DESC, ma.sort ASC, ma.id ASC LIMIT 1) AS image_path,
@@ -27,7 +31,7 @@ final class PdoListingRepository implements MaterialRepository
                 WHERE l.status = \'listed\' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
                   AND (l.expires_at IS NULL OR l.expires_at > ?)
                   AND m.category_key IS NULL
-                ORDER BY l.id DESC';
+                ORDER BY l.id DESC' . $limitSql;
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([date('Y-m-d H:i:s')]);
         return array_map([$this, 'map'], $stmt->fetchAll() ?: []);

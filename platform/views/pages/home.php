@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /** @var array<int, array<string, mixed>> $products */
-$products = CatalogRepositoryFactory::make()->all();
+$products = CatalogRepositoryFactory::make()->all(12);
 
 $categories = MaterialCategory::all();
 $categoryTotal = array_sum(array_map(static fn (array $c): int => empty($c['virtual']) ? (int) $c['count'] : 0, $categories));

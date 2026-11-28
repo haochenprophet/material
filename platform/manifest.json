@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T04:15:25+08:00",
+    "generated_at": "2026-11-29T04:19:19+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1587,9 +1587,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Repository/DemoMaterialRepository.php": {
-            "size": 384,
-            "sha256": "7830f70efb417ecafb37503b62d2bab14d24c3ba3466cec99a8f71cd5aad2041",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 466,
+            "sha256": "282e5ec287c72c6ac6519a8f2d1c0fac8bb027ca6bda81000c5e04d6195f6505",
+            "mtime": "2026-11-29T04:18:54+08:00"
         },
         "app/Repository/IdempotentConsumer.php": {
             "size": 2419,
@@ -1602,9 +1602,9 @@
             "mtime": "2026-11-29T04:15:19+08:00"
         },
         "app/Repository/MaterialRepository.php": {
-            "size": 243,
-            "sha256": "01802e119b3821191194131d6d3a59846ebd68748b69eaa62f6cf5ad899402c5",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 257,
+            "sha256": "bd43b9d15243fbd3c2240697314fd5d3fccdd35882196a5d56db88a5a5c33862",
+            "mtime": "2026-11-29T04:18:54+08:00"
         },
         "app/Repository/MigrationLedger.php": {
             "size": 2214,
@@ -1747,9 +1747,9 @@
             "mtime": "2026-11-29T02:05:21+08:00"
         },
         "app/Repository/PdoListingRepository.php": {
-            "size": 5365,
-            "sha256": "1e81604908ee44e50aa53cd812cbe1dfc526bc91babbb86a665d1b3338d8cfed",
-            "mtime": "2026-11-28T14:55:04+08:00"
+            "size": 5513,
+            "sha256": "481783894e7814f24d8c253d496cab3699465914557863703ca5cd9b23c1c539",
+            "mtime": "2026-11-29T04:18:54+08:00"
         },
         "app/Repository/PdoListingReview.php": {
             "size": 4430,
@@ -1782,9 +1782,9 @@
             "mtime": "2026-11-26T15:13:48+08:00"
         },
         "app/Repository/PdoMaterialRepository.php": {
-            "size": 1751,
-            "sha256": "1700dfee0112bc9ae92339091167ca34d1e3db2d6c384132c30f530caee22db7",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 1880,
+            "sha256": "aa6b1abbb860d4a6eb799569ed6080a863d060de9d8a80256d3fd7d5523006ec",
+            "mtime": "2026-11-29T04:19:12+08:00"
         },
         "app/Repository/PdoMaterialScaleRepository.php": {
             "size": 9013,
@@ -5307,9 +5307,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 25965,
-            "sha256": "f3243651bd8000c366c5a85cbce88eeee1bea8e007cc1e35d710d9acfd6688bd",
-            "mtime": "2026-11-29T04:15:23+08:00"
+            "size": 26295,
+            "sha256": "f749764e839f9d6248bb73f26e03e1dbe96bb9c1a5dc8d9ea2fa8ccff63b7348",
+            "mtime": "2026-11-29T04:19:04+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5499,7 +5499,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T04:12:41+08:00"
+            "mtime": "2026-11-29T04:15:54+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9532,9 +9532,9 @@
             "mtime": "2026-11-26T20:40:10+08:00"
         },
         "views/pages/home.php": {
-            "size": 7454,
-            "sha256": "e61d23bf05c6b5597e584770e6fe068e216ec0592cabf33f09d95f88dde45b67",
-            "mtime": "2026-11-28T22:37:03+08:00"
+            "size": 7456,
+            "sha256": "2c6f198324525b379303ab49981d69519adcd69c52ae3ec4fbeadbea96c10433",
+            "mtime": "2026-11-29T04:18:54+08:00"
         },
         "views/pages/inventory.php": {
             "size": 4955,

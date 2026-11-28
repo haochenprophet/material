@@ -11,9 +11,13 @@ final class PdoMaterialRepository implements MaterialRepository
     {
     }
 
-    public function all(): array
+    public function all(int $limit = 0): array
     {
-        $stmt = $this->pdo->query('SELECT id, title, spec, price, unit, stock, location, badge, badge_kind, thumb, thumb_class FROM materials ORDER BY id');
+        $sql = 'SELECT id, title, spec, price, unit, stock, location, badge, badge_kind, thumb, thumb_class FROM materials ORDER BY id';
+        if ($limit > 0) {
+            $sql .= ' LIMIT ' . max(1, min(100, $limit));
+        }
+        $stmt = $this->pdo->query($sql);
         $rows = $stmt->fetchAll();
         return array_map([$this, 'map'], is_array($rows) ? $rows : []);
     }
