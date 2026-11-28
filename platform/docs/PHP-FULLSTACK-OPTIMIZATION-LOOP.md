@@ -76,6 +76,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 16 | `app/Data/ArchivePlanner.php` | 归档计划用 2 次全表 COUNT 查询 | 合并为 1 次条件聚合查询 | archive-planner 9 PASS |
 | 17 | `app/Repository/PdoEnterpriseDirectoryRepository.php` | 企业名录 summary 用 4 次 COUNT 查询 | 合并为 1 次条件聚合查询 | batch16-enterprise-directory 75 PASS |
 | 18 | `app/Repository/PdoStoreProductDirectoryRepository.php` | 店铺商品 summary 用 4 次 COUNT 查询 | 合并为 1 次条件聚合查询 | batch16-store-products 73 PASS |
+| 19 | `app/Repository/PdoSearchFallbackRepository.php` | 降级仓储 summary 用 3 次 COUNT 查询 | 合并为 1 次聚合 + 子查询 | batch17-search-degradation 107 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

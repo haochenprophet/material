@@ -280,11 +280,15 @@ final class PdoSearchFallbackRepository
     public function summary(): array
     {
         $now = date('Y-m-d H:i:s');
-        $total = (int) $this->pdo->query('SELECT COUNT(*) FROM ' . self::SNAPSHOT_TABLE)->fetchColumn();
-        $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM ' . self::SNAPSHOT_TABLE . ' WHERE expires_at>?');
+        $stmt = $this->pdo->prepare('SELECT COUNT(*) AS total,
+            COALESCE(SUM(CASE WHEN expires_at>? THEN 1 ELSE 0 END),0) AS active,
+            (SELECT COUNT(*) FROM ' . self::HEALTH_TABLE . ') AS health
+            FROM ' . self::SNAPSHOT_TABLE);
         $stmt->execute([$now]);
-        $active = (int) $stmt->fetchColumn();
-        $health = (int) $this->pdo->query('SELECT COUNT(*) FROM ' . self::HEALTH_TABLE)->fetchColumn();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+        $total = (int) ($row['total'] ?? 0);
+        $active = (int) ($row['active'] ?? 0);
+        $health = (int) ($row['health'] ?? 0);
         return [
             'snapshots_total' => $total,
             'snapshots_active' => $active,
