@@ -87,7 +87,12 @@ final class PdoStoreRepository
         }
         $stmt = $this->pdo->prepare('UPDATE store SET status=? WHERE id=?');
         $stmt->execute([$status, $storeId]);
-        if ($stmt->rowCount() > 0) { SearchCacheInvalidator::search(); }
-        return $stmt->rowCount() > 0;
+        if ($stmt->rowCount() > 0) {
+            SearchCacheInvalidator::search();
+            return true;
+        }
+        // MySQL 同状态更新 rowCount=0；存在即幂等成功。
+        $row = $this->findById($storeId);
+        return $row !== null && (string) $row['status'] === $status;
     }
 }

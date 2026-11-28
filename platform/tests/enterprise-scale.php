@@ -58,6 +58,9 @@ $new = $repo->findByCode('E4');
 ent_check('入驻 pending', $newId > 0 && $sameNew === $newId && ($new['status'] ?? '') === 'pending');
 $repo->setStatus($newId, 'active');
 ent_check('审核激活', ($repo->findByCode('E4')['status'] ?? '') === 'active');
+$missingStatus = false;
+try { $repo->setStatus(99999, 'active'); } catch (RuntimeException) { $missingStatus = true; }
+ent_check('不存在企业状态拒绝', $missingStatus);
 $after = $repo->publicDirectory('', '', '', '', null, 10);
 ent_check('激活后进入公开目录', count($after['items']) === 3);
 $badType = false;

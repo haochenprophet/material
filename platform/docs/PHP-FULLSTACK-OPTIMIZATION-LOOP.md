@@ -174,6 +174,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 114 | 11 个 views 页面/组件 | 页面 catch 直接把 `$e->getMessage()` 渲染到错误提示，PDO 异常会泄露 SQL/路径 | 统一改为 UserError::message，PDO 异常回退“数据读取失败”并记日志 | ui-system 46 / finance-trace 7 / quality-page 8 PASS |
 | 115 | `app/Repository/PdoBuyerCrmRepository.php` `views/pages/customers.php` | 客户档案/下拉一次拉全表，客户增长后页面与下拉线性膨胀 | customers 默认 LIMIT 500（上限1000），页面标注“最近” | buyer-crm 9 / ui-system 46 PASS |
 | 116 | `app/Repository/PdoServiceTicketRepository.php` | setStatus 对不存在工单静默成功 | rowCount=0 时回查，不存在抛“工单不存在” | service-ticket 14 PASS |
+| 117 | `app/Repository/PdoStoreRepository.php` `PdoEnterpriseRepository.php` | 店铺同状态更新 MySQL 返回 false；企业状态更新对不存在企业静默成功 | 店铺 rowCount=0 回查同状态幂等；企业不存在抛异常 | storefront 9 / enterprise-scale 19 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

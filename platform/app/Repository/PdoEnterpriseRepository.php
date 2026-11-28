@@ -75,6 +75,11 @@ final class PdoEnterpriseRepository
         if (!in_array($status, ['pending', 'active', 'paused', 'closed'], true)) { throw new InvalidArgumentException('企业状态非法'); }
         $stmt = $this->pdo->prepare('UPDATE sc_enterprise SET status=? WHERE id=?');
         $stmt->execute([$status, $id]);
+        if ($stmt->rowCount() < 1) {
+            $exists = $this->pdo->prepare('SELECT 1 FROM sc_enterprise WHERE id=? LIMIT 1');
+            $exists->execute([$id]);
+            if ($exists->fetchColumn() === false) { throw new RuntimeException('企业不存在'); }
+        }
         SearchCacheInvalidator::search();
     }
 

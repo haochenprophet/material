@@ -51,6 +51,7 @@ check('商品带物料信用', (int) ($listings[0]['material_score'] ?? 0) === 8
 check('商品带图片', ($listings[0]['image_path'] ?? '') === '/x.svg');
 check('非法状态拒绝', (static function () use ($repo) { try { $repo->setStatus(1, 'delete'); return false; } catch (Throwable) { return true; } })());
 check('暂停店铺', $repo->setStatus(1, 'paused') === true);
+check('同状态幂等', $repo->setStatus(1, 'paused') === true);
 $all = $repo->all(true);
 check('只列 active', count($all) === 0);
 
