@@ -159,12 +159,17 @@ final class CuiRouter
             $raw = (string) file_get_contents('php://input');
             $sig = (string) ($_SERVER['HTTP_X_LOGISTICS_SIGNATURE'] ?? '');
             if (!LogisticsWebhookVerifier::verify($raw, $sig, $secret)) { Cui::json(['ok' => false, 'error' => 'invalid_signature'], 401); return; }
+            $ts = (int) ($_SERVER['HTTP_X_LOGISTICS_TIMESTAMP'] ?? 0);
+            $nonce = trim((string) ($_SERVER['HTTP_X_LOGISTICS_NONCE'] ?? ''));
+            if (!LogisticsWebhookVerifier::timestampValid($ts, time(), 300)) { Cui::json(['ok' => false, 'error' => 'stale_timestamp'], 401); return; }
+            if (!Database::configured()) { Cui::json(['ok' => false, 'error' => 'db_not_configured'], 503); return; }
+            if (!(new PdoWebhookReplayGuard(Database::pdo()))->claim('logistics', $nonce)) { Cui::json(['ok' => false, 'error' => 'replay_detected'], 409); return; }
             $data = json_decode($raw, true);
             if (!is_array($data)) { Cui::json(['ok' => false, 'error' => 'invalid_json'], 422); return; }
             try {
                 if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
                 $r = (new ShipmentTrackingService(Database::pdo()))->append((string) ($data['order_no'] ?? ''), (string) ($data['status'] ?? ''), (string) ($data['note'] ?? ''), 'carrier');
-                AppLog::info('logistics.webhook', ['order_no' => (string) ($data['order_no'] ?? ''), 'status' => $r['status'] ?? '', 'event_id' => $r['event_id'] ?? 0]);
+                AppLog::info('logistics.webhook', ['order_no' => (string) ($data['order_no'] ?? ''), 'status' => $r['status'] ?? '', 'event_id' => $r['event_id'] ?? 0, 'nonce' => substr($nonce, 0, 12)]);
                 Cui::json(['ok' => true] + $r);
             } catch (InvalidArgumentException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 422); }
             catch (RuntimeException $e) { Cui::json(['ok' => false, 'error' => $e->getMessage()], 404); }

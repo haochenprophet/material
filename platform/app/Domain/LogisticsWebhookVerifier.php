@@ -14,4 +14,10 @@ final class LogisticsWebhookVerifier
         $expected = self::sign($payload, $secret);
         return hash_equals($expected, trim($signature));
     }
+
+    public static function timestampValid(int $timestamp, int $now, int $windowSeconds = 300): bool
+    {
+        if ($windowSeconds < 1) { return false; }
+        return $timestamp > 0 && abs($now - $timestamp) <= $windowSeconds;
+    }
 }
