@@ -41,6 +41,11 @@ final class NotificationTemplate
             'sms' => '【问题】{issue_no} 有更新',
             'inapp' => '{issue_no} 有更新：{title}',
         ],
+        'listing_reviewed' => [
+            'email' => '【格物致知·提报审核】{listing_title} 审核结果：{status}。{reason} 查看：{link}',
+            'sms' => '【提报】{listing_title}：{status}',
+            'inapp' => '{listing_title} 审核结果：{status}',
+        ],
     ];
 
     /**

@@ -38,6 +38,7 @@ $pdo->exec("INSERT INTO listing VALUES (1,1,'待审 1',18.5,100,'pending_review'
 $pdo->exec("INSERT INTO listing VALUES (2,1,'待审 2',20,50,'pending_review',NULL,NULL,'2026-11-24',NULL)");
 $pdo->exec("INSERT INTO listing VALUES (3,1,'已上架',5,10,'listed',NULL,NULL,'2026-11-24',NULL)");
 $review = new PdoListingReview($pdo);
+check('审核通知模板', NotificationTemplate::render('listing_reviewed', 'email', ['listing_title' => 'X', 'status' => '已通过', 'reason' => '', 'link' => '/seller'])['ok'] === true);
 
 check('pending 2 条', count($review->pending()) === 2);
 check('approve id1', $review->approve(1, 7) === true);

@@ -70,6 +70,7 @@ final class PdoListingReview
             if ($ownTransaction) {
                 $this->pdo->commit();
             }
+            $this->notifySeller($id, $status, $reason);
             SearchCacheInvalidator::search();
             return true;
         } catch (Throwable $e) {
@@ -78,5 +79,21 @@ final class PdoListingReview
             }
             throw $e;
         }
+    }
+
+    private function notifySeller(int $listingId, string $status, string $reason): void
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT l.title, u.email FROM listing l JOIN store s ON s.id=l.store_id JOIN org_member om ON om.org_id=s.org_id AND om.status=\'active\' JOIN user u ON u.id=om.user_id WHERE l.id=? LIMIT 1');
+            $stmt->execute([$listingId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!is_array($row) || trim((string) ($row['email'] ?? '')) === '') { return; }
+            (new NotificationQueue($this->pdo))->enqueue('listing_reviewed', 'email', (string) $row['email'], [
+                'listing_title' => (string) ($row['title'] ?? '物料'),
+                'status' => $status === 'listed' ? '已通过并上架' : '已驳回',
+                'reason' => $reason !== '' ? '原因：' . $reason : '',
+                'link' => '/seller/listings',
+            ], ['listing_id' => $listingId, 'status' => $status], 'listing-review:' . $listingId . ':' . $status);
+        } catch (Throwable) { }
     }
 }
