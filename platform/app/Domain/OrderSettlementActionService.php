@@ -26,7 +26,10 @@ final class OrderSettlementActionService
         try {
             $scId = (new ServiceChargeService(new PdoServiceChargeRepository($this->pdo)))->fulfillmentForOrder($orderNo);
             if ($scId !== null) { AppLog::info('service_charge.auto', ['order_no' => $orderNo, 'service_charge_id' => $scId, 'type' => 'fulfillment']); }
-        } catch (Throwable) { }
+        } catch (Throwable $e) {
+            // 支付已成功，服务费失败不应回滚资金；但必须留痕便于补单。
+            AppLog::warning(__FILE__, $e);
+        }
         return $result;
     }
 
@@ -44,7 +47,10 @@ final class OrderSettlementActionService
                     ->execute([(float) $r['qty'], (float) $r['qty'], (float) $r['qty'], (float) $r['qty'], (int) $r['material_id'], (int) $r['warehouse_id']]);
             }
             $this->pdo->prepare("UPDATE stock_reservation SET status='consumed' WHERE ref_type='order' AND ref_id=? AND status='active'")->execute([$orderNo]);
-        } catch (Throwable) { }
+        } catch (Throwable $e) {
+            // 支付已完成，库存核销失败需留痕，由对账/补偿任务处理。
+            AppLog::warning(__FILE__, $e);
+        }
     }
 
     public function settleOrder(string $orderNo): array

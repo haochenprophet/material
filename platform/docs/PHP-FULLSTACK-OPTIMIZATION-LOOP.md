@@ -134,6 +134,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 74 | `app/Repository/PdoIssueRepository.php` | `watch`/`todo` 吞掉所有异常，非唯一键故障被静默忽略 | 仅忽略重复键，其它异常写 warning 日志 | issue-operations 30 PASS |
 | 75 | `app/Repository/PdoCanonicalMaterialRepository.php` | draft listing 先插入，审核队列失败被忽略，商品 pending 但不进审核 | listing + listing_review 同事务；审计失败仅记 warning | canonical-materials 8 PASS |
 | 76 | `app/Repository/PdoSalesOrderRepository.php` | 下单预留写入 stock_balance 失败被吞，订单成功但库存预留不一致 | 表存在时失败即回滚订单；表缺失才跳过 | sales-order-persistence 13 PASS |
+| 77 | `app/Domain/OrderSettlementActionService.php` | 支付后库存核销/服务费失败被静默吞掉，无补偿线索 | 失败写 warning 日志留痕，不误回滚已支付资金 | order-lifecycle 12 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
