@@ -118,6 +118,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 58 | `app/Repository/PdoFileRepository.php` | 并发上传同一 sha 时“查重→插入”存在窗口，可能产生重复文件与重复配额 | INSERT ... WHERE NOT EXISTS 原子插入；未插入则回读既有文件 | file 84/125 PASS |
 | 59 | `app/Repository/PdoFileRepository.php` | 并发编辑同一基线时版本唯一键冲突直接冒泡为 PDOException | 唯一键冲突映射为“版本冲突”业务异常并回滚 | file-management 85 PASS |
 | 60 | `app/Repository/PdoIssueRepository.php` | SLA 扫描逐条升级/事件无整体事务，中途失败部分升级；返回值含未落库候选 | apply 模式整体事务化，仅成功升级项进入返回列表 | issue 29/11 PASS |
+| 61 | `app/Data/EnterpriseSearchIndexer.php` | `normalizeTimestamp` 接受 tomorrow/now 等相对时间，重复导出时间戳漂移 | 索引时间必须含绝对日期，相对表达式拒绝 | enterprise-search-indexer 48 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

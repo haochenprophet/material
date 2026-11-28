@@ -172,6 +172,15 @@ si_check(
     ]))
 );
 si_check(
+    '相对时间拒绝',
+    si_throws(static fn (): array => $indexer->materialDocument([
+        'id' => 1,
+        'name' => '物料',
+        'code' => 'M1',
+        'updated_at' => 'tomorrow',
+    ]))
+);
+si_check(
     '非法 id 拒绝',
     si_throws(static fn (): array => $indexer->enterpriseDocument([
         'id' => 0,

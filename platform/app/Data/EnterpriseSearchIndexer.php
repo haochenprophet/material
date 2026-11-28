@@ -947,6 +947,10 @@ final class EnterpriseSearchIndexer
                 if ($text === '') {
                     throw new InvalidArgumentException("{$label}不能为空");
                 }
+                // 索引时间必须是绝对日期，拒绝 now/tomorrow 等相对表达式，避免每次导出产生不同时间戳。
+                if (preg_match('#\d{4}[-/]\d{1,2}[-/]\d{1,2}#', $text) !== 1) {
+                    throw new InvalidArgumentException("{$label}格式非法");
+                }
                 $date = new DateTimeImmutable($text);
             } else {
                 throw new InvalidArgumentException("{$label}必须是时间字符串或 Unix 时间戳");
