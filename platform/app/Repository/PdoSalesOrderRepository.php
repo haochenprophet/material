@@ -95,4 +95,14 @@ final class PdoSalesOrderRepository
         $stmt->execute($args);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
+
+    /** @return array<int,array<string,mixed>> */
+    public function listForSeller(int $sellerOrgId, int $limit = 20): array
+    {
+        if ($sellerOrgId < 1) { return []; }
+        $limit = max(1, min(100, $limit));
+        $stmt = $this->pdo->prepare('SELECT id,order_no,status,currency,total,paid_amount,created_at FROM sales_order WHERE seller_org_id=? ORDER BY id DESC LIMIT ' . $limit);
+        $stmt->execute([$sellerOrgId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
 }

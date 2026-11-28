@@ -50,6 +50,7 @@ co_check('订单可取消', (string) $pdo->query('SELECT status FROM sales_order
 co_check('取消后支付失败', (string) $pdo->query("SELECT status FROM payment WHERE order_id=" . (int) $cancelOut['order_id'])->fetchColumn() === 'failed');
 $buyerList = (new PdoSalesOrderRepository($pdo))->listForBuyer(2, 4, 20);
 co_check('买家订单列表', count($buyerList) >= 2 && $buyerList[0]['order_no'] !== '');
+co_check('卖家订单列表', count((new PdoSalesOrderRepository($pdo))->listForSeller(9, 20)) >= 2);
 co_check('listing 库存预占', (float) $pdo->query('SELECT quantity FROM listing WHERE id=1')->fetchColumn() === 8.0);
 co_check('stock_reservation 落库', (int) $pdo->query("SELECT COUNT(*) FROM stock_reservation WHERE ref_type='order'")->fetchColumn() >= 2);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
