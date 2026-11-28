@@ -304,19 +304,21 @@ if (isset($datasheetPanel) && is_array($datasheetPanel) && isset($dsPageUrl, $ds
 
 if ($materialId > 0) {
     $fileRows = [];
+    $materialFilesReturn = '/p/' . (int) ($dbProduct['listing_id'] ?? 0) . '#material-files';
     foreach ($materialFiles as $mf) {
         $key = (string) ($mf['file_key'] ?? '');
         $fileName = (string) ($mf['original_name'] ?? '');
         $roleLabel = FileLinkPolicy::roleLabel((string) ($mf['link_role'] ?? 'attachment'));
-        $preview = $key !== '' ? '<a href="' . Cui::url('/files/view?key=' . rawurlencode($key)) . '">' . CuiHtml::e($fileName) . '</a>' : CuiHtml::e($fileName);
+        $previewUrl = Cui::url('/files/view?key=' . rawurlencode($key) . '&return=' . rawurlencode($materialFilesReturn));
+        $preview = $key !== '' ? '<a href="' . $previewUrl . '">' . CuiHtml::e($fileName) . '</a>' : CuiHtml::e($fileName);
         if ((string) ($mf['mime_type'] ?? '') === 'image/png' || str_starts_with((string) ($mf['mime_type'] ?? ''), 'image/')) {
-            $preview = '<a href="' . Cui::url('/files/view?key=' . rawurlencode($key)) . '"><img src="' . Cui::url('/files/raw?key=' . rawurlencode($key)) . '" alt="' . CuiHtml::e($fileName) . '" loading="lazy" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e5e5ea"></a>';
+            $preview = '<a href="' . $previewUrl . '"><img src="' . Cui::url('/files/raw?key=' . rawurlencode($key)) . '" alt="' . CuiHtml::e($fileName) . '" loading="lazy" style="width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e5e5ea"></a>';
         }
         $fileRows[] = [
             $preview,
             CuiHtml::e($roleLabel),
             CuiHtml::e(FilePolicy::formatBytes((int) ($mf['size_bytes'] ?? 0))),
-            '<a class="btn btn-sm" href="' . Cui::url('/files/view?key=' . rawurlencode($key)) . '">预览</a>',
+            '<a class="btn btn-sm" href="' . $previewUrl . '">预览</a>',
         ];
     }
     echo '<section class="service-panel" id="material-files"><div class="section-head"><h3>物料附件</h3><span>规格书 / 图纸 / 认证 / 图片 · ' . count($materialFiles) . ' 个文件</span></div>';

@@ -64,7 +64,10 @@ echo '</div>';
 $specKind = $specVerification['ok'] ? 'ok' : ($specVerification['status'] === 'missing' ? 'warn' : 'danger');
 echo '<section class="service-panel"><div class="section-head"><h2>规格书验真</h2><span>' . CuiBadge::render((string) $specVerification['label'], $specKind) . '</span></div>';
 echo '<div class="kv"><b>状态</b><span>' . CuiHtml::e((string) $specVerification['status']) . '</span><b>SHA-256</b><span><code>' . CuiHtml::e($specVerification['sha256'] !== '' ? substr($specVerification['sha256'], 0, 16) . '…' : '—') . '</code></span><b>版本</b><span>' . (int) $specVerification['version'] . '</span><b>说明</b><span>' . CuiHtml::e((string) $specVerification['reason']) . '</span></div>';
-if ($specFileKey !== '') { echo '<p><a class="btn btn-sm" href="' . Cui::url('/files/view?key=' . rawurlencode($specFileKey)) . '">查看规格书文件 →</a></p>'; }
+if ($specFileKey !== '') {
+    $qcReturn = Cui::safeInternalPath((string) ($_SERVER['REQUEST_URI'] ?? '/pda'), '/pda');
+    echo '<p><a class="btn btn-sm" href="' . Cui::url('/files/view?key=' . rawurlencode($specFileKey) . '&return=' . rawurlencode($qcReturn)) . '">查看规格书文件 →</a></p>';
+}
 echo '<p class="hint">仅对比文件中心 datasheet 的 SHA-256 与版本；不读取外部证书、不做 OCR/签章验证。</p></section>';
 echo '<div class="dev-columns"><section class="service-panel"><div class="section-head"><h2>批次信息</h2><span>只读</span></div><div class="kv">';
 foreach (['物料' => (string) ($record['material_name'] ?? $record['material_part'] ?? '未提供'), '供应商' => (string) ($record['supplier_name'] ?? '未关联'), '批次号' => (string) ($record['lot_no'] ?? '未关联'), '项目' => (string) ($record['project_name'] ?? '未关联'), '批次状态' => (string) ($record['lot_status'] ?? '未知'), '检验时间' => (string) ($record['created_at'] ?? '')] as $k => $v) {

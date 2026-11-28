@@ -1196,8 +1196,9 @@ final class CuiRouter
                 $userId = self::fileUserId();
                 $key = trim((string) ($_GET['key'] ?? ''));
                 $shareToken = trim((string) ($_GET['token'] ?? ''));
+                $returnUrl = self::filePreviewReturnUrl();
                 if ($shareToken === '' && $userId === null) {
-                    $next = '/files/view?' . http_build_query(['key' => $key]);
+                    $next = '/files/view?' . http_build_query(['key' => $key, 'return' => $returnUrl]);
                     header('Location: ' . Cui::url('/login?next=' . rawurlencode($next)));
                     return;
                 }
@@ -1205,6 +1206,10 @@ final class CuiRouter
                 if ($access === null) { CuiPage::notFound('文件不存在或无权访问'); return; }
                 $file = $access['file'];
                 $isOwner = (bool) $access['owner'];
+                // 分享访客没有文件管理权限：关闭预览默认回站点首页，避免落到登录页。
+                if ($returnUrl === '/files' && (bool) $access['via_share']) {
+                    $returnUrl = '/';
+                }
                 $trashed = (string) $file['status'] === 'trashed';
                 $kind = FilePolicy::previewKind((string) $file['original_name'], (string) $file['mime_type']);
                 $textPreview = null;
@@ -1235,6 +1240,7 @@ final class CuiRouter
                     'isOwner' => $isOwner,
                     'viaShare' => (bool) $access['via_share'],
                     'shareToken' => $shareToken,
+                    'returnUrl' => $returnUrl,
                     'trashed' => $trashed,
                     'kind' => $kind,
                     'textPreview' => $textPreview,
@@ -1332,7 +1338,7 @@ final class CuiRouter
                     'sha256' => (string) $stored['sha256'],
                 ]);
                 Cui::flash('file_notice', '已保存为 v' . $res['version'] . '（历史版本保留，可回看下载）');
-                $redirect = '/files/view?key=' . rawurlencode($key);
+                $redirect = '/files/view?key=' . rawurlencode($key) . '&return=' . rawurlencode('/files');
             } catch (Throwable $e) {
                 Cui::flash('file_error', $e->getMessage());
             }
@@ -1347,7 +1353,8 @@ final class CuiRouter
             $key = trim((string) ($_POST['file_key'] ?? ''));
             $objectType = FileLinkPolicy::objectType((string) ($_POST['object_type'] ?? ''));
             $objectId = trim((string) ($_POST['object_id'] ?? ''));
-            $redirect = '/files/view?key=' . rawurlencode($key);
+            $returnTarget = self::sanitizeFileReturnPath((string) ($_POST['return'] ?? ''));
+            $redirect = '/files/view?key=' . rawurlencode($key) . ($returnTarget !== '' ? '&return=' . rawurlencode($returnTarget) : '');
             try {
                 if ($key === '' || $objectId === '') { throw new RuntimeException('文件或关联对象非法'); }
                 if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
@@ -3023,6 +3030,63 @@ final class CuiRouter
     }
 
     /**
+     * 校验“关闭预览后返回”的站内路径：必须是站内绝对路径，排除预览/登录/登出/下载等会循环或失效的目标。
+     * 非法输入返回空串，调用方回退默认值。
+     */
+    private static function sanitizeFileReturnPath(string $raw): string
+    {
+        $raw = trim($raw);
+        if ($raw === '') {
+            return '';
+        }
+        $safe = Cui::safeInternalPath($raw, '');
+        if ($safe === '' || !str_starts_with($safe, '/') || str_starts_with($safe, '//')) {
+            return '';
+        }
+        $pathOnly = (string) (parse_url($safe, PHP_URL_PATH) ?: '');
+        foreach (['/files/view', '/files/raw', '/files/edit', '/files/download', '/login', '/logout'] as $blocked) {
+            if ($pathOnly === $blocked || str_starts_with($pathOnly, $blocked . '/')) {
+                return '';
+            }
+        }
+        return $safe;
+    }
+
+    /** 同源 Referer 的站内路径（用于未显式传 return 的预览页关闭兜底）。 */
+    private static function sameOriginReferrerPath(): string
+    {
+        $referer = trim((string) ($_SERVER['HTTP_REFERER'] ?? ''));
+        if ($referer === '' || preg_match('/[\x00-\x1F\x7F]/', $referer) === 1) {
+            return '';
+        }
+        $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+        if ($host === '' || preg_match('/^[A-Za-z0-9.-]+(?::[0-9]{1,5})?$/', $host) !== 1) {
+            return '';
+        }
+        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+        $origin = $scheme . '://' . $host;
+        if (stripos($referer, $origin) !== 0) {
+            return '';
+        }
+        $rest = substr($referer, strlen($origin));
+        if ($rest === '' || $rest[0] !== '/') {
+            return '';
+        }
+        return self::sanitizeFileReturnPath($rest);
+    }
+
+    /** 预览页关闭/返回目标：显式 return 优先，其次同源 Referer，最后 /files。 */
+    private static function filePreviewReturnUrl(): string
+    {
+        $returnUrl = self::sanitizeFileReturnPath((string) ($_GET['return'] ?? ''));
+        if ($returnUrl !== '') {
+            return $returnUrl;
+        }
+        $referrer = self::sameOriginReferrerPath();
+        return $referrer !== '' ? $referrer : '/files';
+    }
+
+    /**
      * 物料规格书入口：文件中心上传优先 → 历史附件 → 历史外链 → 实时生成。
      * $download=true 时对生成版下发 attachment HTML；对上传文件跳文件中心 /files/download。
      */
@@ -3090,7 +3154,12 @@ final class CuiRouter
             if ($panel['uploaded'] !== []) {
                 $fileKey = (string) $panel['uploaded'][0]['file_key'];
                 AppLog::info('material.datasheet.' . ($download ? 'download' : 'view'), $logBase + ['source' => 'file', 'file_key' => $fileKey]);
-                header('Location: ' . Cui::url(($download ? '/files/download' : '/files/view') . '?key=' . rawurlencode($fileKey)));
+                if ($download) {
+                    header('Location: ' . Cui::url('/files/download?key=' . rawurlencode($fileKey)));
+                } else {
+                    // 预览关闭后回到物料详情规格书面板，而不是再次跳到预览（避免“关不掉”循环）。
+                    header('Location: ' . Cui::url('/files/view?key=' . rawurlencode($fileKey) . '&return=' . rawurlencode($materialUrl . '#spec-sheet')));
+                }
                 return;
             }
             // 2) 历史 material_attachment：仅在 public/uploads 内、经 realpath 校验后下发/内联。

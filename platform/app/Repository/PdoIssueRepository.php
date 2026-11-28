@@ -181,7 +181,7 @@ final class PdoIssueRepository
     public function sweepSla(bool $apply = false): array
     {
         if (!$this->hasSlaTable()) { return []; }
-        $rows = $this->pdo->query('SELECT s.*, i.issue_no, i.state, i.status_code, i.sla_due_at FROM sc_issue_sla s LEFT JOIN sc_issue i ON i.id=s.issue_id WHERE s.paused_at IS NULL AND s.escalation_level < 3')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $rows = $this->pdo->query("SELECT s.*, i.issue_no, i.state, i.status_code, i.sla_due_at FROM sc_issue_sla s JOIN sc_issue i ON i.id=s.issue_id WHERE i.state='open' AND s.paused_at IS NULL AND s.escalation_level < 3")->fetchAll(PDO::FETCH_ASSOC) ?: [];
         $out = [];
         $now = time();
         foreach ($rows as $row) {

@@ -27,10 +27,11 @@ echo '<div class="buy-actions" style="margin:0 0 10px">'
 
 if ($hasUploaded) {
     $rows = [];
+    $specSheetReturn = '/p/' . (int) ($datasheet['listing_id'] ?? 0) . '#spec-sheet';
     foreach ($uploaded as $file) {
         $fileKey = (string) ($file['file_key'] ?? '');
         $name = (string) ($file['name'] ?? '规格书');
-        $viewLink = '<a class="btn btn-sm" href="' . CuiHtml::e(Cui::url('/files/view?key=' . rawurlencode($fileKey))) . '" aria-label="文件中心预览：' . CuiHtml::e($name) . '">文件中心预览</a>';
+        $viewLink = '<a class="btn btn-sm" href="' . CuiHtml::e(Cui::url('/files/view?key=' . rawurlencode($fileKey) . '&return=' . rawurlencode($specSheetReturn))) . '" aria-label="文件中心预览：' . CuiHtml::e($name) . '">文件中心预览</a>';
         $downloadLink = '<a class="btn btn-sm" href="' . CuiHtml::e(Cui::url('/files/download?key=' . rawurlencode($fileKey))) . '" aria-label="下载规格书：' . CuiHtml::e($name) . '">下载</a>';
         $rows[] = [
             CuiHtml::e($name),

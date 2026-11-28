@@ -3,7 +3,7 @@
 "app\Data\EntityInteractionService.php","204","29","9","0","pending"
 "app\Repository\PdoSearchEventRepository.php","351","54","8","0","pending"
 "app\Repository\PdoSearchRepository.php","668","102","6","1","pending"
-"app\Repository\PdoIssueRepository.php","1398","73","6","0","pending"
+"app\Repository\PdoIssueRepository.php","1398","73","6","0","optimized-batch-2"
 "app\Repository\PdoEnterpriseDirectoryRepository.php","278","52","6","0","pending"
 "app\Repository\PdoStoreProductDirectoryRepository.php","281","47","6","0","pending"
 "app\Repository\PdoFileRepository.php","545","46","6","0","pending"

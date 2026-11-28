@@ -9,7 +9,9 @@
 - 业务逻辑；
 - 全栈源码可维护性与安全边界；
 
-完成可验证的源码优化；完成一个继续下一个，直到 **2026-11-30 09:00（Asia/Shanghai）** 停止。
+完成可验证的 PHP 源码扫描、研究、分析、排错与优化；完成一个继续下一个，直到 **2026-11-30 09:00（Asia/Shanghai）** 停止。
+
+> 本循环只做 PHP 代码任务，不做数据库迁移、建表、删表、数据清理或数据库运维。
 
 ## 扫描基线
 
@@ -57,6 +59,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 批次 | 文件 | 结论 | 优化 | 测试 |
 |---|---|---|---|---|
 | 1 | `app/Repository/PdoLegacyPartRepository.php` | 旧库只读搜索；LIMIT/OFFSET 原为字符串插值 | LIMIT/OFFSET 全部改为绑定参数；4 处 SQL 插值消除 | legacy-parts 13 PASS |
+| 2 | `app/Repository/PdoIssueRepository.php` | SLA 扫描会把已关闭问题继续升级 | 查询只取 `state='open'` 的问题；LEFT JOIN 改 JOIN，避免孤儿 SLA 行被升级 | issue-operations 24 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

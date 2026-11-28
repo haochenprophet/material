@@ -24,8 +24,14 @@ $typeLabel = match ($kind) {
     default => '其他 / 二进制',
 };
 
+$returnUrl = (string) ($returnUrl ?? '/files');
+if ($returnUrl === '' || !str_starts_with($returnUrl, '/') || str_starts_with($returnUrl, '//')) {
+    $returnUrl = '/files';
+}
+$closeButtonHtml = '<a class="btn btn-secondary" id="preview-close" href="' . CuiHtml::e(Cui::url($returnUrl)) . '" data-preview-close data-return="' . CuiHtml::e($returnUrl) . '" title="关闭预览并返回上一页（Esc）" aria-label="关闭预览并返回">✕ 关闭预览</a>';
+
 $actions = [];
-$actions[] = '<button type="button" class="btn btn-secondary" id="preview-close" data-preview-close data-fallback="' . CuiHtml::e(Cui::url('/files')) . '" aria-label="关闭预览并返回">✕ 关闭预览</button>';
+$actions[] = $closeButtonHtml;
 if ($trashed) {
     $actions[] = CuiButton::render(['label' => '文件管理', 'href' => '/files']);
 } else {
@@ -70,7 +76,7 @@ if ($kind === 'image') {
     echo '</figure>';
 } elseif ($kind === 'pdf') {
     echo '<p class="hint">PDF 使用浏览器内置阅读器预览；若浏览器不支持内嵌，请 <a href="' . CuiHtml::e($rawUrl) . '" target="_blank" rel="noopener noreferrer">在新标签打开</a> 或下载。</p>';
-    echo '<div style="position:sticky;top:8px;z-index:5;display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn btn-secondary" data-preview-close data-fallback="' . CuiHtml::e(Cui::url('/files')) . '" aria-label="关闭预览并返回">✕ 关闭预览</button></div>';
+    echo '<div style="position:sticky;top:8px;z-index:5;display:flex;justify-content:flex-end;margin-bottom:8px"><a class="btn btn-secondary" href="' . CuiHtml::e(Cui::url($returnUrl)) . '" data-preview-close data-return="' . CuiHtml::e($returnUrl) . '" title="关闭预览并返回上一页（Esc）" aria-label="关闭预览并返回">✕ 关闭预览</a></div>';
     echo '<iframe src="' . CuiHtml::e($rawUrl) . '" title="PDF 预览：' . CuiHtml::e($name) . '" style="width:100%;min-height:70vh;border:1px solid #e5e5ea;border-radius:10px;background:#fff"></iframe>';
 } elseif ($kind === 'csv' && $csvPreview !== null) {
     $rows = [];
@@ -133,6 +139,7 @@ if (($links ?? []) !== []) {
                 . '<input type="hidden" name="file_key" value="' . CuiHtml::e((string) ($fileInfo['file_key'] ?? '')) . '">'
                 . '<input type="hidden" name="object_type" value="' . CuiHtml::e((string) ($link['object_type'] ?? '')) . '">'
                 . '<input type="hidden" name="object_id" value="' . CuiHtml::e((string) ($link['object_id'] ?? '')) . '">'
+                . '<input type="hidden" name="return" value="' . CuiHtml::e($returnUrl) . '">'
                 . '<button class="btn btn-sm" type="submit">撤销关联</button></form>' : '—',
         ];
     }
@@ -169,30 +176,4 @@ echo '<li><b>Office（docx/xlsx）</b>：服务端不做 OOXML 富文本编辑�
 echo '<li>权限：只有文件所有者可以编辑；分享链接、同企业可见、公开可见均为只读。</li>';
 echo '</ul></section>';
 ?>
-<script>
-(function () {
-  var closing = false;
-  function closePreview() {
-    if (closing) { return; }
-    closing = true;
-    var fallback = '/files';
-    var trigger = document.querySelector('[data-preview-close]');
-    if (trigger && trigger.getAttribute('data-fallback')) { fallback = trigger.getAttribute('data-fallback'); }
-    var ref = '';
-    try { ref = document.referrer || ''; } catch (e) { ref = ''; }
-    var sameOrigin = ref !== '' && ref.indexOf(window.location.origin) === 0;
-    if (sameOrigin && window.history.length > 1) {
-      window.history.back();
-      window.setTimeout(function () { window.location.href = fallback; }, 400);
-    } else {
-      window.location.href = fallback;
-    }
-  }
-  document.querySelectorAll('[data-preview-close]').forEach(function (btn) {
-    btn.addEventListener('click', closePreview);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closePreview(); }
-  });
-})();
-</script>
+<script src="<?= CuiHtml::e(Cui::asset('js/file-preview.js')) ?>" defer></script>

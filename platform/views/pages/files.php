@@ -102,7 +102,7 @@ if ($files === []) {
     $rows = [];
     foreach ($files as $f) {
         $key = (string) ($f['file_key'] ?? '');
-        $viewUrl = Cui::url('/files/view?key=' . rawurlencode($key));
+        $viewUrl = Cui::url('/files/view?key=' . rawurlencode($key) . '&return=' . rawurlencode('/files'));
         $nameLink = '<a href="' . $viewUrl . '" aria-label="预览文件：' . $names($f) . '">' . $names($f) . '</a>';
         $editLink = FilePolicy::isEditable((string) ($f['original_name'] ?? ''), (string) ($f['mime_type'] ?? ''))
             ? '<a class="btn btn-sm" href="' . Cui::url('/files/edit?key=' . rawurlencode($key)) . '" aria-label="在线编辑：' . $names($f) . '">编辑</a>'
@@ -137,7 +137,7 @@ if ($shared === []) {
 } else {
     $rows = [];
     foreach ($shared as $f) {
-        $nameLink = '<a href="' . Cui::url('/files/view?key=' . rawurlencode((string) ($f['file_key'] ?? ''))) . '" aria-label="预览共享文件：' . $names($f) . '">' . $names($f) . '</a>';
+        $nameLink = '<a href="' . Cui::url('/files/view?key=' . rawurlencode((string) ($f['file_key'] ?? '')) . '&return=' . rawurlencode('/files')) . '" aria-label="预览共享文件：' . $names($f) . '">' . $names($f) . '</a>';
         $rows[] = [
             $nameLink,
             CuiHtml::e(FilePolicy::categoryLabel((string) ($f['category'] ?? 'general'))),
@@ -157,7 +157,7 @@ if ($trashed === []) {
     $rows = [];
     foreach ($trashed as $f) {
         $key = (string) ($f['file_key'] ?? '');
-        $nameLink = '<a href="' . Cui::url('/files/view?key=' . rawurlencode($key)) . '" aria-label="预览回收站文件：' . $names($f) . '">' . $names($f) . '</a>';
+        $nameLink = '<a href="' . Cui::url('/files/view?key=' . rawurlencode($key) . '&return=' . rawurlencode('/files')) . '" aria-label="预览回收站文件：' . $names($f) . '">' . $names($f) . '</a>';
         $restoreForm = '<form method="post" action="' . Cui::url('/files') . '" style="display:inline">' . Cui::csrfField()
             . '<input type="hidden" name="action" value="restore"><input type="hidden" name="file_key" value="' . CuiHtml::e($key) . '">'
             . '<button class="btn btn-sm" type="submit" aria-label="从回收站恢复：' . $names($f) . '">恢复</button></form>';
