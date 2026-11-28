@@ -15,6 +15,8 @@ $steps = [
     ['label' => '媒体', 'done' => true],
     ['label' => '价格', 'current' => true],
 ];
+$prefillPart = trim((string) ($_GET['part_number'] ?? ''));
+$prefillTitle = trim((string) ($_GET['title'] ?? ''));
 
 $basePrice = 18.50;
 $moq = 1;
@@ -100,10 +102,10 @@ $basicCard = CuiCard::render(
     . CuiField::render(['label' => '品牌', 'name' => 'brand', 'type' => 'select', 'value' => 'te', 'options' => ['te' => 'TE Connectivity', 'molex' => 'Molex', 'other' => '其他']])
     . '</div>'
     . '<div class="form2">'
-    . CuiField::render(['label' => '型号 / MPN', 'name' => 'part_number', 'value' => '170364-1', 'required' => true])
+    . CuiField::render(['label' => '型号 / MPN', 'name' => 'part_number', 'value' => $prefillPart !== '' ? $prefillPart : '170364-1', 'required' => true])
     . CuiField::render(['label' => '成色', 'name' => 'condition', 'type' => 'select', 'value' => 'surplus', 'options' => ['new' => '全新', 'surplus' => '散新/工程余料', 'refurb' => '翻新', 'used' => '二手']])
     . '</div>'
-    . CuiField::render(['label' => '标题', 'name' => 'title', 'value' => 'TE 170364-1 连接器 4Pin 2.54mm 直插', 'required' => true])
+    . CuiField::render(['label' => '标题', 'name' => 'title', 'value' => $prefillTitle !== '' ? $prefillTitle : 'TE 170364-1 连接器 4Pin 2.54mm 直插', 'required' => true])
     . '<div class="form2">'
     . CuiField::render(['label' => '数量', 'name' => 'qty', 'type' => 'number', 'value' => '1240'])
     . CuiField::render(['label' => '位置', 'name' => 'location', 'type' => 'select', 'value' => 'sz', 'options' => ['sz' => '深圳 · 华强北仓', 'su' => '苏州 · 园区仓']])

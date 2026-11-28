@@ -85,9 +85,10 @@ if ($canonicalRows === []) {
             CuiBadge::render((string) ($m['lifecycle_status'] ?? 'unknown'), in_array((string) ($m['lifecycle_status'] ?? ''), ['active'], true) ? 'ok' : 'warn'),
             CuiBadge::render((string) ($m['datasheet_status'] ?? 'unknown'), in_array((string) ($m['datasheet_status'] ?? ''), ['available', 'uploaded', 'valid'], true) ? 'ok' : 'warn'),
             $listingId > 0 ? '<a class="btn btn-sm" href="' . Cui::url('/p/' . $listingId) . '">查看商品</a>' : '—',
+            '<a class="btn btn-sm" href="' . Cui::url('/seller/listings/new?part_number=' . rawurlencode((string) ($m['part_number'] ?? '')) . '&title=' . rawurlencode((string) ($m['name'] ?? ''))) . '">上架</a>',
         ];
     }
-    echo CuiTable::render(['料号', '名称', '品类', '生命周期', '规格书状态', '入口'], $canonicalList);
+    echo CuiTable::render(['料号', '名称', '品类', '生命周期', '规格书状态', '入口', '操作'], $canonicalList);
     echo '<p class="hint">真实物料库按 material 表只读展示；新增/更新仍走上方 sc_material 表单，后续可合并为单一主数据写入口。</p>';
 }
 echo '</section>';
