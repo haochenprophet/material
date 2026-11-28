@@ -15,7 +15,7 @@ $pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY, deleted_at TEXT)');
 $pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY, material_id INTEGER, store_id INTEGER, warehouse_id INTEGER, title TEXT, price REAL, quantity REAL, status TEXT, deleted_at TEXT)');
 $pdo->exec('CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, order_no TEXT UNIQUE, buyer_org_id INTEGER, buyer_user_id INTEGER, seller_org_id INTEGER, status TEXT, currency TEXT, subtotal REAL, tax REAL, shipping REAL, discount REAL, total REAL, paid_amount REAL DEFAULT 0, refund_amount REAL DEFAULT 0, remark TEXT, created_at TEXT, paid_at TEXT, completed_at TEXT)');
 $pdo->exec('CREATE TABLE sales_order_line (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER, line_no INTEGER, material_id INTEGER, listing_id INTEGER, qty REAL, unit_price REAL, tax_rate REAL, amount REAL, status TEXT)');
-$pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT UNIQUE, order_id INTEGER, channel TEXT, amount REAL, currency TEXT, status TEXT, idempotency_key TEXT UNIQUE, external_id TEXT, paid_at TEXT)');
+$pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT UNIQUE, order_id INTEGER, channel TEXT, amount REAL, currency TEXT, status TEXT, idempotency_key TEXT UNIQUE, external_id TEXT, paid_at TEXT, created_at TEXT)');
 $pdo->exec('CREATE TABLE settlement (id INTEGER PRIMARY KEY AUTOINCREMENT, settlement_no TEXT UNIQUE, seller_org_id INTEGER, period_start TEXT, period_end TEXT, status TEXT, gross_amount REAL, commission REAL, service_fee REAL, refund_amount REAL, net_amount REAL, created_at TEXT)');
 $pdo->exec('CREATE TABLE settlement_line (id INTEGER PRIMARY KEY AUTOINCREMENT, settlement_id INTEGER, order_id INTEGER, gross_amount REAL, commission REAL, service_fee REAL, refund_amount REAL, net_amount REAL)');
 $pdo->exec('CREATE TABLE commission_rule (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_key TEXT, version INTEGER, category_id INTEGER, seller_type TEXT, rate REAL, min_fee REAL, max_fee REAL, effective_from TEXT, effective_to TEXT, status TEXT)');
@@ -53,6 +53,8 @@ co_check('取消后支付失败', (string) $pdo->query("SELECT status FROM payme
 $buyerList = (new PdoSalesOrderRepository($pdo))->listForBuyer(2, 4, 20);
 co_check('买家订单列表', count($buyerList) >= 2 && $buyerList[0]['order_no'] !== '');
 co_check('卖家订单列表', count((new PdoSalesOrderRepository($pdo))->listForSeller(9, 20)) >= 2);
+$platformPayments = (new PdoSalesOrderRepository($pdo))->listPaymentsForBuyer(2, 4, 20);
+co_check('平台支付列表', count($platformPayments) >= 2 && $platformPayments[0]['order_no'] !== '');
 co_check('listing 库存预占', (float) $pdo->query('SELECT quantity FROM listing WHERE id=1')->fetchColumn() === 8.0);
 co_check('stock_reservation 落库', (int) $pdo->query("SELECT COUNT(*) FROM stock_reservation WHERE ref_type='order'")->fetchColumn() >= 2);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

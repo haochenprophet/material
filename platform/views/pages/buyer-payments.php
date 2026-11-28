@@ -12,6 +12,19 @@ $layout = $model['layout'];
 $detail = $model['detail'];
 $notice = Cui::flash('payment_notice');
 $errorFlash = Cui::flash('payment_error');
+$platformPayments = [];
+if (Database::configured()) {
+    try {
+        $pdo = Database::pdo();
+        $uid = (int) (Auth::id() ?? 0);
+        $buyerOrg = null;
+        $stmt = $pdo->prepare("SELECT org_id FROM org_member WHERE user_id=? AND status='active' LIMIT 1");
+        $stmt->execute([$uid]);
+        $org = $stmt->fetchColumn();
+        if ($org !== false) { $buyerOrg = (int) $org; }
+        $platformPayments = (new PdoSalesOrderRepository($pdo))->listPaymentsForBuyer($uid, $buyerOrg, 20);
+    } catch (Throwable) { $platformPayments = []; }
+}
 
 echo CuiBreadcrumb::render([
     ['label' => '首页', 'href' => '/'],
@@ -34,6 +47,13 @@ if ($errorFlash !== null && $errorFlash !== '') {
     echo '<div class="alert alert-warn" data-payment-form-error role="alert">' . CuiHtml::e($errorFlash) . '</div>';
 }
 echo '<p class="hint" data-payment-dry-run>' . CuiHtml::e((string) $model['dry_run_notice']) . '</p>';
+if ($platformPayments !== []) {
+    $ppRows = [];
+    foreach ($platformPayments as $pp) {
+        $ppRows[] = ['<code>' . CuiHtml::e((string) $pp['payment_no']) . '</code>', '<a href="' . Cui::url('/orders/' . rawurlencode((string) $pp['order_no'])) . '"><code>' . CuiHtml::e((string) $pp['order_no']) . '</code></a>', CuiHtml::e((string) ($pp['channel'] ?? '')), '¥' . number_format((float) ($pp['amount'] ?? 0), 2), CuiBadge::render((string) ($pp['status'] ?? ''), (string) ($pp['status'] ?? '') === 'succeeded' ? 'ok' : 'warn')];
+    }
+    echo '<section class="service-panel"><div class="section-head"><h3>平台支付单</h3><span>payment 表 · 与订单联动</span></div>' . CuiTable::render(['支付单号', '订单', '渠道', '金额', '状态'], $ppRows) . '</section>';
+}
 
 echo '<div class="kpis" data-payment-kpis>';
 foreach ($model['kpis'] as $kpi) {

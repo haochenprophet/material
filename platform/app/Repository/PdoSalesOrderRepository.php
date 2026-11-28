@@ -121,4 +121,21 @@ final class PdoSalesOrderRepository
         $stmt->execute([$sellerOrgId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
+
+    /** @return array<int,array<string,mixed>> */
+    public function listPaymentsForBuyer(int $userId, ?int $buyerOrgId = null, int $limit = 20): array
+    {
+        if ($userId < 1 && ($buyerOrgId === null || $buyerOrgId < 1)) { return []; }
+        $limit = max(1, min(100, $limit));
+        $sql = 'SELECT p.payment_no,p.order_id,o.order_no,p.channel,p.amount,p.currency,p.status,p.created_at FROM payment p JOIN sales_order o ON o.id=p.order_id WHERE o.buyer_user_id=?';
+        $args = [$userId];
+        if ($buyerOrgId !== null && $buyerOrgId > 0) {
+            $sql = 'SELECT p.payment_no,p.order_id,o.order_no,p.channel,p.amount,p.currency,p.status,p.created_at FROM payment p JOIN sales_order o ON o.id=p.order_id WHERE (o.buyer_user_id=? OR o.buyer_org_id=?)';
+            $args[] = $buyerOrgId;
+        }
+        $sql .= ' ORDER BY p.id DESC LIMIT ' . $limit;
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($args);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
 }
