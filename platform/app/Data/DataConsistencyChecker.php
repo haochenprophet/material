@@ -24,12 +24,13 @@ final class DataConsistencyChecker
             "SELECT COUNT(*) FROM sales_order o WHERE EXISTS (SELECT 1 FROM payment p WHERE p.order_id=o.id AND p.status='succeeded') AND ABS(o.paid_amount - (SELECT COALESCE(SUM(p.amount),0) FROM payment p WHERE p.order_id=o.id AND p.status='succeeded')) > 0.01");
         $this->add($checks, '结算净额不守恒', 'critical',
             'SELECT COUNT(*) FROM settlement WHERE ABS(net_amount - (gross_amount - commission - service_fee - refund_amount)) > 0.01');
+        $stuckBefore = date('Y-m-d H:i:s', time() - 600);
         $this->add($checks, 'Outbox 失败事件', 'warning',
             "SELECT COUNT(*) FROM integration_outbox WHERE status='failed'");
         $this->add($checks, 'Outbox 长时间 processing', 'warning',
-            "SELECT COUNT(*) FROM integration_outbox WHERE status='processing' AND created_at < DATE_SUB(NOW(), INTERVAL 10 MINUTE)");
+            "SELECT COUNT(*) FROM integration_outbox WHERE status='processing' AND created_at < ?", [$stuckBefore]);
         $this->add($checks, 'Inbox 长时间 processing', 'warning',
-            "SELECT COUNT(*) FROM integration_inbox WHERE status='processing' AND created_at < DATE_SUB(NOW(), INTERVAL 10 MINUTE)");
+            "SELECT COUNT(*) FROM integration_inbox WHERE status='processing' AND created_at < ?", [$stuckBefore]);
         $critical = 0; $warning = 0;
         foreach ($checks as $c) {
             if ($c['severity'] === 'critical') { $critical += $c['count']; }
@@ -39,10 +40,16 @@ final class DataConsistencyChecker
     }
 
     /** @param array<int,array{name:string,severity:string,count:int,detail:string}> $checks */
-    private function add(array &$checks, string $name, string $severity, string $sql): void
+    private function add(array &$checks, string $name, string $severity, string $sql, array $args = []): void
     {
         try {
-            $count = (int) $this->pdo->query($sql)->fetchColumn();
+            if ($args === []) {
+                $count = (int) $this->pdo->query($sql)->fetchColumn();
+            } else {
+                $stmt = $this->pdo->prepare($sql);
+                $stmt->execute($args);
+                $count = (int) $stmt->fetchColumn();
+            }
             $checks[] = ['name' => $name, 'severity' => $severity, 'count' => $count, 'detail' => $count === 0 ? 'ok' : 'found ' . $count];
         } catch (Throwable $e) {
             $checks[] = ['name' => $name, 'severity' => 'warning', 'count' => 0, 'detail' => 'skipped: ' . $e->getMessage()];

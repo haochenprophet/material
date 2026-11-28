@@ -29,6 +29,11 @@ $pdo->exec("INSERT INTO sales_order VALUES (2,100,13,0,0,999,0,0)");
 $pdo->exec("INSERT INTO settlement VALUES (2,100,5,2,0,999)");
 $r2=$checker->run();
 dc_check('发现 critical',$r2['ok']===false&&$r2['critical']>=3);
+$pdo->exec("INSERT INTO integration_outbox VALUES (2,'processing','2000-01-01 00:00:00')");
+$r3=$checker->run();
+$stuck = 0;
+foreach ($r3['checks'] as $c) { if (str_contains((string) $c['name'], 'Outbox') && str_contains((string) $c['name'], 'processing')) { $stuck = (int) $c['count']; } }
+dc_check('Outbox 卡死可检测', $stuck >= 1);
 $names=array_column($r2['checks'],'count','name');
 dc_check('库存超预留',($names['库存超预留/负数']??0)>=1);
 dc_check('流水孤儿',($names['库存流水孤儿']??0)>=1);

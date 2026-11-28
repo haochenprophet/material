@@ -263,7 +263,7 @@
 "app\Data\InventoryForecastEngine.php","65","27","0","0","pending"
 "app\Repository\PdoLedgerRepository.php","58","27","0","0","pending"
 "app\Domain\SettlementService.php","57","27","0","0","pending"
-"app\Data\DataConsistencyChecker.php","52","27","0","0","pending"
+"app\Data\DataConsistencyChecker.php","52","27","0","0","optimized-batch-9"
 "app\Domain\PartyRoleActivationService.php","117","26","0","0","pending"
 "app\Repository\PdoPaymentSettlementRepository.php","105","26","0","0","pending"
 "app\Data\CrossShardJoinPlan.php","104","26","0","0","pending"

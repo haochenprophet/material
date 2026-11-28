@@ -66,6 +66,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 6 | `app/Repository/PdoSearchRepository.php` | 空查询忽略 `type`，`type=enterprise/doc` 会混入 listing 推荐；游标 hash 漏 industry/region/entity_type | 空查询按 type 分流；hash 纳入全部筛选维度 | search-repository 27 PASS |
 | 7 | `app/Repository/PdoReviewRepository.php` | `recentCount` 使用 MySQL `DATE_SUB(NOW())`，SQLite/测试与跨驱动失效 | 改为 PHP 计算 since + 绑定参数 | review-rate-limit 3 PASS |
 | 8 | `app/Repository/PdoIssueRepository.php` | `dailyMetrics` 使用 MySQL `DATE_SUB(CURDATE())`，SQLite 下静默返回空 | 改为 PHP 计算日期 + 绑定参数 | issue-operations 25 PASS |
+| 9 | `app/Data/DataConsistencyChecker.php` | Outbox/Inbox 卡死检查使用 MySQL `DATE_SUB(NOW())`，SQLite/跨驱动被 skip | `add()` 支持参数绑定，截止时间由 PHP 计算 | data-consistency 8 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
