@@ -77,6 +77,11 @@ final class PdoServiceTicketRepository
         if (!in_array($status, self::STATUSES, true)) { throw new InvalidArgumentException('状态非法'); }
         $stmt = $this->pdo->prepare('UPDATE sc_service_ticket SET status=?, assignee_user_id=COALESCE(?,assignee_user_id) WHERE id=?');
         $stmt->execute([$status, $assignee, $ticketId]);
+        if ($stmt->rowCount() < 1) {
+            $exists = $this->pdo->prepare('SELECT 1 FROM sc_service_ticket WHERE id=? LIMIT 1');
+            $exists->execute([$ticketId]);
+            if ($exists->fetchColumn() === false) { throw new RuntimeException('工单不存在'); }
+        }
     }
 
     /** @return array{total:int,open:int,overdue:int,resolved:int} */

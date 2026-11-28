@@ -25,4 +25,5 @@ $bad=false;try{$repo->create('guest',1,null,'x','x','x');}catch(InvalidArgumentE
 $bad2=false;try{$repo->reply($id,1,'   ');}catch(InvalidArgumentException){$bad2=true;}st_check('空回复拒绝',$bad2);
 $bad3=false;try{$repo->setStatus($id,'bad');}catch(InvalidArgumentException){$bad3=true;}st_check('非法状态拒绝',$bad3);
 $bad4=false;try{$repo->reply(999,1,'x');}catch(RuntimeException){$bad4=true;}st_check('不存在工单拒绝',$bad4);
+$bad5=false;try{$repo->setStatus(999,'resolved');}catch(RuntimeException){$bad5=true;}st_check('不存在工单状态拒绝',$bad5);
 echo PHP_EOL.'结果：PASS '.$pass.' / FAIL '.$fail.PHP_EOL;exit($fail===0?0:1);

@@ -173,6 +173,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 113 | `views/pages/files.php` | 文件页 summary 已含 active/trashed 字节，仍额外调用 usedBytes 重复统计 | 配额已用空间直接取 summary 两字段之和，少 1 次查询 | file-management-e2e 125 / ui-system 46 PASS |
 | 114 | 11 个 views 页面/组件 | 页面 catch 直接把 `$e->getMessage()` 渲染到错误提示，PDO 异常会泄露 SQL/路径 | 统一改为 UserError::message，PDO 异常回退“数据读取失败”并记日志 | ui-system 46 / finance-trace 7 / quality-page 8 PASS |
 | 115 | `app/Repository/PdoBuyerCrmRepository.php` `views/pages/customers.php` | 客户档案/下拉一次拉全表，客户增长后页面与下拉线性膨胀 | customers 默认 LIMIT 500（上限1000），页面标注“最近” | buyer-crm 9 / ui-system 46 PASS |
+| 116 | `app/Repository/PdoServiceTicketRepository.php` | setStatus 对不存在工单静默成功 | rowCount=0 时回查，不存在抛“工单不存在” | service-ticket 14 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T04:45:41+08:00",
+    "generated_at": "2026-11-29T04:48:51+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1937,9 +1937,9 @@
             "mtime": "2026-11-28T19:06:50+08:00"
         },
         "app/Repository/PdoServiceTicketRepository.php": {
-            "size": 5082,
-            "sha256": "7ed30ca2a6f967f1d9443826122e7e97407cf9bef2e15d008678c3e1679eca81",
-            "mtime": "2026-11-25T22:00:55+08:00"
+            "size": 5370,
+            "sha256": "4a57de2fc165f7ef838b615e76cd97a9121e458732ec75ada2e7202aa028a0e3",
+            "mtime": "2026-11-29T04:48:43+08:00"
         },
         "app/Repository/PdoSettlementPlanRepository.php": {
             "size": 26969,
@@ -5307,9 +5307,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 27947,
-            "sha256": "711d729486e9066b694cc9532641d9fb434f4b6c95dbc9a29a6d790649546652",
-            "mtime": "2026-11-29T04:45:39+08:00"
+            "size": 28132,
+            "sha256": "5419efbae1addec52df546661f39550df39b7cd8bd57d344c9fbeac470c4d03a",
+            "mtime": "2026-11-29T04:48:50+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5499,7 +5499,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T04:43:02+08:00"
+            "mtime": "2026-11-29T04:46:09+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8972,9 +8972,9 @@
             "mtime": "2026-11-28T19:07:08+08:00"
         },
         "tests/service-ticket.php": {
-            "size": 2396,
-            "sha256": "891fae4e2df6e0cf11f021d753faf0739954cc87a429a5036b71ac688ed12799",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 2529,
+            "sha256": "65d847e0d2e67d89dbe7d850df6ba4f57f25b1db36a3c879b1a35fa7f20a4dd6",
+            "mtime": "2026-11-29T04:48:46+08:00"
         },
         "tests/shard-router.php": {
             "size": 2002,
