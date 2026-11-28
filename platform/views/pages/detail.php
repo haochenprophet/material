@@ -231,6 +231,10 @@ foreach ($d['badges'] as $b) {
 }
 
 echo '<div class="detail-grid">';
+$orderNotice = Cui::flash('order_notice');
+$orderError = Cui::flash('order_error');
+if ($orderNotice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($orderNotice) . '</div>'; }
+if ($orderError !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($orderError) . '</div>'; }
 echo '<div class="detail-gallery">';
 if ($images !== []) {
     $main = (string) $images[0]['path'];
@@ -256,6 +260,13 @@ if ($dbProduct !== null && $quoteAllowed) {
         . '<input type="hidden" name="deadline" value="' . CuiHtml::e(date('Y-m-d', strtotime('+7 days'))) . '">'
         . '<input type="hidden" name="lines" value="' . CuiHtml::e($quoteLine) . '">'
         . '<button class="btn btn-primary" type="submit">加入询价</button></form>';
+    $buy .= '<form method="post" action="' . Cui::url('/buyer/orders/create') . '" class="buy-order-form">' . Cui::csrfField()
+        . '<input type="hidden" name="listing_id" value="' . (int) ($dbProduct['listing_id'] ?? 0) . '">'
+        . '<input type="hidden" name="qty" value="1">'
+        . '<input type="hidden" name="channel" value="sandbox">'
+        . '<input type="hidden" name="idempotency_key" value="web:' . bin2hex(random_bytes(8)) . '">'
+        . '<button class="btn btn-sm" type="submit">立即下单</button></form>';
+    $buy .= '<p class="hint">下单需已绑定采购组织/企业；支付与结算在订单页继续。</p>';
     $buy .= '<div class="buy-actions">' . CuiButton::render(['label' => '购买咨询', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 购买咨询')]) . '</div>';
 } else {
     $buy .= '<div class="buy-actions">' . CuiButton::render(['label' => $quoteAllowed ? '创建询价' : '登录后询价', 'href' => $quoteUrl]) . CuiButton::render(['label' => '购买咨询', 'variant' => 'primary', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 购买咨询')]) . '</div>';

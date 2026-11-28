@@ -2157,6 +2157,32 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/buyer/orders/create' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/buyer/orders')); return; }
+            if (!Auth::can('quote.create')) { http_response_code(403); return; }
+            $back = '/p/' . (int) ($_POST['listing_id'] ?? 0);
+            try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $result = (new CommercialOrderService(Database::pdo()))->placeFromListing(
+                    (int) ($_POST['listing_id'] ?? 0),
+                    (float) ($_POST['qty'] ?? 1),
+                    (int) (Auth::id() ?? 0),
+                    (string) ($_POST['channel'] ?? 'sandbox'),
+                    (string) ($_POST['idempotency_key'] ?? '')
+                );
+                AppLog::info('commerce.order.create', ['user_id' => Auth::id(), 'order_no' => $result['order_no'], 'payment_no' => $result['payment_no'], 'source' => 'listing']);
+                Cui::flash('order_notice', '订单已创建：' . $result['order_no']);
+                header('Location: ' . Cui::url('/orders/' . rawurlencode((string) $result['order_no'])));
+                return;
+            } catch (Throwable $e) {
+                Cui::flash('order_error', '下单失败：' . $e->getMessage());
+            }
+            header('Location: ' . Cui::url($back));
+            return;
+        }
+
         if ($path === '/admin/payments/create' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {

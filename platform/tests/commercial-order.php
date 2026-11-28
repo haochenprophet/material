@@ -1,0 +1,35 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+$pass = 0; $fail = 0;
+function co_check(string $label, bool $ok): void { global $pass, $fail; if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; } else { $fail++; echo '  FAIL  ' . $label . PHP_EOL; } }
+echo 'Commercial order tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+$pdo = new PDO('sqlite::memory:');
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pdo->exec('CREATE TABLE org_member (id INTEGER PRIMARY KEY, org_id INTEGER, user_id INTEGER, status TEXT)');
+$pdo->exec('CREATE TABLE sc_enterprise (id INTEGER PRIMARY KEY, org_id INTEGER)');
+$pdo->exec('CREATE TABLE sc_enterprise_member (id INTEGER PRIMARY KEY, enterprise_id INTEGER, user_id INTEGER, status TEXT)');
+$pdo->exec('CREATE TABLE store (id INTEGER PRIMARY KEY, org_id INTEGER)');
+$pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY, deleted_at TEXT)');
+$pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY, material_id INTEGER, store_id INTEGER, title TEXT, price REAL, quantity REAL, status TEXT, deleted_at TEXT)');
+$pdo->exec('CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, order_no TEXT UNIQUE, buyer_org_id INTEGER, buyer_user_id INTEGER, seller_org_id INTEGER, status TEXT, currency TEXT, subtotal REAL, tax REAL, shipping REAL, discount REAL, total REAL, paid_amount REAL DEFAULT 0, refund_amount REAL DEFAULT 0, remark TEXT, created_at TEXT)');
+$pdo->exec('CREATE TABLE sales_order_line (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER, line_no INTEGER, material_id INTEGER, listing_id INTEGER, qty REAL, unit_price REAL, tax_rate REAL, amount REAL, status TEXT)');
+$pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT UNIQUE, order_id INTEGER, channel TEXT, amount REAL, currency TEXT, status TEXT, idempotency_key TEXT UNIQUE)');
+$pdo->exec("INSERT INTO org_member (org_id,user_id,status) VALUES (4,2,'active')");
+$pdo->exec("INSERT INTO store (id,org_id) VALUES (6,9)");
+$pdo->exec("INSERT INTO material (id,deleted_at) VALUES (1,NULL)");
+$pdo->exec("INSERT INTO listing (id,material_id,store_id,title,price,quantity,status,deleted_at) VALUES (1,1,6,'测试物料',100,10,'listed',NULL)");
+$svc = new CommercialOrderService($pdo);
+$out = $svc->placeFromListing(1, 2, 2, 'sandbox', 'test:order:1');
+co_check('创建订单', $out['duplicate'] === false && $out['order_id'] > 0 && $out['order_no'] !== '');
+co_check('创建支付单', $out['payment_no'] !== '' && $out['total'] === 226.0);
+co_check('订单金额含税', (float) $pdo->query('SELECT total FROM sales_order WHERE id=' . (int) $out['order_id'])->fetchColumn() === 226.0);
+$again = $svc->placeFromListing(1, 2, 2, 'sandbox', 'test:order:1');
+co_check('幂等不重复下单', $again['duplicate'] === true && $again['order_id'] === $out['order_id']);
+$bad = false; try { $svc->placeFromListing(1, 1, 99, 'sandbox', 'test:order:2'); } catch (Throwable) { $bad = true; }
+co_check('无采购组织拒绝', $bad);
+$bad = false; try { $svc->placeFromListing(1, 20, 2, 'sandbox', 'test:order:3'); } catch (Throwable) { $bad = true; }
+co_check('库存不足拒绝', $bad);
+echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
+exit($fail === 0 ? 0 : 1);
