@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * 供应商评分卡：只使用有真实来源的维度。
+ * 质量/交期/价格在未接入检验/交付/报价数据前显示 N/A，禁止用人工 rating 冒充。
+ */
+final class SupplierScorecardService
+{
+    /** @return array<string,mixed> */
+    public function build(array $supplier, array $qualifications = [], array $kyc = [], ?string $today = null): array
+    {
+        $engine = new SupplierQualification();
+        $today = $today ?? date('Y-m-d');
+        $risk = $engine->riskScore($supplier, $kyc, $qualifications, ['today' => $today]);
+        $profile = $engine->profileCompleteness($supplier);
+        $alerts = $engine->expiryAlerts($qualifications, $today);
+        $dimensions = [
+            'compliance' => max(0, 100 - (int) $risk['score']),
+            'profile' => max(0, min(100, (int) $profile['score'])),
+            'quality' => null,
+            'delivery' => null,
+            'price' => null,
+        ];
+        $available = array_filter($dimensions, static fn ($v): bool => $v !== null);
+        $score = $available === [] ? null : round(array_sum($available) / count($available), 1);
+        $grade = $score === null ? 'N/A' : ($score >= 85 ? 'A' : ($score >= 70 ? 'B' : ($score >= 55 ? 'C' : 'D')));
+        $riskEngine = new SupplierRiskEngine();
+        return [
+            'supplier_id' => (int) ($supplier['id'] ?? 0),
+            'score' => $score,
+            'grade' => $grade,
+            'risk_score' => (int) $risk['score'],
+            'risk_level' => (string) $risk['level'],
+            'actions' => $riskEngine->actions((string) $risk['level']),
+            'dimensions' => $dimensions,
+            'available_dimensions' => count($available),
+            'profile_score' => (int) $profile['score'],
+            'profile_missing' => $profile['missing_labels'],
+            'certificate_expiring' => count($alerts['expiring']),
+            'certificate_expired' => count($alerts['expired']),
+            'manual_rating' => (float) ($supplier['rating'] ?? 0),
+            'source_note' => '合规/档案为真实计算；质量、交期、价格待接入检验/跟单/报价数据。',
+        ];
+    }
+}

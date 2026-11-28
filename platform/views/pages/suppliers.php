@@ -2,13 +2,14 @@
 declare(strict_types=1);
 $supplierRows = [];
 $qualifications = [];
+$scorecards = [];
 $summary = ['suppliers' => 0, 'qualified' => 0, 'valid_qualifications' => 0, 'avg_rating' => 0.0];
 if (Database::configured()) {
     try {
         $repo = new PdoSupplierRepository(Database::pdo());
         $supplierRows = $repo->suppliers();
         $summary = $repo->summary();
-        foreach ($supplierRows as $s) { $qualifications[(int) $s['id']] = $repo->qualifications((int) $s['id']); }
+        foreach ($supplierRows as $s) { $qualifications[(int) $s['id']] = $repo->qualifications((int) $s['id']); $scorecards[(int) $s['id']] = (new SupplierScorecardService())->build($s, $qualifications[(int) $s['id']]); }
     } catch (Throwable) {
         $supplierRows = [];
     }
@@ -64,5 +65,26 @@ else {
         $rows[] = [CuiHtml::e((string) $s['code']), CuiHtml::e((string) $s['name']), CuiHtml::e((string) $s['supplier_type']), number_format((float) $s['rating'], 2), (int) $s['lead_days'] . ' 天', $valid . ' 项', CuiBadge::render((string) $s['status'], in_array((string) $s['status'], ['qualified', 'active'], true) ? 'ok' : 'warn')];
     }
     echo CuiTable::render(['编码', '名称', '类型', '评分', '交期', '有效资质', '状态'], $rows);
+}
+echo '</section>';
+
+echo '<section class="service-panel"><div class="section-head"><h3>供应商评分卡</h3><span>合规/档案真实计算；质量、交期、价格待接入</span></div>';
+if ($scorecards === []) {
+    echo '<p class="hint">暂无供应商；评分卡不生成演示数据。</p>';
+} else {
+    $scoreRows = [];
+    foreach ($scorecards as $card) {
+        $scoreRows[] = [
+            '#' . (int) $card['supplier_id'],
+            $card['score'] === null ? 'N/A' : number_format((float) $card['score'], 1),
+            CuiBadge::render($card['grade'], $card['grade'] === 'A' ? 'ok' : ($card['grade'] === 'B' ? 'blue' : 'warn')),
+            (int) $card['risk_score'] . ' / ' . CuiHtml::e((string) $card['risk_level']),
+            (int) $card['certificate_expiring'] . ' 临期 / ' . (int) $card['certificate_expired'] . ' 过期',
+            (int) $card['available_dimensions'] . ' / 5',
+            CuiHtml::e(implode('、', (array) $card['actions'])),
+        ];
+    }
+    echo CuiTable::render(['供应商', '合规/档案分', '等级', '风险分/等级', '证书', '数据完整度', '建议动作'], $scoreRows);
+    echo '<p class="hint">评分只使用真实字段：合规=100-风险分，档案=完整度；人工 rating 不参与绩效评分。</p>';
 }
 echo '</section>';

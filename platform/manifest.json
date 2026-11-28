@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T15:09:50+08:00",
+    "generated_at": "2026-11-28T15:14:07+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1401,6 +1401,11 @@
             "sha256": "dcb8a36590d648f39c1f763e6219831a81ff2527cebffaea3039ef41ac798bc2",
             "mtime": "2026-11-26T17:32:01+08:00"
         },
+        "app/Domain/SupplierScorecardService.php": {
+            "size": 2195,
+            "sha256": "2c2c39489ae8347d71020324bf33e5194b14a72cebae9fa546236105f06af525",
+            "mtime": "2026-11-28T15:13:29+08:00"
+        },
         "app/Domain/SupplierService.php": {
             "size": 1009,
             "sha256": "17f58c6a2cd4d0671b55744b80632dff02d3320f744da3682ca3d72fb5db6dec",
@@ -2417,9 +2422,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 19393,
-            "sha256": "2e8831c95de368a6a89b13c02e807055b5f755ae82ae531458c3bf555e546e76",
-            "mtime": "2026-11-28T15:04:40+08:00"
+            "size": 19470,
+            "sha256": "b28b22bad6a91c97d845763147e8a184f8163893e49134bdf0436dad7bc1588f",
+            "mtime": "2026-11-28T15:13:54+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -4401,6 +4406,11 @@
             "sha256": "98e97a033daa02f88226be7fccc02069ca1f76ac9c41db359890b0240ed0c89c",
             "mtime": "2026-11-28T15:09:46+08:00"
         },
+        "docs/EXECUTION-BATCH-4.md": {
+            "size": 1319,
+            "sha256": "931948daf338463cb949b436892d41c58ec826a59abf16fe65f9297d91a144c9",
+            "mtime": "2026-11-28T15:13:59+08:00"
+        },
         "docs/FAILURE-DRILL.md": {
             "size": 594,
             "sha256": "1e67c36799bba91a2a63391ba4b893224b39aa41dc8405a38053816cae7b24cf",
@@ -5004,7 +5014,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T15:06:22+08:00"
+            "mtime": "2026-11-28T15:10:21+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -6302,14 +6312,14 @@
             "mtime": "2026-11-27T09:30:43+08:00"
         },
         "docs/UI-PROCESS-OPTIMIZATION-1000.csv": {
-            "size": 204823,
-            "sha256": "9549bacba44e4b2b063644db8e8b76250e7712ca102e8e23d9c87d1fbd064314",
-            "mtime": "2026-11-28T15:09:46+08:00"
+            "size": 204820,
+            "sha256": "4359c4243cec8f3a16463c9e31ea1100cd5738166e2dc435965bc6af6696a845",
+            "mtime": "2026-11-28T15:14:01+08:00"
         },
         "docs/UI-PROCESS-OPTIMIZATION-1000.md": {
-            "size": 209279,
-            "sha256": "3435285855a7cd546c71a4b142f715f0955370464d8c473827e10e1f856efb67",
-            "mtime": "2026-11-28T15:09:46+08:00"
+            "size": 209276,
+            "sha256": "468531f9166fb16f032b5ddfa3ca5ef207d264672dc7c651187dab3e0c364bed",
+            "mtime": "2026-11-28T15:14:01+08:00"
         },
         "docs/UI-PROGRESS.md": {
             "size": 6816,
@@ -8426,6 +8436,11 @@
             "sha256": "7a8044b68926ee677d64bc81ba3e46dd5b685e947f2f338440334c6fdda03791",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/supplier-scorecard.php": {
+            "size": 1752,
+            "sha256": "cf24119b3f28ead35fbf65d945f258199423f3e323eb5be5d7e49e7510e5ef37",
+            "mtime": "2026-11-28T15:13:29+08:00"
+        },
         "tests/supply-chain.php": {
             "size": 13344,
             "sha256": "92f3e705bcf850f36fcca519833b366908464cfd3f4449e5fbdec77663d8b42b",
@@ -9087,9 +9102,9 @@
             "mtime": "2026-11-27T09:20:12+08:00"
         },
         "views/pages/suppliers.php": {
-            "size": 5435,
-            "sha256": "d90b6e883b7d2612c08ade5a9c7989c8e8af90d840f32a2b9672796d5b1b4a50",
-            "mtime": "2026-11-25T21:51:03+08:00"
+            "size": 6850,
+            "sha256": "a88cf7e2c28660b2dc983e22409ae59182fcdf403e3ba21c49df98446d8c4b1b",
+            "mtime": "2026-11-28T15:13:47+08:00"
         },
         "views/pages/supply-chain.php": {
             "size": 3182,

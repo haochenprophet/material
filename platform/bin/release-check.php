@@ -210,6 +210,7 @@ $checks = [
     'material_datasheet' => PLATFORM_PATH . '/tests/material-datasheet.php',
     'profitability' => PLATFORM_PATH . '/tests/profitability.php',
     'finance_trace' => PLATFORM_PATH . '/tests/finance-trace.php',
+    'supplier_scorecard' => PLATFORM_PATH . '/tests/supplier-scorecard.php',
     'task_management' => PLATFORM_PATH . '/tests/task-management.php',
     'seo' => PLATFORM_PATH . '/tests/seo.php',
     'rollback_plan' => PLATFORM_PATH . '/tests/rollback-plan.php',

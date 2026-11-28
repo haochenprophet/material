@@ -666,7 +666,7 @@
 | UI-0658 | quality | 不合格处置 | `/qc/{id}` | 状态机 / 审计 / 回滚 | 返工、退货、索赔与预防 | 状态流转可解释、可追溯、可恢复 | P1 | biz-auditor | PLANNED |
 | UI-0659 | quality | 不合格处置 | `/qc/{id}` | 埋点 / 漏斗 / 指标 | 返工、退货、索赔与预防 | 每个关键动作可计量，支持盈利分析 | P2 | biz-auditor | PLANNED |
 | UI-0660 | quality | 不合格处置 | `/qc/{id}` | API / 文件 / 通知闭环 | 返工、退货、索赔与预防 | 跨端、跨角色、跨系统的数据一致交付 | P2 | biz-auditor | PLANNED |
-| UI-0661 | quality | 供应商评分 | `/suppliers` | 首屏价值主张与主 CTA | 质量、交期、价格与服务 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | supply-auditor | PLANNED |
+| UI-0661 | quality | 供应商评分 | `/suppliers` | 首屏价值主张与主 CTA | 质量、交期、价格与服务 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | supply-auditor | DONE |
 | UI-0662 | quality | 供应商评分 | `/suppliers` | 空态 / 错误态 / 加载态 | 质量、交期、价格与服务 | 异常可恢复，避免白屏与重复提交 | P1 | supply-auditor | PLANNED |
 | UI-0663 | quality | 供应商评分 | `/suppliers` | 角色可见性与越权拒绝 | 质量、交期、价格与服务 | 每个角色只看到可执行动作，服务端二次校验 | P1 | supply-auditor | PLANNED |
 | UI-0664 | quality | 供应商评分 | `/suppliers` | 表单校验 / 幂等 / 草稿 | 质量、交期、价格与服务 | 减少流失与重复数据，提交可重试 | P1 | supply-auditor | PLANNED |
