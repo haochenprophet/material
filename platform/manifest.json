@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T02:58:19+08:00",
+    "generated_at": "2026-11-29T03:01:30+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1682,9 +1682,9 @@
             "mtime": "2026-11-26T15:02:07+08:00"
         },
         "app/Repository/PdoEnterpriseDirectoryRepository.php": {
-            "size": 14211,
-            "sha256": "9849ca5cc006505f26c7fed2286cee2a42aa833cab2318cb15c54a0565be1ea5",
-            "mtime": "2026-11-29T02:58:12+08:00"
+            "size": 14229,
+            "sha256": "cca927b2c47142f6dc62940b18d3c6b56d2461a7c4c3f64aad6375c3a3ecf4ab",
+            "mtime": "2026-11-29T03:01:23+08:00"
         },
         "app/Repository/PdoEnterpriseMaterialRepository.php": {
             "size": 7954,
@@ -1947,9 +1947,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "app/Repository/PdoStoreProductDirectoryRepository.php": {
-            "size": 15040,
-            "sha256": "f5ab051785a718023bf017fc319ac2b873452ca775a6ec77c2a1c266c094d2a2",
-            "mtime": "2026-11-29T02:58:12+08:00"
+            "size": 15058,
+            "sha256": "dc023a82abff0c60bbce3ec9bc06f94a2796336502879a0c74fe4b930ddbfcf0",
+            "mtime": "2026-11-29T03:01:23+08:00"
         },
         "app/Repository/PdoStoreRepository.php": {
             "size": 4175,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 20780,
-            "sha256": "cb84531d94ce1d6c5d8619e3675de8904d3288a4348d5193fa4d7c1d8b3dcc98",
-            "mtime": "2026-11-29T02:58:17+08:00"
+            "size": 20976,
+            "sha256": "b1b757991dea4afae7251e26d7eb3183b06ef245d7d293906690a485c61fee5b",
+            "mtime": "2026-11-29T03:01:28+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T02:55:34+08:00"
+            "mtime": "2026-11-29T02:58:54+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,

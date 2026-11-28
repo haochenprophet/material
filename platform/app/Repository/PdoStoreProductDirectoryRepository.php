@@ -210,10 +210,10 @@ final class PdoStoreProductDirectoryRepository
         $branches = [];
         $unionArgs = [];
         foreach ($columns as $facet => $column) {
-            $branches[] = "SELECT '{$facet}' AS facet, {$column} AS value, COUNT(*) AS cnt FROM sc_store_product_directory WHERE " . implode(' AND ', $where) . " AND {$column} IS NOT NULL AND {$column}<>'' GROUP BY {$column}";
+            $branches[] = "SELECT * FROM (SELECT '{$facet}' AS facet, {$column} AS value, COUNT(*) AS cnt FROM sc_store_product_directory WHERE " . implode(' AND ', $where) . " AND {$column} IS NOT NULL AND {$column}<>'' GROUP BY {$column} ORDER BY cnt DESC, value ASC LIMIT 12) AS f";
             $unionArgs = array_merge($unionArgs, $args);
         }
-        $stmt = $this->pdo->prepare(implode(' UNION ALL ', $branches) . ' ORDER BY facet, cnt DESC, value ASC');
+        $stmt = $this->pdo->prepare(implode(' UNION ALL ', $branches));
         $stmt->execute($unionArgs);
         $out = ['categories' => [], 'brands' => [], 'stores' => []];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {

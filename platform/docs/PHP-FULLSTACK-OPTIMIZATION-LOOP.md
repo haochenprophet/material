@@ -144,6 +144,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 84 | `app/Repository/PdoSalesOrderRepository.php` | MySQL 同状态更新 rowCount=0 被误判为“订单不存在” | rowCount=0 时回查订单，存在即视为幂等成功 | sales-order-persistence 14 PASS |
 | 85 | `app/Repository/PdoTradeRiskRepository.php` | 风控规则同状态启停时 MySQL rowCount=0 被误判“规则不存在” | rowCount=0 时回查规则，存在即幂等成功 | batch22-risk-control 114 PASS |
 | 86 | 企业名录/店铺商品 `setStatus` | MySQL 同状态更新 rowCount=0 返回 false，后台重复点击报失败 | rowCount=0 时回查并比对目标状态，存在即幂等成功 | 企业 77 / 店铺 75 PASS |
+| 87 | 企业名录/店铺商品分面 | UNION 各分组无 LIMIT，PHP 再截断，分面值多时传输/内存偏大 | 每个派生分面内 LIMIT 12 后再 UNION | 企业 77 / 店铺 75 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
