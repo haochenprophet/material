@@ -37,6 +37,16 @@ final class OrderSettlementActionService
     {
         $orderNo = trim($orderNo);
         if ($orderNo === '') { throw new InvalidArgumentException('订单号非法'); }
+        $orderStmt = $this->pdo->prepare('SELECT id FROM sales_order WHERE order_no=? LIMIT 1');
+        $orderStmt->execute([$orderNo]);
+        $orderId = (int) $orderStmt->fetchColumn();
         (new OrderLifecycleService($this->pdo))->cancel($orderNo);
+        if ($orderId < 1) { return; }
+        $lines = $this->pdo->prepare('SELECT listing_id,qty FROM sales_order_line WHERE order_id=? AND listing_id IS NOT NULL');
+        $lines->execute([$orderId]);
+        $upd = $this->pdo->prepare('UPDATE listing SET quantity=quantity+? WHERE id=? AND deleted_at IS NULL');
+        foreach ($lines->fetchAll(PDO::FETCH_ASSOC) ?: [] as $line) {
+            $upd->execute([(float) $line['qty'], (int) $line['listing_id']]);
+        }
     }
 }

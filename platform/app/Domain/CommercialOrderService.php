@@ -43,7 +43,9 @@ final class CommercialOrderService
             'CNY',
             0.0,
             0.0,
-            '来源 listing #' . (int) $row['id'] . ' · ' . (string) ($row['title'] ?? '')
+            '来源 listing #' . (int) $row['id'] . ' · ' . (string) ($row['title'] ?? ''),
+            '',
+            true
         );
         $paymentNo = 'PAY-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 8));
         $this->pdo->prepare("INSERT INTO payment (payment_no,order_id,channel,amount,currency,status,idempotency_key) VALUES (?,?,?,?,'CNY','created',?)")

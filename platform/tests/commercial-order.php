@@ -12,7 +12,7 @@ $pdo->exec('CREATE TABLE sc_enterprise (id INTEGER PRIMARY KEY, org_id INTEGER)'
 $pdo->exec('CREATE TABLE sc_enterprise_member (id INTEGER PRIMARY KEY, enterprise_id INTEGER, user_id INTEGER, status TEXT)');
 $pdo->exec('CREATE TABLE store (id INTEGER PRIMARY KEY, org_id INTEGER)');
 $pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY, deleted_at TEXT)');
-$pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY, material_id INTEGER, store_id INTEGER, title TEXT, price REAL, quantity REAL, status TEXT, deleted_at TEXT)');
+$pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY, material_id INTEGER, store_id INTEGER, warehouse_id INTEGER, title TEXT, price REAL, quantity REAL, status TEXT, deleted_at TEXT)');
 $pdo->exec('CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, order_no TEXT UNIQUE, buyer_org_id INTEGER, buyer_user_id INTEGER, seller_org_id INTEGER, status TEXT, currency TEXT, subtotal REAL, tax REAL, shipping REAL, discount REAL, total REAL, paid_amount REAL DEFAULT 0, refund_amount REAL DEFAULT 0, remark TEXT, created_at TEXT, paid_at TEXT, completed_at TEXT)');
 $pdo->exec('CREATE TABLE sales_order_line (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER, line_no INTEGER, material_id INTEGER, listing_id INTEGER, qty REAL, unit_price REAL, tax_rate REAL, amount REAL, status TEXT)');
 $pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT UNIQUE, order_id INTEGER, channel TEXT, amount REAL, currency TEXT, status TEXT, idempotency_key TEXT UNIQUE, external_id TEXT, paid_at TEXT)');
@@ -20,11 +20,12 @@ $pdo->exec('CREATE TABLE settlement (id INTEGER PRIMARY KEY AUTOINCREMENT, settl
 $pdo->exec('CREATE TABLE settlement_line (id INTEGER PRIMARY KEY AUTOINCREMENT, settlement_id INTEGER, order_id INTEGER, gross_amount REAL, commission REAL, service_fee REAL, refund_amount REAL, net_amount REAL)');
 $pdo->exec('CREATE TABLE commission_rule (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_key TEXT, version INTEGER, category_id INTEGER, seller_type TEXT, rate REAL, min_fee REAL, max_fee REAL, effective_from TEXT, effective_to TEXT, status TEXT)');
 $pdo->exec('CREATE TABLE stock_reservation (id INTEGER PRIMARY KEY AUTOINCREMENT, material_id INTEGER, warehouse_id INTEGER, lot_id INTEGER, qty REAL, ref_type TEXT, ref_id TEXT, line_no INTEGER, status TEXT, expires_at TEXT)');
+$pdo->exec('CREATE TABLE stock_balance (id INTEGER PRIMARY KEY AUTOINCREMENT, material_id INTEGER, warehouse_id INTEGER, lot_id INTEGER, on_hand REAL, reserved REAL)');
 $pdo->exec("INSERT INTO commission_rule (rule_key,version,category_id,seller_type,rate,min_fee,max_fee,effective_from,effective_to,status) VALUES ('default',1,NULL,'any',0.02,1,2000,'2026-01-01',NULL,'active')");
 $pdo->exec("INSERT INTO org_member (org_id,user_id,status) VALUES (4,2,'active')");
 $pdo->exec("INSERT INTO store (id,org_id) VALUES (6,9)");
 $pdo->exec("INSERT INTO material (id,deleted_at) VALUES (1,NULL)");
-$pdo->exec("INSERT INTO listing (id,material_id,store_id,title,price,quantity,status,deleted_at) VALUES (1,1,6,'测试物料',100,10,'listed',NULL)");
+$pdo->exec("INSERT INTO listing (id,material_id,store_id,warehouse_id,title,price,quantity,status,deleted_at) VALUES (1,1,6,1,'测试物料',100,10,'listed',NULL)");
 $svc = new CommercialOrderService($pdo);
 $out = $svc->placeFromListing(1, 2, 2, 'sandbox', 'test:order:1');
 co_check('创建订单', $out['duplicate'] === false && $out['order_id'] > 0 && $out['order_no'] !== '');
@@ -49,5 +50,7 @@ co_check('订单可取消', (string) $pdo->query('SELECT status FROM sales_order
 co_check('取消后支付失败', (string) $pdo->query("SELECT status FROM payment WHERE order_id=" . (int) $cancelOut['order_id'])->fetchColumn() === 'failed');
 $buyerList = (new PdoSalesOrderRepository($pdo))->listForBuyer(2, 4, 20);
 co_check('买家订单列表', count($buyerList) >= 2 && $buyerList[0]['order_no'] !== '');
+co_check('listing 库存预占', (float) $pdo->query('SELECT quantity FROM listing WHERE id=1')->fetchColumn() === 8.0);
+co_check('stock_reservation 落库', (int) $pdo->query("SELECT COUNT(*) FROM stock_reservation WHERE ref_type='order'")->fetchColumn() >= 2);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

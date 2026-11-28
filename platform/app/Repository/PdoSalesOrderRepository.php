@@ -11,7 +11,7 @@ final class PdoSalesOrderRepository
     /**
      * @param array<int,array{material_id:int,qty:float,unit_price:float,tax_rate?:float,listing_id?:int}> $items
      */
-    public function create(int $buyerOrgId, ?int $buyerUserId, int $sellerOrgId, array $items, string $currency = 'CNY', float $shipping = 0.0, float $discount = 0.0, ?string $remark = null, string $orderNo = ''): array
+    public function create(int $buyerOrgId, ?int $buyerUserId, int $sellerOrgId, array $items, string $currency = 'CNY', float $shipping = 0.0, float $discount = 0.0, ?string $remark = null, string $orderNo = '', bool $reserveListing = false): array
     {
         if ($buyerOrgId < 1 || $sellerOrgId < 1) { throw new InvalidArgumentException('买卖组织非法'); }
         if ($items === []) { throw new InvalidArgumentException('订单行不能为空'); }
@@ -34,6 +34,21 @@ final class PdoSalesOrderRepository
             foreach (array_values($items) as $i => $it) {
                 $amount = (float) $it['qty'] * (float) $it['unit_price'];
                 $line->execute([$orderId, $i + 1, (int) $it['material_id'], $it['listing_id'] ?? null, $it['qty'], $it['unit_price'], $it['tax_rate'] ?? 13, $amount]);
+            }
+            if ($reserveListing) {
+                foreach (array_values($items) as $i => $it) {
+                    $listingId = (int) ($it['listing_id'] ?? 0);
+                    if ($listingId < 1) { continue; }
+                    $qty = (float) $it['qty'];
+                    $wh = $this->pdo->prepare('SELECT warehouse_id FROM listing WHERE id=? AND deleted_at IS NULL LIMIT 1');
+                    $wh->execute([$listingId]);
+                    $warehouseId = (int) ($wh->fetchColumn() ?: 0);
+                    $upd = $this->pdo->prepare('UPDATE listing SET quantity=quantity-? WHERE id=? AND quantity>=? AND deleted_at IS NULL');
+                    $upd->execute([$qty, $listingId, $qty]);
+                    if ($upd->rowCount() !== 1) { throw new RuntimeException('库存不足，无法预占 listing #' . $listingId); }
+                    $this->pdo->prepare("INSERT INTO stock_reservation (material_id,warehouse_id,lot_id,qty,ref_type,ref_id,line_no,status,expires_at) VALUES (?,?,0,?,'order',?,?,'active',?)")
+                        ->execute([(int) $it['material_id'], $warehouseId, $qty, $orderNo, $i + 1, date('Y-m-d H:i:s', time() + 86400)]);
+                }
             }
             $this->pdo->commit();
             return ['id' => $orderId, 'order_no' => $orderNo, 'total' => round($total, 4), 'status' => 'pending_payment'];
