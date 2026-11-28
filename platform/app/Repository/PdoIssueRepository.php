@@ -1389,7 +1389,11 @@ final class PdoIssueRepository
     private function watch(int $issueId, int $userId): void
     {
         if ($userId < 1) { return; }
-        try { $this->pdo->prepare('INSERT INTO sc_issue_watcher (issue_id,user_id) VALUES (?,?)')->execute([$issueId, $userId]); } catch (Throwable) { /* duplicate or SQLite */ }
+        try {
+            $this->pdo->prepare('INSERT INTO sc_issue_watcher (issue_id,user_id) VALUES (?,?)')->execute([$issueId, $userId]);
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() !== '23000') { AppLog::warning(__FILE__, $e); }
+        }
     }
 
     private function event(int $issueId, ?int $actorId, string $type, array $from, array $to, string $note = ''): void
@@ -1402,7 +1406,9 @@ final class PdoIssueRepository
     {
         try {
             $this->pdo->prepare('INSERT INTO sc_todo (user_id,issue_id,action,state,dedupe_key) VALUES (?,?,?,\'pending\',?)')->execute([$userId, $issueId, $action, hash('sha256', $dedupe)]);
-        } catch (Throwable) { /* duplicate or optional table */ }
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() !== '23000') { AppLog::warning(__FILE__, $e); }
+        }
     }
 
     private function notifyStakeholders(int $issueId, ?int $actorId, string $eventKey): void

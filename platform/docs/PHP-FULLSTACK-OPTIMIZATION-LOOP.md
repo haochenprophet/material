@@ -131,6 +131,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 71 | 物料主数据/企业物料/企业公开名录仓储 | 关键词 LIKE 未转义通配符 | 统一 `ESCAPE '!'` 转义 | 物料 8 / 企业物料 14 / 企业 18 PASS |
 | 72 | 多仓余额/订单生命周期/结算计划仓储 | 关键词仍用反斜杠转义，SQLite 下放大结果 | 统一 `ESCAPE '!'` 转义 | 多仓 64 / 订单 84 / 结算 63 PASS |
 | 73 | 采购要求/发布流水线/风控事件仓储 | 最后 3 处关键词 LIKE 仍未转义 | 统一 `ESCAPE '!'` 转义 | 采购 125 / 发布 115 / 风控 113 PASS |
+| 74 | `app/Repository/PdoIssueRepository.php` | `watch`/`todo` 吞掉所有异常，非唯一键故障被静默忽略 | 仅忽略重复键，其它异常写 warning 日志 | issue-operations 30 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
