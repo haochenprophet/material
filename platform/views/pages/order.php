@@ -76,6 +76,10 @@ if ($trace !== null) {
     }
     if ($orderStatus === 'paid') {
         $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/settle') . '" style="display:inline">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit">生成结算</button></form>';
+        $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/ship') . '" class="cat-filter" style="display:inline-flex;gap:4px">' . Cui::csrfField() . '<input class="input" name="carrier" placeholder="承运商" required style="width:90px"><input class="input" name="tracking_no" placeholder="运单号" required style="width:110px"><button class="btn btn-sm" type="submit">发货</button></form>';
+    }
+    if ($orderStatus === 'shipped') {
+        $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/receive') . '" style="display:inline">' . Cui::csrfField() . '<button class="btn btn-primary" type="submit">确认收货</button></form>';
     }
     if ($orderStatus === 'pending_payment') {
         $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/cancel') . '" style="display:inline" onsubmit="return confirm(\'确认取消该订单？\')">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit">取消订单</button></form>';

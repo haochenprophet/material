@@ -223,6 +223,7 @@ $checks = [
     'invoice_action' => PLATFORM_PATH . '/tests/invoice-action.php',
     'service_charge' => PLATFORM_PATH . '/tests/service-charge.php',
     'canonical_materials' => PLATFORM_PATH . '/tests/canonical-materials.php',
+    'order_fulfillment' => PLATFORM_PATH . '/tests/order-fulfillment.php',
     'task_management' => PLATFORM_PATH . '/tests/task-management.php',
     'seo' => PLATFORM_PATH . '/tests/seo.php',
     'rollback_plan' => PLATFORM_PATH . '/tests/rollback-plan.php',
