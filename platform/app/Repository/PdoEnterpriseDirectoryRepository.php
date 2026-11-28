@@ -192,11 +192,16 @@ final class PdoEnterpriseDirectoryRepository
     /** @return array{total:int,active:int,buyers:int,sellers:int} */
     public function summary(): array
     {
+        $row = $this->pdo->query("SELECT COUNT(*) AS total,
+            COALESCE(SUM(CASE WHEN status='active' THEN 1 ELSE 0 END),0) AS active,
+            COALESCE(SUM(CASE WHEN status='active' AND enterprise_type IN ('buyer','both') THEN 1 ELSE 0 END),0) AS buyers,
+            COALESCE(SUM(CASE WHEN status='active' AND enterprise_type IN ('seller','both') THEN 1 ELSE 0 END),0) AS sellers
+            FROM sc_enterprise")->fetch(PDO::FETCH_ASSOC) ?: [];
         return [
-            'total' => (int) $this->pdo->query('SELECT COUNT(*) FROM sc_enterprise')->fetchColumn(),
-            'active' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active'")->fetchColumn(),
-            'buyers' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active' AND enterprise_type IN ('buyer','both')")->fetchColumn(),
-            'sellers' => (int) $this->pdo->query("SELECT COUNT(*) FROM sc_enterprise WHERE status='active' AND enterprise_type IN ('seller','both')")->fetchColumn(),
+            'total' => (int) ($row['total'] ?? 0),
+            'active' => (int) ($row['active'] ?? 0),
+            'buyers' => (int) ($row['buyers'] ?? 0),
+            'sellers' => (int) ($row['sellers'] ?? 0),
         ];
     }
 
