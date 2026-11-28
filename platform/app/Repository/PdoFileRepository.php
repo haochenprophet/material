@@ -412,6 +412,11 @@ final class PdoFileRepository
                 }
             }
             $linkId = (int) $this->pdo->lastInsertId();
+            if ($linkId < 1) {
+                $find = $this->pdo->prepare('SELECT id FROM sc_file_object_link WHERE file_id=? AND object_type=? AND object_id=? AND link_role=? LIMIT 1');
+                $find->execute([$fileId, $objectType, $objectId, $role]);
+                $linkId = (int) $find->fetchColumn();
+            }
             $this->pdo->commit();
             return $linkId;
         } catch (Throwable $e) {

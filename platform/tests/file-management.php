@@ -29,6 +29,8 @@ file_check('他人不可见',count($repo->listForUser(2,20))===0);
 if ($repo->findOwned($f['file_key'],1)===null) { file_check('所有者可定位',false); } else { file_check('所有者可定位',true); }
 $linkId=$repo->linkObject((int)$f['id'],'material','123','datasheet',true,0,1,'物料 A','/p/123');
 file_check('文件关联对象',$linkId>0&&count($repo->filesForObject('material','123',1,10))===1&&$repo->filesForObject('material','123',1,10)[0]['link_role']==='datasheet');
+$linkAgain=$repo->linkObject((int)$f['id'],'material','123','datasheet',true,0,1,'物料 A','/p/123');
+file_check('重复关联返回既有 id',$linkAgain===$linkId);
 file_check('关联对象不可跨权限暴露',count($repo->filesForObject('material','123',2,20))===0);
 file_check('文件反查对象',count($repo->objectsForFile((int)$f['id']))===1&&$repo->objectsForFile((int)$f['id'])[0]['object_url']==='/p/123');
 $repo->unlinkObject((int)$f['id'],'material','123');
