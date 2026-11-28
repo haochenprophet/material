@@ -36,13 +36,13 @@
 | UI-0028 | buyer | 品类页 | `/category/{slug}` | 状态机 / 审计 / 回滚 | 品类导航、供给密度与选型入口 | 状态流转可解释、可追溯、可恢复 | P1 | douyin-research | PLANNED |
 | UI-0029 | buyer | 品类页 | `/category/{slug}` | 埋点 / 漏斗 / 指标 | 品类导航、供给密度与选型入口 | 每个关键动作可计量，支持盈利分析 | P2 | douyin-research | PLANNED |
 | UI-0030 | buyer | 品类页 | `/category/{slug}` | API / 文件 / 通知闭环 | 品类导航、供给密度与选型入口 | 跨端、跨角色、跨系统的数据一致交付 | P2 | douyin-research | PLANNED |
-| UI-0031 | buyer | 物料详情 | `/p/{id}` | 首屏价值主张与主 CTA | 规格书、价格、库存、交期、质检、替代料 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | market-research | PLANNED |
+| UI-0031 | buyer | 物料详情 | `/p/{id}` | 首屏价值主张与主 CTA | 规格书、价格、库存、交期、质检、替代料 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | market-research | DONE |
 | UI-0032 | buyer | 物料详情 | `/p/{id}` | 空态 / 错误态 / 加载态 | 规格书、价格、库存、交期、质检、替代料 | 异常可恢复，避免白屏与重复提交 | P1 | market-research | PLANNED |
 | UI-0033 | buyer | 物料详情 | `/p/{id}` | 角色可见性与越权拒绝 | 规格书、价格、库存、交期、质检、替代料 | 每个角色只看到可执行动作，服务端二次校验 | P1 | market-research | PLANNED |
 | UI-0034 | buyer | 物料详情 | `/p/{id}` | 表单校验 / 幂等 / 草稿 | 规格书、价格、库存、交期、质检、替代料 | 减少流失与重复数据，提交可重试 | P1 | market-research | PLANNED |
 | UI-0035 | buyer | 物料详情 | `/p/{id}` | 移动端 / 键盘 / aria | 规格书、价格、库存、交期、质检、替代料 | 390px 可用，键盘可达，读屏可理解 | P1 | market-research | PLANNED |
 | UI-0036 | buyer | 物料详情 | `/p/{id}` | 列表筛选 / 排序 / 分页 | 规格书、价格、库存、交期、质检、替代料 | 从海量供给中快速定位，保留筛选状态 | P1 | market-research | PLANNED |
-| UI-0037 | buyer | 物料详情 | `/p/{id}` | 详情与业务上下文串联 | 规格书、价格、库存、交期、质检、替代料 | 从详情直达报价/下单/文件/问题/售后 | P0 | market-research | PLANNED |
+| UI-0037 | buyer | 物料详情 | `/p/{id}` | 详情与业务上下文串联 | 规格书、价格、库存、交期、质检、替代料 | 从详情直达报价/下单/文件/问题/售后 | P0 | market-research | DONE |
 | UI-0038 | buyer | 物料详情 | `/p/{id}` | 状态机 / 审计 / 回滚 | 规格书、价格、库存、交期、质检、替代料 | 状态流转可解释、可追溯、可恢复 | P1 | market-research | PLANNED |
 | UI-0039 | buyer | 物料详情 | `/p/{id}` | 埋点 / 漏斗 / 指标 | 规格书、价格、库存、交期、质检、替代料 | 每个关键动作可计量，支持盈利分析 | P2 | market-research | PLANNED |
 | UI-0040 | buyer | 物料详情 | `/p/{id}` | API / 文件 / 通知闭环 | 规格书、价格、库存、交期、质检、替代料 | 跨端、跨角色、跨系统的数据一致交付 | P2 | market-research | PLANNED |
@@ -596,7 +596,7 @@
 | UI-0588 | finance | 成本模型 | `/admin/commission` | 状态机 / 审计 / 回滚 | 履约、质检、支付与获客成本 | 状态流转可解释、可追溯、可恢复 | P1 | compliance-research | PLANNED |
 | UI-0589 | finance | 成本模型 | `/admin/commission` | 埋点 / 漏斗 / 指标 | 履约、质检、支付与获客成本 | 每个关键动作可计量，支持盈利分析 | P2 | compliance-research | PLANNED |
 | UI-0590 | finance | 成本模型 | `/admin/commission` | API / 文件 / 通知闭环 | 履约、质检、支付与获客成本 | 跨端、跨角色、跨系统的数据一致交付 | P2 | compliance-research | PLANNED |
-| UI-0591 | finance | 盈利驾驶舱 | `/admin/profitability` | 首屏价值主张与主 CTA | 贡献毛利、take rate 与敏感性 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | finance-dev | PLANNED |
+| UI-0591 | finance | 盈利驾驶舱 | `/admin/profitability` | 首屏价值主张与主 CTA | 贡献毛利、take rate 与敏感性 | 把用户 10 秒内带到主路径，减少无效点击 | P0 | finance-dev | DONE |
 | UI-0592 | finance | 盈利驾驶舱 | `/admin/profitability` | 空态 / 错误态 / 加载态 | 贡献毛利、take rate 与敏感性 | 异常可恢复，避免白屏与重复提交 | P1 | finance-dev | PLANNED |
 | UI-0593 | finance | 盈利驾驶舱 | `/admin/profitability` | 角色可见性与越权拒绝 | 贡献毛利、take rate 与敏感性 | 每个角色只看到可执行动作，服务端二次校验 | P1 | finance-dev | PLANNED |
 | UI-0594 | finance | 盈利驾驶舱 | `/admin/profitability` | 表单校验 / 幂等 / 草稿 | 贡献毛利、take rate 与敏感性 | 减少流失与重复数据，提交可重试 | P1 | finance-dev | PLANNED |

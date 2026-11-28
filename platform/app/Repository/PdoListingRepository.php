@@ -13,14 +13,15 @@ final class PdoListingRepository implements MaterialRepository
 
     public function all(): array
     {
-        $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days, l.expires_at,
-                       m.part_number, m.description, b.name AS brand_name, mc.avg_rating, mc.review_count,
+        $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days, l.warranty_days, l.moq, l.qc_status, l.item_condition, l.certifications, l.expires_at,
+                       m.part_number, m.description, b.name AS brand_name, s.name AS store_name, mc.avg_rating, mc.review_count,
                        (SELECT ma.path FROM material_attachment ma WHERE ma.material_id=m.id AND ma.type=\'image\' AND ma.deleted_at IS NULL ORDER BY ma.is_primary DESC, ma.sort ASC, ma.id ASC LIMIT 1) AS image_path,
                        w.name AS warehouse_name, loc.code AS location_code
                 FROM listing l
                 JOIN material m ON m.id = l.material_id
                 LEFT JOIN brand b ON b.id = m.brand_id
                 LEFT JOIN material_credit mc ON mc.material_id=m.id
+                LEFT JOIN store s ON s.id=l.store_id
                 LEFT JOIN warehouse w ON w.id = l.warehouse_id
                 LEFT JOIN location loc ON loc.id = l.location_id
                 WHERE l.status = \'listed\' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
@@ -38,14 +39,15 @@ final class PdoListingRepository implements MaterialRepository
         if ($id === '' || !ctype_digit($id)) {
             return null;
         }
-        $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days, l.expires_at,
-                       m.part_number, m.description, b.name AS brand_name, mc.avg_rating, mc.review_count,
+        $sql = 'SELECT l.id, l.material_id, l.store_id, l.title, l.grade, l.price, l.quantity, l.lead_time_days, l.warranty_days, l.moq, l.qc_status, l.item_condition, l.certifications, l.expires_at,
+                       m.part_number, m.description, b.name AS brand_name, s.name AS store_name, mc.avg_rating, mc.review_count,
                        (SELECT ma.path FROM material_attachment ma WHERE ma.material_id=m.id AND ma.type=\'image\' AND ma.deleted_at IS NULL ORDER BY ma.is_primary DESC, ma.sort ASC, ma.id ASC LIMIT 1) AS image_path,
                        w.name AS warehouse_name, loc.code AS location_code
                 FROM listing l
                 JOIN material m ON m.id = l.material_id
                 LEFT JOIN brand b ON b.id = m.brand_id
                 LEFT JOIN material_credit mc ON mc.material_id=m.id
+                LEFT JOIN store s ON s.id=l.store_id
                 LEFT JOIN warehouse w ON w.id = l.warehouse_id
                 LEFT JOIN location loc ON loc.id = l.location_id
                 WHERE l.id = :id AND l.status = \'listed\' AND l.deleted_at IS NULL AND m.deleted_at IS NULL
@@ -79,6 +81,13 @@ final class PdoListingRepository implements MaterialRepository
             'price' => '¥' . number_format($price, 2),
             'unit' => '个',
             'stock' => '库存 ' . number_format($qty, 0),
+            'lead_time_days' => (int) ($row['lead_time_days'] ?? 0),
+            'warranty_days' => (int) ($row['warranty_days'] ?? 0),
+            'moq' => (float) ($row['moq'] ?? 0),
+            'qc_status' => trim((string) ($row['qc_status'] ?? '')),
+            'item_condition' => trim((string) ($row['item_condition'] ?? '')),
+            'certifications' => trim((string) ($row['certifications'] ?? '')),
+            'store_name' => trim((string) ($row['store_name'] ?? '')),
             'location' => $location,
             'badge' => $grade === 'NA' ? '待质检' : $grade . ' 级质检',
             'badgeKind' => $grade === 'A' ? 'ok' : ($grade === 'NA' ? 'warn' : ''),

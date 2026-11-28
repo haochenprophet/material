@@ -100,6 +100,14 @@ $materialId = 0;
 $materialFiles = [];
 $materialFileRepo = null;
 $canUploadMaterial = false;
+$quoteUrl = '/login?next=' . rawurlencode('/p/' . (int) ($dbProduct['listing_id'] ?? 0));
+$quoteAllowed = Auth::check() && Auth::can('quote.create');
+if ($dbProduct !== null && $quoteAllowed) {
+    $quotePart = trim((string) ($dbProduct['part_number'] ?? ''));
+    $quotePrice = preg_replace('/[^0-9.]/', '', (string) ($dbProduct['price'] ?? '0')) ?: '0';
+    $quoteLine = '1|' . $quotePart . '|1|' . $quotePrice . '|' . (string) ($dbProduct['title'] ?? '') . '|个';
+    $quoteUrl = '';
+}
 $commentEntityType = 'material';
 $commentEntityId = '';
 $commentEntityLabel = '';
@@ -242,7 +250,17 @@ $buy .= '<h2 class="title-lg">' . CuiHtml::e($d['title']) . '</h2>';
 $buy .= '<div class="price-lg">' . CuiHtml::e($d['price']) . ' <small>/ ' . CuiHtml::e($d['unit']) . '（' . CuiHtml::e($d['tax']) . '）</small></div>';
 $buy .= CuiTable::render(['数量', '单价'], array_map(static fn ($t) => [$t[0], $t[1]], $d['tier']), ['class' => 'tier-table static-table compact']);
 $buy .= '<div class="kv"><b>库存</b><span>' . CuiHtml::e($d['stock']) . '</span><b>交期</b><span>' . CuiHtml::e($d['lead']) . '</span><b>质保</b><span>' . CuiHtml::e($d['warranty']) . '</span><b>封装</b><span>' . CuiHtml::e($d['package']) . '</span><b>卖家</b><span>' . CuiHtml::e($d['seller']) . '</span></div>';
-$buy .= '<div class="buy-actions">' . CuiButton::render(['label' => '加入询价', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 询价')]) . CuiButton::render(['label' => '购买咨询', 'variant' => 'primary', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 购买咨询')]) . '</div>';
+if ($dbProduct !== null && $quoteAllowed) {
+    $buy .= '<form method="post" action="' . Cui::url('/buyer/rfqs/create') . '" class="buy-rfq-form">' . Cui::csrfField()
+        . '<input type="hidden" name="title" value="' . CuiHtml::e((string) ($dbProduct['title'] ?? '物料') . ' 询价') . '">'
+        . '<input type="hidden" name="deadline" value="' . CuiHtml::e(date('Y-m-d', strtotime('+7 days'))) . '">'
+        . '<input type="hidden" name="lines" value="' . CuiHtml::e($quoteLine) . '">'
+        . '<button class="btn btn-primary" type="submit">加入询价</button></form>';
+    $buy .= '<div class="buy-actions">' . CuiButton::render(['label' => '购买咨询', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 购买咨询')]) . '</div>';
+} else {
+    $buy .= '<div class="buy-actions">' . CuiButton::render(['label' => $quoteAllowed ? '创建询价' : '登录后询价', 'href' => $quoteUrl]) . CuiButton::render(['label' => '购买咨询', 'variant' => 'primary', 'href' => '/support?category=' . rawurlencode('订单与合同') . '&subject=' . rawurlencode((string) $d['title'] . ' 购买咨询')]) . '</div>';
+}
+$buy .= '<p class="hint"><a href="#spec-sheet">查看规格书</a> · <a href="#material-files">物料附件</a> · <a href="' . Cui::url('/issues/new?source_channel=material&source_ref_type=material&source_ref_id=' . rawurlencode((string) ($dbProduct['material_id'] ?? ''))) . '">问题反馈</a></p>';
 if ($store !== null) {
     $buy .= '<div class="merchant-mini"><div><b>' . CuiHtml::e((string) $store['name']) . '</b><br><small class="muted">商家信用 ' . CuiHtml::e((string) ($store['grade'] ?? 'NA')) . ' · 评分 ' . number_format((float) ($store['rating'] ?? 0), 1) . '</small></div>'
         . CuiButton::render(['label' => '进入商家商城', 'href' => '/shop/' . rawurlencode((string) $store['slug'])]) . '</div>';
@@ -250,7 +268,18 @@ if ($store !== null) {
 
 echo '<div class="detail-buy">';
 echo CuiCard::render($buy, ['class' => 'buybox']);
-echo CuiCard::render('<div class="section-head"><h3>质检与信任</h3><span>报告编号 QC-20261124-018</span></div><p class="muted">外观/丝印/包装/电性能已检；X-ray 按抽检规则未做。报告随货，可扫码验真。</p><div class="trust-row">' . CuiBadge::render('A 级质检', 'ok') . CuiBadge::render('30 天质保', 'blue') . CuiBadge::render('检测报告', '') . '</div>');
+if ($dbProduct !== null) {
+    $qcGrade = (string) ($dbProduct['grade'] ?? 'NA');
+    $qcStatus = trim((string) ($dbProduct['qc_status'] ?? ''));
+    $warrantyDays = (int) ($dbProduct['warranty_days'] ?? 0);
+    $qcText = $qcGrade !== 'NA' ? '质检等级 ' . $qcGrade . '（来源：listing grade）' : '未质检';
+    if ($qcStatus !== '') { $qcText .= ' · 状态 ' . $qcStatus; }
+    $trustBadges = CuiBadge::render($qcGrade !== 'NA' ? $qcGrade . ' 级' : '未质检', $qcGrade !== 'NA' ? 'ok' : 'warn');
+    if ($warrantyDays > 0) { $trustBadges .= CuiBadge::render($warrantyDays . ' 天质保', 'blue'); }
+    echo CuiCard::render('<div class="section-head"><h3>质检与信任</h3><span>' . CuiHtml::e($qcText) . '</span></div><p class="muted">仅展示数据库已有质检状态；未接入检测报告时不展示报告编号，不对外承诺未完成的检测。</p><div class="trust-row">' . $trustBadges . '</div>');
+} else {
+    echo CuiCard::render('<div class="section-head"><h3>质检与信任</h3><span>演示模式</span></div><p class="muted">当前为演示数据，无真实质检记录。</p>');
+}
 echo '</div>';
 
 echo '<div class="detail-specs">';
