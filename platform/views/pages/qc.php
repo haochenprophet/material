@@ -1,17 +1,47 @@
 <?php
 declare(strict_types=1);
-/** @var string $id */
-$qc = DemoData::qc();
-
-echo CuiBreadcrumb::render([['label' => '质检工作台', 'href' => '/qc/QC-20261124-018'], ['label' => $qc['id']]]);
+/** 质检任务：真实 sc_inspection 数据；无记录显示空态，不展示演示报告。 */
+$id = (string) ($id ?? '');
+$record = null;
+$error = null;
+if (Database::configured()) {
+    try {
+        $numeric = ctype_digit($id) ? (int) $id : (int) preg_replace('/\D+/', '', $id);
+        $record = $numeric > 0 ? (new QualityPageData(Database::pdo()))->inspection($numeric) : null;
+    } catch (Throwable $e) { $error = $e->getMessage(); }
+}
+if (!Database::configured()) {
+    $qc = DemoData::qc();
+    echo CuiBreadcrumb::render([['label' => '质检工作台', 'href' => '/qc/' . $qc['id']], ['label' => $qc['id']]]);
+    echo CuiPageHeader::render(['title' => $qc['id'], 'subtitle' => '演示模式；数据库未配置时只展示演示任务。']);
+    echo '<div class="service-panel"><p class="hint">接入 DB 后将读取 sc_inspection 真实质检记录。</p></div>';
+    return;
+}
+if ($record === null) {
+    echo CuiBreadcrumb::render([['label' => '质检工作台', 'href' => '/quality/analytics'], ['label' => '未找到']]);
+    echo CuiEmpty::render('未找到质检任务', '当前没有 ID 为 ' . $id . ' 的真实质检记录；请从供应链批次进入或创建检验。', CuiButton::render(['label' => '质检分析', 'href' => '/quality/analytics']));
+    return;
+}
+$result = strtolower((string) ($record['result'] ?? ''));
+$resultLabel = in_array($result, ['pass', 'passed', 'ok', 'qualified'], true) ? '合格' : (in_array($result, ['concession', 'conditional'], true) ? '让步接收' : (in_array($result, ['fail', 'failed', 'reject', 'rejected'], true) ? '不合格' : '待判定'));
+$kind = in_array($result, ['pass', 'passed', 'ok', 'qualified'], true) ? 'ok' : (in_array($result, ['fail', 'failed', 'reject', 'rejected'], true) ? 'danger' : 'warn');
+echo CuiBreadcrumb::render([['label' => '质检任务', 'href' => '/quality/analytics'], ['label' => '检验 #' . (int) $record['id']]]);
 echo CuiPageHeader::render([
-    'title' => $qc['id'],
-    'subtitle' => $qc['material'] . ' · 批号 ' . $qc['batch'] . ' · 数量 ' . $qc['qty'],
-    'meta' => CuiBadge::render($qc['due'], 'warn'),
-    'actions' => [CuiButton::render(['label' => '问题反馈', 'href' => '/issues/new?source_channel=qc&source_ref_type=qc&source_ref_id=' . rawurlencode((string) $qc['id']) . '&title=' . rawurlencode('质检 ' . $qc['id'] . ' 问题')]), CuiButton::render(['label' => '查看 SOP', 'icon' => 'file']), CuiButton::render(['label' => '转外协', 'variant' => 'ghost'])],
+    'title' => '检验 #' . (int) $record['id'],
+    'subtitle' => (string) ($record['material_name'] ?? $record['material_part'] ?? '物料') . ' · 批次 ' . (string) ($record['lot_no'] ?? '未关联') . ' · 数量 ' . (int) ($record['quantity'] ?? 0),
+    'meta' => CuiBadge::render($resultLabel, $kind),
+    'actions' => [CuiButton::render(['label' => '问题反馈', 'href' => '/issues/new?source_channel=qc&source_ref_type=qc&source_ref_id=' . rawurlencode((string) $record['id']) . '&title=' . rawurlencode('质检 #' . (int) $record['id'] . ' 问题')]), CuiButton::render(['label' => '质量分析', 'href' => '/quality/analytics'])],
 ]);
-
-echo '<div class="qc-grid">';
-echo CuiCard::render(CuiCard::header('检测项', '按 SOP 逐项') . implode('', array_map(static fn (array $i): string => CuiQcItem::render($i[0], $i[1], $i[2]), $qc['items'])) . CuiUploader::render(['label' => '检测照片', 'capture' => true, 'multiple' => true, 'count' => 3]) . '<div class="field"><label>综合分级</label>' . CuiChips::render([['label' => 'A 级'], ['label' => 'B 级', 'active' => true], ['label' => 'C 级'], ['label' => 'D 级']]) . '</div>' . CuiField::render(['label' => '备注（买家可见）', 'name' => 'remark', 'type' => 'textarea', 'value' => '丝印不一致，建议降级为 B；已拍照留证。', 'rows' => 2]));
-echo CuiCard::render(CuiCard::header('报告预览', '自动生成') . '<div class="report-preview"><b>质检报告 · ' . CuiHtml::e($qc['id']) . '</b><p>物料：' . CuiHtml::e($qc['material']) . '<br>批次：' . CuiHtml::e($qc['batch']) . ' · 数量 ' . CuiHtml::e($qc['qty']) . '<br>结果：<strong>B 级 / 条件通过</strong><br>外观：通过 · 丝印：不通过<br>建议：降级销售，详情页标注“丝印模糊”<br>检测人：王工 · 2026-11-24 18:20</p></div>' . CuiButton::render(['label' => '提交报告', 'variant' => 'primary', 'block' => true, 'data' => ['action' => 'toast', 'toast' => '报告已提交，等待复核']]), ['class' => 'sticky-panel']);
+if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }
+echo '<div class="kpis">';
+echo '<div class="kpi"><b>' . CuiHtml::e($resultLabel) . '</b><span>检验结论</span><em>' . CuiHtml::e((string) ($record['inspection_type'] ?? '')) . '</em></div>';
+echo '<div class="kpi"><b>' . (int) ($record['quantity'] ?? 0) . '</b><span>检验数量</span></div>';
+echo '<div class="kpi"><b>' . CuiHtml::e((string) ($record['inspector'] ?? '未指定')) . '</b><span>检验人</span></div>';
+echo '<div class="kpi"><b>' . CuiHtml::e((string) ($record['defect_code'] ?? '无')) . '</b><span>缺陷码</span></div>';
 echo '</div>';
+echo '<div class="dev-columns"><section class="service-panel"><div class="section-head"><h2>批次信息</h2><span>只读</span></div><div class="kv">';
+foreach (['物料' => (string) ($record['material_name'] ?? $record['material_part'] ?? '未提供'), '批次号' => (string) ($record['lot_no'] ?? '未关联'), '项目' => (string) ($record['project_name'] ?? '未关联'), '批次状态' => (string) ($record['lot_status'] ?? '未知'), '检验时间' => (string) ($record['created_at'] ?? '')] as $k => $v) {
+    echo '<b>' . CuiHtml::e($k) . '</b><span>' . CuiHtml::e($v !== '' ? $v : '未提供') . '</span>';
+}
+echo '</div><p class="hint">检测项、照片、抽样方案（AQL）和规格书验真尚未接入；本页不生成演示结论。</p></section>';
+echo '<section class="service-panel"><div class="section-head"><h2>备注</h2><span>检验记录</span></div><p>' . CuiHtml::e((string) ($record['notes'] ?? '无备注')) . '</p></section></div>';

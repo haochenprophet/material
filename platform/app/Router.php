@@ -34,6 +34,7 @@ final class CuiRouter
             '/seller/images' => ['view' => 'seller-images', 'permission' => 'listing.create', 'layout' => ['title' => '物料图片', 'active' => 'seller-images', 'variant' => 'seller']],
             '/seller/settlements' => ['view' => 'settlement', 'permission' => 'settlement.view', 'layout' => ['title' => '结算/发票', 'active' => 'seller-settle', 'variant' => 'seller']],
             '/qc/{id}' => ['view' => 'qc', 'permission' => 'qc.report', 'layout' => ['title' => '质检任务', 'active' => 'qc', 'variant' => 'ops']],
+            '/quality/analytics' => ['view' => 'quality-analytics', 'permission' => 'qc.report', 'layout' => ['title' => '质量分析', 'active' => 'qc', 'variant' => 'ops']],
             '/ops/pick/{id}' => ['view' => 'pda', 'permission' => 'qc.report', 'layout' => ['title' => '拣货', 'layout' => 'pda']],
             '/pda' => ['view' => 'pda', 'permission' => 'qc.report', 'layout' => ['layout' => 'pda', 'title' => 'PDA 拣货']],
             '/admin/orders' => ['view' => 'admin', 'permission' => 'admin.view', 'layout' => ['title' => '运营后台', 'active' => 'admin', 'variant' => 'admin']],

@@ -964,7 +964,7 @@ $routes = [
     '/', '/search', '/search/suggest', '/enterprises', '/category/resistor', '/p/p1', '/p/p1/datasheet', '/bom', '/bom/B-1',
     '/files',
     '/orders/SO-20261124-0081', '/seller', '/seller/listings/new',
-    '/qc/QC-20261124-018', '/ops/pick/P-1024', '/pda', '/admin/orders',
+    '/qc/QC-20261124-018', '/quality/analytics', '/ops/pick/P-1024', '/pda', '/admin/orders',
     '/seller/settlements', '/ui', '/trace', '/login', '/shops', '/shop/hqb-industrial', '/admin/credits',
     '/scale',
     '/workbench',

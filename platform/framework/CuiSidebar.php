@@ -34,6 +34,7 @@ final class CuiSidebar
                 ['label' => '运营总览', 'href' => '/admin/orders', 'icon' => 'home', 'key' => 'admin'],
                 ['label' => '订单服务', 'href' => '/admin/orders', 'icon' => 'list', 'key' => 'admin-orders'],
                 ['label' => '提报审核', 'href' => '/admin/listings', 'icon' => 'check', 'key' => 'admin-review'],
+                ['label' => '质量分析', 'href' => '/quality/analytics', 'icon' => 'check', 'key' => 'admin-quality-analytics'],
                 ['label' => '信用 / 商家', 'href' => '/admin/credits', 'icon' => 'card', 'key' => 'admin-credits'],
                 ['label' => '商家认证', 'href' => '/admin/kyc', 'icon' => 'user', 'key' => 'admin-kyc'],
                 ['label' => '沙箱支付', 'href' => '/admin/payments', 'icon' => 'card', 'key' => 'admin-payments'],
