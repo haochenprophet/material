@@ -217,6 +217,7 @@ $checks = [
     'file_link_access' => PLATFORM_PATH . '/tests/file-link-access.php',
     'spec_verification' => PLATFORM_PATH . '/tests/spec-verification.php',
     'commercial_order' => PLATFORM_PATH . '/tests/commercial-order.php',
+    'invoice_issue' => PLATFORM_PATH . '/tests/invoice-issue.php',
     'task_management' => PLATFORM_PATH . '/tests/task-management.php',
     'seo' => PLATFORM_PATH . '/tests/seo.php',
     'rollback_plan' => PLATFORM_PATH . '/tests/rollback-plan.php',

@@ -2157,6 +2157,24 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/finance/invoices/create' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('settlement.approve')) { http_response_code(403); return; }
+            try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $result = (new InvoiceIssueService(Database::pdo()))->issue(
+                    (string) ($_POST['order_no'] ?? ''),
+                    trim((string) ($_POST['title'] ?? '')),
+                    trim((string) ($_POST['tax_no'] ?? '')),
+                    (float) ($_POST['tax_rate'] ?? 13)
+                );
+                AppLog::info('invoice.issue', ['user_id' => Auth::id(), 'invoice_no' => $result['invoice_no'] ?? '', 'duplicate' => (bool) ($result['duplicate'] ?? false)]);
+                Cui::flash('invoice_notice', ($result['duplicate'] ?? false) ? '该订单已开票：' . (string) $result['invoice_no'] : '发票已生成：' . (string) $result['invoice_no']);
+            } catch (Throwable $e) { Cui::flash('invoice_error', '开票失败：' . $e->getMessage()); }
+            header('Location: ' . Cui::url('/finance/invoices'));
+            return;
+        }
+
         if ($path === '/buyer/orders/create' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }

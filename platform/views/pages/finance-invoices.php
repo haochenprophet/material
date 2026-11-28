@@ -3,9 +3,16 @@ declare(strict_types=1);
 /** 发票税务只读总览：展示真实 invoice 表，不伪造开票数据。 */
 $data = ['rows' => [], 'summary' => ['count' => 0, 'amount' => 0.0, 'tax' => 0.0, 'issued' => 0, 'pending' => 0]];
 $error = null;
+$orders = [];
 if (Database::configured()) {
-    try { $data = (new FinanceTracePageData(Database::pdo()))->invoices(100); } catch (Throwable $e) { $error = $e->getMessage(); }
+    try {
+        $pdo = Database::pdo();
+        $data = (new FinanceTracePageData($pdo))->invoices(100);
+        $orders = $pdo->query("SELECT order_no,total,currency,status FROM sales_order WHERE status IN ('paid','completed') ORDER BY id DESC LIMIT 50")->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    } catch (Throwable $e) { $error = $e->getMessage(); }
 }
+$notice = Cui::flash('invoice_notice');
+$invoiceError = Cui::flash('invoice_error');
 $summary = $data['summary'];
 echo CuiBreadcrumb::render([['label' => '财务中心', 'href' => '/finance'], ['label' => '发票税务']]);
 echo CuiPageHeader::render([
@@ -17,6 +24,8 @@ echo CuiPageHeader::render([
     ],
 ]);
 if ($error !== null) { echo '<div class="alert alert-error" role="alert">发票读取失败：' . CuiHtml::e($error) . '</div>'; }
+if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
+if ($invoiceError !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($invoiceError) . '</div>'; }
 echo '<div class="kpis">';
 echo '<div class="kpi"><b>' . (int) $summary['count'] . '</b><span>发票记录</span><em>invoice</em></div>';
 echo '<div class="kpi"><b>¥' . number_format((float) $summary['amount'], 2) . '</b><span>票面金额</span></div>';
@@ -41,6 +50,22 @@ if ($data['rows'] === []) {
         ];
     }
     echo CuiTable::render(['发票号', '类型', '抬头', '金额', '税额', '状态', '开票时间'], $rows);
+}
+echo '</div>';
+echo '<div class="service-panel"><div class="section-head"><h2>开具发票</h2><span>仅已支付/已完成订单 · blue output</span></div>';
+if ($orders === []) {
+    echo '<p class="hint">暂无已支付/已完成订单；完成支付后才能开票。</p>';
+} else {
+    echo '<form method="post" action="' . Cui::url('/finance/invoices/create') . '" class="cat-filter">' . Cui::csrfField();
+    echo '<div class="filter-group"><label for="inv-order">订单</label><select class="input" id="inv-order" name="order_no">';
+    foreach ($orders as $o) {
+        echo '<option value="' . CuiHtml::e((string) $o['order_no']) . '">' . CuiHtml::e((string) $o['order_no'] . ' · ¥' . number_format((float) $o['total'], 2) . ' · ' . (string) $o['currency']) . '</option>';
+    }
+    echo '</select></div>';
+    echo '<div class="filter-group"><label for="inv-title">抬头</label><input class="input" id="inv-title" name="title" required></div>';
+    echo '<div class="filter-group"><label for="inv-tax">税号</label><input class="input" id="inv-tax" name="tax_no" required></div>';
+    echo '<div class="filter-group"><label for="inv-rate">税率（%）</label><input class="input" id="inv-rate" type="number" name="tax_rate" min="0" max="100" step="0.01" value="13"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '开具发票', 'variant' => 'primary', 'type' => 'submit']) . '</div></form>';
 }
 echo '</div>';
 echo '<div class="service-panel"><div class="section-head"><h2>边界</h2><span>只读</span></div><ul class="hint"><li>不生成税控发票号，不替代税务系统。</li><li>红冲、作废、跨期处理需先补 schema 与审批链。</li><li>发票金额/税率口径以财务确认后的 invoice 字段为准。</li></ul></div>';
