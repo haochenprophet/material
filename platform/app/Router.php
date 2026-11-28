@@ -2183,6 +2183,29 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/orders/([A-Za-z0-9-]{4,40})/(pay|settle)$#', $path, $om) === 1 && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/orders/' . rawurlencode($om[1]))); return; }
+            $need = $om[2] === 'settle' ? 'settlement.approve' : 'quote.create';
+            if (!Auth::can($need)) { http_response_code(403); return; }
+            try {
+                if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
+                $svc = new OrderSettlementActionService(Database::pdo());
+                if ($om[2] === 'pay') {
+                    $r = $svc->payOrder($om[1]);
+                    AppLog::info('order.sandbox_pay', ['user_id' => Auth::id(), 'order_no' => $om[1], 'payment_no' => $r['payment_no'] ?? '']);
+                    Cui::flash('order_notice', '沙箱支付成功：' . (string) ($r['payment_no'] ?? ''));
+                } else {
+                    $r = $svc->settleOrder($om[1]);
+                    AppLog::info('order.settle', ['user_id' => Auth::id(), 'order_no' => $om[1], 'settlement_no' => $r['settlement_no'] ?? '']);
+                    Cui::flash('order_notice', '结算已生成：' . (string) ($r['settlement_no'] ?? ''));
+                }
+            } catch (Throwable $e) { Cui::flash('order_error', $om[2] === 'pay' ? '支付失败：' . $e->getMessage() : '结算失败：' . $e->getMessage()); }
+            header('Location: ' . Cui::url('/orders/' . rawurlencode($om[1])));
+            return;
+        }
+
         if ($path === '/admin/payments/create' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {

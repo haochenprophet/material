@@ -13,9 +13,11 @@ $pdo->exec('CREATE TABLE sc_enterprise_member (id INTEGER PRIMARY KEY, enterpris
 $pdo->exec('CREATE TABLE store (id INTEGER PRIMARY KEY, org_id INTEGER)');
 $pdo->exec('CREATE TABLE material (id INTEGER PRIMARY KEY, deleted_at TEXT)');
 $pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY, material_id INTEGER, store_id INTEGER, title TEXT, price REAL, quantity REAL, status TEXT, deleted_at TEXT)');
-$pdo->exec('CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, order_no TEXT UNIQUE, buyer_org_id INTEGER, buyer_user_id INTEGER, seller_org_id INTEGER, status TEXT, currency TEXT, subtotal REAL, tax REAL, shipping REAL, discount REAL, total REAL, paid_amount REAL DEFAULT 0, refund_amount REAL DEFAULT 0, remark TEXT, created_at TEXT)');
+$pdo->exec('CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, order_no TEXT UNIQUE, buyer_org_id INTEGER, buyer_user_id INTEGER, seller_org_id INTEGER, status TEXT, currency TEXT, subtotal REAL, tax REAL, shipping REAL, discount REAL, total REAL, paid_amount REAL DEFAULT 0, refund_amount REAL DEFAULT 0, remark TEXT, created_at TEXT, paid_at TEXT, completed_at TEXT)');
 $pdo->exec('CREATE TABLE sales_order_line (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER, line_no INTEGER, material_id INTEGER, listing_id INTEGER, qty REAL, unit_price REAL, tax_rate REAL, amount REAL, status TEXT)');
-$pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT UNIQUE, order_id INTEGER, channel TEXT, amount REAL, currency TEXT, status TEXT, idempotency_key TEXT UNIQUE)');
+$pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT UNIQUE, order_id INTEGER, channel TEXT, amount REAL, currency TEXT, status TEXT, idempotency_key TEXT UNIQUE, external_id TEXT, paid_at TEXT)');
+$pdo->exec('CREATE TABLE settlement (id INTEGER PRIMARY KEY AUTOINCREMENT, settlement_no TEXT UNIQUE, seller_org_id INTEGER, period_start TEXT, period_end TEXT, status TEXT, gross_amount REAL, commission REAL, service_fee REAL, refund_amount REAL, net_amount REAL, created_at TEXT)');
+$pdo->exec('CREATE TABLE settlement_line (id INTEGER PRIMARY KEY AUTOINCREMENT, settlement_id INTEGER, order_id INTEGER, gross_amount REAL, commission REAL, service_fee REAL, refund_amount REAL, net_amount REAL)');
 $pdo->exec("INSERT INTO org_member (org_id,user_id,status) VALUES (4,2,'active')");
 $pdo->exec("INSERT INTO store (id,org_id) VALUES (6,9)");
 $pdo->exec("INSERT INTO material (id,deleted_at) VALUES (1,NULL)");
@@ -31,5 +33,12 @@ $bad = false; try { $svc->placeFromListing(1, 1, 99, 'sandbox', 'test:order:2');
 co_check('无采购组织拒绝', $bad);
 $bad = false; try { $svc->placeFromListing(1, 20, 2, 'sandbox', 'test:order:3'); } catch (Throwable) { $bad = true; }
 co_check('库存不足拒绝', $bad);
+$paySvc = new OrderSettlementActionService($pdo);
+$paid = $paySvc->payOrder($out['order_no']);
+co_check('沙箱支付成功', ($paid['status'] ?? '') === 'succeeded');
+co_check('订单变已支付', (string) $pdo->query('SELECT status FROM sales_order WHERE id=' . (int) $out['order_id'])->fetchColumn() === 'paid');
+$settled = $paySvc->settleOrder($out['order_no']);
+co_check('结算生成', ($settled['settlement_no'] ?? '') !== '' && (float) $settled['net'] === 212.44);
+co_check('订单变完成', (string) $pdo->query('SELECT status FROM sales_order WHERE id=' . (int) $out['order_id'])->fetchColumn() === 'completed');
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

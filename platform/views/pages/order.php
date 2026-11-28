@@ -42,6 +42,10 @@ echo CuiPageHeader::render([
 if ($trace === null && Database::configured()) {
     echo '<div class="alert alert-warn" role="status">未找到真实订单 ' . CuiHtml::e((string) ($id ?? '')) . '；以下为演示订单，不代表真实交易。</div>';
 }
+$orderNotice = Cui::flash('order_notice');
+$orderError = Cui::flash('order_error');
+if ($orderNotice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($orderNotice) . '</div>'; }
+if ($orderError !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($orderError) . '</div>'; }
 
 $steps = ['已下单', '已支付', '已发货', '已收货'];
 $statusText = (string) $o['status'];
@@ -60,7 +64,21 @@ echo CuiCard::render(CuiCard::header('履约时间线', '') . '<ol class="timeli
 }, $o['timeline'])) . '</ol>');
 echo '</div>';
 
-echo CuiCard::render('<div class="pay-summary"><div class="total"><span>应付</span><b>' . CuiHtml::e($o['amount']) . '</b></div><div class="actions">' . CuiButton::render(['label' => '查看发票', 'icon' => 'file', 'href' => '/finance/invoices?order_no=' . rawurlencode((string) $o['no'])]) . CuiButton::render(['label' => '确认收货', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：确认收货']]) . '</div></div>');
+$orderActions = CuiButton::render(['label' => '查看发票', 'icon' => 'file', 'href' => '/finance/invoices?order_no=' . rawurlencode((string) $o['no'])]);
+if ($trace !== null) {
+    $orderStatus = (string) ($trace['order']['status'] ?? '');
+    $hasCreatedPayment = false;
+    foreach ((array) $trace['payments'] as $p) {
+        if (in_array((string) ($p['status'] ?? ''), ['created', 'processing'], true)) { $hasCreatedPayment = true; break; }
+    }
+    if ($hasCreatedPayment && in_array($orderStatus, ['pending_payment'], true)) {
+        $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/pay') . '" style="display:inline">' . Cui::csrfField() . '<button class="btn btn-primary" type="submit">沙箱支付</button></form>';
+    }
+    if ($orderStatus === 'paid') {
+        $orderActions .= '<form method="post" action="' . Cui::url('/orders/' . rawurlencode((string) $o['no']) . '/settle') . '" style="display:inline">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit">生成结算</button></form>';
+    }
+}
+echo CuiCard::render('<div class="pay-summary"><div class="total"><span>应付</span><b>' . CuiHtml::e($o['amount']) . '</b></div><div class="actions">' . $orderActions . CuiButton::render(['label' => '确认收货', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：确认收货']]) . '</div></div>');
 
 if ($trace !== null) {
     $orderRow = (array) $trace['order'];
