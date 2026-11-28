@@ -55,7 +55,15 @@ final class PdoTaskRepository
         if ($taskId < 1 || $dependsOnId < 1 || $taskId === $dependsOnId) { throw new InvalidArgumentException('依赖非法'); }
         if ($this->hasPath($dependsOnId, $taskId)) { throw new RuntimeException('循环依赖拒绝'); }
         $stmt = $this->pdo->prepare('INSERT INTO sc_task_dependency (task_id,depends_on_id) VALUES (?,?)');
-        try { $stmt->execute([$taskId, $dependsOnId]); } catch (Throwable) { throw new RuntimeException('依赖已存在'); }
+        try {
+            $stmt->execute([$taskId, $dependsOnId]);
+        } catch (PDOException $e) {
+            // 仅唯一键冲突映射为“依赖已存在”，连接/表结构错误继续上抛。
+            if ((string) $e->getCode() === '23000') {
+                throw new RuntimeException('依赖已存在', 0, $e);
+            }
+            throw $e;
+        }
     }
 
     public function hasPath(int $from, int $to): bool

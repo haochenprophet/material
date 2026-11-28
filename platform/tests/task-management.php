@@ -26,6 +26,7 @@ $repo->update($t1,'doing',40,1,'开始');
 tp_check('更新状态',$repo->list('buyer')[0]['status']==='doing'&&(int)$repo->list('buyer')[0]['progress']===40);
 $repo->addDependency($t2,$t1);tp_check('添加依赖',count($repo->dependencyMap())===1);
 $bad2=false;try{$repo->addDependency($t1,$t2);}catch(RuntimeException){$bad2=true;}tp_check('循环依赖拒绝',$bad2);
+$dupDep=false;try{$repo->addDependency($t2,$t1);}catch(RuntimeException){$dupDep=true;}tp_check('重复依赖拒绝',$dupDep);
 tp_check('任务汇总',$repo->summary()['doing']===1&&$repo->summary()['todo']===1);
 $bad3=false;try{$repo->update(999,'done',100);}catch(RuntimeException){$bad3=true;}tp_check('不存在拒绝',$bad3);
 tp_check('非法优先级拒绝',(function()use($repo){try{$repo->create('buyer',1,null,null,'x','','bad');}catch(InvalidArgumentException){return true;}return false;})());

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T03:55:14+08:00",
+    "generated_at": "2026-11-29T03:58:21+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1977,9 +1977,9 @@
             "mtime": "2026-11-25T21:53:59+08:00"
         },
         "app/Repository/PdoTaskRepository.php": {
-            "size": 5422,
-            "sha256": "c4d991af45489e1c361f8cd6565a48fa397724859179c44e39c5d9e2c33ad3c4",
-            "mtime": "2026-11-29T03:55:07+08:00"
+            "size": 5673,
+            "sha256": "7f4da75bf67683eaca2a83f86a19f6a50ca43df80af7900b866c1ed10e0da248",
+            "mtime": "2026-11-29T03:58:07+08:00"
         },
         "app/Repository/PdoTradeRiskRepository.php": {
             "size": 24456,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 24465,
-            "sha256": "2834e36e2cb98c9e3782568a44c1644c2abb54c83769d9a63055b5af16dd5079",
-            "mtime": "2026-11-29T03:55:12+08:00"
+            "size": 24723,
+            "sha256": "e8d84fe64370fa8dc2d59ab866dd63b2a920662a07a5ac46b43ec4e331e67d31",
+            "mtime": "2026-11-29T03:58:19+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T03:52:36+08:00"
+            "mtime": "2026-11-29T03:55:42+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9062,9 +9062,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/task-management.php": {
-            "size": 3462,
-            "sha256": "783f00f32d4d855ec32cbc110cb8b60415516d450907a97bfed5662bae13f6f5",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 3589,
+            "sha256": "8c2118276913e23dc8bc7da0d7ebe92b354de58536764b5c5c7c4e3d192d9474",
+            "mtime": "2026-11-29T03:58:15+08:00"
         },
         "tests/tenant-guard.php": {
             "size": 1684,
