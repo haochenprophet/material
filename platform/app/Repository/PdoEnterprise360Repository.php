@@ -7,8 +7,21 @@ declare(strict_types=1);
  */
 final class PdoEnterprise360Repository
 {
+    private ?bool $memberTableAvailable = null;
+
     public function __construct(private readonly PDO $pdo)
     {
+    }
+
+    private function hasMemberTable(): bool
+    {
+        if ($this->memberTableAvailable !== null) { return $this->memberTableAvailable; }
+        try {
+            $this->pdo->query('SELECT 1 FROM sc_enterprise_member LIMIT 1');
+            return $this->memberTableAvailable = true;
+        } catch (Throwable) {
+            return $this->memberTableAvailable = false;
+        }
     }
 
     /** @return array<string,mixed>|null */
@@ -29,10 +42,24 @@ final class PdoEnterprise360Repository
             'member_count' => 0,
             'role_count' => 0,
         ];
-        $st = $this->pdo->prepare('SELECT role, status, activated_at FROM sc_party_role WHERE enterprise_id = ? ORDER BY id');
-        $st->execute([$enterpriseId]);
-        foreach ($st->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) {
-            $out['roles'][] = ['role' => (string) $r['role'], 'label' => PartyRole::label((string) $r['role']), 'status' => (string) $r['status'], 'activated_at' => $r['activated_at']];
+        if ($this->hasMemberTable()) {
+            $st = $this->pdo->prepare('SELECT * FROM (SELECT role, status, activated_at, NULL AS member_count FROM sc_party_role WHERE enterprise_id = ? ORDER BY id) AS r'
+                . ' UNION ALL '
+                . 'SELECT NULL, NULL, NULL, COUNT(*) FROM sc_enterprise_member WHERE enterprise_id = ?');
+            $st->execute([$enterpriseId, $enterpriseId]);
+            foreach ($st->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) {
+                if ($r['role'] === null) {
+                    $out['member_count'] = (int) ($r['member_count'] ?? 0);
+                    continue;
+                }
+                $out['roles'][] = ['role' => (string) $r['role'], 'label' => PartyRole::label((string) $r['role']), 'status' => (string) $r['status'], 'activated_at' => $r['activated_at']];
+            }
+        } else {
+            $st = $this->pdo->prepare('SELECT role, status, activated_at FROM sc_party_role WHERE enterprise_id = ? ORDER BY id');
+            $st->execute([$enterpriseId]);
+            foreach ($st->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) {
+                $out['roles'][] = ['role' => (string) $r['role'], 'label' => PartyRole::label((string) $r['role']), 'status' => (string) $r['status'], 'activated_at' => $r['activated_at']];
+            }
         }
         $out['role_count'] = count($out['roles']);
         foreach (PartyRole::PROFILE_TABLES as $role => $table) {
@@ -60,13 +87,6 @@ final class PdoEnterprise360Repository
             $out['latest_metric'] = $st->fetch(PDO::FETCH_ASSOC) ?: null;
         } catch (Throwable) {
             $out['latest_metric'] = null;
-        }
-        try {
-            $st = $this->pdo->prepare('SELECT COUNT(*) FROM sc_enterprise_member WHERE enterprise_id = ?');
-            $st->execute([$enterpriseId]);
-            $out['member_count'] = (int) $st->fetchColumn();
-        } catch (Throwable) {
-            $out['member_count'] = 0;
         }
         $out['dual_role'] = PartyRole::isDualRole(array_column($out['roles'], 'role'));
         return $out;
