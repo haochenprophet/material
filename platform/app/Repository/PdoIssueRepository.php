@@ -328,6 +328,21 @@ final class PdoIssueRepository
             $args[] = date('Y-m-d H:i:s');
             $args[] = date('Y-m-d H:i:s', time() + 7200);
         }
+        $completeness = trim((string) ($filters['completeness'] ?? ''));
+        if ($completeness !== '') {
+            if ($this->hasW5H2()) {
+                $expr = 'COALESCE((SELECT completeness FROM sc_issue_5w2h w WHERE w.issue_id=sc_issue.id),0)';
+                $where[] = match ($completeness) {
+                    'missing' => "{$expr}=0",
+                    'incomplete' => "{$expr}>0 AND {$expr}<100",
+                    'complete' => "{$expr}>=100",
+                    default => '1=1',
+                };
+            } elseif ($completeness !== 'missing') {
+                // 没有 5W2H 表时所有问题都视为缺失，不完整/完整过滤结果为空。
+                $where[] = '1=0';
+            }
+        }
         $q = trim((string) ($filters['q'] ?? ''));
         if ($q !== '') {
             $where[] = '(title LIKE ? OR description LIKE ? OR issue_no LIKE ?)';
@@ -343,8 +358,7 @@ final class PdoIssueRepository
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($args);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
-        $rows = array_map(fn (array $r): array => $this->decorate($r), $rows);
-        if ($rows !== [] && $this->hasTrace()) {
+        $rows = array_map(fn (array $r): array => $this->decorate($r), $rows);        if ($rows !== [] && $this->hasTrace()) {
             $ids = array_map(static fn (array $r): int => (int) $r['id'], $rows);
             $traceStats = $this->traceStatsMap($ids);
             foreach ($rows as &$row) {
@@ -355,18 +369,6 @@ final class PdoIssueRepository
                 $row['trace_key'] = (int) ($stat['key'] ?? 0);
             }
             unset($row);
-        }
-        $completeness = trim((string) ($filters['completeness'] ?? ''));
-        if ($completeness !== '') {
-            $rows = array_values(array_filter($rows, static function (array $r) use ($completeness): bool {
-                $score = (int) ($r['w5h2_completeness'] ?? 0);
-                return match ($completeness) {
-                    'missing' => $score === 0,
-                    'incomplete' => $score > 0 && $score < 100,
-                    'complete' => $score >= 100,
-                    default => true,
-                };
-            }));
         }
         return $rows;
     }

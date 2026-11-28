@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T00:15:17+08:00",
+    "generated_at": "2026-11-29T00:19:21+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1722,9 +1722,9 @@
             "mtime": "2026-11-28T18:00:38+08:00"
         },
         "app/Repository/PdoIssueRepository.php": {
-            "size": 77503,
-            "sha256": "cb7c8be2e929f811645573c0997be3136c3159627226fd0e2e81ee6fd45ebb32",
-            "mtime": "2026-11-29T00:15:03+08:00"
+            "size": 77673,
+            "sha256": "047578e73b3224dd84a52f5314c2740dec32fdb50619f06d167791487398290e",
+            "mtime": "2026-11-29T00:19:11+08:00"
         },
         "app/Repository/PdoLeadRepository.php": {
             "size": 2841,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 10082,
-            "sha256": "97cd7d9dd536720e01fe8baf70d195d032d721593d9e027e8ccd7159f201d0b1",
-            "mtime": "2026-11-29T00:15:15+08:00"
+            "size": 10312,
+            "sha256": "4233d99060260b7d3de2381f4c1cb2e034cf007af8d5d6e96b81c247c3ab7ee2",
+            "mtime": "2026-11-29T00:19:19+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T00:11:50+08:00"
+            "mtime": "2026-11-29T00:15:50+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7927,9 +7927,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/issue-5w2h.php": {
-            "size": 5559,
-            "sha256": "326798f65e25b091c2d34522d0891eb556c9e750d36f17bc4556a484205dea1c",
-            "mtime": "2026-11-27T14:41:45+08:00"
+            "size": 6345,
+            "sha256": "f221e40c4376c8dc6f2d9e363ce3521f776a01c4b154078290723fcdbf59bf43",
+            "mtime": "2026-11-29T00:19:15+08:00"
         },
         "tests/issue-center-ui.php": {
             "size": 11248,

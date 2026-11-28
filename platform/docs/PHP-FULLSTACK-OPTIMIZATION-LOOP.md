@@ -95,6 +95,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 35 | `app/Repository/PdoStoreProductDirectoryRepository.php` | 店铺商品分面 3 次查询（品类/品牌/店铺） | 合并为 1 次 UNION ALL，PHP 侧每组截断 12 条 | batch16-store-products 73 PASS |
 | 36 | `app/Repository/PdoFinanceRepository.php` | 卖家订单+结算合并查询后，无订单但有结算的卖家 KPI 归零 | 无订单时单独取结算汇总，保留历史结算 | finance-summary 17 PASS |
 | 37 | `app/Repository/PdoIssueRepository.php` | `sla=at_risk` 先 LIMIT 再 PHP 过滤，排在后面的临期问题会漏掉 | at_risk 下推到 SQL 时间窗口，过滤在 LIMIT 前生效 | issue-operations 27 PASS |
+| 38 | `app/Repository/PdoIssueRepository.php` | `completeness` 也是先 LIMIT 再 PHP 过滤，缺失/不完整问题可能被截断 | completeness 下推到 SQL 子查询（无表时保持缺失语义） | issue-5w2h 11 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

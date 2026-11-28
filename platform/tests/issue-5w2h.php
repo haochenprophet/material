@@ -59,5 +59,11 @@ w5_check('空画像门禁拒绝', $emptyGate['ok'] === false && $emptyGate['miss
 $badResult = false;
 try { $repo->setVerify($id2, 'pending'); } catch (Throwable) { $badResult = true; }
 w5_check('非法验证结果拒绝', $badResult);
+$withImage = $repo->create(['title' => 'COMPLETENESS 已有画像', 'description' => '有 5W2H', 'issue_type' => 'order', 'reporter_user_id' => 7, 'priority' => 'high', 'severity' => 'S2'], 7);
+$withoutImage = $repo->create(['title' => 'COMPLETENESS 缺失画像', 'description' => '无 5W2H', 'issue_type' => 'order', 'reporter_user_id' => 7, 'priority' => 'normal', 'severity' => 'S3'], 7);
+$repo->save5W2H($withImage, $w, 1);
+$pdo->exec("UPDATE sc_issue SET sla_due_at=" . $pdo->quote(date('Y-m-d H:i:s', time() + 86400)) . " WHERE id=" . (int) $withoutImage);
+$missing = $repo->listForUser(7, 'admin', ['q' => 'COMPLETENESS', 'completeness' => 'missing'], 1);
+w5_check('完整性过滤在 LIMIT 前生效', count($missing) === 1 && (int) $missing[0]['id'] === (int) $withoutImage);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
