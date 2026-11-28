@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T23:46:30+08:00",
+    "generated_at": "2026-11-28T23:49:38+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1302,9 +1302,9 @@
             "mtime": "2026-11-26T15:08:04+08:00"
         },
         "app/Domain/PlatformProfitability.php": {
-            "size": 6538,
-            "sha256": "e9b2ae5453efb7c9138b2c986acec6db9b35685ea6db4f5db62a18d576abad43",
-            "mtime": "2026-11-28T18:59:30+08:00"
+            "size": 6564,
+            "sha256": "f01a3a28ddbf78fe5fca8a8fd2e709a6629123316468c336985de360cbcbed73",
+            "mtime": "2026-11-28T23:49:31+08:00"
         },
         "app/Domain/PriceComparisonService.php": {
             "size": 24683,
@@ -5302,9 +5302,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 8409,
-            "sha256": "5da4ab151c9c9407766c09af9142306ea754ec8e2eff06ef368949fce3f60cb5",
-            "mtime": "2026-11-28T23:46:28+08:00"
+            "size": 8561,
+            "sha256": "bf44df77ca3839e5a3f6ea3056fd9dc5da1bfa4a388bc6874e300b415f96d58c",
+            "mtime": "2026-11-28T23:49:36+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5494,7 +5494,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T23:43:30+08:00"
+            "mtime": "2026-11-28T23:47:05+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8222,9 +8222,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/profitability.php": {
-            "size": 2687,
-            "sha256": "9dbcec6606c69ae88e876ff5b775217b52757c24bbff5732ffcfbbd9bbb6b456",
-            "mtime": "2026-11-28T18:52:01+08:00"
+            "size": 2965,
+            "sha256": "61bd11e17a7377a5ccb5fe7a4761353b5035e1d6d93a1d8711c91d049f201392",
+            "mtime": "2026-11-28T23:49:31+08:00"
         },
         "tests/project-portfolio.php": {
             "size": 1942,

@@ -75,7 +75,7 @@ final class PlatformProfitability
             'notice' => '尚未接入真实成交数据，以下为基线。',
         ];
         try {
-            $stmt = $pdo->query("SELECT COUNT(*) AS c, COALESCE(SUM(total),0) AS gmv, COALESCE(SUM(paid_amount),0) AS paid, COALESCE(SUM(refund_amount),0) AS refunded FROM sales_order");
+            $stmt = $pdo->query("SELECT COUNT(*) AS c, COALESCE(SUM(total),0) AS gmv, COALESCE(SUM(paid_amount),0) AS paid, COALESCE(SUM(refund_amount),0) AS refunded FROM sales_order WHERE status<>'cancelled'");
             $r = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
             $out['orders'] = (int) ($r['c'] ?? 0);
             $out['gmv'] = (float) ($r['gmv'] ?? 0);
