@@ -64,6 +64,13 @@ final class PlatformProfitability
             'active_rules' => 0,
             'avg_rate' => 0.0,
             'estimated_commission' => 0.0,
+            'settlement_count' => 0,
+            'actual_commission' => 0.0,
+            'service_fee' => 0.0,
+            'net_settled' => 0.0,
+            'invoice_count' => 0,
+            'invoiced' => 0.0,
+            'actual_take_rate' => 0.0,
             'source' => 'default',
             'notice' => '尚未接入真实成交数据，以下为基线。',
         ];
@@ -81,6 +88,19 @@ final class PlatformProfitability
             $out['avg_rate'] = round((float) ($r['rate'] ?? 0), 4);
             $out['estimated_commission'] = round($out['gmv'] * (float) $out['avg_rate'], 2);
         } catch (Throwable) { }
+        try {
+            $r = $pdo->query("SELECT COUNT(*) AS c, COALESCE(SUM(gross_amount),0) AS gross, COALESCE(SUM(commission),0) AS commission, COALESCE(SUM(service_fee),0) AS service_fee, COALESCE(SUM(refund_amount),0) AS refunded, COALESCE(SUM(net_amount),0) AS net FROM settlement WHERE status NOT IN ('cancelled')")->fetch(PDO::FETCH_ASSOC) ?: [];
+            $out['settlement_count'] = (int) ($r['c'] ?? 0);
+            $out['actual_commission'] = round((float) ($r['commission'] ?? 0), 2);
+            $out['service_fee'] = round((float) ($r['service_fee'] ?? 0), 2);
+            $out['net_settled'] = round((float) ($r['net'] ?? 0), 2);
+        } catch (Throwable) { }
+        try {
+            $r = $pdo->query("SELECT COUNT(*) AS c, COALESCE(SUM(amount),0) AS amount FROM invoice WHERE status IN ('issued','red')")->fetch(PDO::FETCH_ASSOC) ?: [];
+            $out['invoice_count'] = (int) ($r['c'] ?? 0);
+            $out['invoiced'] = round((float) ($r['amount'] ?? 0), 2);
+        } catch (Throwable) { }
+        $out['actual_take_rate'] = $out['gmv'] > 0 ? round($out['actual_commission'] / $out['gmv'], 4) : 0.0;
         $out['source'] = $out['orders'] > 0 ? 'orders' : 'baseline';
         $out['notice'] = $out['orders'] > 0
             ? '按当前 sales_order 汇总；服务收入需接入质检/履约/订阅账单后补全。'
