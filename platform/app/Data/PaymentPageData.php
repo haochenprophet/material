@@ -53,6 +53,10 @@ final class PaymentPageData
         if (!in_array($selectedStatus, self::FILTERS, true)) {
             $selectedStatus = 'all';
         }
+        $selectedOrderNo = strtoupper(trim((string) ($query['order_no'] ?? '')));
+        if ($selectedOrderNo !== '' && preg_match('/^SO-[A-Z0-9-]{6,36}$/', $selectedOrderNo) !== 1) {
+            $selectedOrderNo = '';
+        }
         $byStatus = (array) ($summary['by_status'] ?? []);
         $tabs = [];
         foreach (self::FILTERS as $candidate) {
@@ -107,6 +111,7 @@ final class PaymentPageData
             'filters' => [
                 'status' => $selectedStatus === 'all' ? '' : $selectedStatus,
                 'channel' => (string) ($query['channel'] ?? ''),
+                'order_no' => $selectedOrderNo,
             ],
             'next_url' => $hasMore ? self::filterUrl($query, ['cursor' => (string) $nextCursor]) : null,
             'has_more' => $hasMore,
@@ -293,7 +298,7 @@ final class PaymentPageData
     private static function filterUrl(array $query, array $patch): string
     {
         $params = [];
-        foreach (['status', 'channel'] as $key) {
+        foreach (['status', 'channel', 'order_no'] as $key) {
             if (array_key_exists($key, $patch)) {
                 if ($patch[$key] !== null && $patch[$key] !== '') {
                     $params[$key] = (string) $patch[$key];

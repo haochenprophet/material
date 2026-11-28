@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T15:30:50+08:00",
+    "generated_at": "2026-11-28T15:38:02+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -482,9 +482,9 @@
             "mtime": "2026-11-25T22:42:01+08:00"
         },
         "app/Data/PaymentPageData.php": {
-            "size": 13470,
-            "sha256": "55764db8ae435537be6bdb6ab741a36edef7e6da13b8f7b9d41cda470cc6567b",
-            "mtime": "2026-11-26T19:16:20+08:00"
+            "size": 13760,
+            "sha256": "8681affe857d9dd68f7e6f7e5a0c475fff98aac05fac1cda001322cc66a3eecf",
+            "mtime": "2026-11-28T15:37:24+08:00"
         },
         "app/Data/PaymentReconciliation.php": {
             "size": 32206,
@@ -4431,6 +4431,11 @@
             "sha256": "dfc97ae19925bebd4dae4ecfd37d5b8dc9d88873869764cf54314deda5a5bcb0",
             "mtime": "2026-11-28T15:30:48+08:00"
         },
+        "docs/EXECUTION-BATCH-8.md": {
+            "size": 1001,
+            "sha256": "1a4312d9d21bc5001e31d3480dcadd42c4918ed384e6a8db5814e0f1a9b91b1a",
+            "mtime": "2026-11-28T15:37:57+08:00"
+        },
         "docs/FAILURE-DRILL.md": {
             "size": 594,
             "sha256": "1e67c36799bba91a2a63391ba4b893224b39aa41dc8405a38053816cae7b24cf",
@@ -5034,7 +5039,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T15:25:52+08:00"
+            "mtime": "2026-11-28T15:31:38+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8812,9 +8817,9 @@
             "mtime": "2026-11-26T19:17:58+08:00"
         },
         "views/pages/buyer-payments.php": {
-            "size": 12971,
-            "sha256": "e96b7b27ce8f155990b47e8789e006aa0872b8750218214a83f51c3fbb9750ee",
-            "mtime": "2026-11-26T19:16:32+08:00"
+            "size": 13251,
+            "sha256": "bed3dd63d610a1f838eebd384441bc90d503d8f8eed77d98a50153f62847dfd3",
+            "mtime": "2026-11-28T15:37:24+08:00"
         },
         "views/pages/buyer-purchase-requirements.php": {
             "size": 13581,

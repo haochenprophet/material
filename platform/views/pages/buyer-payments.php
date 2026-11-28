@@ -72,6 +72,8 @@ echo '</select>';
 if ($model['filters']['status'] !== '') {
     echo '<input type="hidden" name="status" value="' . CuiHtml::e((string) $model['filters']['status']) . '">';
 }
+echo '<label class="sr-only" for="pay-order-no">按订单号筛选</label>';
+echo '<input class="input" id="pay-order-no" type="search" name="order_no" value="' . CuiHtml::e((string) ($model['filters']['order_no'] ?? '')) . '" placeholder="订单号 SO-..." autocomplete="off">';
 echo CuiButton::render(['label' => '筛选', 'type' => 'submit']);
 echo '</form>';
 echo '<div class="pay-toolbar-actions">'
