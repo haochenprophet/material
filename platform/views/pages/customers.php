@@ -54,7 +54,7 @@ if (!Auth::check()) { echo '<p class="hint">需要登录。</p>'; } else {
 }
 echo '</section></div>';
 
-echo '<section class="service-panel"><div class="section-head"><h3>客户档案</h3><span>' . count($customerRows) . ' 个</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h3>客户档案</h3><span>' . count($customerRows) . ' 个（最近）</span></div>';
 if ($customerRows === []) { echo '<p class="hint">暂无客户；通过上方表单创建。</p>'; }
 else {
     $rows = [];

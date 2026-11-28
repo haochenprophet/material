@@ -68,9 +68,10 @@ final class PdoBuyerCrmRepository
     }
 
     /** @return array<int, array<string,mixed>> */
-    public function customers(): array
+    public function customers(int $limit = 500): array
     {
-        return $this->pdo->query('SELECT * FROM sc_customer ORDER BY id DESC')->fetchAll() ?: [];
+        $limit = max(1, min(1000, $limit));
+        return $this->pdo->query('SELECT * FROM sc_customer ORDER BY id DESC LIMIT ' . $limit)->fetchAll() ?: [];
     }
 
     /** @return array<string,mixed>|null */

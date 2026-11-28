@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T04:42:34+08:00",
+    "generated_at": "2026-11-29T04:45:41+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1637,9 +1637,9 @@
             "mtime": "2026-11-26T22:51:36+08:00"
         },
         "app/Repository/PdoBuyerCrmRepository.php": {
-            "size": 5805,
-            "sha256": "1829f5906a76b1a76ca315dacdf0ca0d92802707f3687711cc3a154fe839ff8f",
-            "mtime": "2026-11-29T04:22:23+08:00"
+            "size": 5881,
+            "sha256": "137d1befa46075bf88c2c24a81bbd89d7ef9d4d17b0a90ab0894c926c1d61f32",
+            "mtime": "2026-11-29T04:45:35+08:00"
         },
         "app/Repository/PdoCanonicalMaterialRepository.php": {
             "size": 7108,
@@ -5307,9 +5307,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 27678,
-            "sha256": "3c33fcbc64261fdb51987bb9898bef052e200366cac048eee9f15596bc5cfb03",
-            "mtime": "2026-11-29T04:42:32+08:00"
+            "size": 27947,
+            "sha256": "711d729486e9066b694cc9532641d9fb434f4b6c95dbc9a29a6d790649546652",
+            "mtime": "2026-11-29T04:45:39+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5499,7 +5499,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T04:39:55+08:00"
+            "mtime": "2026-11-29T04:43:02+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9437,9 +9437,9 @@
             "mtime": "2026-11-29T04:42:26+08:00"
         },
         "views/pages/customers.php": {
-            "size": 5452,
-            "sha256": "a2892b2342cb0dea2a177449da09d9ea3ed2a610370340e5420f2aba4cd1e20d",
-            "mtime": "2026-11-29T04:22:28+08:00"
+            "size": 5464,
+            "sha256": "56615c8a3ae57fd136c8f490cbc016386750fc15bef5eac93ba63836e0866235",
+            "mtime": "2026-11-29T04:45:35+08:00"
         },
         "views/pages/datasheet.php": {
             "size": 4106,
