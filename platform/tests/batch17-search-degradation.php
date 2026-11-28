@@ -269,6 +269,9 @@ $ddlSafe = preg_match('/^\s*(DROP|TRUNCATE|DELETE)\b/im', $ddlStatements) !== 1 
 sd_check('DDL 仅新增且无删除语句', $ddlSafe && str_contains($ddl, 'CREATE TABLE IF NOT EXISTS sc_search_health_snapshot') && str_contains($ddl, 'CREATE TABLE IF NOT EXISTS sc_search_fallback_result'));
 sd_check('DDL 幂等唯一键', str_contains($ddl, 'UNIQUE KEY uk_sc_search_health_snapshot') && str_contains($ddl, 'UNIQUE KEY uk_sc_search_fallback_result'));
 sd_check('DDL 过期索引', str_contains($ddl, 'idx_sc_search_fallback_expiry'));
+$pdo->exec("INSERT INTO sc_search_health_snapshot (snapshot_id,search_ok,cache_ok,db_ok,index_lag_seconds,mode,notice,shard_key,captured_at) VALUES ('hs_bad_age',1,1,1,0,'normal','','','bad-date')");
+$badAge = $repo->latestHealth();
+sd_check('损坏探活年龄为未知', is_array($badAge) && $badAge['age_seconds'] === null);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 $buffered = (string) ob_get_clean();

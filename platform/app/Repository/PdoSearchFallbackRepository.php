@@ -88,7 +88,10 @@ final class PdoSearchFallbackRepository
         }
         $row = $this->castHealth($row);
         $captured = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', (string) $row['captured_at']);
-        $row['age_seconds'] = $captured !== false ? max(0, time() - $captured->getTimestamp()) : 0;
+        // 时间损坏时不要伪装成“刚刚探活”，返回 null 让监控能识别未知年龄。
+        $row['age_seconds'] = $captured !== false && $captured->format('Y-m-d H:i:s') === (string) $row['captured_at']
+            ? max(0, time() - $captured->getTimestamp())
+            : null;
         return $row;
     }
 

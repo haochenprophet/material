@@ -100,6 +100,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 40 | `app/Repository/PdoFileRepository.php` | `linkObject` 接受任意 object_url，javascript:/data: 可写入关联地址 | 只允许站内绝对路径或 http(s)，危险协议抛错 | file-management 83 PASS |
 | 41 | `app/Repository/PdoFileRepository.php` | 下载审计、文件计数、分享计数分 3 次写，无事务，失败会半写 | 包进事务，失败整体回滚 | file-management 84 PASS |
 | 42 | `app/Repository/PdoFileRepository.php` | 关联行未变化时 rowCount=0，`lastInsertId()` 可能是旧值，返回错误 link id | 关联写入后统一回查实际 id，失败显式抛错 | file-management 84 PASS |
+| 43 | `app/Repository/PdoSearchFallbackRepository.php` | `latestHealth` 时间损坏时 age_seconds=0，监控误判为刚刚探活 | 严格校验时间，损坏时 age_seconds=null | batch17-search-degradation 108 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 
