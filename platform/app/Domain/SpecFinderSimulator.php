@@ -17,8 +17,14 @@ final class SpecFinderSimulator
 {
     public const MAX_STEPS = 4;
 
+    /** 认知成本：点一次分面要扫标签再点击，输入一次规格串更省事（navigational cost 常用近似） */
+    public const COST_FACET = 1.15;
+
     /** @var array<string,array<int,array<string,mixed>>>|null */
     private static ?array $corpus = null;
+
+    /** @var array<string,array<string,array<string,mixed>>> facet 定义缓存（按品类） */
+    private static array $defCache = [];
 
     /** 策略基线：当前线上行为（无规格直达、无 chips、schema 顺序、价格优先排序） */
     public static function baselinePolicy(): array
@@ -111,18 +117,20 @@ final class SpecFinderSimulator
 
         // 1) 规格直达（工程师最常用）
         if (!empty($policy['query']) && $persona === 'engineer') {
-            $q = SpecQueryParser::toQuery((array) $target['row']['spec'], $cat, 3);
-            $parsed = SpecQueryParser::parse($q, $cat);
-            $cost = 1;
-            $path[] = 'q:' . $q;
-            $candidates = MaterialFacetIndex::filter($rows, $cat, $parsed['selected']);
-            $ranked = self::rank($candidates, $persona, $policy);
-            foreach (array_slice($ranked, 0, 3) as $i => $row) {
-                if (self::satisfies($row, $constraints, $cat)) {
-                    return ['ok' => true, 'cost' => $cost, 'top1' => $i === 0, 'path' => $path];
+            $q = SpecQueryParser::toQueryFor((array) $target['row']['spec'], $cat, array_keys((array) ($constraints['facets'] ?? [])));
+            if ($q !== '') {
+                $parsed = SpecQueryParser::parse($q, $cat);
+                $cost = 1.0;
+                $path[] = 'q:' . $q;
+                $candidates = MaterialFacetIndex::filter($rows, $cat, $parsed['selected']);
+                $ranked = self::rank($candidates, $persona, $policy);
+                foreach (array_slice($ranked, 0, 3) as $i => $row) {
+                    if (self::satisfies($row, $constraints, $cat)) {
+                        return ['ok' => true, 'cost' => $cost, 'top1' => $i === 0, 'path' => $path];
+                    }
                 }
+                // 解析不全：退回分面导航（已花的 1 步保留）
             }
-            // 解析不全：退回分面导航
         }
 
         // 2) 分面导航
@@ -144,10 +152,10 @@ final class SpecFinderSimulator
                 $extra = 1; // 需要展开“更多筛选”
             }
             $candidates = self::filterByFacet($candidates, $cat, $facet, $want);
-            $cost += 1 + $extra;
+            $cost += self::COST_FACET + $extra;
             $path[] = $facet . '=' . $want;
             if ($chips > 0 && !$usedChip && $idx < $chips) {
-                $cost = max(1, $cost - 1); // 首屏 chips 相当于一次点击直达
+                $cost = max(1, $cost - self::COST_FACET); // 首屏 chips 相当于一次点击直达
                 $usedChip = true;
             }
             $ranked = self::rank($candidates, $persona, $policy);
@@ -163,7 +171,7 @@ final class SpecFinderSimulator
     // ---------------------------------------------------------------- 语料
 
     /**
-     * 合成语料：按 schema 的分档做确定性组合，每类 120 行。
+     * 合成语料：按 schema 的分档做确定性组合，每类 60 行。
      * 目的不是伪造业务数据，而是让“候选集规模”接近真实品类页（几十到上百条），
      * 这样导航成本才有区分度；旧库样本每类只有 8 条，无法评估分面收益。
      *
@@ -185,7 +193,7 @@ final class SpecFinderSimulator
         }
         $fpPool = self::footprintPool($categoryKey);
         $rows = [];
-        for ($i = 0; $i < 120; $i++) {
+        for ($i = 0; $i < 60; $i++) {
             $seed = $categoryKey . ':' . $i;
             $spec = ['footprint' => null, 'footprint_coarse' => false, 'mount' => null];
             $buckets = [];
@@ -210,8 +218,8 @@ final class SpecFinderSimulator
                 'lead' => 1 + ($hv % 15),
                 'stock' => 20 + ($hv % 5000),
                 'moq' => [1, 10, 100, 1000][$hv % 4],
-                'cond' => ['new', 'surplus', 'refurb', 'used'][(int) (($hv / 7) % 4)],
-                'grade' => ['A', 'B', 'C'][(int) (($hv / 11) % 3)],
+                'cond' => ['new', 'surplus', 'refurb', 'used'][intdiv($hv, 7) % 4],
+                'grade' => ['A', 'B', 'C'][intdiv($hv, 11) % 3],
             ];
         }
         self::$corpus[$categoryKey] = $rows;
@@ -244,11 +252,11 @@ final class SpecFinderSimulator
     {
         $common = ['0402', '0603', '0805', '1206', 'SOT-23', 'SOIC-8', 'QFN40', 'BGA84'];
         foreach (MaterialFacetSchema::for($categoryKey) as $def) {
-            if ((string) $def['metric'] !== 'footprint') {
-                return [];
+            if ((string) $def['metric'] === 'footprint') {
+                return $common;
             }
         }
-        return $common;
+        return [];
     }
     // ---------------------------------------------------------------- 意图
 
@@ -397,12 +405,14 @@ final class SpecFinderSimulator
 
     private static function defByKey(string $cat, string $key): ?array
     {
-        foreach (MaterialFacetSchema::ordered($cat, 'engineer') as $def) {
-            if ((string) $def['key'] === $key) {
-                return $def;
+        if (!isset(self::$defCache[$cat])) {
+            $map = [];
+            foreach (MaterialFacetSchema::ordered($cat, 'engineer') as $def) {
+                $map[(string) $def['key']] = $def;
             }
+            self::$defCache[$cat] = $map;
         }
-        return null;
+        return self::$defCache[$cat][$key] ?? null;
     }
 
     // ---------------------------------------------------------------- 排序

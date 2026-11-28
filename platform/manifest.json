@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T22:16:34+08:00",
+    "generated_at": "2026-11-28T22:24:59+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1482,14 +1482,14 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "app/Domain/SpecFinderSimulator.php": {
-            "size": 16629,
-            "sha256": "eb6a8f7d0afebe051ba942f3f6a1f71d451b693cb482edbb84aadaaac8454e66",
-            "mtime": "2026-11-28T22:11:41+08:00"
+            "size": 17246,
+            "sha256": "ec680b3dc538185a6edb6ef51c5be15bf4729b82009061746031adeedff9e109",
+            "mtime": "2026-11-28T22:22:48+08:00"
         },
         "app/Domain/SpecQueryParser.php": {
-            "size": 9894,
-            "sha256": "2c5d8fdc09e6591c3061349836c54e9c55e4e7558a8fc3d36c5171d6db21eb69",
-            "mtime": "2026-11-28T22:11:02+08:00"
+            "size": 11068,
+            "sha256": "6160584d0e0ef6b95c4db587e2c19863f0667f245d5962e3d65b4bb70c696a13",
+            "mtime": "2026-11-28T22:24:21+08:00"
         },
         "app/Domain/SpecVerificationService.php": {
             "size": 1749,
@@ -2707,9 +2707,9 @@
             "mtime": "2026-11-25T14:54:50+08:00"
         },
         "bin/spec-finder-train.php": {
-            "size": 8958,
-            "sha256": "b70252a19351193cd3c9eaab4355edcd8c6cbc8fa315b6d659f0b8c6d5d185c1",
-            "mtime": "2026-11-28T22:11:58+08:00"
+            "size": 9140,
+            "sha256": "4114fd0aca18da65fe62b3966b8f321f8e67a997980f1ab3a0b0e57ecb24a080",
+            "mtime": "2026-11-28T22:17:19+08:00"
         },
         "bin/status.php": {
             "size": 2124,
@@ -2812,9 +2812,9 @@
             "mtime": "2026-11-26T14:09:50+08:00"
         },
         "config/facet-policy.php": {
-            "size": 4220,
-            "sha256": "e2b5dedfed81643137eaf6118d7c95a667907067239ab3ca16b058b12f26cab4",
-            "mtime": "2026-11-28T22:11:13+08:00"
+            "size": 4219,
+            "sha256": "7a276ca14c25717bbc2655f7f1446a51abf1545873e3f5c6634ac21d3d2426cb",
+            "mtime": "2026-11-28T22:23:21+08:00"
         },
         "database/007_commerce.sql": {
             "size": 3636,
@@ -5484,7 +5484,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T22:10:50+08:00"
+            "mtime": "2026-11-28T22:17:30+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,

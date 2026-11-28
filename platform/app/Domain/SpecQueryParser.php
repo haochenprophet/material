@@ -61,32 +61,41 @@ final class SpecQueryParser
     /** 反向：把一行物料的规格变成可检索的查询串（用于模拟真实用户输入） */
     public static function toQuery(array $spec, string $categoryKey, int $maxTokens = 3): string
     {
+        return self::toQueryFor($spec, $categoryKey, []);
+    }
+
+    /**
+     * 只针对指定 facet 生成查询 token（模拟“用户就按这两三个规格找”）。
+     * @param array<int,string> $facetKeys 为空表示按 schema 顺序取前 maxTokens 个
+     */
+    public static function toQueryFor(array $spec, string $categoryKey, array $facetKeys = [], int $maxTokens = 3): string
+    {
         $tokens = [];
-        $fp = $spec['footprint'] ?? null;
-        if (is_string($fp) && $fp !== '' && empty($spec['footprint_coarse'])) {
-            $tokens[] = strtolower($fp);
-        }
         $map = [
-            'resistance_ohm' => ['resistance_ohm', 'r'],
-            'capacitance_f' => ['capacitance_f', 'f'],
-            'inductance_h' => ['inductance_h', 'h'],
-            'voltage_v' => ['voltage_v', 'v'],
-            'current_a' => ['current_a', 'a'],
-            'power_w' => ['power_w', 'w'],
-            'tolerance_pct' => ['tolerance_pct', '%'],
-            'temp_max_c' => ['temp_max_c', 'c'],
-            'pitch_mm' => ['pitch_mm', 'mm'],
+            'resistance_ohm' => 'r', 'capacitance_f' => 'f', 'inductance_h' => 'h',
+            'voltage_v' => 'v', 'current_a' => 'a', 'power_w' => 'w',
+            'tolerance_pct' => '%', 'temp_max_c' => 'c', 'pitch_mm' => 'mm', 'capacity' => 'b',
         ];
         foreach (MaterialFacetSchema::for($categoryKey) as $def) {
+            $key = (string) $def['key'];
+            if ($facetKeys !== [] && !in_array($key, $facetKeys, true)) {
+                continue;
+            }
             $metric = (string) $def['metric'];
-            if ($def['mode'] !== 'bucket' || !isset($map[$metric])) {
+            if ($def['mode'] === 'exact') {
+                if ($metric === 'footprint' && is_string($spec['footprint'] ?? null) && empty($spec['footprint_coarse'])) {
+                    $tokens[] = strtolower((string) $spec['footprint']);
+                }
+                continue;
+            }
+            if (!isset($map[$metric])) {
                 continue;
             }
             $v = $spec[$metric] ?? null;
             if (!is_numeric($v)) {
                 continue;
             }
-            $tokens[] = self::shortNumber((float) $v, $map[$metric][1], $metric);
+            $tokens[] = self::shortNumber((float) $v, $map[$metric], $metric);
             if (count($tokens) >= $maxTokens) {
                 break;
             }
@@ -99,7 +108,7 @@ final class SpecQueryParser
     /** @return array<int,string> */
     private static function tokens(string $query): array
     {
-        $raw = preg_split('/[\s,，、;；|\/]+/u', mb_strtolower($query)) ?: [];
+        $raw = preg_split('/[\s,，、;；|\/]+/u', $query) ?: [];
         $out = [];
         foreach ($raw as $t) {
             $t = trim($t);
@@ -161,26 +170,27 @@ final class SpecQueryParser
      */
     public static function number(string $t): ?array
     {
-        $t = strtolower(trim($t));
+        $t = trim($t);
         if ($t === '') {
             return null;
         }
-        // RKM：4k7 / 2r2 / 1n0 / 4u7 / 33p / 0r1 / 4r7
-        if (preg_match('/^(\d+)(k|m|r|u|n|p)(\d+)$/', $t, $m) === 1) {
+        // 容量：512mb / 1GB / 256kb（bit 语义：M=mega，不是 milli）
+        if (preg_match('/^(\d+(?:\.\d+)?)(k|m|g)b$/i', $t, $m) === 1) {
+            $mult = match (strtolower($m[2])) { 'k' => 1e3, 'm' => 1e6, 'g' => 1e9, default => 1.0 };
+            return [(float) $m[1] * $mult, 'b'];
+        }
+        // RKM：4k7 / 2R2 / 1n0 / 4u7 / 33p / 0r1
+        if (preg_match('/^(\d+)(k|K|m|M|r|R|u|U|n|N|p|P)(\d+)$/', $t, $m) === 1) {
             $mult = self::prefix($m[2]);
-            $unit = match ($m[2]) {
+            $unit = match (strtolower($m[2])) {
                 'k', 'm', 'r' => 'ohm',
-                'u' => 'f',
-                'n' => 'f',
-                'p' => 'f',
+                'u', 'n', 'p' => 'f',
                 default => '',
             };
-            // 1n0 / 33p：末位是小数位；4u7 同理
-            $value = ((float) ($m[1] . '.' . $m[3])) * $mult;
-            return [$value, $unit];
+            return [((float) ($m[1] . '.' . $m[3])) * $mult, $unit];
         }
-        // 33p / 100n / 4u7 已覆盖；再来 100nf / 10k / 25v / 1% / 2.54mm / 8p / 22awg
-        if (preg_match('/^(\d+(?:\.\d+)?)(k|m|g|u|n|p|µ)?(ohm|Ω|r|f|h|v|vac|vdc|a|ma|w|%|c|℃|mm|p|pin|pins|awg)?$/', $t, $m) !== 1) {
+        // 100nf / 10k / 25v / 1% / 2.54mm / 8p / 22awg（大小写保留：M=mega，m=milli）
+        if (preg_match('/^(\d+(?:\.\d+)?)(k|K|m|M|g|G|u|U|n|N|p|P|µ)?(ohm|Ω|r|f|h|v|vac|vdc|a|ma|w|%|c|℃|mm|pin|pins|p|awg)?$/i', $t, $m) !== 1) {
             return null;
         }
         $num = (float) $m[1];
@@ -190,11 +200,11 @@ final class SpecQueryParser
         // 无单位：数值按前缀缩放，单位交给品类默认（电阻 10k / 电容 33p / 连接器 2.54）
         return [$num * $mult, $unit];
     }
-
     private static function prefix(string $p): float
     {
-        return match (strtolower($p)) {
-            'k' => 1e3, 'm' => 1e-3, 'g' => 1e9, 'u', 'µ' => 1e-6, 'n' => 1e-9, 'p' => 1e-12,
+        return match ($p) {
+            'k', 'K' => 1e3, 'M' => 1e6, 'm' => 1e-3, 'G', 'g' => 1e9,
+            'u', 'U', 'µ' => 1e-6, 'n', 'N' => 1e-9, 'p', 'P' => 1e-12,
             default => 1.0,
         };
     }
@@ -213,6 +223,9 @@ final class SpecQueryParser
         }
         if (in_array($u, ['vac', 'vdc'], true)) {
             return 'voltage_v';
+        }
+        if ($u === 'b') {
+            return 'capacity';
         }
         return self::UNIT_METRIC[$u] ?? null;
     }
@@ -251,9 +264,18 @@ final class SpecQueryParser
         if ($u === '%' || $u === 'mm' || $u === 'c') {
             return rtrim(rtrim(number_format($v, 2, '.', ''), '0'), '.') . $u;
         }
+        if ($metric === 'capacity') {
+            foreach ([[1e9, 'G'], [1e6, 'M'], [1e3, 'K']] as [$scale, $ptx]) {
+                $scaled = $v / $scale;
+                if ($scaled >= 1 && $scaled < 1000) {
+                    return rtrim(rtrim(number_format($scaled, 2, '.', ''), '0'), '.') . $ptx . 'b';
+                }
+            }
+            return rtrim(rtrim(number_format($v, 2, '.', ''), '0'), '.') . 'b';
+        }
         // 选合适前缀（用成对数组，避免浮点做数组键被转成 int）
         $prefixes = [
-            [1e9, 'g'], [1e6, 'm'], [1e3, 'k'], [1.0, ''],
+            [1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1.0, ''],
             [1e-3, 'm'], [1e-6, 'u'], [1e-9, 'n'], [1e-12, 'p'],
         ];
         foreach ($prefixes as [$scale, $ptx]) {

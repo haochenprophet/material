@@ -8,41 +8,41 @@ declare(strict_types=1);
 return array (
   'meta' => 
   array (
-    'generated_at' => '2026-11-28T22:11:13+08:00',
-    'rounds' => 60,
-    'seed' => 7,
+    'generated_at' => '2026-11-28T22:23:21+08:00',
+    'rounds' => 120,
+    'seed' => 5,
     'baseline' => 
     array (
-      'reward' => 0.49613,
-      'success' => 0.5352,
-      'steps' => 1.057,
-      'top1' => 0.8114,
-      'unreachable' => 0.4648,
-      'n' => 426,
+      'reward' => 0.64153,
+      'success' => 0.75,
+      'steps' => 2.111,
+      'top1' => 0.6056,
+      'unreachable' => 0.25,
+      'n' => 480,
     ),
     'best' => 
     array (
-      'reward' => 0.49574,
-      'success' => 0.5352,
-      'steps' => 1.11,
-      'top1' => 0.9035,
-      'unreachable' => 0.4648,
-      'n' => 426,
+      'reward' => 0.70087,
+      'success' => 0.75,
+      'steps' => 1.166,
+      'top1' => 0.6944,
+      'unreachable' => 0.25,
+      'n' => 480,
     ),
-    'improvement' => -0.1,
+    'improvement' => 9.2,
     'knobs' => 
     array (
-      'query' => true,
-      'chips' => 2,
+      'query' => false,
+      'chips' => 3,
       'visible' => 8,
       'order' => 'gain',
-      'rank' => 'price',
+      'rank' => 'persona',
     ),
   ),
-  'query' => true,
-  'chips' => 2,
+  'query' => false,
+  'chips' => 3,
   'visible' => 8,
-  'rank' => 'price',
+  'rank' => 'persona',
   'spec_order' => 
   array (
     'resistor' => 
@@ -56,8 +56,8 @@ return array (
     'capacitor' => 
     array (
       0 => 'capacitance',
-      1 => 'voltage',
-      2 => 'tolerance',
+      1 => 'tolerance',
+      2 => 'voltage',
       3 => 'dielectric',
       4 => 'footprint',
     ),
@@ -71,26 +71,26 @@ return array (
     ),
     'connector' => 
     array (
-      0 => 'pins',
-      1 => 'pitch',
+      0 => 'pitch',
+      1 => 'pins',
       2 => 'footprint',
       3 => 'mount',
       4 => 'subcategory',
     ),
     'discrete' => 
     array (
-      0 => 'subcategory',
-      1 => 'voltage',
-      2 => 'current',
-      3 => 'rds',
+      0 => 'voltage',
+      1 => 'current',
+      2 => 'rds',
+      3 => 'subcategory',
       4 => 'footprint',
     ),
     'ic' => 
     array (
-      0 => 'pins',
-      1 => 'subcategory',
-      2 => 'footprint',
-      3 => 'voltage',
+      0 => 'voltage',
+      1 => 'pins',
+      2 => 'subcategory',
+      3 => 'footprint',
     ),
     'cpu' => 
     array (
@@ -101,9 +101,9 @@ return array (
     ),
     'chipset' => 
     array (
-      0 => 'subcategory',
-      1 => 'footprint',
-      2 => 'voltage',
+      0 => 'voltage',
+      1 => 'subcategory',
+      2 => 'footprint',
     ),
     'memory' => 
     array (
@@ -115,107 +115,107 @@ return array (
     'programmable' => 
     array (
       0 => 'pins',
-      1 => 'subcategory',
-      2 => 'capacity',
+      1 => 'capacity',
+      2 => 'subcategory',
       3 => 'footprint',
     ),
     'communication' => 
     array (
-      0 => 'subcategory',
-      1 => 'frequency',
+      0 => 'frequency',
+      1 => 'subcategory',
       2 => 'footprint',
       3 => 'mount',
     ),
     'system' => 
     array (
-      0 => 'subcategory',
+      0 => 'current',
       1 => 'voltage',
-      2 => 'current',
+      2 => 'subcategory',
       3 => 'footprint',
     ),
     'mechanical' => 
     array (
-      0 => 'subcategory',
+      0 => 'length',
       1 => 'pitch',
-      2 => 'length',
+      2 => 'subcategory',
       3 => 'footprint',
     ),
     'optoelectronics' => 
     array (
-      0 => 'subcategory',
-      1 => 'voltage',
-      2 => 'current',
+      0 => 'voltage',
+      1 => 'current',
+      2 => 'subcategory',
       3 => 'footprint',
     ),
     'mobile-parts' => 
     array (
-      0 => 'pins',
-      1 => 'subcategory',
-      2 => 'footprint',
-      3 => 'voltage',
+      0 => 'voltage',
+      1 => 'pins',
+      2 => 'subcategory',
+      3 => 'footprint',
     ),
     'automotive' => 
     array (
-      0 => 'subcategory',
-      1 => 'voltage',
-      2 => 'current',
-      3 => 'temp',
+      0 => 'voltage',
+      1 => 'current',
+      2 => 'temp',
+      3 => 'subcategory',
       4 => 'footprint',
     ),
     'robotics' => 
     array (
-      0 => 'pins',
-      1 => 'subcategory',
-      2 => 'voltage',
-      3 => 'current',
+      0 => 'voltage',
+      1 => 'current',
+      2 => 'pins',
+      3 => 'subcategory',
     ),
     'home-appliances' => 
     array (
-      0 => 'subcategory',
-      1 => 'voltage',
-      2 => 'current',
+      0 => 'voltage',
+      1 => 'current',
+      2 => 'subcategory',
       3 => 'footprint',
     ),
     'iot' => 
     array (
-      0 => 'subcategory',
-      1 => 'frequency',
-      2 => 'voltage',
+      0 => 'frequency',
+      1 => 'voltage',
+      2 => 'subcategory',
       3 => 'footprint',
     ),
     'power-battery' => 
     array (
-      0 => 'subcategory',
-      1 => 'voltage',
-      2 => 'current',
+      0 => 'voltage',
+      1 => 'current',
+      2 => 'subcategory',
       3 => 'footprint',
     ),
     'sensors' => 
     array (
-      0 => 'subcategory',
-      1 => 'voltage',
-      2 => 'footprint',
-      3 => 'pins',
+      0 => 'voltage',
+      1 => 'pins',
+      2 => 'subcategory',
+      3 => 'footprint',
     ),
     'display-touch' => 
     array (
-      0 => 'pins',
-      1 => 'subcategory',
-      2 => 'size',
+      0 => 'size',
+      1 => 'pins',
+      2 => 'subcategory',
       3 => 'resolution',
     ),
     'rf-antenna' => 
     array (
-      0 => 'subcategory',
-      1 => 'frequency',
+      0 => 'frequency',
+      1 => 'subcategory',
       2 => 'footprint',
     ),
     'cable-wire' => 
     array (
-      0 => 'subcategory',
-      1 => 'awg',
-      2 => 'cores',
-      3 => 'length',
+      0 => 'cores',
+      1 => 'length',
+      2 => 'awg',
+      3 => 'subcategory',
     ),
   ),
 );

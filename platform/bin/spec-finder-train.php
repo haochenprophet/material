@@ -35,15 +35,12 @@ $byCat = [];
 foreach ($targets as $idx => $t) {
     $byCat[(string) $t['cat']][] = $t;
 }
-/* 训练/评估集与留出集按索引奇偶切分，避免“在同一批目标上自证” */
+/* 评估集/留出集：每品类各取 20 个目标（分层抽样），避免在同一批目标上自证，也控制计算量 */
 $evalSet = [];
 $holdout = [];
-foreach ($targets as $idx => $t) {
-    if ($idx % 2 === 0) {
-        $evalSet[] = $t;
-    } else {
-        $holdout[] = $t;
-    }
+foreach ($byCat as $catTargets) {
+    $evalSet = array_merge($evalSet, array_slice($catTargets, 0, 20));
+    $holdout = array_merge($holdout, array_slice($catTargets, 20, 20));
 }
 
 $space = [
@@ -129,7 +126,8 @@ for ($round = 1; $round <= $rounds; $round++) {
     }
     $batch = $sample($subset);
     $res = SpecFinderSimulator::evaluate($policy, $batch);
-    if ($best === null || $res['reward'] > $bestSampleReward) {
+    // 只有“样本评估明显更好”才做全量评估，控制 1000+ 轮的总耗时
+    if ($best === null || $res['reward'] > $bestSampleReward + 0.004) {
         $full = $evaluateFull($policy);
         if ($bestFull === null || $full['reward'] > $bestFull['reward']) {
             $best = $policy;
