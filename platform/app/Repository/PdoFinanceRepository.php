@@ -19,12 +19,13 @@ final class PdoFinanceRepository
         } else {
             $where = 'buyer_org_id=?'; $arg = $orgId;
         }
+        $filter = "{$where} AND status<>'cancelled'";
         $stmt = $this->pdo->prepare("SELECT COUNT(*) AS orders, COALESCE(SUM(total),0) AS total, COALESCE(SUM(paid_amount),0) AS paid, COALESCE(SUM(refund_amount),0) AS refunds,
             COALESCE(SUM(CASE WHEN status IN ('completed','received') THEN 1 ELSE 0 END),0) AS completed,
             COALESCE(SUM(CASE WHEN status='pending_payment' THEN 1 ELSE 0 END),0) AS pending_orders,
             COALESCE(SUM(CASE WHEN status IN ('pending_payment','after_sales') THEN CASE WHEN total-paid_amount-refund_amount>0 THEN total-paid_amount-refund_amount ELSE 0 END ELSE 0 END),0) AS outstanding,
-            (SELECT COALESCE(SUM(l.qty),0) FROM sales_order_line l JOIN sales_order lo ON lo.id=l.order_id WHERE lo.{$where}) AS items
-            FROM sales_order WHERE {$where}");
+            (SELECT COALESCE(SUM(l.qty),0) FROM sales_order_line l JOIN sales_order lo ON lo.id=l.order_id WHERE lo.{$filter}) AS items
+            FROM sales_order WHERE {$filter}");
         $stmt->execute([$arg, $arg]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
         $items = (float) ($row['items'] ?? 0);
@@ -59,7 +60,7 @@ final class PdoFinanceRepository
         $stmt = $this->pdo->prepare("SELECT COUNT(*) AS orders, COALESCE(SUM(total),0) AS gross, COALESCE(SUM(paid_amount),0) AS paid, COALESCE(SUM(refund_amount),0) AS refunds,
             COALESCE(SUM(CASE WHEN status IN ('completed','received') THEN 1 ELSE 0 END),0) AS completed,
             COALESCE(SUM(CASE WHEN status='pending_payment' THEN 1 ELSE 0 END),0) AS pending_orders
-            FROM sales_order WHERE seller_org_id=?");
+            FROM sales_order WHERE seller_org_id=? AND status<>'cancelled'");
         $stmt->execute([$sellerOrgId]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
         $settle = ['gross' => 0.0, 'commission' => 0.0, 'service' => 0.0, 'refund' => 0.0, 'net' => 0.0, 'paid' => 0.0, 'pending' => 0.0];

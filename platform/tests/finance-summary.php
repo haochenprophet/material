@@ -38,13 +38,16 @@ fin_check('买家平均单额', abs($b['avg_order'] - 600.0) < 0.001);
 fin_check('买家最近订单', count($repo->recentBuyerOrders(101)) === 3);
 
 $s = $repo->sellerSummary(201);
-fin_check('卖家成交/订单', abs($s['gross'] - 1500.0) < 0.001 && $s['orders'] === 2);
-fin_check('卖家佣金/服务费/净额', abs($s['commission'] - 90.0) < 0.001 && abs($s['service_fee'] - 18.0) < 0.001 && abs($s['net'] - 1692.0) < 0.001);
+fin_check('卖家成交/订单', abs($s['gross'] - 1500.0) < 0.001 && $s['orders'] === 2);fin_check('卖家佣金/服务费/净额', abs($s['commission'] - 90.0) < 0.001 && abs($s['service_fee'] - 18.0) < 0.001 && abs($s['net'] - 1692.0) < 0.001);
 fin_check('卖家已结算/待结算', abs($s['settled_paid'] - 1410.0) < 0.001 && abs($s['settle_pending'] - 282.0) < 0.001);
 fin_check('卖家最近结算', count($repo->recentSettlements(201)) === 2);
 fin_check('企业映射卖家 org', $repo->resolveSellerOrg(301) === 201);
 fin_check('无身份零值', $repo->buyerSummary(null)['orders'] === 0);
 fin_check('无 org 零值', $repo->sellerSummary(0)['orders'] === 0);
-
+$pdo->exec("INSERT INTO sales_order (order_no,buyer_user_id,buyer_org_id,seller_org_id,status,total,paid_amount,refund_amount,created_at) VALUES ('B4',101,0,201,'cancelled',999,999,0,'2026-11-04')");
+$bc = $repo->buyerSummary(101);
+$sc = $repo->sellerSummary(201);
+fin_check('取消订单不计入买家 GMV', $bc['orders'] === 3 && abs($bc['order_total'] - 1800.0) < 0.001 && abs($bc['paid'] - 1300.0) < 0.001);
+fin_check('取消订单不计入卖家成交', $sc['orders'] === 2 && abs($sc['gross'] - 1500.0) < 0.001);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
