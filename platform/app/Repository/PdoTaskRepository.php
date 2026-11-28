@@ -69,12 +69,12 @@ final class PdoTaskRepository
     public function hasPath(int $from, int $to): bool
     {
         $seen = []; $stack = [$from];
+        $stmt = $this->pdo->prepare('SELECT depends_on_id FROM sc_task_dependency WHERE task_id=?');
         while ($stack !== []) {
             $id = array_pop($stack);
             if ($id === $to && $from !== $to) { return true; }
             if (isset($seen[$id])) { continue; }
             $seen[$id] = true;
-            $stmt = $this->pdo->prepare('SELECT depends_on_id FROM sc_task_dependency WHERE task_id=?');
             $stmt->execute([$id]);
             foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) ?: [] as $next) { $stack[] = (int) $next; }
         }
