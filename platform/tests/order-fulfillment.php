@@ -25,5 +25,7 @@ $bad = false; try { $svc->receive('SO-1'); } catch (Throwable) { $bad = true; }
 of_check('重复收货拒绝', $bad);
 $settled = (new CommissionSettlementService($pdo))->settle('SO-1', '2026-11-01', '2026-11-30');
 of_check('发货后仍可结算', ($settled['settlement_no'] ?? '') !== '' && (string) $pdo->query('SELECT status FROM sales_order WHERE id=1')->fetchColumn() === 'completed');
+$settledAgain = (new CommissionSettlementService($pdo))->settle('SO-1', '2026-11-01', '2026-11-30');
+of_check('结算幂等返回既有佣金', $settledAgain['duplicate'] === true && abs($settledAgain['commission'] - $settled['commission']) < 0.001 && abs($settledAgain['service_fee'] - $settled['service_fee']) < 0.001);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

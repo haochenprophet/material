@@ -20,11 +20,18 @@ final class CommissionSettlementService
         $stmt->execute([$orderNo]);
         $order = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!is_array($order)) { throw new RuntimeException('订单不存在'); }
-        $existing = $this->pdo->prepare('SELECT s.settlement_no,s.net_amount FROM settlement_line sl JOIN settlement s ON s.id=sl.settlement_id WHERE sl.order_id=? ORDER BY sl.id DESC LIMIT 1');
+        $existing = $this->pdo->prepare('SELECT s.settlement_no,s.net_amount,s.gross_amount,s.commission,s.service_fee FROM settlement_line sl JOIN settlement s ON s.id=sl.settlement_id WHERE sl.order_id=? ORDER BY sl.id DESC LIMIT 1');
         $existing->execute([(int) $order['id']]);
         $dup = $existing->fetch(PDO::FETCH_ASSOC);
         if (is_array($dup)) {
-            return ['settlement_no' => (string) $dup['settlement_no'], 'gross' => (float) $order['total'], 'commission' => 0.0, 'service_fee' => 0.0, 'net' => (float) $dup['net_amount'], 'duplicate' => true];
+            return [
+                'settlement_no' => (string) $dup['settlement_no'],
+                'gross' => (float) $dup['gross_amount'],
+                'commission' => (float) $dup['commission'],
+                'service_fee' => (float) $dup['service_fee'],
+                'net' => (float) $dup['net_amount'],
+                'duplicate' => true,
+            ];
         }
         if (!in_array((string) $order['status'], ['paid', 'shipped', 'received'], true)) { throw new RuntimeException('只有已支付/已发货/已收货订单可结算'); }
         $gross = (float) $order['total'];
