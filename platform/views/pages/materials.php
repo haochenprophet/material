@@ -3,7 +3,7 @@ declare(strict_types=1);
 $rows = [];
 $summary = ['total' => 0, 'active' => 0, 'nrnd' => 0, 'eol' => 0];
 $canonicalRows = [];
-$canonicalSummary = ['total' => 0, 'listed' => 0, 'with_datasheet' => 0, 'missing_datasheet' => 0];
+$canonicalSummary = ['total' => 0, 'listed' => 0, 'with_datasheet' => 0, 'missing_datasheet' => 0, 'linked_datasheet' => 0, 'coverage' => null];
 $q = trim((string) ($_GET['q'] ?? ''));
 if (Database::configured()) {
     try {
@@ -57,7 +57,7 @@ else {
 }
 echo '</section>';
 
-echo '<section class="service-panel"><div class="section-head"><h3>平台真实物料库</h3><span>material 表 · ' . (int) $canonicalSummary['total'] . ' 条 · 已上架 ' . (int) $canonicalSummary['listed'] . ' · 有规格书 ' . (int) $canonicalSummary['with_datasheet'] . '</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h3>平台真实物料库</h3><span>material 表 · ' . (int) $canonicalSummary['total'] . ' 条 · 已上架 ' . (int) $canonicalSummary['listed'] . ' · 有规格书 ' . (int) $canonicalSummary['with_datasheet'] . ' · 文件覆盖 ' . ($canonicalSummary['coverage'] === null ? 'N/A' : (float) $canonicalSummary['coverage'] . '%') . '</span></div>';
 if ($canonicalRows === []) {
     echo '<p class="hint">真实物料库暂无记录。</p>';
 } else {
@@ -73,7 +73,7 @@ if ($canonicalRows === []) {
             $listingId > 0 ? '<a class="btn btn-sm" href="' . Cui::url('/p/' . $listingId) . '">查看商品</a>' : '—',
         ];
     }
-    echo CuiTable::render(['料号', '名称', '品类', '生命周期', '规格书', '入口'], $canonicalList);
+    echo CuiTable::render(['料号', '名称', '品类', '生命周期', '规格书状态', '入口'], $canonicalList);
     echo '<p class="hint">真实物料库按 material 表只读展示；新增/更新仍走上方 sc_material 表单，后续可合并为单一主数据写入口。</p>';
 }
 echo '</section>';

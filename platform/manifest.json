@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-28T19:18:20+08:00",
+    "generated_at": "2026-11-28T19:22:27+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1572,9 +1572,9 @@
             "mtime": "2026-11-25T19:11:43+08:00"
         },
         "app/Repository/PdoCanonicalMaterialRepository.php": {
-            "size": 1986,
-            "sha256": "8b5e490a11e4c119d7ada7eda60acf8b3ab204c201a682b4d5cd1caa8c5fde23",
-            "mtime": "2026-11-28T19:17:48+08:00"
+            "size": 2550,
+            "sha256": "1bd6b8ba5e7b53b0dfa0d62e6d1784c457d290edbc5cf33bedf9b6fe0b6ca40f",
+            "mtime": "2026-11-28T19:22:19+08:00"
         },
         "app/Repository/PdoCategoryCatalogRepository.php": {
             "size": 5602,
@@ -4656,6 +4656,11 @@
             "sha256": "cca05b76b2eb193e3e6823f416d0a2bf27de81d664f357c241c894fd5f2883ea",
             "mtime": "2026-11-28T19:18:15+08:00"
         },
+        "docs/EXECUTION-BATCH-39.md": {
+            "size": 1049,
+            "sha256": "f7518f0f2ca36260463b15b2bf3d5ffe47f3bcf7b611a598d5a81836a451869a",
+            "mtime": "2026-11-28T19:22:25+08:00"
+        },
         "docs/EXECUTION-BATCH-4.md": {
             "size": 1319,
             "sha256": "931948daf338463cb949b436892d41c58ec826a59abf16fe65f9297d91a144c9",
@@ -5289,7 +5294,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-28T19:15:00+08:00"
+            "mtime": "2026-11-28T19:18:57+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7362,9 +7367,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/canonical-materials.php": {
-            "size": 1579,
-            "sha256": "4ebef3acea45a3dd0d87cfc0ec06f1a6c6d48e608b59f072da16fad7437e11dd",
-            "mtime": "2026-11-28T19:18:15+08:00"
+            "size": 2076,
+            "sha256": "3813faaa2e4145befdd8c63cd72873e07202c6fd30082984749236fa3dff253a",
+            "mtime": "2026-11-28T19:22:19+08:00"
         },
         "tests/capacity-report.php": {
             "size": 1251,
@@ -9322,9 +9327,9 @@
             "mtime": "2026-11-27T00:07:40+08:00"
         },
         "views/pages/materials.php": {
-            "size": 6040,
-            "sha256": "6832ad1e4342c82c8fa5f21b3b1915d2e275a0a595a291a097e989aa0c0f5331",
-            "mtime": "2026-11-28T19:18:08+08:00"
+            "size": 6210,
+            "sha256": "b1cc121db47670d4642aff40df0856c1428a3c59de5c1a7eabd155d573eb0f1e",
+            "mtime": "2026-11-28T19:22:19+08:00"
         },
         "views/pages/merchant.php": {
             "size": 3269,
