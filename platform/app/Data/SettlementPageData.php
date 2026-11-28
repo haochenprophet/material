@@ -59,6 +59,10 @@ final class SettlementPageData
         if ($selectedCycle !== '' && !in_array($selectedCycle, self::CYCLES, true)) {
             $selectedCycle = '';
         }
+        $selectedOrderNo = strtoupper(trim((string) ($query['order_no'] ?? '')));
+        if ($selectedOrderNo !== '' && preg_match('/^SO-[A-Z0-9-]{6,36}$/', $selectedOrderNo) !== 1) {
+            $selectedOrderNo = '';
+        }
         $byStatus = (array) ($summary['by_status'] ?? []);
         $tabs = [];
         foreach (self::FILTERS as $candidate) {
@@ -113,6 +117,7 @@ final class SettlementPageData
             'filters' => [
                 'status' => $selectedStatus === 'all' ? '' : $selectedStatus,
                 'cycle' => $selectedCycle,
+                'order_no' => $selectedOrderNo,
                 'q' => (string) ($query['q'] ?? ''),
             ],
             'cycles' => self::CYCLES,
@@ -302,7 +307,7 @@ final class SettlementPageData
     private static function filterUrl(array $query, array $patch): string
     {
         $params = [];
-        foreach (['status', 'cycle'] as $key) {
+        foreach (['status', 'cycle', 'order_no', 'q'] as $key) {
             if (array_key_exists($key, $patch)) {
                 if ($patch[$key] !== null && $patch[$key] !== '') {
                     $params[$key] = (string) $patch[$key];

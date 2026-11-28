@@ -79,6 +79,8 @@ echo '<div class="st-toolbar">';
 echo '<form class="filter-bar" data-settlement-filter role="search" method="get" action="' . Cui::url('/finance/settlements') . '">';
 echo '<label class="sr-only" for="st-q">搜索结算编号、订单编号或卖家</label>';
 echo '<input class="input" id="st-q" type="search" name="q" value="' . CuiHtml::e($model['filters']['q']) . '" placeholder="搜索结算编号 / 订单 / 卖家" autocomplete="off">';
+echo '<label class="sr-only" for="st-order-no">按订单号筛选</label>';
+echo '<input class="input" id="st-order-no" type="search" name="order_no" value="' . CuiHtml::e((string) ($model['filters']['order_no'] ?? '')) . '" placeholder="订单号 SO-..." autocomplete="off">';
 echo '<label class="sr-only" for="st-cycle">按周期筛选</label>';
 echo '<select class="input" id="st-cycle" name="cycle"><option value="">全部周期</option>';
 foreach ($model['cycles'] as $cycle) {
