@@ -143,6 +143,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 83 | `app/Repository/PdoFileRepository.php` | 公开规格书/对象文件/反查关联异常被静默吞掉，页面只显示空 | 失败写 warning 日志，保留空结果降级 | file-management 86 PASS |
 | 84 | `app/Repository/PdoSalesOrderRepository.php` | MySQL 同状态更新 rowCount=0 被误判为“订单不存在” | rowCount=0 时回查订单，存在即视为幂等成功 | sales-order-persistence 14 PASS |
 | 85 | `app/Repository/PdoTradeRiskRepository.php` | 风控规则同状态启停时 MySQL rowCount=0 被误判“规则不存在” | rowCount=0 时回查规则，存在即幂等成功 | batch22-risk-control 114 PASS |
+| 86 | 企业名录/店铺商品 `setStatus` | MySQL 同状态更新 rowCount=0 返回 false，后台重复点击报失败 | rowCount=0 时回查并比对目标状态，存在即幂等成功 | 企业 77 / 店铺 75 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

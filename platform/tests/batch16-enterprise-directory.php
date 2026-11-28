@@ -91,6 +91,7 @@ $summary = $repo->summary();
 ed_check('公开汇总', $summary['total'] === 3 && $summary['active'] === 2 && $summary['buyers'] === 1);
 ed_check('规模分组', count($repo->byScale()) >= 1);
 $repo->setStatus((int) $id1, 'active');
+ed_check('同状态幂等', $repo->setStatus((int) $id1, 'active') === true);
 ed_check('状态流转', $repo->findById((int) $id1, true) !== null && $repo->summary()['active'] === 3);
 $summaryAfter = $repo->summary();
 ed_check('both 企业同时计入买卖家', $summaryAfter['buyers'] === 2 && $summaryAfter['sellers'] === 2);

@@ -246,8 +246,13 @@ final class PdoStoreProductDirectoryRepository
         if (!in_array($status, self::STATUSES, true)) { throw new InvalidArgumentException('商品状态非法'); }
         $stmt = $this->pdo->prepare('UPDATE sc_store_product_directory SET status=? WHERE id=?');
         $stmt->execute([$status, $id]);
-        if ($stmt->rowCount() > 0) { SearchCacheInvalidator::search(); }
-        return $stmt->rowCount() > 0;
+        if ($stmt->rowCount() > 0) {
+            SearchCacheInvalidator::search();
+            return true;
+        }
+        // MySQL 同状态更新 rowCount=0：存在即幂等成功。
+        $row = $this->findProduct($id);
+        return $row !== null && (string) $row['status'] === $status;
     }
 
     /** @return array{0:array<int,string>,1:array<int,mixed>} */

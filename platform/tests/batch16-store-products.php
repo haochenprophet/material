@@ -100,6 +100,7 @@ sp_check('分面：类目/品牌/店铺', count($facets['categories']) >= 2 && c
 $summary = $repo->summary();
 sp_check('汇总统计', $summary['products'] === 4 && $summary['stores'] === 3 && $summary['listed'] === 3 && $summary['out_of_stock'] === 0);
 sp_check('状态流转', $repo->setStatus($p1, 'delisted') === true && $repo->count(['status' => 'all']) === 4);
+sp_check('同状态幂等', $repo->setStatus($p1, 'delisted') === true);
 sp_check('仓储规则 4 条', count(PdoStoreProductDirectoryRepository::rules()) === 4);
 $repo->setStatus($p1, 'listed');
 
