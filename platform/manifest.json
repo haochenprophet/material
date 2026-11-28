@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T04:35:57+08:00",
+    "generated_at": "2026-11-29T04:39:27+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5307,9 +5307,9 @@
             "mtime": "2026-11-28T22:46:20+08:00"
         },
         "docs/PHP-FULLSTACK-OPTIMIZATION-LOOP.md": {
-            "size": 27156,
-            "sha256": "d6992176664c9c767602c8473a8b05969cc93fc5ad7f2c0bb9e2782686a91a2c",
-            "mtime": "2026-11-29T04:29:15+08:00"
+            "size": 27398,
+            "sha256": "3ae8f5aa65084481b4c2f2775fdbd42156e31b0d7701bdfc9c47723aa7a7a614",
+            "mtime": "2026-11-29T04:39:17+08:00"
         },
         "docs/PRESENCE-CACHE.md": {
             "size": 525,
@@ -5499,7 +5499,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T04:29:45+08:00"
+            "mtime": "2026-11-29T04:36:26+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9497,9 +9497,9 @@
             "mtime": "2026-11-28T20:42:08+08:00"
         },
         "views/pages/files.php": {
-            "size": 12131,
-            "sha256": "38aa2bb604d058f4779c59699d2249fd213d01e3c3ee7201c7c475a8808f3d0c",
-            "mtime": "2026-11-28T20:47:23+08:00"
+            "size": 12173,
+            "sha256": "666963f6361a3513678c4247ac03b9f75176292f96f76a784c1aa6cd671de96a",
+            "mtime": "2026-11-29T04:39:05+08:00"
         },
         "views/pages/finance-credit.php": {
             "size": 15231,

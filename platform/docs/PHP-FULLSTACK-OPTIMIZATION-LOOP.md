@@ -170,6 +170,7 @@ docs/PHP-AUDIT-INVENTORY.csv
 | 110 | `app/Repository/PdoBuyerCrmRepository.php` `views/pages/customers.php` | 商机管道一次拉全表并全部渲染，商机多时页面线性膨胀 | opportunities 默认 LIMIT 200（上限500），页面标注“最近” | buyer-crm 9 / ui-system 46 PASS |
 | 111 | `app/Repository/PdoSupplierRepository.php` `views/pages/suppliers.php` | 供应商页全量拉取，且每个供应商再查资质/质量/交付/价格统计，N+1 放大 | suppliers 默认 LIMIT 100（上限500），页面标注“最近” | supplier-master 9 / supplier-qualification 32 PASS |
 | 112 | 供应商资质/评分卡批量查询 | 供应商列表每个 4 次统计查询，最坏 1+4N | 新增 qualificationsBatch / qualityStatsBatch / deliveryStatsBatch / priceStatsBatch，页面固定 6 次查询 | supplier-scorecard-repo 7 / supplier-master 10 / ui-system 46 PASS |
+| 113 | `views/pages/files.php` | 文件页 summary 已含 active/trashed 字节，仍额外调用 usedBytes 重复统计 | 配额已用空间直接取 summary 两字段之和，少 1 次查询 | file-management-e2e 125 / ui-system 46 PASS |
 
 ## 队列（按审计风险/体量排序，逐批推进）
 

@@ -52,7 +52,7 @@ if (!Database::configured()) {
         $shared = $repo->listSharedWithUser($uid, $enterpriseId);
         $trashed = $repo->listTrashed($uid);
         $summary = $repo->summary($uid);
-        $used = $repo->usedBytes($uid);
+        $used = (int) $summary['active_bytes'] + (int) $summary['trashed_bytes'];
         $quota = $repo->quotaBytes();
     } catch (Throwable $e) {
         AppLog::error(__FILE__, $e);
