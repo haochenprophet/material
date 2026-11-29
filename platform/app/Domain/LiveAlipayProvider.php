@@ -22,6 +22,7 @@ final class LiveAlipayProvider implements PaymentProviderInterface
             'method' => 'alipay.trade.page.pay', 'format' => 'JSON', 'charset' => 'utf-8',
             'sign_type' => 'RSA2', 'timestamp' => date('Y-m-d H:i:s'), 'version' => '1.0',
             'notify_url' => (string) ($order['notify_url'] ?? ''),
+            'return_url' => (string) ($order['return_url'] ?? ($this->config['return_url'] ?? '')),
             'biz_content' => json_encode([
                 'out_trade_no' => (string) ($order['out_trade_no'] ?? ''),
                 'total_amount' => number_format((float) ($order['amount'] ?? 0), 2, '.', ''),

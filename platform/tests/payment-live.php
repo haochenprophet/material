@@ -39,8 +39,8 @@ if (!$exported) {
 pl_check('测试 RSA 密钥生成', $exported && is_file($privateFile) && is_file($publicFile));
 
 $provider = new LiveAlipayProvider(['app_id' => '2026TEST', 'gateway' => 'https://openapi.alipay.com/gateway.do', 'private_key_path' => $privateFile, 'alipay_public_key_path' => $publicFile]);
-$form = $provider->create(['out_trade_no' => 'GW-LIVE-TEST', 'amount' => 100.5, 'subject' => '测试账单', 'notify_url' => '/demands/pay/notify/alipay']);
-pl_check('支付宝 RSA2 页面支付签名', ($form['form_params']['sign'] ?? '') !== '' && ($form['form_params']['sign_type'] ?? '') === 'RSA2' && str_contains((string) $form['form_params']['biz_content'], '100.50'));
+$form = $provider->create(['out_trade_no' => 'GW-LIVE-TEST', 'amount' => 100.5, 'subject' => '测试账单', 'notify_url' => 'https://example.test/notify', 'return_url' => 'https://example.test/return']);
+pl_check('支付宝 RSA2 页面支付签名', ($form['form_params']['sign'] ?? '') !== '' && ($form['form_params']['sign_type'] ?? '') === 'RSA2' && str_contains((string) $form['form_params']['biz_content'], '100.50') && ($form['form_params']['return_url'] ?? '') === 'https://example.test/return');
 
 $notify = ['out_trade_no' => 'GW-LIVE-TEST', 'trade_no' => 'ALI-TRADE-1', 'trade_status' => 'TRADE_SUCCESS', 'total_amount' => '100.50', 'sign_type' => 'RSA2'];
 $canonical = $notify; unset($canonical['sign'], $canonical['sign_type']); ksort($canonical);

@@ -50,6 +50,7 @@ final class MockPaymentGatewayService
         $result = $provider->create([
             'out_trade_no' => $outTradeNo, 'amount' => (float) $billing['amount'],
             'subject' => '需求账单 ' . $billNo, 'notify_url' => $notifyUrl,
+            'return_url' => Cui::absoluteUrl('/demands/finance'),
         ]);
         $now = date('Y-m-d H:i:s');
         $this->pdo->prepare('INSERT INTO sc_payment_gateway_order (provider,out_trade_no,payment_no,bill_no,rfq_no,amount,currency,status,trade_no,pay_url,raw_request,raw_response,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')

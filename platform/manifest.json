@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T03:50:53+08:00",
+    "generated_at": "2026-11-30T03:55:11+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1317,9 +1317,9 @@
             "mtime": "2026-11-26T09:38:39+08:00"
         },
         "app/Domain/LiveAlipayProvider.php": {
-            "size": 5366,
-            "sha256": "fe5160e226c70886ff73566787393a429aacb062bfe9304b31211f1a9e90abe5",
-            "mtime": "2026-11-30T00:46:37+08:00"
+            "size": 5466,
+            "sha256": "49e7dd828b4933f0305493db0e390d7e9b5619500715fd0ab19eb21c87f7057d",
+            "mtime": "2026-11-30T03:53:57+08:00"
         },
         "app/Domain/LiveRequirementAiProvider.php": {
             "size": 3802,
@@ -1467,9 +1467,9 @@
             "mtime": "2026-11-30T00:46:43+08:00"
         },
         "app/Domain/MockPaymentGatewayService.php": {
-            "size": 14069,
-            "sha256": "64ed739739ab6afe62aebf5a992ea1729d06b4390ad47dcf00d9dd7a4c63078f",
-            "mtime": "2026-11-30T03:49:28+08:00"
+            "size": 14135,
+            "sha256": "301124f01006b224f971a96e3597e030e3364c273b3ab25478cef5d0b77f8be6",
+            "mtime": "2026-11-30T03:53:57+08:00"
         },
         "app/Domain/MockRequirementAiProvider.php": {
             "size": 4967,
@@ -5822,9 +5822,9 @@
             "mtime": "2026-11-26T19:18:41+08:00"
         },
         "docs/PAYMENT-LIVE-CUTOVER.md": {
-            "size": 3655,
-            "sha256": "7c0d0453c1ca0bd551df03584a7d0c4d919798ace3a4963f0911f782d3c49f88",
-            "mtime": "2026-11-30T03:49:28+08:00"
+            "size": 3764,
+            "sha256": "9851c9a395094c1cf5303b101bb3baed8e9702d4d864859d0f6db7dc52af3221",
+            "mtime": "2026-11-30T03:54:02+08:00"
         },
         "docs/PAYMENT-SANDBOX.md": {
             "size": 1401,
@@ -6069,7 +6069,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T03:46:44+08:00"
+            "mtime": "2026-11-30T03:51:22+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8747,9 +8747,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/payment-live.php": {
-            "size": 8366,
-            "sha256": "a0d1ce8f524c761cf274f2a26797f1421ed5d1a01391289af09db8f98b81b410",
-            "mtime": "2026-11-30T00:51:22+08:00"
+            "size": 8494,
+            "sha256": "5bed11f54bfd0fea565934876c2bd14957de5ac583ea8d99f83c6f4608ad359c",
+            "mtime": "2026-11-30T03:53:57+08:00"
         },
         "tests/payment-reconciliation.php": {
             "size": 20995,

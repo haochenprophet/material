@@ -17,6 +17,8 @@ PAYMENT_NOTIFY_BASE_URL=https://your-domain.example
 
 未配置时按当前请求 Host 生成；生产建议显式配置，避免反代 Host 不一致。
 
+支付宝页面支付会带 `return_url` 回到需求财务；未配置时使用当前站点绝对地址。
+
 要求：
 
 ```text
