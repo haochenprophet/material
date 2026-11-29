@@ -214,6 +214,10 @@ final class DemandCenterAction
                 $out = $result['result'] ?? [];
                 Cui::flash('demand_notice', '自动化 ' . $result['run_no'] . ' 完成：冻结买家 ' . (int) ($out['credit_freeze']['frozen'] ?? 0) . '，匹配流水 ' . (int) ($out['bank_reconcile']['matched'] ?? 0) . '，催收任务 ' . (int) ($out['collection']['created'] ?? 0) . '，结算草稿 ' . count((array) ($out['settlement_automation']['created'] ?? [])));
                 $redirect = '/demands/finance';
+            } elseif ($path === '/demands/automation/retry') {
+                $result = (new DemandAutomationScheduler(Database::pdo()))->retry((string) ($_POST['run_no'] ?? ''), (int) ($viewer['id'] ?? 0));
+                Cui::flash('demand_notice', '自动化重试 ' . $result['run_no'] . '：' . $result['status']);
+                $redirect = '/demands/finance';
             } elseif ($path === '/demands/collection/run') {
                 $result = (new DemandCollectionService(Database::pdo()))->scan(true);
                 Cui::flash('demand_notice', '催收扫描完成：新建 ' . (int) $result['created'] . '，更新 ' . (int) $result['updated'] . '，通知 ' . (int) $result['notified']);

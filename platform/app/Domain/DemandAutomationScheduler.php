@@ -35,6 +35,16 @@ final class DemandAutomationScheduler
         return ['run_no' => $runNo, 'status' => $status, 'duration_ms' => $duration, 'result' => $result, 'error' => $error];
     }
 
+    /** @return array<string,mixed> */
+    public function retry(string $runNo, int $actorId = 0): array
+    {
+        $stmt = $this->pdo->prepare('SELECT trigger_type FROM sc_demand_automation_run WHERE run_no=? LIMIT 1');
+        $stmt->execute([$runNo]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) { throw new RuntimeException('自动化运行不存在'); }
+        return $this->run('retry:' . (string) ($row['trigger_type'] ?? 'ui'), true, null, $actorId);
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function recent(int $limit = 20): array
     {

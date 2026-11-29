@@ -376,8 +376,14 @@ if (($model['automation_runs'] ?? []) !== []) {
         . '<div class="kpi"><b>' . (int) ($monitor['avg_duration_ms'] ?? 0) . 'ms</b><span>平均耗时</span><em>' . (int) ($monitor['skipped'] ?? 0) . ' 次跳过</em></div>'
         . '</div>';
     $rows = [];
-    foreach ($model['automation_runs'] as $run) { $rows[] = [$e($run['run_no']), $e($run['trigger_type']), CuiBadge::render((string) $run['status'], $run['status'] === 'success' ? 'ok' : 'warn'), (int) $run['duration_ms'] . ' ms', $e((string) ($run['error_message'] ?? ''))]; }
-    echo '<div class="table-wrap">' . CuiTable::render(['运行号', '触发', '状态', '耗时', '错误'], $rows) . '</div></div>';
+    foreach ($model['automation_runs'] as $run) {
+        $retry = '';
+        if ((string) $run['status'] === 'failed' && in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true)) {
+            $retry = '<form method="post" action="' . Cui::url('/demands/automation/retry') . '" style="display:inline">' . Cui::csrfField() . '<input type="hidden" name="run_no" value="' . $e((string) $run['run_no']) . '"><button class="btn btn-sm" type="submit">重试</button></form>';
+        }
+        $rows[] = [$e($run['run_no']), $e($run['trigger_type']), CuiBadge::render((string) $run['status'], $run['status'] === 'success' ? 'ok' : 'warn'), (int) $run['duration_ms'] . ' ms', $e((string) ($run['error_message'] ?? '')), $retry];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['运行号', '触发', '状态', '耗时', '错误', '操作'], $rows) . '</div></div>';
 }
 if (($model['channel_recon'] ?? []) !== []) {
     $recon = $model['channel_recon'];
