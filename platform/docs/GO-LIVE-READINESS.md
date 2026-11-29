@@ -20,7 +20,7 @@
 
 | 项目 | 结果 |
 |---|---|
-| demand-center | 111 PASS |
+| demand-center | 114 PASS |
 | demand-center-ui | 26 PASS |
 | payment-live | 14 PASS |
 | security-hardening | 19 PASS |
