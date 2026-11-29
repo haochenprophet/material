@@ -60,6 +60,15 @@ if ($page['state'] === 'error') {
 } elseif ($stores === []) {
     echo CuiEmpty::render('暂无商家', '配置数据库/完成商家入驻后会显示商家商城。');
 } else {
+    $shopProductTotal = 0; $shopStockTotal = 0; $shopMinPrices = [];
+    foreach ($stores as $shopRow) {
+        $shopProductTotal += (int) ($shopRow['product_count'] ?? 0);
+        $shopStockTotal += (int) ($shopRow['in_stock_count'] ?? 0);
+        if ((float) ($shopRow['min_price'] ?? 0) > 0) { $shopMinPrices[] = (float) $shopRow['min_price']; }
+    }
+    echo '<div class="shop-insight" role="status"><span><b>' . count($stores) . '</b> 家商城</span><span><b>' . $shopProductTotal . '</b> 件在售</span><span><b>' . $shopStockTotal . '</b> 件有货</span>';
+    if ($shopMinPrices !== []) { echo '<span>起价低至 <b>¥' . number_format(min($shopMinPrices), 2) . '</b></span>'; }
+    echo '<span class="shop-insight-next"><a class="link" href="' . Cui::url('/demands?tab=publish') . '">批量询价 →</a></span></div>';
     echo '<div class="shop-grid">';
     foreach ($stores as $s) {
         if (!empty($s['legacy'])) {
@@ -74,7 +83,7 @@ if ($page['state'] === 'error') {
                 . '<div class="credit-pill credit-' . CuiHtml::e(strtolower($grade)) . '">' . CuiHtml::e($grade) . '<small>' . $score . '</small></div></div>'
                 . '<div class="shop-stats"><span>★ ' . number_format($rating, 1) . '</span><span>' . (int) ($row['review_count'] ?? 0) . ' 条点评</span><span>' . (int) ($row['live_listings'] ?? 0) . ' 件在售</span></div>'
                 . '<p class="muted">' . CuiHtml::e((string) ($row['description'] ?? '')) . '</p>'
-                . CuiButton::render(['label' => '进入商城', 'variant' => 'primary', 'href' => '/shop/' . rawurlencode((string) $row['slug'])])
+                . '<div class="shop-actions">' . CuiButton::render(['label' => '进入商城', 'variant' => 'primary', 'href' => '/shop/' . rawurlencode((string) $row['slug'])]) . '<a class="link" href="' . Cui::url('/demands?tab=publish') . '">批量询价 →</a></div>'
             );
             continue;
         }
@@ -82,7 +91,7 @@ if ($page['state'] === 'error') {
             . '<h3 class="shop-name"><a href="' . Cui::url((string) $s['url']) . '">' . CuiHtml::e((string) $s['store_name']) . '</a></h3>'
             . '<p class="muted small">' . CuiHtml::e((string) $s['store_slug']) . ' · 商品 ' . (int) $s['product_count'] . ' 件 · 有货 ' . (int) $s['in_stock_count'] . ' 件</p>'
             . '<div class="shop-stats"><span>起价 ' . CuiHtml::e((string) $s['min_price_text']) . '</span><span>' . (int) $s['product_count'] . ' 件在售</span></div>'
-            . CuiButton::render(['label' => '进入商城', 'variant' => 'primary', 'href' => (string) $s['url']])
+            . '<div class="shop-actions">' . CuiButton::render(['label' => '进入商城', 'variant' => 'primary', 'href' => (string) $s['url']]) . '<a class="link" href="' . Cui::url('/demands?tab=publish') . '">批量询价 →</a></div>'
             . '</article>';
     }
     echo '</div>';

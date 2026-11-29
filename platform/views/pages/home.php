@@ -43,6 +43,18 @@ echo '</div>';
 echo '<div class="cat-hub-foot"><span><b>' . count($categories) . '</b> 个品类</span><span><b>' . number_format($categoryTotal) . '</b> 条旧库样本</span><span>价格为演示参考 · 支持 BOM 配单</span></div>';
 echo '</section>';
 
+if (Auth::check() && (string) (Auth::user()['role'] ?? '') === 'buyer' && Database::configured()) {
+    $homeOverview = null;
+    try { $homeOverview = (new BuyerAccountOverviewService(Database::pdo()))->overview((int) Auth::id()); } catch (Throwable) {}
+    if (is_array($homeOverview)) {
+        echo '<section class="home-next" aria-labelledby="home-next-title"><div class="home-next-main"><span class="cat-kicker">YOUR NEXT STEP</span><h2 id="home-next-title">继续你的采购</h2><p>';
+        echo '待完善需求 <b>' . (int) $homeOverview['pending_demands'] . '</b> · 待处理报价 <b>' . (int) $homeOverview['pending_quotes'] . '</b> · 进行中订单 <b>' . (int) $homeOverview['active_orders'] . '</b> · 待支付 <b>' . (int) $homeOverview['pending_payments'] . '</b>';
+        echo '</p>';
+        if (($homeOverview['latest_demand']['title'] ?? '') !== '') { echo '<div class="home-next-latest">最近需求：<a href="/demands?tab=mine&rfq_no=' . rawurlencode((string) $homeOverview['latest_demand']['rfq_no']) . '">' . CuiHtml::e((string) $homeOverview['latest_demand']['title']) . '</a><span>' . CuiHtml::e((string) ($homeOverview['latest_demand']['status'] ?? '')) . '</span></div>'; }
+        echo '</div><div class="home-next-actions"><a class="btn btn-primary" href="' . Cui::url((string) $homeOverview['next']['href']) . '">' . CuiHtml::e((string) $homeOverview['next']['label']) . ' →</a><a class="btn" href="' . Cui::url('/search') . '">继续找料</a></div></section>';
+    }
+}
+
 /* 按规格找料：每类取旧库样本中最高频的规格特征，点一下直达已筛选品类页 */
 echo '<section class="spec-quick" aria-labelledby="spec-quick-head">';
 echo '<div class="spec-quick-head"><h2 id="spec-quick-head">按规格找料</h2><p>24 个大类的高频规格特征，点击直接进入已筛选结果，省去逐层点选</p></div>';
