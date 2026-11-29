@@ -41,7 +41,11 @@ final class DemandCenterAction
             } elseif ($path === '/demands/claim') {
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
                 $result = $service->claim($rfqNo, (string) ($_POST['message'] ?? ''), $viewer);
-                Cui::flash('demand_notice', $result['duplicate'] ? '你已承接该需求' : '已承接需求，可继续提交报价');
+                $msg = $result['duplicate'] ? '你已承接该需求' : '已承接需求，可继续提交报价';
+                if (!empty($result['deposit']['amount']) && (string) ($result['deposit']['status'] ?? '') === 'pending') {
+                    $msg .= '；需缴纳保证金 ¥' . number_format((float) $result['deposit']['amount'], 2) . '，平台确认后可报价';
+                }
+                Cui::flash('demand_notice', $msg);
                 $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo);
             } elseif ($path === '/demands/quote') {
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
@@ -52,6 +56,23 @@ final class DemandCenterAction
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
                 $service->close($rfqNo, (string) ($_POST['reason'] ?? ''), $viewer);
                 Cui::flash('demand_notice', '需求已关闭，供应商将无法继续承接');
+                $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/deposit') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $supplierId = (int) ($_POST['supplier_id'] ?? 0);
+                $service->confirmDeposit($rfqNo, $supplierId, $viewer, (string) ($_POST['note'] ?? ''));
+                Cui::flash('demand_notice', '保证金已确认，供应商现在可以报价');
+                $redirect = '/demands?tab=review&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/feedback') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $service->feedback($rfqNo, (int) ($_POST['rating'] ?? 0), (string) ($_POST['comment'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '复盘评分已提交');
+                $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/contract') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $quoteNo = strtoupper(trim((string) ($_POST['quote_no'] ?? '')));
+                $result = $service->createContract($rfqNo, $quoteNo, $viewer);
+                Cui::flash('demand_notice', '合同草稿已生成：' . (string) ($result['contract']['contract_no'] ?? ''));
                 $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo);
             } else {
                 throw new InvalidArgumentException('未知需求动作');

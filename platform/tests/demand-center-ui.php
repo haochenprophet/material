@@ -25,5 +25,16 @@ dcu_check('供应商承接与报价表单', str_contains($html, '承接需求') 
 dcu_check('平台审核表单', str_contains($html, '平台审核') && str_contains($html, '人工放行'));
 dcu_check('需求 Trace 列表', str_contains($html, '需求 Trace') && str_contains($html, 'review_approved'));
 dcu_check('无内联脚本', !str_contains($html, '<script>'));
+$model['recommendations'] = [['supplier_name' => '华强北供应链', 'reason' => '在售料号匹配：TE 170364-1', 'rating' => 4.8, 'lead_days' => 3]];
+$model['reminders'] = [['rfq_no' => 'RFQ-DEMO-0001', 'title' => '演示即将截止需求', 'days_left' => 2]];
+$model['detail']['rfq']['status'] = 'closed';
+$model['detail']['profile']['buyer_id'] = 1;
+$model['detail']['deposits'] = [['supplier_id' => 9, 'amount' => 6400, 'status' => 'pending', 'note' => '待确认', 'created_at' => date('Y-m-d H:i:s')]];
+$model['detail']['feedback'] = [['actor_role' => 'buyer', 'rating' => 5, 'comment' => '履约顺利', 'created_at' => date('Y-m-d H:i:s')]];
+ob_start();
+require PLATFORM_PATH . '/views/pages/demand-center.php';
+$html2 = (string) ob_get_clean();
+dcu_check('推荐供应商与到期提醒', str_contains($html2, '推荐供应商') && str_contains($html2, '即将截止'));
+dcu_check('保证金确认与复盘评分', str_contains($html2, '承接保证金') && str_contains($html2, '确认保证金') && str_contains($html2, '关闭后复盘'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

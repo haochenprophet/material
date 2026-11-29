@@ -42,6 +42,14 @@ if ($error !== null && $error !== '') {
 if (($model['error'] ?? '') !== '') {
     echo '<div class="alert alert-warn" role="alert">' . $e($model['error']) . '</div>';
 }
+if (($model['reminders'] ?? []) !== []) {
+    echo '<div class="alert alert-warn" role="status"><b>即将截止：</b>';
+    $reminderParts = [];
+    foreach ($model['reminders'] as $reminder) {
+        $reminderParts[] = '<a class="link" href="/demands?tab=square&rfq_no=' . $e(rawurlencode((string) $reminder['rfq_no'])) . '">' . $e($reminder['title']) . '</a>（' . (int) $reminder['days_left'] . ' 天）';
+    }
+    echo implode('、', $reminderParts) . '</div>';
+}
 
 echo '<div class="kpis demand-kpis">';
 foreach (($model['kpis'] ?? []) as $kpi) {
@@ -130,8 +138,14 @@ if ($detail === null) {
     echo '<div><span>报价截止</span><b>' . $e($rfq['deadline'] ?: '未设置') . '</b></div>';
     echo '<div><span>规格书</span><b>' . ($profile['datasheet_file_key'] !== '' ? '<a class="link" href="' . $e('/files/view?key=' . rawurlencode((string) $profile['datasheet_file_key'])) . '">查看规格书</a>' : '未关联') . '</b></div>';
     echo '</div>';
-    echo '<div class="demand-block"><h3>技术规格与核心要素</h3><pre class="demand-spec">' . $e($profile['spec_text']) . '</pre></div>';
-    echo '<div class="demand-block"><h3>品质与交付要求</h3><p>' . nl2br($e($profile['quality_requirements'])) . '</p></div>';
+    if (($model['recommendations'] ?? []) !== []) {
+        echo '<div class="demand-block"><h3>推荐供应商</h3><ul class="demand-recommend">';
+        foreach ($model['recommendations'] as $recommend) {
+            echo '<li><b>' . $e($recommend['supplier_name']) . '</b><small>' . $e($recommend['reason'] ?? '') . '</small><span>评分 ' . number_format((float) ($recommend['rating'] ?? 0), 1) . ' · 交期 ' . (int) ($recommend['lead_days'] ?? 0) . ' 天</span></li>';
+        }
+        echo '</ul></div>';
+    }
+    echo '<div class="demand-block"><h3>技术规格与核心要素</h3><pre class="demand-spec">' . $e($profile['spec_text']) . '</pre></div>';    echo '<div class="demand-block"><h3>品质与交付要求</h3><p>' . nl2br($e($profile['quality_requirements'])) . '</p></div>';
     echo '<div class="demand-block"><h3>需求物料</h3>';
     $lineRows = [];
     foreach ($detail['lines'] as $line) {
@@ -145,9 +159,30 @@ if ($detail === null) {
     } else {
         $quoteRows = [];
         foreach ($detail['quotes'] as $quote) {
-            $quoteRows[] = [$e($quote['supplier_name'] ?: $quote['supplier_code']), $e($quote['quote_no']), Cui::money((float) $quote['total_amount']), $e($quote['lead_days_max'] . ' 天'), CuiBadge::render((string) $quote['status'], 'warn'), $e($quote['submitted_at'])];
+            $attachLinks = [];
+            foreach (($quote['attachments'] ?? []) as $attachment) {
+                $attachLinks[] = '<a class="link" href="' . $e('/files/view?key=' . rawurlencode((string) $attachment['file_key'])) . '">' . $e($attachment['label'] ?: '规格书') . '</a>';
+            }
+            $quoteRows[] = [$e($quote['supplier_name'] ?: $quote['supplier_code']), $e($quote['quote_no']), Cui::money((float) $quote['total_amount']), $e($quote['lead_days_max'] . ' 天'), CuiBadge::render((string) $quote['status'], 'warn'), implode(' ', $attachLinks) ?: '—', $e($quote['submitted_at'])];
         }
-        echo CuiTable::render(['供应商', '报价单', '总价', '交期', '状态', '提交时间'], $quoteRows);
+        echo CuiTable::render(['供应商', '报价单', '总价', '交期', '状态', '报价附件', '提交时间'], $quoteRows);
+    }
+    echo '</div>';
+    echo '<div class="demand-block"><h3>报价横向对比</h3>';
+    if (($detail['comparison'] ?? []) !== []) {
+        $compareHead = ['料号', '数量', '目标单价'];
+        foreach ($detail['quotes'] as $quote) { $compareHead[] = (string) ($quote['supplier_name'] ?: $quote['supplier_code']); }
+        $compareRows = [];
+        foreach ($detail['comparison'] as $line) {
+            $row = [$e($line['material_part']), number_format((float) $line['quantity'], 2), Cui::money((float) $line['target_price'])];
+            foreach ($line['quotes'] as $quote) {
+                $row[] = $quote['unit_price'] === null ? '未报价' : Cui::money((float) $quote['unit_price']) . ($quote['delta_pct'] !== null ? ' <small>(' . ($quote['delta_pct'] > 0 ? '+' : '') . $quote['delta_pct'] . '%)</small>' : '');
+            }
+            $compareRows[] = $row;
+        }
+        echo CuiTable::render($compareHead, $compareRows);
+    } else {
+        echo '<p class="hint">暂无报价可对比。</p>';
     }
     echo '</div>';
     echo '<div class="demand-block"><h3>已承接供应商</h3>';
@@ -161,11 +196,64 @@ if ($detail === null) {
         echo CuiTable::render(['供应商', '说明', '状态', '承接时间'], $claimRows);
     }
     echo '</div>';
+    echo '<div class="demand-block"><h3>承接保证金</h3>';
+    if (($detail['deposits'] ?? []) === []) {
+        echo '<p class="hint">暂无保证金记录。</p>';
+    } else {
+        $depositRows = [];
+        foreach ($detail['deposits'] as $deposit) {
+            $depositRows[] = [$e((string) $deposit['supplier_id']), Cui::money((float) $deposit['amount']), CuiBadge::render((string) $deposit['status'], $deposit['status'] === 'confirmed' ? 'ok' : 'warn'), $e($deposit['note'] ?: '—'), $e($deposit['created_at'])];
+        }
+        echo CuiTable::render(['供应商 ID', '金额', '状态', '说明', '创建时间'], $depositRows);
+        if (!empty($model['can_review'])) {
+            foreach ($detail['deposits'] as $deposit) {
+                if ((string) $deposit['status'] === 'pending') {
+                    echo '<form method="post" action="' . Cui::url('/demands/deposit') . '" class="demand-inline-form">' . Cui::csrfField()
+                        . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+                        . '<input type="hidden" name="supplier_id" value="' . (int) $deposit['supplier_id'] . '">'
+                        . '<input class="input" name="note" placeholder="线下保证金确认备注">'
+                        . CuiButton::render(['label' => '确认保证金', 'type' => 'submit']) . '</form>';
+                }
+            }
+        }
+    }
+    echo '</div>';
     echo '<div class="demand-block"><h3>需求 Trace</h3><ol class="demand-trace">';
     foreach ($detail['events'] as $event) {
         echo '<li class="demand-trace-item"><span class="demand-trace-dot" aria-hidden="true"></span><div><b>' . $e($event['message']) . '</b><small>' . $e($event['event_type']) . ' · ' . $e($event['actor_role']) . ' · ' . $e($event['created_at']) . '</small></div></li>';
     }
     echo '</ol></div>';
+    if (($detail['feedback'] ?? []) !== []) {
+        echo '<div class="demand-block"><h3>复盘评分</h3>';
+        $fbRows = [];
+        foreach ($detail['feedback'] as $fb) {
+            $fbRows[] = [$e($fb['actor_role']), str_repeat('★', (int) $fb['rating']), $e($fb['comment'] ?: '—'), $e($fb['created_at'])];
+        }
+        echo CuiTable::render(['角色', '评分', '复盘意见', '时间'], $fbRows);
+        echo '</div>';
+    }
+    $isClaimSupplier = false;
+    foreach (($detail['claims'] ?? []) as $claimRow) {
+        if ((int) ($viewer['id'] ?? 0) > 0 && (int) $claimRow['supplier_id'] === (int) $viewer['id']) { $isClaimSupplier = true; }
+    }
+    if ((string) $rfq['status'] === 'closed' && ($isOwner || $isClaimSupplier || !empty($model['can_review']))) {
+        echo '<div class="demand-block"><h3>关闭后复盘</h3><form method="post" action="' . Cui::url('/demands/feedback') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+            . '<select class="input" name="rating" aria-label="复盘评分"><option value="5">5 星 · 非常满意</option><option value="4">4 星 · 满意</option><option value="3">3 星 · 一般</option><option value="2">2 星 · 不满意</option><option value="1">1 星 · 很差</option></select>'
+            . '<input class="input" name="comment" maxlength="500" placeholder="复盘意见：履约、质量、沟通">'
+            . CuiButton::render(['label' => '提交复盘', 'type' => 'submit']) . '</form></div>';
+    }
+    if ($isOwner && ($detail['quotes'] ?? []) !== []) {
+        echo '<div class="demand-block"><h3>合同模板</h3><p class="hint">选择一份报价，按需求标题、金额、来源与规格一键生成合同草稿。</p>';
+        foreach ($detail['quotes'] as $quote) {
+            echo '<form method="post" action="' . Cui::url('/demands/contract') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+                . '<input type="hidden" name="quote_no" value="' . $e($quote['quote_no']) . '">'
+                . '<span>' . $e($quote['supplier_name']) . ' · ' . Cui::money((float) $quote['total_amount']) . '</span>'
+                . CuiButton::render(['label' => '生成合同', 'type' => 'submit']) . '</form>';
+        }
+        echo '</div>';
+    }
 
     if ($isOwner && (string) $rfq['status'] === 'open') {
         echo '<div class="demand-block"><h3>成交推进</h3><p class="hint">供应商报价后，进入 RFQ 页面比价、授标；授标成功会自动生成订单并回写本需求 Trace。</p>'
@@ -198,7 +286,10 @@ if ($detail === null) {
             . '<div class="demand-form-grid"><label class="filter-group"><span>供应商代码</span><input class="input" name="supplier_code" maxlength="40" placeholder="可选，默认 SUP-ID"></label>'
             . '<label class="filter-group"><span>交期（天）</span><input class="input" type="number" min="0" name="lead_days" value="7"></label>'
             . '<label class="filter-group"><span>税率（0.13 = 13%）</span><input class="input" type="number" min="0" max="1" step="0.01" name="tax_rate" value="0.13"></label>'
-            . '<label class="filter-group"><span>账期（天）</span><input class="input" type="number" min="0" name="payment_days" value="30"></label></div>';
+            . '<label class="filter-group"><span>账期（天）</span><input class="input" type="number" min="0" name="payment_days" value="30"></label></div>'
+            . '<div class="demand-form-grid"><label class="filter-group"><span>报价附件文件 key（可选）</span><input class="input" name="attachment_file_key" placeholder="已上传规格书/证书 key"></label>'
+            . '<label class="filter-group"><span>附件名称</span><input class="input" name="attachment_label" placeholder="规格书 / COC"></label>'
+            . '<label class="filter-group"><span>附件类型</span><select class="input" name="attachment_kind"><option value="datasheet">规格书</option><option value="certificate">证书</option><option value="drawing">图纸</option><option value="other">其他</option></select></label></div>';
         foreach ($detail['lines'] as $line) {
             echo '<label class="filter-group demand-wide"><span>第 ' . (int) $line['line_no'] . ' 行 · ' . $e($line['material_part']) . ' 单价（目标 ' . $e($line['target_price']) . '）</span><input class="input" type="number" min="0.0001" step="0.0001" name="price[' . (int) $line['line_no'] . ']" required></label>';
         }

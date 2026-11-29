@@ -21,6 +21,17 @@ $pdo->exec("CREATE TABLE sc_rfq_quote (id INTEGER PRIMARY KEY AUTOINCREMENT, quo
 $pdo->exec("CREATE TABLE sc_demand_profile (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, buyer_name TEXT NOT NULL DEFAULT '', buyer_role TEXT NOT NULL DEFAULT 'buyer', category_key TEXT NOT NULL DEFAULT '', spec_json TEXT NOT NULL, quality_requirements TEXT NOT NULL DEFAULT '', package_price REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', datasheet_file_key TEXT, credit_score INTEGER NOT NULL DEFAULT 0, credit_level TEXT NOT NULL DEFAULT 'C', review_status TEXT NOT NULL DEFAULT 'pending', review_note TEXT NOT NULL DEFAULT '', reviewed_by INTEGER, reviewed_at TEXT, published_at TEXT, close_reason TEXT NOT NULL DEFAULT '', closed_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_claim (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, supplier_id INTEGER NOT NULL, supplier_name TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'active', created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(rfq_no,supplier_id))");
 $pdo->exec("CREATE TABLE sc_demand_event (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, event_type TEXT NOT NULL, actor_id INTEGER NOT NULL DEFAULT 0, actor_role TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '', metadata_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_quote_attachment (id INTEGER PRIMARY KEY AUTOINCREMENT, quote_no TEXT NOT NULL, rfq_no TEXT NOT NULL, file_key TEXT NOT NULL, label TEXT NOT NULL DEFAULT '', kind TEXT NOT NULL DEFAULT 'datasheet', created_at TEXT NOT NULL, UNIQUE(quote_no,file_key))");
+$pdo->exec("CREATE TABLE sc_demand_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, actor_id INTEGER NOT NULL DEFAULT 0, actor_role TEXT NOT NULL DEFAULT '', rating INTEGER NOT NULL DEFAULT 0, comment TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, UNIQUE(rfq_no,actor_id))");
+$pdo->exec("CREATE TABLE sc_demand_deposit (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, supplier_id INTEGER NOT NULL DEFAULT 0, amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending', note TEXT NOT NULL DEFAULT '', confirmed_by INTEGER, confirmed_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(rfq_no,supplier_id))");
+$pdo->exec("CREATE TABLE sc_store_product_directory (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER NOT NULL, store_name TEXT NOT NULL, part_no TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'listed')");
+$pdo->exec("CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', rating REAL NOT NULL DEFAULT 0, lead_days INTEGER NOT NULL DEFAULT 0, store_id INTEGER)");
+$pdo->exec("CREATE TABLE sc_supplier_qualification (id INTEGER PRIMARY KEY AUTOINCREMENT, supplier_id INTEGER NOT NULL, qualification_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'valid', valid_until TEXT)");
+$pdo->exec("CREATE TABLE sc_trade_contract (id INTEGER PRIMARY KEY AUTOINCREMENT, contract_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, seller_code TEXT NOT NULL DEFAULT '', seller_name TEXT NOT NULL DEFAULT '', title TEXT NOT NULL, category TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'draft', source_type TEXT NOT NULL DEFAULT 'manual', source_no TEXT NOT NULL DEFAULT '', sign_mode TEXT NOT NULL DEFAULT 'online', start_date TEXT, end_date TEXT, owner TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', dedupe_key TEXT UNIQUE, version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, signed_at TEXT, terminated_at TEXT)");
+$pdo->exec("CREATE TABLE sc_trade_contract_event (id INTEGER PRIMARY KEY AUTOINCREMENT, contract_no TEXT NOT NULL, event_type TEXT NOT NULL, from_status TEXT NOT NULL DEFAULT '', to_status TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '', actor TEXT NOT NULL DEFAULT '', dedupe_key TEXT NOT NULL UNIQUE, occurred_at TEXT NOT NULL)");
+$pdo->exec("INSERT INTO sc_supplier (id,code,name,status,rating,lead_days,store_id) VALUES (9,'SUP-9','华强北供应链','active',4.8,3,9)");
+$pdo->exec("INSERT INTO sc_supplier_qualification (supplier_id,qualification_type,status,valid_until) VALUES (9,'ISO9001','valid','2027-12-31')");
+$pdo->exec("INSERT INTO sc_store_product_directory (store_id,store_name,part_no,status) VALUES (9,'华强北供应链','TE 170364-1','listed')");
 $pdo->exec("CREATE TABLE sc_trade_credit_account (id INTEGER PRIMARY KEY AUTOINCREMENT, account_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, score INTEGER NOT NULL DEFAULT 600, status TEXT NOT NULL DEFAULT 'active', risk_level TEXT NOT NULL DEFAULT 'low')");
 $pdo->exec("INSERT INTO sc_trade_credit_account (account_no,buyer_id,score,status,risk_level) VALUES ('CR-7',7,500,'active','medium')");
 
@@ -66,8 +77,17 @@ dc_check('需求广场可见', count($publicAfter) === 1 && $publicAfter[0]['rfq
 
 $claim = $service->claim((string) $created['rfq_no'], '可稳定供货', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
 $claimAgain = $service->claim((string) $created['rfq_no'], '重复承接', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
-dc_check('供应商承接与幂等', $claim['created'] === true && $claimAgain['duplicate'] === true && count($repo->claims((string) $created['rfq_no'])) === 1);
+dc_check('供应商资格通过后承接与幂等', $claim['created'] === true && $claimAgain['duplicate'] === true && count($repo->claims((string) $created['rfq_no'])) === 1);
+dc_check('承接保证金待确认', ($claim['deposit']['amount'] ?? 0) === 6400.0 && ($claim['deposit']['status'] ?? '') === 'pending');
+$recommendations = $repo->recommendSuppliers((string) $created['rfq_no']);
+dc_check('按料号推荐供应商', $recommendations !== [] && (int) $recommendations[0]['supplier_id'] === 9);
 
+$quoteBlocked = false;
+try {
+    $service->quote((string) $created['rfq_no'], ['supplier_code' => 'SUP-HQ', 'price_1' => '1.80', 'price_2' => '0.0115'], ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
+} catch (RuntimeException) { $quoteBlocked = true; }
+dc_check('保证金未确认拒绝报价', $quoteBlocked);
+$repo->confirmDeposit((string) $created['rfq_no'], 9, 1, '线下到账');
 $quoted = $service->quote((string) $created['rfq_no'], [
     'supplier_code' => 'SUP-HQ',
     'supplier_name' => '华强北供应链',
@@ -76,14 +96,22 @@ $quoted = $service->quote((string) $created['rfq_no'], [
     'lead_days' => '7',
     'price_1' => '1.80',
     'price_2' => '0.0115',
+    'attachment_file_key' => 'quote-datasheet-001',
+    'attachment_label' => '报价规格书',
 ], ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
 $detail = $repo->findDemand((string) $created['rfq_no']);
 dc_check('供应商报价落库', count($detail['quotes'] ?? []) === 1 && (float) $detail['quotes'][0]['total_amount'] > 0);
+dc_check('报价附件与横向对比', count($detail['quotes'][0]['attachments'] ?? []) === 1 && count($detail['comparison'] ?? []) === 2);
 dc_check('报价写入 Trace', in_array('quoted', array_column($detail['events'], 'event_type'), true));
 $repo->recordAward((string) $created['rfq_no'], ['mode' => 'auto', 'awarded' => true, 'totals' => ['total' => 36000]], 7);
 $repo->recordOrders((string) $created['rfq_no'], [['order_no' => 'SO-DEMAND-1']], 7);
 $afterAward = $repo->events((string) $created['rfq_no']);
 dc_check('授标与订单写入 Trace', in_array('awarded', array_column($afterAward, 'event_type'), true) && in_array('ordered', array_column($afterAward, 'event_type'), true));
+
+$quoteNo = (string) $detail['quotes'][0]['quote_no'];
+$contract = $service->createContract((string) $created['rfq_no'], $quoteNo, $viewer);
+dc_check('一键生成合同草稿', ($contract['created'] ?? false) === true && (string) ($contract['contract']['contract_no'] ?? '') !== '');
+dc_check('合同写入 Trace', in_array('contracted', array_column($repo->events((string) $created['rfq_no']), 'event_type'), true));
 
 $page = $service->pageData(['id' => 1, 'name' => '平台运营', 'role' => 'admin'], ['tab' => 'review']);
 dc_check('平台审核页模型', ($page['can_review'] ?? false) === true && array_key_exists('detail', $page));
@@ -92,6 +120,8 @@ $service->close((string) $created['rfq_no'], '项目计划调整', $viewer);
 $closed = $repo->findDemand((string) $created['rfq_no']);
 dc_check('发布方关闭需求', $closed['rfq']['status'] === 'closed' && $closed['profile']['close_reason'] === '项目计划调整');
 dc_check('关闭写入 Trace', in_array('closed', array_column($closed['events'], 'event_type'), true));
+$service->feedback((string) $created['rfq_no'], 5, '交付及时，复盘完成', $viewer);
+dc_check('关闭后复盘评分', count($repo->feedback((string) $created['rfq_no'])) === 1 && $repo->feedback((string) $created['rfq_no'])[0]['rating'] === 5);
 
 $badClose = false;
 try { $service->close((string) $created['rfq_no'], '别人关闭', ['id' => 8, 'role' => 'buyer']); } catch (RuntimeException) { $badClose = true; }
@@ -105,6 +135,23 @@ try {
     $service->review((string) $spam['rfq_no'], 'approved', 'spam', ['id' => 1, 'role' => 'admin']);
 } catch (RuntimeException) { $spamBlocked = true; }
 dc_check('广告/联系方式风险拒绝公开', $spamBlocked);
+
+$expiredInput = $input;
+$expiredInput['title'] = '已过截止日需求';
+$expiredInput['deadline'] = date('Y-m-d', time() - 86400);
+$expired = $service->publish($expiredInput, $viewer);
+$service->review((string) $expired['rfq_no'], 'approved', '历史需求', ['id' => 1, 'role' => 'admin']);
+$closedDue = $repo->expireDueDemands(date('Y-m-d'));
+$expiredDetail = $repo->findDemand((string) $expired['rfq_no']);
+dc_check('到期需求自动下架', in_array((string) $expired['rfq_no'], $closedDue, true) && $expiredDetail['rfq']['status'] === 'closed');
+
+$pendingInput = $input;
+$pendingInput['title'] = '待审需求信用冻结';
+$pending = $service->publish($pendingInput, $viewer);
+$pdo->exec("UPDATE sc_trade_credit_account SET score=500 WHERE buyer_id=7");
+$frozen = $repo->freezePendingByCredit(7);
+$pendingDetail = $repo->findDemand((string) $pending['rfq_no']);
+dc_check('信用下降自动冻结待审需求', $frozen >= 1 && $pendingDetail['profile']['review_status'] === 'needs_changes');
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

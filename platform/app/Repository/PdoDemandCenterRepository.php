@@ -142,12 +142,20 @@ final class PdoDemandCenterRepository
         if ($rfq === null || $profile === null) { return null; }
         $lines = $this->rfq->linesOf($rfqNo);
         $quotes = $this->rfq->listQuotes($rfqNo, [], null, 20);
+        $quoteRows = (array) ($quotes['items'] ?? []);
+        foreach ($quoteRows as &$quoteRow) {
+            $quoteRow['attachments'] = $this->quoteAttachments((string) ($quoteRow['quote_no'] ?? ''));
+        }
+        unset($quoteRow);
         return [
             'rfq' => $rfq,
             'profile' => $profile,
             'lines' => $lines,
-            'quotes' => (array) ($quotes['items'] ?? []),
+            'quotes' => $quoteRows,
             'claims' => $this->claims($rfqNo),
+            'deposits' => $this->deposits($rfqNo),
+            'feedback' => $this->feedback($rfqNo),
+            'comparison' => $this->quoteComparison($lines, $quoteRows),
             'events' => $this->events($rfqNo),
         ];
     }
@@ -285,9 +293,13 @@ final class PdoDemandCenterRepository
             throw new RuntimeException('需求已停止承接');
         }
         if ($supplierId < 1) { throw new InvalidArgumentException('供应商身份非法'); }
+        $eligibility = $this->supplierEligibility($supplierId);
+        if ($eligibility !== null && empty($eligibility['eligible'])) {
+            throw new RuntimeException('供应商资格校验未通过：' . (string) ($eligibility['reason'] ?? '供应商状态或资质无效'));
+        }
         $existing = $this->claimOf($rfqNo, $supplierId);
         if ($existing !== null) {
-            return ['claim' => $existing, 'created' => false, 'duplicate' => true];
+            return ['claim' => $existing, 'created' => false, 'duplicate' => true, 'deposit' => $this->depositFor($rfqNo, $supplierId)];
         }
         $now = date('Y-m-d H:i:s');
         try {
@@ -296,13 +308,17 @@ final class PdoDemandCenterRepository
         } catch (PDOException $e) {
             if ((string) $e->getCode() !== '23000') { throw $e; }
             $again = $this->claimOf($rfqNo, $supplierId);
-            if ($again !== null) { return ['claim' => $again, 'created' => false, 'duplicate' => true]; }
+            if ($again !== null) { return ['claim' => $again, 'created' => false, 'duplicate' => true, 'deposit' => $this->depositFor($rfqNo, $supplierId)]; }
             throw $e;
         }
-        $this->event($rfqNo, 'claimed', $supplierId, 'supplier', '供应商已承接需求', ['supplier_name' => $supplierName]);
+        $package = (float) $demand['profile']['package_price'];
+        $depositAmount = $package >= 50000 ? round($package * 0.05, 2) : 0.0;
+        $this->pdo->prepare('INSERT INTO sc_demand_deposit (rfq_no,supplier_id,amount,status,note,created_at,updated_at) VALUES (?,?,?,?,?,?,?)')
+            ->execute([$rfqNo, $supplierId, $depositAmount, $depositAmount > 0 ? 'pending' : 'waived', $depositAmount > 0 ? '承接保证金 5%，待平台确认' : '未达保证金门槛', $now, $now]);
+        $this->event($rfqNo, 'claimed', $supplierId, 'supplier', '供应商已承接需求', ['supplier_name' => $supplierName, 'deposit_amount' => $depositAmount]);
         $claim = $this->claimOf($rfqNo, $supplierId);
         if ($claim === null) { throw new RuntimeException('承接写入后读取失败'); }
-        return ['claim' => $claim, 'created' => true, 'duplicate' => false];
+        return ['claim' => $claim, 'created' => true, 'duplicate' => false, 'deposit' => $this->depositFor($rfqNo, $supplierId)];
     }
 
     /** @return array<int,array<string,mixed>> */
@@ -399,6 +415,13 @@ final class PdoDemandCenterRepository
         if ((string) $demand['profile']['review_status'] !== 'approved' || (string) $demand['rfq']['status'] !== 'open') {
             throw new RuntimeException('需求当前不可报价');
         }
+        if ($this->claimOf($rfqNo, $supplierId) === null) {
+            throw new RuntimeException('请先承接需求后再报价');
+        }
+        $deposit = $this->depositFor($rfqNo, $supplierId);
+        if ($deposit !== null && (float) $deposit['amount'] > 0 && !in_array((string) $deposit['status'], ['confirmed', 'waived'], true)) {
+            throw new RuntimeException('请先完成/确认承接保证金后再报价');
+        }
         $supplierCode = strtoupper(trim((string) ($input['supplier_code'] ?? '')));
         if ($supplierCode === '') {
             $supplierCode = 'SUP-' . max(1, $supplierId);
@@ -441,8 +464,338 @@ final class PdoDemandCenterRepository
                 'total' => (float) $result['quote']['total_amount'],
                 'valid' => (bool) $result['validation']['valid'],
             ]);
+            $fileKey = trim((string) ($input['attachment_file_key'] ?? ''));
+            if ($fileKey !== '') {
+                $this->addQuoteAttachment($rfqNo, (string) $result['quote']['quote_no'], $fileKey, (string) ($input['attachment_label'] ?? '报价规格书'), (string) ($input['attachment_kind'] ?? 'datasheet'));
+            }
         }
         return $result;
+    }
+
+    /**
+     * 推荐供应商：先按需求料号匹配在售商品，再回退到高评分合格供应商。
+     * @return array<int,array<string,mixed>>
+     */
+    public function recommendSuppliers(string $rfqNo, int $limit = 5): array
+    {
+        $demand = $this->findDemand($rfqNo);
+        if ($demand === null) { return []; }
+        $limit = max(1, min(10, $limit));
+        $parts = [];
+        foreach ($demand['lines'] as $line) {
+            $part = trim((string) ($line['material_part'] ?? ''));
+            if ($part !== '') { $parts[strtoupper($part)] = $part; }
+        }
+        if ($parts === []) { return $this->fallbackSuppliers($limit); }
+        $placeholders = implode(',', array_fill(0, count($parts), '?'));
+        try {
+            $stmt = $this->pdo->prepare('SELECT store_id,store_name,part_no FROM sc_store_product_directory WHERE status=\'listed\' AND part_no IN (' . $placeholders . ') LIMIT 100');
+            $stmt->execute(array_values($parts));
+            $matched = [];
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $sid = (int) ($row['store_id'] ?? 0);
+                if ($sid < 1) { continue; }
+                $matched[$sid]['name'] = (string) ($row['store_name'] ?? '');
+                $matched[$sid]['parts'][strtoupper((string) $row['part_no'])] = (string) $row['part_no'];
+            }
+            if ($matched !== []) {
+                $ids = array_keys($matched);
+                $in = implode(',', array_fill(0, count($ids), '?'));
+                $stmt = $this->pdo->prepare('SELECT id,code,name,status,rating,lead_days FROM sc_supplier WHERE status IN (\'qualified\',\'active\') AND store_id IN (' . $in . ') ORDER BY rating DESC, id ASC LIMIT ' . $limit);
+                $stmt->execute($ids);
+                $out = [];
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                    $sid = (int) ($row['store_id'] ?? 0);
+                    $out[] = [
+                        'supplier_id' => (int) ($row['id'] ?? 0), 'supplier_code' => (string) ($row['code'] ?? ''),
+                        'supplier_name' => (string) ($row['name'] ?? ''), 'rating' => (float) ($row['rating'] ?? 0),
+                        'lead_days' => (int) ($row['lead_days'] ?? 0),
+                        'matched_parts' => array_values($matched[$sid]['parts'] ?? []),
+                        'reason' => '在售料号匹配：' . implode('、', array_values($matched[$sid]['parts'] ?? [])),
+                    ];
+                }
+                if ($out !== []) { return $out; }
+            }
+        } catch (Throwable) {
+            // 目录/供应商扩展字段未就绪时回退到供应商主数据。
+        }
+        return $this->fallbackSuppliers($limit);
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function fallbackSuppliers(int $limit): array
+    {
+        try {
+            $stmt = $this->pdo->query('SELECT id,code,name,status,rating,lead_days FROM sc_supplier WHERE status IN (\'qualified\',\'active\') ORDER BY rating DESC, id ASC LIMIT ' . max(1, min(10, $limit)));
+            return array_map(static fn (array $row): array => [
+                'supplier_id' => (int) ($row['id'] ?? 0), 'supplier_code' => (string) ($row['code'] ?? ''),
+                'supplier_name' => (string) ($row['name'] ?? ''), 'rating' => (float) ($row['rating'] ?? 0),
+                'lead_days' => (int) ($row['lead_days'] ?? 0), 'matched_parts' => [],
+                'reason' => '高评分合格供应商',
+            ], $stmt->fetchAll(PDO::FETCH_ASSOC) ?: []);
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** @return array<string,mixed>|null */
+    public function supplierEligibility(int $supplierId): ?array
+    {
+        if ($supplierId < 1) { return null; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT id,code,name,status,rating,lead_days FROM sc_supplier WHERE id=? LIMIT 1');
+            $stmt->execute([$supplierId]);
+            $supplier = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!is_array($supplier)) { return null; }
+            $qual = $this->pdo->prepare("SELECT COUNT(*) FROM sc_supplier_qualification WHERE supplier_id=? AND status='valid' AND (valid_until IS NULL OR valid_until>=?)");
+            $qual->execute([$supplierId, date('Y-m-d')]);
+            $valid = (int) $qual->fetchColumn();
+            $status = (string) ($supplier['status'] ?? '');
+            $ok = in_array($status, ['qualified', 'active'], true) && $valid > 0;
+            return [
+                'eligible' => $ok,
+                'supplier_id' => (int) $supplier['id'],
+                'supplier_code' => (string) ($supplier['code'] ?? ''),
+                'supplier_name' => (string) ($supplier['name'] ?? ''),
+                'status' => $status,
+                'rating' => (float) ($supplier['rating'] ?? 0),
+                'valid_qualifications' => $valid,
+                'reason' => $ok ? '资格有效' : ($valid < 1 ? '缺少有效资质' : '供应商状态不是合格/合作中'),
+            ];
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /** @return array<string,mixed>|null */
+    public function depositFor(string $rfqNo, int $supplierId): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_demand_deposit WHERE rfq_no=? AND supplier_id=? LIMIT 1');
+        $stmt->execute([$rfqNo, $supplierId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return is_array($row) ? $this->castDeposit($row) : null;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function deposits(string $rfqNo): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_demand_deposit WHERE rfq_no=? ORDER BY id ASC');
+        $stmt->execute([$rfqNo]);
+        return array_map([$this, 'castDeposit'], $stmt->fetchAll(PDO::FETCH_ASSOC) ?: []);
+    }
+
+    public function confirmDeposit(string $rfqNo, int $supplierId, int $actorId, string $note = ''): bool
+    {
+        $stmt = $this->pdo->prepare('UPDATE sc_demand_deposit SET status=\'confirmed\',note=?,confirmed_by=?,confirmed_at=?,updated_at=? WHERE rfq_no=? AND supplier_id=? AND status<>\'confirmed\'');
+        $stmt->execute([mb_substr(trim($note), 0, 500), $actorId, date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $rfqNo, $supplierId]);
+        if ($stmt->rowCount() < 1) { return false; }
+        $this->event($rfqNo, 'deposit_confirmed', $actorId, 'admin', '平台已确认供应商保证金', ['supplier_id' => $supplierId]);
+        return true;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function quoteAttachments(string $quoteNo): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_demand_quote_attachment WHERE quote_no=? ORDER BY id ASC');
+        $stmt->execute([$quoteNo]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    /** @return array<string,mixed> */
+    public function addQuoteAttachment(string $rfqNo, string $quoteNo, string $fileKey, string $label = '', string $kind = 'datasheet'): array
+    {
+        $fileKey = trim($fileKey);
+        if (preg_match('/^[A-Za-z0-9._-]{8,64}$/', $fileKey) !== 1) {
+            throw new InvalidArgumentException('附件文件 key 非法');
+        }
+        if (!in_array($kind, ['datasheet', 'certificate', 'drawing', 'other'], true)) { $kind = 'other'; }
+        $existing = $this->pdo->prepare('SELECT * FROM sc_demand_quote_attachment WHERE quote_no=? AND file_key=? LIMIT 1');
+        $existing->execute([$quoteNo, $fileKey]);
+        $row = $existing->fetch(PDO::FETCH_ASSOC);
+        if (is_array($row)) { return $row; }
+        $this->pdo->prepare('INSERT INTO sc_demand_quote_attachment (quote_no,rfq_no,file_key,label,kind,created_at) VALUES (?,?,?,?,?,?)')
+            ->execute([$quoteNo, $rfqNo, $fileKey, mb_substr(trim($label), 0, 120), $kind, date('Y-m-d H:i:s')]);
+        return [
+            'quote_no' => $quoteNo, 'rfq_no' => $rfqNo, 'file_key' => $fileKey,
+            'label' => mb_substr(trim($label), 0, 120), 'kind' => $kind, 'created_at' => date('Y-m-d H:i:s'),
+        ];
+    }
+
+    /**
+     * 报价横向对比：按需求行展示目标单价与各供应商单价。
+     * @param array<int,array<string,mixed>> $lines
+     * @param array<int,array<string,mixed>> $quotes
+     * @return array<int,array<string,mixed>>
+     */
+    public function quoteComparison(array $lines, array $quotes): array
+    {
+        $parsed = [];
+        foreach ($quotes as $quote) {
+            $map = [];
+            $raw = json_decode((string) ($quote['lines_json'] ?? '[]'), true);
+            foreach (is_array($raw) ? $raw : [] as $line) {
+                if (is_array($line)) { $map[(int) ($line['line_no'] ?? 0)] = (float) ($line['unit_price'] ?? 0); }
+            }
+            $parsed[] = ['quote_no' => (string) ($quote['quote_no'] ?? ''), 'supplier_name' => (string) ($quote['supplier_name'] ?? ''), 'prices' => $map];
+        }
+        $out = [];
+        foreach ($lines as $line) {
+            $row = ['line_no' => (int) $line['line_no'], 'material_part' => (string) $line['material_part'], 'quantity' => (float) $line['quantity'], 'target_price' => (float) $line['target_price'], 'quotes' => []];
+            foreach ($parsed as $quote) {
+                $price = $quote['prices'][(int) $line['line_no']] ?? null;
+                $row['quotes'][] = [
+                    'quote_no' => $quote['quote_no'], 'supplier_name' => $quote['supplier_name'], 'unit_price' => $price,
+                    'delta_pct' => $price !== null && (float) $line['target_price'] > 0 ? round(($price - (float) $line['target_price']) / (float) $line['target_price'] * 100, 2) : null,
+                ];
+            }
+            $out[] = $row;
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function feedback(string $rfqNo): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_demand_feedback WHERE rfq_no=? ORDER BY id ASC');
+        $stmt->execute([$rfqNo]);
+        return array_map(static fn (array $row): array => [
+            'actor_id' => (int) ($row['actor_id'] ?? 0), 'actor_role' => (string) ($row['actor_role'] ?? ''),
+            'rating' => (int) ($row['rating'] ?? 0), 'comment' => (string) ($row['comment'] ?? ''), 'created_at' => (string) ($row['created_at'] ?? ''),
+        ], $stmt->fetchAll(PDO::FETCH_ASSOC) ?: []);
+    }
+
+    public function submitFeedback(string $rfqNo, int $actorId, string $actorRole, int $rating, string $comment = ''): bool
+    {
+        $demand = $this->findDemand($rfqNo);
+        if ($demand === null) { throw new RuntimeException('需求不存在'); }
+        if ((string) $demand['rfq']['status'] !== 'closed') { throw new RuntimeException('需求关闭后才能复盘评分'); }
+        if ($rating < 1 || $rating > 5) { throw new InvalidArgumentException('评分必须为 1–5'); }
+        $participant = (int) $demand['profile']['buyer_id'] === $actorId && $actorId > 0;
+        foreach ($demand['claims'] as $claim) {
+            if ((int) $claim['supplier_id'] === $actorId) { $participant = true; }
+        }
+        if (!$participant && $actorRole !== 'admin') { throw new RuntimeException('只有需求发布方/承接供应商可以复盘评分'); }
+        $existing = $this->pdo->prepare('SELECT id FROM sc_demand_feedback WHERE rfq_no=? AND actor_id=? LIMIT 1');
+        $existing->execute([$rfqNo, $actorId]);
+        $now = date('Y-m-d H:i:s');
+        if ($existing->fetchColumn() !== false) {
+            $this->pdo->prepare('UPDATE sc_demand_feedback SET rating=?,comment=?,created_at=? WHERE rfq_no=? AND actor_id=?')
+                ->execute([$rating, mb_substr(trim($comment), 0, 500), $now, $rfqNo, $actorId]);
+        } else {
+            $this->pdo->prepare('INSERT INTO sc_demand_feedback (rfq_no,actor_id,actor_role,rating,comment,created_at) VALUES (?,?,?,?,?,?)')
+                ->execute([$rfqNo, $actorId, $actorRole, $rating, mb_substr(trim($comment), 0, 500), $now]);
+        }
+        $this->event($rfqNo, 'feedback', $actorId, $actorRole, '已提交复盘评分 ' . $rating . ' 星', ['rating' => $rating]);
+        return true;
+    }
+
+    /** 信用分下降时自动冻结待审需求；返回冻结数量。 */
+    public function freezePendingByCredit(int $buyerId): int
+    {
+        if ($buyerId < 1) { return 0; }
+        $credit = $this->creditSnapshot($buyerId);
+        if ($credit['score'] >= self::MIN_CREDIT_SCORE) { return 0; }
+        try {
+            $stmt = $this->pdo->prepare("SELECT rfq_no FROM " . self::PROFILE_TABLE . " WHERE buyer_id=? AND review_status='pending'");
+            $stmt->execute([$buyerId]);
+            $nos = $stmt->fetchAll(PDO::FETCH_COLUMN) ?: [];
+            if ($nos === []) { return 0; }
+            $upd = $this->pdo->prepare("UPDATE " . self::PROFILE_TABLE . " SET review_status='needs_changes',review_note=?,updated_at=? WHERE buyer_id=? AND review_status='pending'");
+            $upd->execute(['信用分 ' . $credit['score'] . ' 低于公开门槛，已自动冻结待审需求', date('Y-m-d H:i:s'), $buyerId]);
+            foreach ($nos as $no) {
+                $this->event((string) $no, 'credit_frozen', 0, 'system', '信用分下降，需求已自动冻结待补充', ['credit_score' => $credit['score']]);
+            }
+            return count($nos);
+        } catch (Throwable) {
+            return 0;
+        }
+    }
+
+    /** 到期未截止需求自动关闭；返回关闭的 rfq_no 列表。 @return array<int,string> */
+    public function expireDueDemands(?string $today = null): array
+    {
+        $today = $today !== null && preg_match('/^\d{4}-\d{2}-\d{2}$/', $today) === 1 ? $today : date('Y-m-d');
+        try {
+            $stmt = $this->pdo->prepare("SELECT r.rfq_no FROM " . self::PROFILE_TABLE . " p JOIN " . PdoRfqQuoteRepository::RFQ_TABLE . " r ON r.rfq_no=p.rfq_no WHERE p.review_status='approved' AND r.status='open' AND r.deadline IS NOT NULL AND r.deadline < ?");
+            $stmt->execute([$today]);
+            $nos = $stmt->fetchAll(PDO::FETCH_COLUMN) ?: [];
+            if ($nos === []) { return []; }
+            $now = date('Y-m-d H:i:s');
+            $updP = $this->pdo->prepare('UPDATE ' . self::PROFILE_TABLE . ' SET close_reason=?,closed_at=?,updated_at=? WHERE rfq_no=?');
+            $closed = [];
+            foreach ($nos as $no) {
+                $no = (string) $no;
+                $updP->execute(['报价截止自动关闭', $now, $now, $no]);
+                $this->rfq->updateRfqStatus($no, ['status' => 'closed', 'closed' => true, 'note' => '报价截止自动关闭']);
+                $this->event($no, 'expired', 0, 'system', '需求已到报价截止日，自动下架关闭', ['deadline' => $today]);
+                $closed[] = $no;
+            }
+            return $closed;
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** @return array<int,array<string,mixed>> 即将截止提醒 */
+    public function dueReminders(int $days = 3, ?string $today = null): array
+    {
+        $days = max(1, min(30, $days));
+        $today = $today !== null && preg_match('/^\d{4}-\d{2}-\d{2}$/', $today) === 1 ? $today : date('Y-m-d');
+        $until = date('Y-m-d', strtotime($today . ' +' . $days . ' days'));
+        $stmt = $this->pdo->prepare("SELECT p.rfq_no,r.title,p.buyer_id,p.buyer_name,r.deadline FROM " . self::PROFILE_TABLE . " p JOIN " . PdoRfqQuoteRepository::RFQ_TABLE . " r ON r.rfq_no=p.rfq_no WHERE p.review_status='approved' AND r.status='open' AND r.deadline IS NOT NULL AND r.deadline>=? AND r.deadline<=? ORDER BY r.deadline ASC, r.id ASC LIMIT 50");
+        $stmt->execute([$today, $until]);
+        return array_map(static fn (array $row): array => [
+            'rfq_no' => (string) ($row['rfq_no'] ?? ''), 'title' => (string) ($row['title'] ?? ''),
+            'buyer_id' => (int) ($row['buyer_id'] ?? 0), 'buyer_name' => (string) ($row['buyer_name'] ?? ''),
+            'deadline' => (string) ($row['deadline'] ?? ''),
+            'days_left' => max(0, (int) floor((strtotime((string) $row['deadline']) - strtotime($today)) / 86400)),
+        ], $stmt->fetchAll(PDO::FETCH_ASSOC) ?: []);
+    }
+
+    /** 一键生成合同草稿：从需求 + 供应商报价带入金额/来源。 */
+    public function createContract(string $rfqNo, string $quoteNo, int $actorId, string $actorRole): array
+    {
+        $demand = $this->findDemand($rfqNo);
+        if ($demand === null) { throw new RuntimeException('需求不存在'); }
+        $owner = (int) $demand['profile']['buyer_id'] === $actorId && $actorId > 0;
+        if (!$owner && $actorRole !== 'admin') { throw new RuntimeException('只有发布方或平台可以生成合同'); }
+        $quote = null;
+        foreach ($demand['quotes'] as $row) {
+            if ((string) $row['quote_no'] === $quoteNo) { $quote = $row; break; }
+        }
+        if ($quote === null) { throw new RuntimeException('报价不存在'); }
+        $service = new ContractService(new PdoContractRepository($this->pdo));
+        $result = $service->create([
+            'buyer_id' => (int) $demand['profile']['buyer_id'],
+            'seller_code' => (string) $quote['supplier_code'],
+            'seller_name' => (string) $quote['supplier_name'],
+            'title' => (string) $demand['rfq']['title'],
+            'category' => (string) $demand['profile']['category_key'],
+            'amount' => (float) $quote['total_amount'],
+            'currency' => (string) $quote['currency'],
+            'source_type' => 'rfq',
+            'source_no' => $rfqNo,
+            'sign_mode' => 'online',
+            'start_date' => date('Y-m-d'),
+            'note' => '由需求中心一键生成：' . $rfqNo . ' / 报价 ' . $quoteNo,
+            'dedupe_key' => 'demand-contract:' . $rfqNo . ':' . $quoteNo,
+            'actor' => 'user:' . $actorId,
+        ]);
+        if (!empty($result['created'])) {
+            $this->event($rfqNo, 'contracted', $actorId, $actorRole, '已生成合同 ' . (string) ($result['contract']['contract_no'] ?? ''), ['quote_no' => $quoteNo]);
+        }
+        return $result;
+    }
+
+    /** @param array<string,mixed> $row @return array<string,mixed> */
+    private function castDeposit(array $row): array
+    {
+        return [
+            'id' => (int) ($row['id'] ?? 0), 'rfq_no' => (string) ($row['rfq_no'] ?? ''),
+            'supplier_id' => (int) ($row['supplier_id'] ?? 0), 'amount' => (float) ($row['amount'] ?? 0),
+            'status' => (string) ($row['status'] ?? 'pending'), 'note' => (string) ($row['note'] ?? ''),
+            'confirmed_at' => $row['confirmed_at'] ?? null, 'created_at' => (string) ($row['created_at'] ?? ''),
+        ];
     }
 
     /** @param array<string,mixed> $input @return array<string,mixed> */

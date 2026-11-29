@@ -46,6 +46,9 @@ final class DemandCenterService
                 if ($public || $owner || $canReview) { $detail = $candidate; }
             }
         }
+        $recommendations = $detail !== null ? $this->repository->recommendSuppliers((string) ($detail['rfq']['rfq_no'] ?? ''), 5) : [];
+        $reminders = [];
+        try { $reminders = $this->repository->dueReminders(3); } catch (Throwable) { $reminders = []; }
 
         $tabs = [
             ['key' => 'square', 'label' => '需求广场', 'count' => count($square), 'href' => '/demands?tab=square', 'active' => $tab === 'square'],
@@ -61,6 +64,8 @@ final class DemandCenterService
             'tabs' => $tabs,
             'items' => $items,
             'detail' => $detail,
+            'recommendations' => $recommendations,
+            'reminders' => $reminders,
             'viewer' => $viewer,
             'can_publish' => $userId > 0,
             'can_review' => $canReview,
@@ -104,11 +109,13 @@ final class DemandCenterService
                 ['key' => 'mine', 'label' => '我发布的', 'count' => 1, 'href' => '/demands?tab=mine', 'active' => false],
             ],
             'items' => $items,
-            'detail' => ['rfq' => $rfq, 'profile' => $profile, 'lines' => $lines, 'quotes' => [], 'claims' => [], 'events' => [
+            'detail' => ['rfq' => $rfq, 'profile' => $profile, 'lines' => $lines, 'quotes' => [], 'claims' => [], 'deposits' => [], 'feedback' => [], 'comparison' => [], 'events' => [
                 ['event_type' => 'submitted', 'message' => '需求已提交平台审核', 'actor_role' => 'buyer', 'created_at' => $now],
                 ['event_type' => 'review_approved', 'message' => '审核通过，已公开到需求广场', 'actor_role' => 'admin', 'created_at' => $now],
                 ['event_type' => 'quoted', 'message' => '供应商已提交报价 Q-DEMO-01', 'actor_role' => 'supplier', 'created_at' => $now],
             ]],
+            'recommendations' => [],
+            'reminders' => [],
             'viewer' => $viewer,
             'can_publish' => false,
             'can_review' => false,
@@ -160,5 +167,29 @@ final class DemandCenterService
     public function close(string $rfqNo, string $reason, array $viewer): void
     {
         $this->repository->close($rfqNo, (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? 'guest'), $reason);
+    }
+
+    public function confirmDeposit(string $rfqNo, int $supplierId, array $viewer, string $note = ''): bool
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { throw new RuntimeException('只有平台运营可以确认保证金'); }
+        return $this->repository->confirmDeposit($rfqNo, $supplierId, (int) ($viewer['id'] ?? 0), $note);
+    }
+
+    public function feedback(string $rfqNo, int $rating, string $comment, array $viewer): bool
+    {
+        $id = (int) ($viewer['id'] ?? 0);
+        if ($id < 1) { throw new RuntimeException('请先登录后提交复盘评分'); }
+        return $this->repository->submitFeedback($rfqNo, $id, (string) ($viewer['role'] ?? ''), $rating, $comment);
+    }
+
+    public function createContract(string $rfqNo, string $quoteNo, array $viewer): array
+    {
+        return $this->repository->createContract($rfqNo, $quoteNo, (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? 'guest'));
+    }
+
+    /** @return array<int,string> */
+    public function expireDueDemands(?string $today = null): array
+    {
+        return $this->repository->expireDueDemands($today);
     }
 }

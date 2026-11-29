@@ -150,11 +150,46 @@ Tabs：需求广场 / 我发布的 / 平台审核（admin）
 
 这样需求中心的 `rfq_no` 可直接进入现有 RFQ 生命周期，不需要复制一套报价/授标代码。
 
-## 10. 验收
+## 10. 第二轮迭代能力
+
+本轮在需求中心上补齐：
+
+1. **供应商推荐**：按需求料号匹配在售商品，关联供应商主数据，回退到高评分合格供应商；详情展示匹配料号、评分与交期。
+2. **报价附件与在线对比**：报价可带规格书/证书/图纸文件 key，写入 `sc_demand_quote_attachment`；详情按需求行展示各供应商单价与目标价偏差。
+3. **合同模板一键生成**：发布方按某份报价生成合同草稿，自动带入标题、金额、来源 RFQ、买卖双方，写 `contracted` Trace；依赖 `075_contract.sql`。
+4. **关闭后复盘评分**：需求关闭后，发布方/承接供应商可按 1–5 星 + 意见复盘，写入 `sc_demand_feedback`。
+5. **信用下降自动冻结**：信用分低于门槛时，`freezePendingByCredit` 把该买家 `pending` 需求改为 `needs_changes` 并写 `credit_frozen` Trace；信用状态/还款更新后自动触发。
+6. **到期自动下架与提醒**：`bin/demand-sweep.php` 巡检 3 天内截止需求；`--execute` 关闭已过截止日需求并写 `expired` Trace，页面顶部展示即将截止提醒。
+7. **供应商资格/保证金门禁**：承接时校验 `sc_supplier` 状态与有效资质；包价 ≥ 5 万的需求按 5% 生成保证金记录，平台确认前不允许报价，admin 在详情确认。
+
+新增表在 `095_demand_iteration2.sql`：
 
 ```text
-php platform/tests/demand-center.php     17 PASS
-php platform/tests/demand-center-ui.php   6 PASS
+sc_demand_quote_attachment
+sc_demand_feedback
+sc_demand_deposit
+```
+
+新增路由：
+
+```text
+POST /demands/deposit     平台确认保证金
+POST /demands/feedback    关闭后复盘评分
+POST /demands/contract    一键生成合同草稿
+```
+
+到期巡检：
+
+```text
+php platform/bin/demand-sweep.php
+php platform/bin/demand-sweep.php --execute
+```
+
+## 11. 验收
+
+```text
+php platform/tests/demand-center.php     26 PASS
+php platform/tests/demand-center-ui.php   8 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 ```
@@ -163,7 +198,10 @@ php platform/bin/release-check.php        release 全量测试
 
 ```sql
 -- additive only
+SOURCE database/073_rfq_quote.sql;
+SOURCE database/075_contract.sql;
 SOURCE database/094_demand_center.sql;
+SOURCE database/095_demand_iteration2.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

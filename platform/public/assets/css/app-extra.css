@@ -1404,5 +1404,9 @@ body.emoji-open{overflow:hidden}
 .demand-trace-dot{width:9px;height:9px;margin-top:5px;border-radius:50%;background:#0a84ff;flex:none}
 .demand-trace-item b{display:block;font-size:13px;font-weight:600}
 .demand-trace-item small{display:block;margin-top:2px;color:#6b7280;font-size:11px}
+.demand-recommend{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.demand-recommend li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding:9px 10px;border:1px solid #eef0f3;border-radius:9px;background:#fafbfc}
+.demand-recommend li small{color:#6b7280;font-size:11px}
+.demand-recommend li span{margin-left:auto;color:#0a84ff;font-size:11px}
 @media(max-width:1100px){.demand-layout{grid-template-columns:1fr}.demand-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demand-line-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.demand-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.demand-form-grid{grid-template-columns:1fr}.demand-line-row{grid-template-columns:1fr}.demand-meta-grid{grid-template-columns:1fr}}

@@ -221,6 +221,7 @@ final class PdoCreditAccountRepository
         if ($fresh === null) {
             throw new RuntimeException('信用状态更新后读取失败');
         }
+        try { (new PdoDemandCenterRepository($this->pdo))->freezePendingByCredit((int) ($fresh['buyer_id'] ?? 0)); } catch (Throwable) { /* 需求扩展表未就绪时不影响信用主链 */ }
         return $fresh;
     }
 
@@ -286,6 +287,7 @@ final class PdoCreditAccountRepository
         if ($fresh === null) {
             throw new RuntimeException('还款更新后读取失败');
         }
+        try { (new PdoDemandCenterRepository($this->pdo))->freezePendingByCredit((int) ($fresh['buyer_id'] ?? 0)); } catch (Throwable) { /* 需求扩展表未就绪时不影响信用主链 */ }
         return $fresh;
     }
 
