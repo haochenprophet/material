@@ -74,6 +74,19 @@ pl_check('微信 APIv3 回调验签与 AES-GCM 解密', ($parsed['out_trade_no']
 $tampered = $payload; $tampered['event_type'] = 'OTHER';
 pl_check('微信回调防篡改', $wx->verifyNotify($headers, $tampered) === false);
 
+// 银联全渠道：表单签名 + 后台通知验签
+$upConfig = ['mer_id' => 'UP-TEST-MER', 'cert_path' => $privateFile, 'cert_password' => '', 'public_cert_path' => $publicFile, 'cert_id' => 'UP-CERT', 'gateway' => 'https://gateway.95516.com/gateway/api/frontTransReq.do'];
+$up = new LiveUnionPayProvider($upConfig);
+$upForm = $up->create(['out_trade_no' => 'UP-LIVE-1', 'amount' => 88.8, 'notify_url' => '/demands/pay/notify/unionpay']);
+pl_check('银联网关表单签名', ($upForm['form_params']['signature'] ?? '') !== '' && ($upForm['form_params']['txnAmt'] ?? '') === '8880');
+$upNotify = ['orderId' => 'UP-LIVE-1', 'queryId' => 'UP-TRADE-1', 'respCode' => '00', 'txnAmt' => '8880', 'txnTime' => date('YmdHis')];
+$upCanonical = $upNotify; ksort($upCanonical); $upPairs = []; foreach ($upCanonical as $k => $v) { $upPairs[] = $k . '=' . $v; }
+$upSignature = ''; openssl_sign(implode('&', $upPairs), $upSignature, $privatePem, OPENSSL_ALGO_SHA256);
+$upNotify['signature'] = base64_encode($upSignature);
+pl_check('银联回调验签与解析', $up->verifyNotify([], $upNotify) === true && ($up->parseNotify([], $upNotify)['out_trade_no'] ?? '') === 'UP-LIVE-1' && (float) ($up->parseNotify([], $upNotify)['amount'] ?? 0) === 88.8);
+$upTampered = $upNotify; $upTampered['txnAmt'] = '9999';
+pl_check('银联回调防篡改', $up->verifyNotify([], $upTampered) === false);
+
 @unlink($privateFile); @unlink($publicFile); @unlink($certFile);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);

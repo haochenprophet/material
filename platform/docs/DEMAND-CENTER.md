@@ -751,7 +751,11 @@ POST /demands/bad-debt/reverse
   - 平台证书回调验签；
   - AES-256-GCM resource 解密；
   - Native 下单/查询/退款网关请求；
-- 银联真实适配器待接入（模拟渠道已可用）。
+- 真实银联全渠道适配器：
+  - `LiveUnionPayProvider` 已实现网关支付表单签名；
+  - 后台通知 RSA-SHA256 验签；
+  - 查询/退款网关请求；
+  - 证书密码只从部署环境读取。
 
 新增路由：
 
@@ -815,7 +819,7 @@ POST /demands/pay/notify/{provider}
 ```text
 php platform/tests/demand-center.php     85 PASS
 php platform/tests/demand-center-ui.php  18 PASS
-php platform/tests/payment-live.php      8 PASS
+php platform/tests/payment-live.php      11 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 php platform/bin/demand-ai-parse.php      AI 需求解析
