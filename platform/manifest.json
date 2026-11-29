@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T10:17:47+08:00",
+    "generated_at": "2026-11-29T10:18:00+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -7772,14 +7772,14 @@
             "mtime": "2026-11-26T10:33:18+08:00"
         },
         "tests/db-live.php": {
-            "size": 2398,
-            "sha256": "1c91850f408a3a22bed81392a39fb5353747e62ff99b0da795059213e6531e4c",
-            "mtime": "2026-11-29T10:12:22+08:00"
+            "size": 2399,
+            "sha256": "dce54cdccc7fa177cb77d4b975cc72aecb20f8246487bda33fb5a2d58be7a341",
+            "mtime": "2026-11-29T10:17:54+08:00"
         },
         "tests/db-optimization.php": {
-            "size": 3541,
-            "sha256": "0df8a37a8ba03866fb8e54f12a3d8cf72ca10b99397428f6b3333fa2dd1df5aa",
-            "mtime": "2026-11-29T10:12:22+08:00"
+            "size": 3542,
+            "sha256": "e705ff2a8b7affb38bc50d72182929c841a9732e643eabbc64468fcb3890b1d6",
+            "mtime": "2026-11-29T10:17:54+08:00"
         },
         "tests/db-php-consistency.php": {
             "size": 3718,
