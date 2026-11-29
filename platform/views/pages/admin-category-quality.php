@@ -16,9 +16,12 @@ if (Database::configured()) {
     }
     foreach ($cats as $key => $c) {
         $x = $m[$key] ?? [];
+        $materials = (int) ($x['materials'] ?? 0); $unsourced = (int) ($x['unsourced'] ?? 0); $listings = (int) ($l[$key] ?? 0);
+        $impact = $materials === 0 ? '无物料-搜索缺失' : ($listings === 0 ? '不可报价' : ($unsourced > 0 ? '参数缺失' : '正常'));
         $rows[] = [
-            $c['name'], (int) ($x['materials'] ?? 0), (int) ($x['codes'] ?? 0),
-            (int) ($x['pns'] ?? 0), (int) ($x['unsourced'] ?? 0), (int) ($l[$key] ?? 0),
+            $c['name'], $materials, (int) ($x['codes'] ?? 0),
+            (int) ($x['pns'] ?? 0), $unsourced, $listings,
+            $impact,
             $fixtureCounts[$key] ?? 0,
         ];
     }
@@ -26,5 +29,7 @@ if (Database::configured()) {
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => '品类数据质量']]);
 echo CuiPageHeader::render(['title' => '品类数据质量', 'subtitle' => 'code/料号重复、sample 标记、报价覆盖与 fixture 对账。']);
 echo '<div class="alert alert-ok">数据源：<code>hardware.sql</code> 25,270 行 / 13 类；演示报价 104 条；价格为演示参考。</div>';
-echo CuiTable::render(['品类', '材料', '唯一 code', '唯一料号', '未标 sample', '在售 listing', 'fixture'], $rows);
+$affected = 0; foreach ($rows as $row) { if (($row[6] ?? '') !== '正常') { $affected++; } }
+if ($affected > 0) { echo '<div class="callout warn"><b>客户影响：</b>' . $affected . ' 个品类存在搜索缺失/不可报价/参数缺失，优先补物料与参数。</div>'; }
+echo CuiTable::render(['品类', '材料', '唯一 code', '唯一料号', '未标 sample', '在售 listing', '客户影响', 'fixture'], $rows);
 echo '<p class="small muted">重复定义：材料数 ≠ 唯一 code 或唯一料号；未标 sample >0 需重跑 seed；fixture 应为 8/类。</p>';
