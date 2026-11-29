@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+$merchantOverview = ['store_id' => null, 'kyc_status' => 'not_started', 'listings' => 0, 'listed' => 0, 'pending' => 0, 'next' => ['label' => '提交商家认证', 'href' => '/seller/kyc']];
+if (Database::configured()) {
+    try { $merchantOverview = (new MerchantOnboardingOverviewService(Database::pdo()))->overview(MerchantContext::storeId()); } catch (Throwable) {}
+}
+
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '商家入驻']]);
 echo CuiPageHeader::render([
     'title' => '商家入驻',
@@ -14,7 +19,8 @@ echo CuiPageHeader::render([
 ]);
 
 echo '<section class="service-hero"><div><span class="pill">MERCHANT PROGRAM</span><h2>好料，值得被更多买家看见</h2><p>统一物料数据、报价与履约基础设施；认证商家获得商城展示、询价与结算能力。</p></div>';
-echo '<div class="service-hero-metrics"><div><b>4<span>步</span></b><small>完成入驻</small></div><div><b>30<span>min</span></b><small>提报响应</small></div><div><b>1<span>套</span></b><small>对账结算</small></div></div></section>';
+echo '<div class="service-hero-metrics"><div><b>' . (int) $merchantOverview['listings'] . '<span>条</span></b><small>已提报物料</small></div><div><b>' . (int) $merchantOverview['listed'] . '<span>条</span></b><small>已上架</small></div><div><b>' . (int) $merchantOverview['pending'] . '<span>条</span></b><small>待审核</small></div></div></section>';
+echo '<div class="account-next"><div><b>入驻状态：' . CuiHtml::e((string) $merchantOverview['kyc_status']) . '</b><span>下一步：' . CuiHtml::e((string) $merchantOverview['next']['label']) . '</span></div><a class="btn btn-primary" href="' . Cui::url((string) $merchantOverview['next']['href']) . '">继续入驻 →</a></div>';
 
 echo '<div class="service-grid">';
 $cards = [
