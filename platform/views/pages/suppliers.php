@@ -44,7 +44,16 @@ echo CuiPageHeader::render([
 if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }
 
-echo '<div class="kpis"><div class="kpi"><b>' . (int) $summary['suppliers'] . '</b><span>供应商</span><em>档案</em></div><div class="kpi"><b>' . (int) $summary['qualified'] . '</b><span>已准入</span><em>qualified/active</em></div><div class="kpi"><b>' . (int) $summary['valid_qualifications'] . '</b><span>有效资质</span><em>证书</em></div><div class="kpi"><b>' . number_format((float) $summary['avg_rating'], 2) . '</b><span>平均评分</span><em>0–5</em></div></div>';
+$expiredQualifications = 0; $nearExpiryQualifications = 0;
+foreach ($qualifications as $qualificationRows) {
+    foreach ($qualificationRows as $qualification) {
+        $until = (string) ($qualification['valid_until'] ?? '');
+        if ($until === '' || strtotime($until) === false) { continue; }
+        if (strtotime($until) < time()) { $expiredQualifications++; }
+        elseif (strtotime($until) < time() + 86400 * 30) { $nearExpiryQualifications++; }
+    }
+}
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $summary['suppliers'] . '</b><span>供应商</span><em>档案</em></div><div class="kpi"><b>' . (int) $summary['qualified'] . '</b><span>已准入</span><em>qualified/active</em></div><div class="kpi"><b>' . (int) $summary['valid_qualifications'] . '</b><span>有效资质</span><em>证书</em></div><div class="kpi"><b>' . $expiredQualifications . '</b><span>资质已过期</span><em>需更新</em></div><div class="kpi"><b>' . $nearExpiryQualifications . '</b><span>30 天内到期</span><em>提前续证</em></div><div class="kpi"><b>' . number_format((float) $summary['avg_rating'], 2) . '</b><span>平均评分</span><em>0–5</em></div></div>';
 
 echo '<div class="dev-columns"><section class="service-panel"><div class="section-head"><h3>新建供应商</h3><span>编码唯一</span></div>';
 if (!Auth::check()) { echo '<p class="hint">需要登录。</p>'; } else {
