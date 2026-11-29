@@ -69,6 +69,7 @@ $pdo->exec("CREATE TABLE sc_payment_readiness_check (id INTEGER PRIMARY KEY AUTO
 $pdo->exec("CREATE TABLE sc_payment_channel_certification (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, environment TEXT NOT NULL DEFAULT 'sandbox', status TEXT NOT NULL DEFAULT 'pending', note TEXT NOT NULL DEFAULT '', tester_id INTEGER NOT NULL DEFAULT 0, tested_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(provider,environment))");
 $pdo->exec("CREATE TABLE sc_demand_automation_lock (id INTEGER PRIMARY KEY AUTOINCREMENT, lock_name TEXT NOT NULL, owner_run_no TEXT NOT NULL, acquired_at TEXT NOT NULL, expires_at TEXT NOT NULL, released_at TEXT)");
 $pdo->exec("CREATE TABLE sc_payment_route_decision (id INTEGER PRIMARY KEY AUTOINCREMENT, bill_no TEXT NOT NULL, provider TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0, reason_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_legacy_part_lifecycle (id INTEGER PRIMARY KEY AUTOINCREMENT, part_number TEXT NOT NULL UNIQUE, lifecycle_status TEXT NOT NULL DEFAULT 'unknown', replacement_part_no TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', updated_by INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_payment_gateway_order (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL UNIQUE, payment_no TEXT NOT NULL DEFAULT '', bill_no TEXT NOT NULL DEFAULT '', rfq_no TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'created', trade_no TEXT NOT NULL DEFAULT '', pay_url TEXT NOT NULL DEFAULT '', raw_request TEXT NOT NULL DEFAULT '{}', raw_response TEXT NOT NULL DEFAULT '{}', paid_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_payment_gateway_notify (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL, headers_json TEXT NOT NULL, payload_json TEXT NOT NULL, signature_valid INTEGER NOT NULL DEFAULT 0, processed INTEGER NOT NULL DEFAULT 0, message TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_payment_gateway_refund (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL, refund_no TEXT NOT NULL UNIQUE, amount REAL NOT NULL DEFAULT 0, reason TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'success', trade_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)");
@@ -391,6 +392,10 @@ $routeDecisionService = new PaymentRouteDecisionService($pdo);
 $routeDecisionId = $routeDecisionService->record('BILL-ROUTE-TEST', 'alipay', 100, ['provider' => 'alipay', 'score' => 95]);
 $routeDecisions = $routeDecisionService->recent(5);
 dc_check('支付智能路由留痕', $routeDecisionId > 0 && ($routeDecisions[0]['provider'] ?? '') === 'alipay');
+$lifecycleService = new LegacyPartLifecycleService($pdo);
+$lifecycleSaved = $lifecycleService->save('LM358DR', 'eol', 'LM358DR-G4', '原厂停产', ['id' => 1, 'role' => 'admin']);
+$lifecycleMap = $lifecycleService->mapFor(['LM358DR', 'UNKNOWN-PART']);
+dc_check('旧库料号生命周期', ($lifecycleSaved['lifecycle_status'] ?? '') === 'eol' && ($lifecycleMap['LM358DR']['replacement_part_no'] ?? '') === 'LM358DR-G4' && count($lifecycleMap) === 1);
 $gwBill = 'BILL-GW-TEST';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,?,?,?)")
     ->execute([$gwBill, $batchRfq, '', 'SO-GW-ALIPAY', 7, '模拟供应商', 100, 'CNY', 0.13, 11.5, 'issued', date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);

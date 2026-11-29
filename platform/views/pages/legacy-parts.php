@@ -23,6 +23,10 @@ if (Database::configured()) {
     $parts = $repo->search($slug, $sub, $q, $per, ($page - 1) * $per);
     $subs = $repo->subCounts($slug);
 }
+$lifecycle = [];
+if (Database::configured() && $parts !== []) {
+    try { $lifecycle = (new LegacyPartLifecycleService(Database::pdo()))->mapFor(array_map(static fn (array $p): string => (string) $p['part_number'], $parts)); } catch (Throwable) {}
+}
 $base = '/category/' . rawurlencode($slug) . '/parts';
 $qs = static function (array $o = []) use ($sub, $q, $page): string {
     $v = array_filter(['sub' => $sub, 'q' => $q], static fn ($x): bool => $x !== '');
@@ -36,6 +40,19 @@ echo CuiPageHeader::render([
     'subtitle' => 'Greatwall CIS 原始数据 · 25,267 条有效料号；按料号/名称/描述/参数检索。',
     'actions' => [CuiButton::render(['label' => '返回品类页', 'href' => '/category/' . rawurlencode($slug)])],
 ]);
+$lifecycleNotice = Cui::flash('legacy_lifecycle_notice');
+$lifecycleError = Cui::flash('legacy_lifecycle_error');
+if ($lifecycleNotice !== null && $lifecycleNotice !== '') { echo '<div class="alert alert-ok">' . CuiHtml::e($lifecycleNotice) . '</div>'; }
+if ($lifecycleError !== null && $lifecycleError !== '') { echo '<div class="alert alert-error">' . CuiHtml::e($lifecycleError) . '</div>'; }
+if (Auth::can('admin.view')) {
+    echo '<form method="post" action="' . Cui::url('/admin/legacy-lifecycle/save') . '" class="cat-filter" style="margin-bottom:12px">' . Cui::csrfField();
+    echo '<div class="filter-group"><label>料号</label><input class="input" name="part_number" required placeholder="MPN"></div>';
+    echo '<div class="filter-group"><label>生命周期</label><select class="input" name="lifecycle_status"><option value="active">在产</option><option value="nrnd">不推荐新设计</option><option value="eol">停产</option><option value="unknown">未登记</option></select></div>';
+    echo '<div class="filter-group"><label>替代料号</label><input class="input" name="replacement_part_no" placeholder="可选"></div>';
+    echo '<div class="filter-group"><label>备注</label><input class="input" name="note" placeholder="来源/停产日期"></div>';
+    echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存生命周期', 'type' => 'submit']) . '</div></form>';
+}
+
 echo '<form class="filter-bar" method="get" action="' . Cui::url($base) . '">';
 echo '<input type="hidden" name="sub" value="' . CuiHtml::e($sub) . '">';
 echo '<input class="input" type="search" name="q" value="' . CuiHtml::e($q) . '" placeholder="料号 / 名称 / 描述 / 参数" aria-label="搜索旧库样本">';
@@ -55,19 +72,24 @@ $highlight = static function (string $text, string $needle): string {
 };
 $rows = [];
 foreach ($parts as $p) {
+    $partNo = (string) $p['part_number'];
+    $lc = $lifecycle[$partNo] ?? null;
+    $lcLabel = LegacyPartLifecycleService::label((string) ($lc['lifecycle_status'] ?? 'unknown'));
+    $replacement = (string) ($lc['replacement_part_no'] ?? '');
     $rows[] = [
-        '<code>' . CuiHtml::e((string) $p['part_number']) . '</code>',
+        '<code>' . CuiHtml::e($partNo) . '</code>',
         $highlight((string) $p['component_name'], $q),
         $highlight((string) $p['description'], $q),
         CuiHtml::e((string) $p['package_type']),
         CuiHtml::e((string) $p['value']),
         CuiHtml::e(MaterialCategory::subName($meta, (string) $p['subcategory_key'])),
-        '<a class="link" href="' . Cui::url('/search?q=' . rawurlencode((string) $p['part_number'])) . '">找在售</a> '
-        . '<a class="link" href="' . Cui::url('/demands?tab=publish&q=' . rawurlencode((string) $p['part_number'])) . '">发布需求</a>',
+        CuiHtml::e($lcLabel) . ($replacement !== '' ? '<br><a class="link" href="' . Cui::url('/search?q=' . rawurlencode($replacement)) . '">替代 ' . CuiHtml::e($replacement) . '</a>' : ''),
+        '<a class="link" href="' . Cui::url('/search?q=' . rawurlencode($partNo)) . '">找在售</a> '
+        . '<a class="link" href="' . Cui::url('/demands?tab=publish&q=' . rawurlencode($partNo)) . '">发布需求</a>',
     ];
 }
 if ($rows === []) { echo CuiEmpty::render('没有匹配的旧库料号', '换关键词或子类。'); }
-else { echo CuiCard::render('<div class="table-wrap">' . CuiTable::render(['料号', '名称', '描述', '封装', '参数', '子类', '下一步'], $rows) . '</div>'); }
+else { echo CuiCard::render('<div class="table-wrap">' . CuiTable::render(['料号', '名称', '描述', '封装', '参数', '子类', '生命周期', '下一步'], $rows) . '</div>'); }
 if ($total > $per) {
     $pages = (int) ceil($total / $per);
     echo '<nav class="cat-pager">';

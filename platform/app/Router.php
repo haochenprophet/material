@@ -2492,6 +2492,26 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/admin/legacy-lifecycle/save' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {
+                http_response_code(403);
+                return;
+            }
+            try {
+                (new LegacyPartLifecycleService(Database::pdo()))->save(
+                    (string) ($_POST['part_number'] ?? ''), (string) ($_POST['lifecycle_status'] ?? 'unknown'),
+                    (string) ($_POST['replacement_part_no'] ?? ''), (string) ($_POST['note'] ?? ''), (array) (Auth::user() ?? [])
+                );
+                Cui::flash('legacy_lifecycle_notice', '生命周期已保存');
+            } catch (Throwable $e) {
+                Cui::flash('legacy_lifecycle_error', UserError::message($e, '保存失败'));
+            }
+            $back = (string) ($_SERVER['HTTP_REFERER'] ?? '/');
+            header('Location: ' . ($back !== '' ? $back : Cui::url('/')));
+            return;
+        }
+
         if ($path === '/admin/payments/create' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {
