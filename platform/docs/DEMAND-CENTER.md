@@ -742,6 +742,11 @@ POST /demands/bad-debt/reverse
   - 收银台“智能路由”自动选择渠道；
   - 单渠道失败自动切换备用渠道；
   - 验收：支付路由与失败降级可测试。
+- 真实支付宝适配器：
+  - `LiveAlipayProvider` 已实现电脑网站支付 RSA2 签名、回调验签、查询/退款；
+  - `PaymentLiveReadinessService` 检查配置/证书，不输出密钥；
+  - CLI：`php platform/bin/payment-live-check.php`；
+  - 微信/银联真实适配器待接入（模拟渠道已可用）。
 
 新增路由：
 
@@ -805,6 +810,7 @@ POST /demands/pay/notify/{provider}
 ```text
 php platform/tests/demand-center.php     85 PASS
 php platform/tests/demand-center-ui.php  18 PASS
+php platform/tests/payment-live.php      5 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 php platform/bin/demand-ai-parse.php      AI 需求解析

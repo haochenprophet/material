@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T21:52:57+08:00",
+    "generated_at": "2026-11-29T21:57:53+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1266,6 +1266,11 @@
             "sha256": "09a1de74350d8969b96f6405a850dc0aa3a12d1e11fd4866969c49b839b8b3e3",
             "mtime": "2026-11-26T09:38:39+08:00"
         },
+        "app/Domain/LiveAlipayProvider.php": {
+            "size": 5316,
+            "sha256": "eb1611ccde2f99c31f1f8b0ac731fa15aea82974824eceead16f9048854544bc",
+            "mtime": "2026-11-29T21:56:09+08:00"
+        },
         "app/Domain/LiveRequirementAiProvider.php": {
             "size": 3802,
             "sha256": "4b709ca27e65122907c109de4c65249a57854711d35b040cb53f9703556e8b25",
@@ -1470,6 +1475,11 @@
             "size": 28648,
             "sha256": "23d0b94e6ca6f3e9f209bbcfd93f8883fe8aee604e1a7788fe4652b28abae2ed",
             "mtime": "2026-11-29T20:20:48+08:00"
+        },
+        "app/Domain/PaymentLiveReadinessService.php": {
+            "size": 1392,
+            "sha256": "bb0b173e7263cd81d0e61b3fc66cdaa02b2f604aaa6daca797f00b546ebd8766",
+            "mtime": "2026-11-29T21:56:09+08:00"
         },
         "app/Domain/PaymentProviderInterface.php": {
             "size": 1084,
@@ -2846,6 +2856,11 @@
             "sha256": "29dec39fe6ea0c35e054d85c6f01a9a7ee28c847274d19be5d2ff440b082aeec",
             "mtime": "2026-11-26T19:46:16+08:00"
         },
+        "bin/payment-live-check.php": {
+            "size": 721,
+            "sha256": "f35a991bce073dabcf29ec033f7c07cee3d2f6ce74239aaf3bdcd55cfc3f5a0d",
+            "mtime": "2026-11-29T21:56:33+08:00"
+        },
         "bin/permission-audit.php": {
             "size": 1775,
             "sha256": "6cfdd039eb0276e15482ab8fbe97f4fab523b59383f8bac95dd04de9b5fc16a8",
@@ -2887,9 +2902,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 21823,
-            "sha256": "48f19293e746cbd61569ea98d2469b7a68d21415ba66e1410a0b5a5d8155e847",
-            "mtime": "2026-11-29T10:04:57+08:00"
+            "size": 21888,
+            "sha256": "fe4d144fe46168e928bceaa92f9a8d8c39113b73bbd5fb024eadf86304bab21b",
+            "mtime": "2026-11-29T21:56:33+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -4867,9 +4882,9 @@
             "mtime": "2026-11-25T23:19:59+08:00"
         },
         "docs/DEMAND-CENTER.md": {
-            "size": 30033,
-            "sha256": "02b87a8b83e486ee70636d049a163361b7dc365edb1258b04b5057fb442ff116",
-            "mtime": "2026-11-29T21:51:44+08:00"
+            "size": 30412,
+            "sha256": "3810288fdd89920d3197aeaec5028396dc3bdd8199279946280294268c0ceb3c",
+            "mtime": "2026-11-29T21:56:38+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -5899,7 +5914,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T21:48:32+08:00"
+            "mtime": "2026-11-29T21:53:27+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8575,6 +8590,11 @@
             "size": 2939,
             "sha256": "a1bd1489122ddea56bdb4fb5a516823bd3cf7316dfa17fe7483483d41a921ec5",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/payment-live.php": {
+            "size": 3407,
+            "sha256": "2bf700baf79e8c1d5c563333ff2f36163c205b2463f3af00b2ddfe00d4fe4b07",
+            "mtime": "2026-11-29T21:56:24+08:00"
         },
         "tests/payment-reconciliation.php": {
             "size": 20995,

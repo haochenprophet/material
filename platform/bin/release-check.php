@@ -28,6 +28,7 @@ $checks = [
     'login_flow' => PLATFORM_PATH . '/tests/login-flow.php',
     'login_throttle' => PLATFORM_PATH . '/tests/login-throttle.php',
     'bom' => PLATFORM_PATH . '/tests/bom.php',
+    'payment_live' => PLATFORM_PATH . '/tests/payment-live.php',
     'upload' => PLATFORM_PATH . '/tests/upload.php',
     'pdo' => PLATFORM_PATH . '/tests/pdo.php',
     'trade' => PLATFORM_PATH . '/tests/trade.php',
