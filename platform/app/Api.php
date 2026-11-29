@@ -31,11 +31,18 @@ final class Api
                 }
             }
             if ($method === 'GET' && $path === '/api/v1/health') {
+                $dbStatus = Database::configured() ? 'configured' : 'not_configured';
+                if (Database::configured()) {
+                    try { Database::pdo()->query('SELECT 1'); $dbStatus = 'ok'; } catch (Throwable) { $dbStatus = 'error'; }
+                }
+                $paymentMode = 'mock';
+                try { $paymentMode = (new PaymentProviderFactory())->mode(); } catch (Throwable) {}
                 self::ok([
                     'status' => 'ok',
                     'version' => APP_VERSION,
                     'release' => APP_RELEASE_ID,
                     'php' => PHP_VERSION,
+                    'checks' => ['database' => $dbStatus, 'payment_mode' => $paymentMode],
                 ]);
                 return;
             }
