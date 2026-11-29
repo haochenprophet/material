@@ -27,6 +27,12 @@ $lifecycle = [];
 if (Database::configured() && $parts !== []) {
     try { $lifecycle = (new LegacyPartLifecycleService(Database::pdo()))->mapFor(array_map(static fn (array $p): string => (string) $p['part_number'], $parts)); } catch (Throwable) {}
 }
+$lifecycleStats = ['eol' => 0, 'nrnd' => 0, 'replacement' => 0];
+foreach ($lifecycle as $lcRow) {
+    $st = (string) ($lcRow['lifecycle_status'] ?? 'unknown');
+    if ($st === 'eol') { $lifecycleStats['eol']++; } elseif ($st === 'nrnd') { $lifecycleStats['nrnd']++; }
+    if ((string) ($lcRow['replacement_part_no'] ?? '') !== '') { $lifecycleStats['replacement']++; }
+}
 $base = '/category/' . rawurlencode($slug) . '/parts';
 $qs = static function (array $o = []) use ($sub, $q, $page): string {
     $v = array_filter(['sub' => $sub, 'q' => $q], static fn ($x): bool => $x !== '');
@@ -54,6 +60,10 @@ if (Auth::can('admin.view')) {
     echo '<form method="post" action="' . Cui::url('/admin/legacy-lifecycle/import') . '" style="margin-bottom:12px">' . Cui::csrfField() . '<input type="hidden" name="slug" value="' . CuiHtml::e($slug) . '">'
         . '<div class="filter-group"><label>CSV 批量导入（part_number,status,replacement,note）</label><textarea class="input" name="csv" rows="4" placeholder="LM358DR,eol,LM358DR-G4,原厂停产"></textarea></div>'
         . '<div class="filter-actions">' . CuiButton::render(['label' => '导入生命周期', 'type' => 'submit']) . '</div></form>';
+}
+
+if ($lifecycleStats['eol'] > 0 || $lifecycleStats['nrnd'] > 0 || $lifecycleStats['replacement'] > 0) {
+    echo '<div class="callout warn"><b>当前页生命周期：</b>停产 ' . (int) $lifecycleStats['eol'] . ' 条 · 不推荐新设计 ' . (int) $lifecycleStats['nrnd'] . ' 条 · 已登记替代 ' . (int) $lifecycleStats['replacement'] . ' 条。停产料优先用替代料号找在售。</div>';
 }
 
 echo '<form class="filter-bar" method="get" action="' . Cui::url($base) . '">';
