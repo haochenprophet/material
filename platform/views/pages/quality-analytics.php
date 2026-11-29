@@ -40,8 +40,11 @@ if ($summary['defects'] === []) {
     echo '<p class="hint">暂无不合格记录；空库时这是 0 基线，不代表质量水平。</p>';
 } else {
     $rows = [];
-    foreach ($summary['defects'] as $d) { $rows[] = [CuiHtml::e((string) $d['defect_code']), (int) $d['c']]; }
-    echo CuiTable::render(['缺陷码', '次数'], $rows);
+    foreach ($summary['defects'] as $d) {
+        $defect = (string) $d['defect_code'];
+        $rows[] = [CuiHtml::e($defect), (int) $d['c'], '<a class="link" href="' . Cui::url('/issues/new?source_channel=quality&source_ref_type=defect&title=' . rawurlencode('质量缺陷 ' . $defect)) . '">创建问题</a>'];
+    }
+    echo CuiTable::render(['缺陷码', '次数', '动作'], $rows);
 }
 echo '</div>';
 echo '<div class="service-panel"><div class="section-head"><h2>批次状态</h2><span>sc_inventory_lot</span></div>';
