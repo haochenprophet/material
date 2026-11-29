@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T01:16:25+08:00",
+    "generated_at": "2026-11-30T01:20:57+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6029,7 +6029,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T01:12:17+08:00"
+            "mtime": "2026-11-30T01:16:56+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7332,9 +7332,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 20004,
-            "sha256": "34e51ab0bb4fd683b39ad8133f1649b06f14e475f18ea94d5827cd2ef8bfd36c",
-            "mtime": "2026-11-30T01:15:10+08:00"
+            "size": 20074,
+            "sha256": "d42ea9956a223dbb474333abfcc1dc110c9eadf3de0aaac6d512ca58bd486c80",
+            "mtime": "2026-11-30T01:19:41+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
@@ -10287,9 +10287,9 @@
             "mtime": "2026-11-28T19:29:50+08:00"
         },
         "views/pages/service.php": {
-            "size": 4826,
-            "sha256": "2278a4ccae67a8b7a1aaea36e118910c42a1d1ce240c7645971e98c073059a8d",
-            "mtime": "2026-11-25T15:39:05+08:00"
+            "size": 5249,
+            "sha256": "ac404f75479749b3674cbc42dcf617fc6671cd8d3d4d5d4c390d4e57f3811c3c",
+            "mtime": "2026-11-30T01:19:38+08:00"
         },
         "views/pages/settlement.php": {
             "size": 4090,

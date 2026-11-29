@@ -37,6 +37,9 @@ echo CuiTable::render(['角色', '典型问题', '入口', '服务时效'], [
     ['卖家', '提报审核、库存、图片、结算', '<a class="link" href="/seller">卖家工作台</a>', '1 个工作日'],
     ['企业', '批量询价、合同账期、对账开票', '<a class="link" href="/enterprise">企业采购</a>', '专属跟进'],
     ['商家', '入驻 KYC、商城经营、佣金', '<a class="link" href="/merchant">商家入驻</a>', '2 个工作日'],
+    ['支付/开票', '支付失败、退款、发票与对账', '<a class="link" href="/demands/finance">需求财务</a>', '1 个工作日'],
+    ['售后/质量', '来料异常、批次追溯、退换', '<a class="link" href="/buyer/after-sales">售后工单</a>', '24 小时受理'],
+    ['技术接入', 'API、CSV、沙箱与错误码', '<a class="link" href="/developers">技术资源</a>', '5 分钟快速开始'],
 ]);
 echo '</section>';
 
