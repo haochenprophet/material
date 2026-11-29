@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 final class NotificationTemplate
 {
-    public const CHANNELS = ['email', 'sms', 'inapp'];
+    public const CHANNELS = ['email', 'sms', 'inapp', 'im'];
 
     /** @var array<string,array{email:string,sms:string,inapp:string}> */
     private const TEMPLATES = [
@@ -46,6 +46,12 @@ final class NotificationTemplate
             'sms' => '【提报】{listing_title}：{status}',
             'inapp' => '{listing_title} 审核结果：{status}',
         ],
+        'demand_notice' => [
+            'email' => '【格物致知·需求中心】{title}：{message} 查看：{link}',
+            'sms' => '【需求中心】{title}：{message}',
+            'inapp' => '{title}：{message}',
+            'im' => '【需求中心】{title}：{message} 查看：{link}',
+        ],
     ];
 
     /**
@@ -59,7 +65,7 @@ final class NotificationTemplate
         if (!in_array($channel, self::CHANNELS, true)) {
             throw new InvalidArgumentException('未知渠道：' . $channel);
         }
-        $text = self::TEMPLATES[$template][$channel];
+        $text = self::TEMPLATES[$template][$channel] ?? self::TEMPLATES[$template]['inapp'];
         foreach ($vars as $k => $v) {
             $text = str_replace('{' . $k . '}', self::sanitize((string) $v), $text);
         }

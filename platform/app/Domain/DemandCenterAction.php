@@ -112,6 +112,15 @@ final class DemandCenterAction
                 $service->markAllNotificationsRead((int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? ''));
                 Cui::flash('demand_notice', '通知已全部标记已读');
                 $redirect = '/demands/notifications';
+            } elseif ($path === '/demands/notifications/prefs') {
+                $service->saveNotificationPreferences((int) ($viewer['id'] ?? 0), [
+                    'email' => (string) ($_POST['email'] ?? ''), 'phone' => (string) ($_POST['phone'] ?? ''),
+                    'im_webhook' => (string) ($_POST['im_webhook'] ?? ''),
+                    'email_enabled' => isset($_POST['email_enabled']), 'sms_enabled' => isset($_POST['sms_enabled']),
+                    'im_enabled' => isset($_POST['im_enabled']),
+                ]);
+                Cui::flash('demand_notice', '通知偏好已保存');
+                $redirect = '/demands/notifications';
             } else {
                 throw new InvalidArgumentException('未知需求动作');
             }

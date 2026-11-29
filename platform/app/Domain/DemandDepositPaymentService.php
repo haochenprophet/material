@@ -56,6 +56,7 @@ final class DemandDepositPaymentService
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             throw $e;
         }
+        $this->postLedger($rfqNo, $supplierId, (float) $deposit['amount'], 'pay');
         return ['paid' => true, 'duplicate' => false, 'deposit' => $this->deposit($rfqNo, $supplierId), 'payment' => $this->payment($rfqNo, $supplierId)];
     }
 
@@ -81,7 +82,21 @@ final class DemandDepositPaymentService
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             throw $e;
         }
+        $this->postLedger($rfqNo, $supplierId, (float) $payment['amount'], 'refund');
         return ['refunded' => true, 'deposit' => $this->deposit($rfqNo, $supplierId), 'payment' => $this->payment($rfqNo, $supplierId)];
+    }
+
+    private function postLedger(string $rfqNo, int $supplierId, float $amount, string $kind): void
+    {
+        if ($amount <= 0) { return; }
+        $lines = $kind === 'refund'
+            ? [['account_id' => 4, 'debit' => $amount, 'credit' => 0], ['account_id' => 1, 'debit' => 0, 'credit' => $amount]]
+            : [['account_id' => 1, 'debit' => $amount, 'credit' => 0], ['account_id' => 4, 'debit' => 0, 'credit' => $amount]];
+        try {
+            (new PdoLedgerRepository($this->pdo))->post('demand-deposit-' . $kind . ':' . $rfqNo . ':' . $supplierId, 'demand_deposit', $rfqNo, $lines);
+        } catch (Throwable) {
+            // 台账不可用时不影响支付主链；对账任务会暴露缺口。
+        }
     }
 
     /** @return array<string,mixed>|null */

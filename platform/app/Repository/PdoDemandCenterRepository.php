@@ -148,8 +148,19 @@ final class PdoDemandCenterRepository
         $lines = $this->rfq->linesOf($rfqNo);
         $quotes = $this->rfq->listQuotes($rfqNo, [], null, 20);
         $quoteRows = (array) ($quotes['items'] ?? []);
+        $versionRepo = new PdoDemandQuoteVersionRepository($this->pdo);
         foreach ($quoteRows as &$quoteRow) {
             $quoteRow['attachments'] = $this->quoteAttachments((string) ($quoteRow['quote_no'] ?? ''));
+            try {
+                $active = $versionRepo->ensureInitial($quoteRow);
+                $quoteRow['versions'] = $versionRepo->versions((string) ($quoteRow['quote_no'] ?? ''));
+                $quoteRow['effective_total'] = (float) ($active['total_amount'] ?? $quoteRow['total_amount']);
+                $quoteRow['effective_lines'] = is_array($active['lines'] ?? null) ? $active['lines'] : [];
+            } catch (Throwable) {
+                $quoteRow['versions'] = [];
+                $quoteRow['effective_total'] = (float) ($quoteRow['total_amount'] ?? 0);
+                $quoteRow['effective_lines'] = [];
+            }
         }
         unset($quoteRow);
         return [
@@ -471,6 +482,7 @@ final class PdoDemandCenterRepository
             'lines' => $lines,
             'dedupe_key' => 'demand:' . $supplierId,
         ]);
+        try { (new PdoDemandQuoteVersionRepository($this->pdo))->ensureInitial($result['quote']); } catch (Throwable) { /* 版本表未就绪不影响首报价 */ }
         if (empty($result['duplicate'])) {
             $this->event($rfqNo, 'quoted', $supplierId, 'supplier', '供应商已提交报价 ' . (string) $result['quote']['quote_no'], [
                 'total' => (float) $result['quote']['total_amount'],
@@ -644,7 +656,9 @@ final class PdoDemandCenterRepository
         $parsed = [];
         foreach ($quotes as $quote) {
             $map = [];
-            $raw = json_decode((string) ($quote['lines_json'] ?? '[]'), true);
+            $raw = is_array($quote['effective_lines'] ?? null) && $quote['effective_lines'] !== []
+                ? $quote['effective_lines']
+                : json_decode((string) ($quote['lines_json'] ?? '[]'), true);
             foreach (is_array($raw) ? $raw : [] as $line) {
                 if (is_array($line)) { $map[(int) ($line['line_no'] ?? 0)] = (float) ($line['unit_price'] ?? 0); }
             }

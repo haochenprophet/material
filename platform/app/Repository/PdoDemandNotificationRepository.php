@@ -45,6 +45,24 @@ final class PdoDemandNotificationRepository
         } catch (Throwable) {
             // 通知本身已落库，outbox 不可用时不影响主链。
         }
+        if ($userId > 0) {
+            try {
+                $prefs = (new PdoDemandNotificationPreferenceRepository($this->pdo))->get($userId);
+                $vars = ['title' => $title, 'message' => $message, 'link' => $link];
+                $queue = new NotificationQueue($this->pdo);
+                if (!empty($prefs['email_enabled']) && (string) $prefs['email'] !== '') {
+                    $queue->enqueue('demand_notice', 'email', (string) $prefs['email'], $vars, [], $dedupeKey . ':email');
+                }
+                if (!empty($prefs['sms_enabled']) && (string) $prefs['phone'] !== '') {
+                    $queue->enqueue('demand_notice', 'sms', (string) $prefs['phone'], $vars, [], $dedupeKey . ':sms');
+                }
+                if (!empty($prefs['im_enabled']) && (string) $prefs['im_webhook'] !== '') {
+                    $queue->enqueue('demand_notice', 'im', (string) $prefs['im_webhook'], $vars, [], $dedupeKey . ':im');
+                }
+            } catch (Throwable) {
+                // 外部通道不可用时保留站内通知。
+            }
+        }
         $row = $this->findByDedupe($dedupeKey);
         return $row ?? [
             'id' => 0, 'user_id' => $userId, 'audience_role' => $audienceRole, 'rfq_no' => $rfqNo,
@@ -93,6 +111,19 @@ final class PdoDemandNotificationRepository
         $stmt = $this->pdo->prepare('UPDATE ' . self::TABLE . ' SET status=\'read\',read_at=? WHERE status=\'unread\' AND (user_id=? OR (user_id=0 AND audience_role=?))');
         $stmt->execute([date('Y-m-d H:i:s'), max(0, $userId), $role]);
         return $stmt->rowCount();
+    }
+
+    /** @return array<string,mixed> */
+    public function preferences(int $userId): array
+    {
+        try { return (new PdoDemandNotificationPreferenceRepository($this->pdo))->get($userId); }
+        catch (Throwable) { return ['user_id' => $userId, 'email' => '', 'phone' => '', 'im_webhook' => '', 'email_enabled' => false, 'sms_enabled' => false, 'im_enabled' => false]; }
+    }
+
+    /** @param array<string,mixed> $input @return array<string,mixed> */
+    public function savePreferences(int $userId, array $input): array
+    {
+        return (new PdoDemandNotificationPreferenceRepository($this->pdo))->save($userId, $input);
     }
 
     /** @param array<string,mixed> $row @return array<string,mixed> */

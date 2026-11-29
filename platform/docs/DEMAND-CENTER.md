@@ -218,10 +218,51 @@ POST /demands/deposit/refund
 
 依赖支付表 `077_payment_intent.sql`、合同表 `075_contract.sql`。
 
-## 12. 验收
+## 12. 第四轮迭代：P0 收口
+
+本轮完成三件 P0 收口能力：
+
+1. **报价版本化**：新增 `sc_demand_quote_version`。首报为 v1；议价接受后生成 v2 并保留 v1；旧版本置 `superseded`。合同金额取最新 active 版本，详情展示版本链。
+2. **保证金回调/对账/台账**：
+   - 新增 `sc_demand_deposit_callback` 与 HMAC 回调接口 `POST /demands/deposit/callback`；
+   - 回调校验 provider/event_id 幂等、签名、金额、支付单状态；
+   - 支付/退款写 `sc_demand_deposit_payment`；
+   - 支付与退款记账到 `ledger_voucher/ledger_entry`（借：支付机构备付金 / 贷：应付账款-卖家，退款反向）；
+   - 新增 `bin/demand-deposit-reconcile.php` 三方对账，只读报告，不自动修数据。
+3. **通知外发 + 偏好中心**：
+   - `sc_demand_notification_pref` 保存邮箱、手机号、IM Webhook 和开关；
+   - 站内通知为事实源，Outbox 分发邮件/短信/IM；
+   - `NotificationTemplate` 新增 `demand_notice` 与 `im` 渠道；
+   - 新增 `bin/demand-notify-worker.php`，通过 `DEMAND_NOTIFY_WEBHOOK` 通用网关发送，未配置时明确报告 `gateway_not_configured`，不伪造发送。
+
+新增路由：
 
 ```text
-php platform/tests/demand-center.php     32 PASS
+POST /demands/deposit/callback   保证金渠道回调（HMAC，不走登录/CSRF）
+POST /demands/notifications/prefs 通知偏好保存
+```
+
+新增迁移：
+
+```text
+097_demand_p0_hardening.sql
+  sc_demand_quote_version
+  sc_demand_deposit_callback
+  sc_demand_notification_pref
+```
+
+运维命令：
+
+```text
+php platform/bin/demand-deposit-reconcile.php
+php platform/bin/demand-notify-worker.php --dry-run
+php platform/bin/demand-notify-worker.php --limit=50
+```
+
+## 13. 验收
+
+```text
+php platform/tests/demand-center.php     38 PASS
 php platform/tests/demand-center-ui.php   9 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
@@ -237,6 +278,8 @@ SOURCE database/077_payment_intent.sql;
 SOURCE database/094_demand_center.sql;
 SOURCE database/095_demand_iteration2.sql;
 SOURCE database/096_demand_operations.sql;
+SOURCE database/097_demand_p0_hardening.sql;
+SOURCE database/098_notification_im_channel.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

@@ -44,6 +44,6 @@ $model = [
 ob_start();
 require PLATFORM_PATH . '/views/pages/demand-notifications.php';
 $html3 = (string) ob_get_clean();
-dcu_check('通知中心页面', str_contains($html3, '需求通知') && str_contains($html3, '全部标为已读') && str_contains($html3, '需求审核通过'));
+dcu_check('通知中心页面', str_contains($html3, '需求通知') && str_contains($html3, '全部标为已读') && str_contains($html3, '需求审核通过') && str_contains($html3, '通知外发偏好'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

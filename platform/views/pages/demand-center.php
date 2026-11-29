@@ -174,9 +174,21 @@ if ($detail === null) {
             foreach (($quote['attachments'] ?? []) as $attachment) {
                 $attachLinks[] = '<a class="link" href="' . $e('/files/view?key=' . rawurlencode((string) $attachment['file_key'])) . '">' . $e($attachment['label'] ?: '规格书') . '</a>';
             }
-            $quoteRows[] = [$e($quote['supplier_name'] ?: $quote['supplier_code']), $e($quote['quote_no']), Cui::money((float) $quote['total_amount']), $e($quote['lead_days_max'] . ' 天'), CuiBadge::render((string) $quote['status'], 'warn'), implode(' ', $attachLinks) ?: '—', $e($quote['submitted_at'])];
+            $versions = $quote['versions'] ?? [];
+            $versionNo = $versions !== [] ? (int) $versions[count($versions) - 1]['version_no'] : 1;
+            $quoteRows[] = [$e($quote['supplier_name'] ?: $quote['supplier_code']), $e($quote['quote_no']), Cui::money((float) ($quote['effective_total'] ?? $quote['total_amount'])) . ' <small>v' . $versionNo . '</small>', $e($quote['lead_days_max'] . ' 天'), CuiBadge::render((string) $quote['status'], 'warn'), implode(' ', $attachLinks) ?: '—', $e($quote['submitted_at'])];
         }
-        echo CuiTable::render(['供应商', '报价单', '总价', '交期', '状态', '报价附件', '提交时间'], $quoteRows);
+        echo CuiTable::render(['供应商', '报价单', '有效总价', '交期', '状态', '报价附件', '提交时间'], $quoteRows);
+        foreach ($detail['quotes'] as $quote) {
+            if (($quote['versions'] ?? []) !== [] && count($quote['versions']) > 1) {
+                echo '<p class="hint">' . $e($quote['supplier_name']) . ' 版本：';
+                $vParts = [];
+                foreach ($quote['versions'] as $version) {
+                    $vParts[] = 'v' . (int) $version['version_no'] . ' ¥' . number_format((float) $version['total_amount'], 2) . '（' . $e($version['status']) . '）';
+                }
+                echo implode(' → ', $vParts) . '</p>';
+            }
+        }
     }
     echo '</div>';
     echo '<div class="demand-block"><h3>报价横向对比</h3>';

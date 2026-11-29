@@ -30,6 +30,14 @@ $pdo->exec("CREATE TABLE sc_trade_payment_event (id INTEGER PRIMARY KEY AUTOINCR
 $pdo->exec("CREATE TABLE sc_demand_notification (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL DEFAULT 0, audience_role TEXT NOT NULL DEFAULT '', rfq_no TEXT NOT NULL DEFAULT '', notice_type TEXT NOT NULL, title TEXT NOT NULL, message TEXT NOT NULL DEFAULT '', link TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'unread', dedupe_key TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL, read_at TEXT)");
 $pdo->exec("CREATE TABLE sc_demand_template (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_id INTEGER NOT NULL, name TEXT NOT NULL, title TEXT NOT NULL, category_key TEXT NOT NULL DEFAULT '', spec_text TEXT NOT NULL, quality_requirements TEXT NOT NULL, package_price REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', lines_json TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_negotiation (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, quote_no TEXT NOT NULL DEFAULT '', supplier_id INTEGER NOT NULL DEFAULT 0, round_no INTEGER NOT NULL DEFAULT 1, actor_id INTEGER NOT NULL DEFAULT 0, actor_role TEXT NOT NULL DEFAULT '', action TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0, message TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'open', created_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_quote_version (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, quote_no TEXT NOT NULL, supplier_id INTEGER NOT NULL DEFAULT 0, version_no INTEGER NOT NULL DEFAULT 1, total_amount REAL NOT NULL DEFAULT 0, lines_json TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', source TEXT NOT NULL DEFAULT 'quote', negotiation_id INTEGER, created_at TEXT NOT NULL, UNIQUE(quote_no,version_no))");
+$pdo->exec("CREATE TABLE sc_demand_deposit_callback (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, event_id TEXT NOT NULL, payment_no TEXT NOT NULL, external_id TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL, raw_json TEXT NOT NULL, process_status TEXT NOT NULL DEFAULT 'received', created_at TEXT NOT NULL, processed_at TEXT, UNIQUE(provider,event_id))");
+$pdo->exec("CREATE TABLE sc_demand_notification_pref (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL UNIQUE, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', im_webhook TEXT NOT NULL DEFAULT '', email_enabled INTEGER NOT NULL DEFAULT 0, sms_enabled INTEGER NOT NULL DEFAULT 0, im_enabled INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_notification_outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT NOT NULL, template TEXT NOT NULL, recipient TEXT NOT NULL, subject TEXT, body TEXT NOT NULL, payload_json TEXT, dedupe_key TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, next_attempt_at TEXT, sent_at TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
+$pdo->exec("CREATE TABLE ledger_voucher (id INTEGER PRIMARY KEY AUTOINCREMENT, entry_no TEXT NOT NULL UNIQUE, event_key TEXT NOT NULL UNIQUE, biz_type TEXT NOT NULL, biz_id TEXT NOT NULL, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'posted')");
+$pdo->exec("CREATE TABLE ledger_entry (id INTEGER PRIMARY KEY AUTOINCREMENT, entry_no TEXT NOT NULL, line_no INTEGER NOT NULL, account_id INTEGER NOT NULL, debit REAL NOT NULL DEFAULT 0, credit REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', biz_type TEXT NOT NULL DEFAULT '', biz_id TEXT NOT NULL DEFAULT '')");
+$pdo->exec("CREATE TABLE ledger_account (id INTEGER PRIMARY KEY, code TEXT NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL)");
+$pdo->exec("INSERT INTO ledger_account (id,code,name,type) VALUES (1,'1001','支付机构备付金','asset'),(4,'2202','应付账款-卖家','liability')");
 $pdo->exec("CREATE TABLE sc_store_product_directory (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER NOT NULL, store_name TEXT NOT NULL, part_no TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'listed')");
 $pdo->exec("CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', rating REAL NOT NULL DEFAULT 0, lead_days INTEGER NOT NULL DEFAULT 0, store_id INTEGER)");
 $pdo->exec("CREATE TABLE sc_supplier_qualification (id INTEGER PRIMARY KEY AUTOINCREMENT, supplier_id INTEGER NOT NULL, qualification_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'valid', valid_until TEXT)");
@@ -97,6 +105,18 @@ dc_check('保证金未确认拒绝报价', $quoteBlocked);
 $depositService = new DemandDepositPaymentService($pdo);
 $paid = $depositService->pay((string) $created['rfq_no'], 9, 9);
 dc_check('在线支付确认保证金', ($paid['paid'] ?? false) === true && ($paid['deposit']['status'] ?? '') === 'confirmed' && ($paid['payment']['status'] ?? '') === 'paid');
+$ledgerCount = (int) $pdo->query('SELECT COUNT(*) FROM ledger_entry')->fetchColumn();
+dc_check('保证金支付记账', $ledgerCount === 2);
+$recon = (new DemandDepositReconciliationService($pdo))->run();
+dc_check('保证金三方对账', ($recon['clean'] ?? false) === true);
+$callbackSecret = 'demand-callback-secret-123';
+$callback = new DemandDepositCallbackService($pdo, $callbackSecret);
+$payload = [
+    'provider' => 'sandbox', 'event_id' => 'evt-demand-1', 'payment_no' => (string) $paid['payment']['payment_no'],
+    'external_id' => 'ext-1', 'amount' => 6400, 'currency' => 'CNY', 'status' => 'succeeded', 'timestamp' => time(),
+];
+$callbackResult = $callback->handle($payload, $callback->sign($payload));
+dc_check('保证金回调幂等', ($callbackResult['duplicate'] ?? false) === true && (int) $pdo->query('SELECT COUNT(*) FROM sc_demand_deposit_callback')->fetchColumn() === 1);
 $quoted = $service->quote((string) $created['rfq_no'], [
     'supplier_code' => 'SUP-HQ',
     'supplier_name' => '华强北供应链',
@@ -117,11 +137,17 @@ $counter = $service->counterOffer((string) $created['rfq_no'], $quoteNoForNeg, 3
 $reply = $service->respondOffer((string) $created['rfq_no'], $quoteNoForNeg, 'accept', 35000, '接受目标价', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
 $detail = $repo->findDemand((string) $created['rfq_no']);
 dc_check('多轮议价闭环', ($counter['round_no'] ?? 0) === 1 && ($reply['round_no'] ?? 0) === 2 && count($detail['negotiations'] ?? []) === 2);
+dc_check('议价生成报价 v2 并保留 v1', count($detail['quotes'][0]['versions'] ?? []) === 2 && (float) $detail['quotes'][0]['effective_total'] === 35000.0);
 $template = $service->saveTemplateFromDemand((string) $created['rfq_no'], '连接器标准模板', $viewer);
 dc_check('需求保存为模板', ($template['id'] ?? 0) > 0 && count($service->templates(7)) === 1);
 $notices = $service->notifications(7, 'buyer');
 $service->markNotificationRead((int) $notices[0]['id'], 7, 'buyer');
 dc_check('通知已读', $service->unreadNotifications(7, 'buyer') < count($notices));
+$prefs = $service->saveNotificationPreferences(7, ['email' => 'buyer@example.com', 'phone' => '13800138000', 'email_enabled' => true, 'sms_enabled' => false, 'im_enabled' => false]);
+dc_check('通知偏好中心', ($prefs['email'] ?? '') === 'buyer@example.com' && !empty($prefs['email_enabled']));
+$noticeRepo = new PdoDemandNotificationRepository($pdo);
+$noticeRepo->push(7, '', (string) $created['rfq_no'], 'prefs_test', '偏好测试通知', '邮件通道测试', '/demands', 'demand:prefs:1');
+dc_check('外部邮件进入通知队列', (int) $pdo->query("SELECT COUNT(*) FROM sc_notification_outbox WHERE channel='email'")->fetchColumn() === 1);
 $repo->recordAward((string) $created['rfq_no'], ['mode' => 'auto', 'awarded' => true, 'totals' => ['total' => 36000]], 7);
 $repo->recordOrders((string) $created['rfq_no'], [['order_no' => 'SO-DEMAND-1']], 7);
 $afterAward = $repo->events((string) $created['rfq_no']);

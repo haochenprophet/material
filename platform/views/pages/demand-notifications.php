@@ -42,4 +42,16 @@ if ($viewer === null) {
         echo '</ul>';
     }
     echo '</div>';
+    $prefs = $model['preferences'] ?? [];
+    echo '<div class="service-panel"><div class="section-head"><h2>通知外发偏好</h2><span>站内通知始终保留；邮件/短信/IM 由外部网关发送</span></div>';
+    echo '<form method="post" action="' . Cui::url('/demands/notifications/prefs') . '" class="demand-form">' . Cui::csrfField();
+    echo '<div class="demand-form-grid">';
+    echo '<label class="filter-group"><span>邮箱</span><input class="input" type="email" name="email" value="' . $e((string) ($prefs['email'] ?? '')) . '" placeholder="buyer@example.com"></label>';
+    echo '<label class="filter-group"><span>手机号</span><input class="input" name="phone" value="' . $e((string) ($prefs['phone'] ?? '')) . '" placeholder="短信接收手机号"></label>';
+    echo '<label class="filter-group"><span>IM Webhook</span><input class="input" name="im_webhook" value="' . $e((string) ($prefs['im_webhook'] ?? '')) . '" placeholder="https://..."></label>';
+    echo '</div>';
+    echo '<label class="demand-check"><input type="checkbox" name="email_enabled" value="1"' . (!empty($prefs['email_enabled']) ? ' checked' : '') . '> 邮件通知</label>';
+    echo '<label class="demand-check"><input type="checkbox" name="sms_enabled" value="1"' . (!empty($prefs['sms_enabled']) ? ' checked' : '') . '> 短信通知</label>';
+    echo '<label class="demand-check"><input type="checkbox" name="im_enabled" value="1"' . (!empty($prefs['im_enabled']) ? ' checked' : '') . '> IM 通知</label>';
+    echo '<div class="form-actions">' . CuiButton::render(['label' => '保存偏好', 'type' => 'submit']) . '</div></form></div>';
 }

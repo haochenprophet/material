@@ -301,6 +301,18 @@ final class DemandCenterService
         return $this->notifications->markAllRead($userId, $role);
     }
 
+    /** @return array<string,mixed> */
+    public function notificationPreferences(int $userId): array
+    {
+        return $this->notifications->preferences($userId);
+    }
+
+    /** @param array<string,mixed> $input @return array<string,mixed> */
+    public function saveNotificationPreferences(int $userId, array $input): array
+    {
+        return $this->notifications->savePreferences($userId, $input);
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function templates(int $userId, int $limit = 20): array
     {
@@ -343,6 +355,25 @@ final class DemandCenterService
         if ($supplierId < 1) { throw new RuntimeException('请先登录'); }
         $record = $this->negotiations->respond($rfqNo, $quoteNo, $supplierId, $supplierId, $action, $amount, $message);
         $demand = $this->repository->findDemand($rfqNo);
+        if ($action === 'accept' && $demand !== null) {
+            $quote = null;
+            foreach ($demand['quotes'] as $row) { if ((string) $row['quote_no'] === $quoteNo) { $quote = $row; break; } }
+            if ($quote !== null) {
+                $original = (float) ($quote['total_amount'] ?? 0);
+                $target = $amount > 0 ? $amount : $original;
+                $factor = $original > 0 ? $target / $original : 1.0;
+                $lines = [];
+                foreach ((array) ($quote['effective_lines'] ?? []) as $line) {
+                    if (is_array($line)) {
+                        $line['unit_price'] = round((float) ($line['unit_price'] ?? 0) * $factor, 4);
+                        $lines[] = $line;
+                    }
+                }
+                (new PdoDemandQuoteVersionRepository($this->repository->connection()))->addVersion(
+                    $rfqNo, $quoteNo, (int) $quote['supplier_id'], $target, json_encode($lines, JSON_UNESCAPED_UNICODE) ?: '[]', 'negotiation', (int) ($record['id'] ?? 0)
+                );
+            }
+        }
         $this->repository->traceEvent($rfqNo, 'negotiation_' . $action, $supplierId, 'supplier', '供应商' . ($action === 'accept' ? '接受还价' : ($action === 'decline' ? '拒绝还价' : '反报价 ¥' . number_format($amount, 2))), ['quote_no' => $quoteNo]);
         if ($demand !== null) {
             $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'negotiation_reply', '供应商已响应还价', '供应商动作：' . $action, '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:negotiation_reply:' . (int) $record['id']);

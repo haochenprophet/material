@@ -260,6 +260,24 @@ final class CuiRouter
             return;
         }
 
+        // ---- 需求中心保证金渠道回调：HMAC 验签，不走登录/CSRF ----
+        if ($path === '/demands/deposit/callback' && $method === 'POST') {
+            $raw = (string) file_get_contents('php://input');
+            $payload = json_decode($raw, true);
+            if (!is_array($payload)) { Cui::json(['ok' => false, 'error' => 'callback_payload_invalid'], 400); return; }
+            $signature = (string) ($_SERVER['HTTP_X_DEMAND_SIGNATURE'] ?? $_SERVER['HTTP_X_PAYMENT_SIGNATURE'] ?? '');
+            try {
+                $result = DemandDepositCallbackService::fromEnvironment(Database::pdo())->handle($payload, $signature);
+                Cui::json(['ok' => true, 'data' => $result]);
+            } catch (InvalidArgumentException $e) {
+                Cui::json(['ok' => false, 'error' => UserError::message($e, '回调参数非法')], 422);
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::json(['ok' => false, 'error' => UserError::message($e, '回调处理失败')], 400);
+            }
+            return;
+        }
+
         // ---- 需求发布中心：发布 / 平台审核 / 供应商承接与报价 / 关闭 ----
         if (str_starts_with($path, '/demands') && $method === 'POST') {
             DemandCenterAction::handle($path);
@@ -3538,7 +3556,7 @@ final class CuiRouter
     private static function demandNotificationModel(): array
     {
         $viewer = Auth::user();
-        $empty = ['notifications' => [], 'unread' => 0, 'viewer' => $viewer];
+        $empty = ['notifications' => [], 'unread' => 0, 'preferences' => [], 'viewer' => $viewer];
         if (!Database::configured() || $viewer === null) { return $empty; }
         try {
             $service = new DemandCenterService(new PdoDemandCenterRepository(Database::pdo()));
@@ -3547,6 +3565,7 @@ final class CuiRouter
             return [
                 'notifications' => $service->notifications($userId, $role, 50),
                 'unread' => $service->unreadNotifications($userId, $role),
+                'preferences' => $service->notificationPreferences($userId),
                 'viewer' => $viewer,
             ];
         } catch (Throwable $e) {
