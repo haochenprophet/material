@@ -51,6 +51,9 @@ if (Auth::can('admin.view')) {
     echo '<div class="filter-group"><label>替代料号</label><input class="input" name="replacement_part_no" placeholder="可选"></div>';
     echo '<div class="filter-group"><label>备注</label><input class="input" name="note" placeholder="来源/停产日期"></div>';
     echo '<div class="filter-actions">' . CuiButton::render(['label' => '保存生命周期', 'type' => 'submit']) . '</div></form>';
+    echo '<form method="post" action="' . Cui::url('/admin/legacy-lifecycle/import') . '" style="margin-bottom:12px">' . Cui::csrfField() . '<input type="hidden" name="slug" value="' . CuiHtml::e($slug) . '">'
+        . '<div class="filter-group"><label>CSV 批量导入（part_number,status,replacement,note）</label><textarea class="input" name="csv" rows="4" placeholder="LM358DR,eol,LM358DR-G4,原厂停产"></textarea></div>'
+        . '<div class="filter-actions">' . CuiButton::render(['label' => '导入生命周期', 'type' => 'submit']) . '</div></form>';
 }
 
 echo '<form class="filter-bar" method="get" action="' . Cui::url($base) . '">';

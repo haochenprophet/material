@@ -59,4 +59,23 @@ final class LegacyPartLifecycleService
     {
         return match ($status) { 'active' => '在产', 'nrnd' => '不推荐新设计', 'eol' => '停产', default => '未登记' };
     }
+
+    /** CSV：part_number,lifecycle_status,replacement_part_no,note @return array<string,mixed> */
+    public function importCsv(string $csv, array $viewer): array
+    {
+        if (!in_array((string) ($viewer['role'] ?? ''), ['admin'], true)) { throw new RuntimeException('只有管理员可以导入生命周期'); }
+        $imported = 0; $skipped = 0; $errors = [];
+        $lines = preg_split('/\r\n|\r|\n/', trim($csv)) ?: [];
+        foreach ($lines as $index => $line) {
+            if (trim($line) === '') { continue; }
+            $cols = array_map('trim', str_getcsv($line));
+            if ($index === 0 && strtolower((string) ($cols[0] ?? '')) === 'part_number') { continue; }
+            $part = (string) ($cols[0] ?? '');
+            $status = strtolower((string) ($cols[1] ?? 'unknown'));
+            if ($part === '' || !in_array($status, self::STATUSES, true)) { $skipped++; $errors[] = '第 ' . ($index + 1) . ' 行：料号或状态非法'; continue; }
+            try { $this->save($part, $status, (string) ($cols[2] ?? ''), (string) ($cols[3] ?? ''), $viewer); $imported++; }
+            catch (Throwable $e) { $skipped++; $errors[] = '第 ' . ($index + 1) . ' 行：' . $e->getMessage(); }
+        }
+        return ['imported' => $imported, 'skipped' => $skipped, 'errors' => array_slice($errors, 0, 20)];
+    }
 }

@@ -2492,6 +2492,22 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/admin/legacy-lifecycle/import' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {
+                http_response_code(403);
+                return;
+            }
+            try {
+                $result = (new LegacyPartLifecycleService(Database::pdo()))->importCsv((string) ($_POST['csv'] ?? ''), (array) (Auth::user() ?? []));
+                Cui::flash('legacy_lifecycle_notice', '生命周期导入：成功 ' . $result['imported'] . '，跳过 ' . $result['skipped']);
+            } catch (Throwable $e) {
+                Cui::flash('legacy_lifecycle_error', UserError::message($e, '导入失败'));
+            }
+            header('Location: ' . Cui::url('/category/' . rawurlencode((string) ($_POST['slug'] ?? 'resistor')) . '/parts'));
+            return;
+        }
+
         if ($path === '/admin/legacy-lifecycle/save' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {

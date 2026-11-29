@@ -396,6 +396,8 @@ $lifecycleService = new LegacyPartLifecycleService($pdo);
 $lifecycleSaved = $lifecycleService->save('LM358DR', 'eol', 'LM358DR-G4', '原厂停产', ['id' => 1, 'role' => 'admin']);
 $lifecycleMap = $lifecycleService->mapFor(['LM358DR', 'UNKNOWN-PART']);
 dc_check('旧库料号生命周期', ($lifecycleSaved['lifecycle_status'] ?? '') === 'eol' && ($lifecycleMap['LM358DR']['replacement_part_no'] ?? '') === 'LM358DR-G4' && count($lifecycleMap) === 1);
+$lifecycleImport = $lifecycleService->importCsv("part_number,status,replacement,note\nNTC10K,eol,NTC10K-B,停产\nBAD,bogus,,", ['id' => 1, 'role' => 'admin']);
+dc_check('旧库生命周期CSV导入', ($lifecycleImport['imported'] ?? 0) === 1 && ($lifecycleImport['skipped'] ?? 0) === 1);
 $gwBill = 'BILL-GW-TEST';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,?,?,?)")
     ->execute([$gwBill, $batchRfq, '', 'SO-GW-ALIPAY', 7, '模拟供应商', 100, 'CNY', 0.13, 11.5, 'issued', date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
