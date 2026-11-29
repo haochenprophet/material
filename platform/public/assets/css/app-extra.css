@@ -1473,3 +1473,12 @@ body.emoji-open{overflow:hidden}
 .shop-insight-next{margin-left:auto}
 .shop-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 @media (max-width:720px){.shop-insight-next{margin-left:0;width:100%}}
+
+/* 需求详情顶部聚焦操作条 */
+.demand-action-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:linear-gradient(90deg,#eff6ff,#fff);box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.dab-main{flex:1 1 320px;min-width:0}
+.dab-main b{display:block;font-size:15px;color:var(--text,#0f172a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dab-main span:last-child{display:block;margin-top:3px;font-size:12px;color:var(--muted,#64748b)}
+.dab-metrics{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted,#475569)}
+.dab-metrics b{color:var(--accent,#2563eb);font-size:15px;margin-left:2px}
+@media (max-width:720px){.dab-metrics{order:3;width:100%}.demand-action-bar>.btn{width:100%;text-align:center}}

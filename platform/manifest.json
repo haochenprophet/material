@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T20:52:39+08:00",
+    "generated_at": "2026-11-29T20:57:11+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5839,7 +5839,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T20:46:29+08:00"
+            "mtime": "2026-11-29T20:53:09+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7142,9 +7142,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 14815,
-            "sha256": "da1a5cd2b5c0429efc696c264a048c2f235b6865bd45c851260f00e21f8ad00d",
-            "mtime": "2026-11-29T20:51:23+08:00"
+            "size": 15027,
+            "sha256": "6b5166ca90d868249a6cff33bc3672b01af6b25416d3ca8ed5e9f5a8445f08be",
+            "mtime": "2026-11-29T20:55:55+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
@@ -7502,9 +7502,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 123761,
-            "sha256": "d7bf01d90aaff70116c981cf33cb89180dff971fc74d530dc893b722a36bf433",
-            "mtime": "2026-11-29T20:44:19+08:00"
+            "size": 124598,
+            "sha256": "a7cf12b1db707ce91926e5405aef1d0f83829f0dd1cc8bf759864fd1e9d79432",
+            "mtime": "2026-11-29T20:55:49+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -9802,9 +9802,9 @@
             "mtime": "2026-11-28T13:00:11+08:00"
         },
         "views/pages/demand-center.php": {
-            "size": 48182,
-            "sha256": "a0675e731206df7df12bb3fe9360f658b344a4d9c9e7057564f0744e3efdc8ff",
-            "mtime": "2026-11-29T13:42:38+08:00"
+            "size": 49931,
+            "sha256": "c897fc8d231766a61250fd5ef2326416e28547d344234bb3f3318a14fb3c46e6",
+            "mtime": "2026-11-29T20:55:47+08:00"
         },
         "views/pages/demand-dashboard.php": {
             "size": 7573,

@@ -149,7 +149,23 @@ foreach (($model['kpis'] ?? []) as $kpi) {
 }
 echo '</div>';
 
-echo '<nav class="demand-tabs" aria-label="需求中心视图">';
+if (($model['detail'] ?? null) !== null) {
+    $focusRfq = (array) $model['detail']['rfq'];
+    $focusProfile = (array) ($model['detail']['profile'] ?? []);
+    $focusStatus = (string) ($focusRfq['status'] ?? '');
+    $focusQuotes = count((array) ($model['detail']['quotes'] ?? []));
+    $focusRecs = count((array) ($model['recommendations'] ?? []));
+    $focusRole = (string) ($model['viewer']['role'] ?? '');
+    $focusPrimary = ['label' => '查看完整详情', 'href' => '#demand-detail'];
+    if ($focusStatus === 'submitted' && $focusRole === 'admin') { $focusPrimary = ['label' => '去审核需求', 'href' => '#demand-detail']; }
+    elseif ($focusQuotes > 0 && in_array($focusRole, ['buyer', 'admin'], true)) { $focusPrimary = ['label' => '对比 ' . $focusQuotes . ' 条报价并授标', 'href' => '#demand-detail']; }
+    elseif ($focusStatus === 'open' && $focusRole !== 'buyer') { $focusPrimary = ['label' => '查看需求并报价', 'href' => '#demand-detail']; }
+    elseif ($focusStatus === 'awarded') { $focusPrimary = ['label' => '查看订单与资金', 'href' => '/buyer/orders']; }
+    echo '<div class="demand-action-bar"><div class="dab-main"><span class="cat-kicker">当前聚焦需求</span><b>' . $e((string) ($focusRfq['title'] ?? '')) . '</b><span>' . $e((string) ($focusRfq['rfq_no'] ?? '')) . ' · ' . $e((string) ($focusProfile['category_key'] ?? '')) . ' · 状态 ' . $e($focusStatus) . '</span></div>';
+    echo '<div class="dab-metrics"><span>物料目标 <b>' . Cui::money((float) ($focusProfile['estimated_total'] ?? 0)) . '</b></span><span>报价 <b>' . $focusQuotes . '</b></span><span>推荐 <b>' . $focusRecs . '</b></span></div>';
+    echo '<a class="btn btn-primary" href="' . $e(Cui::url($focusPrimary['href'])) . '">' . $e($focusPrimary['label']) . ' →</a></div>';
+}
+
 foreach (($model['tabs'] ?? []) as $item) {
     echo '<a class="demand-tab' . (!empty($item['active']) ? ' is-active' : '') . '" href="' . $e($item['href']) . '"' . (!empty($item['active']) ? ' aria-current="page"' : '') . '>'
         . $e($item['label']) . '<span>' . (int) $item['count'] . '</span></a>';
