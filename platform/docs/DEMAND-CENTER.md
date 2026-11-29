@@ -311,11 +311,48 @@ POST /demands/finance/sync
 匹配分 / 供应商评分 / 交期 / 料号覆盖 / 库存覆盖 / 报价偏差
 ```
 
-## 15. 验收
+## 15. 第七轮迭代：效率三件套
+
+本轮执行推荐的“最快产生价值”三件事：
+
+1. **批量导入需求**
+   - 支持粘贴 CSV / 上传 CSV（Excel 另存为 CSV）；
+   - 一行一条物料，相同“需求标题”自动合并为一条需求；
+   - 表头支持中英文；
+   - 导入前校验、失败行回执、重复需求幂等；
+   - 写入 `sc_demand_import_batch` 审计。
+
+2. **报价与授标建议**
+   - 综合评分：价格 50% + 交期 20% + 供应商评分 20% + 有效性 10%；
+   - 输出最低价、最快交期、综合最优、风险提示；
+   - 仅建议，不自动授标；人工进入 RFQ 页面确认。
+
+3. **平台级需求经营驾驶舱**
+   - 需求总数、审核通过、待审、公开中、关闭；
+   - 需求预算、打包价、报价数、承接数；
+   - 合同数/合同额、订单数/订单额、需求→合同转化率；
+   - 品类需求分布、最新需求；
+   - 仅 admin 可见。
+
+新增路由：
 
 ```text
-php platform/tests/demand-center.php     43 PASS
-php platform/tests/demand-center-ui.php  10 PASS
+POST /demands/import
+GET  /demands/dashboard
+```
+
+新增迁移：
+
+```text
+100_demand_import.sql
+  sc_demand_import_batch
+```
+
+## 16. 验收
+
+```text
+php platform/tests/demand-center.php     47 PASS
+php platform/tests/demand-center-ui.php  11 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 ```
@@ -333,6 +370,7 @@ SOURCE database/096_demand_operations.sql;
 SOURCE database/097_demand_p0_hardening.sql;
 SOURCE database/098_notification_im_channel.sql;
 SOURCE database/099_demand_finance.sql;
+SOURCE database/100_demand_import.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

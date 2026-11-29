@@ -75,6 +75,10 @@ final class DemandCenterService
         if ($detail !== null) {
             try { $finance = $this->financeService->forDemand((string) $detail['rfq']['rfq_no']); } catch (Throwable) { $finance = null; }
         }
+        $awardAdvice = null;
+        if ($detail !== null && ($detail['quotes'] ?? []) !== []) {
+            try { $awardAdvice = (new DemandAwardAdvisorService($this->repository->connection()))->recommend($detail); } catch (Throwable) { $awardAdvice = null; }
+        }
         $templates = [];
         $selectedTemplate = null;
         if ($userId > 0) {
@@ -111,6 +115,7 @@ final class DemandCenterService
             'summary' => $summary,
             'detail' => $detail,
             'finance' => $finance,
+            'award_advice' => $awardAdvice,
             'recommendations' => $recommendations,
             'reminders' => $reminders,
             'notifications' => $notifications,
@@ -167,6 +172,7 @@ final class DemandCenterService
                 ['event_type' => 'quoted', 'message' => '供应商已提交报价 Q-DEMO-01', 'actor_role' => 'supplier', 'created_at' => $now],
             ]],
             'finance' => null,
+            'award_advice' => null,
             'recommendations' => [],
             'reminders' => [],
             'notifications' => [],

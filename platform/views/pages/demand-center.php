@@ -9,6 +9,8 @@ $rfqLabels = RfqQuoteService::RFQ_STATUS_LABELS;
 $tab = (string) ($model['tab'] ?? 'square');
 $notice = Cui::flash('demand_notice');
 $error = Cui::flash('demand_error');
+$importResult = json_decode((string) (Cui::flash('demand_import_result') ?? ''), true);
+$importResult = is_array($importResult) ? $importResult : null;
 $e = static fn (mixed $value): string => CuiHtml::e((string) $value);
 $categoryName = static function (string $key): string {
     $meta = $key !== '' ? MaterialCategory::find($key) : null;
@@ -33,6 +35,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '我发布的', 'icon' => 'list', 'href' => '/demands?tab=mine']),
         CuiButton::render(['label' => '通知' . ((int) ($model['unread_notifications'] ?? 0) > 0 ? ' (' . (int) $model['unread_notifications'] . ')' : ''), 'icon' => 'alert', 'href' => '/demands/notifications']),
         CuiButton::render(['label' => '财务视图', 'icon' => 'card', 'href' => '/demands/finance']),
+        !empty($model['can_review']) ? CuiButton::render(['label' => '经营驾驶舱', 'icon' => 'list', 'href' => '/demands/dashboard']) : '',
     ],
 ]);
 if ($notice !== null && $notice !== '') {
@@ -43,6 +46,11 @@ if ($error !== null && $error !== '') {
 }
 if (($model['error'] ?? '') !== '') {
     echo '<div class="alert alert-warn" role="alert">' . $e($model['error']) . '</div>';
+}
+if ($importResult !== null) {
+    echo '<div class="alert alert-warn" role="status"><b>导入结果：</b>总行数 ' . (int) ($importResult['rows'] ?? 0) . '，新增 ' . (int) ($importResult['created'] ?? 0) . '，重复 ' . (int) ($importResult['duplicates'] ?? 0) . '，失败 ' . (int) ($importResult['failed'] ?? 0);
+    foreach (($importResult['errors'] ?? []) as $rowError) { echo '<br><small>' . $e($rowError) . '</small>'; }
+    echo '</div>';
 }
 if (($model['reminders'] ?? []) !== []) {
     echo '<div class="alert alert-warn" role="status"><b>即将截止：</b>';
@@ -116,7 +124,13 @@ if (!empty($model['can_publish'])) {
     echo '</div>';
     echo '<label class="filter-group demand-wide"><span>补充说明</span><input class="input" name="note" maxlength="500" placeholder="验收地址、付款方式、包装等"></label>';
     echo '<div class="form-actions">' . CuiButton::render(['label' => '提交平台审核', 'variant' => 'primary', 'type' => 'submit']) . '<span class="hint">提交后可在“我发布的”查看审核进度与 Trace。</span></div>';
-    echo '</form></section>';
+    echo '</form>';
+    echo '<details class="demand-import" id="demand-import"><summary>批量导入 CSV / BOM（相同标题自动合并为一条需求）</summary>';
+    echo '<form method="post" action="' . Cui::url('/demands/import') . '" enctype="multipart/form-data" class="demand-form">' . Cui::csrfField();
+    echo '<label class="filter-group demand-wide"><span>CSV 文件（Excel 另存为 CSV，≤2MB）</span><input class="input" type="file" name="csv_file" accept=".csv,.txt,text/csv"></label>';
+    echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
+    echo '<div class="form-actions">' . CuiButton::render(['label' => '开始批量导入', 'type' => 'submit']) . '</div></form>';
+    echo '</details></section>';
 }
 
 echo '<div class="demand-layout">';
@@ -315,6 +329,22 @@ if ($detail === null) {
         echo '<li class="demand-trace-item"><span class="demand-trace-dot" aria-hidden="true"></span><div><b>' . $e($event['message']) . '</b><small>' . $e($event['event_type']) . ' · ' . $e($event['actor_role']) . ' · ' . $e($event['created_at']) . '</small></div></li>';
     }
     echo '</ol></div>';
+    if (($model['award_advice']['items'] ?? []) !== [] && ($isOwner || !empty($model['can_review']))) {
+        $advice = $model['award_advice'];
+        echo '<div class="demand-block"><h3>授标建议</h3>';
+        echo '<p class="hint">综合评分 = 价格 50% + 交期 20% + 评分 20% + 有效性 10%；仅建议，不自动授标。</p>';
+        $adviceRows = [];
+        foreach ($advice['items'] as $item) {
+            $adviceRows[] = [
+                $e($item['supplier_name']) . ' ' . implode(' ', array_map(static fn (string $label): string => CuiBadge::render($label, 'warn'), $item['labels'])),
+                Cui::money((float) $item['total']), (int) $item['lead_days'] . ' 天', number_format((float) $item['rating'], 1),
+                ($item['savings_pct'] > 0 ? '省 ' : '超 ') . number_format(abs((float) $item['savings_pct']), 2) . '%',
+                number_format((float) $item['score'], 1), $e($item['quote_no']),
+            ];
+        }
+        echo CuiTable::render(['供应商/标签', '有效总价', '交期', '评分', '相对目标价', '综合分', '报价单'], $adviceRows);
+        echo '<a class="btn btn-primary" href="' . $e('/buyer/rfqs?rfq_no=' . rawurlencode((string) $rfq['rfq_no'])) . '">进入比价 / 人工授标</a></div>';
+    }
     if (($model['finance'] ?? null) !== null && ($isOwner || !empty($model['can_review']))) {
         $fin = $model['finance'];
         echo '<div class="demand-block"><h3>财务视图</h3><div class="demand-meta-grid">';

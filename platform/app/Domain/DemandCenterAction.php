@@ -125,6 +125,24 @@ final class DemandCenterAction
                 $service->financeDashboard((int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? '') === 'admin');
                 Cui::flash('demand_notice', '需求财务数据已同步');
                 $redirect = '/demands/finance';
+            } elseif ($path === '/demands/import') {
+                $csv = (string) ($_POST['csv_text'] ?? '');
+                $filename = '粘贴导入';
+                if (isset($_FILES['csv_file']) && is_array($_FILES['csv_file']) && (int) ($_FILES['csv_file']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+                    $tmp = (string) ($_FILES['csv_file']['tmp_name'] ?? '');
+                    $size = (int) ($_FILES['csv_file']['size'] ?? 0);
+                    if ($size > 2 * 1024 * 1024) { throw new RuntimeException('导入文件不能超过 2MB'); }
+                    if ($tmp !== '' && is_uploaded_file($tmp)) {
+                        $csv = (string) file_get_contents($tmp);
+                        $filename = (string) ($_FILES['csv_file']['name'] ?? '导入文件');
+                    }
+                }
+                if (trim($csv) === '') { throw new InvalidArgumentException('请粘贴 CSV 或选择 CSV 文件'); }
+                $importer = new DemandImportService($service, Database::pdo());
+                $result = $importer->import($csv, $viewer, $filename);
+                Cui::flash('demand_import_result', json_encode($result, JSON_UNESCAPED_UNICODE));
+                Cui::flash('demand_notice', '批量导入完成：新增 ' . $result['created'] . ' 条，重复 ' . $result['duplicates'] . ' 条，失败 ' . $result['failed'] . ' 条');
+                $redirect = '/demands?tab=mine#import';
             } else {
                 throw new InvalidArgumentException('未知需求动作');
             }

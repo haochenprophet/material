@@ -34,6 +34,7 @@ $pdo->exec("CREATE TABLE sc_demand_quote_version (id INTEGER PRIMARY KEY AUTOINC
 $pdo->exec("CREATE TABLE sc_demand_deposit_callback (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, event_id TEXT NOT NULL, payment_no TEXT NOT NULL, external_id TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL, raw_json TEXT NOT NULL, process_status TEXT NOT NULL DEFAULT 'received', created_at TEXT NOT NULL, processed_at TEXT, UNIQUE(provider,event_id))");
 $pdo->exec("CREATE TABLE sc_demand_notification_pref (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL UNIQUE, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', im_webhook TEXT NOT NULL DEFAULT '', email_enabled INTEGER NOT NULL DEFAULT 0, sms_enabled INTEGER NOT NULL DEFAULT 0, im_enabled INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_finance (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, demand_amount REAL NOT NULL DEFAULT 0, package_amount REAL NOT NULL DEFAULT 0, contract_no TEXT NOT NULL DEFAULT '', contract_amount REAL NOT NULL DEFAULT 0, order_count INTEGER NOT NULL DEFAULT 0, order_amount REAL NOT NULL DEFAULT 0, deposit_amount REAL NOT NULL DEFAULT 0, deposit_confirmed REAL NOT NULL DEFAULT 0, deposit_refunded REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'draft', last_synced_at TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_import_batch (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_id INTEGER NOT NULL DEFAULT 0, filename TEXT NOT NULL DEFAULT '', total_rows INTEGER NOT NULL DEFAULT 0, groups_created INTEGER NOT NULL DEFAULT 0, groups_duplicate INTEGER NOT NULL DEFAULT 0, groups_failed INTEGER NOT NULL DEFAULT 0, errors_json TEXT NOT NULL, created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_trade_order (id INTEGER PRIMARY KEY AUTOINCREMENT, order_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, seller_code TEXT NOT NULL DEFAULT '', contract_no TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending_confirm', source_type TEXT NOT NULL DEFAULT 'rfq', source_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_notification_outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT NOT NULL, template TEXT NOT NULL, recipient TEXT NOT NULL, subject TEXT, body TEXT NOT NULL, payload_json TEXT, dedupe_key TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, next_attempt_at TEXT, sent_at TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
 $pdo->exec("CREATE TABLE ledger_voucher (id INTEGER PRIMARY KEY AUTOINCREMENT, entry_no TEXT NOT NULL UNIQUE, event_key TEXT NOT NULL UNIQUE, biz_type TEXT NOT NULL, biz_id TEXT NOT NULL, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'posted')");
@@ -145,6 +146,8 @@ $reply = $service->respondOffer((string) $created['rfq_no'], $quoteNoForNeg, 'ac
 $detail = $repo->findDemand((string) $created['rfq_no']);
 dc_check('多轮议价闭环', ($counter['round_no'] ?? 0) === 1 && ($reply['round_no'] ?? 0) === 2 && count($detail['negotiations'] ?? []) === 2);
 dc_check('议价生成报价 v2 并保留 v1', count($detail['quotes'][0]['versions'] ?? []) === 2 && (float) $detail['quotes'][0]['effective_total'] === 35000.0);
+$awardAdvice = (new DemandAwardAdvisorService($pdo))->recommend($detail);
+dc_check('授标建议多方案', ($awardAdvice['items'] ?? []) !== [] && in_array('综合最优', $awardAdvice['items'][0]['labels'] ?? [], true));
 $template = $service->saveTemplateFromDemand((string) $created['rfq_no'], '连接器标准模板', $viewer);
 dc_check('需求保存为模板', ($template['id'] ?? 0) > 0 && count($service->templates(7)) === 1);
 $notices = $service->notifications(7, 'buyer');
@@ -214,6 +217,18 @@ $pdo->exec("UPDATE sc_trade_credit_account SET score=500 WHERE buyer_id=7");
 $frozen = $repo->freezePendingByCredit(7);
 $pendingDetail = $repo->findDemand((string) $pending['rfq_no']);
 dc_check('信用下降自动冻结待审需求', $frozen >= 1 && $pendingDetail['profile']['review_status'] === 'needs_changes');
+
+$csv = "需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期\n"
+    . "批量需求A,connector,规格A,品质A,2026-12-31,1000,CNY,PART-A,连接器,100,pcs,2.5,2026-12-20\n"
+    . "批量需求A,connector,规格A,品质A,2026-12-31,1000,CNY,PART-B,端子,200,pcs,0.5,2026-12-20\n"
+    . "批量需求B,passive,规格B,品质B,2026-12-31,2000,CNY,PART-C,电容,300,pcs,0.1,2026-12-20\n";
+$importer = new DemandImportService($service, $pdo);
+$parsed = $importer->parse($csv);
+$imported = $importer->import($csv, $viewer, 'demo.csv');
+dc_check('CSV 解析合并分组', count($parsed['groups']) === 2 && $parsed['rows'] === 3 && count($parsed['groups'][0]['lines']) === 2);
+dc_check('批量导入需求并审计', $imported['created'] === 2 && $imported['failed'] === 0 && (int) $pdo->query('SELECT COUNT(*) FROM sc_demand_import_batch')->fetchColumn() === 1);
+$dashboard = (new DemandDashboardService($pdo))->dashboard();
+dc_check('需求经营驾驶舱', (int) ($dashboard['summary']['demand_count'] ?? 0) >= 1 && (float) ($dashboard['summary']['estimated_total'] ?? 0) > 0 && ($dashboard['categories'] ?? []) !== []);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

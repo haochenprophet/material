@@ -51,6 +51,7 @@ final class CuiRouter
             '/demands' => ['view' => 'demand-center', 'layout' => ['title' => '需求中心', 'active' => 'demands']],
             '/demands/notifications' => ['view' => 'demand-notifications', 'layout' => ['title' => '需求通知', 'active' => 'demands']],
             '/demands/finance' => ['view' => 'demand-finance', 'layout' => ['title' => '需求财务', 'active' => 'demands']],
+            '/demands/dashboard' => ['view' => 'demand-dashboard', 'layout' => ['title' => '需求经营驾驶舱', 'active' => 'demands']],
             '/buyer/comparisons' => ['view' => 'buyer-comparisons', 'permission' => 'quote.create', 'layout' => ['title' => '比价与选择', 'active' => 'buyer']],
             '/buyer/contracts' => ['view' => 'buyer-contracts', 'permission' => 'quote.create', 'layout' => ['title' => '合同', 'active' => 'buyer']],
             '/buyer/orders' => ['view' => 'buyer-orders', 'permission' => 'quote.create', 'layout' => ['title' => '订单', 'active' => 'buyer']],
@@ -2910,6 +2911,10 @@ final class CuiRouter
                 $data['model'] = self::demandFinanceModel();
                 $route['layout']['description'] = '需求财务：需求预算、合同金额、订单金额、保证金与财务系统对账桥。';
             }
+            if (($route['view'] ?? '') === 'demand-dashboard') {
+                $data['model'] = self::demandDashboardModel();
+                $route['layout']['description'] = '需求经营驾驶舱：需求、核价、报价、承接、合同、订单与转化率。';
+            }
             if (($route['view'] ?? '') === 'buyer-purchase-requirements') {
                 $data['model'] = self::purchaseRequirementModel();
                 $data['model']['layout'] = $data['model']['layout'] ?? [];
@@ -3593,8 +3598,34 @@ final class CuiRouter
         }
     }
 
-    private static function purchaseRequirementModel(): array
+    private static function demandDashboardModel(): array
     {
+        $viewer = Auth::user();
+        if ($viewer === null || (string) ($viewer['role'] ?? '') !== 'admin') {
+            $data = DemandDashboardService::emptyData();
+            $data['error'] = '只有平台运营可以查看需求经营驾驶舱';
+            $data['viewer'] = $viewer;
+            return $data;
+        }
+        if (!Database::configured()) {
+            $data = DemandDashboardService::emptyData();
+            $data['viewer'] = $viewer;
+            return $data;
+        }
+        try {
+            $data = (new DemandDashboardService(Database::pdo()))->dashboard();
+            $data['viewer'] = $viewer;
+            return $data;
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+            $data = DemandDashboardService::emptyData();
+            $data['error'] = UserError::message($e, '驾驶舱数据读取失败');
+            $data['viewer'] = $viewer;
+            return $data;
+        }
+    }
+
+    private static function purchaseRequirementModel(): array    {
         $query = array_filter(array_map(
             static fn (mixed $v): string => is_scalar($v) ? trim((string) $v) : '',
             $_GET
