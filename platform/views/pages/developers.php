@@ -43,6 +43,16 @@ $notes = [
 foreach ($notes as [$k, $v]) { echo '<div><b>' . CuiHtml::e($k) . '</b><p>' . CuiHtml::e($v) . '</p></div>'; }
 echo '</div></section>';
 
+echo '<section class="dev-panel"><div class="section-head"><h3>错误码与沙箱</h3><span>接入排错</span></div>';
+echo CuiTable::render(['HTTP', '含义', '处理'], [
+    ['200', '成功', '按响应 JSON 解析'],
+    ['401', '缺少/无效 Bearer Token', '检查 Authorization 与 token 状态'],
+    ['403', '权限不足或写接口未开放', '申请对应 scope，勿给 admin'],
+    ['404', '品类或料号不存在', '先查 /api/v1/categories'],
+    ['429', '超过每分钟额度', '退避重试，检查 rate_limit'],
+]);
+echo '<p class="hint">演示环境域名 <code>material.example.com</code> 不代表生产地址；沙箱数据与正式报价隔离。</p></section>';
+
 echo '<div class="dev-footer-links"><a href="/api/v1/health">GET /api/v1/health</a><a href="/api/v1/categories">GET /api/v1/categories</a><a href="/sitemap.xml">sitemap.xml</a><a href="/service">需要接入支持？</a></div>';
 
 echo '</div>';
