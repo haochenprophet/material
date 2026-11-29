@@ -316,7 +316,8 @@ storage/ui-context-smoke.json
   - 账龄小时；
   - SLA normal/near/overdue；
   - 超时自动通知运营；
-  - 未分派差异一键转给我。
+  - 未分派差异一键转给我；
+  - 自动化执行时自动分派给触发人。
 - 消息中心：
   - 未读总数；
   - 会话数；

@@ -17,7 +17,7 @@ final class DemandAutomationScheduler
             ->execute([$runNo, $trigger, $now, $actorId]);
         $start = microtime(true);
         try {
-            $result = (new DemandAutomationRunner($this->pdo))->run($execute, $buyerId);
+            $result = (new DemandAutomationRunner($this->pdo))->run($execute, $buyerId, $actorId);
             $status = 'success'; $error = '';
         } catch (Throwable $e) {
             $result = []; $status = 'failed'; $error = $e->getMessage();

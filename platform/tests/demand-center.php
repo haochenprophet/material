@@ -511,6 +511,11 @@ $certService = new PaymentChannelCertificationService($pdo);
 $certPassed = $certService->record('alipay', 'passed', '沙箱支付/退款通过', ['id' => 1, 'role' => 'admin']);
 $certFailed = $certService->record('wechat', 'failed', '回调验签失败', ['id' => 1, 'role' => 'admin']);
 dc_check('支付渠道沙箱认证记录', ($certPassed['status'] ?? '') === 'passed' && ($certFailed['status'] ?? '') === 'failed' && count($certService->list()) === 2);
+$pdo->prepare("INSERT INTO sc_demand_bank_exception (statement_id,bank_ref,status,note,created_at,updated_at) VALUES (?,?, 'open', '自动分派测试', ?, ?)")
+    ->execute([998, 'BANK-AUTO-ASSIGN', date('Y-m-d H:i:s', time() - 3600), date('Y-m-d H:i:s', time() - 3600)]);
+$autoAssignResult = (new DemandAutomationRunner($pdo))->run(true, null, 9);
+$autoAssignedTo = (int) $pdo->query("SELECT assigned_to FROM sc_demand_bank_exception WHERE bank_ref='BANK-AUTO-ASSIGN'")->fetchColumn();
+dc_check('自动化差异分派', ($autoAssignResult['assigned_exceptions'] ?? 0) >= 1 && $autoAssignedTo === 9);
 $settleAutoBill = 'BILL-SETTLE-AUTO';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'paid',?,?,?)")
     ->execute([$settleAutoBill, $batchRfq, '', 'SO-SETTLE-AUTO', 7, '自动结算供应商', 200, 'CNY', 0.13, 23, 200, date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
