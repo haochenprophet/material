@@ -381,6 +381,11 @@ foreach ([1, 2, 3] as $i) {
 }
 $failureStreak = (new DemandAutomationMonitorService($pdo))->consecutiveFailures();
 dc_check('自动化连续失败告警', $failureStreak >= 3);
+$refundGuardFailed = false;
+try { PaymentProviderResultGuard::assertRefundAccepted('alipay', ['alipay_trade_refund_response' => ['code' => '40004', 'sub_msg' => '业务失败']]); } catch (Throwable) { $refundGuardFailed = true; }
+$refundGuardOk = false;
+try { PaymentProviderResultGuard::assertRefundAccepted('wechat', ['status' => 'PROCESSING']); $refundGuardOk = true; } catch (Throwable) {}
+dc_check('支付退款业务结果守卫', $refundGuardFailed && $refundGuardOk);
 $gwBill = 'BILL-GW-TEST';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,?,?,?)")
     ->execute([$gwBill, $batchRfq, '', 'SO-GW-ALIPAY', 7, '模拟供应商', 100, 'CNY', 0.13, 11.5, 'issued', date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);

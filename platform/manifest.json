@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T00:28:33+08:00",
+    "generated_at": "2026-11-30T00:33:21+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1447,9 +1447,9 @@
             "mtime": "2026-11-29T20:20:30+08:00"
         },
         "app/Domain/MockPaymentGatewayService.php": {
-            "size": 13508,
-            "sha256": "a17b049be977004e452a3f6bdeeee4c253ce6eac6978b4c4765385fa6d18b70b",
-            "mtime": "2026-11-29T22:10:44+08:00"
+            "size": 13604,
+            "sha256": "740879beee02fbe57f1baf80763309cc9ef593d134165177908b78542c5d66a8",
+            "mtime": "2026-11-30T00:32:01+08:00"
         },
         "app/Domain/MockRequirementAiProvider.php": {
             "size": 4967,
@@ -4978,8 +4978,8 @@
         },
         "docs/DEMAND-CENTER.md": {
             "size": 31245,
-            "sha256": "7f59af3eb4ba1d516501475d84665ab08772130d403f52d58f30cbd027f5665c",
-            "mtime": "2026-11-30T00:27:18+08:00"
+            "sha256": "a0e1e3b6e958d860560c60b52fc40e9bca95202faa415f9053024ba287a6e781",
+            "mtime": "2026-11-30T00:32:05+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -5767,9 +5767,9 @@
             "mtime": "2026-11-26T19:18:41+08:00"
         },
         "docs/PAYMENT-LIVE-CUTOVER.md": {
-            "size": 2981,
-            "sha256": "35a7be14fb7d7a98ec4d4a83612e9823b74f8746d4db31684f6099887917758a",
-            "mtime": "2026-11-29T23:45:06+08:00"
+            "size": 3086,
+            "sha256": "ee677fe12aeb9e2068e8489a620438417a50aec7a07e63fd06afaaf7b2980834",
+            "mtime": "2026-11-30T00:32:05+08:00"
         },
         "docs/PAYMENT-SANDBOX.md": {
             "size": 1401,
@@ -6014,7 +6014,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T00:24:24+08:00"
+            "mtime": "2026-11-30T00:29:04+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8302,9 +8302,9 @@
             "mtime": "2026-11-30T00:27:13+08:00"
         },
         "tests/demand-center.php": {
-            "size": 70933,
-            "sha256": "4b1b338aac35aa00951485713aecbbc56f6ae2cfbd180876220c1e9bcb233ed7",
-            "mtime": "2026-11-30T00:27:09+08:00"
+            "size": 71410,
+            "sha256": "ef2449406d5dea8e5714a6548872d99b065daa51d8a893ea9da15a932fd3d633",
+            "mtime": "2026-11-30T00:32:01+08:00"
         },
         "tests/deploy.php": {
             "size": 2606,

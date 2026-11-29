@@ -159,6 +159,7 @@ final class MockPaymentGatewayService
         if ($amount <= 0 || $amount > (float) $order['amount']) { throw new InvalidArgumentException('退款金额非法'); }
         $provider = $this->provider((string) $order['provider']);
         $result = $provider->refund($outTradeNo, $amount, $reason);
+        PaymentProviderResultGuard::assertRefundAccepted((string) $order['provider'], $result);
         $refundNo = 'REF-GW-' . strtoupper(substr(hash('sha256', $outTradeNo . ':' . $amount . ':' . microtime(true)), 0, 12));
         $now = date('Y-m-d H:i:s');
         $this->pdo->prepare("INSERT INTO sc_payment_gateway_refund (provider,out_trade_no,refund_no,amount,reason,status,trade_no,created_at) VALUES (?,?,?,?,?,'success',?,?)")
