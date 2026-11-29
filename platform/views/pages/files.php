@@ -52,6 +52,13 @@ if (!Database::configured()) {
         $shared = $repo->listSharedWithUser($uid, $enterpriseId);
         $trashed = $repo->listTrashed($uid);
         $summary = $repo->summary($uid);
+        $fileLinks = [];
+        foreach (array_merge($files, $shared) as $linkedFile) {
+            try {
+                $objects = $repo->objectsForFile((int) ($linkedFile['id'] ?? 0));
+                if ($objects !== []) { $fileLinks[(int) $linkedFile['id']] = $objects; }
+            } catch (Throwable) {}
+        }
         $used = (int) $summary['active_bytes'] + (int) $summary['trashed_bytes'];
         $quota = $repo->quotaBytes();
     } catch (Throwable $e) {
@@ -116,6 +123,12 @@ if ($files === []) {
         $trashForm = '<form method="post" action="' . Cui::url('/files') . '" style="display:inline">' . Cui::csrfField()
             . '<input type="hidden" name="action" value="trash"><input type="hidden" name="file_key" value="' . CuiHtml::e($key) . '">'
             . '<button class="btn btn-sm" type="submit" aria-label="移入回收站：' . $names($f) . '">移入回收站</button></form>';
+        $linkLabels = [];
+        foreach ((array) ($fileLinks[(int) ($f['id'] ?? 0)] ?? []) as $link) {
+            $label = (string) ($link['object_label'] ?? $link['object_id'] ?? '');
+            $type = (string) ($link['object_type'] ?? '业务');
+            if ($label !== '') { $linkLabels[] = $type . ' · ' . $label; }
+        }
         $rows[] = [
             $nameLink,
             CuiHtml::e(FilePolicy::categoryLabel((string) ($f['category'] ?? 'general'))),
@@ -124,10 +137,11 @@ if ($files === []) {
             (int) ($f['download_count'] ?? 0),
             '<a class="btn btn-sm" href="' . $download($f) . '" aria-label="下载文件：' . $names($f) . '">下载</a>',
             $shareForm . ' ' . $unshareForm,
+            $linkLabels !== [] ? CuiHtml::e(implode('；', array_slice($linkLabels, 0, 2))) : '—',
             $editLink . ($editLink !== '' ? ' ' : '') . $trashForm,
         ];
     }
-    echo CuiTable::render(['文件名', '分类', '大小', '可见性', '下载次数', '下载', '分享', '操作'], $rows);
+    echo CuiTable::render(['文件名', '分类', '大小', '可见性', '下载次数', '下载', '分享', '关联业务', '操作'], $rows);
 }
 echo '</section>';
 
