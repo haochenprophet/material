@@ -484,6 +484,12 @@ $settlement = $settlementService->createFromBill($autoBill, $financeRole);
 $settlementApproved = $settlementService->approve((int) ($settlement['id'] ?? 0), $financeRole);
 $settlementPaid = $settlementService->pay((int) ($settlement['id'] ?? 0), $financeRole);
 dc_check('需求结算复核与放款', ($settlement['status'] ?? '') === 'draft' && (float) ($settlement['commission'] ?? 0) === 5.0 && ($settlementApproved['status'] ?? '') === 'approved' && ($settlementPaid['status'] ?? '') === 'paid');
+$settleAutoBill = 'BILL-SETTLE-AUTO';
+$pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'paid',?,?,?)")
+    ->execute([$settleAutoBill, $batchRfq, '', 'SO-SETTLE-AUTO', 7, '自动结算供应商', 200, 'CNY', 0.13, 23, 200, date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+$settleAutomation = (new DemandSettlementAutomationService($pdo))->scan(true);
+$settleAuto = (new DemandSettlementService($pdo))->findByBill($settleAutoBill);
+dc_check('自动生成结算草稿', ($settleAutomation['created'] ?? []) !== [] && ($settleAuto['status'] ?? '') === 'draft');
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
