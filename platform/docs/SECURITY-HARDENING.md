@@ -11,3 +11,10 @@
 测试：`tests/security-hardening.php` 12 PASS。
 
 边界：未完成完整权限重审/密钥轮换/渗透测试；CSP 仍有 style-src unsafe-inline。
+
+## 2026-11-30 追加：跨源隔离头
+- Cross-Origin-Opener-Policy: same-origin
+- Cross-Origin-Resource-Policy: same-origin
+- 保留 CSP nonce、X-Frame-Options、Referrer-Policy、Permissions-Policy。
+- 实测首页响应头存在 COOP/CORP。
+

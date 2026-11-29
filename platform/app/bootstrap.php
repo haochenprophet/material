@@ -80,6 +80,13 @@ $cspNonce = bin2hex(random_bytes(16));
 define('CSP_NONCE', $cspNonce);
 header('X-Request-Id: ' . $requestId);
 header('X-App-Version: ' . APP_VERSION);
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('X-Frame-Options: SAMEORIGIN');
+header('Cross-Origin-Opener-Policy: same-origin');
+header('Cross-Origin-Resource-Policy: same-origin');
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443';
+if ($isHttps) { header('Strict-Transport-Security: max-age=31536000; includeSubDomains'); }
 header('X-Release-Id: ' . APP_RELEASE_ID);
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
