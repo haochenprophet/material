@@ -386,6 +386,8 @@ $unionProvider = new MockUnionPayProvider();
 $unionNotify = $unionProvider->notifyPayload(['out_trade_no' => 'UP-T', 'amount' => 4.56, 'trade_no' => 'T2']);
 $unionTampered = $unionNotify['payload']; $unionTampered['txnAmt'] = '999';
 dc_check('微信/银联签名验签一致性', $wechatProvider->verifyNotify($wechatNotify['headers'], $wechatNotify['payload']) && !$wechatProvider->verifyNotify($wechatNotify['headers'], $wechatTampered) && $unionProvider->verifyNotify($unionNotify['headers'], $unionNotify['payload']) && !$unionProvider->verifyNotify($unionNotify['headers'], $unionTampered));
+$routing = (new PaymentRoutingService($pdo))->choose(100, '');
+dc_check('支付智能路由', in_array($routing['provider'] ?? '', ['alipay', 'wechat', 'unionpay'], true) && count((array) $routing['candidates']) === 3 && !empty($routing['auto']));
 
 $splitRfq = (string) ($imported['rfqs'][1] ?? '');
 $service->review($splitRfq, 'approved', '拆单测试审核', ['id' => 1, 'role' => 'admin'], true);

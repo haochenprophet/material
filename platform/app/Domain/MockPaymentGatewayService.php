@@ -55,6 +55,25 @@ final class MockPaymentGatewayService
         return $this->find($outTradeNo) + ['payment' => $created['payment'] ?? [], 'raw' => $result];
     }
 
+    /** 自动路由下单：失败自动切换备用渠道。 @return array<string,mixed> */
+    public function createForBillWithRouting(string $billNo, string $preferred, array $viewer): array
+    {
+        $preferred = strtolower(trim($preferred));
+        if ($preferred !== '' && isset($this->providers[$preferred])) { return $this->createForBill($billNo, $preferred, $viewer) + ['routed' => false]; }
+        $routing = (new PaymentRoutingService($this->pdo))->choose(0.0, '');
+        $attempts = [];
+        foreach ((array) ($routing['candidates'] ?? []) as $candidate) {
+            try {
+                $result = $this->createForBill($billNo, (string) $candidate['provider'], $viewer);
+                $attempts[] = ['provider' => $candidate['provider'], 'ok' => true];
+                return $result + ['routed' => true, 'route_attempts' => $attempts, 'route_reason' => $routing];
+            } catch (Throwable $e) {
+                $attempts[] = ['provider' => $candidate['provider'], 'ok' => false, 'error' => $e->getMessage()];
+            }
+        }
+        throw new RuntimeException('所有支付渠道均不可用：' . json_encode($attempts, JSON_UNESCAPED_UNICODE));
+    }
+
     /** @return array<string,mixed>|null */
     public function find(string $outTradeNo): ?array
     {

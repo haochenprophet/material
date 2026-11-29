@@ -89,6 +89,7 @@ if ($bills !== []) {
                 echo '<form method="post" action="' . Cui::url('/demands/pay/create') . '" class="demand-inline-form">' . Cui::csrfField()
                     . '<input type="hidden" name="bill_no" value="' . $e($bill['bill_no']) . '">'
                     . '<select class="input" name="provider">';
+                echo '<option value="auto">智能路由（按费率/成功率）</option>';
                 foreach ($providers as $code => $label) { echo '<option value="' . $e((string) $code) . '">' . $e((string) $label) . '</option>'; }
                 echo '</select>' . CuiButton::render(['label' => '打开模拟收银台', 'type' => 'submit']) . '</form>';
             }

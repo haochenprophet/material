@@ -231,9 +231,9 @@ final class DemandCenterAction
                 Cui::flash('demand_notice', '坏账准备已冲回');
                 $redirect = '/demands/finance';
             } elseif ($path === '/demands/pay/create') {
-                $result = (new MockPaymentGatewayService(Database::pdo()))->createForBill((string) ($_POST['bill_no'] ?? ''), (string) ($_POST['provider'] ?? 'sandbox'), $viewer);
+                $result = (new MockPaymentGatewayService(Database::pdo()))->createForBillWithRouting((string) ($_POST['bill_no'] ?? ''), (string) ($_POST['provider'] ?? 'auto'), $viewer);
                 $outTradeNo = (string) ($result['out_trade_no'] ?? '');
-                Cui::flash('demand_notice', '模拟收银台已创建：' . (string) ($result['provider'] ?? ''));
+                Cui::flash('demand_notice', '模拟收银台已创建：' . (string) ($result['provider'] ?? '') . (!empty($result['routed']) ? '（智能路由）' : ''));
                 $redirect = '/demands/finance?pay_txn=' . rawurlencode($outTradeNo);
             } elseif ($path === '/demands/pay/simulate') {
                 $result = (new MockPaymentGatewayService(Database::pdo()))->simulate((string) ($_POST['out_trade_no'] ?? ''), (string) ($_POST['success'] ?? '1') === '1');

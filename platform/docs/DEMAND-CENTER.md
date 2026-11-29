@@ -94,7 +94,7 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 80 项
+tests/demand-center.php                        repo/service 81 项
 tests/demand-center-ui.php                     页面渲染 18 项
 ```
 
@@ -737,6 +737,11 @@ POST /demands/bad-debt/reverse
   - `config/payment.php`
   - `PAYMENT_MODE=mock|live`
   - 真实私钥、证书、APIv3 Key 只允许部署环境注入。
+- 智能路由：
+  - `PaymentRoutingService` 按费率、成功率、失败率排序；
+  - 收银台“智能路由”自动选择渠道；
+  - 单渠道失败自动切换备用渠道；
+  - 验收：支付路由与失败降级可测试。
 
 新增路由：
 
@@ -798,7 +803,7 @@ POST /demands/pay/notify/{provider}
 ## 25. 验收
 
 ```text
-php platform/tests/demand-center.php     80 PASS
+php platform/tests/demand-center.php     81 PASS
 php platform/tests/demand-center-ui.php  18 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
