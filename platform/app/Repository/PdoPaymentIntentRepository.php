@@ -22,7 +22,7 @@ final class PdoPaymentIntentRepository
     public const PAYMENT_NO_PATTERN = '/^PAY-[A-Z0-9-]{6,36}$/';
     public const IDEM_PATTERN = '/^[A-Za-z0-9._:-]{4,80}$/';
     public const ORDER_NO_PATTERN = '/^SO-[A-Z0-9-]{6,36}$/';
-    public const CHANNELS = ['sandbox', 'wechat', 'alipay'];
+    public const CHANNELS = ['sandbox', 'wechat', 'alipay', 'unionpay'];
 
     private const COLUMNS = 'id,payment_no,order_no,buyer_id,channel,amount,currency,status,idempotency_key,external_ref,'
         . 'failure_reason,refunded_amount,note,version,created_at,updated_at,authorized_at,captured_at,failed_at,refunded_at,cancelled_at';

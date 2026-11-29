@@ -25,6 +25,7 @@ final class PaymentIntentService
         'sandbox' => '沙箱',
         'wechat' => '微信支付',
         'alipay' => '支付宝',
+        'unionpay' => '银联全渠道',
     ];
     public const EVENT_TYPES = ['created', 'authorized', 'captured', 'refunded', 'failed', 'cancelled'];
     public const ACTIONS = [

@@ -63,6 +63,9 @@ $pdo->exec("CREATE TABLE sc_demand_bank_statement (id INTEGER PRIMARY KEY AUTOIN
 $pdo->exec("CREATE TABLE sc_demand_automation_run (id INTEGER PRIMARY KEY AUTOINCREMENT, run_no TEXT NOT NULL UNIQUE, trigger_type TEXT NOT NULL DEFAULT 'manual', status TEXT NOT NULL DEFAULT 'running', started_at TEXT NOT NULL, finished_at TEXT, duration_ms INTEGER NOT NULL DEFAULT 0, metrics_json TEXT NOT NULL, error_message TEXT NOT NULL DEFAULT '', actor_id INTEGER NOT NULL DEFAULT 0)");
 $pdo->exec("CREATE TABLE sc_demand_bank_exception (id INTEGER PRIMARY KEY AUTOINCREMENT, statement_id INTEGER NOT NULL UNIQUE, bank_ref TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', assigned_to INTEGER NOT NULL DEFAULT 0, note TEXT NOT NULL DEFAULT '', resolution TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_bad_debt_provision (id INTEGER PRIMARY KEY AUTOINCREMENT, period TEXT NOT NULL, buyer_id INTEGER NOT NULL DEFAULT 0, amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'posted', entry_no TEXT NOT NULL DEFAULT '', reversal_entry_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(period,buyer_id))");
+$pdo->exec("CREATE TABLE sc_payment_gateway_order (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL UNIQUE, payment_no TEXT NOT NULL DEFAULT '', bill_no TEXT NOT NULL DEFAULT '', rfq_no TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'created', trade_no TEXT NOT NULL DEFAULT '', pay_url TEXT NOT NULL DEFAULT '', raw_request TEXT NOT NULL DEFAULT '{}', raw_response TEXT NOT NULL DEFAULT '{}', paid_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_payment_gateway_notify (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL, headers_json TEXT NOT NULL, payload_json TEXT NOT NULL, signature_valid INTEGER NOT NULL DEFAULT 0, processed INTEGER NOT NULL DEFAULT 0, message TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_payment_gateway_refund (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL, refund_no TEXT NOT NULL UNIQUE, amount REAL NOT NULL DEFAULT 0, reason TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'success', trade_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_store_product_directory (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER NOT NULL, store_name TEXT NOT NULL, part_no TEXT NOT NULL, price REAL NOT NULL DEFAULT 0, quantity INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'listed')");
 $pdo->exec("CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', rating REAL NOT NULL DEFAULT 0, lead_days INTEGER NOT NULL DEFAULT 0, store_id INTEGER)");
 $pdo->exec("CREATE TABLE sc_supplier_qualification (id INTEGER PRIMARY KEY AUTOINCREMENT, supplier_id INTEGER NOT NULL, qualification_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'valid', valid_until TEXT)");
@@ -359,6 +362,24 @@ $scheduledRun = $scheduler->run('test', true, 7, 1);
 $runRows = $scheduler->recent(5);
 dc_check('银行模糊匹配/差异池处理', ($fuzzyResult['matched'] ?? 0) === 1 && str_contains($fuzzyNote, 'auto:fuzzy') && ($reversedProvision['status'] ?? '') === 'reversed' && $badDebtService->find((int) ($provision['id'] ?? 0))['status'] === 'reversed');
 dc_check('自动化调度/运行日志', ($scheduledRun['status'] ?? '') === 'success' && $runRows !== [] && $scheduler->recent(1)[0]['status'] === 'success');
+$gwBill = 'BILL-GW-TEST';
+$pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,?,?,?)")
+    ->execute([$gwBill, $batchRfq, '', 'SO-GW-ALIPAY', 7, '模拟供应商', 100, 'CNY', 0.13, 11.5, 'issued', date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+$pdo->prepare('INSERT INTO sc_demand_receivable (bill_no,rfq_no,buyer_id,order_no,amount,received_amount,status,due_date,created_at,updated_at) VALUES (?,?,?,?,?,0,\'open\',?,?,?)')
+    ->execute([$gwBill, $batchRfq, 7, 'SO-GW-ALIPAY', 100, date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+$gateway = new MockPaymentGatewayService($pdo);
+$gwOrder = $gateway->createForBill($gwBill, 'alipay', $financeRole);
+$gwPaid = $gateway->simulate((string) ($gwOrder['out_trade_no'] ?? ''), true);
+$gwBillAfter = $billing->find($gwBill);
+$gwAr = $pdo->query("SELECT received_amount FROM sc_demand_receivable WHERE bill_no='" . $gwBill . "'")->fetchColumn();
+$gwNotify = (int) $pdo->query("SELECT COUNT(*) FROM sc_payment_gateway_notify WHERE signature_valid=1")->fetchColumn();
+$gwRefund = $gateway->refund((string) ($gwOrder['out_trade_no'] ?? ''), 30, '测试部分退款', $financeRole);
+$wechatOrder = $gateway->createForBill('BILL-GW-TEST', 'wechat', $financeRole);
+$unionPayOrder = $gateway->createForBill('BILL-GW-TEST', 'unionpay', $financeRole);
+$invalidNotify = false;
+try { $gateway->handleNotify('alipay', ['X-Mock-Alipay-Signature' => 'bad'], ['out_trade_no' => 'x', 'trade_status' => 'TRADE_SUCCESS']); } catch (RuntimeException) { $invalidNotify = true; }
+dc_check('模拟支付宝支付/回调/退款/自动收款', (string) ($gwPaid['status'] ?? '') === 'paid' && (string) ($gwBillAfter['status'] ?? '') === 'paid' && (float) $gwAr === 100.0 && $gwNotify >= 1 && ($gwRefund['refund_no'] ?? '') !== '');dc_check('微信/银联模拟下单与伪造回调拦截', ($wechatOrder['out_trade_no'] ?? '') !== '' && ($unionPayOrder['out_trade_no'] ?? '') !== '' && $invalidNotify);
+
 $splitRfq = (string) ($imported['rfqs'][1] ?? '');
 $service->review($splitRfq, 'approved', '拆单测试审核', ['id' => 1, 'role' => 'admin'], true);
 $service->claim($splitRfq, '拆单承接', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);

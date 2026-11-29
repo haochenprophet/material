@@ -205,6 +205,19 @@ final class DemandCenterAction
                 (new DemandBadDebtService(Database::pdo()))->reverse((int) ($_POST['provision_id'] ?? 0), $viewer);
                 Cui::flash('demand_notice', '坏账准备已冲回');
                 $redirect = '/demands/finance';
+            } elseif ($path === '/demands/pay/create') {
+                $result = (new MockPaymentGatewayService(Database::pdo()))->createForBill((string) ($_POST['bill_no'] ?? ''), (string) ($_POST['provider'] ?? 'sandbox'), $viewer);
+                $outTradeNo = (string) ($result['out_trade_no'] ?? '');
+                Cui::flash('demand_notice', '模拟收银台已创建：' . (string) ($result['provider'] ?? ''));
+                $redirect = '/demands/finance?pay_txn=' . rawurlencode($outTradeNo);
+            } elseif ($path === '/demands/pay/simulate') {
+                $result = (new MockPaymentGatewayService(Database::pdo()))->simulate((string) ($_POST['out_trade_no'] ?? ''), (string) ($_POST['success'] ?? '1') === '1');
+                Cui::flash('demand_notice', '模拟支付结果：' . (string) ($result['status'] ?? ''));
+                $redirect = '/demands/finance?pay_txn=' . rawurlencode((string) ($result['out_trade_no'] ?? ''));
+            } elseif ($path === '/demands/pay/refund') {
+                (new MockPaymentGatewayService(Database::pdo()))->refund((string) ($_POST['out_trade_no'] ?? ''), (float) ($_POST['amount'] ?? 0), (string) ($_POST['reason'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '模拟退款已完成');
+                $redirect = '/demands/finance';
             } elseif ($path === '/demands/award') {
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
                 $quoteNo = strtoupper(trim((string) ($_POST['quote_no'] ?? '')));

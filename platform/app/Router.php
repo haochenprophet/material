@@ -319,6 +319,28 @@ final class CuiRouter
             return;
         }
 
+        // ---- 支付渠道异步通知：公开回调，必须验签，不能依赖登录态 ----
+        if (preg_match('#^/demands/pay/notify/([a-z]+)$#', $path, $m) === 1 && $method === 'POST') {
+            $headers = [];
+            foreach ($_SERVER as $key => $value) {
+                if (str_starts_with((string) $key, 'HTTP_')) { $headers[strtolower(str_replace('_', '-', substr((string) $key, 5)))] = (string) $value; }
+            }
+            $raw = (string) file_get_contents('php://input');
+            $payload = $_POST;
+            if ($payload === [] && $raw !== '') { $decoded = json_decode($raw, true); if (is_array($decoded)) { $payload = $decoded; } }
+            try {
+                (new MockPaymentGatewayService(Database::pdo()))->handleNotify(strtolower($m[1]), $headers, $payload);
+                header('Content-Type: text/plain; charset=utf-8');
+                echo ($m[1] === 'wechat' ? '{"code":"SUCCESS","message":"成功"}' : 'success');
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(400);
+                header('Content-Type: text/plain; charset=utf-8');
+                echo 'fail';
+            }
+            return;
+        }
+
         // ---- 需求发布中心：发布 / 平台审核 / 供应商承接与报价 / 关闭 ----
         if (str_starts_with($path, '/demands') && $method === 'POST') {
             DemandCenterAction::handle($path);
@@ -3630,6 +3652,8 @@ final class CuiRouter
         try {
             $data = $service->financeDashboard((int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? '') === 'admin');
             $data['viewer'] = $viewer;
+            $payTxn = trim((string) ($_GET['pay_txn'] ?? ''));
+            if ($payTxn !== '') { $data['mock_payment'] = (new MockPaymentGatewayService(Database::pdo()))->find($payTxn); }
             return $data;
         } catch (Throwable $e) {
             AppLog::warning(__FILE__, $e);

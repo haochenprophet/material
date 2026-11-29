@@ -94,8 +94,8 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 73 项
-tests/demand-center-ui.php                     页面渲染 16 项
+tests/demand-center.php                        repo/service 75 项
+tests/demand-center-ui.php                     页面渲染 17 项
 ```
 
 路由：
@@ -690,11 +690,77 @@ POST /demands/bad-debt/reverse
   sc_demand_bad_debt_provision
 ```
 
-## 23. 验收
+## 23. 第十五轮迭代：支付宝 / 微信 / 银联模拟支付
+
+### 接口学习结论
+
+| 渠道 | 主流程 | 回调验签 | 关键校验 |
+|---|---|---|---|
+| 支付宝 | `alipay.trade.page.pay` 电脑网站支付 | RSA2 验签 | `app_id`、`out_trade_no`、`total_amount`、`trade_status` |
+| 微信支付 | APIv3 Native/JSAPI 下单 | 平台证书验签 + 回调头签名 | `mchid`、`out_trade_no`、金额、事件类型 |
+| 银联全渠道 | 网关支付表单 | 商户证书/签名验签 | `orderId`、`txnAmt`、`respCode` |
+
+参考：
+- 支付宝电脑网站支付：<https://opendoc.alipay.com/open/270/105899>
+- 微信支付签名验证：<https://pay.weixin.qq.com/doc/global/v3/zh/4012354989>
+- 银联全渠道接口规范：<https://open.unionpay.com/>
+
+### 已实现（模拟）
+
+- 统一接口 `PaymentProviderInterface`：
+  - create / query / refund / notifyPayload / verifyNotify / parseNotify
+- 三个模拟适配器：
+  - `MockAlipayProvider`
+  - `MockWechatProvider`
+  - `MockUnionPayProvider`
+- 模拟收银台：
+  - 支付宝表单参数 + 签名；
+  - 微信 `code_url` + 回调头签名；
+  - 银联表单参数 + 签名；
+- 支付结果：
+  - 模拟成功 → 支付意图 authorize/capture；
+  - 自动账单支付回写；
+  - 自动应收收款；
+  - 回调验签失败拒绝；
+  - 模拟失败 → 支付单 failed。
+- 退款：
+  - 部分退款；
+  - 支付意图退款；
+  - 账单已支付回写。
+- 回调入口：
+  ```text
+  POST /demands/pay/notify/alipay
+  POST /demands/pay/notify/wechat
+  POST /demands/pay/notify/unionpay
+  ```
+- 真实接入预留：
+  - `config/payment.php`
+  - `PAYMENT_MODE=mock|live`
+  - 真实私钥、证书、APIv3 Key 只允许部署环境注入。
+
+新增路由：
 
 ```text
-php platform/tests/demand-center.php     73 PASS
-php platform/tests/demand-center-ui.php  16 PASS
+POST /demands/pay/create
+POST /demands/pay/simulate
+POST /demands/pay/refund
+POST /demands/pay/notify/{provider}
+```
+
+新增迁移：
+
+```text
+110_mock_payment_gateway.sql
+  sc_payment_gateway_order
+  sc_payment_gateway_notify
+  sc_payment_gateway_refund
+```
+
+## 24. 验收
+
+```text
+php platform/tests/demand-center.php     75 PASS
+php platform/tests/demand-center-ui.php  17 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 php platform/bin/demand-gl-close.php      总账试算/结账
@@ -724,6 +790,7 @@ SOURCE database/105_demand_ar_ap.sql;
 SOURCE database/106_demand_match_config.sql;
 SOURCE database/107_demand_gl_invoice_allocation.sql;
 SOURCE database/108_demand_automation.sql;
-SOURCE database/109_demand_automation_schedule.sql;```
+SOURCE database/109_demand_automation_schedule.sql;
+SOURCE database/110_mock_payment_gateway.sql;```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

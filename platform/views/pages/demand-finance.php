@@ -28,6 +28,34 @@ foreach ($kpis as $kpi) {
     echo '<div class="kpi"><b>' . Cui::money((float) $kpi[1]) . '</b><span>' . $e($kpi[0]) . '</span><em>需求数 ' . (int) ($summary['count'] ?? 0) . '</em></div>';
 }
 echo '</div>';
+if (($model['mock_payment'] ?? null) !== null) {
+    $pay = $model['mock_payment'];
+    $providers = $model['payment_providers'] ?? [];
+    echo '<div class="service-panel demand-pay-cashier"><div class="section-head"><h2>模拟收银台</h2><span>' . $e((string) ($providers[$pay['provider']] ?? $pay['provider'])) . '</span></div>';
+    echo '<div class="kpis demand-kpis"><div class="kpi"><b>' . Cui::money((float) $pay['amount']) . '</b><span>支付金额</span></div><div class="kpi"><b>' . $e((string) $pay['status']) . '</b><span>状态</span></div><div class="kpi"><b>' . $e((string) $pay['out_trade_no']) . '</b><span>商户订单号</span></div></div>';
+    echo '<p class="hint">模拟支付渠道：支付宝电脑网站支付 / 微信 Native / 银联全渠道网关。真实上线后替换为对应开放平台接口，回调验签逻辑不变。</p>';
+    if ((string) $pay['status'] === 'created') {
+        echo '<form method="post" action="' . Cui::url('/demands/pay/simulate') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="out_trade_no" value="' . $e($pay['out_trade_no']) . '"><input type="hidden" name="success" value="1">'
+            . CuiButton::render(['label' => '模拟支付成功', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
+        echo '<form method="post" action="' . Cui::url('/demands/pay/simulate') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="out_trade_no" value="' . $e($pay['out_trade_no']) . '"><input type="hidden" name="success" value="0">'
+            . CuiButton::render(['label' => '模拟支付失败', 'type' => 'submit']) . '</form>';
+    } elseif ((string) $pay['status'] === 'paid') {
+        echo '<form method="post" action="' . Cui::url('/demands/pay/refund') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="out_trade_no" value="' . $e($pay['out_trade_no']) . '">'
+            . '<input class="input" type="number" min="0.01" step="0.01" name="amount" placeholder="退款金额">'
+            . '<input class="input" name="reason" placeholder="退款原因">'
+            . CuiButton::render(['label' => '模拟退款', 'type' => 'submit']) . '</form>';
+    }
+    echo '<a class="link" href="/demands/finance">返回财务页</a></div>';
+}
+if (($model['gateway_orders'] ?? []) !== []) {
+    echo '<div class="service-panel"><div class="section-head"><h2>支付网关交易</h2><span>支付宝 / 微信 / 银联（模拟）</span></div>';
+    $rows = [];
+    foreach ($model['gateway_orders'] as $order) { $rows[] = [$e($order['provider']), $e($order['out_trade_no']), $e($order['bill_no']), Cui::money((float) $order['amount']), CuiBadge::render((string) $order['status'], $order['status'] === 'paid' ? 'ok' : 'warn'), $e($order['trade_no'])]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['渠道', '商户订单', '账单', '金额', '状态', '渠道交易号'], $rows) . '</div></div>';
+}
 echo '<div class="service-panel"><div class="section-head"><h2>需求财务桥</h2><span>共 ' . (int) ($summary['count'] ?? 0) . ' 条</span></div>';
 if (($model['items'] ?? []) === []) {
     echo CuiEmpty::render('暂无财务数据', '发布并审核需求后，系统会把预算、合同、订单、保证金同步到这里。');
@@ -55,6 +83,16 @@ if ($bills !== []) {
     }
     echo '<div class="table-wrap">' . CuiTable::render(['账单', '需求', '订单', '金额', '已支付', '状态', '发票号'], $billRows) . '</div>';
     if ($canManage) {
+        $providers = $model['payment_providers'] ?? [];
+        foreach ($bills as $bill) {
+            if (in_array((string) $bill['status'], ['draft', 'issued'], true)) {
+                echo '<form method="post" action="' . Cui::url('/demands/pay/create') . '" class="demand-inline-form">' . Cui::csrfField()
+                    . '<input type="hidden" name="bill_no" value="' . $e($bill['bill_no']) . '">'
+                    . '<select class="input" name="provider">';
+                foreach ($providers as $code => $label) { echo '<option value="' . $e((string) $code) . '">' . $e((string) $label) . '</option>'; }
+                echo '</select>' . CuiButton::render(['label' => '打开模拟收银台', 'type' => 'submit']) . '</form>';
+            }
+        }
         foreach ($bills as $bill) {
             echo '<form method="post" action="' . Cui::url('/demands/billing/issue') . '" class="demand-inline-form">' . Cui::csrfField()
                 . '<input type="hidden" name="bill_no" value="' . $e($bill['bill_no']) . '">'

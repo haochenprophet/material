@@ -61,6 +61,9 @@ $model = [
     'bank_statements' => [['bank_ref' => 'BANK-1', 'direction' => 'in', 'amount' => 35000, 'status' => 'matched', 'matched_payment_no' => 'PAY-1', 'note' => '']],
     'bank_exceptions' => [['id' => 1, 'bank_ref' => 'BANK-2', 'status' => 'open', 'assigned_to' => 0, 'note' => '未匹配', 'resolution' => '']],
     'automation_runs' => [['run_no' => 'AUTO-1', 'trigger_type' => 'ui', 'status' => 'success', 'duration_ms' => 12, 'error_message' => '']],
+    'payment_providers' => ['alipay' => '支付宝（模拟）', 'wechat' => '微信支付（模拟）', 'unionpay' => '银联全渠道（模拟）'],
+    'gateway_orders' => [['provider' => 'alipay', 'out_trade_no' => 'GW-1', 'bill_no' => 'BILL-DEMO-1', 'amount' => 35000, 'status' => 'paid', 'trade_no' => 'MOCK-ALI-1']],
+    'mock_payment' => ['provider' => 'alipay', 'out_trade_no' => 'GW-1', 'amount' => 35000, 'status' => 'created'],
     'viewer' => $viewer,
 ];
 ob_start();
@@ -70,6 +73,7 @@ dcu_check('需求财务桥页面', str_contains($html4, '需求财务视图') &&
 dcu_check('账单发票与多单匹配', str_contains($html4, '账单 / 发票') && str_contains($html4, '多单匹配') && str_contains($html4, '登记发票'));
 dcu_check('发票生命周期与总账结账', str_contains($html4, '发票生命周期') && str_contains($html4, '支付核销') && str_contains($html4, '总账试算 / 结账'));
 dcu_check('信用控制与自动对账', str_contains($html4, '信用控制 / 坏账准备') && str_contains($html4, '银行流水对账') && str_contains($html4, '运行自动对账/信用扫描') && str_contains($html4, '差异池') && str_contains($html4, '自动化运行记录'));
+dcu_check('模拟支付收银台', str_contains($html4, '模拟收银台') && str_contains($html4, '支付网关交易') && str_contains($html4, '支付宝（模拟）'));
 $model = [
     'summary' => ['demand_count' => 3, 'approved' => 2, 'pending' => 1, 'open' => 2, 'closed' => 1, 'estimated_total' => 80000, 'package_total' => 200000, 'quote_count' => 4, 'claim_count' => 2, 'contract_count' => 1, 'contract_amount' => 35000, 'order_count' => 1, 'order_amount' => 35000, 'conversion_rate' => 50],
     'categories' => [['category_key' => 'connector', 'demand_count' => 3, 'approved' => 2, 'estimated_total' => 80000]],
