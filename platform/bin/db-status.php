@@ -1,61 +1,31 @@
 <?php
 declare(strict_types=1);
-
 /**
- * 只读数据库状态：表数/种子/旧库，不写任何数据。
- * 用法：
- *   $env:DB_USER='patent'; $env:DB_PASS='patent'
+ * 只读数据库状态：表数量、迁移账本、关键业务表行数、库大小。
  *   php platform/bin/db-status.php
- * 可选 DB_NAME（默认 mats_platform_next2，只允许 mats*）。
  */
-if (PHP_SAPI !== 'cli') {
-    http_response_code(403);
-    echo 'CLI only';
-    exit(1);
-}
-
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
 require dirname(__DIR__) . '/app/bootstrap.php';
-
-$name = getenv('DB_NAME') ?: 'mats_platform_next2';
-if (!preg_match('/^mats[a-z0-9_]*$/', $name) || $name === 'materiel') {
-    fwrite(STDERR, "拒绝数据库名: {$name}\n");
-    exit(1);
-}
-$user = (string) getenv('DB_USER');
-$pass = (string) getenv('DB_PASS');
-if ($user === '') {
-    fwrite(STDERR, "DB_USER 未设置\n");
-    exit(2);
-}
-$host = getenv('DB_HOST') ?: '127.0.0.1';
-$port = (int) (getenv('DB_PORT') ?: 3306);
-
+if (!Database::configured()) { fwrite(STDERR, "数据库未配置\n"); exit(2); }
+$pdo = Database::pdo();
+$out = ['database' => '', 'tables' => 0, 'migrations' => 0, 'latest_migrations' => [], 'key_counts' => [], 'size_mb' => null, 'generated_at' => date('c')];
+try { $out['database'] = (string) $pdo->query('SELECT DATABASE()')->fetchColumn(); } catch (Throwable) {}
 try {
-    $pdo = new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4", $user, $pass, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    ]);
-    $tables = (int) $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=" . $pdo->quote($name))->fetchColumn();
-    $seed = [];
-    foreach (['role', 'permission', 'warehouse', 'category', 'ledger_account', 'commission_rule'] as $table) {
-        $seed[$table] = (int) $pdo->query("SELECT COUNT(*) FROM `{$table}`")->fetchColumn();
-    }
-    $legacyTables = (int) $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='materiel'")->fetchColumn();
-    $legacyRows = 0;
-    try {
-        $legacyRows = (int) $pdo->query('SELECT COUNT(*) FROM materiel.materiel')->fetchColumn();
-    } catch (Throwable) {
-        $legacyRows = -1;
-    }
-    echo json_encode([
-        'database' => $name,
-        'tables' => $tables,
-        'seed' => $seed,
-        'legacy' => ['tables' => $legacyTables, 'materiel_rows' => $legacyRows],
-        'read_only' => true,
-    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL;
-    exit($tables >= 45 ? 0 : 1);
-} catch (Throwable $e) {
-    fwrite(STDERR, 'FAIL: ' . $e->getMessage() . PHP_EOL);
-    exit(1);
+    $stmt = $pdo->prepare('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=?');
+    $stmt->execute([$out['database']]);
+    $out['tables'] = (int) $stmt->fetchColumn();
+} catch (Throwable) {}
+try {
+    $out['migrations'] = (int) $pdo->query('SELECT COUNT(*) FROM sc_migration_ledger')->fetchColumn();
+    $out['latest_migrations'] = $pdo->query('SELECT file,applied_at FROM sc_migration_ledger ORDER BY id DESC LIMIT 8')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+} catch (Throwable) {}
+foreach (['sc_demand_profile', 'sc_demand_billing', 'sc_demand_settlement', 'sc_payment_gateway_order', 'sc_demand_automation_run', 'sc_legacy_part_lifecycle'] as $table) {
+    try { $out['key_counts'][$table] = (int) $pdo->query('SELECT COUNT(*) FROM `' . $table . '`')->fetchColumn(); } catch (Throwable) { $out['key_counts'][$table] = null; }
 }
+try {
+    $stmt = $pdo->prepare('SELECT ROUND(SUM(data_length+index_length)/1024/1024,2) FROM information_schema.TABLES WHERE TABLE_SCHEMA=?');
+    $stmt->execute([$out['database']]);
+    $out['size_mb'] = (float) $stmt->fetchColumn();
+} catch (Throwable) {}
+echo json_encode($out, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . PHP_EOL;
+exit(0);

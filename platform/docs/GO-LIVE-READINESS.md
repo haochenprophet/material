@@ -29,8 +29,26 @@
 | release-check | READY |
 | 菜单冒烟 | 50 / 50 HTTP 200，50 / 50 上下文 |
 
-## 3. 已交付能力
+## 3. 数据库状态
 
+只读检查：
+
+```powershell
+php platform/bin/db-status.php
+```
+
+当前开发库：
+
+```text
+database=mats_platform_next2
+tables=261
+migration ledger=48（记录到 118_legacy_alternative_feedback.sql）
+size≈64 MB
+```
+
+迁移只增不删；生产上线前执行未应用迁移并先备份。
+
+## 4. 已交付能力
 ### 客户与交易
 
 - 首页/搜索/商城/买家中心；

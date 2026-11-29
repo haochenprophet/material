@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T04:12:50+08:00",
+    "generated_at": "2026-11-30T04:17:27+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2747,9 +2747,9 @@
             "mtime": "2026-11-25T20:10:08+08:00"
         },
         "bin/db-status.php": {
-            "size": 2199,
-            "sha256": "37d4501603fc45ebc676f70d8d9a63f5455da492a38a083b0fdac35601f3cca0",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 1842,
+            "sha256": "69d518ac0c089e9e5a2fb06b4c2a8be0ca5149e7037b6f82529ca82368149ba7",
+            "mtime": "2026-11-30T04:15:56+08:00"
         },
         "bin/db-task-distribute.php": {
             "size": 2253,
@@ -5527,9 +5527,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "docs/GO-LIVE-READINESS.md": {
-            "size": 3647,
-            "sha256": "d23456f1a14c862aa41fc28cd8d0611450d476e572cbe2663c766de7b1ac58fa",
-            "mtime": "2026-11-30T03:17:48+08:00"
+            "size": 3967,
+            "sha256": "1074d304769525dedbd5da4be0173fbb5d813b9c3b65537170d3a5fb71158ba0",
+            "mtime": "2026-11-30T04:16:17+08:00"
         },
         "docs/GOOGLE-SEARCH-OPTIMIZATION-2026.md": {
             "size": 28604,
@@ -6074,7 +6074,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T04:08:57+08:00"
+            "mtime": "2026-11-30T04:13:20+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
