@@ -3,6 +3,8 @@
 > 生成时间：2026-11-30（递进循环第 75 批次）
 > 版本：3.44.0 / `git-ai-test-v3.44.0`
 
+夜间递进循环完整报告见：[NIGHT-SHIFT-REPORT.md](NIGHT-SHIFT-REPORT.md)。
+
 ## 1. 结论
 
 ```text

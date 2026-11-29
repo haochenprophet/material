@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T04:17:27+08:00",
+    "generated_at": "2026-11-30T04:22:01+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5527,9 +5527,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "docs/GO-LIVE-READINESS.md": {
-            "size": 3967,
-            "sha256": "1074d304769525dedbd5da4be0173fbb5d813b9c3b65537170d3a5fb71158ba0",
-            "mtime": "2026-11-30T04:16:17+08:00"
+            "size": 4054,
+            "sha256": "896a849813b57853709dc02b1615151a5dbad7440221618912b752d1f56c3e47",
+            "mtime": "2026-11-30T04:22:00+08:00"
         },
         "docs/GOOGLE-SEARCH-OPTIMIZATION-2026.md": {
             "size": 28604,
@@ -6074,7 +6074,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T04:13:20+08:00"
+            "mtime": "2026-11-30T04:17:57+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
