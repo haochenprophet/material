@@ -11,7 +11,7 @@ final class AdminExceptionOverviewService
     /** @return array<string,mixed> */
     public function overview(): array
     {
-        $out = ['pending_demands' => 0, 'pending_listings' => 0, 'failed_automation' => 0, 'bank_exceptions' => 0, 'overdue_ar' => 0, 'overdue_amount' => 0.0, 'match_mismatch' => 0, 'notification_failed' => 0, 'kyc_pending' => 0, 'orders' => []];
+        $out = ['pending_demands' => 0, 'pending_listings' => 0, 'failed_automation' => 0, 'bank_exceptions' => 0, 'overdue_ar' => 0, 'overdue_amount' => 0.0, 'match_mismatch' => 0, 'notification_failed' => 0, 'kyc_pending' => 0, 'qualification_expired' => 0, 'orders' => []];
         try {
             $out['pending_demands'] = $this->count("SELECT COUNT(*) FROM sc_demand_profile WHERE review_status='pending'");
             $out['pending_listings'] = $this->count("SELECT COUNT(*) FROM listing WHERE status='pending'");
@@ -24,6 +24,11 @@ final class AdminExceptionOverviewService
             $out['match_mismatch'] = $this->count("SELECT COUNT(*) FROM sc_demand_finance_match WHERE status='mismatch'");
             $out['notification_failed'] = $this->count("SELECT COUNT(*) FROM sc_notification_outbox WHERE status='failed'");
             $out['kyc_pending'] = $this->count("SELECT COUNT(*) FROM seller_kyc WHERE status='pending'");
+            try {
+                $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM sc_supplier_qualification WHERE valid_until IS NOT NULL AND valid_until< ?');
+                $stmt->execute([date('Y-m-d')]);
+                $out['qualification_expired'] = (int) $stmt->fetchColumn();
+            } catch (Throwable) {}
             try {
                 $stmt = $this->pdo->query('SELECT order_no,total,status,created_at FROM sales_order ORDER BY id DESC LIMIT 8');
                 $out['orders'] = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
