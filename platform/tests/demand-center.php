@@ -40,14 +40,14 @@ $pdo->exec("CREATE TABLE ledger_voucher (id INTEGER PRIMARY KEY AUTOINCREMENT, e
 $pdo->exec("CREATE TABLE ledger_entry (id INTEGER PRIMARY KEY AUTOINCREMENT, entry_no TEXT NOT NULL, line_no INTEGER NOT NULL, account_id INTEGER NOT NULL, debit REAL NOT NULL DEFAULT 0, credit REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', biz_type TEXT NOT NULL DEFAULT '', biz_id TEXT NOT NULL DEFAULT '')");
 $pdo->exec("CREATE TABLE ledger_account (id INTEGER PRIMARY KEY, code TEXT NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL)");
 $pdo->exec("INSERT INTO ledger_account (id,code,name,type) VALUES (1,'1001','支付机构备付金','asset'),(4,'2202','应付账款-卖家','liability')");
-$pdo->exec("CREATE TABLE sc_store_product_directory (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER NOT NULL, store_name TEXT NOT NULL, part_no TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'listed')");
+$pdo->exec("CREATE TABLE sc_store_product_directory (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER NOT NULL, store_name TEXT NOT NULL, part_no TEXT NOT NULL, price REAL NOT NULL DEFAULT 0, quantity INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'listed')");
 $pdo->exec("CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', rating REAL NOT NULL DEFAULT 0, lead_days INTEGER NOT NULL DEFAULT 0, store_id INTEGER)");
 $pdo->exec("CREATE TABLE sc_supplier_qualification (id INTEGER PRIMARY KEY AUTOINCREMENT, supplier_id INTEGER NOT NULL, qualification_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'valid', valid_until TEXT)");
 $pdo->exec("CREATE TABLE sc_trade_contract (id INTEGER PRIMARY KEY AUTOINCREMENT, contract_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, seller_code TEXT NOT NULL DEFAULT '', seller_name TEXT NOT NULL DEFAULT '', title TEXT NOT NULL, category TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'draft', source_type TEXT NOT NULL DEFAULT 'manual', source_no TEXT NOT NULL DEFAULT '', sign_mode TEXT NOT NULL DEFAULT 'online', start_date TEXT, end_date TEXT, owner TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', dedupe_key TEXT UNIQUE, version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, signed_at TEXT, terminated_at TEXT)");
 $pdo->exec("CREATE TABLE sc_trade_contract_event (id INTEGER PRIMARY KEY AUTOINCREMENT, contract_no TEXT NOT NULL, event_type TEXT NOT NULL, from_status TEXT NOT NULL DEFAULT '', to_status TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '', actor TEXT NOT NULL DEFAULT '', dedupe_key TEXT NOT NULL UNIQUE, occurred_at TEXT NOT NULL)");
 $pdo->exec("INSERT INTO sc_supplier (id,code,name,status,rating,lead_days,store_id) VALUES (9,'SUP-9','华强北供应链','active',4.8,3,9)");
 $pdo->exec("INSERT INTO sc_supplier_qualification (supplier_id,qualification_type,status,valid_until) VALUES (9,'ISO9001','valid','2027-12-31')");
-$pdo->exec("INSERT INTO sc_store_product_directory (store_id,store_name,part_no,status) VALUES (9,'华强北供应链','TE 170364-1','listed')");
+$pdo->exec("INSERT INTO sc_store_product_directory (store_id,store_name,part_no,price,quantity,status) VALUES (9,'华强北供应链','TE 170364-1',1.75,30000,'listed')");
 $pdo->exec("CREATE TABLE sc_trade_credit_account (id INTEGER PRIMARY KEY AUTOINCREMENT, account_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, score INTEGER NOT NULL DEFAULT 600, status TEXT NOT NULL DEFAULT 'active', risk_level TEXT NOT NULL DEFAULT 'low')");
 $pdo->exec("INSERT INTO sc_trade_credit_account (account_no,buyer_id,score,status,risk_level) VALUES ('CR-7',7,500,'active','medium')");
 
@@ -100,6 +100,8 @@ dc_check('供应商资格通过后承接与幂等', $claim['created'] === true &
 dc_check('承接保证金待确认', ($claim['deposit']['amount'] ?? 0) === 6400.0 && ($claim['deposit']['status'] ?? '') === 'pending');
 $recommendations = $repo->recommendSuppliers((string) $created['rfq_no']);
 dc_check('按料号推荐供应商', $recommendations !== [] && (int) $recommendations[0]['supplier_id'] === 9);
+$recommendationsV2 = $repo->recommendSuppliersV2((string) $created['rfq_no']);
+dc_check('匹配 v2 评分与解释', $recommendationsV2 !== [] && (float) $recommendationsV2[0]['score'] > 0 && ($recommendationsV2[0]['reasons'] ?? []) !== []);
 dc_check('发布/审核通知落库', count($service->notifications(7, 'buyer')) >= 1 && count($service->notifications(0, 'admin')) >= 1);
 
 $quoteBlocked = false;

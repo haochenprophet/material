@@ -293,10 +293,28 @@ POST /demands/finance/sync
   CREATE sc_demand_finance
 ```
 
-## 14. 验收
+## 14. 第六轮迭代：供应商匹配 v2
+
+本轮执行“供应商匹配 v2”建议：
+
+- 料号覆盖率 40%
+- 在售库存覆盖 20%
+- 报价竞争力 20%
+- 供应商评分 10%
+- 交期 10%
+- 输出 0–100 匹配分、分项得分、库存数量、需求数量、可解释原因；
+- 旧目录字段缺失时自动回退基础匹配，不影响需求中心可用性。
+
+页面展示：
 
 ```text
-php platform/tests/demand-center.php     42 PASS
+匹配分 / 供应商评分 / 交期 / 料号覆盖 / 库存覆盖 / 报价偏差
+```
+
+## 15. 验收
+
+```text
+php platform/tests/demand-center.php     43 PASS
 php platform/tests/demand-center-ui.php  10 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试

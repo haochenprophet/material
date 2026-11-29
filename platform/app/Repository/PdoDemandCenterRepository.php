@@ -564,6 +564,115 @@ final class PdoDemandCenterRepository
         }
     }
 
+    /**
+     * 供应商匹配 v2：料号覆盖 + 库存覆盖 + 价格竞争力 + 履约评分 + 交期，
+     * 输出 0-100 匹配分与可解释原因。
+     * @return array<int,array<string,mixed>>
+     */
+    public function recommendSuppliersV2(string $rfqNo, int $limit = 5): array
+    {
+        $demand = $this->findDemand($rfqNo);
+        if ($demand === null) { return $this->fallbackSuppliers($limit); }
+        $limit = max(1, min(10, $limit));
+        $parts = [];
+        foreach ($demand['lines'] as $line) {
+            $part = trim((string) ($line['material_part'] ?? ''));
+            if ($part === '') { continue; }
+            $key = strtoupper($part);
+            $parts[$key] = [
+                'part' => $part, 'quantity' => (float) ($line['quantity'] ?? 0),
+                'target_price' => (float) ($line['target_price'] ?? 0),
+            ];
+        }
+        if ($parts === []) { return $this->fallbackSuppliers($limit); }
+        $placeholders = implode(',', array_fill(0, count($parts), '?'));
+        try {
+            $stmt = $this->pdo->prepare('SELECT store_id,store_name,part_no,price,quantity FROM sc_store_product_directory WHERE status=\'listed\' AND part_no IN (' . $placeholders . ') LIMIT 200');
+            $stmt->execute(array_values(array_map(static fn (array $v): string => $v['part'], $parts)));
+            $matched = [];
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $sid = (int) ($row['store_id'] ?? 0);
+                $key = strtoupper((string) ($row['part_no'] ?? ''));
+                if ($sid < 1 || !isset($parts[$key])) { continue; }
+                $matched[$sid]['name'] = (string) ($row['store_name'] ?? '');
+                $matched[$sid]['parts'][$key] = [
+                    'part' => (string) $row['part_no'], 'price' => (float) ($row['price'] ?? 0),
+                    'quantity' => (float) ($row['quantity'] ?? 0),
+                ];
+            }
+            if ($matched !== []) {
+                $ids = array_keys($matched);
+                $in = implode(',', array_fill(0, count($ids), '?'));
+                $stmt = $this->pdo->prepare('SELECT id,code,name,status,rating,lead_days,store_id FROM sc_supplier WHERE status IN (\'qualified\',\'active\') AND store_id IN (' . $in . ')');
+                $stmt->execute($ids);
+                $out = [];
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                    $sid = (int) ($row['store_id'] ?? 0);
+                    $matchedRows = $matched[$sid]['parts'] ?? [];
+                    if ($matchedRows === []) { continue; }
+                    $matchedCount = count($matchedRows);
+                    $requiredQty = 0.0; $stockQty = 0.0;
+                    foreach ($matchedRows as $key => $item) {
+                        $requiredQty += (float) ($parts[$key]['quantity'] ?? 0);
+                        $stockQty += max(0, (float) $item['quantity']);
+                    }
+                    $stockCover = $requiredQty > 0 ? min(1.0, $stockQty / $requiredQty) : 1.0;
+                    $priceScore = 0.5; $priceSamples = 0; $priceGapSum = 0.0;
+                    foreach ($matchedRows as $key => $item) {
+                        $target = (float) ($parts[$key]['target_price'] ?? 0);
+                        $price = (float) $item['price'];
+                        if ($target > 0 && $price > 0) {
+                            $gap = ($price - $target) / $target;
+                            $priceGapSum += $gap; $priceSamples++;
+                        }
+                    }
+                    if ($priceSamples > 0) {
+                        $avgGap = $priceGapSum / $priceSamples;
+                        $priceScore = $avgGap <= 0 ? 1.0 : max(0.0, 1.0 - min(1.0, $avgGap));
+                    }
+                    $rating = (float) ($row['rating'] ?? 0);
+                    $ratingScore = min(1.0, max(0.0, $rating / 5.0));
+                    $lead = (int) ($row['lead_days'] ?? 0);
+                    $leadScore = $lead <= 0 ? 0.5 : max(0.0, 1.0 - min(1.0, $lead / 30.0));
+                    $coverage = $matchedCount / max(1, count($parts));
+                    $score = round(($coverage * 0.40 + $stockCover * 0.20 + $priceScore * 0.20 + $ratingScore * 0.10 + $leadScore * 0.10) * 100, 1);
+                    $reasons = [
+                        '料号覆盖 ' . $matchedCount . '/' . count($parts),
+                        $stockCover >= 1 ? '库存可覆盖' : '库存覆盖 ' . round($stockCover * 100) . '%',
+                        $priceSamples > 0 ? '报价偏差 ' . round(($priceGapSum / $priceSamples) * 100, 1) . '%' : '暂无报价基准',
+                        '评分 ' . number_format($rating, 1),
+                        '交期 ' . $lead . ' 天',
+                    ];
+                    $out[] = [
+                        'supplier_id' => (int) ($row['id'] ?? 0), 'supplier_code' => (string) ($row['code'] ?? ''),
+                        'supplier_name' => (string) ($row['name'] ?? ''), 'rating' => $rating, 'lead_days' => $lead,
+                        'score' => $score,
+                        'score_breakdown' => ['coverage' => round($coverage * 100, 1), 'stock' => round($stockCover * 100, 1), 'price' => round($priceScore * 100, 1), 'rating' => round($ratingScore * 100, 1), 'lead' => round($leadScore * 100, 1)],
+                        'matched_parts' => array_values(array_map(static fn (array $item): string => (string) $item['part'], $matchedRows)),
+                        'in_stock_qty' => $stockQty,
+                        'required_qty' => $requiredQty,
+                        'reasons' => $reasons,
+                        'reason' => implode('；', $reasons),
+                    ];
+                }
+                if ($out !== []) {
+                    usort($out, static fn (array $a, array $b): int => ($b['score'] <=> $a['score']) ?: ((int) $a['supplier_id'] <=> (int) $b['supplier_id']));
+                    return array_slice($out, 0, $limit);
+                }
+            }
+        } catch (Throwable) {
+            // 旧库缺少 price/quantity/store_id 时走基础匹配。
+        }
+        $fallback = $this->recommendSuppliers($rfqNo, $limit);
+        foreach ($fallback as &$row) {
+            $row['score'] = round(min(100.0, max(0.0, (float) ($row['rating'] ?? 0) / 5 * 60 + 20)), 1);
+            $row['score_breakdown'] = ['coverage' => 0, 'stock' => 0, 'price' => 0, 'rating' => (float) ($row['rating'] ?? 0) / 5 * 100, 'lead' => 0];
+            $row['reasons'] = [$row['reason'] ?? '高评分合格供应商'];
+        }
+        unset($row);
+        return $fallback;
+    }
+
     /** @return array<string,mixed>|null */
     public function supplierEligibility(int $supplierId): ?array
     {

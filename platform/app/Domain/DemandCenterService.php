@@ -55,7 +55,7 @@ final class DemandCenterService
                 if ($public || $owner || $canReview) { $detail = $candidate; }
             }
         }
-        $recommendations = $detail !== null ? $this->repository->recommendSuppliers((string) ($detail['rfq']['rfq_no'] ?? ''), 5) : [];
+        $recommendations = $detail !== null ? $this->repository->recommendSuppliersV2((string) ($detail['rfq']['rfq_no'] ?? ''), 5) : [];
         if ($detail !== null) {
             try { $detail['negotiations'] = $this->negotiations->listFor((string) $detail['rfq']['rfq_no'], 30); } catch (Throwable) { $detail['negotiations'] = []; }
         }
