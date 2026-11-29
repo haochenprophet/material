@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T23:46:21+08:00",
+    "generated_at": "2026-11-29T23:51:12+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -992,9 +992,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Domain/CuiCustomerContext.php": {
-            "size": 6820,
-            "sha256": "c8a73b943bf3674436e28a83d3e85bc14962ef734a6b55b1f5f84027a66cc61a",
-            "mtime": "2026-11-29T20:36:19+08:00"
+            "size": 7208,
+            "sha256": "d8a44cb4228532adc2b0fae47062bd90d77c21c278040aef7db179d051b2c9f2",
+            "mtime": "2026-11-29T23:49:43+08:00"
         },
         "app/Domain/CursorPaginator.php": {
             "size": 3367,
@@ -1510,6 +1510,11 @@
             "size": 4850,
             "sha256": "9db1b08f8c14b5d644df72cebfeebbb77e4b67f7e53076c709430a7017709e08",
             "mtime": "2026-11-26T15:09:13+08:00"
+        },
+        "app/Domain/PaymentChannelCertificationService.php": {
+            "size": 2535,
+            "sha256": "3f544a092b44d054a2a683f331142270c86afca7d38802067e05e49d0a24e84b",
+            "mtime": "2026-11-29T23:44:50+08:00"
         },
         "app/Domain/PaymentChannelReconcileService.php": {
             "size": 2493,
@@ -3781,6 +3786,11 @@
             "sha256": "eda986b471ccbb8144ce6128558de52576ab343e9f819979667a2869a1bab9af",
             "mtime": "2026-11-29T23:35:04+08:00"
         },
+        "database/114_payment_certification.sql": {
+            "size": 754,
+            "sha256": "b227c5cc67d528b3f0dff2c51c94b498cecc83e57b10f7dde24d40480c554f86",
+            "mtime": "2026-11-29T23:44:33+08:00"
+        },
         "database/README.md": {
             "size": 371,
             "sha256": "11ee814d99bb89c1e63eefd5f41f0834a0ebad92b0ad592b612791965229c727",
@@ -5989,7 +5999,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T23:41:57+08:00"
+            "mtime": "2026-11-29T23:46:51+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,

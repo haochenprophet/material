@@ -42,14 +42,16 @@ final class CuiCustomerContext
                 $pendingListing = self::count($pdo, "SELECT COUNT(*) FROM listing WHERE status='pending'");
                 $failedRuns = self::count($pdo, "SELECT COUNT(*) FROM sc_demand_automation_run WHERE status='failed'");
                 $openIssues = self::count($pdo, "SELECT COUNT(*) FROM issue WHERE status NOT IN ('closed','resolved')");
+                $staleBank = self::count($pdo, "SELECT COUNT(*) FROM sc_demand_bank_exception WHERE status<>'resolved' AND created_at<?", [date('Y-m-d H:i:s', time() - 86400)]);
                 $data['org'] = '平台运营';
                 $data['metrics'] = [
                     ['label' => '待审核需求', 'value' => $pendingDemand, 'href' => '/demands?tab=review'],
                     ['label' => '待审提报', 'value' => $pendingListing, 'href' => '/admin/listings'],
+                    ['label' => '差异超时', 'value' => $staleBank, 'href' => '/demands/finance'],
                     ['label' => '自动化失败', 'value' => $failedRuns, 'href' => '/demands/finance'],
                     ['label' => '待处理问题', 'value' => $openIssues, 'href' => '/issues'],
                 ];
-                $data['next'] = $pendingDemand > 0 ? ['label' => '审核 ' . $pendingDemand . ' 条需求', 'href' => '/demands?tab=review'] : ['label' => '查看经营驾驶舱', 'href' => '/demands/dashboard'];
+                $data['next'] = $staleBank > 0 ? ['label' => '处理 ' . $staleBank . ' 条超时差异', 'href' => '/demands/finance'] : ($pendingDemand > 0 ? ['label' => '审核 ' . $pendingDemand . ' 条需求', 'href' => '/demands?tab=review'] : ['label' => '查看经营驾驶舱', 'href' => '/demands/dashboard']);
             } elseif ($role === 'seller') {
                 $quotes = self::count($pdo, 'SELECT COUNT(*) FROM sc_rfq_quote WHERE supplier_id=?', [$userId]);
                 $orders = self::count($pdo, "SELECT COUNT(*) FROM sc_trade_order WHERE seller_code=(SELECT code FROM sc_supplier WHERE id=? LIMIT 1) AND status IN ('pending_confirm','confirmed')", [$userId]);
