@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T02:16:55+08:00",
+    "generated_at": "2026-11-30T02:21:34+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1290,6 +1290,11 @@
             "size": 5221,
             "sha256": "1fc7ba6c8f2797e41a855f54cab5c408b4071aa6090471794d36a1c8a903c61a",
             "mtime": "2026-11-26T11:15:16+08:00"
+        },
+        "app/Domain/LegacyPartInventoryService.php": {
+            "size": 1268,
+            "sha256": "31b27b15e0ddb0fbebd6c8658e84a5f9e241a1215ba6c9d3366346ad82933140",
+            "mtime": "2026-11-30T02:15:27+08:00"
         },
         "app/Domain/LegacyPartLifecycleService.php": {
             "size": 4506,
@@ -6039,7 +6044,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T02:12:45+08:00"
+            "mtime": "2026-11-30T02:17:26+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7342,9 +7347,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 20286,
-            "sha256": "cbf76875023bf9ded5d5b1219ee9b46d92a9ba15d00e6ddd2c6f73ddc89f856f",
-            "mtime": "2026-11-30T02:15:39+08:00"
+            "size": 20481,
+            "sha256": "25d7d21372c101ec05a6c0066144460f2721abc0d31633fec6491e98b5f6c1b2",
+            "mtime": "2026-11-30T02:20:17+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
