@@ -1506,3 +1506,10 @@ body.emoji-open{overflow:hidden}
 .admin-exceptions b{color:#b45309;font-size:13px;margin-right:4px}
 .admin-exceptions a{padding:4px 8px;border:1px solid #fed7aa;border-radius:8px;color:#9a3412;text-decoration:none;background:#fff}
 .admin-exceptions a:hover{background:#ffedd5}
+
+/* PDA 大按钮与连续作业 */
+.pda-main .btn,.pda-main .input,.pda-main button{min-height:44px;font-size:15px}
+.pda-main .cat-filter,.pda-main form{gap:10px}
+.pda-main .kpi b{font-size:22px}
+@media (max-width:640px){.pda-main .btn{width:100%;justify-content:center}.pda-main .cat-filter .filter-group{width:100%}}
+
