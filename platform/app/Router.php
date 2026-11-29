@@ -146,6 +146,12 @@ final class CuiRouter
 
         if ($path === '/health') {
             $manifest = $this->manifestSummary();
+            $dbStatus = Database::configured() ? 'configured' : 'not_configured';
+            if (Database::configured()) {
+                try { Database::pdo()->query('SELECT 1'); $dbStatus = 'ok'; } catch (Throwable) { $dbStatus = 'error'; }
+            }
+            $paymentMode = 'mock';
+            try { $paymentMode = (new PaymentProviderFactory())->mode(); } catch (Throwable) {}
             Cui::json([
                 'status' => 'ok',
                 'app' => APP_NAME,
@@ -154,6 +160,7 @@ final class CuiRouter
                 'request_id' => APP_REQUEST_ID,
                 'php' => PHP_VERSION,
                 'time' => date('c'),
+                'checks' => ['database' => $dbStatus, 'payment_mode' => $paymentMode],
                 'manifest' => $manifest,
             ]);
             return;
