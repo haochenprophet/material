@@ -50,6 +50,7 @@ final class DemandSettlementService
         $this->pdo->prepare("UPDATE sc_demand_settlement SET status='paid',paid_at=?,updated_at=? WHERE id=?")->execute([date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $id]);
         $paid = $this->find($id) ?? [];
         $this->postPayoutEntry($paid);
+        (new DemandArApService($this->pdo))->markPayableSettled((string) ($paid['bill_no'] ?? ''));
         try {
             $bankRef = 'STL-' . (string) ($paid['settlement_no'] ?? $id);
             $this->pdo->prepare("INSERT INTO sc_demand_bank_statement (bank_ref,bank_name,direction,amount,currency,occurred_at,status,matched_payment_no,matched_bill_no,note,created_at,updated_at) VALUES (?,?, 'out', ?, 'CNY', ?, 'unmatched', '', ?, ?, ?, ?)")

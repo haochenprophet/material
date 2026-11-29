@@ -102,8 +102,16 @@ final class DemandArApService
         return $this->receivable($billNo) ?? [];
     }
 
-    public function payPayable(string $billNo, float $amount, array $viewer, string $note = ''): array
+    /** 结算放款已生成总账凭证，此处只同步应付子账，避免重复记账。 */
+    public function markPayableSettled(string $billNo): void
     {
+        try {
+            $this->pdo->prepare("UPDATE sc_demand_payable SET paid_amount=amount,status='settled',last_payment_at=?,updated_at=? WHERE bill_no=?")
+                ->execute([date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $billNo]);
+        } catch (Throwable) {}
+    }
+
+    public function payPayable(string $billNo, float $amount, array $viewer, string $note = ''): array    {
         if (!$this->canManage($viewer)) { throw new RuntimeException('只有平台财务可以登记付款'); }
         if (!is_finite($amount) || $amount <= 0) { throw new InvalidArgumentException('付款金额必须大于 0'); }
         $ap = $this->payable($billNo);

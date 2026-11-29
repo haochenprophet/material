@@ -482,10 +482,13 @@ dc_check('自动开票合规保护与执行', ($autoInvoice['issued'] ?? []) !==
 $settlementService = new DemandSettlementService($pdo);
 $settlement = $settlementService->createFromBill($autoBill, $financeRole);
 $settlementApproved = $settlementService->approve((int) ($settlement['id'] ?? 0), $financeRole);
+$pdo->prepare("INSERT INTO sc_demand_payable (bill_no,rfq_no,seller_name,order_no,amount,paid_amount,status,due_date,created_at,updated_at) VALUES (?,?,?,?,?,0,'open',?,?,?)")
+    ->execute([$autoBill, $batchRfq, '自动开票供应商', 'SO-AUTO-TEST', 100, date('Y-m-d'), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
 $settleLedgerBefore = (int) $pdo->query('SELECT COUNT(*) FROM ledger_entry')->fetchColumn();
 $settlementPaid = $settlementService->pay((int) ($settlement['id'] ?? 0), $financeRole);
 $settleLedgerAfter = (int) $pdo->query('SELECT COUNT(*) FROM ledger_entry')->fetchColumn();
-dc_check('需求结算复核与放款', ($settlement['status'] ?? '') === 'draft' && (float) ($settlement['commission'] ?? 0) === 5.0 && ($settlementApproved['status'] ?? '') === 'approved' && ($settlementPaid['status'] ?? '') === 'paid' && $settleLedgerAfter >= $settleLedgerBefore + 3);
+$payableAfterSettlement = (string) $pdo->query("SELECT status FROM sc_demand_payable WHERE bill_no='" . $autoBill . "'")->fetchColumn();
+dc_check('需求结算复核与放款', ($settlement['status'] ?? '') === 'draft' && (float) ($settlement['commission'] ?? 0) === 5.0 && ($settlementApproved['status'] ?? '') === 'approved' && ($settlementPaid['status'] ?? '') === 'paid' && $settleLedgerAfter >= $settleLedgerBefore + 3 && $payableAfterSettlement === 'settled');
 $payoutStatement = $pdo->query("SELECT * FROM sc_demand_bank_statement WHERE direction='out' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
 $outReconcile = (new DemandBankReconcileService($pdo))->reconcile(true);
 $payoutMatched = (string) $pdo->query("SELECT status FROM sc_demand_bank_statement WHERE id=" . (int) ($payoutStatement['id'] ?? 0))->fetchColumn();

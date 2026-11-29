@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T23:22:08+08:00",
+    "generated_at": "2026-11-29T23:26:45+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1022,9 +1022,9 @@
             "mtime": "2026-11-29T21:05:53+08:00"
         },
         "app/Domain/DemandArApService.php": {
-            "size": 14678,
-            "sha256": "d1a89726fd8282e7b8bcd9374ef63b1331f54481419831f100ab90fac8b352cc",
-            "mtime": "2026-11-29T13:41:35+08:00"
+            "size": 15122,
+            "sha256": "6da49b23056f789f5f90f50c6764da472cb68f0717390eb7de55446d434d24c8",
+            "mtime": "2026-11-29T23:25:19+08:00"
         },
         "app/Domain/DemandAutomationRunner.php": {
             "size": 1622,
@@ -1152,9 +1152,9 @@
             "mtime": "2026-11-29T22:41:38+08:00"
         },
         "app/Domain/DemandSettlementService.php": {
-            "size": 6288,
-            "sha256": "ffac78bc0a7113a7191232f13b7daa0aa32835bcef093e4ef002eb60cd136091",
-            "mtime": "2026-11-29T23:11:01+08:00"
+            "size": 6388,
+            "sha256": "13067c511695762c89c8e7e40f1dc0ff66663046164ace09046739bff1f38079",
+            "mtime": "2026-11-29T23:25:19+08:00"
         },
         "app/Domain/DemandSplitAwardService.php": {
             "size": 7867,
@@ -5974,7 +5974,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T23:17:45+08:00"
+            "mtime": "2026-11-29T23:22:39+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8262,9 +8262,9 @@
             "mtime": "2026-11-29T23:20:38+08:00"
         },
         "tests/demand-center.php": {
-            "size": 66516,
-            "sha256": "9cd2dae31768817cc4a55bbc8bc23a7f04ed296f70a01d6e521cce228803ddfd",
-            "mtime": "2026-11-29T23:20:48+08:00"
+            "size": 67012,
+            "sha256": "cc43dd7d0f03022f4468f03132c3760d048ed467bc35979a95534e92ddb1da50",
+            "mtime": "2026-11-29T23:25:26+08:00"
         },
         "tests/deploy.php": {
             "size": 2606,
