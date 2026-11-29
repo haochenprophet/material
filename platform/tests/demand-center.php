@@ -56,6 +56,10 @@ $pdo->exec("CREATE TABLE sc_ledger_period (period TEXT NOT NULL PRIMARY KEY, sta
 $pdo->exec("CREATE TABLE sc_demand_invoice (id INTEGER PRIMARY KEY AUTOINCREMENT, invoice_no TEXT NOT NULL UNIQUE, bill_no TEXT NOT NULL, rfq_no TEXT NOT NULL, invoice_type TEXT NOT NULL DEFAULT 'blue', original_invoice_no TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, tax_amount REAL NOT NULL DEFAULT 0, title TEXT NOT NULL DEFAULT '', tax_no TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'issued', reason TEXT NOT NULL DEFAULT '', issued_by INTEGER NOT NULL DEFAULT 0, issued_at TEXT NOT NULL, created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_billing_refund (id INTEGER PRIMARY KEY AUTOINCREMENT, bill_no TEXT NOT NULL, rfq_no TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0, reason TEXT NOT NULL DEFAULT '', actor_id INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_payment_allocation (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT NOT NULL, bill_no TEXT NOT NULL, rfq_no TEXT NOT NULL DEFAULT '', order_no TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'allocated', created_at TEXT NOT NULL, UNIQUE(payment_no,bill_no))");
+$pdo->exec("CREATE TABLE sc_ledger_reopen_request (id INTEGER PRIMARY KEY AUTOINCREMENT, period TEXT NOT NULL, reason TEXT NOT NULL DEFAULT '', requested_by INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending', approved_by INTEGER NOT NULL DEFAULT 0, approved_at TEXT, created_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_credit_event (id INTEGER PRIMARY KEY AUTOINCREMENT, buyer_id INTEGER NOT NULL DEFAULT 0, event_type TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0, message TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_trade_credit_account (id INTEGER PRIMARY KEY AUTOINCREMENT, account_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, buyer_name TEXT NOT NULL DEFAULT '', org_name TEXT NOT NULL DEFAULT '', credit_limit REAL NOT NULL DEFAULT 0, used_amount REAL NOT NULL DEFAULT 0, due_days INTEGER NOT NULL DEFAULT 30, status TEXT NOT NULL DEFAULT 'active', risk_level TEXT NOT NULL DEFAULT 'low', score INTEGER NOT NULL DEFAULT 600, currency TEXT NOT NULL DEFAULT 'CNY', version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, frozen_at TEXT)");
+$pdo->exec("CREATE TABLE sc_demand_bank_statement (id INTEGER PRIMARY KEY AUTOINCREMENT, bank_ref TEXT NOT NULL UNIQUE, bank_name TEXT NOT NULL DEFAULT '', direction TEXT NOT NULL DEFAULT 'in', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', occurred_at TEXT, status TEXT NOT NULL DEFAULT 'unmatched', matched_payment_no TEXT NOT NULL DEFAULT '', matched_bill_no TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_store_product_directory (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER NOT NULL, store_name TEXT NOT NULL, part_no TEXT NOT NULL, price REAL NOT NULL DEFAULT 0, quantity INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'listed')");
 $pdo->exec("CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', rating REAL NOT NULL DEFAULT 0, lead_days INTEGER NOT NULL DEFAULT 0, store_id INTEGER)");
 $pdo->exec("CREATE TABLE sc_supplier_qualification (id INTEGER PRIMARY KEY AUTOINCREMENT, supplier_id INTEGER NOT NULL, qualification_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'valid', valid_until TEXT)");
@@ -64,8 +68,7 @@ $pdo->exec("CREATE TABLE sc_trade_contract_event (id INTEGER PRIMARY KEY AUTOINC
 $pdo->exec("INSERT INTO sc_supplier (id,code,name,status,rating,lead_days,store_id) VALUES (9,'SUP-9','华强北供应链','active',4.8,3,9)");
 $pdo->exec("INSERT INTO sc_supplier_qualification (supplier_id,qualification_type,status,valid_until) VALUES (9,'ISO9001','valid','2027-12-31')");
 $pdo->exec("INSERT INTO sc_store_product_directory (store_id,store_name,part_no,price,quantity,status) VALUES (9,'华强北供应链','TE 170364-1',1.75,30000,'listed')");
-$pdo->exec("CREATE TABLE sc_trade_credit_account (id INTEGER PRIMARY KEY AUTOINCREMENT, account_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, score INTEGER NOT NULL DEFAULT 600, status TEXT NOT NULL DEFAULT 'active', risk_level TEXT NOT NULL DEFAULT 'low')");
-$pdo->exec("INSERT INTO sc_trade_credit_account (account_no,buyer_id,score,status,risk_level) VALUES ('CR-7',7,500,'active','medium')");
+$pdo->exec("INSERT INTO sc_trade_credit_account (account_no,buyer_id,score,status,risk_level,created_at,updated_at) VALUES ('CR-7',7,500,'active','medium',datetime('now'),datetime('now'))");
 
 $repo = new PdoDemandCenterRepository($pdo);
 $service = new DemandCenterService($repo);
@@ -317,6 +320,26 @@ $period = date('Y-m');
 $closedPeriod = $gl->closePeriod($period, $financeRole);
 dc_check('发票红冲/作废/部分退款', ($blue['invoice_no'] ?? '') === 'INV-DEMAND-2' && (string) ($red['invoice_type'] ?? '') === 'red' && (float) ($red['amount'] ?? 0) < 0 && (string) ($voidInvoice['status'] ?? '') === 'issued');
 dc_check('支付核销/试算平衡/AR-AP 对账/期间结账', ($allocations ?? []) !== [] && !empty($trial['balanced']) && !empty($reconcile['clean']) && !empty($closedPeriod['closed']));
+$lockedLedger = false;
+try {
+    (new PdoLedgerRepository($pdo))->post('lock-test-' . time(), 'test', 'lock', [['account_id' => 1, 'debit' => 1, 'credit' => 0], ['account_id' => 4, 'debit' => 0, 'credit' => 1]]);
+} catch (RuntimeException) { $lockedLedger = true; }
+$reopenRequest = $gl->requestReopen($period, '测试反结账', $financeRole);
+$reopenDecision = $gl->decideReopen((int) ($reopenRequest['id'] ?? 0), true, ['id' => 1, 'role' => 'admin', 'name' => '管理员']);
+dc_check('期间锁定/反结账审批', $lockedLedger && ($reopenDecision['status'] ?? '') === 'approved' && $gl->periodStatus($period)['status'] === 'open');
+$pdo->prepare('INSERT INTO sc_trade_credit_account (account_no,buyer_id,buyer_name,credit_limit,used_amount,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)')
+    ->execute(['CA-DEMAND-TEST', 8, '测试采购商', 500, 0, 'active', date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+$creditService = new DemandCreditControlService($pdo);
+$creditCheck = $creditService->check(8, 800);
+$badDebt = $creditService->badDebtProvision(7);
+$bankService = new DemandBankReconcileService($pdo);
+$bankService->import([
+    ['bank_ref' => 'BANK-IN-336', 'amount' => 336, 'direction' => 'in', 'occurred_at' => date('Y-m-d')],
+    ['bank_ref' => 'BANK-IN-999', 'amount' => 999, 'direction' => 'in', 'occurred_at' => date('Y-m-d')],
+]);
+$bankResult = $bankService->reconcile(true);
+$automation = (new DemandAutomationRunner($pdo))->run(true, 7);
+dc_check('信用额度拦截/坏账准备', ($creditCheck['allowed'] ?? true) === false && (float) ($badDebt['provision'] ?? 0) > 0 && $creditService->overview(7)['overdue'] >= 0);dc_check('银行流水自动对账/差异池/自动化', ($bankResult['matched'] ?? 0) === 1 && ($bankResult['exceptions'] ?? 0) === 1 && ($automation['execute'] ?? false) === true);
 $splitRfq = (string) ($imported['rfqs'][1] ?? '');
 $service->review($splitRfq, 'approved', '拆单测试审核', ['id' => 1, 'role' => 'admin'], true);
 $service->claim($splitRfq, '拆单承接', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);

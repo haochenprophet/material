@@ -63,6 +63,50 @@ final class DemandGlService
     }
 
     /** @return array<string,mixed> */
+    public function requestReopen(string $period, string $reason, array $viewer): array
+    {
+        if (!in_array((string) ($viewer['role'] ?? ''), ['admin', 'finance'], true)) { throw new RuntimeException('只有财务/管理员可以申请反结账'); }
+        if (preg_match('/^\d{4}-\d{2}$/', $period) !== 1) { throw new InvalidArgumentException('期间格式必须为 YYYY-MM'); }
+        if ((string) ($this->periodStatus($period)['status'] ?? '') !== 'closed') { throw new RuntimeException('该期间未结账，无需反结账'); }
+        $now = date('Y-m-d H:i:s');
+        $this->pdo->prepare("INSERT INTO sc_ledger_reopen_request (period,reason,requested_by,status,created_at) VALUES (?,?,?,'pending',?)")
+            ->execute([$period, mb_substr($reason, 0, 500), (int) ($viewer['id'] ?? 0), $now]);
+        return ['id' => (int) $this->pdo->lastInsertId(), 'period' => $period, 'status' => 'pending'];
+    }
+
+    /** @return array<string,mixed> */
+    public function decideReopen(int $requestId, bool $approve, array $viewer): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { throw new RuntimeException('只有平台管理员可以审批反结账'); }
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_ledger_reopen_request WHERE id=? LIMIT 1');
+        $stmt->execute([$requestId]);
+        $request = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($request)) { throw new RuntimeException('反结账申请不存在'); }
+        if ((string) $request['status'] !== 'pending') { throw new RuntimeException('该申请已处理'); }
+        $now = date('Y-m-d H:i:s');
+        $this->pdo->beginTransaction();
+        try {
+            $this->pdo->prepare('UPDATE sc_ledger_reopen_request SET status=?,approved_by=?,approved_at=? WHERE id=?')->execute([$approve ? 'approved' : 'rejected', (int) ($viewer['id'] ?? 0), $now, $requestId]);
+            if ($approve) { $this->pdo->prepare("UPDATE sc_ledger_period SET status='open',closed_at=NULL,closed_by=0,updated_at=? WHERE period=?")->execute([$now, (string) $request['period']]); }
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+        return ['request_id' => $requestId, 'period' => (string) $request['period'], 'status' => $approve ? 'approved' : 'rejected'];
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function reopenRequests(int $limit = 30): array
+    {
+        $limit = max(1, min(100, $limit));
+        try {
+            $stmt = $this->pdo->query('SELECT * FROM sc_ledger_reopen_request ORDER BY id DESC LIMIT ' . $limit);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) { return []; }
+    }
+
+    /** @return array<string,mixed> */
     public function reconcileArAp(int $buyerId): array
     {
         $arSub = 0.0; $apSub = 0.0;

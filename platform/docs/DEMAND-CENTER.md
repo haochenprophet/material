@@ -94,8 +94,8 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 68 项
-tests/demand-center-ui.php                     页面渲染 15 项
+tests/demand-center.php                        repo/service 71 项
+tests/demand-center-ui.php                     页面渲染 16 项
 ```
 
 路由：
@@ -582,14 +582,71 @@ POST /demands/gl/close
   sc_demand_payment_allocation
 ```
 
-## 21. 验收
+## 21. 第十三轮迭代：期间锁定、信用控制、自动对账
+
+1. **期间锁定**
+   - `PdoLedgerRepository::post()` 自动检查当前会计期间；
+   - 已结账期间禁止记账；
+   - 反结账申请/审批：
+     - 财务发起；
+     - 管理员审批；
+     - `sc_ledger_reopen_request` 留痕。
+
+2. **信用控制**
+   - 发布需求、单笔授标、拆单授标前检查买家信用；
+   - 额度不足/存在逾期/账户冻结时阻断；
+   - 自动冻结逾期买家；
+   - 坏账准备按账龄分桶：
+     - 未到期 1%
+     - 1–30 天 5%
+     - 31–60 天 10%
+     - 61–90 天 30%
+     - 90+ 天 50%
+
+3. **银行流水自动对账**
+   - `sc_demand_bank_statement`；
+   - 金额 + 方向匹配 `sc_trade_payment`；
+   - 唯一匹配自动核销；
+   - 无匹配/多匹配进入差异池；
+   - 防止同一支付单重复匹配。
+
+4. **自动化流水线**
+   - `DemandAutomationRunner` 一次执行：
+     - 逾期信用冻结；
+     - 银行流水对账；
+     - 支付核销。
+   - CLI：
+     ```powershell
+     php platform/bin/demand-automation.php --buyer=7
+     php platform/bin/demand-automation.php --buyer=7 --execute
+     ```
+
+新增路由：
 
 ```text
-php platform/tests/demand-center.php     68 PASS
-php platform/tests/demand-center-ui.php  15 PASS
+POST /demands/gl/reopen
+POST /demands/gl/reopen/decide
+POST /demands/automation/run
+```
+
+新增迁移：
+
+```text
+108_demand_automation.sql
+  sc_ledger_reopen_request
+  sc_demand_credit_event
+  sc_demand_bank_statement
+```
+
+## 22. 验收
+
+```text
+php platform/tests/demand-center.php     71 PASS
+php platform/tests/demand-center-ui.php  16 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 php platform/bin/demand-gl-close.php      总账试算/结账
+php platform/bin/demand-automation.php    自动冻结/对账/核销
 php platform/bin/demand-match-tune.php    匹配自动调权
 ```
 
@@ -613,6 +670,7 @@ SOURCE database/103_demand_feedback_match.sql;
 SOURCE database/104_demand_experiment_billing.sql;
 SOURCE database/105_demand_ar_ap.sql;
 SOURCE database/106_demand_match_config.sql;
-SOURCE database/107_demand_gl_invoice_allocation.sql;```
+SOURCE database/107_demand_gl_invoice_allocation.sql;
+SOURCE database/108_demand_automation.sql;```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

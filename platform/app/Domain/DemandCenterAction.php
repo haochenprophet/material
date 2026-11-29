@@ -174,6 +174,20 @@ final class DemandCenterAction
                 $result = (new DemandGlService(Database::pdo()))->closePeriod($period, $viewer);
                 Cui::flash('demand_notice', ($result['closed'] ?? false) ? '期间 ' . $period . ' 已结账' : '期间已结账或无需重复结账');
                 $redirect = '/demands/finance';
+            } elseif ($path === '/demands/gl/reopen') {
+                $period = (string) ($_POST['period'] ?? date('Y-m'));
+                $result = (new DemandGlService(Database::pdo()))->requestReopen($period, (string) ($_POST['reason'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '反结账申请已提交，等待管理员审批');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/gl/reopen/decide') {
+                $requestId = (int) ($_POST['request_id'] ?? 0);
+                $result = (new DemandGlService(Database::pdo()))->decideReopen($requestId, (string) ($_POST['decision'] ?? '') === 'approve', $viewer);
+                Cui::flash('demand_notice', '反结账申请已' . ($result['status'] === 'approved' ? '通过' : '驳回'));
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/automation/run') {
+                $result = (new DemandAutomationRunner(Database::pdo()))->run(true, (int) ($viewer['id'] ?? 0));
+                Cui::flash('demand_notice', '自动化完成：冻结买家 ' . (int) ($result['credit_freeze']['frozen'] ?? 0) . '，匹配流水 ' . (int) ($result['bank_reconcile']['matched'] ?? 0) . '，差异 ' . (int) ($result['bank_reconcile']['exceptions'] ?? 0));
+                $redirect = '/demands/finance';
             } elseif ($path === '/demands/award') {
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
                 $quoteNo = strtoupper(trim((string) ($_POST['quote_no'] ?? '')));

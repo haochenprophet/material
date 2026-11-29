@@ -27,6 +27,7 @@ final class DemandAwardService
         if ($quote === null) { throw new RuntimeException('报价不存在'); }
         $amount = (float) ($quote['effective_total'] ?? $quote['total_amount'] ?? 0);
         if ($amount <= 0) { throw new RuntimeException('报价金额非法'); }
+        (new DemandCreditControlService($this->pdo))->assertCanTransact((int) $demand['profile']['buyer_id'], $amount);
         $contractService = new DemandCenterService($demands);
         $contract = $contractService->createContract($rfqNo, $quoteNo, $viewer);
         $contractNo = (string) ($contract['contract']['contract_no'] ?? '');

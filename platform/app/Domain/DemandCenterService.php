@@ -222,6 +222,9 @@ final class DemandCenterService
         $input['buyer_id'] = (int) ($viewer['id'] ?? 0);
         $input['buyer_name'] = (string) ($viewer['name'] ?? '');
         $input['buyer_role'] = (string) ($viewer['role'] ?? 'buyer');
+        $creditAmount = 0.0;
+        foreach ((array) ($input['lines'] ?? []) as $line) { $creditAmount += (float) ($line['quantity'] ?? 0) * (float) ($line['target_price'] ?? 0); }
+        (new DemandCreditControlService($this->repository->connection()))->assertCanTransact((int) $input['buyer_id'], $creditAmount);
         $result = $this->repository->createDemand($input);
         $rfqNo = (string) $result['rfq_no'];
         $buyerId = (int) $result['profile']['buyer_id'];

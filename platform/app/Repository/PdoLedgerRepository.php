@@ -11,6 +11,7 @@ final class PdoLedgerRepository
     /** @param array<int,array{account_id:int,debit:float,credit:float}> $lines */
     public function post(string $eventKey, string $bizType, string $bizId, array $lines, string $currency = 'CNY'): array
     {
+        $this->assertPeriodOpen();
         if ($eventKey === '' || $bizType === '' || $bizId === '' || $lines === []) { throw new InvalidArgumentException('记账参数非法'); }
         $stmt = $this->pdo->prepare('SELECT entry_no FROM ledger_voucher WHERE event_key=?');
         $stmt->execute([$eventKey]);
@@ -38,9 +39,25 @@ final class PdoLedgerRepository
         }
     }
 
-    public function reverse(string $entryNo, string $reason = ''): array
+    private function assertPeriodOpen(): void
     {
-        $v = $this->pdo->prepare("SELECT * FROM ledger_voucher WHERE entry_no=? AND status='posted'");
+        $period = date('Y-m');
+        try {
+            $stmt = $this->pdo->prepare('SELECT status FROM sc_ledger_period WHERE period=? LIMIT 1');
+            $stmt->execute([$period]);
+            $status = $stmt->fetchColumn();
+            if ($status !== false && (string) $status === 'closed') {
+                throw new RuntimeException('会计期间 ' . $period . ' 已结账，禁止记账');
+            }
+        } catch (RuntimeException $e) {
+            throw $e;
+        } catch (Throwable) {
+            // 期间表未就绪时保持兼容。
+        }
+    }
+
+    public function reverse(string $entryNo, string $reason = ''): array
+    {        $v = $this->pdo->prepare("SELECT * FROM ledger_voucher WHERE entry_no=? AND status='posted'");
         $v->execute([$entryNo]);
         $voucher = $v->fetch(PDO::FETCH_ASSOC);
         if (!is_array($voucher)) { throw new RuntimeException('凭证不存在或已冲正'); }

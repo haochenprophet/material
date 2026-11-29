@@ -49,6 +49,9 @@ final class DemandSplitAwardService
             $groups[$quoteNo]['supplier_id'] = $supplierId;
         }
         if ($groups === []) { throw new InvalidArgumentException('拆单授标没有有效行'); }
+        $creditTotal = 0.0;
+        foreach ($groups as $group) { $creditTotal += (float) ($group['amount'] ?? 0); }
+        (new DemandCreditControlService($this->pdo))->assertCanTransact((int) $demand['profile']['buyer_id'], $creditTotal);
 
         $contracts = [];
         $orders = [];

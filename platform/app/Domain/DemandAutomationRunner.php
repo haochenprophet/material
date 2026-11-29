@@ -1,0 +1,28 @@
+<?php
+declare(strict_types=1);
+
+/** 需求自动化流水线：信用冻结、银行流水对账、支付核销。 */
+final class DemandAutomationRunner
+{
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    /** @return array<string,mixed> */
+    public function run(bool $execute = false, ?int $buyerId = null): array
+    {
+        $credit = (new DemandCreditControlService($this->pdo))->scanFreeze($execute);
+        $bank = (new DemandBankReconcileService($this->pdo))->reconcile($execute);
+        $allocation = [];
+        if ($buyerId !== null && $buyerId > 0) {
+            $allocation = (new DemandPaymentAllocationService($this->pdo))->syncBuyer($buyerId);
+        }
+        return [
+            'execute' => $execute,
+            'credit_freeze' => $credit,
+            'bank_reconcile' => $bank,
+            'payment_allocations' => count($allocation),
+            'ran_at' => date('Y-m-d H:i:s'),
+        ];
+    }
+}
