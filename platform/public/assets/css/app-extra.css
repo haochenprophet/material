@@ -1422,5 +1422,7 @@ body.emoji-open{overflow:hidden}
 .demand-import{margin-top:12px;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;background:#fbfdff}
 .demand-import summary{cursor:pointer;font-weight:650;font-size:13px;color:#334155}
 .demand-import .demand-form{margin-top:10px}
+.demand-dashboard-filter{flex-wrap:wrap;margin:0 0 14px}
+.demand-dashboard-filter .filter-group{margin:0;min-width:150px}
 @media(max-width:1100px){.demand-layout{grid-template-columns:1fr}.demand-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demand-line-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.demand-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.demand-form-grid{grid-template-columns:1fr}.demand-line-row{grid-template-columns:1fr}.demand-meta-grid{grid-template-columns:1fr}}

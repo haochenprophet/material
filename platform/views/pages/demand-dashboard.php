@@ -14,6 +14,15 @@ echo CuiPageHeader::render([
     ],
 ]);
 if (($model['error'] ?? '') !== '') { echo '<div class="alert alert-error" role="alert">' . $e($model['error']) . '</div>'; }
+$filters = $model['filters'] ?? [];
+$exportQuery = http_build_query(array_filter(['from' => $filters['from'] ?? '', 'to' => $filters['to'] ?? '', 'category' => $filters['category'] ?? '', 'status' => $filters['status'] ?? '']));
+echo '<form method="get" action="' . Cui::url('/demands/dashboard') . '" class="demand-inline-form demand-dashboard-filter">'
+    . '<label class="filter-group"><span>开始日期</span><input class="input" type="date" name="from" value="' . $e($filters['from'] ?? '') . '"></label>'
+    . '<label class="filter-group"><span>结束日期</span><input class="input" type="date" name="to" value="' . $e($filters['to'] ?? '') . '"></label>'
+    . '<label class="filter-group"><span>品类</span><input class="input" name="category" value="' . $e($filters['category'] ?? '') . '" placeholder="connector"></label>'
+    . '<label class="filter-group"><span>审核状态</span><select class="input" name="status"><option value="">全部</option><option value="pending"' . (($filters['status'] ?? '') === 'pending' ? ' selected' : '') . '>待审</option><option value="approved"' . (($filters['status'] ?? '') === 'approved' ? ' selected' : '') . '>已公开</option></select></label>'
+    . CuiButton::render(['label' => '筛选', 'type' => 'submit'])
+    . '<a class="btn" href="' . $e('/demands/dashboard/export' . ($exportQuery !== '' ? '?' . $exportQuery : '')) . '">导出 CSV</a></form>';
 echo '<div class="kpis demand-kpis">';
 $kpis = [
     ['需求总数', (int) ($summary['demand_count'] ?? 0), '审核通过 ' . (int) ($summary['approved'] ?? 0)],

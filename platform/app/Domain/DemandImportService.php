@@ -86,22 +86,61 @@ final class DemandImportService
     public function import(string $csv, array $viewer, string $filename = ''): array
     {
         $parsed = $this->parse($csv);
-        $created = 0; $duplicates = 0; $failed = 0; $errors = $parsed['errors']; $rfqs = [];
+        $created = 0; $duplicates = 0; $failed = 0; $errors = $parsed['errors']; $rfqs = []; $items = [];
         foreach ($parsed['groups'] as $group) {
             try {
                 $result = $this->service->publish($group, $viewer);
-                if (!empty($result['duplicate'])) { $duplicates++; } else { $created++; }
+                $isDuplicate = !empty($result['duplicate']);
+                if ($isDuplicate) { $duplicates++; } else { $created++; }
                 $rfqs[] = (string) $result['rfq_no'];
+                $items[] = ['rfq_no' => (string) $result['rfq_no'], 'title' => (string) $group['title'], 'status' => $isDuplicate ? 'duplicate' : 'created'];
             } catch (Throwable $e) {
                 $failed++;
                 $errors[] = $group['title'] . '：' . UserError::message($e, '导入失败');
             }
         }
+        $batchId = 0;
         try {
             $this->pdo->prepare('INSERT INTO sc_demand_import_batch (owner_id,filename,total_rows,groups_created,groups_duplicate,groups_failed,errors_json,created_at) VALUES (?,?,?,?,?,?,?,?)')
                 ->execute([(int) ($viewer['id'] ?? 0), mb_substr($filename, 0, 160), (int) $parsed['rows'], $created, $duplicates, $failed, json_encode($errors, JSON_UNESCAPED_UNICODE), date('Y-m-d H:i:s')]);
+            $batchId = (int) $this->pdo->lastInsertId();
+            $ins = $this->pdo->prepare('INSERT INTO sc_demand_import_item (batch_id,rfq_no,title,status,created_at) VALUES (?,?,?,?,?)');
+            foreach ($items as $item) {
+                try { $ins->execute([$batchId, $item['rfq_no'], mb_substr($item['title'], 0, 160), $item['status'], date('Y-m-d H:i:s')]); } catch (Throwable) { /* 单条审计失败不阻断 */ }
+            }
         } catch (Throwable) { /* 审计表未就绪不阻断导入 */ }
-        return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows']];
+        return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows'], 'batch_id' => $batchId];
+    }
+
+    /** 回滚本批次未审核需求：只取消状态，不删除数据。 @return array<string,mixed> */
+    public function rollback(int $batchId, array $viewer): array
+    {
+        if ($batchId < 1) { throw new InvalidArgumentException('导入批次非法'); }
+        $batchStmt = $this->pdo->prepare('SELECT * FROM sc_demand_import_batch WHERE id=? LIMIT 1');
+        $batchStmt->execute([$batchId]);
+        $batch = $batchStmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($batch)) { throw new RuntimeException('导入批次不存在'); }
+        $isOwner = (int) ($batch['owner_id'] ?? 0) === (int) ($viewer['id'] ?? 0) && (int) ($viewer['id'] ?? 0) > 0;
+        if (!$isOwner && (string) ($viewer['role'] ?? '') !== 'admin') { throw new RuntimeException('只有导入人或平台可以回滚批次'); }
+        $stmt = $this->pdo->prepare("SELECT * FROM sc_demand_import_item WHERE batch_id=? AND status='created'");
+        $stmt->execute([$batchId]);
+        $items = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $demands = new PdoDemandCenterRepository($this->pdo);
+        $rolled = 0; $skipped = 0;
+        foreach ($items as $item) {
+            $rfqNo = (string) ($item['rfq_no'] ?? '');
+            $demand = $demands->findDemand($rfqNo);
+            if ($demand === null) { $skipped++; continue; }
+            if ((string) $demand['profile']['review_status'] !== 'pending' && (string) $demand['profile']['review_status'] !== 'needs_changes') { $skipped++; continue; }
+            $now = date('Y-m-d H:i:s');
+            $this->pdo->prepare("UPDATE sc_demand_profile SET review_status='rejected',review_note='导入批次回滚',updated_at=? WHERE rfq_no=?")
+                ->execute([$now, $rfqNo]);
+            try { (new PdoRfqQuoteRepository($this->pdo))->updateRfqStatus($rfqNo, ['status' => 'cancelled', 'closed' => true, 'note' => '导入批次回滚']); } catch (Throwable) { /* 状态竞争时仍记录回滚审计 */ }
+            $demands->traceEvent($rfqNo, 'import_rollback', (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? ''), '导入批次 #' . $batchId . ' 回滚，需求已取消', ['batch_id' => $batchId]);
+            $this->pdo->prepare("UPDATE sc_demand_import_item SET status='rolled_back' WHERE batch_id=? AND rfq_no=?")->execute([$batchId, $rfqNo]);
+            $rolled++;
+        }
+        return ['batch_id' => $batchId, 'rolled_back' => $rolled, 'skipped' => $skipped];
     }
 
     /** @param array<int,string> $header @return array<string,int> */

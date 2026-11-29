@@ -280,6 +280,28 @@ final class CuiRouter
             return;
         }
 
+        // ---- 需求驾驶舱 CSV 导出（admin） ----
+        if ($path === '/demands/dashboard/export' && $method === 'GET') {
+            if (!Auth::can('admin.view')) { http_response_code(403); echo 'Forbidden'; return; }
+            try {
+                $rows = (new DemandDashboardService(Database::pdo()))->exportRows($_GET);
+                header('Content-Type: text/csv; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="demand-dashboard-' . date('Ymd-His') . '.csv"');
+                $out = fopen('php://output', 'w');
+                fwrite($out, "\xEF\xBB\xBF");
+                fputcsv($out, ['需求编号', '标题', '发布方', '品类', '审核状态', '需求状态', '需求预算', '打包价', '截止日', '创建时间'], ',', '"', '\\');
+                foreach ($rows as $row) {
+                    fputcsv($out, [$row['rfq_no'] ?? '', $row['title'] ?? '', $row['buyer_name'] ?? '', $row['category_key'] ?? '', $row['review_status'] ?? '', $row['status'] ?? '', $row['estimated_total'] ?? 0, $row['package_price'] ?? 0, $row['deadline'] ?? '', $row['created_at'] ?? ''], ',', '"', '\\');
+                }
+                fclose($out);
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(500);
+                echo 'export failed';
+            }
+            return;
+        }
+
         // ---- 需求发布中心：发布 / 平台审核 / 供应商承接与报价 / 关闭 ----
         if (str_starts_with($path, '/demands') && $method === 'POST') {
             DemandCenterAction::handle($path);
@@ -3613,7 +3635,7 @@ final class CuiRouter
             return $data;
         }
         try {
-            $data = (new DemandDashboardService(Database::pdo()))->dashboard();
+            $data = (new DemandDashboardService(Database::pdo()))->dashboard($_GET);
             $data['viewer'] = $viewer;
             return $data;
         } catch (Throwable $e) {

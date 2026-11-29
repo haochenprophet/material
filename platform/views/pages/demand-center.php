@@ -11,6 +11,7 @@ $notice = Cui::flash('demand_notice');
 $error = Cui::flash('demand_error');
 $importResult = json_decode((string) (Cui::flash('demand_import_result') ?? ''), true);
 $importResult = is_array($importResult) ? $importResult : null;
+$importPreview = isset($_SESSION['demand_import_preview']) && is_array($_SESSION['demand_import_preview']) ? $_SESSION['demand_import_preview'] : null;
 $e = static fn (mixed $value): string => CuiHtml::e((string) $value);
 $categoryName = static function (string $key): string {
     $meta = $key !== '' ? MaterialCategory::find($key) : null;
@@ -50,7 +51,26 @@ if (($model['error'] ?? '') !== '') {
 if ($importResult !== null) {
     echo '<div class="alert alert-warn" role="status"><b>导入结果：</b>总行数 ' . (int) ($importResult['rows'] ?? 0) . '，新增 ' . (int) ($importResult['created'] ?? 0) . '，重复 ' . (int) ($importResult['duplicates'] ?? 0) . '，失败 ' . (int) ($importResult['failed'] ?? 0);
     foreach (($importResult['errors'] ?? []) as $rowError) { echo '<br><small>' . $e($rowError) . '</small>'; }
+    if ((int) ($importResult['batch_id'] ?? 0) > 0) {
+        echo '<form method="post" action="' . Cui::url('/demands/import/rollback') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="batch_id" value="' . (int) $importResult['batch_id'] . '">'
+            . CuiButton::render(['label' => '回滚本批次', 'type' => 'submit']) . '</form>';
+    }
     echo '</div>';
+}
+if ($importPreview !== null) {
+    echo '<div class="service-panel demand-import-preview" id="import-preview"><div class="section-head"><h2>导入预览</h2><span>' . count($importPreview['groups'] ?? []) . ' 条需求 · ' . (int) ($importPreview['rows'] ?? 0) . ' 行物料</span></div>';
+    echo '<div class="alert alert-warn">确认后才写入数据库；可先取消返回修改。</div>';
+    $previewRows = [];
+    foreach (($importPreview['groups'] ?? []) as $group) {
+        $previewRows[] = [$e($group['title']), $e($group['category_key'] ?: '未分类'), count($group['lines']), Cui::money(array_sum(array_map(static fn (array $line): float => (float) $line['quantity'] * (float) $line['target_price'], $group['lines'])))];
+    }
+    echo CuiTable::render(['需求标题', '品类', '物料行', '目标合计'], $previewRows);
+    if (($importPreview['errors'] ?? []) !== []) { echo '<div class="alert alert-error">' . implode('<br>', array_map($e, $importPreview['errors'])) . '</div>'; }
+    echo '<form method="post" action="' . Cui::url('/demands/import') . '" class="demand-inline-form">' . Cui::csrfField()
+        . '<input type="hidden" name="preview_token" value="1">'
+        . CuiButton::render(['label' => '确认导入', 'variant' => 'primary', 'type' => 'submit'])
+        . '<a class="link" href="/demands?tab=mine">取消</a></form></div>';
 }
 if (($model['reminders'] ?? []) !== []) {
     echo '<div class="alert alert-warn" role="status"><b>即将截止：</b>';
@@ -127,9 +147,9 @@ if (!empty($model['can_publish'])) {
     echo '</form>';
     echo '<details class="demand-import" id="demand-import"><summary>批量导入 CSV / BOM（相同标题自动合并为一条需求）</summary>';
     echo '<form method="post" action="' . Cui::url('/demands/import') . '" enctype="multipart/form-data" class="demand-form">' . Cui::csrfField();
-    echo '<label class="filter-group demand-wide"><span>CSV 文件（Excel 另存为 CSV，≤2MB）</span><input class="input" type="file" name="csv_file" accept=".csv,.txt,text/csv"></label>';
+    echo '<label class="filter-group demand-wide"><span>CSV / XLSX 文件（≤4MB）</span><input class="input" type="file" name="csv_file" accept=".csv,.xlsx,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>';
     echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
-    echo '<div class="form-actions">' . CuiButton::render(['label' => '开始批量导入', 'type' => 'submit']) . '</div></form>';
+    echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . '</div></form>';
     echo '</details></section>';
 }
 
@@ -343,7 +363,14 @@ if ($detail === null) {
             ];
         }
         echo CuiTable::render(['供应商/标签', '有效总价', '交期', '评分', '相对目标价', '综合分', '报价单'], $adviceRows);
-        echo '<a class="btn btn-primary" href="' . $e('/buyer/rfqs?rfq_no=' . rawurlencode((string) $rfq['rfq_no'])) . '">进入比价 / 人工授标</a></div>';
+        foreach ($advice['items'] as $item) {
+            echo '<form method="post" action="' . Cui::url('/demands/award') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+                . '<input type="hidden" name="quote_no" value="' . $e($item['quote_no']) . '">'
+                . '<span>授标给 ' . $e($item['supplier_name']) . ' · ' . Cui::money((float) $item['total']) . '</span>'
+                . CuiButton::render(['label' => '确认授标并生成合同/订单', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
+        }
+        echo '<a class="link" href="' . $e('/buyer/rfqs?rfq_no=' . rawurlencode((string) $rfq['rfq_no'])) . '">先去 RFQ 页面人工复核 →</a></div>';
     }
     if (($model['finance'] ?? null) !== null && ($isOwner || !empty($model['can_review']))) {
         $fin = $model['finance'];
