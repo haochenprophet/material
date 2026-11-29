@@ -139,8 +139,31 @@ size≈64 MB
 
 P2 待办与验收门禁见：[P2-BACKLOG.md](P2-BACKLOG.md)。
 
-## 11. 最终结论
+## 11. 最终验证（2026-11-30 04:50）
 
+```text
+菜单 50/50 HTTP 200，50/50 上下文
+demand-center 114 PASS
+demand-center-ui 26 PASS
+payment-live 14 PASS
+security-hardening 19 PASS
+api 25 PASS
+bom 12 PASS
+verify 1,142 PASS / 0 WARN
+code-audit --gate PASS
+release-check READY
+```
+
+文档：
+
+- `UI-CUSTOMER-HIT-AUDIT.md`
+- `GO-LIVE-READINESS.md`
+- `PAYMENT-LIVE-CUTOVER.md`
+- `DEMAND-AUTOMATION-CRON.md`
+- `P2-BACKLOG.md`
+- `NIGHT-SHIFT-REPORT.md`
+
+## 12. 最终结论
 ```text
 代码与自动化验证：READY
 客户页面覆盖：50 / 50
