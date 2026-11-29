@@ -756,6 +756,10 @@ POST /demands/bad-debt/reverse
   - 后台通知 RSA-SHA256 验签；
   - 查询/退款网关请求；
   - 证书密码只从部署环境读取。
+- 渠道切换：
+  - `PaymentProviderFactory` 按 `PAYMENT_MODE=mock|live` 选择真实/模拟适配器；
+  - 模拟收银台在 live 模式禁止“模拟支付”；
+  - 上线前运行 `payment-live-check.php` 检查证书与配置。
 
 新增路由：
 
@@ -819,7 +823,7 @@ POST /demands/pay/notify/{provider}
 ```text
 php platform/tests/demand-center.php     85 PASS
 php platform/tests/demand-center-ui.php  18 PASS
-php platform/tests/payment-live.php      11 PASS
+php platform/tests/payment-live.php      12 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 php platform/bin/demand-ai-parse.php      AI 需求解析

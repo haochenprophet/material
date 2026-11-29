@@ -9,12 +9,12 @@ final class MockPaymentGatewayService
 
     public function __construct(private readonly PDO $pdo)
     {
-        $this->providers = [
-            'alipay' => new MockAlipayProvider(),
-            'wechat' => new MockWechatProvider(),
-            'unionpay' => new MockUnionPayProvider(),
-        ];
+        $factory = new PaymentProviderFactory();
+        $this->providers = $factory->all();
+        $this->mode = $factory->mode();
     }
+
+    private readonly string $mode;
 
     /** @return array<string,string> */
     public function providerLabels(): array
@@ -95,6 +95,7 @@ final class MockPaymentGatewayService
     /** @return array<string,mixed> */
     public function simulate(string $outTradeNo, bool $success): array
     {
+        if ($this->mode === 'live') { throw new RuntimeException('真实支付模式不允许模拟支付，请通过渠道收银台完成支付'); }
         $order = $this->find($outTradeNo);
         if ($order === null) { throw new RuntimeException('支付交易不存在'); }
         if ((string) $order['status'] === 'paid') { return $order + ['duplicate' => true]; }

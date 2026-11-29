@@ -86,6 +86,9 @@ $upNotify['signature'] = base64_encode($upSignature);
 pl_check('银联回调验签与解析', $up->verifyNotify([], $upNotify) === true && ($up->parseNotify([], $upNotify)['out_trade_no'] ?? '') === 'UP-LIVE-1' && (float) ($up->parseNotify([], $upNotify)['amount'] ?? 0) === 88.8);
 $upTampered = $upNotify; $upTampered['txnAmt'] = '9999';
 pl_check('银联回调防篡改', $up->verifyNotify([], $upTampered) === false);
+$mockFactory = new PaymentProviderFactory(['mode' => 'mock', 'providers' => []]);
+$liveFactory = new PaymentProviderFactory(['mode' => 'live', 'providers' => []]);
+pl_check('支付渠道工厂 mock/live 切换', $mockFactory->make('alipay') instanceof MockAlipayProvider && $liveFactory->make('alipay') instanceof LiveAlipayProvider && $liveFactory->make('wechat') instanceof LiveWechatProvider && $liveFactory->make('unionpay') instanceof LiveUnionPayProvider);
 
 @unlink($privateFile); @unlink($publicFile); @unlink($certFile);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
