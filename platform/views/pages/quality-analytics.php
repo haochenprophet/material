@@ -64,9 +64,9 @@ if (($summary['by_supplier'] ?? []) === []) {
     foreach ($summary['by_supplier'] as $row) {
         $total = (int) $row['total'];
         $rate = $total > 0 ? round((int) $row['pass'] / $total * 100, 2) : null;
-        $rows[] = [CuiHtml::e((string) $row['supplier']), $total, (int) $row['pass'], (int) $row['fail'], $rate === null ? 'N/A' : $rate . '%'];
+        $rows[] = [CuiHtml::e((string) $row['supplier']), $total, (int) $row['pass'], (int) $row['fail'], $rate === null ? 'N/A' : $rate . '%', '<a class="link" href="' . Cui::url('/suppliers?q=' . rawurlencode((string) $row['supplier'])) . '">查看供应商</a>'];
     }
-    echo CuiTable::render(['供应商', '检验数', '合格', '不合格', '合格率'], $rows);
+    echo CuiTable::render(['供应商', '检验数', '合格', '不合格', '合格率', '动作'], $rows);
 }
 echo '</div>';
 echo '<div class="service-panel"><div class="section-head"><h2>录入 IQC 检验</h2><span>写入 sc_inspection，并联动批次状态</span></div>';
