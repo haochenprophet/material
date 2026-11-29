@@ -45,6 +45,34 @@ if (($model['items'] ?? []) === []) {
     echo '<div class="table-wrap">' . CuiTable::render(['需求编号', '状态', '需求预算', '打包价', '合同', '合同金额', '订单', '订单金额', '已确认保证金', '同步时间'], $rows) . '</div>';
 }
 echo '</div>';
+$bills = $model['bills'] ?? [];
+if ($bills !== []) {
+    $canManage = in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true);
+    echo '<div class="service-panel"><div class="section-head"><h2>账单 / 发票</h2><span>订单 → 账单 → 发票 → 支付</span></div>';
+    $billRows = [];
+    foreach ($bills as $bill) {
+        $billRows[] = [$e($bill['bill_no']), $e($bill['rfq_no']), $e($bill['order_no']), Cui::money((float) $bill['amount']), Cui::money((float) $bill['paid_amount']), CuiBadge::render((string) $bill['status'], $bill['status'] === 'paid' ? 'ok' : 'warn'), $e($bill['invoice_no'] ?: '—')];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['账单', '需求', '订单', '金额', '已支付', '状态', '发票号'], $billRows) . '</div>';
+    if ($canManage) {
+        foreach ($bills as $bill) {
+            echo '<form method="post" action="' . Cui::url('/demands/billing/issue') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="bill_no" value="' . $e($bill['bill_no']) . '">'
+                . '<span>' . $e($bill['bill_no']) . '</span>'
+                . CuiButton::render(['label' => '开票', 'type' => 'submit']) . '</form>';
+            echo '<form method="post" action="' . Cui::url('/demands/billing/invoice') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="bill_no" value="' . $e($bill['bill_no']) . '">'
+                . '<input class="input" name="invoice_no" placeholder="发票号">'
+                . '<input class="input" name="invoice_title" placeholder="发票抬头">'
+                . '<input class="input" name="invoice_tax_no" placeholder="税号">'
+                . CuiButton::render(['label' => '登记发票', 'type' => 'submit']) . '</form>';
+            echo '<form method="post" action="' . Cui::url('/demands/billing/sync') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="bill_no" value="' . $e($bill['bill_no']) . '">'
+                . CuiButton::render(['label' => '同步支付', 'type' => 'submit']) . '</form>';
+        }
+    }
+    echo '</div>';
+}
 if (($model['matches'] ?? []) !== []) {
     echo '<div class="service-panel"><div class="section-head"><h2>多单匹配</h2><span>需求预算 / 合同 / 订单 / 支付</span></div>';
     $rows = [];

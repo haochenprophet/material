@@ -39,6 +39,8 @@ $pdo->exec("CREATE TABLE sc_demand_import_item (id INTEGER PRIMARY KEY AUTOINCRE
 $pdo->exec("CREATE TABLE sc_demand_award_allocation (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, line_no INTEGER NOT NULL, quote_no TEXT NOT NULL, supplier_id INTEGER NOT NULL DEFAULT 0, supplier_name TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, contract_no TEXT NOT NULL DEFAULT '', order_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, UNIQUE(rfq_no,line_no))");
 $pdo->exec("CREATE TABLE sc_demand_recommendation_event (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, supplier_id INTEGER NOT NULL DEFAULT 0, event_type TEXT NOT NULL, rank_no INTEGER NOT NULL DEFAULT 0, score REAL NOT NULL DEFAULT 0, actor_id INTEGER NOT NULL DEFAULT 0, metadata_json TEXT NOT NULL, dedupe_key TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_finance_match (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL UNIQUE, contract_no TEXT NOT NULL DEFAULT '', order_count INTEGER NOT NULL DEFAULT 0, order_amount REAL NOT NULL DEFAULT 0, payment_amount REAL NOT NULL DEFAULT 0, contract_amount REAL NOT NULL DEFAULT 0, demand_amount REAL NOT NULL DEFAULT 0, contract_variance REAL NOT NULL DEFAULT 0, order_variance REAL NOT NULL DEFAULT 0, payment_variance REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'incomplete', findings_json TEXT NOT NULL, matched_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_match_assignment (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, viewer_id INTEGER NOT NULL DEFAULT 0, variant TEXT NOT NULL DEFAULT 'A', weights_json TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(rfq_no,viewer_id))");
+$pdo->exec("CREATE TABLE sc_demand_billing (id INTEGER PRIMARY KEY AUTOINCREMENT, bill_no TEXT NOT NULL UNIQUE, rfq_no TEXT NOT NULL, contract_no TEXT NOT NULL DEFAULT '', order_no TEXT NOT NULL DEFAULT '', buyer_id INTEGER NOT NULL DEFAULT 0, seller_code TEXT NOT NULL DEFAULT '', seller_name TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', tax_rate REAL NOT NULL DEFAULT 0.13, tax_amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'draft', invoice_no TEXT NOT NULL DEFAULT '', invoice_title TEXT NOT NULL DEFAULT '', invoice_tax_no TEXT NOT NULL DEFAULT '', paid_amount REAL NOT NULL DEFAULT 0, due_date TEXT, issued_at TEXT, paid_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(order_no))");
 $pdo->exec("CREATE TABLE sc_trade_order (id INTEGER PRIMARY KEY AUTOINCREMENT, order_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, seller_code TEXT NOT NULL DEFAULT '', seller_name TEXT NOT NULL DEFAULT '', contract_no TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', qty REAL NOT NULL DEFAULT 0, unit TEXT NOT NULL DEFAULT '件', unit_price REAL NOT NULL DEFAULT 0, amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'pending_confirm', source_type TEXT NOT NULL DEFAULT 'rfq', source_no TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', dedupe_key TEXT UNIQUE, version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, confirmed_at TEXT, paid_at TEXT, shipped_at TEXT, completed_at TEXT, cancelled_at TEXT)");
 $pdo->exec("CREATE TABLE sc_trade_order_event (id INTEGER PRIMARY KEY AUTOINCREMENT, order_no TEXT NOT NULL, event_type TEXT NOT NULL, from_status TEXT NOT NULL DEFAULT '', to_status TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '', actor TEXT NOT NULL DEFAULT '', dedupe_key TEXT NOT NULL UNIQUE, occurred_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_notification_outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT NOT NULL, template TEXT NOT NULL, recipient TEXT NOT NULL, subject TEXT, body TEXT NOT NULL, payload_json TEXT, dedupe_key TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, next_attempt_at TEXT, sent_at TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
@@ -270,6 +272,14 @@ $pdo->prepare("INSERT INTO sc_trade_payment (payment_no,order_no,buyer_id,channe
     ->execute(['PAY-AWD-TEST', (string) $award['order']['order_no'], 7, 'sandbox', 336, 'CNY', 'captured', date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
 $financeMatch = (new DemandFinanceMatchService($pdo))->match($batchRfq);
 dc_check('财务多单匹配', ($financeMatch['status'] ?? '') === 'matched' && (float) ($financeMatch['payment_amount'] ?? 0) === 336.0);
+$billing = new DemandBillingService($pdo);
+$bills = $billing->syncFromDemand($batchRfq);
+$financeRole = ['id' => 1, 'role' => 'finance', 'name' => '财务'];
+$billing->issue((string) ($bills[0]['bill_no'] ?? ''), $financeRole);
+$billing->registerInvoice((string) ($bills[0]['bill_no'] ?? ''), 'INV-DEMAND-1', '测试企业', '91310000TEST', $financeRole);
+$billing->syncPayments((string) ($bills[0]['bill_no'] ?? ''), $financeRole);
+$billAfter = $billing->find((string) ($bills[0]['bill_no'] ?? ''));
+dc_check('账单开票与支付闭环', ($billAfter['status'] ?? '') === 'paid' && ($billAfter['invoice_no'] ?? '') === 'INV-DEMAND-1' && (float) ($billAfter['paid_amount'] ?? 0) === 336.0);
 $splitRfq = (string) ($imported['rfqs'][1] ?? '');
 $service->review($splitRfq, 'approved', '拆单测试审核', ['id' => 1, 'role' => 'admin'], true);
 $service->claim($splitRfq, '拆单承接', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
@@ -292,6 +302,12 @@ $batchView = $importer->batch((int) ($editImport['batch_id'] ?? 0), $viewer);
 $batchUpdate = $importer->updateBatch((int) ($editImport['batch_id'] ?? 0), ['title' => '统一批量标题', 'category_key' => 'passive', 'deadline' => '2027-01-15'], $viewer);
 $edited = $repo->findDemand((string) ($editImport['rfqs'][0] ?? ''));
 dc_check('导入批次批量编辑', ($batchView['items'] ?? []) !== [] && ($batchUpdate['updated'] ?? 0) === 1 && $edited['rfq']['title'] === '统一批量标题' && $edited['profile']['category_key'] === 'passive' && $edited['rfq']['deadline'] === '2027-01-15');
+$experimentService = new DemandMatchingExperimentService($pdo);
+$experiment = $experimentService->weightsFor(7);
+$experimentService->assign((string) $created['rfq_no'], 7, $experiment['variant'], $experiment['weights']);
+$service->recordRecommendationClick((string) $created['rfq_no'], 9, $viewer);
+$recStatsAfter = (new PdoDemandRecommendationEventRepository($pdo))->stats();
+dc_check('匹配 A/B 与点击反馈', ($experiment['variant'] ?? '') === 'B' && (int) $pdo->query('SELECT COUNT(*) FROM sc_demand_match_assignment')->fetchColumn() === 1 && ($recStatsAfter['click'] ?? 0) >= 1);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

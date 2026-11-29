@@ -94,8 +94,8 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 59 项
-tests/demand-center-ui.php                     页面渲染 13 项
+tests/demand-center.php                        repo/service 61 项
+tests/demand-center-ui.php                     页面渲染 14 项
 ```
 
 路由：
@@ -409,11 +409,53 @@ POST /demands/import/batch/update
   sc_demand_finance_match
 ```
 
-## 17. 验收
+## 17. 第九轮迭代：推荐实验 + 账单发票闭环
+
+1. **推荐点击与权重 A/B**
+   - 推荐卡片新增“关注该推荐”，记录 `click`；
+   - `sc_demand_match_assignment` 记录用户权重分组；
+   - A/B 两套权重 profile；
+   - 曝光 metadata 记录 variant；
+   - 匹配反馈统计曝光→点击→承接→报价→授标。
+
+2. **账单 / 发票闭环**
+   - `sc_demand_billing`：订单生成账单；
+   - 账单状态：`draft → issued → paid`；
+   - 财务/平台可开票、登记发票号/抬头/税号；
+   - 同步 `sc_trade_payment` 支付金额；
+   - 需求财务页展示账单、发票、支付状态；
+   - 与多单匹配、财务桥共用金额口径。
+
+3. **导入批次批量编辑**
+   - 批次明细页；
+   - 统一修改标题、品类、截止日；
+   - 仅更新待审/待补充；
+   - Trace `import_batch_updated`；
+   - 导入回执支持回滚。
+
+新增路由：
 
 ```text
-php platform/tests/demand-center.php     59 PASS
-php platform/tests/demand-center-ui.php  13 PASS
+POST /demands/recommend/click
+POST /demands/billing/issue
+POST /demands/billing/invoice
+POST /demands/billing/sync
+POST /demands/import/batch/update
+```
+
+新增迁移：
+
+```text
+104_demand_experiment_billing.sql
+  sc_demand_match_assignment
+  sc_demand_billing
+```
+
+## 18. 验收
+
+```text
+php platform/tests/demand-center.php     61 PASS
+php platform/tests/demand-center-ui.php  14 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 php platform/bin/demand-recommend.php     推荐引擎
@@ -436,6 +478,7 @@ SOURCE database/100_demand_import.sql;
 SOURCE database/101_demand_import_items.sql;
 SOURCE database/102_demand_split_award.sql;
 SOURCE database/103_demand_feedback_match.sql;
+SOURCE database/104_demand_experiment_billing.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

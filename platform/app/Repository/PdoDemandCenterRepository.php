@@ -569,8 +569,9 @@ final class PdoDemandCenterRepository
      * 输出 0-100 匹配分与可解释原因。
      * @return array<int,array<string,mixed>>
      */
-    public function recommendSuppliersV2(string $rfqNo, int $limit = 5): array
+    public function recommendSuppliersV2(string $rfqNo, int $limit = 5, array $weights = []): array
     {
+        $weights = array_merge(['coverage' => 0.35, 'stock' => 0.15, 'price' => 0.15, 'rating' => 0.10, 'lead' => 0.10, 'feedback' => 0.15], $weights);
         $demand = $this->findDemand($rfqNo);
         if ($demand === null) { return $this->fallbackSuppliers($limit); }
         $limit = max(1, min(10, $limit));
@@ -639,7 +640,7 @@ final class PdoDemandCenterRepository
                     $coverage = $matchedCount / max(1, count($parts));
                     $feedback = isset($feedbackScores[(int) ($row['id'] ?? 0)]) ? (int) $feedbackScores[(int) ($row['id'] ?? 0)] : 50;
                     $feedbackScore = $feedback / 100;
-                    $score = round(($coverage * 0.35 + $stockCover * 0.15 + $priceScore * 0.15 + $ratingScore * 0.10 + $leadScore * 0.10 + $feedbackScore * 0.15) * 100, 1);
+                    $score = round(($coverage * (float) $weights['coverage'] + $stockCover * (float) $weights['stock'] + $priceScore * (float) $weights['price'] + $ratingScore * (float) $weights['rating'] + $leadScore * (float) $weights['lead'] + $feedbackScore * (float) $weights['feedback']) * 100, 1);
                     $reasons = [
                         '料号覆盖 ' . $matchedCount . '/' . count($parts),
                         $stockCover >= 1 ? '库存可覆盖' : '库存覆盖 ' . round($stockCover * 100) . '%',

@@ -80,7 +80,11 @@ final class DemandFinanceService
         $summary = $this->finance->summaryByBuyer($buyerId);
         $items = $this->finance->listByBuyer($buyerId, 100);
         $matches = (new DemandFinanceMatchService($this->pdo))->matchBuyer($buyerId);
-        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'source' => 'database'];
+        $billing = new DemandBillingService($this->pdo);
+        foreach ($items as $item) {
+            try { $billing->syncFromDemand((string) $item['rfq_no']); } catch (Throwable) { /* 单条失败不阻断 */ }
+        }
+        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'bills' => $billing->listByBuyer($buyerId, 100), 'billing_summary' => $billing->summary($buyerId), 'source' => 'database'];
     }
 
     /** @return array<string,mixed>|null */

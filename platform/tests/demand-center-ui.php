@@ -49,12 +49,15 @@ dcu_check('通知中心页面', str_contains($html3, '需求通知') && str_cont
 $model = [
     'summary' => ['count' => 1, 'demand_amount' => 37600, 'package_amount' => 128000, 'contract_amount' => 35000, 'order_amount' => 35000, 'deposit_confirmed' => 6400],
     'items' => [['rfq_no' => 'RFQ-DEMO-0001', 'status' => 'ordered', 'demand_amount' => 37600, 'package_amount' => 128000, 'contract_no' => 'CT-DEMO', 'contract_amount' => 35000, 'order_count' => 1, 'order_amount' => 35000, 'deposit_confirmed' => 6400, 'last_synced_at' => date('Y-m-d H:i:s')]],
+    'matches' => [['rfq_no' => 'RFQ-DEMO-0001', 'contract_no' => 'CT-DEMO', 'contract_amount' => 35000, 'order_count' => 1, 'order_amount' => 35000, 'payment_amount' => 35000, 'status' => 'matched', 'findings' => []]],
+    'bills' => [['bill_no' => 'BILL-DEMO-1', 'rfq_no' => 'RFQ-DEMO-0001', 'order_no' => 'SO-DEMO', 'amount' => 35000, 'paid_amount' => 35000, 'status' => 'paid', 'invoice_no' => 'INV-1']],
     'viewer' => $viewer,
 ];
 ob_start();
 require PLATFORM_PATH . '/views/pages/demand-finance.php';
 $html4 = (string) ob_get_clean();
 dcu_check('需求财务桥页面', str_contains($html4, '需求财务视图') && str_contains($html4, '需求财务桥') && str_contains($html4, '同步需求财务'));
+dcu_check('账单发票与多单匹配', str_contains($html4, '账单 / 发票') && str_contains($html4, '多单匹配') && str_contains($html4, '登记发票'));
 $model = [
     'summary' => ['demand_count' => 3, 'approved' => 2, 'pending' => 1, 'open' => 2, 'closed' => 1, 'estimated_total' => 80000, 'package_total' => 200000, 'quote_count' => 4, 'claim_count' => 2, 'contract_count' => 1, 'contract_amount' => 35000, 'order_count' => 1, 'order_amount' => 35000, 'conversion_rate' => 50],
     'categories' => [['category_key' => 'connector', 'demand_count' => 3, 'approved' => 2, 'estimated_total' => 80000]],

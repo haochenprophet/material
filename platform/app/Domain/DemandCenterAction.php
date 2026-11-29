@@ -125,6 +125,18 @@ final class DemandCenterAction
                 $service->financeDashboard((int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? '') === 'admin');
                 Cui::flash('demand_notice', '需求财务数据已同步');
                 $redirect = '/demands/finance';
+            } elseif ($path === '/demands/billing/issue') {
+                (new DemandBillingService(Database::pdo()))->issue((string) ($_POST['bill_no'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '账单已开票（应收已确认）');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/billing/invoice') {
+                (new DemandBillingService(Database::pdo()))->registerInvoice((string) ($_POST['bill_no'] ?? ''), (string) ($_POST['invoice_no'] ?? ''), (string) ($_POST['invoice_title'] ?? ''), (string) ($_POST['invoice_tax_no'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '发票已登记');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/billing/sync') {
+                (new DemandBillingService(Database::pdo()))->syncPayments((string) ($_POST['bill_no'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '账单支付状态已同步');
+                $redirect = '/demands/finance';
             } elseif ($path === '/demands/award') {
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
                 $quoteNo = strtoupper(trim((string) ($_POST['quote_no'] ?? '')));
@@ -139,6 +151,12 @@ final class DemandCenterAction
                 $result = (new DemandSplitAwardService(Database::pdo()))->award($rfqNo, $lineAwards, $viewer);
                 Cui::flash('demand_notice', '拆单授标完成：' . $result['groups'] . ' 个供应商，合同 ' . implode('、', $result['contracts']));
                 $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/recommend/click') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $supplierId = (int) ($_POST['supplier_id'] ?? 0);
+                $service->recordRecommendationClick($rfqNo, $supplierId, $viewer);
+                Cui::flash('demand_notice', '已记录你对推荐供应商的关注，平台会持续优化匹配');
+                $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo) . '#demand-detail';
             } elseif ($path === '/demands/import' || $path === '/demands/import/preview') {
                 $importer = new DemandImportService($service, Database::pdo());
                 if ($path === '/demands/import/preview') {

@@ -57,10 +57,13 @@ final class DemandCenterService
                 if ($public || $owner || $canReview) { $detail = $candidate; }
             }
         }
-        $recommendations = $detail !== null ? $this->repository->recommendSuppliersV2((string) ($detail['rfq']['rfq_no'] ?? ''), 5) : [];
+        $matchingExperiment = new DemandMatchingExperimentService($this->repository->connection());
+        $experiment = $matchingExperiment->weightsFor($userId);
+        $recommendations = $detail !== null ? $this->repository->recommendSuppliersV2((string) ($detail['rfq']['rfq_no'] ?? ''), 5, $experiment['weights']) : [];
         if ($detail !== null && $recommendations !== [] && ($userId > 0 || $canReview)) {
+            $matchingExperiment->assign((string) $detail['rfq']['rfq_no'], $userId, $experiment['variant'], $experiment['weights']);
             foreach ($recommendations as $rank => $recommendation) {
-                $this->recordRecommendationEvent((string) $detail['rfq']['rfq_no'], (int) ($recommendation['supplier_id'] ?? 0), 'exposure', $rank + 1, (float) ($recommendation['score'] ?? 0), $userId, 'rec:exposure:' . (string) $detail['rfq']['rfq_no'] . ':' . (int) ($recommendation['supplier_id'] ?? 0) . ':' . $userId . ':' . date('Ymd'));
+                $this->recordRecommendationEvent((string) $detail['rfq']['rfq_no'], (int) ($recommendation['supplier_id'] ?? 0), 'exposure', $rank + 1, (float) ($recommendation['score'] ?? 0), $userId, 'rec:exposure:' . (string) $detail['rfq']['rfq_no'] . ':' . (int) ($recommendation['supplier_id'] ?? 0) . ':' . $userId . ':' . date('Ymd'), ['variant' => $experiment['variant']]);
             }
         }
         if ($detail !== null) {
@@ -129,6 +132,7 @@ final class DemandCenterService
             'finance' => $finance,
             'award_advice' => $awardAdvice,
             'recommendations' => $recommendations,
+            'matching_variant' => $experiment['variant'],
             'reminders' => $reminders,
             'notifications' => $notifications,
             'unread_notifications' => $unreadNotifications,
@@ -187,6 +191,7 @@ final class DemandCenterService
             'finance' => null,
             'award_advice' => null,
             'recommendations' => [],
+            'matching_variant' => 'A',
             'reminders' => [],
             'notifications' => [],
             'unread_notifications' => 0,
@@ -345,6 +350,11 @@ final class DemandCenterService
         return $this->notifications->markAllRead($userId, $role);
     }
 
+    public function recordRecommendationClick(string $rfqNo, int $supplierId, array $viewer): void
+    {
+        $this->recordRecommendationEvent($rfqNo, $supplierId, 'click', 0, 0, (int) ($viewer['id'] ?? 0), 'rec:click:' . $rfqNo . ':' . $supplierId . ':' . (int) ($viewer['id'] ?? 0) . ':' . date('Ymd'));
+    }
+
     /** @return array<string,mixed> */
     public function notificationPreferences(int $userId): array
     {
@@ -432,9 +442,9 @@ final class DemandCenterService
     }
 
     /** @param array<string,mixed> $input @param array<string,mixed> $viewer */
-    private function recordRecommendationEvent(string $rfqNo, int $supplierId, string $type, int $rank, float $score, int $actorId, string $dedupe): void
+    private function recordRecommendationEvent(string $rfqNo, int $supplierId, string $type, int $rank, float $score, int $actorId, string $dedupe, array $metadata = []): void
     {
-        try { $this->recommendationEvents->record($rfqNo, $supplierId, $type, $rank, $score, $actorId, [], $dedupe); } catch (Throwable) { /* 反馈事件失败不影响主链 */ }
+        try { $this->recommendationEvents->record($rfqNo, $supplierId, $type, $rank, $score, $actorId, $metadata, $dedupe); } catch (Throwable) { /* 反馈事件失败不影响主链 */ }
     }
 
     /** @param array<string,mixed> $input @param array<string,mixed> $viewer */

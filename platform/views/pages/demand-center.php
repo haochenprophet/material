@@ -222,7 +222,11 @@ if ($detail === null) {
     if (($model['recommendations'] ?? []) !== []) {
         echo '<div class="demand-block"><h3>推荐供应商 v2</h3><ul class="demand-recommend">';
         foreach ($model['recommendations'] as $recommend) {
-            echo '<li><b>' . $e($recommend['supplier_name']) . '</b><small>' . $e($recommend['reason'] ?? '') . '</small><span>匹配分 ' . number_format((float) ($recommend['score'] ?? 0), 1) . ' · 评分 ' . number_format((float) ($recommend['rating'] ?? 0), 1) . ' · 交期 ' . (int) ($recommend['lead_days'] ?? 0) . ' 天</span></li>';
+            echo '<li><b>' . $e($recommend['supplier_name']) . '</b><small>' . $e($recommend['reason'] ?? '') . '</small><span>匹配分 ' . number_format((float) ($recommend['score'] ?? 0), 1) . ' · 评分 ' . number_format((float) ($recommend['rating'] ?? 0), 1) . ' · 交期 ' . (int) ($recommend['lead_days'] ?? 0) . ' 天</span>';
+            echo '<form method="post" action="' . Cui::url('/demands/recommend/click') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+                . '<input type="hidden" name="supplier_id" value="' . (int) ($recommend['supplier_id'] ?? 0) . '">'
+                . CuiButton::render(['label' => '关注该推荐', 'type' => 'submit']) . '</form></li>';
         }
         echo '</ul></div>';
     }
