@@ -24,8 +24,10 @@ if (Database::configured()) {
     $subs = $repo->subCounts($slug);
 }
 $lifecycle = [];
+$inventory = [];
 if (Database::configured() && $parts !== []) {
     try { $lifecycle = (new LegacyPartLifecycleService(Database::pdo()))->mapFor(array_map(static fn (array $p): string => (string) $p['part_number'], $parts)); } catch (Throwable) {}
+    try { $inventory = (new LegacyPartInventoryService(Database::pdo()))->mapFor(array_map(static fn (array $p): string => (string) $p['part_number'], $parts)); } catch (Throwable) {}
 }
 $lifecycleStats = ['eol' => 0, 'nrnd' => 0, 'replacement' => 0];
 foreach ($lifecycle as $lcRow) {
@@ -89,6 +91,11 @@ foreach ($parts as $p) {
     $lc = $lifecycle[$partNo] ?? null;
     $lcLabel = LegacyPartLifecycleService::label((string) ($lc['lifecycle_status'] ?? 'unknown'));
     $replacement = (string) ($lc['replacement_part_no'] ?? '');
+    $stock = $inventory[$partNo] ?? null;
+    $stockText = $stock !== null ? number_format((float) $stock['qty'], 0) . ' / ' . (int) $stock['lots'] . ' 批' : '—';
+    $disposition = '';
+    if ($stock !== null && (string) ($lc['lifecycle_status'] ?? '') === 'eol') { $disposition = $stockText . '<br><span class="tiny">优先消耗库存</span>'; }
+    else { $disposition = $stockText; }
     $rows[] = [
         '<code>' . CuiHtml::e($partNo) . '</code>',
         $highlight((string) $p['component_name'], $q),
@@ -97,12 +104,13 @@ foreach ($parts as $p) {
         CuiHtml::e((string) $p['value']),
         CuiHtml::e(MaterialCategory::subName($meta, (string) $p['subcategory_key'])),
         CuiHtml::e($lcLabel) . ($replacement !== '' ? '<br><a class="link" href="' . Cui::url('/search?q=' . rawurlencode($replacement)) . '">替代 ' . CuiHtml::e($replacement) . '</a>' : ''),
+        $disposition,
         '<a class="link" href="' . Cui::url('/search?q=' . rawurlencode($partNo)) . '">找在售</a> '
         . '<a class="link" href="' . Cui::url('/demands?tab=publish&q=' . rawurlencode($partNo)) . '">发布需求</a>',
     ];
 }
 if ($rows === []) { echo CuiEmpty::render('没有匹配的旧库料号', '换关键词或子类。'); }
-else { echo CuiCard::render('<div class="table-wrap">' . CuiTable::render(['料号', '名称', '描述', '封装', '参数', '子类', '生命周期', '下一步'], $rows) . '</div>'); }
+else { echo CuiCard::render('<div class="table-wrap">' . CuiTable::render(['料号', '名称', '描述', '封装', '参数', '子类', '生命周期', '库存/处置', '下一步'], $rows) . '</div>'); }
 if ($total > $per) {
     $pages = (int) ceil($total / $per);
     echo '<nav class="cat-pager">';
