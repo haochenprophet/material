@@ -17,6 +17,7 @@ sh_check('安全头',str_contains($bootstrap,'X-Content-Type-Options')&&str_cont
 sh_check('跨源隔离头',str_contains($bootstrap,'Cross-Origin-Opener-Policy')&&str_contains($bootstrap,'Cross-Origin-Resource-Policy'));
 $router=(string)file_get_contents(PLATFORM_PATH.'/app/Router.php');
 sh_check('支付回调载荷上限',str_contains($router,"'CONTENT_LENGTH'")&&str_contains($router,'1048576')&&str_contains($router,'413'));
+sh_check('健康检查防缓存',str_contains($router,'Cache-Control: no-store'));
 sh_check('微信原始报文验签',str_contains((string)file_get_contents(PLATFORM_PATH.'/app/Domain/LiveWechatProvider.php'),'rawBody'));
 foreach(['messages.php','comments.php','category.php','enterprise-detail.php'] as $f){$src=(string)file_get_contents(PLATFORM_PATH.'/views/pages/'.$f);if($f==='comments.php'){$src.=(string)file_get_contents(PLATFORM_PATH.'/views/components/comment-script.php');}sh_check('内联脚本 nonce '.$f,str_contains($src,'cspNonce'));}
 sh_check('CSRF 字段',method_exists('Cui','csrfField'));
