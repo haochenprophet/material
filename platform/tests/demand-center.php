@@ -413,6 +413,8 @@ $feedbackService->record('SRC-1', 'ALT-2', true, ['id' => 1, 'role' => 'buyer'])
 $feedbackService->record('SRC-1', 'ALT-1', false, ['id' => 1, 'role' => 'buyer']);
 $feedbackScores = $feedbackService->scores('SRC-1', ['ALT-1', 'ALT-2']);
 dc_check('替代推荐反馈闭环', ($feedbackScores['ALT-2'] ?? 0) === 2 && ($feedbackScores['ALT-1'] ?? 0) === -1);
+$feedbackStats = $feedbackService->stats('SRC-1');
+dc_check('替代反馈统计', ($feedbackStats['useful'] ?? 0) === 2 && ($feedbackStats['useless'] ?? 0) === 1);
 $gwBill = 'BILL-GW-TEST';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,?,?,?)")
     ->execute([$gwBill, $batchRfq, '', 'SO-GW-ALIPAY', 7, '模拟供应商', 100, 'CNY', 0.13, 11.5, 'issued', date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);

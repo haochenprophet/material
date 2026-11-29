@@ -32,4 +32,20 @@ final class LegacyAlternativeFeedbackService
             return [];
         }
     }
+
+    /** @return array<string,mixed> */
+    public function stats(string $sourcePart): array
+    {
+        $out = ['useful' => 0, 'useless' => 0, 'top' => []];
+        try {
+            $stmt = $this->pdo->prepare('SELECT SUM(CASE WHEN useful=1 THEN 1 ELSE 0 END) useful,SUM(CASE WHEN useful=0 THEN 1 ELSE 0 END) useless FROM sc_legacy_alternative_feedback WHERE source_part=?');
+            $stmt->execute([$sourcePart]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+            $out['useful'] = (int) ($row['useful'] ?? 0); $out['useless'] = (int) ($row['useless'] ?? 0);
+            $stmt = $this->pdo->prepare('SELECT candidate_part,SUM(CASE WHEN useful=1 THEN 1 ELSE -1 END) net FROM sc_legacy_alternative_feedback WHERE source_part=? GROUP BY candidate_part ORDER BY net DESC LIMIT 3');
+            $stmt->execute([$sourcePart]);
+            $out['top'] = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {}
+        return $out;
+    }
 }
