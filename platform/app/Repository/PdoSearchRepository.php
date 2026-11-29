@@ -533,6 +533,7 @@ final class PdoSearchRepository
             'price' => $price !== null ? '¥' . number_format((float) $price, 2) : '询价',
             'unit' => '个',
             'stock' => '库存 ' . number_format($qty, 0),
+            'lead_days' => (int) ($meta['lead_time_days'] ?? 0),
             'location' => $location,
             'badge' => $grade === 'NA' ? '待质检' : $grade . ' 级质检',
             'badgeKind' => $grade === 'A' ? 'ok' : ($grade === 'NA' ? 'warn' : ''),

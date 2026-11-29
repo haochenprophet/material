@@ -179,19 +179,22 @@ if ($chips !== []) {
 }
 
 $suggestions = (array) ($result['suggestions'] ?? []);
-$insightPrices = []; $insightSuppliers = []; $insightStock = 0;
+$insightPrices = []; $insightSuppliers = []; $insightStock = 0; $insightLeads = [];
 foreach ((array) ($result['items'] ?? []) as $item) {
     if (($item['source'] ?? '') !== 'listing') { continue; }
     $meta = (array) ($item['meta'] ?? []);
     if (isset($meta['price']) && is_numeric($meta['price'])) { $insightPrices[] = (float) $meta['price']; }
     if ((float) ($meta['quantity'] ?? 0) > 0) { $insightStock++; }
+    if ((int) ($meta['lead_time_days'] ?? 0) > 0) { $insightLeads[] = (int) $meta['lead_time_days']; }
     $store = trim((string) ($meta['store_name'] ?? ''));
     if ($store !== '') { $insightSuppliers[$store] = true; }
 }
 if ($productCards !== []) {
     echo '<div class="search-insight" role="status">';
     if ($insightPrices !== []) { echo '<span><b>¥' . number_format(min($insightPrices), 2) . '–¥' . number_format(max($insightPrices), 2) . '</b> 价格区间</span>'; }
-    echo '<span><b>' . $insightStock . '</b> 条有库存</span><span><b>' . count($insightSuppliers) . '</b> 家供应商</span><span><b>' . count($productCards) . '</b> 条可比较</span>';
+    echo '<span><b>' . $insightStock . '</b> 条有库存</span><span><b>' . count($insightSuppliers) . '</b> 家供应商</span>';
+    if ($insightLeads !== []) { echo '<span>最快交期 <b>' . min($insightLeads) . '</b> 天</span>'; }
+    echo '<span><b>' . count($productCards) . '</b> 条可比较</span>';
     echo '<span class="search-insight-next">下一步：' . CuiButton::render(['label' => '发布需求询价', 'href' => '/demands?tab=publish', 'size' => 'sm']) . CuiButton::render(['label' => '上传 BOM 配单', 'href' => '/bom', 'size' => 'sm']) . '</span>';
     echo '</div>';
 }
