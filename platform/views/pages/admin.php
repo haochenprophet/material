@@ -39,6 +39,7 @@ if (is_array($adminOverview)) {
     echo CuiKpi::render(Cui::money((float) $adminOverview['overdue_amount']), '逾期应收', $adminOverview['overdue_ar'] . ' 张账单');
     echo CuiKpi::render((string) $adminOverview['match_mismatch'], '对账金额不一致', '多单匹配');
     echo CuiKpi::render((string) ($adminOverview['qualification_expired'] ?? 0), '资质已过期', '供应商证书');
+    echo CuiKpi::render((string) ($adminOverview['quality_failures'] ?? 0), '质检异常', '24 小时');
     echo '</div>';
     echo '<div class="admin-exceptions"><b>今日必须处理</b><a href="/demands?tab=review">待审需求 ' . (int) $adminOverview['pending_demands'] . '</a><a href="/admin/listings">待审提报 ' . (int) $adminOverview['pending_listings'] . '</a><a href="/demands/finance">银行差异 ' . (int) $adminOverview['bank_exceptions'] . '</a><a href="/demands/finance">自动化失败 ' . (int) $adminOverview['failed_automation'] . '</a><a href="/admin/notifications">通知失败 ' . (int) $adminOverview['notification_failed'] . '</a><a href="/admin/kyc">KYC 待审 ' . (int) $adminOverview['kyc_pending'] . '</a></div>';
 } else {

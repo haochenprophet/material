@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T03:59:41+08:00",
+    "generated_at": "2026-11-30T04:04:08+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -907,9 +907,9 @@
             "mtime": "2026-11-26T11:52:04+08:00"
         },
         "app/Domain/AdminExceptionOverviewService.php": {
-            "size": 3001,
-            "sha256": "69ebdbb71cbc081a43c47ed74e317f8e4302d50ad5e9a74dd3a697522ba0c022",
-            "mtime": "2026-11-30T03:45:02+08:00"
+            "size": 3360,
+            "sha256": "15b22aeb0b74fbac0de6b018d373d8b92ec8f540e868710cbd9fc3ed9a217041",
+            "mtime": "2026-11-30T04:02:54+08:00"
         },
         "app/Domain/AfterSalesCaseService.php": {
             "size": 29202,
@@ -1625,6 +1625,11 @@
             "size": 26703,
             "sha256": "5126b8cc2a9b8811454875f41950962cb394fe17e560c675d03622bb74682a26",
             "mtime": "2026-11-26T18:42:34+08:00"
+        },
+        "app/Domain/QualityFailureAlertService.php": {
+            "size": 1315,
+            "sha256": "8ebde61a01cfb4e2f2f6b93012ef47005cece010904347f3c5f3561de0829dc7",
+            "mtime": "2026-11-30T03:58:22+08:00"
         },
         "app/Domain/QueryPlanRules.php": {
             "size": 3161,
@@ -6069,7 +6074,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T03:55:41+08:00"
+            "mtime": "2026-11-30T04:00:10+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8357,9 +8362,9 @@
             "mtime": "2026-11-30T00:27:13+08:00"
         },
         "tests/demand-center.php": {
-            "size": 77665,
-            "sha256": "1542a19134b0e7f05e12aef37f9839bc21e19611c7aab1debb5c4e4b42180f50",
-            "mtime": "2026-11-30T03:58:26+08:00"
+            "size": 77721,
+            "sha256": "8a92e371e8d6fafe455271ab9b37b2140f61dc097a027441751828d4bd43c9b3",
+            "mtime": "2026-11-30T04:02:47+08:00"
         },
         "tests/deploy.php": {
             "size": 2606,
@@ -9972,9 +9977,9 @@
             "mtime": "2026-11-30T02:24:48+08:00"
         },
         "views/pages/admin.php": {
-            "size": 4681,
-            "sha256": "06a6704c88651c7033adb9b4c04d5666857c6c8d19a6883da1f4c1299e0a1f90",
-            "mtime": "2026-11-30T03:45:02+08:00"
+            "size": 4787,
+            "sha256": "67ec3732953d37248ce8d1d4e11ba369d9702cee94dba52541f836da3e79b8ea",
+            "mtime": "2026-11-30T04:02:47+08:00"
         },
         "views/pages/analytics.php": {
             "size": 3429,

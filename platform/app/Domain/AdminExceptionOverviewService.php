@@ -11,7 +11,7 @@ final class AdminExceptionOverviewService
     /** @return array<string,mixed> */
     public function overview(): array
     {
-        $out = ['pending_demands' => 0, 'pending_listings' => 0, 'failed_automation' => 0, 'bank_exceptions' => 0, 'overdue_ar' => 0, 'overdue_amount' => 0.0, 'match_mismatch' => 0, 'notification_failed' => 0, 'kyc_pending' => 0, 'qualification_expired' => 0, 'orders' => []];
+        $out = ['pending_demands' => 0, 'pending_listings' => 0, 'failed_automation' => 0, 'bank_exceptions' => 0, 'overdue_ar' => 0, 'overdue_amount' => 0.0, 'match_mismatch' => 0, 'notification_failed' => 0, 'kyc_pending' => 0, 'qualification_expired' => 0, 'quality_failures' => 0, 'orders' => []];
         try {
             $out['pending_demands'] = $this->count("SELECT COUNT(*) FROM sc_demand_profile WHERE review_status='pending'");
             $out['pending_listings'] = $this->count("SELECT COUNT(*) FROM listing WHERE status='pending'");
@@ -28,6 +28,11 @@ final class AdminExceptionOverviewService
                 $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM sc_supplier_qualification WHERE valid_until IS NOT NULL AND valid_until< ?');
                 $stmt->execute([date('Y-m-d')]);
                 $out['qualification_expired'] = (int) $stmt->fetchColumn();
+            } catch (Throwable) {}
+            try {
+                $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM sc_inspection WHERE result IN ('fail','concession') AND created_at>=?");
+                $stmt->execute([date('Y-m-d H:i:s', time() - 86400)]);
+                $out['quality_failures'] = (int) $stmt->fetchColumn();
             } catch (Throwable) {}
             try {
                 $stmt = $this->pdo->query('SELECT order_no,total,status,created_at FROM sales_order ORDER BY id DESC LIMIT 8');
