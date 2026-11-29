@@ -185,8 +185,25 @@ final class DemandCenterAction
                 Cui::flash('demand_notice', '反结账申请已' . ($result['status'] === 'approved' ? '通过' : '驳回'));
                 $redirect = '/demands/finance';
             } elseif ($path === '/demands/automation/run') {
-                $result = (new DemandAutomationRunner(Database::pdo()))->run(true, (int) ($viewer['id'] ?? 0));
-                Cui::flash('demand_notice', '自动化完成：冻结买家 ' . (int) ($result['credit_freeze']['frozen'] ?? 0) . '，匹配流水 ' . (int) ($result['bank_reconcile']['matched'] ?? 0) . '，差异 ' . (int) ($result['bank_reconcile']['exceptions'] ?? 0));
+                $result = (new DemandAutomationScheduler(Database::pdo()))->run('ui', true, null, (int) ($viewer['id'] ?? 0));
+                $out = $result['result'] ?? [];
+                Cui::flash('demand_notice', '自动化 ' . $result['run_no'] . ' 完成：冻结买家 ' . (int) ($out['credit_freeze']['frozen'] ?? 0) . '，匹配流水 ' . (int) ($out['bank_reconcile']['matched'] ?? 0) . '，差异 ' . (int) ($out['bank_reconcile']['exceptions'] ?? 0));
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/bank/assign') {
+                (new DemandBankReconcileService(Database::pdo()))->assignException((int) ($_POST['exception_id'] ?? 0), (int) ($viewer['id'] ?? 0));
+                Cui::flash('demand_notice', '差异已分派');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/bank/resolve') {
+                (new DemandBankReconcileService(Database::pdo()))->resolveException((int) ($_POST['exception_id'] ?? 0), (string) ($_POST['resolution'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '差异已处理');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/bad-debt/post') {
+                (new DemandBadDebtService(Database::pdo()))->post((string) ($_POST['period'] ?? date('Y-m')), (int) ($_POST['buyer_id'] ?? 0), $viewer);
+                Cui::flash('demand_notice', '坏账准备已计提');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/bad-debt/reverse') {
+                (new DemandBadDebtService(Database::pdo()))->reverse((int) ($_POST['provision_id'] ?? 0), $viewer);
+                Cui::flash('demand_notice', '坏账准备已冲回');
                 $redirect = '/demands/finance';
             } elseif ($path === '/demands/award') {
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));

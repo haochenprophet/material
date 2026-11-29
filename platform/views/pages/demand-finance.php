@@ -202,7 +202,28 @@ if (($model['credit_control'] ?? []) !== []) {
         ['可用额度', $credit['available'] === null ? '不限额' : Cui::money((float) $credit['available'])],
         ['坏账准备', Cui::money((float) ($bad['provision'] ?? 0))],
     ];
-    echo '<div class="table-wrap">' . CuiTable::render(['指标', '金额'], $creditRows) . '</div></div>';
+    echo '<div class="table-wrap">' . CuiTable::render(['指标', '金额'], $creditRows) . '</div>';
+    if (in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true)) {
+        echo '<form method="post" action="' . Cui::url('/demands/bad-debt/post') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="buyer_id" value="' . (int) ($credit['buyer_id'] ?? 0) . '">'
+            . '<input class="input" type="month" name="period" value="' . date('Y-m') . '">'
+            . CuiButton::render(['label' => '计提坏账准备', 'type' => 'submit']) . '</form>';
+    }
+    if (($model['bad_debt_records'] ?? []) !== []) {
+        $rows = [];
+        foreach ($model['bad_debt_records'] as $record) { $rows[] = [$e($record['period']), (int) $record['buyer_id'], Cui::money((float) $record['amount']), $e($record['status']), $e($record['entry_no'])]; }
+        echo '<div class="table-wrap">' . CuiTable::render(['期间', '买家', '计提金额', '状态', '凭证号'], $rows) . '</div>';
+        if (in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true)) {
+            foreach ($model['bad_debt_records'] as $record) {
+                if ((string) $record['status'] !== 'posted') { continue; }
+                echo '<form method="post" action="' . Cui::url('/demands/bad-debt/reverse') . '" class="demand-inline-form">' . Cui::csrfField()
+                    . '<input type="hidden" name="provision_id" value="' . (int) $record['id'] . '">'
+                    . '<span>冲回 ' . $e($record['period']) . '</span>'
+                    . CuiButton::render(['label' => '冲回坏账', 'type' => 'submit']) . '</form>';
+            }
+        }
+    }
+    echo '</div>';
 }
 if (($model['bank_statements'] ?? []) !== []) {
     echo '<div class="service-panel"><div class="section-head"><h2>银行流水对账</h2><span>自动匹配 / 差异池</span></div>';
@@ -212,7 +233,31 @@ if (($model['bank_statements'] ?? []) !== []) {
     if (in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true)) {
         echo '<form method="post" action="' . Cui::url('/demands/automation/run') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '运行自动对账/信用扫描', 'type' => 'submit']) . '</form>';
     }
+    if (($model['bank_exceptions'] ?? []) !== []) {
+        echo '<div class="section-head"><h3>差异池</h3></div>';
+        $exceptionRows = [];
+        foreach ($model['bank_exceptions'] as $exception) { $exceptionRows[] = [$e($exception['bank_ref']), $e($exception['status']), (int) ($exception['assigned_to'] ?? 0), $e($exception['note']), $e($exception['resolution'] ?? '')]; }
+        echo '<div class="table-wrap">' . CuiTable::render(['流水号', '状态', '处理人', '原因', '处理结果'], $exceptionRows) . '</div>';
+        if (in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true)) {
+            foreach ($model['bank_exceptions'] as $exception) {
+                echo '<form method="post" action="' . Cui::url('/demands/bank/assign') . '" class="demand-inline-form">' . Cui::csrfField()
+                    . '<input type="hidden" name="exception_id" value="' . (int) $exception['id'] . '">'
+                    . '<span>' . $e($exception['bank_ref']) . '</span>'
+                    . CuiButton::render(['label' => '分派给我', 'type' => 'submit']) . '</form>';
+                echo '<form method="post" action="' . Cui::url('/demands/bank/resolve') . '" class="demand-inline-form">' . Cui::csrfField()
+                    . '<input type="hidden" name="exception_id" value="' . (int) $exception['id'] . '">'
+                    . '<input class="input" name="resolution" placeholder="处理说明">'
+                    . CuiButton::render(['label' => '标记已处理', 'type' => 'submit']) . '</form>';
+            }
+        }
+    }
     echo '</div>';
+}
+if (($model['automation_runs'] ?? []) !== []) {
+    echo '<div class="service-panel"><div class="section-head"><h2>自动化运行记录</h2><span>成功/失败、耗时、指标</span></div>';
+    $rows = [];
+    foreach ($model['automation_runs'] as $run) { $rows[] = [$e($run['run_no']), $e($run['trigger_type']), CuiBadge::render((string) $run['status'], $run['status'] === 'success' ? 'ok' : 'warn'), (int) $run['duration_ms'] . ' ms', $e((string) ($run['error_message'] ?? ''))]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['运行号', '触发', '状态', '耗时', '错误'], $rows) . '</div></div>';
 }
 if (($model['matches'] ?? []) !== []) {
     echo '<div class="service-panel"><div class="section-head"><h2>多单匹配</h2><span>需求预算 / 合同 / 订单 / 支付</span></div>';

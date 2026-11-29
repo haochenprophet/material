@@ -89,7 +89,9 @@ final class DemandFinanceService
         $allocations = (new DemandPaymentAllocationService($this->pdo))->syncBuyer($buyerId);
         $gl = new DemandGlService($this->pdo);
         $credit = new DemandCreditControlService($this->pdo);
-        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'bills' => $billing->listByBuyer($buyerId, 100), 'billing_summary' => $billing->summary($buyerId), 'ar_ap' => $arAp->listByBuyer($buyerId, 100), 'ar_ap_summary' => $arAp->summary($buyerId), 'aging' => $arAp->aging($buyerId), 'invoices' => (new DemandInvoiceService($this->pdo))->listByBuyer($buyerId, 100), 'allocations' => $allocations, 'trial_balance' => $gl->trialBalance(), 'gl_reconcile' => $gl->reconcileArAp($buyerId), 'reopen_requests' => $gl->reopenRequests(20), 'credit_control' => $credit->overview($buyerId), 'bad_debt' => $credit->badDebtProvision($buyerId), 'bank_statements' => (new DemandBankReconcileService($this->pdo))->list(100), 'source' => 'database'];
+        $badDebt = new DemandBadDebtService($this->pdo);
+        $bank = new DemandBankReconcileService($this->pdo);
+        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'bills' => $billing->listByBuyer($buyerId, 100), 'billing_summary' => $billing->summary($buyerId), 'ar_ap' => $arAp->listByBuyer($buyerId, 100), 'ar_ap_summary' => $arAp->summary($buyerId), 'aging' => $arAp->aging($buyerId), 'invoices' => (new DemandInvoiceService($this->pdo))->listByBuyer($buyerId, 100), 'allocations' => $allocations, 'trial_balance' => $gl->trialBalance(), 'gl_reconcile' => $gl->reconcileArAp($buyerId), 'reopen_requests' => $gl->reopenRequests(20), 'credit_control' => $credit->overview($buyerId), 'bad_debt' => $credit->badDebtProvision($buyerId), 'bad_debt_records' => $badDebt->list(50), 'bank_statements' => $bank->list(100), 'bank_exceptions' => $bank->exceptions(50), 'automation_runs' => (new DemandAutomationScheduler($this->pdo))->recent(10), 'source' => 'database'];
     }
 
     /** @return array<string,mixed>|null */

@@ -94,7 +94,7 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 71 项
+tests/demand-center.php                        repo/service 73 项
 tests/demand-center-ui.php                     页面渲染 16 项
 ```
 
@@ -638,15 +638,67 @@ POST /demands/automation/run
   sc_demand_bank_statement
 ```
 
-## 22. 验收
+## 22. 第十四轮迭代：自动化调度、模糊对账、坏账凭证
+
+1. **自动化调度与审计**
+   - `sc_demand_automation_run`；
+   - 每次运行记录：
+     - run_no
+     - trigger_type
+     - success/failed
+     - duration_ms
+     - metrics_json
+     - error_message
+   - 失败自动通知管理员；
+   - CLI：
+     ```powershell
+     php platform/bin/demand-automation-schedule.php --buyer=7 --execute
+     ```
+
+2. **银行模糊匹配与差异池**
+   - 精确金额匹配；
+   - 金额容差 ≤1%、日期窗口 ±3 天；
+   - 唯一匹配标记 matched；
+   - 无匹配/多匹配进入 `sc_demand_bank_exception`；
+   - 差异可分配、处理、关闭；
+   - 防止同一支付单重复匹配。
+
+3. **坏账准备自动凭证**
+   - `sc_demand_bad_debt_provision`；
+   - 按账龄计提；
+   - 生成总账凭证：
+     - 借 6702 信用减值损失；
+     - 贷 1231 坏账准备；
+   - 支持冲回凭证；
+   - 幂等：同一期间/买家只允许一笔。
+
+新增路由：
 
 ```text
-php platform/tests/demand-center.php     71 PASS
+POST /demands/bank/assign
+POST /demands/bank/resolve
+POST /demands/bad-debt/post
+POST /demands/bad-debt/reverse
+```
+
+新增迁移：
+
+```text
+109_demand_automation_schedule.sql
+  sc_demand_automation_run
+  sc_demand_bank_exception
+  sc_demand_bad_debt_provision
+```
+
+## 23. 验收
+
+```text
+php platform/tests/demand-center.php     73 PASS
 php platform/tests/demand-center-ui.php  16 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 php platform/bin/demand-gl-close.php      总账试算/结账
-php platform/bin/demand-automation.php    自动冻结/对账/核销
+php platform/bin/demand-automation-schedule.php  自动调度
 php platform/bin/demand-match-tune.php    匹配自动调权
 ```
 
@@ -671,6 +723,7 @@ SOURCE database/104_demand_experiment_billing.sql;
 SOURCE database/105_demand_ar_ap.sql;
 SOURCE database/106_demand_match_config.sql;
 SOURCE database/107_demand_gl_invoice_allocation.sql;
-SOURCE database/108_demand_automation.sql;```
+SOURCE database/108_demand_automation.sql;
+SOURCE database/109_demand_automation_schedule.sql;```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

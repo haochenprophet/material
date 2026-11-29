@@ -60,6 +60,9 @@ $pdo->exec("CREATE TABLE sc_ledger_reopen_request (id INTEGER PRIMARY KEY AUTOIN
 $pdo->exec("CREATE TABLE sc_demand_credit_event (id INTEGER PRIMARY KEY AUTOINCREMENT, buyer_id INTEGER NOT NULL DEFAULT 0, event_type TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0, message TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_trade_credit_account (id INTEGER PRIMARY KEY AUTOINCREMENT, account_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, buyer_name TEXT NOT NULL DEFAULT '', org_name TEXT NOT NULL DEFAULT '', credit_limit REAL NOT NULL DEFAULT 0, used_amount REAL NOT NULL DEFAULT 0, due_days INTEGER NOT NULL DEFAULT 30, status TEXT NOT NULL DEFAULT 'active', risk_level TEXT NOT NULL DEFAULT 'low', score INTEGER NOT NULL DEFAULT 600, currency TEXT NOT NULL DEFAULT 'CNY', version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, frozen_at TEXT)");
 $pdo->exec("CREATE TABLE sc_demand_bank_statement (id INTEGER PRIMARY KEY AUTOINCREMENT, bank_ref TEXT NOT NULL UNIQUE, bank_name TEXT NOT NULL DEFAULT '', direction TEXT NOT NULL DEFAULT 'in', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', occurred_at TEXT, status TEXT NOT NULL DEFAULT 'unmatched', matched_payment_no TEXT NOT NULL DEFAULT '', matched_bill_no TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_automation_run (id INTEGER PRIMARY KEY AUTOINCREMENT, run_no TEXT NOT NULL UNIQUE, trigger_type TEXT NOT NULL DEFAULT 'manual', status TEXT NOT NULL DEFAULT 'running', started_at TEXT NOT NULL, finished_at TEXT, duration_ms INTEGER NOT NULL DEFAULT 0, metrics_json TEXT NOT NULL, error_message TEXT NOT NULL DEFAULT '', actor_id INTEGER NOT NULL DEFAULT 0)");
+$pdo->exec("CREATE TABLE sc_demand_bank_exception (id INTEGER PRIMARY KEY AUTOINCREMENT, statement_id INTEGER NOT NULL UNIQUE, bank_ref TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', assigned_to INTEGER NOT NULL DEFAULT 0, note TEXT NOT NULL DEFAULT '', resolution TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_bad_debt_provision (id INTEGER PRIMARY KEY AUTOINCREMENT, period TEXT NOT NULL, buyer_id INTEGER NOT NULL DEFAULT 0, amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'posted', entry_no TEXT NOT NULL DEFAULT '', reversal_entry_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(period,buyer_id))");
 $pdo->exec("CREATE TABLE sc_store_product_directory (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER NOT NULL, store_name TEXT NOT NULL, part_no TEXT NOT NULL, price REAL NOT NULL DEFAULT 0, quantity INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'listed')");
 $pdo->exec("CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', rating REAL NOT NULL DEFAULT 0, lead_days INTEGER NOT NULL DEFAULT 0, store_id INTEGER)");
 $pdo->exec("CREATE TABLE sc_supplier_qualification (id INTEGER PRIMARY KEY AUTOINCREMENT, supplier_id INTEGER NOT NULL, qualification_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'valid', valid_until TEXT)");
@@ -340,6 +343,22 @@ $bankService->import([
 $bankResult = $bankService->reconcile(true);
 $automation = (new DemandAutomationRunner($pdo))->run(true, 7);
 dc_check('信用额度拦截/坏账准备', ($creditCheck['allowed'] ?? true) === false && (float) ($badDebt['provision'] ?? 0) > 0 && $creditService->overview(7)['overdue'] >= 0);dc_check('银行流水自动对账/差异池/自动化', ($bankResult['matched'] ?? 0) === 1 && ($bankResult['exceptions'] ?? 0) === 1 && ($automation['execute'] ?? false) === true);
+$pdo->prepare('INSERT INTO sc_trade_payment (payment_no,order_no,buyer_id,channel,amount,currency,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)')
+    ->execute(['PAY-FUZZY', 'SO-FUZZY', 7, 'sandbox', 123.45, 'CNY', 'captured', date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+$bankService->import([['bank_ref' => 'BANK-IN-FUZZY', 'amount' => 123.44, 'direction' => 'in', 'occurred_at' => date('Y-m-d')]]);
+$fuzzyResult = $bankService->reconcile(true);
+$fuzzyNote = (string) $pdo->query("SELECT note FROM sc_demand_bank_statement WHERE bank_ref='BANK-IN-FUZZY'")->fetchColumn();
+$exceptions = $bankService->exceptions();
+$bankService->assignException((int) ($exceptions[0]['id'] ?? 0), 1);
+$bankService->resolveException((int) ($exceptions[0]['id'] ?? 0), '人工确认差异', $financeRole);
+$badDebtService = new DemandBadDebtService($pdo);
+$provision = $badDebtService->post($period, 7, $financeRole);
+$reversedProvision = $badDebtService->reverse((int) ($provision['id'] ?? 0), $financeRole);
+$scheduler = new DemandAutomationScheduler($pdo);
+$scheduledRun = $scheduler->run('test', true, 7, 1);
+$runRows = $scheduler->recent(5);
+dc_check('银行模糊匹配/差异池处理', ($fuzzyResult['matched'] ?? 0) === 1 && str_contains($fuzzyNote, 'auto:fuzzy') && ($reversedProvision['status'] ?? '') === 'reversed' && $badDebtService->find((int) ($provision['id'] ?? 0))['status'] === 'reversed');
+dc_check('自动化调度/运行日志', ($scheduledRun['status'] ?? '') === 'success' && $runRows !== [] && $scheduler->recent(1)[0]['status'] === 'success');
 $splitRfq = (string) ($imported['rfqs'][1] ?? '');
 $service->review($splitRfq, 'approved', '拆单测试审核', ['id' => 1, 'role' => 'admin'], true);
 $service->claim($splitRfq, '拆单承接', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
