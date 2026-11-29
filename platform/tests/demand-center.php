@@ -407,6 +407,9 @@ dc_check('旧库料号库存处置', (float) ($legacyInventory['LM358DR']['qty']
 $pdo->exec("INSERT INTO legacy_part (category_key,subcategory_key,part_number,component_name,description,package_type,value) VALUES ('resistor','chip','SRC-1','源料','x','0603','10K'),('resistor','chip','ALT-1','替代同封装','x','0603','10K'),('resistor','chip','ALT-2','替代异封装','x','0805','10K')");
 $legacyAlternatives = (new LegacyPartAlternativeService($pdo))->recommend('SRC-1', 5);
 dc_check('旧库替代料推荐', count($legacyAlternatives) === 2 && ($legacyAlternatives[0]['part_number'] ?? '') === 'ALT-1');
+$pdo->exec("INSERT INTO sc_supplier_qualification (supplier_id,qualification_type,status,valid_until) VALUES (9,'ISO14001','valid','2020-01-01'),(9,'IATF16949','valid','" . date('Y-m-d', time() + 86400 * 10) . "')");
+$supplierAlerts = (new SupplierQualificationAlertService($pdo))->scan(true);
+dc_check('供应商资质到期提醒', ($supplierAlerts['expired'] ?? 0) >= 1 && ($supplierAlerts['near'] ?? 0) >= 1);
 $feedbackService = new LegacyAlternativeFeedbackService($pdo);
 $feedbackService->record('SRC-1', 'ALT-2', true, ['id' => 1, 'role' => 'buyer']);
 $feedbackService->record('SRC-1', 'ALT-2', true, ['id' => 1, 'role' => 'buyer']);
