@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T00:05:16+08:00",
+    "generated_at": "2026-11-30T00:09:48+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2742,9 +2742,9 @@
             "mtime": "2026-11-29T21:06:41+08:00"
         },
         "bin/demand-automation-schedule.php": {
-            "size": 979,
-            "sha256": "81c6da287fbf6118f3f1122b1bd87a1ff8e5030e234a23ce877168ce73493070",
-            "mtime": "2026-11-29T20:09:12+08:00"
+            "size": 1121,
+            "sha256": "8b9a8da3b7e7a42d3121b544e9d99768a6b45612976e72c33d46d0ffeb10bb9c",
+            "mtime": "2026-11-30T00:08:26+08:00"
         },
         "bin/demand-automation.php": {
             "size": 784,
@@ -3790,6 +3790,11 @@
             "size": 754,
             "sha256": "b227c5cc67d528b3f0dff2c51c94b498cecc83e57b10f7dde24d40480c554f86",
             "mtime": "2026-11-29T23:44:33+08:00"
+        },
+        "database/115_demand_automation_lock.sql": {
+            "size": 565,
+            "sha256": "5d7c03d84b8779838ff9b23d005dbeb8ea257dd58dcde330db80ae69c97a2166",
+            "mtime": "2026-11-30T00:03:36+08:00"
         },
         "database/README.md": {
             "size": 371,
@@ -5999,7 +6004,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T00:00:56+08:00"
+            "mtime": "2026-11-30T00:05:46+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
