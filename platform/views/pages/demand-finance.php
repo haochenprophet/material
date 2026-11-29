@@ -28,6 +28,19 @@ foreach ($kpis as $kpi) {
     echo '<div class="kpi"><b>' . Cui::money((float) $kpi[1]) . '</b><span>' . $e($kpi[0]) . '</span><em>需求数 ' . (int) ($summary['count'] ?? 0) . '</em></div>';
 }
 echo '</div>';
+if (($model['cashflow'] ?? []) !== []) {
+    $cf = $model['cashflow'];
+    echo '<div class="service-panel"><div class="section-head"><h2>现金流 / 账龄展望</h2><span>应收、应付、待放款、待开票</span></div>';
+    echo '<div class="kpis demand-kpis">'
+        . '<div class="kpi"><b>' . Cui::money((float) ($cf['overdue'] ?? 0)) . '</b><span>逾期应收</span><em>需催收</em></div>'
+        . '<div class="kpi"><b>' . Cui::money((float) ($cf['due_7'] ?? 0)) . '</b><span>7 天内到期</span><em>近期回款</em></div>'
+        . '<div class="kpi"><b>' . Cui::money((float) ($cf['pending_payout'] ?? 0)) . '</b><span>待放款</span><em>已复核结算</em></div>'
+        . '<div class="kpi"><b>' . (int) ($cf['pending_invoice'] ?? 0) . '</b><span>待开票</span><em>资料齐备可自动</em></div>'
+        . '<div class="kpi"><b>' . Cui::money((float) ($cf['forecast_30'] ?? 0)) . '</b><span>30 天净现金流</span><em>回款-放款-应付</em></div>'
+        . '</div>';
+    echo '<p class="hint">应收未收 ' . Cui::money((float) ($cf['ar_outstanding'] ?? 0)) . ' · 应付未付 ' . Cui::money((float) ($cf['ap_outstanding'] ?? 0)) . ' · 7 天净流入 ' . Cui::money((float) ($cf['forecast_7'] ?? 0)) . '</p>';
+    echo '</div>';
+}
 if (($model['mock_payment'] ?? null) !== null) {
     $pay = $model['mock_payment'];
     $providers = $model['payment_providers'] ?? [];

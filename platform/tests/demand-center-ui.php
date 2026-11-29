@@ -68,6 +68,7 @@ $model = [
     'invoice_pending' => [['bill_no' => 'BILL-DEMO-2', 'rfq_no' => 'RFQ-DEMO-0001', 'amount' => 1000, 'invoice_title' => '', 'invoice_tax_no' => '']],
     'settlements' => [['id' => 1, 'settlement_no' => 'STL-DEMO-1', 'bill_no' => 'BILL-DEMO-1', 'gross_amount' => 35000, 'commission' => 1750, 'net_amount' => 33250, 'status' => 'draft']],
     'payment_providers' => ['alipay' => '支付宝（模拟）', 'wechat' => '微信支付（模拟）', 'unionpay' => '银联全渠道（模拟）'],
+    'cashflow' => ['overdue' => 1000, 'due_7' => 2000, 'due_30' => 3000, 'ar_outstanding' => 6000, 'ap_outstanding' => 500, 'pending_payout' => 400, 'pending_invoice' => 1, 'forecast_7' => 1600, 'forecast_30' => 4100],
     'gateway_orders' => [['provider' => 'alipay', 'out_trade_no' => 'GW-1', 'bill_no' => 'BILL-DEMO-1', 'amount' => 35000, 'status' => 'paid', 'trade_no' => 'MOCK-ALI-1']],
     'mock_payment' => ['provider' => 'alipay', 'out_trade_no' => 'GW-1', 'amount' => 35000, 'status' => 'created'],
     'viewer' => $viewer,
@@ -81,6 +82,7 @@ dcu_check('发票生命周期与总账结账', str_contains($html4, '发票生�
 dcu_check('信用控制与自动对账', str_contains($html4, '信用控制 / 坏账准备') && str_contains($html4, '银行流水对账') && str_contains($html4, '运行自动对账/信用扫描') && str_contains($html4, '差异池') && str_contains($html4, '自动化运行记录'));
 dcu_check('差异池 SLA', str_contains($html4, '超时 1') && str_contains($html4, 'overdue'));
 dcu_check('差异池批量分派', str_contains($html4, '未分派差异全部转给我'));
+dcu_check('现金流账龄展望', str_contains($html4, '现金流 / 账龄展望') && str_contains($html4, '30 天净现金流'));
 dcu_check('渠道对账', str_contains($html4, '渠道对账') && str_contains($html4, '网关支付 ↔ 交易支付单'));
 dcu_check('逾期催收任务', str_contains($html4, '逾期催收任务') && str_contains($html4, '扫描逾期并催收'));
 dcu_check('自动开票合规保护', str_contains($html4, '待开票账单') && str_contains($html4, '自动开票（仅资料齐备）'));

@@ -504,6 +504,8 @@ dc_check('差异池批量分派', (int) $assignedCount >= 1);
 $readinessAudit = (new PaymentReadinessAuditService($pdo))->record();
 $readinessRecent = (new PaymentReadinessAuditService($pdo))->recent(3);
 dc_check('支付就绪检查留痕', ($readinessAudit['id'] ?? 0) > 0 && $readinessRecent !== []);
+$cashflow = (new DemandCashflowService($pdo))->overview();
+dc_check('现金流账龄展望', array_key_exists('overdue', $cashflow) && array_key_exists('forecast_30', $cashflow) && ($cashflow['ar_outstanding'] ?? 0) > 0);
 $settleAutoBill = 'BILL-SETTLE-AUTO';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'paid',?,?,?)")
     ->execute([$settleAutoBill, $batchRfq, '', 'SO-SETTLE-AUTO', 7, '自动结算供应商', 200, 'CNY', 0.13, 23, 200, date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
