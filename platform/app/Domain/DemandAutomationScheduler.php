@@ -12,6 +12,9 @@ final class DemandAutomationScheduler
     public function run(string $trigger, bool $execute, ?int $buyerId, int $actorId = 0): array
     {
         $runNo = 'AUTO-' . date('YmdHis') . '-' . strtoupper(substr(hash('sha256', $trigger . ':' . microtime(true)), 0, 6));
+        if (!$this->acquireLock($runNo)) {
+            return ['run_no' => $runNo, 'status' => 'skipped', 'duration_ms' => 0, 'result' => [], 'error' => '已有自动化任务在运行'];
+        }
         $now = date('Y-m-d H:i:s');
         $this->pdo->prepare('INSERT INTO sc_demand_automation_run (run_no,trigger_type,status,started_at,metrics_json,actor_id) VALUES (?,?,\'running\',?,\'{}\',?)')
             ->execute([$runNo, $trigger, $now, $actorId]);
@@ -28,6 +31,7 @@ final class DemandAutomationScheduler
         $duration = (int) round((microtime(true) - $start) * 1000);
         $this->pdo->prepare('UPDATE sc_demand_automation_run SET status=?,finished_at=?,duration_ms=?,metrics_json=?,error_message=? WHERE run_no=?')
             ->execute([$status, date('Y-m-d H:i:s'), $duration, json_encode($result, JSON_UNESCAPED_UNICODE), mb_substr($error, 0, 1000), $runNo]);
+        $this->releaseLock($runNo);
         return ['run_no' => $runNo, 'status' => $status, 'duration_ms' => $duration, 'result' => $result, 'error' => $error];
     }
 
@@ -39,5 +43,25 @@ final class DemandAutomationScheduler
             $stmt = $this->pdo->query('SELECT * FROM sc_demand_automation_run ORDER BY id DESC LIMIT ' . $limit);
             return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
         } catch (Throwable) { return []; }
+    }
+
+    private function acquireLock(string $runNo): bool
+    {
+        try {
+            $now = date('Y-m-d H:i:s');
+            $stmt = $this->pdo->prepare("SELECT id FROM sc_demand_automation_lock WHERE lock_name='demand-automation' AND released_at IS NULL AND expires_at>? LIMIT 1");
+            $stmt->execute([$now]);
+            if ($stmt->fetch(PDO::FETCH_ASSOC) !== false) { return false; }
+            $this->pdo->prepare('INSERT INTO sc_demand_automation_lock (lock_name,owner_run_no,acquired_at,expires_at) VALUES (?,?,?,?)')
+                ->execute(['demand-automation', $runNo, $now, date('Y-m-d H:i:s', time() + 300)]);
+            return true;
+        } catch (Throwable) {
+            return true; // 锁表不可用时保持可运行，审计运行记录仍会落库
+        }
+    }
+
+    private function releaseLock(string $runNo): void
+    {
+        try { $this->pdo->prepare('UPDATE sc_demand_automation_lock SET released_at=? WHERE owner_run_no=? AND released_at IS NULL')->execute([date('Y-m-d H:i:s'), $runNo]); } catch (Throwable) {}
     }
 }
