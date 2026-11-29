@@ -2508,6 +2508,25 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/legacy-alternative/feedback' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::check()) {
+                http_response_code(403);
+                return;
+            }
+            try {
+                (new LegacyAlternativeFeedbackService(Database::pdo()))->record(
+                    (string) ($_POST['source_part'] ?? ''), (string) ($_POST['candidate_part'] ?? ''),
+                    (string) ($_POST['useful'] ?? '1') === '1', (array) (Auth::user() ?? [])
+                );
+                Cui::flash('legacy_lifecycle_notice', '替代反馈已记录');
+            } catch (Throwable $e) {
+                Cui::flash('legacy_lifecycle_error', UserError::message($e, '反馈失败'));
+            }
+            header('Location: ' . Cui::url('/category/' . rawurlencode((string) ($_POST['slug'] ?? 'resistor')) . '/parts?recommend=' . rawurlencode((string) ($_POST['source_part'] ?? ''))));
+            return;
+        }
+
         if ($path === '/admin/legacy-lifecycle/save' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {

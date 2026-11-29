@@ -22,12 +22,15 @@ final class LegacyPartAlternativeService
             $stmt->execute([(string) $source['category_key'], (string) $source['subcategory_key'], $partNumber]);
             $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
             $sourceName = (string) ($source['component_name'] ?? '');
+            $feedback = (new LegacyAlternativeFeedbackService($this->pdo))->scores($partNumber, array_map(static fn (array $r): string => (string) $r['part_number'], $rows));
             foreach ($rows as &$row) {
                 $score = 0; $reasons = [];
                 if ((string) $row['package_type'] === (string) $source['package_type']) { $score += 45; $reasons[] = '同封装'; }
                 if ((string) $row['value'] === (string) $source['value']) { $score += 35; $reasons[] = '同参数'; }
                 similar_text($sourceName, (string) ($row['component_name'] ?? ''), $percent);
                 if ($percent >= 50) { $score += (int) round($percent / 5); $reasons[] = '名称相近'; }
+                $net = (int) ($feedback[(string) $row['part_number']] ?? 0);
+                if ($net !== 0) { $score += max(-15, min(15, $net * 5)); $reasons[] = '用户反馈'; }
                 $row['match_score'] = $score;
                 $row['match_reason'] = $reasons === [] ? '同子类' : implode(' + ', $reasons);
             }

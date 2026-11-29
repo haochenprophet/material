@@ -79,7 +79,10 @@ if ($recommendFor !== '') {
     else {
         $rRows = [];
         foreach ($recommendations as $r) {
-            $rRows[] = [CuiHtml::e((string) $r['part_number']), CuiHtml::e((string) $r['component_name']), CuiHtml::e((string) $r['package_type']), CuiHtml::e((string) $r['value']), (int) ($r['match_score'] ?? 0) . ' · ' . CuiHtml::e((string) ($r['match_reason'] ?? '')), '<a class="link" href="' . Cui::url('/search?q=' . rawurlencode((string) $r['part_number'])) . '">找在售</a>'];
+            $rRows[] = [CuiHtml::e((string) $r['part_number']), CuiHtml::e((string) $r['component_name']), CuiHtml::e((string) $r['package_type']), CuiHtml::e((string) $r['value']), (int) ($r['match_score'] ?? 0) . ' · ' . CuiHtml::e((string) ($r['match_reason'] ?? '')), '<a class="link" href="' . Cui::url('/search?q=' . rawurlencode((string) $r['part_number'])) . '">找在售</a>'
+                . '<form method="post" action="' . Cui::url('/legacy-alternative/feedback') . '" style="display:inline">' . Cui::csrfField()
+                . '<input type="hidden" name="source_part" value="' . CuiHtml::e($recommendFor) . '"><input type="hidden" name="candidate_part" value="' . CuiHtml::e((string) $r['part_number']) . '"><input type="hidden" name="slug" value="' . CuiHtml::e($slug) . '">'
+                . '<button class="btn btn-sm" type="submit" name="useful" value="1">有用</button> <button class="btn btn-sm" type="submit" name="useful" value="0">无用</button></form>'];
         }
         echo CuiTable::render(['料号', '名称', '封装', '参数', '匹配', '动作'], $rRows);
     }
