@@ -20,6 +20,7 @@ final class DemandAutomationRunner
         $difference = (new DemandBankReconcileService($this->pdo))->escalateStale($execute);
         $assignedExceptions = $execute && $actorId > 0 ? (new DemandBankReconcileService($this->pdo))->assignAllOpen($actorId) : 0;
         $supplierAlerts = (new SupplierQualificationAlertService($this->pdo))->scan($execute);
+        $qualityAlerts = (new QualityFailureAlertService($this->pdo))->scan($execute);
         $allocation = [];
         if ($buyerId !== null && $buyerId > 0) {
             $allocation = (new DemandPaymentAllocationService($this->pdo))->syncBuyer($buyerId);
@@ -35,6 +36,7 @@ final class DemandAutomationRunner
             'difference_escalation' => $difference,
             'assigned_exceptions' => $assignedExceptions,
             'supplier_qualification_alerts' => $supplierAlerts,
+            'quality_failure_alerts' => $qualityAlerts,
             'payment_allocations' => count($allocation),
             'ran_at' => date('Y-m-d H:i:s'),
         ];

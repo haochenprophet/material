@@ -71,6 +71,7 @@ $pdo->exec("CREATE TABLE sc_demand_automation_lock (id INTEGER PRIMARY KEY AUTOI
 $pdo->exec("CREATE TABLE sc_payment_route_decision (id INTEGER PRIMARY KEY AUTOINCREMENT, bill_no TEXT NOT NULL, provider TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0, reason_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_legacy_part_lifecycle (id INTEGER PRIMARY KEY AUTOINCREMENT, part_number TEXT NOT NULL UNIQUE, lifecycle_status TEXT NOT NULL DEFAULT 'unknown', replacement_part_no TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', updated_by INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_inventory_lot (id INTEGER PRIMARY KEY AUTOINCREMENT, material_part TEXT NOT NULL, quantity REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'available')");
+$pdo->exec("CREATE TABLE sc_inspection (id INTEGER PRIMARY KEY AUTOINCREMENT, lot_id INTEGER NOT NULL DEFAULT 0, result TEXT NOT NULL DEFAULT 'pending', defect_code TEXT, quantity REAL NOT NULL DEFAULT 0, created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE legacy_part (id INTEGER PRIMARY KEY AUTOINCREMENT, category_key TEXT NOT NULL, subcategory_key TEXT NOT NULL, part_number TEXT NOT NULL, component_name TEXT NOT NULL, description TEXT, package_type TEXT, value TEXT)");
 $pdo->exec("CREATE TABLE sc_legacy_alternative_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, source_part TEXT NOT NULL, candidate_part TEXT NOT NULL, useful INTEGER NOT NULL DEFAULT 1, actor_id INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_payment_gateway_order (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL UNIQUE, payment_no TEXT NOT NULL DEFAULT '', bill_no TEXT NOT NULL DEFAULT '', rfq_no TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'created', trade_no TEXT NOT NULL DEFAULT '', pay_url TEXT NOT NULL DEFAULT '', raw_request TEXT NOT NULL DEFAULT '{}', raw_response TEXT NOT NULL DEFAULT '{}', paid_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
@@ -410,6 +411,9 @@ dc_check('旧库替代料推荐', count($legacyAlternatives) === 2 && ($legacyAl
 $pdo->exec("INSERT INTO sc_supplier_qualification (supplier_id,qualification_type,status,valid_until) VALUES (9,'ISO14001','valid','2020-01-01'),(9,'IATF16949','valid','" . date('Y-m-d', time() + 86400 * 10) . "')");
 $supplierAlerts = (new SupplierQualificationAlertService($pdo))->scan(true);
 dc_check('供应商资质到期提醒', ($supplierAlerts['expired'] ?? 0) >= 1 && ($supplierAlerts['near'] ?? 0) >= 1);
+$pdo->prepare("INSERT INTO sc_inspection (lot_id,result,defect_code,quantity,created_at) VALUES (1,'fail','SOLDER',10,?)")->execute([date('Y-m-d H:i:s')]);
+$qualityAlerts = (new QualityFailureAlertService($pdo))->scan(true);
+dc_check('质检失败自动提醒', ($qualityAlerts['count'] ?? 0) >= 1 && !empty($qualityAlerts['notified']));
 $feedbackService = new LegacyAlternativeFeedbackService($pdo);
 $feedbackService->record('SRC-1', 'ALT-2', true, ['id' => 1, 'role' => 'buyer']);
 $feedbackService->record('SRC-1', 'ALT-2', true, ['id' => 1, 'role' => 'buyer']);

@@ -212,7 +212,7 @@ final class DemandCenterAction
             } elseif ($path === '/demands/automation/run') {
                 $result = (new DemandAutomationScheduler(Database::pdo()))->run('ui', true, null, (int) ($viewer['id'] ?? 0));
                 $out = $result['result'] ?? [];
-                Cui::flash('demand_notice', '自动化 ' . $result['run_no'] . ' 完成：冻结买家 ' . (int) ($out['credit_freeze']['frozen'] ?? 0) . '，匹配流水 ' . (int) ($out['bank_reconcile']['matched'] ?? 0) . '，催收任务 ' . (int) ($out['collection']['created'] ?? 0) . '，结算草稿 ' . count((array) ($out['settlement_automation']['created'] ?? [])) . '，资质提醒 ' . (int) (($out['supplier_qualification_alerts']['expired'] ?? 0) + ($out['supplier_qualification_alerts']['near'] ?? 0)));
+                Cui::flash('demand_notice', '自动化 ' . $result['run_no'] . ' 完成：冻结买家 ' . (int) ($out['credit_freeze']['frozen'] ?? 0) . '，匹配流水 ' . (int) ($out['bank_reconcile']['matched'] ?? 0) . '，催收任务 ' . (int) ($out['collection']['created'] ?? 0) . '，结算草稿 ' . count((array) ($out['settlement_automation']['created'] ?? [])) . '，资质提醒 ' . (int) (($out['supplier_qualification_alerts']['expired'] ?? 0) + ($out['supplier_qualification_alerts']['near'] ?? 0)) . '，质检异常 ' . (int) ($out['quality_failure_alerts']['count'] ?? 0));
                 $redirect = '/demands/finance';
             } elseif ($path === '/demands/automation/retry') {
                 $result = (new DemandAutomationScheduler(Database::pdo()))->retry((string) ($_POST['run_no'] ?? ''), (int) ($viewer['id'] ?? 0));
