@@ -61,6 +61,7 @@ final class LiveWechatProvider implements PaymentProviderInterface
         $nonce = (string) ($headers['wechatpay-nonce'] ?? $headers['Wechatpay-Nonce'] ?? '');
         $signature = (string) ($headers['wechatpay-signature'] ?? $headers['Wechatpay-Signature'] ?? '');
         if ($timestamp === '' || $nonce === '' || $signature === '') { return false; }
+        if (!ctype_digit($timestamp) || abs(time() - (int) $timestamp) > 300) { return false; }
         $body = $rawBody ?? json_encode($payload, JSON_UNESCAPED_UNICODE);
         $platformKey = $this->readPublicKey('platform_cert_path');
         if ($platformKey === '') { return false; }

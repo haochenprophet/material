@@ -77,6 +77,10 @@ $rawSpaced = str_replace(':', ': ', $body);
 $spacedSig = ''; openssl_sign($ts . "\n" . $nonceHeader . "\n" . $rawSpaced . "\n", $spacedSig, $privatePem, OPENSSL_ALGO_SHA256);
 $spacedHeaders = ['wechatpay-timestamp' => $ts, 'wechatpay-nonce' => $nonceHeader, 'wechatpay-signature' => base64_encode($spacedSig)];
 pl_check('微信回调原始报文验签', $wx->verifyNotify($spacedHeaders, $payload, $rawSpaced) === true && $wx->verifyNotify($spacedHeaders, $payload) === false);
+$staleTs = (string) (time() - 600);
+$staleSig = ''; openssl_sign($staleTs . "\n" . $nonceHeader . "\n" . $body . "\n", $staleSig, $privatePem, OPENSSL_ALGO_SHA256);
+$staleHeaders = ['wechatpay-timestamp' => $staleTs, 'wechatpay-nonce' => $nonceHeader, 'wechatpay-signature' => base64_encode($staleSig)];
+pl_check('微信回调时间窗防重放', $wx->verifyNotify($staleHeaders, $payload, $body) === false);
 
 // 银联全渠道：表单签名 + 后台通知验签
 $upConfig = ['mer_id' => 'UP-TEST-MER', 'cert_path' => $privateFile, 'cert_password' => '', 'public_cert_path' => $publicFile, 'cert_id' => 'UP-CERT', 'gateway' => 'https://gateway.95516.com/gateway/api/frontTransReq.do'];
