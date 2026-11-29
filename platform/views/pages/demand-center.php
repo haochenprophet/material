@@ -87,6 +87,35 @@ if (($model['import_batch'] ?? null) !== null) {
     }
     echo '</tbody></table></div>';
     echo '<div class="form-actions">' . CuiButton::render(['label' => '预览修改', 'type' => 'submit']) . '<span class="hint">逐条修改，仅待审/待补充需求可编辑。</span></div></form>';
+    $linePreview = isset($_SESSION['demand_import_line_preview']) && (int) ($_SESSION['demand_import_line_preview']['batch_id'] ?? 0) === (int) ($batchModel['batch']['id'] ?? 0) ? $_SESSION['demand_import_line_preview'] : null;
+    if ($linePreview !== null) {
+        echo '<div class="alert alert-warn"><b>物料行差异预览：</b>确认后写库并重算需求金额。</div>';
+        $lineDiffRows = [];
+        foreach (($linePreview['preview']['diffs'] ?? []) as $diff) { $lineDiffRows[] = [$e($diff['rfq_no']), (int) $diff['line_no'], $e($diff['field']), $e($diff['old'] ?: '—'), $e($diff['new'])]; }
+        echo '<div class="table-wrap">' . CuiTable::render(['需求编号', '行号', '字段', '原值', '新值'], $lineDiffRows) . '</div>';
+        echo '<form method="post" action="' . Cui::url('/demands/import/batch/lines/apply') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
+            . CuiButton::render(['label' => '确认物料行写库', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
+    }
+    echo '<details class="demand-import"><summary>逐物料行编辑</summary><form method="post" action="' . Cui::url('/demands/import/batch/lines/preview') . '" class="demand-form">' . Cui::csrfField()
+        . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
+        . '<div class="table-wrap"><table class="trace-table"><thead><tr><th>需求</th><th>行</th><th>料号</th><th>名称</th><th>数量</th><th>单位</th><th>目标单价</th><th>到货日</th></tr></thead><tbody>';
+    foreach ($batchModel['items'] as $item) {
+        $rfqNo = (string) $item['rfq_no'];
+        $editable = in_array((string) ($item['review_status'] ?? ''), ['pending', 'needs_changes'], true);
+        foreach (($item['lines'] ?? []) as $line) {
+            $ln = (int) ($line['line_no'] ?? 0);
+            $prefix = 'line_';
+            echo '<tr><td>' . $e($rfqNo) . '</td><td>' . $ln . '</td>'
+                . '<td><input class="input" name="' . $prefix . 'material_part[' . $e($rfqNo) . '][' . $ln . ']" value="' . $e($line['material_part'] ?? '') . '"' . ($editable ? '' : ' disabled') . '></td>'
+                . '<td><input class="input" name="' . $prefix . 'material_name[' . $e($rfqNo) . '][' . $ln . ']" value="' . $e($line['material_name'] ?? '') . '"' . ($editable ? '' : ' disabled') . '></td>'
+                . '<td><input class="input" type="number" min="0.0001" step="0.0001" name="' . $prefix . 'quantity[' . $e($rfqNo) . '][' . $ln . ']" value="' . $e((string) ($line['quantity'] ?? 0)) . '"' . ($editable ? '' : ' disabled') . '></td>'
+                . '<td><input class="input" name="' . $prefix . 'unit[' . $e($rfqNo) . '][' . $ln . ']" value="' . $e($line['unit'] ?? '') . '"' . ($editable ? '' : ' disabled') . '></td>'
+                . '<td><input class="input" type="number" min="0" step="0.0001" name="' . $prefix . 'target_price[' . $e($rfqNo) . '][' . $ln . ']" value="' . $e((string) ($line['target_price'] ?? 0)) . '"' . ($editable ? '' : ' disabled') . '></td>'
+                . '<td><input class="input" type="date" name="' . $prefix . 'need_date[' . $e($rfqNo) . '][' . $ln . ']" value="' . $e($line['need_date'] ?: '') . '"' . ($editable ? '' : ' disabled') . '></td></tr>';
+        }
+    }
+    echo '</tbody></table></div><div class="form-actions">' . CuiButton::render(['label' => '预览物料行修改', 'type' => 'submit']) . '</div></form></details>';
     echo '<div class="form-actions"><form method="post" action="' . Cui::url('/demands/import/batch/update') . '" class="demand-inline-form">' . Cui::csrfField()
         . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
         . '<input class="input" name="title" placeholder="统一标题（可选）"><input class="input" name="category_key" placeholder="统一品类（可选）"><input class="input" type="date" name="deadline">'

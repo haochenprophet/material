@@ -79,8 +79,7 @@ final class DemandDashboardService
         ];
         $matching = (new PdoDemandRecommendationEventRepository($this->pdo))->stats();
         $matching['experiment'] = (new DemandMatchingExperimentService($this->pdo))->stats();
-        $matching['active_variant'] = (new DemandMatchingExperimentService($this->pdo))->activeVariant();
-        return ['summary' => $summary, 'categories' => $categories, 'recent' => $recent, 'series' => $series, 'funnel' => $funnel, 'matching' => $matching, 'filters' => $filters, 'source' => 'database'];
+        $matching['active_variant'] = (new DemandMatchingExperimentService($this->pdo))->activeVariant();        return ['summary' => $summary, 'categories' => $categories, 'recent' => $recent, 'series' => $series, 'funnel' => $funnel, 'matching' => $matching, 'filters' => $filters, 'source' => 'database'];
     }
 
     /** @param array<string,mixed> $filters @return array<int,array<string,mixed>> */

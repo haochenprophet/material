@@ -75,6 +75,14 @@ if ($bills !== []) {
 }
 if (($model['ar_ap'] ?? []) !== []) {
     $canManage = in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true);
+    echo '<div class="service-panel"><div class="section-head"><h2>应收账龄</h2><span>按到期日分桶</span></div>';
+    $aging = $model['aging'] ?? [];
+    echo '<div class="kpis demand-kpis">';
+    foreach ([['未到期', $aging['current'] ?? 0], ['逾期 1–30 天', $aging['d1_30'] ?? 0], ['逾期 31–60 天', $aging['d31_60'] ?? 0], ['逾期 61–90 天', $aging['d61_90'] ?? 0], ['逾期 90+ 天', $aging['d90_plus'] ?? 0]] as $bucket) {
+        echo '<div class="kpi"><b>' . Cui::money((float) $bucket[1]) . '</b><span>' . $e($bucket[0]) . '</span></div>';
+    }
+    echo '</div>';
+    echo '</div>';
     echo '<div class="service-panel"><div class="section-head"><h2>应收 / 应付子账</h2><span>账单 → 收款/退款/红冲 → 应付付款</span></div>';
     $rows = [];
     foreach ($model['ar_ap'] as $ar) {

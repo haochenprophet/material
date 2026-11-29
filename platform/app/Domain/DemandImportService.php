@@ -170,6 +170,79 @@ final class DemandImportService
         return ['batch_id' => $batchId, 'updated' => $updated, 'diffs' => $preview['diffs'], 'errors' => $preview['errors']];
     }
 
+    /**
+     * 物料行差异预览。
+     * @param array<string,array<int|string,array<string,string>>> $changes rfq_no => line_no => fields
+     * @return array<string,mixed>
+     */
+    public function previewLines(int $batchId, array $changes, array $viewer): array
+    {
+        $data = $this->batch($batchId, $viewer);
+        $items = [];
+        foreach ($data['items'] as $item) {
+            $lines = [];
+            foreach (($item['lines'] ?? []) as $line) { $lines[(int) $line['line_no']] = $line; }
+            $items[(string) $item['rfq_no']] = ['item' => $item, 'lines' => $lines];
+        }
+        $diffs = []; $errors = [];
+        foreach ($changes as $rfqNo => $lineChanges) {
+            $rfqNo = (string) $rfqNo;
+            $entry = $items[$rfqNo] ?? null;
+            if ($entry === null) { $errors[] = $rfqNo . '：不属于该批次'; continue; }
+            if (!in_array((string) ($entry['item']['review_status'] ?? ''), ['pending', 'needs_changes'], true)) { $errors[] = $rfqNo . '：已审核/已授标，不可编辑'; continue; }
+            foreach ($lineChanges as $lineNo => $fields) {
+                $lineNo = (int) $lineNo;
+                $line = $entry['lines'][$lineNo] ?? null;
+                if ($line === null) { $errors[] = $rfqNo . ' 第 ' . $lineNo . ' 行不存在'; continue; }
+                foreach (['material_part' => '料号', 'material_name' => '名称', 'quantity' => '数量', 'unit' => '单位', 'target_price' => '目标单价', 'need_date' => '到货日'] as $field => $label) {
+                    $new = trim((string) ($fields[$field] ?? ''));
+                    if ($new === '') { continue; }
+                    if ($field === 'quantity' && (float) $new <= 0) { $errors[] = $rfqNo . ' 第 ' . $lineNo . ' 行数量必须大于 0'; continue; }
+                    if ($field === 'target_price' && (float) $new < 0) { $errors[] = $rfqNo . ' 第 ' . $lineNo . ' 行目标单价不能为负'; continue; }
+                    if ($field === 'need_date' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $new) !== 1) { $errors[] = $rfqNo . ' 第 ' . $lineNo . ' 行到货日格式非法'; continue; }
+                    $old = (string) ($line[$field] ?? '');
+                    $newNorm = in_array($field, ['quantity', 'target_price'], true) ? (string) (float) $new : $new;
+                    if ($old === $newNorm) { continue; }
+                    $diffs[] = ['rfq_no' => $rfqNo, 'line_no' => $lineNo, 'field' => $label, 'field_key' => $field, 'old' => $old, 'new' => $newNorm];
+                }
+            }
+        }
+        return ['batch_id' => $batchId, 'diffs' => $diffs, 'errors' => $errors];
+    }
+
+    /** @param array<string,array<int|string,array<string,string>>> $changes @return array<string,mixed> */
+    public function applyLines(int $batchId, array $changes, array $viewer): array
+    {
+        $preview = $this->previewLines($batchId, $changes, $viewer);
+        $updated = 0; $now = date('Y-m-d H:i:s');
+        foreach ($preview['diffs'] as $diff) {
+            $sql = match ($diff['field_key']) {
+                'material_part' => 'UPDATE sc_rfq_line SET material_part=? WHERE rfq_no=? AND line_no=?',
+                'material_name' => 'UPDATE sc_rfq_line SET material_name=? WHERE rfq_no=? AND line_no=?',
+                'quantity' => 'UPDATE sc_rfq_line SET quantity=? WHERE rfq_no=? AND line_no=?',
+                'unit' => 'UPDATE sc_rfq_line SET unit=? WHERE rfq_no=? AND line_no=?',
+                'target_price' => 'UPDATE sc_rfq_line SET target_price=? WHERE rfq_no=? AND line_no=?',
+                'need_date' => 'UPDATE sc_rfq_line SET need_date=? WHERE rfq_no=? AND line_no=?',
+                default => null,
+            };
+            if ($sql === null) { continue; }
+            $this->pdo->prepare($sql)->execute([$diff['new'], $diff['rfq_no'], $diff['line_no']]);
+            $updated++;
+        }
+        foreach (array_unique(array_column($preview['diffs'], 'rfq_no')) as $rfqNo) {
+            $sum = 0.0;
+            try {
+                $stmt = $this->pdo->prepare('SELECT quantity,target_price FROM sc_rfq_line WHERE rfq_no=?');
+                $stmt->execute([$rfqNo]);
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $line) { $sum += (float) $line['quantity'] * (float) $line['target_price']; }
+                $this->pdo->prepare('UPDATE sc_demand_profile SET estimated_total=?,updated_at=? WHERE rfq_no=?')->execute([round($sum, 4), $now, $rfqNo]);
+            } catch (Throwable) {}
+            try { (new DemandFinanceService($this->pdo))->sync($rfqNo); } catch (Throwable) {}
+            try { (new PdoDemandCenterRepository($this->pdo))->traceEvent((string) $rfqNo, 'import_lines_updated', (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? ''), '导入批次 #' . $batchId . ' 物料行编辑', ['batch_id' => $batchId]); } catch (Throwable) {}
+        }
+        return ['batch_id' => $batchId, 'updated' => $updated, 'diffs' => $preview['diffs'], 'errors' => $preview['errors']];
+    }
+
     /** @return array<string,mixed> */
     public function batch(int $batchId, array $viewer): array
     {
@@ -183,7 +256,11 @@ final class DemandImportService
         $rows = [];
         $stmt = $this->pdo->prepare('SELECT i.rfq_no,i.title,i.status AS item_status,p.category_key,p.review_status,p.package_price,r.status AS rfq_status,r.deadline FROM sc_demand_import_item i LEFT JOIN sc_demand_profile p ON p.rfq_no=i.rfq_no LEFT JOIN sc_rfq r ON r.rfq_no=i.rfq_no WHERE i.batch_id=? ORDER BY i.id ASC');
         $stmt->execute([$batchId]);
-        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) { $rows[] = $row; }
+        $demandRepo = new PdoDemandCenterRepository($this->pdo);
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            try { $row['lines'] = $demandRepo->findDemand((string) $row['rfq_no'])['lines'] ?? []; } catch (Throwable) { $row['lines'] = []; }
+            $rows[] = $row;
+        }
         return ['batch' => $batch, 'items' => $rows];
     }
 

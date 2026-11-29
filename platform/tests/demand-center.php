@@ -287,12 +287,17 @@ dc_check('账单开票与支付闭环', ($billAfter['status'] ?? '') === 'paid' 
 $arAp = new DemandArApService($pdo);
 $arList = $arAp->syncBuyer(7);
 $billNo = (string) ($bills[0]['bill_no'] ?? '');
+$ledgerBefore = (int) $pdo->query('SELECT COUNT(*) FROM ledger_entry')->fetchColumn();
 $arAp->recordReceipt($billNo, 100, $financeRole, '首款');
 $arAp->recordReceivableAdjustment($billNo, 20, 'refund', $financeRole, '部分退款');
 $arAp->payPayable($billNo, 336, $financeRole, '付供应商');
+$arAp->remind($billNo, $financeRole);
+$ledgerAfter = (int) $pdo->query('SELECT COUNT(*) FROM ledger_entry')->fetchColumn();
+$aging = $arAp->aging(7);
 $arAfter = $pdo->query("SELECT received_amount,status FROM sc_demand_receivable WHERE bill_no='" . $billNo . "'")->fetch(PDO::FETCH_ASSOC);
 $apRow = $pdo->query("SELECT * FROM sc_demand_payable WHERE bill_no='" . $billNo . "'")->fetch(PDO::FETCH_ASSOC);
 dc_check('应收应付子账部分收款/退款/付款', ($arList ?? []) !== [] && (float) ($arAfter['received_amount'] ?? 0) === 80.0 && ($arAfter['status'] ?? '') === 'partial' && (string) ($apRow['status'] ?? '') === 'settled' && (float) ($apRow['paid_amount'] ?? 0) === 336.0);
+dc_check('应收总账凭证/账龄/催收', $ledgerAfter >= $ledgerBefore + 6 && (float) ($aging['current'] ?? 0) > 0 && (int) $pdo->query("SELECT COUNT(*) FROM sc_demand_notification WHERE notice_type='ar_reminder'")->fetchColumn() >= 1);
 $splitRfq = (string) ($imported['rfqs'][1] ?? '');
 $service->review($splitRfq, 'approved', '拆单测试审核', ['id' => 1, 'role' => 'admin'], true);
 $service->claim($splitRfq, '拆单承接', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
@@ -322,6 +327,12 @@ $linePreview = $importer->previewItems((int) ($lineImport['batch_id'] ?? 0), [$l
 $lineApply = $importer->applyItems((int) ($lineImport['batch_id'] ?? 0), [$lineRfq => ['title' => '逐条编辑标题', 'deadline' => '2027-02-01']], $viewer);
 $lineEdited = $repo->findDemand($lineRfq);
 dc_check('导入逐条编辑与差异预览', count($linePreview['diffs']) === 2 && $lineApply['updated'] === 2 && $lineEdited['rfq']['title'] === '逐条编辑标题' && $lineEdited['rfq']['deadline'] === '2027-02-01');
+$lineNo = (int) ($lineEdited['lines'][0]['line_no'] ?? 0);
+$lineChanges = [$lineRfq => [$lineNo => ['quantity' => '7', 'target_price' => '2.5']]];
+$linePreview2 = $importer->previewLines((int) ($lineImport['batch_id'] ?? 0), $lineChanges, $viewer);
+$lineApply2 = $importer->applyLines((int) ($lineImport['batch_id'] ?? 0), $lineChanges, $viewer);
+$lineEdited2 = $repo->findDemand($lineRfq);
+dc_check('导入物料行编辑与金额重算', count($linePreview2['diffs']) === 2 && $lineApply2['updated'] === 2 && (float) $lineEdited2['lines'][0]['quantity'] === 7.0 && (float) $lineEdited2['profile']['estimated_total'] === 17.5);
 $experimentService = new DemandMatchingExperimentService($pdo);
 $experiment = $experimentService->weightsFor(7);
 $experimentService->assign((string) $created['rfq_no'], 7, $experiment['variant'], $experiment['weights']);
@@ -339,7 +350,7 @@ for ($i = 0; $i < 10; $i++) {
     $eventRepo->record('RFQ-AB-B-' . $i, 9, 'claim', 1, 50, 200 + $i, [], 'ab:b:claim:' . $i);
     $eventRepo->record('RFQ-AB-B-' . $i, 9, 'quote', 1, 50, 200 + $i, [], 'ab:b:quote:' . $i);
 }
-for ($i = 0; $i < 2; $i++) { $eventRepo->record('RFQ-AB-B-' . $i, 9, 'award', 1, 50, 200 + $i, [], 'ab:b:award:' . $i); }
+for ($i = 0; $i < 8; $i++) { $eventRepo->record('RFQ-AB-B-' . $i, 9, 'award', 1, 50, 200 + $i, [], 'ab:b:award:' . $i); }
 $tuned = $experimentService->autoTune();
 dc_check('匹配权重自动调优', ($tuned['changed'] ?? false) === true && ($tuned['active'] ?? '') === 'B' && $experimentService->activeVariant() === 'B');
 

@@ -94,7 +94,7 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 64 项
+tests/demand-center.php                        repo/service 66 项
 tests/demand-center-ui.php                     页面渲染 14 项
 ```
 
@@ -494,10 +494,51 @@ POST /demands/ap/pay
   sc_demand_match_config
 ```
 
-## 19. 验收
+## 19. 第十一轮迭代：总账、账龄、物料行编辑、统计调权
+
+1. **AR/AP 总账凭证**
+   - 收款：借支付机构备付金，贷应收账款；
+   - 退款/红冲：反向；
+   - 应付付款：借应付账款-卖家，贷支付机构备付金；
+   - 使用 `ledger_voucher/ledger_entry`；
+   - 新增科目：`1122 应收账款-需求`（缺失时自动创建）。
+
+2. **账龄与催收**
+   - 应收按到期日分桶：未到期 / 1–30 / 31–60 / 61–90 / 90+；
+   - 财务页展示账龄；
+   - 逾期催收通知写入需求通知中心；
+   - 路由：`POST /demands/ar/remind`。
+
+3. **逐物料行导入编辑**
+   - 批次内物料行编辑：料号/名称/数量/单位/目标单价/到货日；
+   - 行级差异预览后确认写库；
+   - 自动重算 `estimated_total`；
+   - 同步需求财务桥；
+   - 路由：
+     - `POST /demands/import/batch/lines/preview`
+     - `POST /demands/import/batch/lines/apply`
+
+4. **A/B 统计调权**
+   - 两比例 z 检验，|z| ≥ 1.96 才允许切换；
+   - 支持按品类配置 `active_variant:{category}`；
+   - CLI：`php platform/bin/demand-match-tune.php --category=connector [--execute]`；
+   - 驾驶舱展示 variant 实验统计。
+
+新增迁移：
 
 ```text
-php platform/tests/demand-center.php     64 PASS
+105_demand_ar_ap.sql
+  sc_demand_receivable
+  sc_demand_payable
+  sc_demand_finance_txn
+106_demand_match_config.sql
+  sc_demand_match_config
+```
+
+## 20. 验收
+
+```text
+php platform/tests/demand-center.php     66 PASS
 php platform/tests/demand-center-ui.php  14 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
@@ -524,7 +565,6 @@ SOURCE database/102_demand_split_award.sql;
 SOURCE database/103_demand_feedback_match.sql;
 SOURCE database/104_demand_experiment_billing.sql;
 SOURCE database/105_demand_ar_ap.sql;
-SOURCE database/106_demand_match_config.sql;
-```
+SOURCE database/106_demand_match_config.sql;```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

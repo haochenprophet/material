@@ -58,7 +58,8 @@ final class DemandCenterService
             }
         }
         $matchingExperiment = new DemandMatchingExperimentService($this->repository->connection());
-        $experiment = $matchingExperiment->weightsFor($userId);
+        $categoryForMatch = $detail !== null ? (string) ($detail['profile']['category_key'] ?? '') : '';
+        $experiment = $matchingExperiment->weightsFor($userId, $categoryForMatch);
         $recommendations = $detail !== null ? $this->repository->recommendSuppliersV2((string) ($detail['rfq']['rfq_no'] ?? ''), 5, $experiment['weights']) : [];
         if ($detail !== null && $recommendations !== [] && ($userId > 0 || $canReview)) {
             $matchingExperiment->assign((string) $detail['rfq']['rfq_no'], $userId, $experiment['variant'], $experiment['weights']);

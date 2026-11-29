@@ -4,6 +4,9 @@ declare(strict_types=1);
 /** 需求应收/应付子账：账单生成 AR/AP，支持收款、退款/红冲、付款与账龄状态。 */
 final class DemandArApService
 {
+    /** @var array<string,int> */
+    private array $accountIds = [];
+
     public function __construct(private readonly PDO $pdo)
     {
     }
@@ -57,11 +60,16 @@ final class DemandArApService
                 ->execute([$newReceived, $status, $now, $now, $billNo]);
             $this->pdo->prepare('INSERT INTO sc_demand_finance_txn (side,bill_no,txn_type,amount,note,actor_id,created_at) VALUES (\'receivable\',?,\'receipt\',?,?,?,?)')
                 ->execute([$billNo, $amount, mb_substr($note, 0, 500), (int) ($viewer['id'] ?? 0), $now]);
+            $txnId = (int) $this->pdo->lastInsertId();
             $this->pdo->commit();
         } catch (Throwable $e) {
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             throw $e;
         }
+        $this->postEntry('demand-ar-receipt:' . $billNo . ':' . $txnId, 'demand_ar_receipt', $billNo, [
+            ['account_id' => $this->ensureAccount('1001', '支付机构备付金', 'asset'), 'debit' => $amount, 'credit' => 0],
+            ['account_id' => $this->ensureAccount('1122', '应收账款-需求', 'asset'), 'debit' => 0, 'credit' => $amount],
+        ]);
         return $this->receivable($billNo) ?? [];
     }
 
@@ -81,11 +89,16 @@ final class DemandArApService
             $this->pdo->prepare('UPDATE sc_demand_receivable SET received_amount=?,status=?,updated_at=? WHERE bill_no=?')->execute([$newReceived, $status, $now, $billNo]);
             $this->pdo->prepare('INSERT INTO sc_demand_finance_txn (side,bill_no,txn_type,amount,note,actor_id,created_at) VALUES (\'receivable\',?,?,?,?,?,?)')
                 ->execute([$billNo, $type, $amount, mb_substr($note, 0, 500), (int) ($viewer['id'] ?? 0), $now]);
+            $txnId = (int) $this->pdo->lastInsertId();
             $this->pdo->commit();
         } catch (Throwable $e) {
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             throw $e;
         }
+        $this->postEntry('demand-ar-adjust:' . $billNo . ':' . $txnId, 'demand_ar_adjust', $billNo, [
+            ['account_id' => $this->ensureAccount('1122', '应收账款-需求', 'asset'), 'debit' => $amount, 'credit' => 0],
+            ['account_id' => $this->ensureAccount('1001', '支付机构备付金', 'asset'), 'debit' => 0, 'credit' => $amount],
+        ]);
         return $this->receivable($billNo) ?? [];
     }
 
@@ -106,11 +119,16 @@ final class DemandArApService
                 ->execute([$newPaid, $status, $now, $now, $billNo]);
             $this->pdo->prepare('INSERT INTO sc_demand_finance_txn (side,bill_no,txn_type,amount,note,actor_id,created_at) VALUES (\'payable\',?,\'payment\',?,?,?,?)')
                 ->execute([$billNo, $amount, mb_substr($note, 0, 500), (int) ($viewer['id'] ?? 0), $now]);
+            $txnId = (int) $this->pdo->lastInsertId();
             $this->pdo->commit();
         } catch (Throwable $e) {
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             throw $e;
         }
+        $this->postEntry('demand-ap-payment:' . $billNo . ':' . $txnId, 'demand_ap_payment', $billNo, [
+            ['account_id' => $this->ensureAccount('2202', '应付账款-卖家', 'liability'), 'debit' => $amount, 'credit' => 0],
+            ['account_id' => $this->ensureAccount('1001', '支付机构备付金', 'asset'), 'debit' => 0, 'credit' => $amount],
+        ]);
         return $this->payable($billNo) ?? [];
     }
 
@@ -150,6 +168,62 @@ final class DemandArApService
             $out['paid'] = round((float) ($p['p'] ?? 0), 2);
         } catch (Throwable) {}
         return $out;
+    }
+
+    /** @return array<string,mixed> */
+    public function aging(int $buyerId): array
+    {
+        $buckets = ['current' => 0.0, 'd1_30' => 0.0, 'd31_60' => 0.0, 'd61_90' => 0.0, 'd90_plus' => 0.0];
+        $rows = $this->listByBuyer($buyerId, 500);
+        $today = new DateTimeImmutable('today');
+        foreach ($rows as $row) {
+            $outstanding = max(0, (float) $row['amount'] - (float) $row['received_amount']);
+            if ($outstanding <= 0) { continue; }
+            $due = $row['due_date'] ? new DateTimeImmutable((string) $row['due_date']) : $today;
+            $days = (int) $today->diff($due)->format('%r%a');
+            if ($days >= 0) { $buckets['current'] += $outstanding; }
+            elseif ($days >= -30) { $buckets['d1_30'] += $outstanding; }
+            elseif ($days >= -60) { $buckets['d31_60'] += $outstanding; }
+            elseif ($days >= -90) { $buckets['d61_90'] += $outstanding; }
+            else { $buckets['d90_plus'] += $outstanding; }
+        }
+        foreach ($buckets as $key => $value) { $buckets[$key] = round($value, 2); }
+        return $buckets;
+    }
+
+    public function remind(string $billNo, array $viewer): bool
+    {
+        if (!$this->canManage($viewer)) { throw new RuntimeException('只有平台财务可以催收'); }
+        $ar = $this->receivable($billNo);
+        if ($ar === null) { throw new RuntimeException('应收账单不存在'); }
+        $outstanding = (float) $ar['amount'] - (float) $ar['received_amount'];
+        if ($outstanding <= 0) { throw new RuntimeException('该账单已结清'); }
+        try {
+            (new PdoDemandNotificationRepository($this->pdo))->push((int) ($ar['buyer_id'] ?? 0), '', (string) ($ar['rfq_no'] ?? ''), 'ar_reminder', '需求账单待收款', '账单 ' . $billNo . ' 待收 ¥' . number_format($outstanding, 2) . '，请及时处理。', '/demands/finance', 'demand:ar_remind:' . $billNo . ':' . date('Ymd'));
+        } catch (Throwable) { return false; }
+        return true;
+    }
+
+    private function ensureAccount(string $code, string $name, string $type): int
+    {
+        if (isset($this->accountIds[$code])) { return $this->accountIds[$code]; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT id FROM ledger_account WHERE code=? LIMIT 1');
+            $stmt->execute([$code]);
+            $id = $stmt->fetchColumn();
+            if ($id !== false && (int) $id > 0) { return $this->accountIds[$code] = (int) $id; }
+            $this->pdo->prepare('INSERT INTO ledger_account (code,name,type,created_at,updated_at) VALUES (?,?,?,?,?)')
+                ->execute([$code, $name, $type, date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+            return $this->accountIds[$code] = (int) $this->pdo->lastInsertId();
+        } catch (Throwable) {
+            return $code === '1001' ? 1 : ($code === '2202' ? 4 : 1);
+        }
+    }
+
+    /** @param array<int,array{account_id:int,debit:float,credit:float}> $lines */
+    private function postEntry(string $eventKey, string $bizType, string $bizId, array $lines): void
+    {
+        try { (new PdoLedgerRepository($this->pdo))->post($eventKey, $bizType, $bizId, $lines); } catch (Throwable) { /* 总账不可用时保留 AR/AP 主链 */ }
     }
 
     /** @return array<string,mixed>|null */

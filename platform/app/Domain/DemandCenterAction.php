@@ -149,6 +149,10 @@ final class DemandCenterAction
                 (new DemandArApService(Database::pdo()))->payPayable((string) ($_POST['bill_no'] ?? ''), (float) ($_POST['amount'] ?? 0), $viewer, (string) ($_POST['note'] ?? ''));
                 Cui::flash('demand_notice', '应付付款已登记');
                 $redirect = '/demands/finance';
+            } elseif ($path === '/demands/ar/remind') {
+                (new DemandArApService(Database::pdo()))->remind((string) ($_POST['bill_no'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '逾期催收通知已发送');
+                $redirect = '/demands/finance';
             } elseif ($path === '/demands/award') {
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
                 $quoteNo = strtoupper(trim((string) ($_POST['quote_no'] ?? '')));
@@ -197,6 +201,26 @@ final class DemandCenterAction
                     Cui::flash('demand_notice', '批量导入完成：新增 ' . $result['created'] . ' 条，重复 ' . $result['duplicates'] . ' 条，失败 ' . $result['failed'] . ' 条');
                     $redirect = '/demands?tab=mine#import';
                 }
+            } elseif ($path === '/demands/import/batch/lines/preview') {
+                $batchId = (int) ($_POST['batch_id'] ?? 0);
+                $changes = self::batchLineChanges();
+                $importer = new DemandImportService($service, Database::pdo());
+                $preview = $importer->previewLines($batchId, $changes, $viewer);
+                $_SESSION['demand_import_line_preview'] = ['batch_id' => $batchId, 'changes' => $changes, 'preview' => $preview];
+                Cui::flash('demand_notice', '物料行差异预览：' . count($preview['diffs']) . ' 项变更');
+                $redirect = '/demands?tab=mine&batch_id=' . $batchId . '#import-batch';
+            } elseif ($path === '/demands/import/batch/lines/apply') {
+                $batchId = (int) ($_POST['batch_id'] ?? 0);
+                if (isset($_SESSION['demand_import_line_preview']) && (int) ($_SESSION['demand_import_line_preview']['batch_id'] ?? 0) === $batchId) {
+                    $changes = (array) ($_SESSION['demand_import_line_preview']['changes'] ?? []);
+                } else {
+                    $changes = self::batchLineChanges();
+                }
+                $importer = new DemandImportService($service, Database::pdo());
+                $result = $importer->applyLines($batchId, $changes, $viewer);
+                unset($_SESSION['demand_import_line_preview']);
+                Cui::flash('demand_notice', '物料行已更新 ' . $result['updated'] . ' 项，需求金额已重算');
+                $redirect = '/demands?tab=mine&batch_id=' . $batchId . '#import-batch';
             } elseif ($path === '/demands/import/batch/preview') {
                 $batchId = (int) ($_POST['batch_id'] ?? 0);
                 $changes = self::batchItemChanges();
@@ -240,6 +264,22 @@ final class DemandCenterAction
             $redirect = '/demands' . (str_starts_with($path, '/demands/review') ? '?tab=review' : '?tab=mine');
         }
         header('Location: ' . Cui::url($redirect));
+    }
+
+    /** @return array<string,array<int,array<string,string>>> */
+    private static function batchLineChanges(): array
+    {
+        $changes = [];
+        foreach (['material_part', 'material_name', 'quantity', 'unit', 'target_price', 'need_date'] as $field) {
+            $values = $_POST['line_' . $field] ?? [];
+            if (!is_array($values)) { continue; }
+            foreach ($values as $rfqNo => $lineValues) {
+                $rfqNo = strtoupper(trim((string) $rfqNo));
+                if ($rfqNo === '' || !is_array($lineValues)) { continue; }
+                foreach ($lineValues as $lineNo => $value) { $changes[$rfqNo][(int) $lineNo][$field] = trim((string) $value); }
+            }
+        }
+        return $changes;
     }
 
     /** @return array<string,array<string,string>> */

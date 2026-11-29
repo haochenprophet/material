@@ -86,7 +86,7 @@ final class DemandFinanceService
         }
         $arAp = new DemandArApService($this->pdo);
         $arAp->syncBuyer($buyerId);
-        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'bills' => $billing->listByBuyer($buyerId, 100), 'billing_summary' => $billing->summary($buyerId), 'ar_ap' => $arAp->listByBuyer($buyerId, 100), 'ar_ap_summary' => $arAp->summary($buyerId), 'source' => 'database'];
+        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'bills' => $billing->listByBuyer($buyerId, 100), 'billing_summary' => $billing->summary($buyerId), 'ar_ap' => $arAp->listByBuyer($buyerId, 100), 'ar_ap_summary' => $arAp->summary($buyerId), 'aging' => $arAp->aging($buyerId), 'source' => 'database'];
     }
 
     /** @return array<string,mixed>|null */
