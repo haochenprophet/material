@@ -55,6 +55,33 @@ if ($platformPayments !== []) {
     echo '<section class="service-panel"><div class="section-head"><h3>平台支付单</h3><span>payment 表 · 与订单联动</span></div>' . CuiTable::render(['支付单号', '订单', '渠道', '金额', '状态'], $ppRows) . '</section>';
 }
 
+$demandGateway = []; $demandBills = [];
+if (Database::configured() && Auth::check()) {
+    try {
+        $pdo = Database::pdo();
+        $uid = (int) Auth::id();
+        $stmt = $pdo->prepare('SELECT g.*,b.rfq_no FROM sc_payment_gateway_order g JOIN sc_demand_billing b ON b.bill_no=g.bill_no WHERE b.buyer_id=? ORDER BY g.id DESC LIMIT 10');
+        $stmt->execute([$uid]);
+        $demandGateway = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        $stmt = $pdo->prepare("SELECT bill_no,rfq_no,amount,paid_amount,status,due_date FROM sc_demand_billing WHERE buyer_id=? AND status IN ('draft','issued') ORDER BY id DESC LIMIT 10");
+        $stmt->execute([$uid]);
+        $demandBills = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    } catch (Throwable) { $demandGateway = []; $demandBills = []; }
+}
+if ($demandBills !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h3>需求待支付账单</h3><span>账单 → 收银台 → 应收</span></div>';
+    $rows = [];
+    foreach ($demandBills as $bill) { $rows[] = [CuiHtml::e((string) $bill['bill_no']), CuiHtml::e((string) ($bill['rfq_no'] ?? '')), Cui::money((float) ($bill['amount'] ?? 0)), Cui::money((float) ($bill['paid_amount'] ?? 0)), CuiBadge::render((string) ($bill['status'] ?? ''), 'warn'), CuiHtml::e((string) ($bill['due_date'] ?? ''))]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['账单', '需求', '金额', '已支付', '状态', '到期日'], $rows) . '</div>';
+    echo '<p><a class="btn btn-primary btn-sm" href="' . Cui::url('/demands/finance') . '">去需求财务支付 →</a></p></section>';
+}
+if ($demandGateway !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h3>需求支付网关</h3><span>支付宝 / 微信 / 银联（模拟）</span></div>';
+    $rows = [];
+    foreach ($demandGateway as $order) { $rows[] = [CuiHtml::e((string) ($order['provider'] ?? '')), CuiHtml::e((string) ($order['bill_no'] ?? '')), Cui::money((float) ($order['amount'] ?? 0)), CuiBadge::render((string) ($order['status'] ?? ''), (string) ($order['status'] ?? '') === 'paid' ? 'ok' : 'warn'), CuiHtml::e((string) ($order['out_trade_no'] ?? ''))]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['渠道', '账单', '金额', '状态', '商户订单'], $rows) . '</div></section>';
+}
+
 echo '<div class="kpis" data-payment-kpis>';
 foreach ($model['kpis'] as $kpi) {
     echo '<div class="kpi" data-kpi="' . CuiHtml::e((string) $kpi['key']) . '"><b>' . CuiHtml::e((string) $kpi['value']) . '</b>'

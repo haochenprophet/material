@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T21:28:59+08:00",
+    "generated_at": "2026-11-29T21:33:58+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5889,7 +5889,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T21:24:41+08:00"
+            "mtime": "2026-11-29T21:29:29+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9817,9 +9817,9 @@
             "mtime": "2026-11-28T18:12:42+08:00"
         },
         "views/pages/buyer-payments.php": {
-            "size": 14595,
-            "sha256": "1b3a70a3a932a7664f17bcc8782d97dca5a784cc721aadd0cbab227be734d2df",
-            "mtime": "2026-11-28T18:55:29+08:00"
+            "size": 16914,
+            "sha256": "f15a7028a86346652d1dff2b0356bc2cd0fb9e003e52d2c22c7d7f10c07f0bc4",
+            "mtime": "2026-11-29T21:32:23+08:00"
         },
         "views/pages/buyer-purchase-requirements.php": {
             "size": 13581,
