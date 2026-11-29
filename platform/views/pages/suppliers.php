@@ -81,11 +81,19 @@ if ($supplierRows === []) { echo '<p class="hint">' . ($q !== '' ? '没有匹配
 else {
     $rows = [];
     foreach ($supplierRows as $s) {
-        $valid = 0;
-        foreach ($qualifications[(int) $s['id']] ?? [] as $q) { if ((string) $q['status'] === 'valid') { $valid++; } }
-        $rows[] = [CuiHtml::e((string) $s['code']), CuiHtml::e((string) $s['name']), CuiHtml::e((string) $s['supplier_type']), number_format((float) $s['rating'], 2), (int) $s['lead_days'] . ' 天', $valid . ' 项', CuiBadge::render((string) $s['status'], in_array((string) $s['status'], ['qualified', 'active'], true) ? 'ok' : 'warn')];
+        $valid = 0; $expired = 0; $nearExpiry = 0;
+        foreach ($qualifications[(int) $s['id']] ?? [] as $q) {
+            if ((string) $q['status'] === 'valid') { $valid++; }
+            $until = (string) ($q['valid_until'] ?? '');
+            if ($until !== '' && strtotime($until) !== false) {
+                if (strtotime($until) < time()) { $expired++; }
+                elseif (strtotime($until) < time() + 86400 * 30) { $nearExpiry++; }
+            }
+        }
+        $qualRisk = $expired > 0 ? '已过期 ' . $expired : ($nearExpiry > 0 ? '30 天内到期 ' . $nearExpiry : ($valid > 0 ? '正常' : '无资质'));
+        $rows[] = [CuiHtml::e((string) $s['code']), CuiHtml::e((string) $s['name']), CuiHtml::e((string) $s['supplier_type']), number_format((float) $s['rating'], 2), (int) $s['lead_days'] . ' 天', $valid . ' 项', CuiHtml::e($qualRisk), CuiBadge::render((string) $s['status'], in_array((string) $s['status'], ['qualified', 'active'], true) ? 'ok' : 'warn')];
     }
-    echo CuiTable::render(['编码', '名称', '类型', '评分', '交期', '有效资质', '状态'], $rows);
+    echo CuiTable::render(['编码', '名称', '类型', '评分', '交期', '有效资质', '资质风险', '状态'], $rows);
 }
 echo '</section>';
 
