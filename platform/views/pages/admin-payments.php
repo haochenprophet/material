@@ -20,6 +20,21 @@ if ($err !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($err) .
 echo '<div class="callout warn"><b>生产边界：</b>沙箱支付不产生真实扣款；上线需持牌支付机构、回调验签、清算对账与退款审批。</div>';
 echo '<div class="kpis"><div class="kpi"><b>¥' . number_format($recon['payments'], 2) . '</b><span>成功支付</span></div><div class="kpi"><b>¥' . number_format($recon['splits'], 2) . '</b><span>已分账</span></div><div class="kpi ' . (abs($recon['diff']) < 0.01 ? '' : 'amber') . '"><b>' . number_format($recon['diff'], 2) . '</b><span>对账差</span></div><div class="kpi"><b>' . count($payments) . '</b><span>支付单</span></div></div>';
 
+$gatewayOrders = [];
+if (Database::configured()) {
+    try { $gatewayOrders = (new MockPaymentGatewayService(Database::pdo()))->list(30); } catch (Throwable) { $gatewayOrders = []; }
+}
+if ($gatewayOrders !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h2>需求支付网关</h2><span>支付宝 / 微信 / 银联（模拟）· 智能路由</span></div>';
+    $gatewayRows = [];
+    foreach ($gatewayOrders as $order) {
+        $gatewayRows[] = [CuiHtml::e((string) ($order['provider'] ?? '')), CuiHtml::e((string) ($order['out_trade_no'] ?? '')), CuiHtml::e((string) ($order['bill_no'] ?? '')), Cui::money((float) ($order['amount'] ?? 0)), CuiBadge::render((string) ($order['status'] ?? ''), (string) ($order['status'] ?? '') === 'paid' ? 'ok' : 'warn'), CuiHtml::e((string) ($order['trade_no'] ?? ''))];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['渠道', '商户订单', '账单', '金额', '状态', '渠道交易号'], $gatewayRows) . '</div>';
+    echo '<p><a class="btn btn-sm" href="' . Cui::url('/demands/finance') . '">打开需求财务支付 →</a></p></section>';
+}
+
+
 echo '<form method="post" action="' . Cui::url('/admin/payments/create') . '">' . Cui::csrfField();
 echo CuiCard::render(CuiCard::header('创建沙箱支付', '订单号 + 金额') . '<div class="form2">'
     . CuiField::render(['label' => '订单号', 'name' => 'order_no', 'value' => 'SO-20261125-SANDBOX'])

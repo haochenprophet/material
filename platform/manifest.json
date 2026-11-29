@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T21:33:58+08:00",
+    "generated_at": "2026-11-29T21:38:44+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5889,7 +5889,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T21:29:29+08:00"
+            "mtime": "2026-11-29T21:34:28+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7192,9 +7192,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 16674,
-            "sha256": "5496a04e5817af3bbff64218e29ba6fcd40663feef8835ea01bf41dfdae5fa10",
-            "mtime": "2026-11-29T21:27:41+08:00"
+            "size": 16923,
+            "sha256": "12bb0b42743bd15f05e128f3a3a7ac40ac0bce90e443771e79c87035948624ae",
+            "mtime": "2026-11-29T21:37:30+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
@@ -9737,9 +9737,9 @@
             "mtime": "2026-11-29T04:42:25+08:00"
         },
         "views/pages/admin-payments.php": {
-            "size": 4178,
-            "sha256": "a9b47fed4afb3f26eac232d3bf0adbed32a879af73ea3fa946d9079c9a50adbf",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 5308,
+            "sha256": "9e3a5d5fdf01d1dc20c0467bfd7d0a09c9a90e3a3bc4d66601cf88e094b49dd0",
+            "mtime": "2026-11-29T21:37:10+08:00"
         },
         "views/pages/admin-profitability.php": {
             "size": 5867,
