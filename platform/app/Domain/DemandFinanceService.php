@@ -86,7 +86,9 @@ final class DemandFinanceService
         }
         $arAp = new DemandArApService($this->pdo);
         $arAp->syncBuyer($buyerId);
-        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'bills' => $billing->listByBuyer($buyerId, 100), 'billing_summary' => $billing->summary($buyerId), 'ar_ap' => $arAp->listByBuyer($buyerId, 100), 'ar_ap_summary' => $arAp->summary($buyerId), 'aging' => $arAp->aging($buyerId), 'source' => 'database'];
+        $allocations = (new DemandPaymentAllocationService($this->pdo))->syncBuyer($buyerId);
+        $gl = new DemandGlService($this->pdo);
+        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'bills' => $billing->listByBuyer($buyerId, 100), 'billing_summary' => $billing->summary($buyerId), 'ar_ap' => $arAp->listByBuyer($buyerId, 100), 'ar_ap_summary' => $arAp->summary($buyerId), 'aging' => $arAp->aging($buyerId), 'invoices' => (new DemandInvoiceService($this->pdo))->listByBuyer($buyerId, 100), 'allocations' => $allocations, 'trial_balance' => $gl->trialBalance(), 'gl_reconcile' => $gl->reconcileArAp($buyerId), 'source' => 'database'];
     }
 
     /** @return array<string,mixed>|null */

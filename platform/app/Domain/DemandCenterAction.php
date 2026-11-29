@@ -153,6 +153,27 @@ final class DemandCenterAction
                 (new DemandArApService(Database::pdo()))->remind((string) ($_POST['bill_no'] ?? ''), $viewer);
                 Cui::flash('demand_notice', '逾期催收通知已发送');
                 $redirect = '/demands/finance';
+            } elseif ($path === '/demands/invoice/red') {
+                (new DemandInvoiceService(Database::pdo()))->red((string) ($_POST['invoice_no'] ?? ''), (string) ($_POST['reason'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '发票已红冲');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/invoice/void') {
+                (new DemandInvoiceService(Database::pdo()))->void((string) ($_POST['invoice_no'] ?? ''), (string) ($_POST['reason'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '发票已作废');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/billing/refund') {
+                (new DemandInvoiceService(Database::pdo()))->refund((string) ($_POST['bill_no'] ?? ''), (float) ($_POST['amount'] ?? 0), (string) ($_POST['reason'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '账单部分退款已登记');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/payment/allocate') {
+                (new DemandPaymentAllocationService(Database::pdo()))->syncBuyer((int) ($viewer['id'] ?? 0));
+                Cui::flash('demand_notice', '支付核销已同步');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/gl/close') {
+                $period = (string) ($_POST['period'] ?? date('Y-m'));
+                $result = (new DemandGlService(Database::pdo()))->closePeriod($period, $viewer);
+                Cui::flash('demand_notice', ($result['closed'] ?? false) ? '期间 ' . $period . ' 已结账' : '期间已结账或无需重复结账');
+                $redirect = '/demands/finance';
             } elseif ($path === '/demands/award') {
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
                 $quoteNo = strtoupper(trim((string) ($_POST['quote_no'] ?? '')));

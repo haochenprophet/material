@@ -94,8 +94,8 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 66 项
-tests/demand-center-ui.php                     页面渲染 14 项
+tests/demand-center.php                        repo/service 68 项
+tests/demand-center-ui.php                     页面渲染 15 项
 ```
 
 路由：
@@ -535,14 +535,61 @@ POST /demands/ap/pay
   sc_demand_match_config
 ```
 
-## 20. 验收
+## 20. 第十二轮迭代：发票生命周期 + 支付核销 + 期间结账
+
+1. **发票生命周期**
+   - `sc_demand_invoice` 蓝票/红票/作废；
+   - 红冲生成负数发票并关联原票；
+   - 作废清空账单当前发票号；
+   - 禁止重复发票号。
+
+2. **部分退款分摊**
+   - `sc_demand_billing_refund`；
+   - 退款金额不得超过已支付；
+   - 回写账单已支付金额与状态；
+   - 财务页面登记。
+
+3. **支付核销**
+   - `sc_demand_payment_allocation`；
+   - `sc_trade_payment` 按订单号分摊到账单；
+   - 支持一张支付单顺序分摊多张账单；
+   - 幂等唯一键。
+
+4. **总账试算与期间结账**
+   - `sc_ledger_period`；
+   - 试算平衡：借方 = 贷方；
+   - AR/AP 子账与总账 1122/2202 核对；
+   - 期间结账写入 closed；
+   - CLI：`php platform/bin/demand-gl-close.php --period=2026-11 [--execute]`。
+
+新增路由：
 
 ```text
-php platform/tests/demand-center.php     66 PASS
-php platform/tests/demand-center-ui.php  14 PASS
+POST /demands/invoice/red
+POST /demands/invoice/void
+POST /demands/billing/refund
+POST /demands/payment/allocate
+POST /demands/gl/close
+```
+
+新增迁移：
+
+```text
+107_demand_gl_invoice_allocation.sql
+  sc_ledger_period
+  sc_demand_invoice
+  sc_demand_billing_refund
+  sc_demand_payment_allocation
+```
+
+## 21. 验收
+
+```text
+php platform/tests/demand-center.php     68 PASS
+php platform/tests/demand-center-ui.php  15 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
-php platform/bin/demand-recommend.php     推荐引擎
+php platform/bin/demand-gl-close.php      总账试算/结账
 php platform/bin/demand-match-tune.php    匹配自动调权
 ```
 
@@ -565,6 +612,7 @@ SOURCE database/102_demand_split_award.sql;
 SOURCE database/103_demand_feedback_match.sql;
 SOURCE database/104_demand_experiment_billing.sql;
 SOURCE database/105_demand_ar_ap.sql;
-SOURCE database/106_demand_match_config.sql;```
+SOURCE database/106_demand_match_config.sql;
+SOURCE database/107_demand_gl_invoice_allocation.sql;```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

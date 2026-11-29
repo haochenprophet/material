@@ -118,6 +118,59 @@ if (($model['ar_ap'] ?? []) !== []) {
     }
     echo '</div>';
 }
+if (($model['invoices'] ?? []) !== []) {
+    $canManage = in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true);
+    echo '<div class="service-panel"><div class="section-head"><h2>发票生命周期</h2><span>蓝票 / 红冲 / 作废 / 部分退款</span></div>';
+    $invoiceRows = [];
+    foreach ($model['invoices'] as $invoice) {
+        $invoiceRows[] = [$e($invoice['invoice_no']), $e($invoice['bill_no']), $e($invoice['invoice_type']), Cui::money((float) $invoice['amount']), CuiBadge::render((string) $invoice['status'], $invoice['status'] === 'issued' ? 'ok' : 'warn'), $e($invoice['original_invoice_no'] ?: '—')];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['发票号', '账单', '类型', '金额', '状态', '原发票'], $invoiceRows) . '</div>';
+    if ($canManage) {
+        foreach ($model['invoices'] as $invoice) {
+            if ((string) $invoice['status'] === 'issued' && (string) $invoice['invoice_type'] === 'blue') {
+                echo '<form method="post" action="' . Cui::url('/demands/invoice/red') . '" class="demand-inline-form">' . Cui::csrfField()
+                    . '<input type="hidden" name="invoice_no" value="' . $e($invoice['invoice_no']) . '">'
+                    . '<input class="input" name="reason" placeholder="红冲原因">'
+                    . CuiButton::render(['label' => '红冲', 'type' => 'submit']) . '</form>';
+                echo '<form method="post" action="' . Cui::url('/demands/invoice/void') . '" class="demand-inline-form">' . Cui::csrfField()
+                    . '<input type="hidden" name="invoice_no" value="' . $e($invoice['invoice_no']) . '">'
+                    . '<input class="input" name="reason" placeholder="作废原因">'
+                    . CuiButton::render(['label' => '作废', 'type' => 'submit']) . '</form>';
+            }
+        }
+        foreach ($model['bills'] as $bill) {
+            echo '<form method="post" action="' . Cui::url('/demands/billing/refund') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="bill_no" value="' . $e($bill['bill_no']) . '">'
+                . '<span>' . $e($bill['bill_no']) . '</span>'
+                . '<input class="input" type="number" min="0.01" step="0.01" name="amount" placeholder="部分退款金额">'
+                . '<input class="input" name="reason" placeholder="退款原因">'
+                . CuiButton::render(['label' => '登记部分退款', 'type' => 'submit']) . '</form>';
+        }
+    }
+    echo '</div>';
+}
+if (($model['allocations'] ?? []) !== []) {
+    echo '<div class="service-panel"><div class="section-head"><h2>支付核销</h2><span>支付单 → 账单分摊</span></div>';
+    $rows = [];
+    foreach ($model['allocations'] as $allocation) { $rows[] = [$e($allocation['payment_no']), $e($allocation['bill_no']), $e($allocation['order_no']), Cui::money((float) $allocation['amount']), $e($allocation['status'])]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['支付单', '账单', '订单', '核销金额', '状态'], $rows) . '</div></div>';
+}
+if (($model['trial_balance'] ?? []) !== []) {
+    $trial = $model['trial_balance'];
+    echo '<div class="service-panel"><div class="section-head"><h2>总账试算 / 结账</h2><span>借 ' . Cui::money((float) ($trial['debit'] ?? 0)) . ' / 贷 ' . Cui::money((float) ($trial['credit'] ?? 0)) . ' / ' . (!empty($trial['balanced']) ? '平衡' : '不平衡') . '</span></div>';
+    $glRows = [];
+    foreach (($trial['items'] ?? []) as $item) { $glRows[] = [$e($item['code']), $e($item['name']), $e($item['type']), Cui::money((float) $item['debit']), Cui::money((float) $item['credit']), Cui::money((float) $item['balance'])]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['科目', '名称', '类型', '借方', '贷方', '余额'], $glRows) . '</div>';
+    $rec = $model['gl_reconcile'] ?? [];
+    echo '<p class="hint">AR/AP 对账：应收差异 ' . Cui::money((float) ($rec['receivable_diff'] ?? 0)) . '，应付差异 ' . Cui::money((float) ($rec['payable_diff'] ?? 0)) . '，' . (!empty($rec['clean']) ? '已对平' : '存在差异') . '</p>';
+    if (in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true)) {
+        echo '<form method="post" action="' . Cui::url('/demands/gl/close') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input class="input" type="month" name="period" value="' . date('Y-m') . '">'
+            . CuiButton::render(['label' => '期间结账', 'type' => 'submit']) . '</form>';
+    }
+    echo '</div>';
+}
 if (($model['matches'] ?? []) !== []) {
     echo '<div class="service-panel"><div class="section-head"><h2>多单匹配</h2><span>需求预算 / 合同 / 订单 / 支付</span></div>';
     $rows = [];
