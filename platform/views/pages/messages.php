@@ -18,6 +18,14 @@ if (Database::configured() && $uid > 0) {
 }
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'消息中心']]);
 echo CuiPageHeader::render(['title'=>'消息中心','subtitle'=>'一对一、买家/卖家联系、多人协作会话；页面自动轮询新消息。','actions'=>[CuiButton::render(['label'=>'买家中心','href'=>'/account']),CuiButton::render(['label'=>'卖家工作台','href'=>'/seller'])]]);
+$unreadTotal = 0; $firstUnread = 0;
+foreach ($conversations as $conv) { $n = (int) ($conv['unread'] ?? 0); if ($n > 0) { $unreadTotal += $n; if ($firstUnread === 0) { $firstUnread = (int) $conv['id']; } } }
+if (Auth::check()) {
+    echo '<div class="msg-priority"><div><b>' . ($unreadTotal > 0 ? '有 ' . $unreadTotal . ' 条未读消息' : '消息已读') . '</b><span>' . count($conversations) . ' 个会话 · 选中会话 ' . ($selected > 0 ? '#' . $selected : '无') . '</span></div>';
+    if ($firstUnread > 0) { echo '<a class="btn btn-primary" href="' . Cui::url('/messages?c=' . $firstUnread) . '">处理未读 →</a>'; }
+    else { echo '<a class="btn" href="#new-conversation">发起新对话</a>'; }
+    echo '</div>';
+}
 if ($notice !== null) { echo '<div class="alert alert-ok">'.CuiHtml::e($notice).'</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error">'.CuiHtml::e($error).'</div>'; }
 if (!Auth::check()) { echo '<section class="service-panel"><p class="hint">请先登录后使用消息中心。<a href="'.Cui::url('/login?next=/messages').'">去登录</a></p></section>'; return; }

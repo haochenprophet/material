@@ -447,6 +447,8 @@ $aiLines = (array) ($aiParsed['lines'] ?? []);
 dc_check('AI 需求解析：品类/数量/目标价/交期', ($aiParsed['category_key'] ?? '') === 'connector' && count($aiLines) === 2 && ($aiLines[0]['material_part'] ?? '') === 'TE 170364-1' && (float) ($aiLines[0]['quantity'] ?? 0) === 5000.0 && (float) ($aiLines[0]['target_price'] ?? 0) === 1.75 && ($aiParsed['deadline'] ?? '') === '2026-12-15' && (int) ($aiParsed['confidence'] ?? 0) >= 70);
 $aiEmpty = (new DemandAiParseService())->parse('');
 dc_check('AI 解析空输入保护', ($aiEmpty['lines'] ?? []) === [] && ($aiEmpty['warnings'] ?? []) !== []);
+$enterpriseOverview = (new EnterpriseProcurementOverviewService($pdo))->overview(7);
+dc_check('企业采购实时概览', is_array($enterpriseOverview) && array_key_exists('year_amount', $enterpriseOverview) && array_key_exists('pending_quotes', $enterpriseOverview) && is_array($enterpriseOverview['recent']));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

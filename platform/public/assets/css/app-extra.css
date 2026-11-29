@@ -1495,3 +1495,8 @@ body.emoji-open{overflow:hidden}
 .ai-preview-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .ai-preview-head b{font-size:15px;color:var(--text,#0f172a)}
 .ai-preview-head span{font-size:12px;color:var(--muted,#64748b)}
+
+/* 消息中心优先级 */
+.msg-priority{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:linear-gradient(90deg,#eff6ff,#fff)}
+.msg-priority b{display:block;font-size:14px;color:var(--text,#0f172a)}
+.msg-priority span{display:block;margin-top:3px;font-size:12px;color:var(--muted,#64748b)}
