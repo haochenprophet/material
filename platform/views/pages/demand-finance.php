@@ -264,6 +264,25 @@ if (($model['credit_control'] ?? []) !== []) {
     }
     echo '</div>';
 }
+if (($model['invoice_pending'] ?? []) !== []) {
+    $canManage = in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true);
+    echo '<div class="service-panel"><div class="section-head"><h2>待开票账单</h2><span>抬头/税号齐备后自动开票</span></div>';
+    $rows = [];
+    foreach ($model['invoice_pending'] as $bill) { $rows[] = [CuiHtml::e((string) ($bill['bill_no'] ?? '')), CuiHtml::e((string) ($bill['rfq_no'] ?? '')), Cui::money((float) ($bill['amount'] ?? 0)), CuiHtml::e((string) ($bill['invoice_title'] ?? '') ?: '缺少抬头'), CuiHtml::e((string) ($bill['invoice_tax_no'] ?? '') ?: '缺少税号')]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['账单', '需求', '金额', '抬头', '税号'], $rows) . '</div>';
+    if ($canManage) {
+        echo '<form method="post" action="' . Cui::url('/demands/invoice/auto') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '自动开票（仅资料齐备）', 'type' => 'submit']) . '</form>';
+        foreach (array_slice($model['invoice_pending'], 0, 5) as $bill) {
+            echo '<form method="post" action="' . Cui::url('/demands/invoice/profile') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="bill_no" value="' . CuiHtml::e((string) $bill['bill_no']) . '">'
+                . '<span>' . CuiHtml::e((string) $bill['bill_no']) . '</span>'
+                . '<input class="input" name="invoice_title" value="' . CuiHtml::e((string) ($bill['invoice_title'] ?? '')) . '" placeholder="发票抬头">'
+                . '<input class="input" name="invoice_tax_no" value="' . CuiHtml::e((string) ($bill['invoice_tax_no'] ?? '')) . '" placeholder="税号">'
+                . CuiButton::render(['label' => '保存资料', 'type' => 'submit']) . '</form>';
+        }
+    }
+    echo '</div>';
+}
 if (($model['collection_tasks'] ?? []) !== []) {
     $canManage = in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true);
     echo '<div class="service-panel"><div class="section-head"><h2>逾期催收任务</h2><span>分级催收 · 承诺还款 · 关闭</span></div>';

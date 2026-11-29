@@ -94,8 +94,8 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 87 项
-tests/demand-center-ui.php                     页面渲染 20 项
+tests/demand-center.php                        repo/service 88 项
+tests/demand-center-ui.php                     页面渲染 21 项
 ```
 
 路由：
@@ -821,8 +821,8 @@ POST /demands/pay/notify/{provider}
 ## 25. 验收
 
 ```text
-php platform/tests/demand-center.php     87 PASS
-php platform/tests/demand-center-ui.php  20 PASS
+php platform/tests/demand-center.php     88 PASS
+php platform/tests/demand-center-ui.php  21 PASS
 php platform/tests/payment-live.php      12 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
@@ -855,6 +855,7 @@ SOURCE database/107_demand_gl_invoice_allocation.sql;
 SOURCE database/108_demand_automation.sql;
 SOURCE database/109_demand_automation_schedule.sql;
 SOURCE database/110_mock_payment_gateway.sql;
-SOURCE database/111_demand_collection.sql;```
+SOURCE database/111_demand_collection.sql;
+```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

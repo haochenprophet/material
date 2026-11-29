@@ -14,6 +14,7 @@ final class DemandAutomationRunner
         $credit = (new DemandCreditControlService($this->pdo))->scanFreeze($execute);
         $bank = (new DemandBankReconcileService($this->pdo))->reconcile($execute);
         $collection = (new DemandCollectionService($this->pdo))->scan($execute);
+        $invoice = (new DemandInvoiceAutomationService($this->pdo))->scan($execute);
         $allocation = [];
         if ($buyerId !== null && $buyerId > 0) {
             $allocation = (new DemandPaymentAllocationService($this->pdo))->syncBuyer($buyerId);
@@ -23,6 +24,7 @@ final class DemandAutomationRunner
             'credit_freeze' => $credit,
             'bank_reconcile' => $bank,
             'collection' => $collection,
+            'invoice_automation' => $invoice,
             'payment_allocations' => count($allocation),
             'ran_at' => date('Y-m-d H:i:s'),
         ];

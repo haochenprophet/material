@@ -470,6 +470,14 @@ $collectionScan = $collection->scan(true);
 $collectionTasks = $collection->list(10);
 $collection->updateStatus((int) ($collectionTasks[0]['id'] ?? 0), 'promised', 1, date('Y-m-d', time() + 86400 * 7), '客户承诺下周还款');
 dc_check('逾期催收任务与状态更新', ($collectionScan['created'] ?? 0) >= 1 && $collectionTasks !== [] && ($collection->find($billNo)['status'] ?? '') === 'promised');
+$invoiceAutomation = new DemandInvoiceAutomationService($pdo);
+$autoBill = 'BILL-AUTO-TEST';
+$pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'paid',?,?,?,?)")
+    ->execute([$autoBill, $batchRfq, '', 'SO-AUTO-TEST', 7, '自动开票供应商', 100, 'CNY', 0.13, 11.5, 100, date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+$invoiceAutomation->saveProfile($autoBill, '自动开票测试企业', '91310000AUTO', $financeRole);
+$autoInvoice = $invoiceAutomation->scan(true);
+$autoBillInvoice = (string) $pdo->query("SELECT invoice_no FROM sc_demand_billing WHERE bill_no='" . $autoBill . "'")->fetchColumn();
+dc_check('自动开票合规保护与执行', ($autoInvoice['issued'] ?? []) !== [] && $autoBillInvoice !== '');
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
