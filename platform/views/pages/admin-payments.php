@@ -17,6 +17,12 @@ echo CuiPageHeader::render([
 ]);
 if ($ok !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($ok) . '</div>'; }
 if ($err !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($err) . '</div>'; }
+$paymentReadiness = (new PaymentLiveReadinessService())->readiness();
+echo '<div class="callout ' . (($paymentReadiness['mode'] ?? 'mock') === 'live' ? 'warn' : '') . '"><b>支付模式：</b>' . CuiHtml::e((string) $paymentReadiness['mode']) . ' · ';
+foreach ((array) ($paymentReadiness['providers'] ?? []) as $provider => $state) {
+    echo '<span class="badge ' . (!empty($state['ready']) ? 'ok' : 'warn') . '">' . CuiHtml::e($provider) . ' ' . (!empty($state['ready']) ? '就绪' : '缺配置') . '</span> ';
+}
+echo '</div>';
 echo '<div class="callout warn"><b>生产边界：</b>沙箱支付不产生真实扣款；上线需持牌支付机构、回调验签、清算对账与退款审批。</div>';
 echo '<div class="kpis"><div class="kpi"><b>¥' . number_format($recon['payments'], 2) . '</b><span>成功支付</span></div><div class="kpi"><b>¥' . number_format($recon['splits'], 2) . '</b><span>已分账</span></div><div class="kpi ' . (abs($recon['diff']) < 0.01 ? '' : 'amber') . '"><b>' . number_format($recon['diff'], 2) . '</b><span>对账差</span></div><div class="kpi"><b>' . count($payments) . '</b><span>支付单</span></div></div>';
 
