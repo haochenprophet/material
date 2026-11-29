@@ -167,6 +167,10 @@ if ($detail === null) {
     }
     echo '</ol></div>';
 
+    if ($isOwner && (string) $rfq['status'] === 'open') {
+        echo '<div class="demand-block"><h3>成交推进</h3><p class="hint">供应商报价后，进入 RFQ 页面比价、授标；授标成功会自动生成订单并回写本需求 Trace。</p>'
+            . '<a class="btn btn-primary" href="' . $e('/buyer/rfqs?rfq_no=' . rawurlencode((string) $rfq['rfq_no'])) . '">进入比价 / 授标</a></div>';
+    }
     if (($isOwner || !empty($model['can_review'])) && (string) $rfq['status'] !== 'closed') {
         echo '<div class="demand-block"><h3>关闭需求</h3><form method="post" action="' . Cui::url('/demands/close') . '" class="demand-inline-form">' . Cui::csrfField()
             . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'

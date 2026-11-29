@@ -80,6 +80,10 @@ $quoted = $service->quote((string) $created['rfq_no'], [
 $detail = $repo->findDemand((string) $created['rfq_no']);
 dc_check('供应商报价落库', count($detail['quotes'] ?? []) === 1 && (float) $detail['quotes'][0]['total_amount'] > 0);
 dc_check('报价写入 Trace', in_array('quoted', array_column($detail['events'], 'event_type'), true));
+$repo->recordAward((string) $created['rfq_no'], ['mode' => 'auto', 'awarded' => true, 'totals' => ['total' => 36000]], 7);
+$repo->recordOrders((string) $created['rfq_no'], [['order_no' => 'SO-DEMAND-1']], 7);
+$afterAward = $repo->events((string) $created['rfq_no']);
+dc_check('授标与订单写入 Trace', in_array('awarded', array_column($afterAward, 'event_type'), true) && in_array('ordered', array_column($afterAward, 'event_type'), true));
 
 $page = $service->pageData(['id' => 1, 'name' => '平台运营', 'role' => 'admin'], ['tab' => 'review']);
 dc_check('平台审核页模型', ($page['can_review'] ?? false) === true && array_key_exists('detail', $page));

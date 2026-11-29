@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T10:12:54+08:00",
+    "generated_at": "2026-11-29T10:17:47+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1692,9 +1692,9 @@
             "mtime": "2026-11-26T23:49:08+08:00"
         },
         "app/Repository/PdoDemandCenterRepository.php": {
-            "size": 32343,
-            "sha256": "977e01a01df20a99f006f964b4bac573a181a6bdd57f2c14eb973205649903ad",
-            "mtime": "2026-11-29T10:06:35+08:00"
+            "size": 33530,
+            "sha256": "b5f54e6b237af992f77b690231cc79738de5b63135dfc87658a75c0db35ffd91",
+            "mtime": "2026-11-29T10:17:29+08:00"
         },
         "app/Repository/PdoEnterprise360Repository.php": {
             "size": 6555,
@@ -2017,9 +2017,9 @@
             "mtime": "2026-11-29T04:04:31+08:00"
         },
         "app/Router.php": {
-            "size": 299784,
-            "sha256": "c1d317f4f3544500792a0b5303240ec802da45a83e5b45018bb50d5255f50e8c",
-            "mtime": "2026-11-29T10:03:53+08:00"
+            "size": 300462,
+            "sha256": "0b4d287d3ea69a457b218345ccfeb6c7d5331d7ee2d813744380c7c44562aa37",
+            "mtime": "2026-11-29T10:17:30+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -4492,9 +4492,9 @@
             "mtime": "2026-11-25T23:19:59+08:00"
         },
         "docs/DEMAND-CENTER.md": {
-            "size": 7954,
-            "sha256": "f71f7cd4404f63bc0ff5fcb316a21c118ea651571d1f47f78d0e5c8931f427dc",
-            "mtime": "2026-11-29T10:12:52+08:00"
+            "size": 8012,
+            "sha256": "46deb5cc25cd1a2481d3031c954c1e736582ae58974e0ce6e733ee8561671844",
+            "mtime": "2026-11-29T10:17:46+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -5524,7 +5524,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T10:09:46+08:00"
+            "mtime": "2026-11-29T10:14:33+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7807,9 +7807,9 @@
             "mtime": "2026-11-29T10:04:30+08:00"
         },
         "tests/demand-center.php": {
-            "size": 8990,
-            "sha256": "da12af02056cffd00bb44a6a9750ce782863a0c965caaa143d447262dc350bbe",
-            "mtime": "2026-11-29T10:12:48+08:00"
+            "size": 9436,
+            "sha256": "234f621d737e66ab59befffd9055a335c40324afab270f94522ebec20d128ad3",
+            "mtime": "2026-11-29T10:17:34+08:00"
         },
         "tests/deploy.php": {
             "size": 2606,
@@ -9482,9 +9482,9 @@
             "mtime": "2026-11-28T13:00:11+08:00"
         },
         "views/pages/demand-center.php": {
-            "size": 15927,
-            "sha256": "e7d421878c06e0705a90c9574fcb012bcffc2426cda5ba4f999718c1de90703d",
-            "mtime": "2026-11-29T10:12:32+08:00"
+            "size": 16347,
+            "sha256": "7516503de0327e72cdf7e75afea1cb4dc24460c8a5f7db0a8249999f2e25e35c",
+            "mtime": "2026-11-29T10:17:39+08:00"
         },
         "views/pages/detail.php": {
             "size": 33572,

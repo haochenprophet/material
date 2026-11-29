@@ -3808,10 +3808,12 @@ final class CuiRouter
                     ? '授标完成（' . $result['mode'] . '）：合计 ¥' . number_format((float) ($result['totals']['total'] ?? 0), 2)
                     : '未授标：' . (string) ($result['award']['notice'] ?? '无有效报价');
                 if (($result['awarded'] ?? false) === true) {
+                    try { (new PdoDemandCenterRepository($pdo))->recordAward($rfqNo, $result, $buyerId); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
                     try {
                         $orders = (new RfqOrderService($pdo))->convert($rfqNo, $result, $buyerId);
                         if ($orders !== []) {
                             $message .= '；订单 ' . implode('、', array_map(static fn (array $o): string => (string) $o['order_no'], $orders));
+                            try { (new PdoDemandCenterRepository($pdo))->recordOrders($rfqNo, $orders, $buyerId); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
                         }
                     } catch (Throwable $e) { $message .= '；订单转换失败：' . UserError::message($e, '请稍后重试'); }
                 }
@@ -4147,10 +4149,12 @@ final class CuiRouter
                         ? '授标完成（' . $result['mode'] . '）：合计 ¥' . number_format((float) ($result['totals']['total'] ?? 0), 2)
                         : '未授标：' . (string) ($result['award']['notice'] ?? '无有效报价');
                     if (($result['awarded'] ?? false) === true) {
+                        try { (new PdoDemandCenterRepository($pdo))->recordAward($rfqNo, $result, $buyerId); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
                         try {
                             $orders = (new RfqOrderService($pdo))->convert($rfqNo, $result, $buyerId);
                             if ($orders !== []) {
                                 $message .= '；订单 ' . implode('、', array_map(static fn (array $o): string => (string) $o['order_no'], $orders));
+                                try { (new PdoDemandCenterRepository($pdo))->recordOrders($rfqNo, $orders, $buyerId); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
                             }
                         } catch (Throwable $e) { $message .= '；订单转换失败：' . UserError::message($e, '请稍后重试'); }
                     }

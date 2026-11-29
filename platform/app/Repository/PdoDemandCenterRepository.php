@@ -366,6 +366,26 @@ final class PdoDemandCenterRepository
         ], $stmt->fetchAll(PDO::FETCH_ASSOC) ?: []);
     }
 
+    /** 既有 RFQ 授标后补写需求 Trace；无扩展档的普通 RFQ 直接忽略。 */
+    public function recordAward(string $rfqNo, array $result, int $actorId): void
+    {
+        if ($this->profile($rfqNo) === null) { return; }
+        $total = (float) ($result['totals']['total'] ?? 0);
+        $this->event($rfqNo, 'awarded', $actorId, 'buyer', '买家已完成授标' . ($total > 0 ? '：合计 ¥' . number_format($total, 2) : ''), [
+            'award_mode' => (string) ($result['mode'] ?? ''),
+            'awarded' => (bool) ($result['awarded'] ?? false),
+        ]);
+    }
+
+    /** 授标转订单后补写需求 Trace；无扩展档直接忽略。 */
+    public function recordOrders(string $rfqNo, array $orders, int $actorId): void
+    {
+        if ($orders === [] || $this->profile($rfqNo) === null) { return; }
+        $nos = array_values(array_filter(array_map(static fn (array $row): string => (string) ($row['order_no'] ?? ''), $orders), static fn (string $v): bool => $v !== ''));
+        if ($nos === []) { return; }
+        $this->event($rfqNo, 'ordered', $actorId, 'buyer', '已生成成交订单：' . implode('、', $nos), ['order_nos' => $nos]);
+    }
+
     /**
      * 供应商报价：基于需求行生成 RfqQuote，价格从提交的 price_{line_no} 读取。
      *

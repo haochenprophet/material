@@ -47,7 +47,8 @@
   → 需求广场（approved + open）
   → 供应商承接 → Trace: claimed
   → 供应商报价（按行单价）→ sc_rfq_quote + Trace: quoted
-  → 买家在现有 RFQ / 比价 / 合同 / 订单页面继续授标与闭环
+  → 买家在现有 RFQ / 比价页面授标，授标成功回写 Trace: awarded
+  → 授标自动转换订单，回写 Trace: ordered
   → 发布方关闭需求 → RFQ closed + Trace: closed
 ```
 
@@ -152,7 +153,7 @@ Tabs：需求广场 / 我发布的 / 平台审核（admin）
 ## 10. 验收
 
 ```text
-php platform/tests/demand-center.php     16 PASS
+php platform/tests/demand-center.php     17 PASS
 php platform/tests/demand-center-ui.php   6 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
