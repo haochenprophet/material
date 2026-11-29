@@ -84,7 +84,9 @@ final class DemandFinanceService
         foreach ($items as $item) {
             try { $billing->syncFromDemand((string) $item['rfq_no']); } catch (Throwable) { /* 单条失败不阻断 */ }
         }
-        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'bills' => $billing->listByBuyer($buyerId, 100), 'billing_summary' => $billing->summary($buyerId), 'source' => 'database'];
+        $arAp = new DemandArApService($this->pdo);
+        $arAp->syncBuyer($buyerId);
+        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'bills' => $billing->listByBuyer($buyerId, 100), 'billing_summary' => $billing->summary($buyerId), 'ar_ap' => $arAp->listByBuyer($buyerId, 100), 'ar_ap_summary' => $arAp->summary($buyerId), 'source' => 'database'];
     }
 
     /** @return array<string,mixed>|null */

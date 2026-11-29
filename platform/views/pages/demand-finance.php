@@ -73,6 +73,43 @@ if ($bills !== []) {
     }
     echo '</div>';
 }
+if (($model['ar_ap'] ?? []) !== []) {
+    $canManage = in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true);
+    echo '<div class="service-panel"><div class="section-head"><h2>应收 / 应付子账</h2><span>账单 → 收款/退款/红冲 → 应付付款</span></div>';
+    $rows = [];
+    foreach ($model['ar_ap'] as $ar) {
+        $ap = $ar['payable'] ?? [];
+        $rows[] = [$e($ar['bill_no']), $e($ar['rfq_no']), Cui::money((float) $ar['amount']), Cui::money((float) $ar['received_amount']), Cui::money((float) $ar['amount'] - (float) $ar['received_amount']), CuiBadge::render((string) $ar['status'], in_array((string) $ar['status'], ['settled'], true) ? 'ok' : 'warn'), Cui::money((float) ($ap['paid_amount'] ?? 0)), $e($ap['status'] ?? 'open'), $e($ar['due_date'] ?: '—')];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['账单', '需求', '应收金额', '已收', '未收', '应收状态', '应付已付', '应付状态', '到期日'], $rows) . '</div>';
+    if ($canManage) {
+        foreach ($model['ar_ap'] as $ar) {
+            $billNo = (string) $ar['bill_no'];
+            if ((string) $ar['status'] !== 'settled') {
+                echo '<form method="post" action="' . Cui::url('/demands/ar/receipt') . '" class="demand-inline-form">' . Cui::csrfField()
+                    . '<input type="hidden" name="bill_no" value="' . $e($billNo) . '">'
+                    . '<input class="input" type="number" min="0.01" step="0.01" name="amount" placeholder="收款金额">'
+                    . '<input class="input" name="note" placeholder="收款备注">'
+                    . CuiButton::render(['label' => '登记收款', 'type' => 'submit']) . '</form>';
+                echo '<form method="post" action="' . Cui::url('/demands/ar/refund') . '" class="demand-inline-form">' . Cui::csrfField()
+                    . '<input type="hidden" name="bill_no" value="' . $e($billNo) . '">'
+                    . '<select class="input" name="type"><option value="refund">退款</option><option value="red">红冲</option></select>'
+                    . '<input class="input" type="number" min="0.01" step="0.01" name="amount" placeholder="冲账金额">'
+                    . '<input class="input" name="note" placeholder="冲账备注">'
+                    . CuiButton::render(['label' => '登记冲账', 'type' => 'submit']) . '</form>';
+            }
+            $ap = $ar['payable'] ?? [];
+            if (($ap['status'] ?? 'open') !== 'settled') {
+                echo '<form method="post" action="' . Cui::url('/demands/ap/pay') . '" class="demand-inline-form">' . Cui::csrfField()
+                    . '<input type="hidden" name="bill_no" value="' . $e($billNo) . '">'
+                    . '<input class="input" type="number" min="0.01" step="0.01" name="amount" placeholder="付款金额">'
+                    . '<input class="input" name="note" placeholder="付款备注">'
+                    . CuiButton::render(['label' => '登记应付付款', 'type' => 'submit']) . '</form>';
+            }
+        }
+    }
+    echo '</div>';
+}
 if (($model['matches'] ?? []) !== []) {
     echo '<div class="service-panel"><div class="section-head"><h2>多单匹配</h2><span>需求预算 / 合同 / 订单 / 支付</span></div>';
     $rows = [];

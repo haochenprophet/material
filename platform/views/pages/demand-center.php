@@ -61,18 +61,36 @@ if ($importResult !== null) {
 }
 if (($model['import_batch'] ?? null) !== null) {
     $batchModel = $model['import_batch'];
-    echo '<div class="service-panel" id="import-batch"><div class="section-head"><h2>导入批次 #' . (int) ($batchModel['batch']['id'] ?? 0) . ' 批量编辑</h2><span>' . count($batchModel['items'] ?? []) . ' 条需求</span></div>';
-    $batchRows = [];
-    foreach ($batchModel['items'] as $item) {
-        $batchRows[] = [$e($item['rfq_no']), $e($item['title']), $e($item['category_key'] ?: '未分类'), CuiBadge::render((string) ($item['review_status'] ?? ''), 'warn'), $e($item['rfq_status'] ?: '—'), $e($item['deadline'] ?: '—')];
+    echo '<div class="service-panel" id="import-batch"><div class="section-head"><h2>导入批次 #' . (int) ($batchModel['batch']['id'] ?? 0) . ' 逐条编辑</h2><span>' . count($batchModel['items'] ?? []) . ' 条需求</span></div>';
+    $batchPreview = isset($_SESSION['demand_import_batch_preview']) && (int) ($_SESSION['demand_import_batch_preview']['batch_id'] ?? 0) === (int) ($batchModel['batch']['id'] ?? 0) ? $_SESSION['demand_import_batch_preview'] : null;
+    if ($batchPreview !== null) {
+        echo '<div class="alert alert-warn"><b>差异预览：</b>确认后才写库。</div>';
+        $diffRows = [];
+        foreach (($batchPreview['preview']['diffs'] ?? []) as $diff) { $diffRows[] = [$e($diff['rfq_no']), $e($diff['field']), $e($diff['old'] ?: '—'), $e($diff['new'])]; }
+        echo '<div class="table-wrap">' . CuiTable::render(['需求编号', '字段', '原值', '新值'], $diffRows) . '</div>';
+        if (($batchPreview['preview']['errors'] ?? []) !== []) { echo '<div class="alert alert-error">' . implode('<br>', array_map($e, $batchPreview['preview']['errors'])) . '</div>'; }
+        echo '<form method="post" action="' . Cui::url('/demands/import/batch/apply') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
+            . CuiButton::render(['label' => '确认写库', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
     }
-    echo '<div class="table-wrap">' . CuiTable::render(['需求编号', '标题', '品类', '审核', '需求状态', '截止日'], $batchRows) . '</div>';
-    echo '<form method="post" action="' . Cui::url('/demands/import/batch/update') . '" class="demand-form">' . Cui::csrfField()
+    echo '<form method="post" action="' . Cui::url('/demands/import/batch/preview') . '" class="demand-form">' . Cui::csrfField()
         . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
-        . '<div class="demand-form-grid"><label class="filter-group"><span>统一标题（可选）</span><input class="input" name="title" maxlength="160" placeholder="留空不修改"></label>'
-        . '<label class="filter-group"><span>统一品类（可选）</span><input class="input" name="category_key" maxlength="60" placeholder="connector"></label>'
-        . '<label class="filter-group"><span>统一截止日（可选）</span><input class="input" type="date" name="deadline"></label></div>'
-        . '<div class="form-actions">' . CuiButton::render(['label' => '批量更新未审核需求', 'type' => 'submit']) . '<span class="hint">仅更新待审/待补充需求，不会修改已审核/已授标需求。</span></div></form></div>';
+        . '<div class="table-wrap"><table class="trace-table"><thead><tr><th>需求编号</th><th>标题</th><th>品类</th><th>截止日</th><th>审核</th><th>状态</th></tr></thead><tbody>';
+    foreach ($batchModel['items'] as $item) {
+        $rfqNo = (string) $item['rfq_no'];
+        $editable = in_array((string) ($item['review_status'] ?? ''), ['pending', 'needs_changes'], true);
+        echo '<tr><td>' . $e($rfqNo) . '</td>'
+            . '<td><input class="input" name="title[' . $e($rfqNo) . ']" value="' . $e($item['title']) . '" maxlength="160"' . ($editable ? '' : ' disabled') . '></td>'
+            . '<td><input class="input" name="category_key[' . $e($rfqNo) . ']" value="' . $e($item['category_key'] ?: '') . '" maxlength="60"' . ($editable ? '' : ' disabled') . '></td>'
+            . '<td><input class="input" type="date" name="deadline[' . $e($rfqNo) . ']" value="' . $e($item['deadline'] ?: '') . '"' . ($editable ? '' : ' disabled') . '></td>'
+            . '<td>' . CuiBadge::render((string) ($item['review_status'] ?? ''), 'warn') . '</td><td>' . $e($item['rfq_status'] ?: '—') . '</td></tr>';
+    }
+    echo '</tbody></table></div>';
+    echo '<div class="form-actions">' . CuiButton::render(['label' => '预览修改', 'type' => 'submit']) . '<span class="hint">逐条修改，仅待审/待补充需求可编辑。</span></div></form>';
+    echo '<div class="form-actions"><form method="post" action="' . Cui::url('/demands/import/batch/update') . '" class="demand-inline-form">' . Cui::csrfField()
+        . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
+        . '<input class="input" name="title" placeholder="统一标题（可选）"><input class="input" name="category_key" placeholder="统一品类（可选）"><input class="input" type="date" name="deadline">'
+        . CuiButton::render(['label' => '统一批量更新', 'type' => 'submit']) . '</form></div></div>';
 }
 if ($importPreview !== null) {    echo '<div class="service-panel demand-import-preview" id="import-preview"><div class="section-head"><h2>导入预览</h2><span>' . count($importPreview['groups'] ?? []) . ' 条需求 · ' . (int) ($importPreview['rows'] ?? 0) . ' 行物料</span></div>';
     echo '<div class="alert alert-warn">确认后才写入数据库；可先取消返回修改。</div>';

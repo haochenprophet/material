@@ -94,7 +94,7 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 61 项
+tests/demand-center.php                        repo/service 64 项
 tests/demand-center-ui.php                     页面渲染 14 项
 ```
 
@@ -451,14 +451,58 @@ POST /demands/import/batch/update
   sc_demand_billing
 ```
 
-## 18. 验收
+## 18. 第十轮迭代：逐条编辑 + AR/AP + 自动调权
+
+1. **导入逐条编辑与差异预览**
+   - 批次内逐条编辑标题/品类/截止日；
+   - 先预览 old → new，差异确认后写库；
+   - 仅待审/待补充可编辑；
+   - 保留统一批量更新入口。
+
+2. **应收/应付子账**
+   - `sc_demand_receivable` / `sc_demand_payable`；
+   - 账单自动生成 AR/AP；
+   - 支持部分收款、退款/红冲、应付付款；
+   - 状态：open / partial / settled / overdue / void；
+   - 交易流水 `sc_demand_finance_txn`。
+
+3. **A/B 自动调权**
+   - `sc_demand_match_config` 保存当前生效 variant；
+   - `stats()` 按 variant 统计曝光/点击/承接/报价/授标；
+   - `autoTune()` 样本达标后按多维得分切换；
+   - CLI：`php platform/bin/demand-match-tune.php [--execute]`；
+   - 驾驶舱展示 A/B 实验表。
+
+新增路由：
 
 ```text
-php platform/tests/demand-center.php     61 PASS
+POST /demands/import/batch/preview
+POST /demands/import/batch/apply
+POST /demands/ar/receipt
+POST /demands/ar/refund
+POST /demands/ap/pay
+```
+
+新增迁移：
+
+```text
+105_demand_ar_ap.sql
+  sc_demand_receivable
+  sc_demand_payable
+  sc_demand_finance_txn
+106_demand_match_config.sql
+  sc_demand_match_config
+```
+
+## 19. 验收
+
+```text
+php platform/tests/demand-center.php     64 PASS
 php platform/tests/demand-center-ui.php  14 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 php platform/bin/demand-recommend.php     推荐引擎
+php platform/bin/demand-match-tune.php    匹配自动调权
 ```
 
 部署前执行：
@@ -479,6 +523,8 @@ SOURCE database/101_demand_import_items.sql;
 SOURCE database/102_demand_split_award.sql;
 SOURCE database/103_demand_feedback_match.sql;
 SOURCE database/104_demand_experiment_billing.sql;
+SOURCE database/105_demand_ar_ap.sql;
+SOURCE database/106_demand_match_config.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

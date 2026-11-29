@@ -118,6 +118,58 @@ final class DemandImportService
         return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows'], 'batch_id' => $batchId];
     }
 
+    /**
+     * 逐条需求编辑预览：只计算差异，不写库。
+     * @param array<string,array<string,string>> $changes rfq_no => fields
+     * @return array<string,mixed>
+     */
+    public function previewItems(int $batchId, array $changes, array $viewer): array
+    {
+        $data = $this->batch($batchId, $viewer);
+        $items = [];
+        foreach ($data['items'] as $item) { $items[(string) $item['rfq_no']] = $item; }
+        $diffs = []; $errors = [];
+        foreach ($changes as $rfqNo => $fields) {
+            $rfqNo = (string) $rfqNo;
+            $item = $items[$rfqNo] ?? null;
+            if ($item === null) { $errors[] = $rfqNo . '：不属于该批次'; continue; }
+            if (!in_array((string) ($item['review_status'] ?? ''), ['pending', 'needs_changes'], true)) { $errors[] = $rfqNo . '：已审核/已授标，不可编辑'; continue; }
+            foreach (['title' => '标题', 'category_key' => '品类', 'deadline' => '截止日'] as $field => $label) {
+                $new = trim((string) ($fields[$field] ?? ''));
+                if ($new === '') { continue; }
+                if ($field === 'title' && (mb_strlen($new) < 4 || mb_strlen($new) > 160)) { $errors[] = $rfqNo . '：标题需 4–160 字'; continue; }
+                if ($field === 'deadline' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $new) !== 1) { $errors[] = $rfqNo . '：截止日格式非法'; continue; }
+                $old = (string) ($item[$field === 'title' ? 'title' : ($field === 'category_key' ? 'category_key' : 'deadline')] ?? '');
+                if ($old === $new) { continue; }
+                $diffs[] = ['rfq_no' => $rfqNo, 'field' => $label, 'field_key' => $field, 'old' => $old, 'new' => $new];
+            }
+        }
+        return ['batch_id' => $batchId, 'diffs' => $diffs, 'errors' => $errors];
+    }
+
+    /** @param array<string,array<string,string>> $changes @return array<string,mixed> */
+    public function applyItems(int $batchId, array $changes, array $viewer): array
+    {
+        $preview = $this->previewItems($batchId, $changes, $viewer);
+        $updated = 0; $now = date('Y-m-d H:i:s');
+        foreach ($preview['diffs'] as $diff) {
+            $rfqNo = (string) $diff['rfq_no'];
+            if ($diff['field_key'] === 'title') {
+                $this->pdo->prepare('UPDATE sc_rfq SET title=?,updated_at=? WHERE rfq_no=?')->execute([$diff['new'], $now, $rfqNo]);
+                $this->pdo->prepare('UPDATE sc_demand_import_item SET title=? WHERE batch_id=? AND rfq_no=?')->execute([$diff['new'], $batchId, $rfqNo]);
+            } elseif ($diff['field_key'] === 'category_key') {
+                $this->pdo->prepare('UPDATE sc_demand_profile SET category_key=?,updated_at=? WHERE rfq_no=?')->execute([$diff['new'], $now, $rfqNo]);
+            } elseif ($diff['field_key'] === 'deadline') {
+                $this->pdo->prepare('UPDATE sc_rfq SET deadline=?,updated_at=? WHERE rfq_no=?')->execute([$diff['new'], $now, $rfqNo]);
+            }
+            $updated++;
+        }
+        foreach (array_unique(array_column($preview['diffs'], 'rfq_no')) as $rfqNo) {
+            try { (new PdoDemandCenterRepository($this->pdo))->traceEvent((string) $rfqNo, 'import_batch_updated', (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? ''), '导入批次 #' . $batchId . ' 逐条编辑', ['batch_id' => $batchId]); } catch (Throwable) {}
+        }
+        return ['batch_id' => $batchId, 'updated' => $updated, 'diffs' => $preview['diffs'], 'errors' => $preview['errors']];
+    }
+
     /** @return array<string,mixed> */
     public function batch(int $batchId, array $viewer): array
     {

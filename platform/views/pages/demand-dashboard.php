@@ -56,7 +56,17 @@ if (($model['matching'] ?? []) !== [] && (int) ($model['matching']['exposure'] ?
         ['报价', (int) $match['quote'], number_format((float) $match['quote_rate'], 2) . '%'],
         ['授标', (int) $match['award'], number_format((float) $match['award_rate'], 2) . '%'],
     ];
-    echo '<div class="table-wrap">' . CuiTable::render(['事件', '数量', '相对曝光转化'], $matchRows) . '</div></div>';
+    echo '<div class="table-wrap">' . CuiTable::render(['事件', '数量', '相对曝光转化'], $matchRows) . '</div>';
+    $experiment = $model['matching']['experiment'] ?? [];
+    if (($experiment['variants'] ?? []) !== []) {
+        echo '<div class="section-head"><h3>A/B 实验</h3><span>当前生效 variant ' . $e((string) ($model['matching']['active_variant'] ?? 'A')) . '</span></div>';
+        $abRows = [];
+        foreach ($experiment['variants'] as $variant => $v) {
+            $abRows[] = [$e((string) $variant), (int) ($v['exposure'] ?? 0), (float) ($v['claim_rate'] ?? 0) . '%', (float) ($v['quote_rate'] ?? 0) . '%', (float) ($v['award_rate'] ?? 0) . '%'];
+        }
+        echo '<div class="table-wrap">' . CuiTable::render(['Variant', '曝光', '承接率', '报价率', '授标率'], $abRows) . '</div>';
+    }
+    echo '</div>';
 }
 if (($model['series'] ?? []) !== []) {    echo '<div class="service-panel"><div class="section-head"><h2>每日需求趋势</h2><span>最近 60 天有数据日期</span></div>';
     $seriesRows = [];

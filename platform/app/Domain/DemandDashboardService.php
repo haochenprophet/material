@@ -78,6 +78,8 @@ final class DemandDashboardService
             'contracted' => $summary['contract_count'], 'ordered' => $summary['order_count'],
         ];
         $matching = (new PdoDemandRecommendationEventRepository($this->pdo))->stats();
+        $matching['experiment'] = (new DemandMatchingExperimentService($this->pdo))->stats();
+        $matching['active_variant'] = (new DemandMatchingExperimentService($this->pdo))->activeVariant();
         return ['summary' => $summary, 'categories' => $categories, 'recent' => $recent, 'series' => $series, 'funnel' => $funnel, 'matching' => $matching, 'filters' => $filters, 'source' => 'database'];
     }
 
