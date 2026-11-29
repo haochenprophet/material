@@ -63,5 +63,11 @@ for ($i = 1; $i <= 501; $i++) {
 $r = BomCsvParser::parse($csv);
 check('超过 500 行报错', count($r['errors']) > 0 && $r['count'] === 500);
 
+$tmp = tempnam(sys_get_temp_dir(), 'bomup');
+file_put_contents($tmp, "mpn,qty,desc\nTE-UP,12,conn\nSTM-UP,3,mcu\n");
+$upload = (new BomUploadService(new LocalStorage()))->handle(['name' => 'test.csv', 'tmp_name' => $tmp, 'error' => UPLOAD_ERR_OK, 'size' => filesize($tmp)]);
+@unlink($tmp);
+check('上传结果携带解析行', ($upload['ok'] ?? false) === true && ($upload['count'] ?? 0) === 2 && ($upload['lines'][0]['mpn'] ?? '') === 'TE-UP');
+
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);

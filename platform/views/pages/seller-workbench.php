@@ -25,6 +25,21 @@ foreach ($rows as $r) {
     if ($st === 'rejected') { $rejected++; }
     if ($st === 'listed') { $listed++; }
 }
+$quotePending = 0; $orderPending = 0;
+if ($dbReady) {
+    try {
+        $pdo = Database::pdo();
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM sc_rfq_quote WHERE supplier_id=? AND status IN (\'submitted\',\'accepted\')');
+        $stmt->execute([(int) (Auth::id() ?? 0)]);
+        $quotePending = (int) $stmt->fetchColumn();
+        $supplierCode = (string) ($pdo->query('SELECT code FROM sc_supplier WHERE id=' . (int) (Auth::id() ?? 0) . ' LIMIT 1')->fetchColumn() ?: '');
+        if ($supplierCode !== '') {
+            $stmt = $pdo->prepare("SELECT COUNT(*) FROM sc_trade_order WHERE seller_code=? AND status IN ('pending_confirm','confirmed','shipped')");
+            $stmt->execute([$supplierCode]);
+            $orderPending = (int) $stmt->fetchColumn();
+        }
+    } catch (Throwable) { $quotePending = 0; $orderPending = 0; }
+}
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '卖家工作台']]);
 echo CuiPageHeader::render([
     'title' => '卖家工作台',
@@ -42,6 +57,8 @@ if (!$dbReady) {
     echo '<div class="alert alert-warn">当前账号未绑定商家店铺，请先完成商家认证或联系运营。</div>';
 }
 if ($notice !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($notice) . '</div>'; }
+$nextAction = $quotePending > 0 ? ['label' => '处理 ' . $quotePending . ' 条报价', 'href' => '/demands?tab=square'] : ($orderPending > 0 ? ['label' => '跟进 ' . $orderPending . ' 个订单', 'href' => '/seller/orders'] : ($pending > 0 ? ['label' => '跟进 ' . $pending . ' 条待审提报', 'href' => '/seller/listings'] : ['label' => '提交物料', 'href' => '/seller/listings/new']));
+echo '<div class="seller-priority"><div><span class="cat-kicker">SELLER NEXT STEP</span><b>今天先做</b><span>待报价 ' . $quotePending . ' · 进行中订单 ' . $orderPending . ' · 待审提报 ' . $pending . ' · 待结算 ' . ($finance !== null ? Cui::money((float) $finance['settle_pending']) : 'N/A') . '</span></div><a class="btn btn-primary" href="' . Cui::url($nextAction['href']) . '">' . CuiHtml::e($nextAction['label']) . ' →</a></div>';
 echo '<div class="kpis">'
     . '<div class="kpi"><b>' . $pending . '</b><span>待审核</span><em>需要跟进</em></div>'
     . '<div class="kpi"><b>' . $rejected . '</b><span>已驳回</span><em>查看原因</em></div>'

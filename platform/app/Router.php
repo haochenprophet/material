@@ -2804,6 +2804,7 @@ final class CuiRouter
             $service = new BomUploadService(new LocalStorage());
             $result = $service->handle(is_array($_FILES['file'] ?? null) ? $_FILES['file'] : []);
             if ($result['ok']) {
+                $_SESSION['bom_upload_result'] = ['count' => (int) $result['count'], 'key' => (string) $result['key'], 'lines' => (array) ($result['lines'] ?? []), 'at' => date('Y-m-d H:i:s')];
                 Cui::flash('bom_result', '已解析 ' . (int) $result['count'] . ' 行，原件已存储：' . $result['key']);
             } else {
                 $first = $result['errors'][0]['message'] ?? ($result['message'] ?? '上传失败');

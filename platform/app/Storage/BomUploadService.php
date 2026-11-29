@@ -50,6 +50,6 @@ final class BomUploadService
             ];
         }
         $key = $this->storage->put($contents, 'csv');
-        return ['ok' => true, 'count' => $parsed['count'], 'key' => $key, 'errors' => []];
+        return ['ok' => true, 'count' => $parsed['count'], 'key' => $key, 'errors' => [], 'lines' => array_slice($parsed['lines'], 0, 200), 'delimiter' => $parsed['delimiter']];
     }
 }

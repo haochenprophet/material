@@ -12,6 +12,17 @@ if ($uploadOk !== null) {
 if ($uploadError !== null) {
     echo '<div class="alert alert-error">' . CuiHtml::e($uploadError) . '</div>';
 }
+$bomUpload = $_SESSION['bom_upload_result'] ?? null;
+if (is_array($bomUpload) && (int) ($bomUpload['count'] ?? 0) > 0) {
+    echo '<section class="service-panel bom-upload-result"><div class="section-head"><h2>本次上传 BOM</h2><span>' . (int) $bomUpload['count'] . ' 行 · ' . CuiHtml::e((string) ($bomUpload['at'] ?? '')) . '</span></div>';
+    echo '<div class="kpis"><div class="kpi"><b>' . (int) $bomUpload['count'] . '</b><span>解析行数</span><em>原文件已保存</em></div><div class="kpi"><b>' . count((array) ($bomUpload['lines'] ?? [])) . '</b><span>当前展示行</span><em>最多 200 行</em></div><div class="kpi"><b>待匹配</b><span>下一步</span><em>库存/价格/交期</em></div></div>';
+    $rows = [];
+    foreach (array_slice((array) ($bomUpload['lines'] ?? []), 0, 10) as $line) {
+        $rows[] = [CuiHtml::e((string) ($line['line'] ?? '')), CuiHtml::e((string) ($line['mpn'] ?? '')), CuiHtml::e((string) ($line['qty'] ?? '')), CuiHtml::e((string) ($line['desc'] ?? ''))];
+    }
+    echo CuiTable::render(['行', 'MPN/型号', '数量', '说明'], $rows);
+    echo '<div class="form-actions">' . CuiButton::render(['label' => '用这批 BOM 发布需求', 'variant' => 'primary', 'href' => '/demands?tab=publish']) . CuiButton::render(['label' => '重新上传', 'href' => '#bom-upload']) . '<span class="hint">真实匹配库存/替代料/报价将在下一步完成。</span></div></section>';
+}
 echo CuiPageHeader::render([
     'title' => 'BOM 配单',
     'subtitle' => '上传 BOM → 自动匹配 → 人工复核 → 生成报价；缺料给替代。',
