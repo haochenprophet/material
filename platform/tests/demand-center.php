@@ -453,6 +453,8 @@ $enterpriseOverview = (new EnterpriseProcurementOverviewService($pdo))->overview
 dc_check('企业采购实时概览', is_array($enterpriseOverview) && array_key_exists('year_amount', $enterpriseOverview) && array_key_exists('pending_quotes', $enterpriseOverview) && is_array($enterpriseOverview['recent']));
 $projectOverview = (new ProjectPortfolioOverviewService($pdo))->overview();
 dc_check('项目组合实时概览', is_array($projectOverview) && array_key_exists('projects', $projectOverview) && array_key_exists('shortage_lines', $projectOverview));
+$supplyOverview = (new SupplyChainOverviewService($pdo))->overview();
+dc_check('供应链控制台实时概览', is_array($supplyOverview) && array_key_exists('inventory_value', $supplyOverview) && array_key_exists('quality_fail', $supplyOverview));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

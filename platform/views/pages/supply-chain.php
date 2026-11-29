@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+$supplyOverview = ['projects' => [], 'active_projects' => 0, 'open_demands' => 0, 'shortage_lines' => 0, 'inventory_value' => 0.0, 'available_qty' => 0.0, 'quality_fail' => 0, 'production_open' => 0, 'source' => 'demo'];
+if (Database::configured()) {
+    try { $supplyOverview = (new SupplyChainOverviewService(Database::pdo()))->overview(); } catch (Throwable) {}
+}
+
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '项目中心', 'href' => '/projects'], ['label' => '供应链控制台']]);
 echo CuiPageHeader::render([
     'title' => '供应链控制台',
@@ -8,7 +13,22 @@ echo CuiPageHeader::render([
     'actions' => [CuiButton::render(['label' => '项目中心', 'icon' => 'file', 'href' => '/projects']), CuiButton::render(['label' => '导出演示', 'icon' => 'upload'])],
 ]);
 
-echo '<div class="kpis"><div class="kpi"><b>100</b><span>需求数量</span><em>TE-170364-1</em></div><div class="kpi"><b>85</b><span>批次库存</span><em>LOT-001</em></div><div class="kpi"><b>10</b><span>已预留</span><em>可用 75</em></div><div class="kpi"><b>1</b><span>质量异常</span><em>FQC 虚焊</em></div></div>';
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $supplyOverview['active_projects'] . '</b><span>进行中项目</span><em>数据库实时</em></div><div class="kpi"><b>' . (int) $supplyOverview['open_demands'] . '</b><span>未满足需求</span><em>项目需求行</em></div><div class="kpi"><b>' . Cui::money((float) $supplyOverview['inventory_value']) . '</b><span>库存价值</span><em>可用 ' . number_format((float) $supplyOverview['available_qty'], 0) . '</em></div><div class="kpi"><b>' . (int) $supplyOverview['shortage_lines'] . '</b><span>缺料行</span><em>质检异常 ' . (int) $supplyOverview['quality_fail'] . '</em></div></div>';
+
+if (($supplyOverview['projects'] ?? []) !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h3>项目供需缺口</h3><span>' . count($supplyOverview['projects']) . ' 个项目 · 生产工单 ' . (int) $supplyOverview['production_open'] . '</span></div>';
+    $rows = [];
+    foreach ($supplyOverview['projects'] as $project) {
+        $rows[] = [
+            '<a href="' . Cui::url('/projects/' . (int) $project['id']) . '"><b>' . CuiHtml::e((string) ($project['code'] ?? '')) . '</b></a>',
+            CuiHtml::e((string) ($project['name'] ?? '')),
+            (int) ($project['open_demands'] ?? 0),
+            (int) ($project['shortage_lines'] ?? 0) > 0 ? CuiBadge::render('缺料 ' . (int) $project['shortage_lines'], 'warn') : '—',
+            (int) ($project['pending_events'] ?? 0),
+        ];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['项目', '名称', '未满足需求', '缺料', '待处理事件'], $rows) . '</div></section>';
+}
 
 echo '<div class="account-grid">';
 echo '<a class="account-card" href="/projects"><span>' . Cui::icon('file') . '</span><b>需求</b><small>项目 / BOM / 交期</small><i>→</i></a>';
