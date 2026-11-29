@@ -461,6 +461,8 @@ $invoiceOverview = (new InvoiceBillingOverviewService($pdo))->overview();
 dc_check('账单发票联动概览', is_array($invoiceOverview) && array_key_exists('pending_bills', $invoiceOverview) && array_key_exists('blue', $invoiceOverview['summary']));
 $cardHtml = CuiProductCard::render(['id' => 'p1', 'title' => 'TE 连接器', 'spec' => 'TE-1', 'price' => '¥1.75', 'stock' => '库存 100', 'lead_days' => 3, 'location' => '华强北']);
 dc_check('搜索结果卡展示交期', str_contains($cardHtml, '交期 3 天'));
+$channelRecon = (new PaymentChannelReconcileService($pdo))->reconcile();
+dc_check('支付渠道对账', is_array($channelRecon) && array_key_exists('findings', $channelRecon) && array_key_exists('gateway_paid', $channelRecon) && array_key_exists('clean', $channelRecon));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

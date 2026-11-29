@@ -298,6 +298,17 @@ if (($model['automation_runs'] ?? []) !== []) {
     foreach ($model['automation_runs'] as $run) { $rows[] = [$e($run['run_no']), $e($run['trigger_type']), CuiBadge::render((string) $run['status'], $run['status'] === 'success' ? 'ok' : 'warn'), (int) $run['duration_ms'] . ' ms', $e((string) ($run['error_message'] ?? ''))]; }
     echo '<div class="table-wrap">' . CuiTable::render(['运行号', '触发', '状态', '耗时', '错误'], $rows) . '</div></div>';
 }
+if (($model['channel_recon'] ?? []) !== []) {
+    $recon = $model['channel_recon'];
+    echo '<div class="service-panel"><div class="section-head"><h2>渠道对账</h2><span>网关支付 ↔ 交易支付单</span></div>';
+    echo '<div class="kpis"><div class="kpi"><b>' . (int) ($recon['gateway_paid'] ?? 0) . '</b><span>网关已支付</span><em>待核对</em></div><div class="kpi"><b>' . (int) ($recon['trade_captured'] ?? 0) . '</b><span>交易已扣款</span><em>trade payment</em></div><div class="kpi"><b>' . count((array) ($recon['findings'] ?? [])) . '</b><span>差异数</span><em>' . (!empty($recon['clean']) ? '已对平' : '需处理') . '</em></div></div>';
+    if (($recon['findings'] ?? []) !== []) {
+        $rows = [];
+        foreach ($recon['findings'] as $finding) { $rows[] = [CuiHtml::e((string) ($finding['code'] ?? '')), CuiHtml::e((string) ($finding['provider'] ?? '')), CuiHtml::e((string) ($finding['out_trade_no'] ?? '')), Cui::money((float) ($finding['amount'] ?? 0)), CuiHtml::e((string) ($finding['message'] ?? ''))]; }
+        echo '<div class="table-wrap">' . CuiTable::render(['差异码', '渠道', '商户订单', '金额', '说明'], $rows) . '</div>';
+    } else { echo '<p class="hint">网关已支付订单都能匹配到交易支付单，金额一致。</p>'; }
+    echo '</div>';
+}
 if (($model['matches'] ?? []) !== []) {
     echo '<div class="service-panel"><div class="section-head"><h2>多单匹配</h2><span>需求预算 / 合同 / 订单 / 支付</span></div>';
     $rows = [];
