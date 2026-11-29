@@ -18,3 +18,6 @@
 - 保留 CSP nonce、X-Frame-Options、Referrer-Policy、Permissions-Policy。
 - 实测首页响应头存在 COOP/CORP。
 
+
+安全回归：tests/security-hardening.php 18 PASS（含 COOP/CORP、支付回调 1MB 上限、微信原始报文验签）。
+
