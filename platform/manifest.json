@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T04:22:01+08:00",
+    "generated_at": "2026-11-30T04:26:33+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5701,6 +5701,11 @@
             "sha256": "7abffcd09d738132c738f04b473de61cf7133eed33d742ec001eb2f04b5248af",
             "mtime": "2026-11-25T12:07:02+08:00"
         },
+        "docs/NIGHT-SHIFT-REPORT.md": {
+            "size": 3594,
+            "sha256": "7e00e66602a94842cab5618a4ba908bd3056a5fbf0262b765db6d4abce0dc05b",
+            "mtime": "2026-11-30T04:20:45+08:00"
+        },
         "docs/OBSERVABILITY-METRICS.md": {
             "size": 726,
             "sha256": "f31e5662945fcb79d10d54bb04418259f0fab51cf6887581208e2d5b7440cc38",
@@ -6074,7 +6079,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T04:17:57+08:00"
+            "mtime": "2026-11-30T04:22:32+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9977,9 +9982,9 @@
             "mtime": "2026-11-30T02:24:48+08:00"
         },
         "views/pages/admin.php": {
-            "size": 4787,
-            "sha256": "67ec3732953d37248ce8d1d4e11ba369d9702cee94dba52541f836da3e79b8ea",
-            "mtime": "2026-11-30T04:02:47+08:00"
+            "size": 5148,
+            "sha256": "52aca88db18be8c1a339706fa57bb64299b834c462140b85c8726a3259c770a9",
+            "mtime": "2026-11-30T04:25:16+08:00"
         },
         "views/pages/analytics.php": {
             "size": 3429,
