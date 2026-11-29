@@ -435,6 +435,14 @@ $gwReplay = $gateway->simulate((string) ($gwOrder['out_trade_no'] ?? ''), true);
 $gwNotifyAfterReplay = (int) $pdo->query("SELECT COUNT(*) FROM sc_payment_gateway_notify WHERE signature_valid=1")->fetchColumn();
 dc_check('支付回调重放幂等', !empty($gwReplay['duplicate']) && $gwNotifyAfterReplay === $gwNotify);
 $gwRefund = $gateway->refund((string) ($gwOrder['out_trade_no'] ?? ''), 30, '测试部分退款', $financeRole);
+$absBill = 'BILL-GW-ABS';
+$pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,?,?,?)")
+    ->execute([$absBill, $batchRfq, '', 'SO-GW-ABS', 7, '回调测试', 50, 'CNY', 0.13, 5.75, 'issued', date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+putenv('PAYMENT_NOTIFY_BASE_URL=https://pay.example.test');
+$absOrder = $gateway->createForBill($absBill, 'wechat', $financeRole);
+putenv('PAYMENT_NOTIFY_BASE_URL');
+$absRaw = json_decode((string) ($absOrder['raw_request'] ?? '{}'), true);
+dc_check('支付回调绝对地址', str_starts_with((string) ($absRaw['notify_url'] ?? ''), 'https://pay.example.test/demands/pay/notify/'));
 $wechatOrder = $gateway->createForBill('BILL-GW-TEST', 'wechat', $financeRole);
 $unionPayOrder = $gateway->createForBill('BILL-GW-TEST', 'unionpay', $financeRole);
 $invalidNotify = false;

@@ -9,6 +9,14 @@
 php platform/bin/payment-live-check.php
 ```
 
+回调地址必须是公网 HTTPS 绝对地址：
+
+```powershell
+PAYMENT_NOTIFY_BASE_URL=https://your-domain.example
+```
+
+未配置时按当前请求 Host 生成；生产建议显式配置，避免反代 Host 不一致。
+
 要求：
 
 ```text

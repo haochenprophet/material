@@ -44,7 +44,9 @@ final class MockPaymentGatewayService
             'actor' => 'user:' . (int) ($viewer['id'] ?? 0),
         ]);
         if ($existing !== null) { return $existing + ['payment' => $created['payment'] ?? [], 'duplicate' => true]; }
-        $notifyUrl = '/demands/pay/notify/' . rawurlencode($providerCode);
+        $notifyPath = '/demands/pay/notify/' . rawurlencode($providerCode);
+        $notifyBase = rtrim((string) (getenv('PAYMENT_NOTIFY_BASE_URL') ?: ''), '/');
+        $notifyUrl = $notifyBase !== '' ? $notifyBase . $notifyPath : Cui::absoluteUrl($notifyPath);
         $result = $provider->create([
             'out_trade_no' => $outTradeNo, 'amount' => (float) $billing['amount'],
             'subject' => '需求账单 ' . $billNo, 'notify_url' => $notifyUrl,
