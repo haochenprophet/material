@@ -18,6 +18,8 @@ mode=live 时三家 provider ready=true
 
 检查项：
 
+`payment-live-check.php` 会把每次检查写入 `sc_payment_readiness_check`，运营后台可查看最近 5 次快照。
+
 | 渠道 | 必需配置 |
 |---|---|
 | 支付宝 | app_id、private_key_path、alipay_public_key_path |

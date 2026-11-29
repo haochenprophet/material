@@ -23,6 +23,14 @@ foreach ((array) ($paymentReadiness['providers'] ?? []) as $provider => $state) 
     echo '<span class="badge ' . (!empty($state['ready']) ? 'ok' : 'warn') . '">' . CuiHtml::e($provider) . ' ' . (!empty($state['ready']) ? '就绪' : '缺配置') . '</span> ';
 }
 echo '</div>';
+$readinessHistory = [];
+if (Database::configured()) { try { $readinessHistory = (new PaymentReadinessAuditService(Database::pdo()))->recent(5); } catch (Throwable) {} }
+if ($readinessHistory !== []) {
+    echo '<div class="service-panel"><div class="section-head"><h3>支付就绪检查记录</h3><span>最近 5 次</span></div>';
+    $historyRows = [];
+    foreach ($readinessHistory as $audit) { $historyRows[] = ['#' . (int) $audit['id'], $audit['mode'], (int) $audit['providers_ready'] . '/' . (int) $audit['providers_total'], $audit['created_at']]; }
+    echo CuiTable::render(['ID', '模式', '就绪渠道', '时间'], $historyRows) . '</div>';
+}
 echo '<div class="callout warn"><b>生产边界：</b>沙箱支付不产生真实扣款；上线需持牌支付机构、回调验签、清算对账与退款审批。</div>';
 echo '<div class="kpis"><div class="kpi"><b>¥' . number_format($recon['payments'], 2) . '</b><span>成功支付</span></div><div class="kpi"><b>¥' . number_format($recon['splits'], 2) . '</b><span>已分账</span></div><div class="kpi ' . (abs($recon['diff']) < 0.01 ? '' : 'amber') . '"><b>' . number_format($recon['diff'], 2) . '</b><span>对账差</span></div><div class="kpi"><b>' . count($payments) . '</b><span>支付单</span></div></div>';
 
