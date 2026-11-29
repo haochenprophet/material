@@ -15,6 +15,7 @@ final class DemandAutomationRunner
         $bank = (new DemandBankReconcileService($this->pdo))->reconcile($execute);
         $collection = (new DemandCollectionService($this->pdo))->scan($execute);
         $invoice = (new DemandInvoiceAutomationService($this->pdo))->scan($execute);
+        $channel = (new PaymentChannelReconcileService($this->pdo))->reconcile(200);
         $allocation = [];
         if ($buyerId !== null && $buyerId > 0) {
             $allocation = (new DemandPaymentAllocationService($this->pdo))->syncBuyer($buyerId);
@@ -25,6 +26,7 @@ final class DemandAutomationRunner
             'bank_reconcile' => $bank,
             'collection' => $collection,
             'invoice_automation' => $invoice,
+            'channel_reconcile' => $channel,
             'payment_allocations' => count($allocation),
             'ran_at' => date('Y-m-d H:i:s'),
         ];

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T22:28:45+08:00",
+    "generated_at": "2026-11-29T22:33:25+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1027,9 +1027,9 @@
             "mtime": "2026-11-29T13:41:35+08:00"
         },
         "app/Domain/DemandAutomationRunner.php": {
-            "size": 1204,
-            "sha256": "a5fa6d01d586d6959703e9de7ef553827552d32302bbc388423edcb65e98ef12",
-            "mtime": "2026-11-29T22:25:34+08:00"
+            "size": 1334,
+            "sha256": "0547fbcdba4da3fb3f25684947ae6060ed1cbcda90799d59b23e9d2be3dd9576",
+            "mtime": "2026-11-29T22:32:06+08:00"
         },
         "app/Domain/DemandAutomationScheduler.php": {
             "size": 2190,
@@ -1120,6 +1120,11 @@
             "size": 22933,
             "sha256": "3c8f09c5aa153237c2a0a8c58b30cef39ab2cc11f1a1a44a43fef85c5ee270e9",
             "mtime": "2026-11-29T13:42:22+08:00"
+        },
+        "app/Domain/DemandInvoiceAutomationService.php": {
+            "size": 2931,
+            "sha256": "26d24c20b7217a0566dbb2fc12fd50e519d0e413030ad4fb4cf5024e8b708b15",
+            "mtime": "2026-11-29T22:25:27+08:00"
         },
         "app/Domain/DemandInvoiceService.php": {
             "size": 7769,
@@ -5944,7 +5949,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T22:22:43+08:00"
+            "mtime": "2026-11-29T22:29:19+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
