@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T01:07:17+08:00",
+    "generated_at": "2026-11-30T01:11:47+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6029,7 +6029,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T01:02:40+08:00"
+            "mtime": "2026-11-30T01:07:47+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7332,9 +7332,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 19862,
-            "sha256": "1fb1cee90a903d00dd2fe022094e1d1a64732e5834336b58baaea39c12b3f876",
-            "mtime": "2026-11-30T01:06:01+08:00"
+            "size": 19934,
+            "sha256": "e6c3a2cb21d4af4f29d89253971c8ef96064bfb19920387d78f27a9664d6c243",
+            "mtime": "2026-11-30T01:10:32+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
@@ -10262,9 +10262,9 @@
             "mtime": "2026-11-28T15:09:33+08:00"
         },
         "views/pages/seller-kyc.php": {
-            "size": 3816,
-            "sha256": "a63bcb97f4b1ae492f9c7fa15ad3598b20a1b1ca6a1fe9b0074c6809c7706858",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 4505,
+            "sha256": "7165a200a7efb4b89de818a6c338b59d63a19324f8a52880dd0e2f6f478d8acf",
+            "mtime": "2026-11-30T01:10:27+08:00"
         },
         "views/pages/seller-listings.php": {
             "size": 2166,

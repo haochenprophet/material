@@ -30,6 +30,18 @@ $kind = $status === 'verified' ? 'ok' : ($status === 'rejected' ? 'danger' : 'wa
 echo CuiCard::render(CuiCard::header('认证状态', '') . '<div class="kyc-status"><span class="badge badge-' . $kind . '">' . CuiHtml::e($status) . '</span><span>' . CuiHtml::e((string) $store['name']) . '</span></div>'
     . ($kyc !== null ? '<div class="kv"><b>企业名称</b><span>' . CuiHtml::e((string) $kyc['legal_name']) . '</span><b>证件号</b><span>' . CuiHtml::e((string) $kyc['license_no']) . '</span><b>保证金</b><span>¥' . number_format((float) $kyc['deposit_amount'], 2) . '</span><b>协议</b><span>' . CuiHtml::e((string) $kyc['agreement_version']) . '</span><b>备注</b><span>' . CuiHtml::e((string) ($kyc['review_note'] ?? '—')) . '</span></div>' : '<p class="muted">尚未提交认证资料。</p>'));
 
+echo '<div class="service-grid">';
+foreach ([
+    ['商城展示', '认证通过后物料进入公开商城，买家可按参数检索。'],
+    ['报价与成交', '接收需求报价、合同与订单履约。'],
+    ['结算与开票', '订单、佣金、结算单与发票可追溯。'],
+    ['审核时效', '资料齐备后 1–2 个工作日；驳回会写明原因。'],
+] as [$benefitTitle, $benefitDesc]) {
+    echo '<div class="service-card"><h3>' . CuiHtml::e($benefitTitle) . '</h3><p>' . CuiHtml::e($benefitDesc) . '</p></div>';
+}
+echo '</div>';
+echo '<p class="hint">资料仅运营审核可见；认证不会自动删除历史物料，也不会替代人工审核。</p>';
+
 echo '<form method="post" action="' . Cui::url('/seller/kyc') . '">' . Cui::csrfField() . '<input type="hidden" name="store_id" value="' . (int) $store['id'] . '">';
 echo CuiCard::render(CuiCard::header('提交 / 更新资料', '运营审核') . '<div class="form2">'
     . CuiField::render(['label' => '企业名称', 'name' => 'legal_name', 'value' => (string) ($kyc['legal_name'] ?? $store['name']), 'required' => true])
