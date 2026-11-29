@@ -18,9 +18,22 @@ final class LegacyPartAlternativeService
             $stmt->execute([$partNumber]);
             $source = $stmt->fetch(PDO::FETCH_ASSOC);
             if (!is_array($source)) { return []; }
-            $stmt = $this->pdo->prepare('SELECT part_number,component_name,description,package_type,value,subcategory_key FROM legacy_part WHERE category_key=? AND subcategory_key=? AND part_number<>? ORDER BY CASE WHEN package_type=? THEN 0 ELSE 1 END, CASE WHEN value=? THEN 0 ELSE 1 END, id DESC LIMIT ' . max(1, min(20, $limit)));
-            $stmt->execute([(string) $source['category_key'], (string) $source['subcategory_key'], $partNumber, (string) $source['package_type'], (string) $source['value']]);
-            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+            $stmt = $this->pdo->prepare('SELECT part_number,component_name,description,package_type,value,subcategory_key FROM legacy_part WHERE category_key=? AND subcategory_key=? AND part_number<>? LIMIT 100');
+            $stmt->execute([(string) $source['category_key'], (string) $source['subcategory_key'], $partNumber]);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+            $sourceName = (string) ($source['component_name'] ?? '');
+            foreach ($rows as &$row) {
+                $score = 0; $reasons = [];
+                if ((string) $row['package_type'] === (string) $source['package_type']) { $score += 45; $reasons[] = '同封装'; }
+                if ((string) $row['value'] === (string) $source['value']) { $score += 35; $reasons[] = '同参数'; }
+                similar_text($sourceName, (string) ($row['component_name'] ?? ''), $percent);
+                if ($percent >= 50) { $score += (int) round($percent / 5); $reasons[] = '名称相近'; }
+                $row['match_score'] = $score;
+                $row['match_reason'] = $reasons === [] ? '同子类' : implode(' + ', $reasons);
+            }
+            unset($row);
+            usort($rows, static fn (array $a, array $b): int => ($b['match_score'] <=> $a['match_score']) ?: strcmp((string) $a['part_number'], (string) $b['part_number']));
+            return array_slice($rows, 0, max(1, min(20, $limit)));
         } catch (Throwable) {
             return [];
         }

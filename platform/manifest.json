@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T02:30:57+08:00",
+    "generated_at": "2026-11-30T02:35:31+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1285,6 +1285,11 @@
             "size": 3178,
             "sha256": "85982b18fd662c96fb96053ac0c0e3463d75038671908efb91ca617bcfc687a1",
             "mtime": "2026-11-25T10:50:22+08:00"
+        },
+        "app/Domain/LegacyPartAlternativeService.php": {
+            "size": 2239,
+            "sha256": "b04208af36256daebaf9c75d013776e9abfecb931ab112c20201630f9831a9dc",
+            "mtime": "2026-11-30T02:34:11+08:00"
         },
         "app/Domain/LegacyPartClassifier.php": {
             "size": 5221,
@@ -6044,7 +6049,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T02:26:40+08:00"
+            "mtime": "2026-11-30T02:31:29+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7347,9 +7352,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 20555,
-            "sha256": "e2d0fce4c8628a106d4a8498f02f113fb693405b0622d5e54fc780a7fa175ac1",
-            "mtime": "2026-11-30T02:29:41+08:00"
+            "size": 20540,
+            "sha256": "d54da322638dacc4cb5b7537793399d834a54efd2da45748331e9b9c27ffdc97",
+            "mtime": "2026-11-30T02:34:15+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
@@ -10182,9 +10187,9 @@
             "mtime": "2026-11-26T20:40:10+08:00"
         },
         "views/pages/legacy-parts.php": {
-            "size": 9929,
-            "sha256": "613b80bb8505b3220b42b513b8118ceac0ab8264838b29c8a57758c32002220d",
-            "mtime": "2026-11-30T02:29:22+08:00"
+            "size": 10030,
+            "sha256": "c47dea3c8437dc2c09d02cd6d1482b944c8a939492756b3203ae69655abd8482",
+            "mtime": "2026-11-30T02:34:11+08:00"
         },
         "views/pages/login.php": {
             "size": 3031,

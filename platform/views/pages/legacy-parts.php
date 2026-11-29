@@ -79,9 +79,9 @@ if ($recommendFor !== '') {
     else {
         $rRows = [];
         foreach ($recommendations as $r) {
-            $rRows[] = [CuiHtml::e((string) $r['part_number']), CuiHtml::e((string) $r['component_name']), CuiHtml::e((string) $r['package_type']), CuiHtml::e((string) $r['value']), '<a class="link" href="' . Cui::url('/search?q=' . rawurlencode((string) $r['part_number'])) . '">找在售</a>'];
+            $rRows[] = [CuiHtml::e((string) $r['part_number']), CuiHtml::e((string) $r['component_name']), CuiHtml::e((string) $r['package_type']), CuiHtml::e((string) $r['value']), (int) ($r['match_score'] ?? 0) . ' · ' . CuiHtml::e((string) ($r['match_reason'] ?? '')), '<a class="link" href="' . Cui::url('/search?q=' . rawurlencode((string) $r['part_number'])) . '">找在售</a>'];
         }
-        echo CuiTable::render(['料号', '名称', '封装', '参数', '动作'], $rRows);
+        echo CuiTable::render(['料号', '名称', '封装', '参数', '匹配', '动作'], $rRows);
     }
     echo '</div>';
 }
