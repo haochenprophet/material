@@ -31,6 +31,14 @@
 | release-check | READY |
 | 菜单冒烟 | 50 / 50 HTTP 200，50 / 50 上下文 |
 
+健康检查返回：
+
+| 端点 | 返回 |
+|---|---|
+| /health | status、database、payment_mode、payment_ready、manifest |
+| /api/v1/health | status、database、payment_mode、payment_ready、version |
+| /api/v1/health | no-store，DB 异常时 degraded |
+
 ## 3. 数据库状态
 
 只读检查：

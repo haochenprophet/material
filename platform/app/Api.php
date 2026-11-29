@@ -35,15 +35,19 @@ final class Api
                 if (Database::configured()) {
                     try { Database::pdo()->query('SELECT 1'); $dbStatus = 'ok'; } catch (Throwable) { $dbStatus = 'error'; }
                 }
-                $paymentMode = 'mock';
+                $paymentMode = 'mock'; $paymentReady = 0;
                 try { $paymentMode = (new PaymentProviderFactory())->mode(); } catch (Throwable) {}
+                try {
+                    $readiness = (new PaymentLiveReadinessService())->readiness();
+                    foreach ((array) ($readiness['providers'] ?? []) as $provider) { if (!empty($provider['ready'])) { $paymentReady++; } }
+                } catch (Throwable) {}
                 header('Cache-Control: no-store');
                 self::ok([
                     'status' => $dbStatus === 'error' ? 'degraded' : 'ok',
                     'version' => APP_VERSION,
                     'release' => APP_RELEASE_ID,
                     'php' => PHP_VERSION,
-                    'checks' => ['database' => $dbStatus, 'payment_mode' => $paymentMode],
+                    'checks' => ['database' => $dbStatus, 'payment_mode' => $paymentMode, 'payment_ready' => $paymentReady],
                 ]);
                 return;
             }

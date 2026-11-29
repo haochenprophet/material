@@ -62,7 +62,7 @@ echo '格物致知 API tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $health = callApi('GET', '/api/v1/health');
 check('health 200', $health['status'] === 200);
 check('health envelope', is_array($health['json']) && ($health['json']['error'] ?? null) === null && isset($health['json']['meta']['request_id']));
-check('health checks', isset($health['json']['data']['checks']['database'], $health['json']['data']['checks']['payment_mode']));
+check('health checks', isset($health['json']['data']['checks']['database'], $health['json']['data']['checks']['payment_mode'], $health['json']['data']['checks']['payment_ready']));
 check('health no-store', str_contains((string) file_get_contents(dirname(__DIR__) . '/app/Api.php'), "Cache-Control: no-store"));
 check('health version', ($health['json']['data']['version'] ?? '') === APP_VERSION);
 
