@@ -10,12 +10,19 @@ if (Database::configured()) {
 }
 $notice = Cui::flash('service_charge_notice');
 $err = Cui::flash('service_charge_error');
+$demandFees = ['commission' => 0.0, 'net' => 0.0];
+if (Database::configured()) {
+    try {
+        $row = Database::pdo()->query("SELECT COALESCE(SUM(commission),0) commission,COALESCE(SUM(net_amount),0) net FROM sc_demand_settlement WHERE status='paid'")->fetch(PDO::FETCH_ASSOC) ?: [];
+        $demandFees = ['commission' => (float) ($row['commission'] ?? 0), 'net' => (float) ($row['net'] ?? 0)];
+    } catch (Throwable) {}
+}
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => '服务收入']]);
 echo CuiPageHeader::render(['title' => '质检 / 履约服务收入', 'subtitle' => '独立服务账单：QC、履约、仓储、物流。只记收入/成本，不修改订单金额。', 'actions' => [CuiButton::render(['label' => '盈利驾驶舱', 'href' => '/admin/profitability']), CuiButton::render(['label' => '财务总览', 'href' => '/finance'])]]);
 if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }
 if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
 if ($err !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($err) . '</div>'; }
-echo '<div class="kpis"><div class="kpi"><b>' . (int) $summary['count'] . '</b><span>服务单</span><em>billed</em></div><div class="kpi"><b>¥' . number_format((float) $summary['amount'], 2) . '</b><span>服务收入</span></div><div class="kpi"><b>¥' . number_format((float) $summary['cost'], 2) . '</b><span>直接成本</span></div><div class="kpi"><b>¥' . number_format((float) $summary['margin'], 2) . '</b><span>服务毛利</span></div></div>';
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $summary['count'] . '</b><span>服务单</span><em>billed</em></div><div class="kpi"><b>¥' . number_format((float) $summary['amount'], 2) . '</b><span>服务收入</span></div><div class="kpi"><b>¥' . number_format((float) $summary['cost'], 2) . '</b><span>直接成本</span></div><div class="kpi"><b>¥' . number_format((float) $summary['margin'], 2) . '</b><span>服务毛利</span></div><div class="kpi"><b>¥' . number_format($demandFees['commission'], 2) . '</b><span>需求佣金</span><em>已放款结算</em></div></div>';
 echo '<div class="dev-columns"><section class="service-panel"><div class="section-head"><h2>新增服务单</h2><span>质量/履约独立收入</span></div>';
 if (!Auth::can('admin.view')) { echo '<p class="hint">需要运营权限。</p>'; } else {
     echo '<form method="post" action="' . Cui::url('/admin/service-charges/create') . '" class="cat-filter">' . Cui::csrfField();
