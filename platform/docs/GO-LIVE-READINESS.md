@@ -39,6 +39,15 @@
 | /api/v1/health | status、database、payment_mode、payment_ready、version |
 | /api/v1/health | no-store，DB 异常时 degraded |
 
+当前实测：
+
+```text
+/health        status=ok database=ok payment_mode=mock payment_ready=0
+/api/v1/health status=ok payment_ready=0
+```
+
+`payment_ready=0` 表示尚未配置真实渠道证书，符合当前 mock 阶段。
+
 ## 3. 数据库状态
 
 只读检查：
