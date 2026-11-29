@@ -16,10 +16,18 @@ if (Database::configured()) {
 }
 $ok = Cui::flash('commission_result');
 $err = Cui::flash('commission_error');
+$demandCommission = ['commission' => 0.0, 'net' => 0.0, 'count' => 0];
+if (Database::configured()) {
+    try {
+        $row = Database::pdo()->query("SELECT COUNT(*) c,COALESCE(SUM(commission),0) commission,COALESCE(SUM(net_amount),0) net FROM sc_demand_settlement WHERE status IN ('approved','paid')")->fetch(PDO::FETCH_ASSOC) ?: [];
+        $demandCommission = ['commission' => (float) ($row['commission'] ?? 0), 'net' => (float) ($row['net'] ?? 0), 'count' => (int) ($row['c'] ?? 0)];
+    } catch (Throwable) {}
+}
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => '佣金规则']]);
 echo CuiPageHeader::render(['title' => '结算 / 佣金规则', 'subtitle' => '版本化规则、类目/卖家类型/生效日期；最低/最高佣金。']);
 if ($ok !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($ok) . '</div>'; }
 if ($err !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($err) . '</div>'; }
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $demandCommission['count'] . '</b><span>需求结算单</span><em>已复核/已放款</em></div><div class="kpi"><b>¥' . number_format($demandCommission['commission'], 2) . '</b><span>平台佣金</span><em>需求结算</em></div><div class="kpi"><b>¥' . number_format($demandCommission['net'], 2) . '</b><span>供应商净额</span><em>需求结算</em></div></div>';
 
 echo '<form method="get" action="' . Cui::url('/admin/commission') . '">';
 echo CuiCard::render(CuiCard::header('佣金试算', '按规则解析') . '<div class="form2">'
