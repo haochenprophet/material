@@ -3,6 +3,7 @@ declare(strict_types=1);
 $supplierRows = [];
 $qualifications = [];
 $scorecards = [];
+$q = trim((string) ($_GET['q'] ?? ''));
 $summary = ['suppliers' => 0, 'qualified' => 0, 'valid_qualifications' => 0, 'avg_rating' => 0.0];
 if (Database::configured()) {
     try {
@@ -24,6 +25,12 @@ if (Database::configured()) {
     } catch (Throwable) {
         $supplierRows = [];
     }
+}
+if ($q !== '' && $supplierRows !== []) {
+    $supplierRows = array_values(array_filter($supplierRows, static function (array $s) use ($q): bool {
+        $haystack = (string) ($s['code'] ?? '') . ' ' . (string) ($s['name'] ?? '') . ' ' . (string) ($s['owner'] ?? '');
+        return mb_stripos($haystack, $q) !== false;
+    }));
 }
 $notice = Cui::flash('supplier_notice');
 $error = Cui::flash('supplier_error');
@@ -69,7 +76,8 @@ if (!Auth::check()) { echo '<p class="hint">需要登录。</p>'; } else {
 echo '</section></div>';
 
 echo '<section class="service-panel"><div class="section-head"><h3>供应商档案</h3><span>' . count($supplierRows) . ' 个（最近）</span></div>';
-if ($supplierRows === []) { echo '<p class="hint">暂无供应商；通过上方表单创建。</p>'; }
+echo '<form class="filter-bar" method="get" action="' . Cui::url('/suppliers') . '" style="margin-bottom:10px"><input class="input" type="search" name="q" value="' . CuiHtml::e($q) . '" placeholder="搜索编码/名称/负责人"><button class="btn" type="submit">搜索</button>' . ($q !== '' ? ' <a class="link" href="' . Cui::url('/suppliers') . '">重置</a>' : '') . '</form>';
+if ($supplierRows === []) { echo '<p class="hint">' . ($q !== '' ? '没有匹配供应商；换关键词或重置。' : '暂无供应商；通过上方表单创建。') . '</p>'; }
 else {
     $rows = [];
     foreach ($supplierRows as $s) {
