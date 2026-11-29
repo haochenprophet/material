@@ -482,7 +482,7 @@ final class PdoDemandCenterRepository
             'tax_rate' => (string) $taxRate,
             'payment_days' => (string) ($input['payment_days'] ?? '0'),
             'lines' => $lines,
-            'dedupe_key' => 'demand:' . $supplierId,
+            'dedupe_key' => 'demand:' . $rfqNo . ':' . $supplierId,
         ]);
         try { (new PdoDemandQuoteVersionRepository($this->pdo))->ensureInitial($result['quote']); } catch (Throwable) { /* 版本表未就绪不影响首报价 */ }
         if (empty($result['duplicate'])) {
@@ -769,7 +769,7 @@ final class PdoDemandCenterRepository
             $map = [];
             $raw = is_array($quote['effective_lines'] ?? null) && $quote['effective_lines'] !== []
                 ? $quote['effective_lines']
-                : json_decode((string) ($quote['lines_json'] ?? '[]'), true);
+                : (is_array($quote['lines'] ?? null) ? $quote['lines'] : json_decode((string) ($quote['lines_json'] ?? '[]'), true));
             foreach (is_array($raw) ? $raw : [] as $line) {
                 if (is_array($line)) { $map[(int) ($line['line_no'] ?? 0)] = (float) ($line['unit_price'] ?? 0); }
             }

@@ -36,6 +36,7 @@ $pdo->exec("CREATE TABLE sc_demand_notification_pref (id INTEGER PRIMARY KEY AUT
 $pdo->exec("CREATE TABLE sc_demand_finance (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, demand_amount REAL NOT NULL DEFAULT 0, package_amount REAL NOT NULL DEFAULT 0, contract_no TEXT NOT NULL DEFAULT '', contract_amount REAL NOT NULL DEFAULT 0, order_count INTEGER NOT NULL DEFAULT 0, order_amount REAL NOT NULL DEFAULT 0, deposit_amount REAL NOT NULL DEFAULT 0, deposit_confirmed REAL NOT NULL DEFAULT 0, deposit_refunded REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'draft', last_synced_at TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_import_batch (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_id INTEGER NOT NULL DEFAULT 0, filename TEXT NOT NULL DEFAULT '', total_rows INTEGER NOT NULL DEFAULT 0, groups_created INTEGER NOT NULL DEFAULT 0, groups_duplicate INTEGER NOT NULL DEFAULT 0, groups_failed INTEGER NOT NULL DEFAULT 0, errors_json TEXT NOT NULL, created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_import_item (id INTEGER PRIMARY KEY AUTOINCREMENT, batch_id INTEGER NOT NULL DEFAULT 0, rfq_no TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'created', created_at TEXT NOT NULL, UNIQUE(batch_id,rfq_no))");
+$pdo->exec("CREATE TABLE sc_demand_award_allocation (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, line_no INTEGER NOT NULL, quote_no TEXT NOT NULL, supplier_id INTEGER NOT NULL DEFAULT 0, supplier_name TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, contract_no TEXT NOT NULL DEFAULT '', order_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, UNIQUE(rfq_no,line_no))");
 $pdo->exec("CREATE TABLE sc_trade_order (id INTEGER PRIMARY KEY AUTOINCREMENT, order_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, seller_code TEXT NOT NULL DEFAULT '', seller_name TEXT NOT NULL DEFAULT '', contract_no TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', qty REAL NOT NULL DEFAULT 0, unit TEXT NOT NULL DEFAULT '件', unit_price REAL NOT NULL DEFAULT 0, amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'pending_confirm', source_type TEXT NOT NULL DEFAULT 'rfq', source_no TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', dedupe_key TEXT UNIQUE, version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, confirmed_at TEXT, paid_at TEXT, shipped_at TEXT, completed_at TEXT, cancelled_at TEXT)");
 $pdo->exec("CREATE TABLE sc_trade_order_event (id INTEGER PRIMARY KEY AUTOINCREMENT, order_no TEXT NOT NULL, event_type TEXT NOT NULL, from_status TEXT NOT NULL DEFAULT '', to_status TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '', actor TEXT NOT NULL DEFAULT '', dedupe_key TEXT NOT NULL UNIQUE, occurred_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_notification_outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT NOT NULL, template TEXT NOT NULL, recipient TEXT NOT NULL, subject TEXT, body TEXT NOT NULL, payload_json TEXT, dedupe_key TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, next_attempt_at TEXT, sent_at TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
@@ -228,6 +229,9 @@ $importer = new DemandImportService($service, $pdo);
 $parsed = $importer->parse($csv);
 $imported = $importer->import($csv, $viewer, 'demo.csv');
 dc_check('CSV 解析合并分组', count($parsed['groups']) === 2 && $parsed['rows'] === 3 && count($parsed['groups'][0]['lines']) === 2);
+$serialCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求,报价截止日,到货日期\nExcel日期需求,PART-D,5,2,规格D,品质D,46387,46376\n";
+$parsedSerial = $importer->parse($serialCsv);
+dc_check('Excel 日期序列解析', ($parsedSerial['groups'][0]['deadline'] ?? '') === '2026-12-31' && ($parsedSerial['groups'][0]['lines'][0]['need_date'] ?? '') === '2026-12-20');
 $xlsxPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-test-' . bin2hex(random_bytes(4)) . '.xlsx';
 $zip = new ZipArchive();
 $zip->open($xlsxPath, ZipArchive::CREATE);
@@ -239,9 +243,18 @@ $xlsxCsv = (new XlsxReader())->toCsv($xlsxPath);
 $parsedXlsx = $importer->parse($xlsxCsv);
 @unlink($xlsxPath);
 dc_check('XLSX 解析', count($parsedXlsx['groups']) === 1 && $parsedXlsx['groups'][0]['lines'][0]['material_part'] === 'PART-X');
+$templatePath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-template-' . bin2hex(random_bytes(4)) . '.xlsx';
+file_put_contents($templatePath, XlsxTemplateBuilder::xlsx());
+$templateCsv = (new XlsxReader())->toCsv($templatePath);
+$parsedTemplate = $importer->parse($templateCsv);
+@unlink($templatePath);
+dc_check('XLSX 标准模板', count($parsedTemplate['groups']) === 1 && ($parsedTemplate['groups'][0]['lines'][0]['material_part'] ?? '') !== '' && ($parsedTemplate['groups'][0]['spec'] ?? '') !== '');
 dc_check('批量导入需求并审计', $imported['created'] === 2 && $imported['failed'] === 0 && (int) $pdo->query('SELECT COUNT(*) FROM sc_demand_import_batch')->fetchColumn() === 1);
 $dashboard = (new DemandDashboardService($pdo))->dashboard();
 dc_check('需求经营驾驶舱', (int) ($dashboard['summary']['demand_count'] ?? 0) >= 1 && (float) ($dashboard['summary']['estimated_total'] ?? 0) > 0 && ($dashboard['categories'] ?? []) !== []);
+dc_check('驾驶舱漏斗与趋势', ($dashboard['funnel']['published'] ?? 0) >= 1 && ($dashboard['series'] ?? []) !== []);
+$recommendation = (new DemandRecommendationService($pdo))->recommendations();
+dc_check('推荐引擎指标与排序', (int) ($recommendation['metrics']['demand_count'] ?? 0) >= 1 && ($recommendation['recommendations'] ?? []) !== [] && ($recommendation['recommendations'][0]['score'] >= $recommendation['recommendations'][1]['score']));
 $filteredDashboard = (new DemandDashboardService($pdo))->dashboard(['category' => 'connector']);
 dc_check('驾驶舱筛选与导出', (int) ($filteredDashboard['summary']['demand_count'] ?? 0) >= 1 && (new DemandDashboardService($pdo))->exportRows(['category' => 'connector']) !== []);
 
@@ -251,8 +264,19 @@ $service->claim($batchRfq, '批量承接', ['id' => 9, 'name' => '华强北供�
 $batchQuote = $service->quote($batchRfq, ['supplier_code' => 'SUP-HQ', 'price_1' => '2.40', 'price_2' => '0.48'], ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
 $award = (new DemandAwardService($pdo))->award($batchRfq, (string) ($batchQuote['quote']['quote_no'] ?? ''), $viewer);
 dc_check('授标执行生成合同与订单', (string) ($award['contract']['contract_no'] ?? '') !== '' && (string) ($award['order']['order_no'] ?? '') !== '' && $repo->findDemand($batchRfq)['rfq']['status'] === 'awarded');
-$rollback = $importer->rollback((int) ($imported['batch_id'] ?? 0), $viewer);
-dc_check('导入批次回滚审计', (int) ($rollback['rolled_back'] ?? 0) >= 1 && (int) $pdo->query("SELECT COUNT(*) FROM sc_demand_import_item WHERE status='rolled_back'")->fetchColumn() >= 1);
+$splitRfq = (string) ($imported['rfqs'][1] ?? '');
+$service->review($splitRfq, 'approved', '拆单测试审核', ['id' => 1, 'role' => 'admin'], true);
+$service->claim($splitRfq, '拆单承接', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
+$splitQuote = $service->quote($splitRfq, ['supplier_code' => 'SUP-HQ', 'price_1' => '2.40', 'price_2' => '0.48'], ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
+$splitDetail = $repo->findDemand($splitRfq);
+$lineAwards = [];
+foreach ($splitDetail['lines'] as $line) { $lineAwards[(int) $line['line_no']] = (string) $splitQuote['quote']['quote_no']; }
+$split = (new DemandSplitAwardService($pdo))->award($splitRfq, $lineAwards, $viewer);
+dc_check('行级拆单授标', ($split['groups'] ?? 0) === 1 && count($split['contracts'] ?? []) === 1 && (int) $pdo->query("SELECT COUNT(*) FROM sc_demand_award_allocation WHERE rfq_no='" . $splitRfq . "'")->fetchColumn() === 1);
+$rollbackCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求\n回滚测试需求,PART-R,10,1.5,规格R,品质R\n";
+$rollbackImport = $importer->import($rollbackCsv, $viewer, 'rollback.csv');
+$rollback = $importer->rollback((int) ($rollbackImport['batch_id'] ?? 0), $viewer);
+dc_check('导入批次回滚审计', (int) ($rollback['rolled_back'] ?? 0) === 1 && (int) $pdo->query("SELECT COUNT(*) FROM sc_demand_import_item WHERE status='rolled_back'")->fetchColumn() >= 1);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

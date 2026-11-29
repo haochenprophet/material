@@ -18,7 +18,9 @@ final class PdoDemandQuoteVersionRepository
         $quoteNo = (string) ($quote['quote_no'] ?? '');
         $existing = $this->active($quoteNo);
         if ($existing !== null) { return $existing; }
-        $linesJson = (string) ($quote['lines_json'] ?? '[]');
+        $linesJson = array_key_exists('lines_json', $quote)
+            ? (string) $quote['lines_json']
+            : json_encode(is_array($quote['lines'] ?? null) ? $quote['lines'] : [], JSON_UNESCAPED_UNICODE);
         $this->pdo->prepare('INSERT INTO ' . self::TABLE . ' (rfq_no,quote_no,supplier_id,version_no,total_amount,lines_json,status,source,negotiation_id,created_at) VALUES (?,?,?,?,?,?,\'active\',\'quote\',NULL,?)')
             ->execute([(string) ($quote['rfq_no'] ?? ''), $quoteNo, (int) ($quote['supplier_id'] ?? 0), 1, (float) ($quote['total_amount'] ?? 0), $linesJson, date('Y-m-d H:i:s')]);
         return $this->active($quoteNo) ?? [];

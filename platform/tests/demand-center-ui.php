@@ -59,11 +59,14 @@ $model = [
     'summary' => ['demand_count' => 3, 'approved' => 2, 'pending' => 1, 'open' => 2, 'closed' => 1, 'estimated_total' => 80000, 'package_total' => 200000, 'quote_count' => 4, 'claim_count' => 2, 'contract_count' => 1, 'contract_amount' => 35000, 'order_count' => 1, 'order_amount' => 35000, 'conversion_rate' => 50],
     'categories' => [['category_key' => 'connector', 'demand_count' => 3, 'approved' => 2, 'estimated_total' => 80000]],
     'recent' => [['rfq_no' => 'RFQ-DEMO-0001', 'title' => '演示需求', 'buyer_name' => '演示买家', 'review_status' => 'approved', 'status' => 'open', 'estimated_total' => 80000, 'created_at' => date('Y-m-d H:i:s')]],
+    'series' => [['date' => date('Y-m-d'), 'count' => 3, 'amount' => 80000]],
+    'funnel' => ['published' => 3, 'approved' => 2, 'claimed' => 2, 'quoted' => 2, 'contracted' => 1, 'ordered' => 1],
     'viewer' => $viewer,
 ];
 ob_start();
 require PLATFORM_PATH . '/views/pages/demand-dashboard.php';
 $html5 = (string) ob_get_clean();
 dcu_check('需求经营驾驶舱页面', str_contains($html5, '需求经营驾驶舱') && str_contains($html5, '品类需求') && str_contains($html5, '需求→合同转化') && str_contains($html5, '导出 CSV'));
+dcu_check('驾驶舱漏斗与趋势', str_contains($html5, '需求转化漏斗') && str_contains($html5, '每日需求趋势'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

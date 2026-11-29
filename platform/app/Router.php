@@ -280,6 +280,23 @@ final class CuiRouter
             return;
         }
 
+        // ---- 需求导入标准 XLSX 模板 ----
+        if ($path === '/demands/import/template' && $method === 'GET') {
+            if (!Auth::check()) { http_response_code(403); echo 'Forbidden'; return; }
+            try {
+                $data = XlsxTemplateBuilder::xlsx();
+                header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+                header('Content-Disposition: attachment; filename="demand-import-template.xlsx"');
+                header('Content-Length: ' . strlen($data));
+                echo $data;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(500);
+                echo 'template failed';
+            }
+            return;
+        }
+
         // ---- 需求驾驶舱 CSV 导出（admin） ----
         if ($path === '/demands/dashboard/export' && $method === 'GET') {
             if (!Auth::can('admin.view')) { http_response_code(403); echo 'Forbidden'; return; }

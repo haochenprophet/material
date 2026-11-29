@@ -64,10 +64,16 @@ final class DemandImportService
             if ($qty <= 0) { $errors[] = '第 ' . $lineNo . ' 行数量必须大于 0'; continue; }
             $target = (float) str_replace([',', ' '], '', $get('target_price'));
             if ($target < 0) { $errors[] = '第 ' . $lineNo . ' 行目标单价不能为负'; continue; }
+            $deadlineRaw = $get('deadline');
+            $deadline = $this->normalizeDate($deadlineRaw);
+            if ($deadlineRaw !== '' && $deadline === null) { $errors[] = '第 ' . $lineNo . ' 行报价截止日格式非法'; continue; }
+            $needDateRaw = $get('need_date');
+            $needDate = $this->normalizeDate($needDateRaw);
+            if ($needDateRaw !== '' && $needDate === null) { $errors[] = '第 ' . $lineNo . ' 行到货日期格式非法'; continue; }
             if (!isset($groups[$title])) {
                 $groups[$title] = [
                     'title' => $title, 'category_key' => $get('category'), 'spec' => $get('spec'),
-                    'quality_requirements' => $get('quality'), 'deadline' => $get('deadline'),
+                    'quality_requirements' => $get('quality'), 'deadline' => $deadline ?: '',
                     'package_price' => (float) str_replace([',', ' '], '', $get('package_price')),
                     'currency' => $get('currency') ?: 'CNY', 'lines' => [],
                 ];
@@ -75,7 +81,7 @@ final class DemandImportService
             $groups[$title]['lines'][] = [
                 'material_part' => $part, 'material_name' => $get('material_name'),
                 'quantity' => $qty, 'unit' => $get('unit') ?: 'pcs', 'target_price' => $target,
-                'need_date' => $get('need_date'), 'note' => $get('note'),
+                'need_date' => $needDate ?: '', 'note' => $get('note'),
             ];
         }
         ksort($groups);
@@ -143,9 +149,24 @@ final class DemandImportService
         return ['batch_id' => $batchId, 'rolled_back' => $rolled, 'skipped' => $skipped];
     }
 
-    /** @param array<int,string> $header @return array<string,int> */
-    private function mapHeader(array $header): array
+    private function normalizeDate(string $value): ?string
     {
+        $value = trim($value);
+        if ($value === '') { return null; }
+        if (is_numeric($value) && (float) $value > 20000 && (float) $value < 80000) {
+            return (new DateTimeImmutable('1899-12-30'))->modify('+' . (int) $value . ' days')->format('Y-m-d');
+        }
+        $normalized = str_replace(['/', '.', '年', '月'], '-', $value);
+        $normalized = rtrim($normalized, '日');
+        if (preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})$/', $normalized, $m) === 1) {
+            return checkdate((int) $m[2], (int) $m[3], (int) $m[1]) ? sprintf('%04d-%02d-%02d', (int) $m[1], (int) $m[2], (int) $m[3]) : null;
+        }
+        $ts = strtotime($value);
+        return $ts !== false ? date('Y-m-d', $ts) : null;
+    }
+
+    /** @param array<int,string> $header @return array<string,int> */
+    private function mapHeader(array $header): array    {
         $normalized = array_map(static fn (string $v): string => strtolower(trim($v)), $header);
         $map = [];
         foreach (self::HEADER_ALIASES as $key => $aliases) {

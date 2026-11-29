@@ -317,8 +317,9 @@ POST /demands/finance/sync
 
 1. **批量导入需求**
    - 支持粘贴 CSV / 上传 CSV / 原生 XLSX（Excel 直接上传）；
+   - 标准 XLSX 模板下载；
+   - Excel 日期序列号自动转换；
    - 一行一条物料，相同“需求标题”自动合并为一条需求；
-   - 表头支持中英文；
    - 先预览、确认后写入；失败行回执；
    - 写入 `sc_demand_import_batch` / `sc_demand_import_item`；
    - 支持按批次回滚未审核需求（只取消状态，不删除数据）。
@@ -327,16 +328,22 @@ POST /demands/finance/sync
    - 综合评分：价格 50% + 交期 20% + 供应商评分 20% + 有效性 10%；
    - 输出最低价、最快交期、综合最优、风险提示；
    - 人工确认后生成合同草稿 + 授标订单 + RFQ 授标状态；
+   - 支持按物料行拆单授标：多供应商、多合同、多订单、行级分配审计；
    - 不自动授标。
 
 3. **平台级需求经营驾驶舱**
    - 需求总数、审核通过、待审、公开中、关闭；
    - 需求预算、打包价、报价数、承接数；
    - 合同数/合同额、订单数/订单额、需求→合同转化率；
-   - 品类需求分布、最新需求；
+   - 需求转化漏斗、每日趋势、品类分布、最新需求；
    - 支持日期/品类/审核状态筛选；
    - 支持导出 CSV；
    - 仅 admin 可见。
+
+4. **推荐引擎**
+   - `DemandRecommendationService` 基于真实指标（需求量、报价覆盖、合同转化、导入/拆单使用量）对候选迭代做商业/技术/体验三维评分；
+   - CLI：`php platform/bin/demand-recommend.php [--json]`；
+   - 推荐只排序、不自动执行。
 
 新增路由：
 
@@ -344,7 +351,9 @@ POST /demands/finance/sync
 POST /demands/import
 POST /demands/import/preview
 POST /demands/import/rollback
+GET  /demands/import/template
 POST /demands/award
+POST /demands/award/split
 GET  /demands/dashboard
 GET  /demands/dashboard/export
 ```
@@ -356,15 +365,18 @@ GET  /demands/dashboard/export
   sc_demand_import_batch
 101_demand_import_items.sql
   sc_demand_import_item
+102_demand_split_award.sql
+  sc_demand_award_allocation
 ```
 
 ## 16. 验收
 
 ```text
-php platform/tests/demand-center.php     51 PASS
-php platform/tests/demand-center-ui.php  12 PASS
+php platform/tests/demand-center.php     56 PASS
+php platform/tests/demand-center-ui.php  13 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
+php platform/bin/demand-recommend.php     推荐引擎
 ```
 
 部署前执行：
@@ -382,6 +394,7 @@ SOURCE database/098_notification_im_channel.sql;
 SOURCE database/099_demand_finance.sql;
 SOURCE database/100_demand_import.sql;
 SOURCE database/101_demand_import_items.sql;
+SOURCE database/102_demand_split_award.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

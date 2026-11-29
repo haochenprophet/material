@@ -38,6 +38,21 @@ foreach ($kpis as $kpi) {
     echo '<div class="kpi"><b>' . $kpi[1] . '</b><span>' . $e($kpi[0]) . '</span><em>' . $e($kpi[2]) . '</em></div>';
 }
 echo '</div>';
+$funnel = $model['funnel'] ?? [];
+if ($funnel !== []) {
+    echo '<div class="service-panel"><div class="section-head"><h2>需求转化漏斗</h2><span>发布 → 审核 → 承接 → 报价 → 合同 → 订单</span></div>';
+    $stages = [['发布', (int) ($funnel['published'] ?? 0)], ['审核通过', (int) ($funnel['approved'] ?? 0)], ['承接', (int) ($funnel['claimed'] ?? 0)], ['报价', (int) ($funnel['quoted'] ?? 0)], ['合同', (int) ($funnel['contracted'] ?? 0)], ['订单', (int) ($funnel['ordered'] ?? 0)]];
+    $base = max(1, $stages[0][1]);
+    $rows = [];
+    foreach ($stages as $stage) { $rows[] = [$e($stage[0]), $stage[1], number_format($stage[1] / $base * 100, 2) . '%']; }
+    echo '<div class="table-wrap">' . CuiTable::render(['阶段', '数量', '相对发布转化率'], $rows) . '</div></div>';
+}
+if (($model['series'] ?? []) !== []) {
+    echo '<div class="service-panel"><div class="section-head"><h2>每日需求趋势</h2><span>最近 60 天有数据日期</span></div>';
+    $seriesRows = [];
+    foreach ($model['series'] as $row) { $seriesRows[] = [$e($row['date']), (int) $row['count'], Cui::money((float) $row['amount'])]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['日期', '需求数', '需求预算'], $seriesRows) . '</div></div>';
+}
 echo '<div class="service-panel"><div class="section-head"><h2>品类需求</h2><span>按预算降序</span></div>';
 if (($model['categories'] ?? []) === []) {
     echo CuiEmpty::render('暂无品类数据', '发布需求后自动汇总。');

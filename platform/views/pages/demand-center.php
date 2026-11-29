@@ -147,6 +147,7 @@ if (!empty($model['can_publish'])) {
     echo '</form>';
     echo '<details class="demand-import" id="demand-import"><summary>批量导入 CSV / BOM（相同标题自动合并为一条需求）</summary>';
     echo '<form method="post" action="' . Cui::url('/demands/import') . '" enctype="multipart/form-data" class="demand-form">' . Cui::csrfField();
+    echo '<div class="form-actions"><a class="btn" href="' . Cui::url('/demands/import/template') . '">下载标准 XLSX 模板</a></div>';
     echo '<label class="filter-group demand-wide"><span>CSV / XLSX 文件（≤4MB）</span><input class="input" type="file" name="csv_file" accept=".csv,.xlsx,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>';
     echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
     echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . '</div></form>';
@@ -370,7 +371,24 @@ if ($detail === null) {
                 . '<span>授标给 ' . $e($item['supplier_name']) . ' · ' . Cui::money((float) $item['total']) . '</span>'
                 . CuiButton::render(['label' => '确认授标并生成合同/订单', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
         }
-        echo '<a class="link" href="' . $e('/buyer/rfqs?rfq_no=' . rawurlencode((string) $rfq['rfq_no'])) . '">先去 RFQ 页面人工复核 →</a></div>';
+        echo '<a class="link" href="' . $e('/buyer/rfqs?rfq_no=' . rawurlencode((string) $rfq['rfq_no'])) . '">先去 RFQ 页面人工复核 →</a>';
+        echo '<details class="demand-import"><summary>按物料行拆单授标</summary><form method="post" action="' . Cui::url('/demands/award/split') . '" class="demand-form">' . Cui::csrfField()
+            . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">';
+        foreach ($detail['lines'] as $line) {
+            $lineNo = (int) $line['line_no'];
+            echo '<label class="filter-group demand-wide"><span>第 ' . $lineNo . ' 行 · ' . $e($line['material_part']) . ' × ' . number_format((float) $line['quantity'], 2) . $e($line['unit']) . '</span><select class="input" name="award[' . $lineNo . ']">';
+            foreach ($detail['quotes'] as $quote) {
+                $price = null;
+                foreach ((array) ($quote['effective_lines'] ?? []) as $effective) {
+                    if (is_array($effective) && (int) ($effective['line_no'] ?? 0) === $lineNo) { $price = (float) ($effective['unit_price'] ?? 0); break; }
+                }
+                if ($price !== null) {
+                    echo '<option value="' . $e($quote['quote_no']) . '">' . $e($quote['supplier_name']) . ' · ¥' . number_format($price, 4) . '</option>';
+                }
+            }
+            echo '</select></label>';
+        }
+        echo '<div class="form-actions">' . CuiButton::render(['label' => '确认拆单授标', 'variant' => 'primary', 'type' => 'submit']) . '<span class="hint">按行选择供应商，生成多合同/多订单，需人工确认。</span></div></form></details></div>';
     }
     if (($model['finance'] ?? null) !== null && ($isOwner || !empty($model['can_review']))) {
         $fin = $model['finance'];

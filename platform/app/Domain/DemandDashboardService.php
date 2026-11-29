@@ -57,7 +57,27 @@ final class DemandDashboardService
             $stmt->execute($args);
             $recent = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
         } catch (Throwable) {}
-        return ['summary' => $summary, 'categories' => $categories, 'recent' => $recent, 'filters' => $filters, 'source' => 'database'];
+        $series = [];
+        try {
+            $stmt = $this->pdo->prepare('SELECT p.created_at,p.estimated_total,p.review_status,r.status FROM sc_demand_profile p JOIN sc_rfq r ON r.rfq_no=p.rfq_no WHERE ' . $where . ' ORDER BY p.created_at ASC LIMIT 5000');
+            $stmt->execute($args);
+            $byDay = [];
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $day = substr((string) ($row['created_at'] ?? ''), 0, 10);
+                if ($day === '') { continue; }
+                $byDay[$day]['count'] = ($byDay[$day]['count'] ?? 0) + 1;
+                $byDay[$day]['amount'] = round(($byDay[$day]['amount'] ?? 0) + (float) ($row['estimated_total'] ?? 0), 2);
+            }
+            ksort($byDay);
+            foreach ($byDay as $day => $agg) { $series[] = ['date' => $day, 'count' => $agg['count'], 'amount' => $agg['amount']]; }
+            $series = array_slice($series, -60);
+        } catch (Throwable) {}
+        $funnel = [
+            'published' => $summary['demand_count'], 'approved' => $summary['approved'],
+            'claimed' => $summary['claim_count'], 'quoted' => $summary['quote_count'],
+            'contracted' => $summary['contract_count'], 'ordered' => $summary['order_count'],
+        ];
+        return ['summary' => $summary, 'categories' => $categories, 'recent' => $recent, 'series' => $series, 'funnel' => $funnel, 'filters' => $filters, 'source' => 'database'];
     }
 
     /** @param array<string,mixed> $filters @return array<int,array<string,mixed>> */
@@ -87,6 +107,6 @@ final class DemandDashboardService
     /** @return array<string,mixed> */
     public static function emptyData(): array
     {
-        return ['summary' => ['demand_count' => 0, 'approved' => 0, 'pending' => 0, 'open' => 0, 'closed' => 0, 'estimated_total' => 0, 'package_total' => 0, 'quote_count' => 0, 'claim_count' => 0, 'contract_count' => 0, 'contract_amount' => 0, 'order_count' => 0, 'order_amount' => 0, 'conversion_rate' => 0], 'categories' => [], 'recent' => [], 'source' => 'empty'];
+        return ['summary' => ['demand_count' => 0, 'approved' => 0, 'pending' => 0, 'open' => 0, 'closed' => 0, 'estimated_total' => 0, 'package_total' => 0, 'quote_count' => 0, 'claim_count' => 0, 'contract_count' => 0, 'contract_amount' => 0, 'order_count' => 0, 'order_amount' => 0, 'conversion_rate' => 0], 'categories' => [], 'recent' => [], 'series' => [], 'funnel' => ['published' => 0, 'approved' => 0, 'claimed' => 0, 'quoted' => 0, 'contracted' => 0, 'ordered' => 0], 'source' => 'empty'];
     }
 }

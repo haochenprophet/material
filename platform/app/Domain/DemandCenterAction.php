@@ -131,6 +131,14 @@ final class DemandCenterAction
                 $result = (new DemandAwardService(Database::pdo()))->award($rfqNo, $quoteNo, $viewer);
                 Cui::flash('demand_notice', '授标完成：合同 ' . (string) ($result['contract']['contract_no'] ?? '') . '，订单 ' . (string) ($result['order']['order_no'] ?? ''));
                 $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/award/split') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $raw = $_POST['award'] ?? [];
+                $lineAwards = [];
+                if (is_array($raw)) { foreach ($raw as $lineNo => $quoteNo) { $lineAwards[(int) $lineNo] = strtoupper(trim((string) $quoteNo)); } }
+                $result = (new DemandSplitAwardService(Database::pdo()))->award($rfqNo, $lineAwards, $viewer);
+                Cui::flash('demand_notice', '拆单授标完成：' . $result['groups'] . ' 个供应商，合同 ' . implode('、', $result['contracts']));
+                $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo);
             } elseif ($path === '/demands/import' || $path === '/demands/import/preview') {
                 $importer = new DemandImportService($service, Database::pdo());
                 if ($path === '/demands/import/preview') {
