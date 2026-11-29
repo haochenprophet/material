@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+$projectOverview = ['projects' => [], 'active' => 0, 'open_demands' => 0, 'shortage_lines' => 0, 'pending_events' => 0, 'source' => 'demo'];
+if (Database::configured()) {
+    try { $projectOverview = (new ProjectPortfolioOverviewService(Database::pdo()))->overview(); } catch (Throwable) {}
+}
+
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '项目中心']]);
 echo CuiPageHeader::render([
     'title' => '项目中心',
@@ -11,7 +16,27 @@ echo CuiPageHeader::render([
     ],
 ]);
 
-echo '<div class="kpis"><div class="kpi"><b>4</b><span>进行中项目</span><em>2 个待 Gate</em></div><div class="kpi"><b>18</b><span>需求行</span><em>3 个缺口</em></div><div class="kpi"><b>￥212.5K</b><span>项目库存</span><em>演示数据</em></div><div class="kpi"><b>1</b><span>质量异常</span><em>待复核</em></div></div>';
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $projectOverview['active'] . '</b><span>进行中项目</span><em>数据库实时</em></div><div class="kpi"><b>' . (int) $projectOverview['open_demands'] . '</b><span>未满足需求行</span><em>待寻源/待覆盖</em></div><div class="kpi"><b>' . (int) $projectOverview['shortage_lines'] . '</b><span>缺料行</span><em>库存不足</em></div><div class="kpi"><b>' . (int) $projectOverview['pending_events'] . '</b><span>待处理事件</span><em>Gate/异常</em></div></div>';
+
+if (($projectOverview['projects'] ?? []) !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h3>项目组合</h3><span>' . count($projectOverview['projects']) . ' 个项目 · ' . CuiHtml::e((string) $projectOverview['source']) . '</span></div>';
+    $rows = [];
+    foreach ($projectOverview['projects'] as $project) {
+        $rows[] = [
+            '<a href="' . Cui::url('/projects/' . (int) $project['id']) . '"><b>' . CuiHtml::e((string) ($project['code'] ?? '')) . '</b></a>',
+            CuiHtml::e((string) ($project['name'] ?? '')),
+            CuiHtml::e((string) ($project['stage'] ?? '')),
+            CuiBadge::render((string) ($project['status'] ?? ''), (string) ($project['status'] ?? '') === 'active' ? 'ok' : 'warn'),
+            CuiHtml::e((string) ($project['owner'] ?? '')),
+            (int) ($project['open_demands'] ?? 0),
+            (int) ($project['shortage_lines'] ?? 0) > 0 ? CuiBadge::render('缺料 ' . (int) $project['shortage_lines'], 'warn') : '—',
+            (int) ($project['pending_events'] ?? 0),
+        ];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['项目', '名称', '阶段', '状态', '负责人', '未满足需求', '缺料', '待处理事件'], $rows) . '</div></section>';
+} else {
+    echo '<div class="alert alert-info">暂无真实项目数据；以下为 NPI/IPD 演示流程。</div>';
+}
 
 echo '<section class="service-panel"><div class="section-head"><h3>NPI / IPD 阶段</h3><span>示例：智能网关 NPI</span></div><div class="service-steps">';
 $gates = [['01', '概念', '需求/市场'], ['02', '计划', 'BOM/成本'], ['03', '开发', '打样/验证'], ['04', '量产', '放行/转产']];

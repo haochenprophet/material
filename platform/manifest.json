@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T21:14:41+08:00",
+    "generated_at": "2026-11-29T21:19:33+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1495,6 +1495,11 @@
             "size": 1269,
             "sha256": "aa8542f2c5cc8fc779fa190ef20bc9829d6770f737d8b79c5acc1dd0ccf1112d",
             "mtime": "2026-11-26T18:40:02+08:00"
+        },
+        "app/Domain/ProjectPortfolioOverviewService.php": {
+            "size": 2572,
+            "sha256": "66063590cfcc8e620939c3c83c0088e05eabd2099b49ded6b5f40a0c8507c893",
+            "mtime": "2026-11-29T21:17:55+08:00"
         },
         "app/Domain/PurchaseRequirementService.php": {
             "size": 26703,
@@ -4843,8 +4848,8 @@
         },
         "docs/DEMAND-CENTER.md": {
             "size": 29791,
-            "sha256": "d22d318c6c9b7d6f69db9870fd6a6b93193388439c0beed2598cae957897a54b",
-            "mtime": "2026-11-29T21:13:14+08:00"
+            "sha256": "bc6b8ce3b398c533a8b3a1234b6160bd29199c2c2ca1e16da9ecb10ebc07796b",
+            "mtime": "2026-11-29T21:18:18+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -5874,7 +5879,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T21:08:37+08:00"
+            "mtime": "2026-11-29T21:15:11+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7177,9 +7182,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 16157,
-            "sha256": "b5fa46a3ff7bc65e35adb2342dd8153866763a4a7bf0f593d64b43a89603c734",
-            "mtime": "2026-11-29T21:13:26+08:00"
+            "size": 16363,
+            "sha256": "10a9825766406c4661866430c9efde8f7606a45fb018db8aad907776227042db",
+            "mtime": "2026-11-29T21:18:14+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
@@ -8162,9 +8167,9 @@
             "mtime": "2026-11-29T21:06:37+08:00"
         },
         "tests/demand-center.php": {
-            "size": 59656,
-            "sha256": "0954704c9dcd3fee420a26f089c213c66615054b83c573c547bd27e4f8d339e2",
-            "mtime": "2026-11-29T21:13:09+08:00"
+            "size": 59904,
+            "sha256": "bddbaa9e6175687a1fd4a6abf5d1d495d7c048a9640dc71acae561211975e950",
+            "mtime": "2026-11-29T21:18:14+08:00"
         },
         "tests/deploy.php": {
             "size": 2606,
@@ -10057,9 +10062,9 @@
             "mtime": "2026-11-27T11:33:01+08:00"
         },
         "views/pages/projects.php": {
-            "size": 3219,
-            "sha256": "7ff3ff225d5ddc1b76329293df5d56ac00fbf26e3a99243792620a3cf2c35a35",
-            "mtime": "2026-11-25T18:54:30+08:00"
+            "size": 5092,
+            "sha256": "27e8470f3910e1520011b10e854e41cb45cac3ebec92bc0d0710b54b68b24716",
+            "mtime": "2026-11-29T21:18:07+08:00"
         },
         "views/pages/qc.php": {
             "size": 7192,
