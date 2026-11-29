@@ -50,6 +50,11 @@ final class DemandSettlementService
         $this->pdo->prepare("UPDATE sc_demand_settlement SET status='paid',paid_at=?,updated_at=? WHERE id=?")->execute([date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $id]);
         $paid = $this->find($id) ?? [];
         $this->postPayoutEntry($paid);
+        try {
+            $bankRef = 'STL-' . (string) ($paid['settlement_no'] ?? $id);
+            $this->pdo->prepare("INSERT INTO sc_demand_bank_statement (bank_ref,bank_name,direction,amount,currency,occurred_at,status,matched_payment_no,matched_bill_no,note,created_at,updated_at) VALUES (?,?, 'out', ?, 'CNY', ?, 'unmatched', '', ?, ?, ?, ?)")
+                ->execute([$bankRef, '平台结算放款', (float) ($paid['net_amount'] ?? 0), date('Y-m-d'), (string) ($paid['bill_no'] ?? ''), '结算放款 ' . (string) ($paid['settlement_no'] ?? ''), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+        } catch (Throwable) { /* 银行流水失败不阻断放款 */ }
         return $paid;
     }
 

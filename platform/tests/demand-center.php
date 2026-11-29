@@ -486,6 +486,10 @@ $settleLedgerBefore = (int) $pdo->query('SELECT COUNT(*) FROM ledger_entry')->fe
 $settlementPaid = $settlementService->pay((int) ($settlement['id'] ?? 0), $financeRole);
 $settleLedgerAfter = (int) $pdo->query('SELECT COUNT(*) FROM ledger_entry')->fetchColumn();
 dc_check('需求结算复核与放款', ($settlement['status'] ?? '') === 'draft' && (float) ($settlement['commission'] ?? 0) === 5.0 && ($settlementApproved['status'] ?? '') === 'approved' && ($settlementPaid['status'] ?? '') === 'paid' && $settleLedgerAfter >= $settleLedgerBefore + 3);
+$payoutStatement = $pdo->query("SELECT * FROM sc_demand_bank_statement WHERE direction='out' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$outReconcile = (new DemandBankReconcileService($pdo))->reconcile(true);
+$payoutMatched = (string) $pdo->query("SELECT status FROM sc_demand_bank_statement WHERE id=" . (int) ($payoutStatement['id'] ?? 0))->fetchColumn();
+dc_check('结算放款银行流水匹配', is_array($payoutStatement) && ($outReconcile['matched'] ?? 0) >= 1 && $payoutMatched === 'matched');
 $settleAutoBill = 'BILL-SETTLE-AUTO';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'paid',?,?,?)")
     ->execute([$settleAutoBill, $batchRfq, '', 'SO-SETTLE-AUTO', 7, '自动结算供应商', 200, 'CNY', 0.13, 23, 200, date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);

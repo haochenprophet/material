@@ -37,12 +37,27 @@ final class DemandBankReconcileService
         $statements = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
         foreach ($statements as $statement) {
             if ((string) $statement['direction'] !== 'in') {
-                if ($execute) {
-                    $this->pdo->prepare("UPDATE sc_demand_bank_statement SET status='exception',note=?,updated_at=? WHERE id=?")->execute(['仅支持收款方向自动匹配', date('Y-m-d H:i:s'), (int) $statement['id']]);
-                    $this->createException((int) $statement['id'], (string) $statement['bank_ref'], '仅支持收款方向自动匹配', $execute);
+                $candidates = [];
+                try {
+                    $stmt = $this->pdo->prepare("SELECT settlement_no,bill_no,net_amount FROM sc_demand_settlement WHERE status='paid' AND ABS(net_amount-?)<0.01 LIMIT 5");
+                    $stmt->execute([(float) $statement['amount']]);
+                    $candidates = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+                } catch (Throwable) {}
+                if (count($candidates) === 1) {
+                    if ($execute) {
+                        $this->pdo->prepare("UPDATE sc_demand_bank_statement SET status='matched',matched_bill_no=?,note=?,updated_at=? WHERE id=?")
+                            ->execute([(string) ($candidates[0]['bill_no'] ?? ''), 'auto:settlement', date('Y-m-d H:i:s'), (int) $statement['id']]);
+                    }
+                    $matched++;
+                    $details[] = ['bank_ref' => $statement['bank_ref'], 'status' => 'matched', 'strategy' => 'settlement', 'bill_no' => $candidates[0]['bill_no'] ?? ''];
+                } else {
+                    if ($execute) {
+                        $this->pdo->prepare("UPDATE sc_demand_bank_statement SET status='exception',note=?,updated_at=? WHERE id=?")->execute([count($candidates) === 0 ? '未找到匹配结算单' : '匹配到多张结算单，需人工处理', date('Y-m-d H:i:s'), (int) $statement['id']]);
+                        $this->createException((int) $statement['id'], (string) $statement['bank_ref'], '未找到匹配结算单', $execute);
+                    }
+                    $exceptions++;
+                    $details[] = ['bank_ref' => $statement['bank_ref'], 'status' => 'exception', 'reason' => 'settlement'];
                 }
-                $exceptions++;
-                $details[] = ['bank_ref' => $statement['bank_ref'], 'status' => 'exception', 'reason' => 'direction'];
                 continue;
             }
             $strategy = 'exact';
