@@ -2509,6 +2509,24 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/admin/payments/certify' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {
+                http_response_code(403);
+                return;
+            }
+            try {
+                (new PaymentChannelCertificationService(Database::pdo()))->record(
+                    (string) ($_POST['provider'] ?? ''), (string) ($_POST['status'] ?? 'pending'), (string) ($_POST['note'] ?? ''), (array) (Auth::user() ?? [])
+                );
+                Cui::flash('pay_result', '渠道联调结果已登记');
+            } catch (Throwable $e) {
+                Cui::flash('pay_error', '登记失败：' . UserError::message($e, '请稍后重试'));
+            }
+            header('Location: ' . Cui::url('/admin/payments'));
+            return;
+        }
+
         if (preg_match('#^/admin/payments/([^/]+)/(capture|refund)$#', $path, $m) === 1 && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('admin.view')) {

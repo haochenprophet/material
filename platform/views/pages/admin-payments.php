@@ -31,6 +31,21 @@ if ($readinessHistory !== []) {
     foreach ($readinessHistory as $audit) { $historyRows[] = ['#' . (int) $audit['id'], $audit['mode'], (int) $audit['providers_ready'] . '/' . (int) $audit['providers_total'], $audit['created_at']]; }
     echo CuiTable::render(['ID', '模式', '就绪渠道', '时间'], $historyRows) . '</div>';
 }
+if (Database::configured()) {
+    $certRows = (new PaymentChannelCertificationService(Database::pdo()))->list();
+    $certMap = []; foreach ($certRows as $cert) { $certMap[(string) $cert['provider']] = $cert; }
+    echo '<div class="service-panel"><div class="section-head"><h3>渠道沙箱联调认证</h3><span>通过/失败/待联调</span></div>';
+    $rows = []; foreach (['alipay' => '支付宝', 'wechat' => '微信支付', 'unionpay' => '银联'] as $code => $label) { $cert = $certMap[$code] ?? null; $rows[] = [$label, $cert['status'] ?? 'pending', $cert['note'] ?? '', $cert['tested_at'] ?? '—']; }
+    echo CuiTable::render(['渠道', '状态', '备注', '时间'], $rows);
+    if (Auth::can('admin.view')) {
+        echo '<form method="post" action="' . Cui::url('/admin/payments/certify') . '" class="cat-filter">' . Cui::csrfField();
+        echo '<div class="filter-group"><span>渠道</span><select class="input" name="provider"><option value="alipay">支付宝</option><option value="wechat">微信支付</option><option value="unionpay">银联</option></select></div>';
+        echo '<div class="filter-group"><span>状态</span><select class="input" name="status"><option value="passed">通过</option><option value="failed">失败</option><option value="pending">待联调</option></select></div>';
+        echo '<div class="filter-group"><span>备注</span><input class="input" name="note" placeholder="订单/错误码/证书版本"></div>';
+        echo '<div class="filter-actions">' . CuiButton::render(['label' => '登记联调结果', 'type' => 'submit']) . '</div></form>';
+    }
+    echo '</div>';
+}
 echo '<div class="callout warn"><b>生产边界：</b>沙箱支付不产生真实扣款；上线需持牌支付机构、回调验签、清算对账与退款审批。</div>';
 echo '<div class="kpis"><div class="kpi"><b>¥' . number_format($recon['payments'], 2) . '</b><span>成功支付</span></div><div class="kpi"><b>¥' . number_format($recon['splits'], 2) . '</b><span>已分账</span></div><div class="kpi ' . (abs($recon['diff']) < 0.01 ? '' : 'amber') . '"><b>' . number_format($recon['diff'], 2) . '</b><span>对账差</span></div><div class="kpi"><b>' . count($payments) . '</b><span>支付单</span></div></div>';
 
