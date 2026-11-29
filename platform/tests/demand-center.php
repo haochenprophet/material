@@ -379,6 +379,13 @@ $unionPayOrder = $gateway->createForBill('BILL-GW-TEST', 'unionpay', $financeRol
 $invalidNotify = false;
 try { $gateway->handleNotify('alipay', ['X-Mock-Alipay-Signature' => 'bad'], ['out_trade_no' => 'x', 'trade_status' => 'TRADE_SUCCESS']); } catch (RuntimeException) { $invalidNotify = true; }
 dc_check('模拟支付宝支付/回调/退款/自动收款', (string) ($gwPaid['status'] ?? '') === 'paid' && (string) ($gwBillAfter['status'] ?? '') === 'paid' && (float) $gwAr === 100.0 && $gwNotify >= 1 && ($gwRefund['refund_no'] ?? '') !== '');dc_check('微信/银联模拟下单与伪造回调拦截', ($wechatOrder['out_trade_no'] ?? '') !== '' && ($unionPayOrder['out_trade_no'] ?? '') !== '' && $invalidNotify);
+$wechatProvider = new MockWechatProvider();
+$wechatNotify = $wechatProvider->notifyPayload(['out_trade_no' => 'WX-T', 'amount' => 1.23, 'trade_no' => 'T1']);
+$wechatTampered = $wechatNotify['payload']; $wechatTampered['resource']['amount']['total'] = 999;
+$unionProvider = new MockUnionPayProvider();
+$unionNotify = $unionProvider->notifyPayload(['out_trade_no' => 'UP-T', 'amount' => 4.56, 'trade_no' => 'T2']);
+$unionTampered = $unionNotify['payload']; $unionTampered['txnAmt'] = '999';
+dc_check('微信/银联签名验签一致性', $wechatProvider->verifyNotify($wechatNotify['headers'], $wechatNotify['payload']) && !$wechatProvider->verifyNotify($wechatNotify['headers'], $wechatTampered) && $unionProvider->verifyNotify($unionNotify['headers'], $unionNotify['payload']) && !$unionProvider->verifyNotify($unionNotify['headers'], $unionTampered));
 
 $splitRfq = (string) ($imported['rfqs'][1] ?? '');
 $service->review($splitRfq, 'approved', '拆单测试审核', ['id' => 1, 'role' => 'admin'], true);
