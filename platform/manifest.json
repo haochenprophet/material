@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T03:14:11+08:00",
+    "generated_at": "2026-11-30T03:18:58+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -42,9 +42,9 @@
             "mtime": "2026-11-27T17:27:37+08:00"
         },
         "app/Api.php": {
-            "size": 59925,
-            "sha256": "23e7d4a4d97f86f84af612e4cb482e674dd7d269c9d23d61138f20f8aa6b6ca5",
-            "mtime": "2026-11-30T03:03:55+08:00"
+            "size": 60013,
+            "sha256": "c9d3e081c225a51301c9cc1ade966490fdf466b427777295238609515a21d707",
+            "mtime": "2026-11-30T03:17:28+08:00"
         },
         "app/ApiException.php": {
             "size": 269,
@@ -2362,9 +2362,9 @@
             "mtime": "2026-11-29T04:04:31+08:00"
         },
         "app/Router.php": {
-            "size": 314538,
-            "sha256": "211b2bc605b23a7c1855521b083c5e7a5555b96829d691f7712ce285e772f600",
-            "mtime": "2026-11-30T03:12:51+08:00"
+            "size": 314622,
+            "sha256": "a380857c8f8549b3ea39b13f827bcfac2fd8d2cf81fe72aea2d7be089e3e89fc",
+            "mtime": "2026-11-30T03:17:28+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -5518,8 +5518,8 @@
         },
         "docs/GO-LIVE-READINESS.md": {
             "size": 3647,
-            "sha256": "53913043bef65b1df005a6b71b553a1dcb80368156a008a9ea98c60341a90493",
-            "mtime": "2026-11-30T03:08:19+08:00"
+            "sha256": "d23456f1a14c862aa41fc28cd8d0611450d476e572cbe2663c766de7b1ac58fa",
+            "mtime": "2026-11-30T03:17:48+08:00"
         },
         "docs/GOOGLE-SEARCH-OPTIMIZATION-2026.md": {
             "size": 28604,
@@ -6064,7 +6064,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T03:10:02+08:00"
+            "mtime": "2026-11-30T03:14:40+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7917,9 +7917,9 @@
             "mtime": "2026-11-26T22:10:52+08:00"
         },
         "tests/api.php": {
-            "size": 5396,
-            "sha256": "c42809da001ab97f1ca59eacba96c86ec6ee4fd269ec728fa21012319da84325",
-            "mtime": "2026-11-30T03:03:55+08:00"
+            "size": 5526,
+            "sha256": "ee2ad8b8c2f99c89018089a448c686d4c9a5457ce7d73064005a9c2c07a3ae23",
+            "mtime": "2026-11-30T03:17:36+08:00"
         },
         "tests/app-log.php": {
             "size": 1086,

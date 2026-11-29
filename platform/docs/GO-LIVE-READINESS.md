@@ -22,7 +22,7 @@
 | demand-center-ui | 26 PASS |
 | payment-live | 14 PASS |
 | security-hardening | 18 PASS |
-| api | 24 PASS |
+| api | 25 PASS |
 | bom | 12 PASS |
 | verify.php | 1,142 PASS / 0 WARN |
 | code-audit --gate | PASS |

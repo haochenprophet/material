@@ -152,8 +152,9 @@ final class CuiRouter
             }
             $paymentMode = 'mock';
             try { $paymentMode = (new PaymentProviderFactory())->mode(); } catch (Throwable) {}
+            header('Cache-Control: no-store');
             Cui::json([
-                'status' => 'ok',
+                'status' => $dbStatus === 'error' ? 'degraded' : 'ok',
                 'app' => APP_NAME,
                 'version' => APP_VERSION,
                 'release' => APP_RELEASE_ID,

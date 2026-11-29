@@ -37,8 +37,9 @@ final class Api
                 }
                 $paymentMode = 'mock';
                 try { $paymentMode = (new PaymentProviderFactory())->mode(); } catch (Throwable) {}
+                header('Cache-Control: no-store');
                 self::ok([
-                    'status' => 'ok',
+                    'status' => $dbStatus === 'error' ? 'degraded' : 'ok',
                     'version' => APP_VERSION,
                     'release' => APP_RELEASE_ID,
                     'php' => PHP_VERSION,
