@@ -457,6 +457,8 @@ $supplyOverview = (new SupplyChainOverviewService($pdo))->overview();
 dc_check('供应链控制台实时概览', is_array($supplyOverview) && array_key_exists('inventory_value', $supplyOverview) && array_key_exists('quality_fail', $supplyOverview));
 $adminOverview = (new AdminExceptionOverviewService($pdo))->overview();
 dc_check('运营异常聚合概览', is_array($adminOverview) && array_key_exists('failed_automation', $adminOverview) && array_key_exists('overdue_amount', $adminOverview));
+$invoiceOverview = (new InvoiceBillingOverviewService($pdo))->overview();
+dc_check('账单发票联动概览', is_array($invoiceOverview) && array_key_exists('pending_bills', $invoiceOverview) && array_key_exists('blue', $invoiceOverview['summary']));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

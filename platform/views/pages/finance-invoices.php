@@ -33,6 +33,36 @@ echo '<div class="kpi"><b>¥' . number_format((float) $summary['tax'], 2) . '</b
 echo '<div class="kpi"><b>' . (int) $summary['issued'] . '</b><span>已开票</span><em>issued</em></div>';
 echo '<div class="kpi"><b>' . (int) $summary['pending'] . '</b><span>待开票</span><em>pending/draft</em></div>';
 echo '</div>';
+
+$demandBilling = null;
+if (Database::configured()) {
+    try { $demandBilling = (new InvoiceBillingOverviewService(Database::pdo()))->overview(); } catch (Throwable) { $demandBilling = null; }
+}
+if (is_array($demandBilling)) {
+    $ds = $demandBilling['summary'];
+    echo '<div class="service-panel"><div class="section-head"><h2>需求账单 / 发票联动</h2><span>蓝票 · 红票 · 作废 · 待开票账单</span></div>';
+    echo '<div class="kpis">';
+    echo '<div class="kpi"><b>' . (int) $ds['count'] . '</b><span>需求发票</span><em>蓝 ' . (int) $ds['blue'] . ' / 红 ' . (int) $ds['red'] . ' / 作废 ' . (int) $ds['void'] . '</em></div>';
+    echo '<div class="kpi"><b>' . Cui::money((float) $ds['amount']) . '</b><span>票面金额</span><em>税额 ' . Cui::money((float) $ds['tax']) . '</em></div>';
+    echo '<div class="kpi"><b>' . (int) $ds['pending_count'] . '</b><span>待开票账单</span><em>' . Cui::money((float) $ds['pending_amount']) . '</em></div>';
+    echo '<div class="kpi"><b>' . (int) $ds['gateway_paid'] . '</b><span>网关已支付</span><em>可关联开票</em></div>';
+    echo '</div>';
+    if (($demandBilling['pending_bills'] ?? []) !== []) {
+        $rows = [];
+        foreach ($demandBilling['pending_bills'] as $bill) {
+            $rows[] = ['<a href="' . Cui::url('/demands/finance') . '">' . CuiHtml::e((string) $bill['bill_no']) . '</a>', CuiHtml::e((string) ($bill['rfq_no'] ?? '')), Cui::money((float) ($bill['amount'] ?? 0)), Cui::money((float) ($bill['paid_amount'] ?? 0)), CuiBadge::render((string) ($bill['status'] ?? ''), 'warn'), CuiHtml::e((string) ($bill['invoice_no'] ?? '—'))];
+        }
+        echo '<div class="table-wrap">' . CuiTable::render(['账单', '需求', '金额', '已支付', '状态', '发票号'], $rows) . '</div>';
+    }
+    if (($demandBilling['invoices'] ?? []) !== []) {
+        $rows = [];
+        foreach (array_slice($demandBilling['invoices'], 0, 10) as $invoice) {
+            $rows[] = [CuiHtml::e((string) ($invoice['invoice_no'] ?? '')), CuiHtml::e((string) ($invoice['invoice_type'] ?? '')), Cui::money((float) ($invoice['amount'] ?? 0)), CuiBadge::render((string) ($invoice['status'] ?? ''), (string) ($invoice['status'] ?? '') === 'issued' ? 'ok' : 'warn'), CuiHtml::e((string) ($invoice['bill_no'] ?? '')), CuiHtml::e((string) ($invoice['original_invoice_no'] ?? '—'))];
+        }
+        echo '<div class="table-wrap">' . CuiTable::render(['发票号', '类型', '金额', '状态', '账单', '原发票'], $rows) . '</div>';
+    }
+    echo '<p><a class="btn btn-sm" href="' . Cui::url('/demands/finance') . '">打开需求财务开票/红冲 →</a></p></div>';
+}
 echo '<div class="service-panel"><div class="section-head"><h2>发票列表</h2><span>' . count($data['rows']) . ' 条</span></div>';
 if ($data['rows'] === []) {
     echo '<p class="hint">当前没有发票记录。此页面不会用演示金额填充；开票能力仍待支付/结算/税务字段评审后接入。</p>';

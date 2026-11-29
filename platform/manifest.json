@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T21:43:23+08:00",
+    "generated_at": "2026-11-29T21:48:02+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1230,6 +1230,11 @@
             "size": 3692,
             "sha256": "648a5b80920e88aa5d43f1a3417186bf3829c470c263150f101eefe145e2f43b",
             "mtime": "2026-11-29T02:38:35+08:00"
+        },
+        "app/Domain/InvoiceBillingOverviewService.php": {
+            "size": 2402,
+            "sha256": "68279e5825167b7e3557f9fefe06e09348c950c1f695db73d5240a1c88e10d4a",
+            "mtime": "2026-11-29T21:46:33+08:00"
         },
         "app/Domain/InvoiceIssueService.php": {
             "size": 2795,
@@ -4863,8 +4868,8 @@
         },
         "docs/DEMAND-CENTER.md": {
             "size": 30033,
-            "sha256": "53a7a51a1b056e1e120790ff729db598a81c5fe67af6ef0c18b065820e5ff68f",
-            "mtime": "2026-11-29T21:42:09+08:00"
+            "sha256": "30ec2639e419dcbbcd01229648185868d6ed82c89b4fd13a6ad9c44634ffa64f",
+            "mtime": "2026-11-29T21:46:48+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -5894,7 +5899,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T21:39:14+08:00"
+            "mtime": "2026-11-29T21:43:53+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7197,9 +7202,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 17199,
-            "sha256": "e238707149dfa7983b97ec954143e0d48ee107b243bd059cba7f4cf78ad934a7",
-            "mtime": "2026-11-29T21:42:05+08:00"
+            "size": 17403,
+            "sha256": "7a708b6a7e89551bf20137fc6c9dbd8f2a06e01d99d8d0df81fd66947bf98ae0",
+            "mtime": "2026-11-29T21:46:48+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
@@ -8182,9 +8187,9 @@
             "mtime": "2026-11-29T21:06:37+08:00"
         },
         "tests/demand-center.php": {
-            "size": 60649,
-            "sha256": "1f9d7ee35d2a5359cbfcde63dab25d2b764b8db1b991902bc657892d075abaf9",
-            "mtime": "2026-11-29T21:42:05+08:00"
+            "size": 60901,
+            "sha256": "3c297832aff6c84d312ad959cc814da4016f01783fdd7e8c89f6149cb2bf0a4b",
+            "mtime": "2026-11-29T21:46:44+08:00"
         },
         "tests/deploy.php": {
             "size": 2606,
@@ -9937,9 +9942,9 @@
             "mtime": "2026-11-26T19:44:47+08:00"
         },
         "views/pages/finance-invoices.php": {
-            "size": 6669,
-            "sha256": "2ea921f2b2932c2331b989184a8dc0dfdf0202f8b906dceb705a95bff1873775",
-            "mtime": "2026-11-29T04:42:26+08:00"
+            "size": 9341,
+            "sha256": "60a7aae94e4f3cdbb67370e4fd8507fa21cb227d9e5455b6e27a24b12a9e4491",
+            "mtime": "2026-11-29T21:46:41+08:00"
         },
         "views/pages/finance-reconciliation.php": {
             "size": 5906,
