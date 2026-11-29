@@ -25,6 +25,15 @@ foreach ((array) ($paymentReadiness['providers'] ?? []) as $provider => $state) 
 echo '</div>';
 $readinessHistory = [];
 if (Database::configured()) { try { $readinessHistory = (new PaymentReadinessAuditService(Database::pdo()))->recent(5); } catch (Throwable) {} }
+if (Database::configured()) {
+    $routeDecisions = (new PaymentRouteDecisionService(Database::pdo()))->recent(10);
+    if ($routeDecisions !== []) {
+        echo '<div class="service-panel"><div class="section-head"><h3>智能路由决策</h3><span>最近 10 次</span></div>';
+        $routeRows = [];
+        foreach ($routeDecisions as $decision) { $routeRows[] = ['#' . (int) $decision['id'], $decision['bill_no'], $decision['provider'], '¥' . number_format((float) $decision['amount'], 2), $decision['created_at']]; }
+        echo CuiTable::render(['ID', '账单', '渠道', '金额', '时间'], $routeRows) . '</div>';
+    }
+}
 if ($readinessHistory !== []) {
     echo '<div class="service-panel"><div class="section-head"><h3>支付就绪检查记录</h3><span>最近 5 次</span></div>';
     $historyRows = [];

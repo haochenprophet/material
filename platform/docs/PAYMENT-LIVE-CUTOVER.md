@@ -107,6 +107,7 @@ callback_duplicate
 trade_payment_missing
 amount_mismatch
 refund_success
+route_decision（渠道、金额、候选原因）
 ```
 
 ## 6. 人工兜底

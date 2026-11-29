@@ -66,6 +66,7 @@ final class MockPaymentGatewayService
             try {
                 $result = $this->createForBill($billNo, (string) $candidate['provider'], $viewer);
                 $attempts[] = ['provider' => $candidate['provider'], 'ok' => true];
+                try { (new PaymentRouteDecisionService($this->pdo))->record($billNo, (string) $candidate['provider'], (float) ((new DemandBillingService($this->pdo))->find($billNo)['amount'] ?? 0), $routing); } catch (Throwable) {}
                 return $result + ['routed' => true, 'route_attempts' => $attempts, 'route_reason' => $routing];
             } catch (Throwable $e) {
                 $attempts[] = ['provider' => $candidate['provider'], 'ok' => false, 'error' => $e->getMessage()];
