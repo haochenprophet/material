@@ -321,6 +321,12 @@ final class CuiRouter
 
         // ---- 支付渠道异步通知：公开回调，必须验签，不能依赖登录态 ----
         if (preg_match('#^/demands/pay/notify/([a-z]+)$#', $path, $m) === 1 && $method === 'POST') {
+            if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 1048576) {
+                http_response_code(413);
+                header('Content-Type: text/plain; charset=utf-8');
+                echo 'payload too large';
+                return;
+            }
             $headers = [];
             foreach ($_SERVER as $key => $value) {
                 if (str_starts_with((string) $key, 'HTTP_')) { $headers[strtolower(str_replace('_', '-', substr((string) $key, 5)))] = (string) $value; }

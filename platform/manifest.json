@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T01:39:25+08:00",
+    "generated_at": "2026-11-30T01:43:55+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2342,9 +2342,9 @@
             "mtime": "2026-11-29T04:04:31+08:00"
         },
         "app/Router.php": {
-            "size": 310571,
-            "sha256": "587424ec3105bb4a2fcf9bf79068fab4e6d99c7ab247ea6d6fa881852f3bd6a9",
-            "mtime": "2026-11-30T00:46:46+08:00"
+            "size": 310828,
+            "sha256": "d6a7d7d847917cb39984a73dea0458404bc60c06ced08a87243e1287ba8a13b4",
+            "mtime": "2026-11-30T01:42:30+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -5782,9 +5782,9 @@
             "mtime": "2026-11-26T19:18:41+08:00"
         },
         "docs/PAYMENT-LIVE-CUTOVER.md": {
-            "size": 3376,
-            "sha256": "5047a0618adb2b4d85e5b95042c8b03f2ed62a57afb3812b721c9c6913d3da68",
-            "mtime": "2026-11-30T00:55:55+08:00"
+            "size": 3432,
+            "sha256": "5279c4675b9ac9cbfb63d129a466f6c9dff9b6ae641f0afca669a646e74b776a",
+            "mtime": "2026-11-30T01:43:53+08:00"
         },
         "docs/PAYMENT-SANDBOX.md": {
             "size": 1401,
@@ -6029,7 +6029,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T01:35:05+08:00"
+            "mtime": "2026-11-30T01:39:54+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
