@@ -62,10 +62,12 @@ foreach ($parts as $p) {
         CuiHtml::e((string) $p['package_type']),
         CuiHtml::e((string) $p['value']),
         CuiHtml::e(MaterialCategory::subName($meta, (string) $p['subcategory_key'])),
+        '<a class="link" href="' . Cui::url('/search?q=' . rawurlencode((string) $p['part_number'])) . '">找在售</a> '
+        . '<a class="link" href="' . Cui::url('/demands?tab=publish&q=' . rawurlencode((string) $p['part_number'])) . '">发布需求</a>',
     ];
 }
 if ($rows === []) { echo CuiEmpty::render('没有匹配的旧库料号', '换关键词或子类。'); }
-else { echo CuiCard::render('<div class="table-wrap">' . CuiTable::render(['料号', '名称', '描述', '封装', '参数', '子类'], $rows) . '</div>'); }
+else { echo CuiCard::render('<div class="table-wrap">' . CuiTable::render(['料号', '名称', '描述', '封装', '参数', '子类', '下一步'], $rows) . '</div>'); }
 if ($total > $per) {
     $pages = (int) ceil($total / $per);
     echo '<nav class="cat-pager">';
