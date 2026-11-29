@@ -24,6 +24,8 @@ return [
             'mch_id' => '',
             'app_id' => '',
             'api_v3_key' => '',
+            'merchant_private_key_path' => '',
+            'serial_no' => '',
             'merchant_cert_path' => '',
             'platform_cert_path' => '',
             'notify_path' => '/demands/pay/notify/wechat',

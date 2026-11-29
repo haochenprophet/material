@@ -14,7 +14,7 @@ final class PaymentLiveReadinessService
         $out = ['mode' => $mode, 'providers' => []];
         $required = [
             'alipay' => ['app_id', 'private_key_path', 'alipay_public_key_path'],
-            'wechat' => ['mch_id', 'app_id', 'api_v3_key', 'merchant_cert_path', 'platform_cert_path'],
+            'wechat' => ['mch_id', 'app_id', 'api_v3_key', 'merchant_private_key_path', 'merchant_cert_path', 'platform_cert_path'],
             'unionpay' => ['mer_id', 'cert_path', 'cert_password'],
         ];
         foreach ($required as $provider => $keys) {

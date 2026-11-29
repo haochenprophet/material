@@ -17,6 +17,7 @@ echo '支付真实适配器 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 $privateFile = tempnam(sys_get_temp_dir(), 'ali_priv');
 $publicFile = tempnam(sys_get_temp_dir(), 'ali_pub');
+$certFile = tempnam(sys_get_temp_dir(), 'wx_cert');
 $privatePem = '';
 $res = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
 $key = $res !== false ? openssl_pkey_get_private($res) : false;
@@ -53,6 +54,26 @@ pl_check('支付宝回调防篡改', $provider->verifyNotify([], $bad) === false
 $readiness = (new PaymentLiveReadinessService())->readiness();
 pl_check('真实支付就绪检查不泄露密钥', isset($readiness['providers']['alipay']['missing']) && !str_contains(json_encode($readiness), 'PRIVATE KEY'));
 
-@unlink($privateFile); @unlink($publicFile);
+// 微信 APIv3：请求签名 + 平台证书回调验签 + AES-GCM 解密
+@exec('openssl req -x509 -new -key ' . escapeshellarg($privateFile) . ' -subj /CN=wechat-test -days 1 -out ' . escapeshellarg($certFile) . ' 2>&1', $certOut, $certCode);
+$apiKey = '0123456789abcdef0123456789abcdef';
+$wxConfig = ['mch_id' => '1900000001', 'app_id' => 'wx-test', 'api_v3_key' => $apiKey, 'merchant_private_key_path' => $privateFile, 'merchant_cert_path' => $publicFile, 'platform_cert_path' => $publicFile, 'serial_no' => 'TEST-SERIAL'];
+$wx = new LiveWechatProvider($wxConfig);
+$auth = $wx->authorization('POST', '/v3/pay/transactions/native', '{"test":1}');
+pl_check('微信 APIv3 请求签名头', str_starts_with($auth, 'WECHATPAY2-SHA256-RSA2048 ') && str_contains($auth, 'signature="') && str_contains($auth, 'serial_no="TEST-SERIAL"'));
+$plain = json_encode(['out_trade_no' => 'WX-LIVE-1', 'transaction_id' => 'WX-TRADE-1', 'trade_state' => 'SUCCESS', 'amount' => ['total' => 10050]], JSON_UNESCAPED_UNICODE);
+$nonce = random_bytes(12);
+$cipher = openssl_encrypt($plain, 'aes-256-gcm', $apiKey, OPENSSL_RAW_DATA, $nonce, $tag, 'transaction');
+$payload = ['id' => 'notify-1', 'event_type' => 'TRANSACTION.SUCCESS', 'resource' => ['algorithm' => 'AEAD_AES_256_GCM', 'ciphertext' => base64_encode($cipher . $tag), 'nonce' => base64_encode($nonce), 'associated_data' => 'transaction']];
+$body = json_encode($payload, JSON_UNESCAPED_UNICODE);
+$ts = (string) time(); $nonceHeader = bin2hex(random_bytes(8));
+$signature = ''; openssl_sign($ts . "\n" . $nonceHeader . "\n" . $body . "\n", $signature, $privatePem, OPENSSL_ALGO_SHA256);
+$headers = ['wechatpay-timestamp' => $ts, 'wechatpay-nonce' => $nonceHeader, 'wechatpay-signature' => base64_encode($signature), 'wechatpay-serial' => 'TEST'];
+$parsed = $wx->parseNotify($headers, $payload);
+pl_check('微信 APIv3 回调验签与 AES-GCM 解密', ($parsed['out_trade_no'] ?? '') === 'WX-LIVE-1' && (float) ($parsed['amount'] ?? 0) === 100.5 && !empty($parsed['success']));
+$tampered = $payload; $tampered['event_type'] = 'OTHER';
+pl_check('微信回调防篡改', $wx->verifyNotify($headers, $tampered) === false);
+
+@unlink($privateFile); @unlink($publicFile); @unlink($certFile);
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);
