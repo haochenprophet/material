@@ -66,6 +66,7 @@ final class CuiLayout
             echo CuiCustomerContext::render($variant, $active);
             echo '<main id="main" class="app-main" tabindex="-1">';
         } elseif ($layout === 'pda') {
+            echo CuiCustomerContext::render($variant, $active);
             echo '<main id="main" class="pda-main" tabindex="-1">';
         } else {
             echo '<main id="main" class="auth-main" tabindex="-1">';

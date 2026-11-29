@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T23:02:49+08:00",
+    "generated_at": "2026-11-29T23:07:40+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1420,6 +1420,11 @@
             "size": 2195,
             "sha256": "8c9900ca85035ac887fada2fa307a2fee062808ae1e80991046e09ffdd22386b",
             "mtime": "2026-11-26T17:02:52+08:00"
+        },
+        "app/Domain/MerchantOnboardingOverviewService.php": {
+            "size": 2142,
+            "sha256": "ce1e6ffb6e1277fee201658b94e531dcc5b68687a2584a489c2608afe0f84a17",
+            "mtime": "2026-11-29T23:01:09+08:00"
         },
         "app/Domain/MigrationRunner.php": {
             "size": 2358,
@@ -5969,7 +5974,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T22:58:06+08:00"
+            "mtime": "2026-11-29T23:03:20+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7272,9 +7277,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 18257,
-            "sha256": "93fedf788b227c3f7cb1f9fe8435029275eefbe1ffb4ff318370a2566cc9a08b",
-            "mtime": "2026-11-29T23:01:33+08:00"
+            "size": 18314,
+            "sha256": "77304d2444d632084528825395ff1d98459de6283613111303b28835609d4069",
+            "mtime": "2026-11-29T23:07:38+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
@@ -7512,9 +7517,9 @@
             "mtime": "2026-11-28T22:34:52+08:00"
         },
         "framework/CuiLayout.php": {
-            "size": 6058,
-            "sha256": "c6a3854c6fc520055453a6c8bb055474d0762bf916bc58f36469d4df7f04d1b6",
-            "mtime": "2026-11-29T20:36:22+08:00"
+            "size": 6122,
+            "sha256": "abacc99ff1f2af47c2e600804fd756d8a7d57a47d890526498ec51dcaace4c97",
+            "mtime": "2026-11-29T23:06:14+08:00"
         },
         "framework/CuiPage.php": {
             "size": 1046,
