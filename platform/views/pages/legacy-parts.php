@@ -75,7 +75,7 @@ if (Database::configured() && $recommendFor !== '') {
 }
 if ($recommendFor !== '') {
     $feedbackStats = Database::configured() ? (new LegacyAlternativeFeedbackService(Database::pdo()))->stats($recommendFor) : ['useful' => 0, 'useless' => 0];
-    echo '<div class="service-panel"><div class="section-head"><h3>替代候选：' . CuiHtml::e($recommendFor) . '</h3><span>同品类/子类 · 反馈 ' . (int) $feedbackStats['useful'] . ' 有用 / ' . (int) $feedbackStats['useless'] . ' 无用</span></div>';
+    echo '<div class="service-panel"><div class="section-head"><h3>替代候选：' . CuiHtml::e($recommendFor) . '</h3><span>同品类/子类 · 反馈 ' . (int) $feedbackStats['useful'] . ' 有用 / ' . (int) $feedbackStats['useless'] . ' 无用' . (Auth::can('admin.view') ? ' · <a class="link" href="' . Cui::url('/admin/legacy-alternatives') . '">反馈看板</a>' : '') . '</span></div>';
     if ($recommendations === []) { echo '<p class="hint">暂无同子类候选；可发布需求由平台匹配。</p>'; }
     else {
         $rRows = [];

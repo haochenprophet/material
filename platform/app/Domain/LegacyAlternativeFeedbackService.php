@@ -48,4 +48,14 @@ final class LegacyAlternativeFeedbackService
         } catch (Throwable) {}
         return $out;
     }
+
+    /** @return array<int,array<string,mixed>> */
+    public function top(int $limit = 50): array
+    {
+        try {
+            return $this->pdo->query('SELECT source_part,candidate_part,SUM(CASE WHEN useful=1 THEN 1 ELSE 0 END) useful,SUM(CASE WHEN useful=0 THEN 1 ELSE 0 END) useless,SUM(CASE WHEN useful=1 THEN 1 ELSE -1 END) net FROM sc_legacy_alternative_feedback GROUP BY source_part,candidate_part ORDER BY net DESC, useful DESC LIMIT ' . max(1, min(200, $limit)))->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
 }

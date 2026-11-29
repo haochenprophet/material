@@ -66,6 +66,7 @@ final class CuiRouter
             '/admin/service-charges' => ['view' => 'admin-service-charges', 'permission' => 'admin.view', 'layout' => ['title' => '服务收入', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/notifications' => ['view' => 'admin-notifications', 'permission' => 'admin.view', 'layout' => ['title' => '通知队列', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/category-quality' => ['view' => 'admin-category-quality', 'permission' => 'admin.view', 'layout' => ['title' => '品类数据质量', 'active' => 'admin-category-quality', 'variant' => 'admin']],
+            '/admin/legacy-alternatives' => ['view' => 'admin-legacy-alternatives', 'permission' => 'admin.view', 'layout' => ['title' => '旧库替代反馈', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/categories' => ['view' => 'admin-categories', 'permission' => 'admin.view', 'layout' => ['title' => '品类管理', 'active' => 'admin-categories', 'variant' => 'admin']],
             '/admin/api-tokens' => ['view' => 'admin-api-tokens', 'permission' => 'admin.view', 'layout' => ['title' => 'API Token', 'active' => 'admin-api-tokens', 'variant' => 'admin']],
             '/admin/search-analytics' => ['view' => 'admin-search-analytics', 'permission' => 'admin.view', 'layout' => ['title' => '搜索埋点看板', 'active' => 'admin', 'variant' => 'admin']],
