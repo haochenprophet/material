@@ -206,7 +206,7 @@ if ($q !== '' && $total === 0) {
         }
         echo '</p></div>';
     } else {
-        echo CuiEmpty::render('没有找到匹配物料', '换个型号/品牌/参数，或上传 BOM 让我们帮你找。', CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom']));
+        echo CuiEmpty::render('没有找到匹配物料', '换个型号/品牌/参数，或上传 BOM 让我们帮你找。', CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom']) . ' ' . CuiButton::render(['label' => '发布需求', 'href' => '/demands?tab=publish&q=' . rawurlencode($q)]) . ' ' . CuiButton::render(['label' => '浏览商城', 'href' => '/shops']));
     }
 }
 
