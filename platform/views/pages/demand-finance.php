@@ -332,10 +332,11 @@ if (($model['bank_statements'] ?? []) !== []) {
         echo '<form method="post" action="' . Cui::url('/demands/automation/run') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '运行自动对账/信用扫描', 'type' => 'submit']) . '</form>';
     }
     if (($model['bank_exceptions'] ?? []) !== []) {
-        echo '<div class="section-head"><h3>差异池</h3></div>';
+        $bankSummary = $model['bank_exception_summary'] ?? [];
+        echo '<div class="section-head"><h3>差异池</h3><span>待处理 ' . (int) ($bankSummary['open'] ?? 0) . ' · 已分派 ' . (int) ($bankSummary['assigned'] ?? 0) . ' · 超时 ' . (int) ($bankSummary['stale'] ?? 0) . '</span></div>';
         $exceptionRows = [];
-        foreach ($model['bank_exceptions'] as $exception) { $exceptionRows[] = [$e($exception['bank_ref']), $e($exception['status']), (int) ($exception['assigned_to'] ?? 0), $e($exception['note']), $e($exception['resolution'] ?? '')]; }
-        echo '<div class="table-wrap">' . CuiTable::render(['流水号', '状态', '处理人', '原因', '处理结果'], $exceptionRows) . '</div>';
+        foreach ($model['bank_exceptions'] as $exception) { $exceptionRows[] = [$e($exception['bank_ref']), $e($exception['status']), (int) ($exception['age_hours'] ?? 0) . 'h', $e($exception['sla'] ?? 'normal'), (int) ($exception['assigned_to'] ?? 0), $e($exception['note']), $e($exception['resolution'] ?? '')]; }
+        echo '<div class="table-wrap">' . CuiTable::render(['流水号', '状态', '账龄', 'SLA', '处理人', '原因', '处理结果'], $exceptionRows) . '</div>';
         if (in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true)) {
             foreach ($model['bank_exceptions'] as $exception) {
                 echo '<form method="post" action="' . Cui::url('/demands/bank/assign') . '" class="demand-inline-form">' . Cui::csrfField()

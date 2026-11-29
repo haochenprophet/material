@@ -490,6 +490,11 @@ $payoutStatement = $pdo->query("SELECT * FROM sc_demand_bank_statement WHERE dir
 $outReconcile = (new DemandBankReconcileService($pdo))->reconcile(true);
 $payoutMatched = (string) $pdo->query("SELECT status FROM sc_demand_bank_statement WHERE id=" . (int) ($payoutStatement['id'] ?? 0))->fetchColumn();
 dc_check('结算放款银行流水匹配', is_array($payoutStatement) && ($outReconcile['matched'] ?? 0) >= 1 && $payoutMatched === 'matched');
+$pdo->prepare("INSERT INTO sc_demand_bank_exception (statement_id,bank_ref,status,note,created_at,updated_at) VALUES (?,?, 'open', 'SLA测试', ?, ?)")
+    ->execute([999, 'BANK-SLA', date('Y-m-d H:i:s', time() - 86400 * 2), date('Y-m-d H:i:s', time() - 86400 * 2)]);
+$bankSla = (new DemandBankReconcileService($pdo))->escalateStale(true);
+$bankSlaSummary = (new DemandBankReconcileService($pdo))->sidebarSummary();
+dc_check('差异池 SLA 超时升级', ($bankSla['stale'] ?? 0) >= 1 && ($bankSlaSummary['stale'] ?? 0) >= 1);
 $settleAutoBill = 'BILL-SETTLE-AUTO';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'paid',?,?,?)")
     ->execute([$settleAutoBill, $batchRfq, '', 'SO-SETTLE-AUTO', 7, '自动结算供应商', 200, 'CNY', 0.13, 23, 200, date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);

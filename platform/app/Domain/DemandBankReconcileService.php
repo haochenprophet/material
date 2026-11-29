@@ -130,10 +130,48 @@ final class DemandBankReconcileService
     public function exceptions(int $limit = 100): array
     {
         $limit = max(1, min(500, $limit));
+        $out = [];
         try {
             $stmt = $this->pdo->query("SELECT * FROM sc_demand_bank_exception WHERE status<>'resolved' ORDER BY id DESC LIMIT " . $limit);
-            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
-        } catch (Throwable) { return []; }
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+            foreach ($rows as $row) {
+                $created = strtotime((string) ($row['created_at'] ?? 'now')) ?: time();
+                $age = max(0, (int) floor((time() - $created) / 3600));
+                $row['age_hours'] = $age;
+                $row['sla'] = $age >= 24 ? 'overdue' : ($age >= 8 ? 'near' : 'normal');
+                $out[] = $row;
+            }
+        } catch (Throwable) {}
+        return $out;
+    }
+
+    /** @return array<string,mixed> */
+    public function sidebarSummary(): array
+    {
+        $rows = $this->exceptions(500);
+        $counts = ['open' => 0, 'assigned' => 0, 'stale' => 0];
+        foreach ($rows as $row) {
+            $status = (string) ($row['status'] ?? 'open');
+            if ($status === 'assigned') { $counts['assigned']++; } else { $counts['open']++; }
+            if (($row['sla'] ?? '') === 'overdue') { $counts['stale']++; }
+        }
+        return $counts + ['total' => count($rows)];
+    }
+
+    /** 将超 24 小时未处理差异升级给运营。 @return array<string,mixed> */
+    public function escalateStale(bool $execute = true): array
+    {
+        $stale = array_values(array_filter($this->exceptions(500), static fn (array $row): bool => ($row['sla'] ?? '') === 'overdue'));
+        $notified = 0;
+        if ($execute) {
+            foreach ($stale as $row) {
+                try {
+                    (new PdoDemandNotificationRepository($this->pdo))->push(0, 'admin', (string) ($row['bank_ref'] ?? ''), 'bank_exception_sla', '银行差异已超 24 小时', '差异 ' . (string) ($row['bank_ref'] ?? '') . ' 超时未处理：' . (string) ($row['note'] ?? ''), '/demands/finance', 'demand:bank_exception:sla:' . (int) ($row['id'] ?? 0) . ':' . date('Ymd'));
+                    $notified++;
+                } catch (Throwable) {}
+            }
+        }
+        return ['stale' => count($stale), 'notified' => $notified, 'execute' => $execute, 'items' => $stale];
     }
 
     public function assignException(int $id, int $userId): void

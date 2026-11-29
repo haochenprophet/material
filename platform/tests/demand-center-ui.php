@@ -60,7 +60,8 @@ $model = [
     'bad_debt' => ['provision' => 350],
     'bad_debt_records' => [['id' => 1, 'period' => '2026-11', 'buyer_id' => 7, 'amount' => 350, 'status' => 'posted', 'entry_no' => 'LV-1']],
     'bank_statements' => [['bank_ref' => 'BANK-1', 'direction' => 'in', 'amount' => 35000, 'status' => 'matched', 'matched_payment_no' => 'PAY-1', 'note' => '']],
-    'bank_exceptions' => [['id' => 1, 'bank_ref' => 'BANK-2', 'status' => 'open', 'assigned_to' => 0, 'note' => '未匹配', 'resolution' => '']],
+    'bank_exceptions' => [['id' => 1, 'bank_ref' => 'BANK-2', 'status' => 'open', 'assigned_to' => 0, 'age_hours' => 30, 'sla' => 'overdue', 'note' => '未匹配', 'resolution' => '']],
+    'bank_exception_summary' => ['open' => 1, 'assigned' => 0, 'stale' => 1, 'total' => 1],
     'automation_runs' => [['run_no' => 'AUTO-1', 'trigger_type' => 'ui', 'status' => 'success', 'duration_ms' => 12, 'error_message' => '']],
     'channel_recon' => ['gateway_paid' => 1, 'trade_captured' => 1, 'findings' => [], 'clean' => true],
     'collection_tasks' => [['id' => 1, 'bill_no' => 'BILL-DEMO-1', 'overdue_days' => 35, 'outstanding' => 35000, 'level' => 2, 'status' => 'open', 'assignee_id' => 0, 'promise_date' => null]],
@@ -78,6 +79,7 @@ dcu_check('需求财务桥页面', str_contains($html4, '需求财务视图') &&
 dcu_check('账单发票与多单匹配', str_contains($html4, '账单 / 发票') && str_contains($html4, '多单匹配') && str_contains($html4, '登记发票'));
 dcu_check('发票生命周期与总账结账', str_contains($html4, '发票生命周期') && str_contains($html4, '支付核销') && str_contains($html4, '总账试算 / 结账'));
 dcu_check('信用控制与自动对账', str_contains($html4, '信用控制 / 坏账准备') && str_contains($html4, '银行流水对账') && str_contains($html4, '运行自动对账/信用扫描') && str_contains($html4, '差异池') && str_contains($html4, '自动化运行记录'));
+dcu_check('差异池 SLA', str_contains($html4, '超时 1') && str_contains($html4, 'overdue'));
 dcu_check('渠道对账', str_contains($html4, '渠道对账') && str_contains($html4, '网关支付 ↔ 交易支付单'));
 dcu_check('逾期催收任务', str_contains($html4, '逾期催收任务') && str_contains($html4, '扫描逾期并催收'));
 dcu_check('自动开票合规保护', str_contains($html4, '待开票账单') && str_contains($html4, '自动开票（仅资料齐备）'));
