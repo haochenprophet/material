@@ -498,6 +498,8 @@ $pdo->prepare("INSERT INTO sc_demand_bank_exception (statement_id,bank_ref,statu
 $bankSla = (new DemandBankReconcileService($pdo))->escalateStale(true);
 $bankSlaSummary = (new DemandBankReconcileService($pdo))->sidebarSummary();
 dc_check('差异池 SLA 超时升级', ($bankSla['stale'] ?? 0) >= 1 && ($bankSlaSummary['stale'] ?? 0) >= 1);
+$assignedCount = (new DemandBankReconcileService($pdo))->assignAllOpen(1);
+dc_check('差异池批量分派', (int) $assignedCount >= 1);
 $settleAutoBill = 'BILL-SETTLE-AUTO';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'paid',?,?,?)")
     ->execute([$settleAutoBill, $batchRfq, '', 'SO-SETTLE-AUTO', 7, '自动结算供应商', 200, 'CNY', 0.13, 23, 200, date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);

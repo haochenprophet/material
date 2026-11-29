@@ -338,6 +338,7 @@ if (($model['bank_statements'] ?? []) !== []) {
         foreach ($model['bank_exceptions'] as $exception) { $exceptionRows[] = [$e($exception['bank_ref']), $e($exception['status']), (int) ($exception['age_hours'] ?? 0) . 'h', $e($exception['sla'] ?? 'normal'), (int) ($exception['assigned_to'] ?? 0), $e($exception['note']), $e($exception['resolution'] ?? '')]; }
         echo '<div class="table-wrap">' . CuiTable::render(['流水号', '状态', '账龄', 'SLA', '处理人', '原因', '处理结果'], $exceptionRows) . '</div>';
         if (in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true)) {
+            echo '<form method="post" action="' . Cui::url('/demands/bank/assign-all') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '未分派差异全部转给我', 'type' => 'submit']) . '</form>';
             foreach ($model['bank_exceptions'] as $exception) {
                 echo '<form method="post" action="' . Cui::url('/demands/bank/assign') . '" class="demand-inline-form">' . Cui::csrfField()
                     . '<input type="hidden" name="exception_id" value="' . (int) $exception['id'] . '">'

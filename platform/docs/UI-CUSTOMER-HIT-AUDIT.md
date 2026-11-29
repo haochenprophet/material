@@ -315,7 +315,8 @@ storage/ui-context-smoke.json
   - 待处理/已分派/超时数量；
   - 账龄小时；
   - SLA normal/near/overdue；
-  - 超时自动通知运营。
+  - 超时自动通知运营；
+  - 未分派差异一键转给我。
 - 消息中心：
   - 未读总数；
   - 会话数；

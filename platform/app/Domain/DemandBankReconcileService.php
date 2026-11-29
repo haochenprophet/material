@@ -180,6 +180,18 @@ final class DemandBankReconcileService
             ->execute([$userId, date('Y-m-d H:i:s'), $id]);
     }
 
+    /** 把全部待分派差异转给当前处理人。 */
+    public function assignAllOpen(int $userId): int
+    {
+        try {
+            $stmt = $this->pdo->prepare("UPDATE sc_demand_bank_exception SET status='assigned',assigned_to=?,updated_at=? WHERE status='open'");
+            $stmt->execute([$userId, date('Y-m-d H:i:s')]);
+            return $stmt->rowCount();
+        } catch (Throwable) {
+            return 0;
+        }
+    }
+
     public function resolveException(int $id, string $resolution, array $viewer): void
     {
         if (!in_array((string) ($viewer['role'] ?? ''), ['admin', 'finance'], true)) { throw new RuntimeException('只有财务/管理员可以处理差异'); }

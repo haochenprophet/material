@@ -246,6 +246,10 @@ final class DemandCenterAction
                 (new DemandBankReconcileService(Database::pdo()))->assignException((int) ($_POST['exception_id'] ?? 0), (int) ($viewer['id'] ?? 0));
                 Cui::flash('demand_notice', '差异已分派');
                 $redirect = '/demands/finance';
+            } elseif ($path === '/demands/bank/assign-all') {
+                $count = (new DemandBankReconcileService(Database::pdo()))->assignAllOpen((int) ($viewer['id'] ?? 0));
+                Cui::flash('demand_notice', '已把 ' . $count . ' 条差异转给我');
+                $redirect = '/demands/finance';
             } elseif ($path === '/demands/bank/resolve') {
                 (new DemandBankReconcileService(Database::pdo()))->resolveException((int) ($_POST['exception_id'] ?? 0), (string) ($_POST['resolution'] ?? ''), $viewer);
                 Cui::flash('demand_notice', '差异已处理');
