@@ -26,6 +26,28 @@ echo '<div class="kpi"><b>' . (int) $data['counts']['orders'] . '</b><span>订�
 echo '<div class="kpi"><b>' . (int) $data['counts']['payments'] . '</b><span>支付</span><em>payment</em></div>';
 echo '<div class="kpi"><b>' . (int) $data['counts']['settlements'] . '</b><span>结算行</span><em>settlement_line</em></div>';
 echo '</div>';
+
+$demandRecon = null;
+if (Database::configured()) {
+    try {
+        $pdo = Database::pdo();
+        $billing = $pdo->query("SELECT COUNT(*) c,COALESCE(SUM(amount),0) amt,COALESCE(SUM(paid_amount),0) paid FROM sc_demand_billing")->fetch(PDO::FETCH_ASSOC) ?: [];
+        $gateway = $pdo->query("SELECT COUNT(*) c,SUM(CASE WHEN status='paid' THEN 1 ELSE 0 END) paid,SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END) failed FROM sc_payment_gateway_order")->fetch(PDO::FETCH_ASSOC) ?: [];
+        $bank = $pdo->query("SELECT SUM(CASE WHEN status='unmatched' THEN 1 ELSE 0 END) unmatched,SUM(CASE WHEN status='exception' THEN 1 ELSE 0 END) exceptions FROM sc_demand_bank_statement")->fetch(PDO::FETCH_ASSOC) ?: [];
+        $match = $pdo->query("SELECT SUM(CASE WHEN status='mismatch' THEN 1 ELSE 0 END) mismatches,SUM(CASE WHEN status='incomplete' THEN 1 ELSE 0 END) incomplete FROM sc_demand_finance_match")->fetch(PDO::FETCH_ASSOC) ?: [];
+        $demandRecon = ['billing' => $billing, 'gateway' => $gateway, 'bank' => $bank, 'match' => $match];
+    } catch (Throwable) { $demandRecon = null; }
+}
+if ($demandRecon !== null) {
+    echo '<div class="service-panel"><div class="section-head"><h2>需求交易对账</h2><span>账单 / 支付网关 / 银行流水 / 多单匹配</span></div>';
+    echo '<div class="kpis">';
+    echo '<div class="kpi"><b>' . Cui::money((float) ($demandRecon['billing']['amt'] ?? 0)) . '</b><span>需求账单金额</span><em>' . (int) ($demandRecon['billing']['c'] ?? 0) . ' 张</em></div>';
+    echo '<div class="kpi"><b>' . Cui::money((float) ($demandRecon['billing']['paid'] ?? 0)) . '</b><span>账单已支付</span><em>支付回写</em></div>';
+    echo '<div class="kpi"><b>' . (int) ($demandRecon['gateway']['paid'] ?? 0) . '</b><span>网关已支付</span><em>失败 ' . (int) ($demandRecon['gateway']['failed'] ?? 0) . '</em></div>';
+    echo '<div class="kpi"><b>' . (int) ($demandRecon['bank']['unmatched'] ?? 0) . '</b><span>银行未匹配</span><em>差异 ' . (int) ($demandRecon['bank']['exceptions'] ?? 0) . '</em></div>';
+    echo '<div class="kpi"><b>' . (int) ($demandRecon['match']['mismatches'] ?? 0) . '</b><span>多单金额不一致</span><em>不完整 ' . (int) ($demandRecon['match']['incomplete'] ?? 0) . '</em></div>';
+    echo '</div><p><a class="btn btn-sm" href="' . Cui::url('/demands/finance') . '">打开需求财务对账 →</a></p></div>';
+}
 echo '<div class="service-panel"><div class="section-head"><h2>差异明细</h2><span>' . count($data['findings']) . ' 条</span></div>';
 if ($data['findings'] === []) {
     echo '<p class="hint">当前数据未发现超付、重复支付、退款不匹配或结算净额差异。空库时这是正常的 0 基线，不代表已有真实交易。</p>';

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T20:50:21+08:00",
+    "generated_at": "2026-11-29T20:52:39+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -7142,9 +7142,9 @@
             "mtime": "2026-11-25T15:40:26+08:00"
         },
         "docs/UI-CUSTOMER-HIT-AUDIT.md": {
-            "size": 14551,
-            "sha256": "7db1b39240c48df74c2f0b139cd8dd62bdc479c0297d4a9f8ab3d6fb458194bd",
-            "mtime": "2026-11-29T20:44:23+08:00"
+            "size": 14815,
+            "sha256": "da1a5cd2b5c0429efc696c264a048c2f235b6865bd45c851260f00e21f8ad00d",
+            "mtime": "2026-11-29T20:51:23+08:00"
         },
         "docs/UI-FIX-2026-11-27.md": {
             "size": 2474,
@@ -9887,9 +9887,9 @@
             "mtime": "2026-11-29T04:42:26+08:00"
         },
         "views/pages/finance-reconciliation.php": {
-            "size": 3501,
-            "sha256": "6c02f8dc5764dafabca084ee9a90a83bfdfd35980f1cf75179a92ede601466e0",
-            "mtime": "2026-11-29T04:42:26+08:00"
+            "size": 5906,
+            "sha256": "dc6630f6944d749d7e22aa2adfdcd1e2c67aa1a03449c4c0b4a7d252429478b7",
+            "mtime": "2026-11-29T20:51:18+08:00"
         },
         "views/pages/finance-settlements.php": {
             "size": 15247,
