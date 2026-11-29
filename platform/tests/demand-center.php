@@ -370,6 +370,8 @@ dc_check('自动化调度/运行日志', ($scheduledRun['status'] ?? '') === 'su
 $pdo->prepare("INSERT INTO sc_demand_automation_lock (lock_name,owner_run_no,acquired_at,expires_at) VALUES ('demand-automation','LOCK-TEST',?,?)")->execute([date('Y-m-d H:i:s'), date('Y-m-d H:i:s', time() + 300)]);
 $lockedRun = $scheduler->run('locked-test', true, 7, 1);
 dc_check('自动化并发锁', ($lockedRun['status'] ?? '') === 'skipped');
+$automationMonitor = (new DemandAutomationMonitorService($pdo))->overview(50);
+dc_check('自动化运行监控', ($automationMonitor['total'] ?? 0) >= 1 && ($automationMonitor['success'] ?? 0) >= 1 && ($automationMonitor['last'] ?? null) !== null);
 $gwBill = 'BILL-GW-TEST';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,?,?,?)")
     ->execute([$gwBill, $batchRfq, '', 'SO-GW-ALIPAY', 7, '模拟供应商', 100, 'CNY', 0.13, 11.5, 'issued', date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);

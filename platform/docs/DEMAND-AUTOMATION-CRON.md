@@ -48,9 +48,18 @@ php platform/bin/demand-automation-schedule.php --buyer=7 --execute --actor=1
 ```text
 最近运行状态/耗时
 自动化失败数
+平均耗时
+跳过次数
 差异池超时数
 待开票数
 待结算草稿数
 ```
 
-财务页“自动化运行记录”可直接查看。
+财务页“自动化运行记录”直接显示：
+
+```text
+最近运行
+成功
+失败
+平均耗时 / 跳过次数
+```
