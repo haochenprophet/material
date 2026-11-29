@@ -79,7 +79,8 @@ final class DemandFinanceService
         if (!$isAdmin && $buyerId > 0) { $this->syncBuyer($buyerId); }
         $summary = $this->finance->summaryByBuyer($buyerId);
         $items = $this->finance->listByBuyer($buyerId, 100);
-        return ['summary' => $summary, 'items' => $items, 'source' => 'database'];
+        $matches = (new DemandFinanceMatchService($this->pdo))->matchBuyer($buyerId);
+        return ['summary' => $summary, 'items' => $items, 'matches' => $matches, 'source' => 'database'];
     }
 
     /** @return array<string,mixed>|null */

@@ -37,6 +37,8 @@ $pdo->exec("CREATE TABLE sc_demand_finance (id INTEGER PRIMARY KEY AUTOINCREMENT
 $pdo->exec("CREATE TABLE sc_demand_import_batch (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_id INTEGER NOT NULL DEFAULT 0, filename TEXT NOT NULL DEFAULT '', total_rows INTEGER NOT NULL DEFAULT 0, groups_created INTEGER NOT NULL DEFAULT 0, groups_duplicate INTEGER NOT NULL DEFAULT 0, groups_failed INTEGER NOT NULL DEFAULT 0, errors_json TEXT NOT NULL, created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_import_item (id INTEGER PRIMARY KEY AUTOINCREMENT, batch_id INTEGER NOT NULL DEFAULT 0, rfq_no TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'created', created_at TEXT NOT NULL, UNIQUE(batch_id,rfq_no))");
 $pdo->exec("CREATE TABLE sc_demand_award_allocation (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, line_no INTEGER NOT NULL, quote_no TEXT NOT NULL, supplier_id INTEGER NOT NULL DEFAULT 0, supplier_name TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, contract_no TEXT NOT NULL DEFAULT '', order_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, UNIQUE(rfq_no,line_no))");
+$pdo->exec("CREATE TABLE sc_demand_recommendation_event (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, supplier_id INTEGER NOT NULL DEFAULT 0, event_type TEXT NOT NULL, rank_no INTEGER NOT NULL DEFAULT 0, score REAL NOT NULL DEFAULT 0, actor_id INTEGER NOT NULL DEFAULT 0, metadata_json TEXT NOT NULL, dedupe_key TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_finance_match (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL UNIQUE, contract_no TEXT NOT NULL DEFAULT '', order_count INTEGER NOT NULL DEFAULT 0, order_amount REAL NOT NULL DEFAULT 0, payment_amount REAL NOT NULL DEFAULT 0, contract_amount REAL NOT NULL DEFAULT 0, demand_amount REAL NOT NULL DEFAULT 0, contract_variance REAL NOT NULL DEFAULT 0, order_variance REAL NOT NULL DEFAULT 0, payment_variance REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'incomplete', findings_json TEXT NOT NULL, matched_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_trade_order (id INTEGER PRIMARY KEY AUTOINCREMENT, order_no TEXT NOT NULL UNIQUE, buyer_id INTEGER NOT NULL DEFAULT 0, seller_code TEXT NOT NULL DEFAULT '', seller_name TEXT NOT NULL DEFAULT '', contract_no TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', qty REAL NOT NULL DEFAULT 0, unit TEXT NOT NULL DEFAULT '件', unit_price REAL NOT NULL DEFAULT 0, amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'pending_confirm', source_type TEXT NOT NULL DEFAULT 'rfq', source_no TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', dedupe_key TEXT UNIQUE, version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, confirmed_at TEXT, paid_at TEXT, shipped_at TEXT, completed_at TEXT, cancelled_at TEXT)");
 $pdo->exec("CREATE TABLE sc_trade_order_event (id INTEGER PRIMARY KEY AUTOINCREMENT, order_no TEXT NOT NULL, event_type TEXT NOT NULL, from_status TEXT NOT NULL DEFAULT '', to_status TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '', actor TEXT NOT NULL DEFAULT '', dedupe_key TEXT NOT NULL UNIQUE, occurred_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_notification_outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT NOT NULL, template TEXT NOT NULL, recipient TEXT NOT NULL, subject TEXT, body TEXT NOT NULL, payload_json TEXT, dedupe_key TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, next_attempt_at TEXT, sent_at TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
@@ -264,6 +266,10 @@ $service->claim($batchRfq, '批量承接', ['id' => 9, 'name' => '华强北供�
 $batchQuote = $service->quote($batchRfq, ['supplier_code' => 'SUP-HQ', 'price_1' => '2.40', 'price_2' => '0.48'], ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
 $award = (new DemandAwardService($pdo))->award($batchRfq, (string) ($batchQuote['quote']['quote_no'] ?? ''), $viewer);
 dc_check('授标执行生成合同与订单', (string) ($award['contract']['contract_no'] ?? '') !== '' && (string) ($award['order']['order_no'] ?? '') !== '' && $repo->findDemand($batchRfq)['rfq']['status'] === 'awarded');
+$pdo->prepare("INSERT INTO sc_trade_payment (payment_no,order_no,buyer_id,channel,amount,currency,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)")
+    ->execute(['PAY-AWD-TEST', (string) $award['order']['order_no'], 7, 'sandbox', 336, 'CNY', 'captured', date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
+$financeMatch = (new DemandFinanceMatchService($pdo))->match($batchRfq);
+dc_check('财务多单匹配', ($financeMatch['status'] ?? '') === 'matched' && (float) ($financeMatch['payment_amount'] ?? 0) === 336.0);
 $splitRfq = (string) ($imported['rfqs'][1] ?? '');
 $service->review($splitRfq, 'approved', '拆单测试审核', ['id' => 1, 'role' => 'admin'], true);
 $service->claim($splitRfq, '拆单承接', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
@@ -277,6 +283,15 @@ $rollbackCsv = "需求标题,料号,数量,目标单价,技术规格,品质要�
 $rollbackImport = $importer->import($rollbackCsv, $viewer, 'rollback.csv');
 $rollback = $importer->rollback((int) ($rollbackImport['batch_id'] ?? 0), $viewer);
 dc_check('导入批次回滚审计', (int) ($rollback['rolled_back'] ?? 0) === 1 && (int) $pdo->query("SELECT COUNT(*) FROM sc_demand_import_item WHERE status='rolled_back'")->fetchColumn() >= 1);
+$recStats = (new PdoDemandRecommendationEventRepository($pdo))->stats();
+$recScores = (new PdoDemandRecommendationEventRepository($pdo))->supplierScores();
+dc_check('匹配反馈事件与反馈分', ($recStats['claim'] ?? 0) >= 1 && ($recStats['quote'] ?? 0) >= 1 && ($recStats['award'] ?? 0) >= 1 && ($recScores[9] ?? 0) > 0);
+$editCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求\n批量编辑需求A,PART-E,10,1.5,规格E,品质E\n";
+$editImport = $importer->import($editCsv, $viewer, 'edit.csv');
+$batchView = $importer->batch((int) ($editImport['batch_id'] ?? 0), $viewer);
+$batchUpdate = $importer->updateBatch((int) ($editImport['batch_id'] ?? 0), ['title' => '统一批量标题', 'category_key' => 'passive', 'deadline' => '2027-01-15'], $viewer);
+$edited = $repo->findDemand((string) ($editImport['rfqs'][0] ?? ''));
+dc_check('导入批次批量编辑', ($batchView['items'] ?? []) !== [] && ($batchUpdate['updated'] ?? 0) === 1 && $edited['rfq']['title'] === '统一批量标题' && $edited['profile']['category_key'] === 'passive' && $edited['rfq']['deadline'] === '2027-01-15');
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

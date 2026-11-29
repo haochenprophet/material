@@ -118,6 +118,47 @@ final class DemandImportService
         return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows'], 'batch_id' => $batchId];
     }
 
+    /** @return array<string,mixed> */
+    public function batch(int $batchId, array $viewer): array
+    {
+        if ($batchId < 1) { throw new InvalidArgumentException('导入批次非法'); }
+        $stmt = $this->pdo->prepare('SELECT * FROM sc_demand_import_batch WHERE id=? LIMIT 1');
+        $stmt->execute([$batchId]);
+        $batch = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($batch)) { throw new RuntimeException('导入批次不存在'); }
+        $isOwner = (int) ($batch['owner_id'] ?? 0) === (int) ($viewer['id'] ?? 0) && (int) ($viewer['id'] ?? 0) > 0;
+        if (!$isOwner && (string) ($viewer['role'] ?? '') !== 'admin') { throw new RuntimeException('无权查看该导入批次'); }
+        $rows = [];
+        $stmt = $this->pdo->prepare('SELECT i.rfq_no,i.title,i.status AS item_status,p.category_key,p.review_status,p.package_price,r.status AS rfq_status,r.deadline FROM sc_demand_import_item i LEFT JOIN sc_demand_profile p ON p.rfq_no=i.rfq_no LEFT JOIN sc_rfq r ON r.rfq_no=i.rfq_no WHERE i.batch_id=? ORDER BY i.id ASC');
+        $stmt->execute([$batchId]);
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) { $rows[] = $row; }
+        return ['batch' => $batch, 'items' => $rows];
+    }
+
+    /** @param array<string,mixed> $fields @return array<string,mixed> */
+    public function updateBatch(int $batchId, array $fields, array $viewer): array
+    {
+        $data = $this->batch($batchId, $viewer);
+        $title = trim((string) ($fields['title'] ?? ''));
+        $category = trim((string) ($fields['category_key'] ?? ''));
+        $deadline = trim((string) ($fields['deadline'] ?? ''));
+        if ($title === '' && $category === '' && $deadline === '') { throw new InvalidArgumentException('至少填写一个批量修改字段'); }
+        if ($deadline !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $deadline) !== 1) { throw new InvalidArgumentException('截止日期格式非法'); }
+        $updated = 0; $skipped = 0;
+        foreach ($data['items'] as $item) {
+            $rfqNo = (string) ($item['rfq_no'] ?? '');
+            if ($rfqNo === '' || !in_array((string) ($item['review_status'] ?? ''), ['pending', 'needs_changes'], true)) { $skipped++; continue; }
+            $now = date('Y-m-d H:i:s');
+            if ($title !== '') { $this->pdo->prepare('UPDATE sc_rfq SET title=?,updated_at=? WHERE rfq_no=?')->execute([mb_substr($title, 0, 160), $now, $rfqNo]); }
+            if ($category !== '') { $this->pdo->prepare('UPDATE sc_demand_profile SET category_key=?,updated_at=? WHERE rfq_no=?')->execute([mb_substr($category, 0, 60), $now, $rfqNo]); }
+            if ($deadline !== '') { $this->pdo->prepare('UPDATE sc_rfq SET deadline=?,updated_at=? WHERE rfq_no=?')->execute([$deadline, $now, $rfqNo]); }
+            $this->pdo->prepare('UPDATE sc_demand_import_item SET title=? WHERE batch_id=? AND rfq_no=?')->execute([$title !== '' ? mb_substr($title, 0, 160) : (string) ($item['title'] ?? ''), $batchId, $rfqNo]);
+            try { (new PdoDemandCenterRepository($this->pdo))->traceEvent($rfqNo, 'import_batch_updated', (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? ''), '导入批次 #' . $batchId . ' 批量编辑', ['batch_id' => $batchId]); } catch (Throwable) {}
+            $updated++;
+        }
+        return ['batch_id' => $batchId, 'updated' => $updated, 'skipped' => $skipped];
+    }
+
     /** 回滚本批次未审核需求：只取消状态，不删除数据。 @return array<string,mixed> */
     public function rollback(int $batchId, array $viewer): array
     {

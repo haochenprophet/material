@@ -90,6 +90,7 @@ final class DemandSplitAwardService
                 $contracts[] = $contractNo;
                 $orders[] = $orderNo;
                 $demands->traceEvent($rfqNo, 'split_awarded', $actorId, (string) ($viewer['role'] ?? 'buyer'), '拆单授标 ' . (string) $quote['supplier_name'] . '：' . $contractNo . ' / ' . $orderNo, ['quote_no' => $quoteNo, 'amount' => $amount]);
+                try { (new PdoDemandRecommendationEventRepository($this->pdo))->record($rfqNo, (int) ($group['supplier_id'] ?? 0), 'award', 0, $amount, $actorId, [], 'rec:award:' . $rfqNo . ':' . (int) ($group['supplier_id'] ?? 0)); } catch (Throwable) { /* 反馈失败不阻断 */ }
             }
             $rfqRepo->updateRfqStatus($rfqNo, ['status' => 'awarded', 'awarded' => true]);
             $this->pdo->commit();

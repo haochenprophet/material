@@ -52,14 +52,29 @@ if ($importResult !== null) {
     echo '<div class="alert alert-warn" role="status"><b>导入结果：</b>总行数 ' . (int) ($importResult['rows'] ?? 0) . '，新增 ' . (int) ($importResult['created'] ?? 0) . '，重复 ' . (int) ($importResult['duplicates'] ?? 0) . '，失败 ' . (int) ($importResult['failed'] ?? 0);
     foreach (($importResult['errors'] ?? []) as $rowError) { echo '<br><small>' . $e($rowError) . '</small>'; }
     if ((int) ($importResult['batch_id'] ?? 0) > 0) {
+        echo '<a class="link" href="/demands?tab=mine&batch_id=' . (int) $importResult['batch_id'] . '#import-batch">查看/批量编辑本批次 →</a>';
         echo '<form method="post" action="' . Cui::url('/demands/import/rollback') . '" class="demand-inline-form">' . Cui::csrfField()
             . '<input type="hidden" name="batch_id" value="' . (int) $importResult['batch_id'] . '">'
             . CuiButton::render(['label' => '回滚本批次', 'type' => 'submit']) . '</form>';
     }
     echo '</div>';
 }
-if ($importPreview !== null) {
-    echo '<div class="service-panel demand-import-preview" id="import-preview"><div class="section-head"><h2>导入预览</h2><span>' . count($importPreview['groups'] ?? []) . ' 条需求 · ' . (int) ($importPreview['rows'] ?? 0) . ' 行物料</span></div>';
+if (($model['import_batch'] ?? null) !== null) {
+    $batchModel = $model['import_batch'];
+    echo '<div class="service-panel" id="import-batch"><div class="section-head"><h2>导入批次 #' . (int) ($batchModel['batch']['id'] ?? 0) . ' 批量编辑</h2><span>' . count($batchModel['items'] ?? []) . ' 条需求</span></div>';
+    $batchRows = [];
+    foreach ($batchModel['items'] as $item) {
+        $batchRows[] = [$e($item['rfq_no']), $e($item['title']), $e($item['category_key'] ?: '未分类'), CuiBadge::render((string) ($item['review_status'] ?? ''), 'warn'), $e($item['rfq_status'] ?: '—'), $e($item['deadline'] ?: '—')];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['需求编号', '标题', '品类', '审核', '需求状态', '截止日'], $batchRows) . '</div>';
+    echo '<form method="post" action="' . Cui::url('/demands/import/batch/update') . '" class="demand-form">' . Cui::csrfField()
+        . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
+        . '<div class="demand-form-grid"><label class="filter-group"><span>统一标题（可选）</span><input class="input" name="title" maxlength="160" placeholder="留空不修改"></label>'
+        . '<label class="filter-group"><span>统一品类（可选）</span><input class="input" name="category_key" maxlength="60" placeholder="connector"></label>'
+        . '<label class="filter-group"><span>统一截止日（可选）</span><input class="input" type="date" name="deadline"></label></div>'
+        . '<div class="form-actions">' . CuiButton::render(['label' => '批量更新未审核需求', 'type' => 'submit']) . '<span class="hint">仅更新待审/待补充需求，不会修改已审核/已授标需求。</span></div></form></div>';
+}
+if ($importPreview !== null) {    echo '<div class="service-panel demand-import-preview" id="import-preview"><div class="section-head"><h2>导入预览</h2><span>' . count($importPreview['groups'] ?? []) . ' 条需求 · ' . (int) ($importPreview['rows'] ?? 0) . ' 行物料</span></div>';
     echo '<div class="alert alert-warn">确认后才写入数据库；可先取消返回修改。</div>';
     $previewRows = [];
     foreach (($importPreview['groups'] ?? []) as $group) {

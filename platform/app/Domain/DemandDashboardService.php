@@ -77,7 +77,8 @@ final class DemandDashboardService
             'claimed' => $summary['claim_count'], 'quoted' => $summary['quote_count'],
             'contracted' => $summary['contract_count'], 'ordered' => $summary['order_count'],
         ];
-        return ['summary' => $summary, 'categories' => $categories, 'recent' => $recent, 'series' => $series, 'funnel' => $funnel, 'filters' => $filters, 'source' => 'database'];
+        $matching = (new PdoDemandRecommendationEventRepository($this->pdo))->stats();
+        return ['summary' => $summary, 'categories' => $categories, 'recent' => $recent, 'series' => $series, 'funnel' => $funnel, 'matching' => $matching, 'filters' => $filters, 'source' => 'database'];
     }
 
     /** @param array<string,mixed> $filters @return array<int,array<string,mixed>> */
@@ -107,6 +108,6 @@ final class DemandDashboardService
     /** @return array<string,mixed> */
     public static function emptyData(): array
     {
-        return ['summary' => ['demand_count' => 0, 'approved' => 0, 'pending' => 0, 'open' => 0, 'closed' => 0, 'estimated_total' => 0, 'package_total' => 0, 'quote_count' => 0, 'claim_count' => 0, 'contract_count' => 0, 'contract_amount' => 0, 'order_count' => 0, 'order_amount' => 0, 'conversion_rate' => 0], 'categories' => [], 'recent' => [], 'series' => [], 'funnel' => ['published' => 0, 'approved' => 0, 'claimed' => 0, 'quoted' => 0, 'contracted' => 0, 'ordered' => 0], 'source' => 'empty'];
+        return ['summary' => ['demand_count' => 0, 'approved' => 0, 'pending' => 0, 'open' => 0, 'closed' => 0, 'estimated_total' => 0, 'package_total' => 0, 'quote_count' => 0, 'claim_count' => 0, 'contract_count' => 0, 'contract_amount' => 0, 'order_count' => 0, 'order_amount' => 0, 'conversion_rate' => 0], 'categories' => [], 'recent' => [], 'series' => [], 'funnel' => ['published' => 0, 'approved' => 0, 'claimed' => 0, 'quoted' => 0, 'contracted' => 0, 'ordered' => 0], 'matching' => ['exposure' => 0, 'click' => 0, 'claim' => 0, 'quote' => 0, 'award' => 0, 'claim_rate' => 0, 'quote_rate' => 0, 'award_rate' => 0], 'source' => 'empty'];
     }
 }

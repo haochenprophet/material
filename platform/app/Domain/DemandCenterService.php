@@ -19,12 +19,14 @@ final class DemandCenterService
         $this->templates = new PdoDemandTemplateRepository($repository->connection());
         $this->negotiations = new PdoDemandNegotiationRepository($repository->connection());
         $this->financeService = new DemandFinanceService($repository->connection());
+        $this->recommendationEvents = new PdoDemandRecommendationEventRepository($repository->connection());
     }
 
     private readonly PdoDemandNotificationRepository $notifications;
     private readonly PdoDemandTemplateRepository $templates;
     private readonly PdoDemandNegotiationRepository $negotiations;
     private readonly DemandFinanceService $financeService;
+    private readonly PdoDemandRecommendationEventRepository $recommendationEvents;
 
     /**
      * @param array{id?:int|null,account?:string,name?:string,role?:string}|null $viewer
@@ -56,6 +58,11 @@ final class DemandCenterService
             }
         }
         $recommendations = $detail !== null ? $this->repository->recommendSuppliersV2((string) ($detail['rfq']['rfq_no'] ?? ''), 5) : [];
+        if ($detail !== null && $recommendations !== [] && ($userId > 0 || $canReview)) {
+            foreach ($recommendations as $rank => $recommendation) {
+                $this->recordRecommendationEvent((string) $detail['rfq']['rfq_no'], (int) ($recommendation['supplier_id'] ?? 0), 'exposure', $rank + 1, (float) ($recommendation['score'] ?? 0), $userId, 'rec:exposure:' . (string) $detail['rfq']['rfq_no'] . ':' . (int) ($recommendation['supplier_id'] ?? 0) . ':' . $userId . ':' . date('Ymd'));
+            }
+        }
         if ($detail !== null) {
             try { $detail['negotiations'] = $this->negotiations->listFor((string) $detail['rfq']['rfq_no'], 30); } catch (Throwable) { $detail['negotiations'] = []; }
         }
@@ -90,6 +97,11 @@ final class DemandCenterService
                 $templates = [];
             }
         }
+        $importBatch = null;
+        $batchId = (int) ($query['batch_id'] ?? 0);
+        if ($batchId > 0 && $userId > 0) {
+            try { $importBatch = (new DemandImportService($this, $this->repository->connection()))->batch($batchId, $viewer); } catch (Throwable) { $importBatch = null; }
+        }
 
         $tabs = [
             ['key' => 'square', 'label' => '需求广场', 'count' => count($square), 'href' => '/demands?tab=square', 'active' => $tab === 'square'],
@@ -122,6 +134,7 @@ final class DemandCenterService
             'unread_notifications' => $unreadNotifications,
             'templates' => $templates,
             'selected_template' => $selectedTemplate,
+            'import_batch' => $importBatch,
             'viewer' => $viewer,
             'can_publish' => $userId > 0,
             'can_review' => $canReview,
@@ -179,6 +192,7 @@ final class DemandCenterService
             'unread_notifications' => 0,
             'templates' => [],
             'selected_template' => null,
+            'import_batch' => null,
             'viewer' => $viewer,
             'can_publish' => false,
             'can_review' => false,
@@ -231,6 +245,7 @@ final class DemandCenterService
         $result = $this->repository->claim($rfqNo, $supplierId, (string) ($viewer['name'] ?? ''), $message);
         $demand = $this->repository->findDemand($rfqNo);
         if ($demand !== null) {
+            $this->recordRecommendationEvent($rfqNo, $supplierId, 'claim', 0, 0, $supplierId, 'rec:claim:' . $rfqNo . ':' . $supplierId);
             $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'claimed', '供应商已承接需求', (string) ($viewer['name'] ?? '') . ' 已承接你的需求。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:claimed:' . $rfqNo . ':' . $supplierId);
         }
         return $result;
@@ -244,6 +259,7 @@ final class DemandCenterService
         $demand = $this->repository->findDemand($rfqNo);
         if ($demand !== null) {
             $quoteNo = (string) ($result['quote']['quote_no'] ?? '');
+            $this->recordRecommendationEvent($rfqNo, $supplierId, 'quote', 0, (float) ($result['quote']['total_amount'] ?? 0), $supplierId, 'rec:quote:' . $rfqNo . ':' . $supplierId);
             $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'quoted', '收到新的供应商报价', (string) ($viewer['name'] ?? '') . ' 已提交报价 ' . $quoteNo . '。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:quoted:' . $rfqNo . ':' . $quoteNo);
         }
         try { $this->financeService->sync($rfqNo); } catch (Throwable) { /* 财务桥失败不阻断报价 */ }
@@ -413,6 +429,12 @@ final class DemandCenterService
     public function financeDashboard(int $buyerId, bool $isAdmin = false): array
     {
         return $this->financeService->dashboard($buyerId, $isAdmin);
+    }
+
+    /** @param array<string,mixed> $input @param array<string,mixed> $viewer */
+    private function recordRecommendationEvent(string $rfqNo, int $supplierId, string $type, int $rank, float $score, int $actorId, string $dedupe): void
+    {
+        try { $this->recommendationEvents->record($rfqNo, $supplierId, $type, $rank, $score, $actorId, [], $dedupe); } catch (Throwable) { /* 反馈事件失败不影响主链 */ }
     }
 
     /** @param array<string,mixed> $input @param array<string,mixed> $viewer */

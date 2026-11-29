@@ -61,12 +61,13 @@ $model = [
     'recent' => [['rfq_no' => 'RFQ-DEMO-0001', 'title' => '演示需求', 'buyer_name' => '演示买家', 'review_status' => 'approved', 'status' => 'open', 'estimated_total' => 80000, 'created_at' => date('Y-m-d H:i:s')]],
     'series' => [['date' => date('Y-m-d'), 'count' => 3, 'amount' => 80000]],
     'funnel' => ['published' => 3, 'approved' => 2, 'claimed' => 2, 'quoted' => 2, 'contracted' => 1, 'ordered' => 1],
+    'matching' => ['exposure' => 10, 'click' => 2, 'claim' => 3, 'quote' => 2, 'award' => 1, 'claim_rate' => 30, 'quote_rate' => 20, 'award_rate' => 10],
     'viewer' => $viewer,
 ];
 ob_start();
 require PLATFORM_PATH . '/views/pages/demand-dashboard.php';
 $html5 = (string) ob_get_clean();
 dcu_check('需求经营驾驶舱页面', str_contains($html5, '需求经营驾驶舱') && str_contains($html5, '品类需求') && str_contains($html5, '需求→合同转化') && str_contains($html5, '导出 CSV'));
-dcu_check('驾驶舱漏斗与趋势', str_contains($html5, '需求转化漏斗') && str_contains($html5, '每日需求趋势'));
+dcu_check('驾驶舱漏斗与趋势', str_contains($html5, '需求转化漏斗') && str_contains($html5, '每日需求趋势') && str_contains($html5, '匹配反馈'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

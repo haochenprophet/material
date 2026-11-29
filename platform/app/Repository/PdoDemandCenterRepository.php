@@ -585,6 +585,8 @@ final class PdoDemandCenterRepository
             ];
         }
         if ($parts === []) { return $this->fallbackSuppliers($limit); }
+        $feedbackScores = [];
+        try { $feedbackScores = (new PdoDemandRecommendationEventRepository($this->pdo))->supplierScores(); } catch (Throwable) { $feedbackScores = []; }
         $placeholders = implode(',', array_fill(0, count($parts), '?'));
         try {
             $stmt = $this->pdo->prepare('SELECT store_id,store_name,part_no,price,quantity FROM sc_store_product_directory WHERE status=\'listed\' AND part_no IN (' . $placeholders . ') LIMIT 200');
@@ -635,19 +637,22 @@ final class PdoDemandCenterRepository
                     $lead = (int) ($row['lead_days'] ?? 0);
                     $leadScore = $lead <= 0 ? 0.5 : max(0.0, 1.0 - min(1.0, $lead / 30.0));
                     $coverage = $matchedCount / max(1, count($parts));
-                    $score = round(($coverage * 0.40 + $stockCover * 0.20 + $priceScore * 0.20 + $ratingScore * 0.10 + $leadScore * 0.10) * 100, 1);
+                    $feedback = isset($feedbackScores[(int) ($row['id'] ?? 0)]) ? (int) $feedbackScores[(int) ($row['id'] ?? 0)] : 50;
+                    $feedbackScore = $feedback / 100;
+                    $score = round(($coverage * 0.35 + $stockCover * 0.15 + $priceScore * 0.15 + $ratingScore * 0.10 + $leadScore * 0.10 + $feedbackScore * 0.15) * 100, 1);
                     $reasons = [
                         '料号覆盖 ' . $matchedCount . '/' . count($parts),
                         $stockCover >= 1 ? '库存可覆盖' : '库存覆盖 ' . round($stockCover * 100) . '%',
                         $priceSamples > 0 ? '报价偏差 ' . round(($priceGapSum / $priceSamples) * 100, 1) . '%' : '暂无报价基准',
                         '评分 ' . number_format($rating, 1),
                         '交期 ' . $lead . ' 天',
+                        '历史反馈 ' . $feedback . ' 分',
                     ];
                     $out[] = [
                         'supplier_id' => (int) ($row['id'] ?? 0), 'supplier_code' => (string) ($row['code'] ?? ''),
                         'supplier_name' => (string) ($row['name'] ?? ''), 'rating' => $rating, 'lead_days' => $lead,
                         'score' => $score,
-                        'score_breakdown' => ['coverage' => round($coverage * 100, 1), 'stock' => round($stockCover * 100, 1), 'price' => round($priceScore * 100, 1), 'rating' => round($ratingScore * 100, 1), 'lead' => round($leadScore * 100, 1)],
+                        'score_breakdown' => ['coverage' => round($coverage * 100, 1), 'stock' => round($stockCover * 100, 1), 'price' => round($priceScore * 100, 1), 'rating' => round($ratingScore * 100, 1), 'lead' => round($leadScore * 100, 1), 'feedback' => round($feedbackScore * 100, 1)],
                         'matched_parts' => array_values(array_map(static fn (array $item): string => (string) $item['part'], $matchedRows)),
                         'in_stock_qty' => $stockQty,
                         'required_qty' => $requiredQty,
@@ -666,7 +671,7 @@ final class PdoDemandCenterRepository
         $fallback = $this->recommendSuppliers($rfqNo, $limit);
         foreach ($fallback as &$row) {
             $row['score'] = round(min(100.0, max(0.0, (float) ($row['rating'] ?? 0) / 5 * 60 + 20)), 1);
-            $row['score_breakdown'] = ['coverage' => 0, 'stock' => 0, 'price' => 0, 'rating' => (float) ($row['rating'] ?? 0) / 5 * 100, 'lead' => 0];
+            $row['score_breakdown'] = ['coverage' => 0, 'stock' => 0, 'price' => 0, 'rating' => (float) ($row['rating'] ?? 0) / 5 * 100, 'lead' => 0, 'feedback' => 50];
             $row['reasons'] = [$row['reason'] ?? '高评分合格供应商'];
         }
         unset($row);

@@ -20,7 +20,7 @@ final class DemandRecommendationService
                 'key' => 'matching_feedback', 'title' => '供应商匹配反馈学习',
                 'value' => 92, 'effort' => 55, 'risk' => 35,
                 'commercial' => 90, 'technical' => 80, 'experience' => 75,
-                'reason' => $m['quote_coverage'] < 60 ? '报价覆盖率偏低，需要提升推荐精准度' : '匹配已产生数据，可进入反馈优化阶段',
+                'reason' => $m['matching_exposure'] > 0 ? '已有 ' . (int) $m['matching_exposure'] . ' 次匹配曝光，承接率 ' . $m['matching_claim_rate'] . '%，可基于反馈优化权重' : '报价覆盖率偏低，需要提升推荐精准度',
                 'deps' => ['匹配 v2', 'Quote/Claim 事件'],
             ],
             [
@@ -86,7 +86,7 @@ final class DemandRecommendationService
     /** @return array<string,mixed> */
     private function metrics(): array
     {
-        $m = ['demand_count' => 0, 'approved' => 0, 'pending' => 0, 'quote_count' => 0, 'claim_count' => 0, 'contract_count' => 0, 'order_count' => 0, 'quote_coverage' => 0.0, 'contract_conversion' => 0.0, 'import_batches' => 0, 'split_allocations' => 0];
+        $m = ['demand_count' => 0, 'approved' => 0, 'pending' => 0, 'quote_count' => 0, 'claim_count' => 0, 'contract_count' => 0, 'order_count' => 0, 'quote_coverage' => 0.0, 'contract_conversion' => 0.0, 'import_batches' => 0, 'split_allocations' => 0, 'matching_exposure' => 0, 'matching_claim_rate' => 0.0, 'matching_quote_rate' => 0.0, 'matching_award_rate' => 0.0];
         try {
             $row = $this->pdo->query("SELECT COUNT(*) AS c, SUM(CASE WHEN review_status='approved' THEN 1 ELSE 0 END) AS a, SUM(CASE WHEN review_status='pending' THEN 1 ELSE 0 END) AS p FROM sc_demand_profile")->fetch(PDO::FETCH_ASSOC) ?: [];
             $m['demand_count'] = (int) ($row['c'] ?? 0); $m['approved'] = (int) ($row['a'] ?? 0); $m['pending'] = (int) ($row['p'] ?? 0);
@@ -96,6 +96,13 @@ final class DemandRecommendationService
         }
         $m['quote_coverage'] = $m['approved'] > 0 ? round(min(100, $m['quote_count'] / $m['approved'] * 100), 2) : 0.0;
         $m['contract_conversion'] = $m['approved'] > 0 ? round($m['contract_count'] / $m['approved'] * 100, 2) : 0.0;
+        try {
+            $matching = (new PdoDemandRecommendationEventRepository($this->pdo))->stats();
+            $m['matching_exposure'] = (int) ($matching['exposure'] ?? 0);
+            $m['matching_claim_rate'] = (float) ($matching['claim_rate'] ?? 0);
+            $m['matching_quote_rate'] = (float) ($matching['quote_rate'] ?? 0);
+            $m['matching_award_rate'] = (float) ($matching['award_rate'] ?? 0);
+        } catch (Throwable) {}
         return $m;
     }
 }

@@ -48,6 +48,7 @@ final class DemandAwardService
         try { $rfqRepo->updateQuoteStatus($quoteNo, 'accepted'); } catch (Throwable) { /* 状态回写失败不阻断订单 */ }
         $demands->traceEvent($rfqNo, 'awarded', $actorId, (string) ($viewer['role'] ?? 'buyer'), '已人工授标：' . (string) $quote['supplier_name'], ['quote_no' => $quoteNo, 'contract_no' => $contractNo, 'order_no' => (string) ($order['order_no'] ?? '')]);
         $demands->traceEvent($rfqNo, 'ordered', $actorId, (string) ($viewer['role'] ?? 'buyer'), '已生成授标订单 ' . (string) ($order['order_no'] ?? ''), ['amount' => $amount]);
+        try { (new PdoDemandRecommendationEventRepository($this->pdo))->record($rfqNo, (int) ($quote['supplier_id'] ?? 0), 'award', 0, $amount, $actorId, [], 'rec:award:' . $rfqNo . ':' . (int) ($quote['supplier_id'] ?? 0)); } catch (Throwable) { /* 反馈失败不阻断 */ }
         try { (new DemandFinanceService($this->pdo))->sync($rfqNo); } catch (Throwable) { /* 财务桥失败不阻断 */ }
         try {
             $notify = new PdoDemandNotificationRepository($this->pdo);

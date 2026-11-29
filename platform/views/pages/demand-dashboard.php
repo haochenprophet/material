@@ -47,8 +47,18 @@ if ($funnel !== []) {
     foreach ($stages as $stage) { $rows[] = [$e($stage[0]), $stage[1], number_format($stage[1] / $base * 100, 2) . '%']; }
     echo '<div class="table-wrap">' . CuiTable::render(['阶段', '数量', '相对发布转化率'], $rows) . '</div></div>';
 }
-if (($model['series'] ?? []) !== []) {
-    echo '<div class="service-panel"><div class="section-head"><h2>每日需求趋势</h2><span>最近 60 天有数据日期</span></div>';
+if (($model['matching'] ?? []) !== [] && (int) ($model['matching']['exposure'] ?? 0) > 0) {
+    $match = $model['matching'];
+    echo '<div class="service-panel"><div class="section-head"><h2>匹配反馈</h2><span>曝光 → 承接 → 报价 → 授标</span></div>';
+    $matchRows = [
+        ['曝光', (int) $match['exposure'], '—'],
+        ['承接', (int) $match['claim'], number_format((float) $match['claim_rate'], 2) . '%'],
+        ['报价', (int) $match['quote'], number_format((float) $match['quote_rate'], 2) . '%'],
+        ['授标', (int) $match['award'], number_format((float) $match['award_rate'], 2) . '%'],
+    ];
+    echo '<div class="table-wrap">' . CuiTable::render(['事件', '数量', '相对曝光转化'], $matchRows) . '</div></div>';
+}
+if (($model['series'] ?? []) !== []) {    echo '<div class="service-panel"><div class="section-head"><h2>每日需求趋势</h2><span>最近 60 天有数据日期</span></div>';
     $seriesRows = [];
     foreach ($model['series'] as $row) { $seriesRows[] = [$e($row['date']), (int) $row['count'], Cui::money((float) $row['amount'])]; }
     echo '<div class="table-wrap">' . CuiTable::render(['日期', '需求数', '需求预算'], $seriesRows) . '</div></div>';

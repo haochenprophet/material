@@ -45,6 +45,14 @@ if (($model['items'] ?? []) === []) {
     echo '<div class="table-wrap">' . CuiTable::render(['需求编号', '状态', '需求预算', '打包价', '合同', '合同金额', '订单', '订单金额', '已确认保证金', '同步时间'], $rows) . '</div>';
 }
 echo '</div>';
+if (($model['matches'] ?? []) !== []) {
+    echo '<div class="service-panel"><div class="section-head"><h2>多单匹配</h2><span>需求预算 / 合同 / 订单 / 支付</span></div>';
+    $rows = [];
+    foreach ($model['matches'] as $match) {
+        $rows[] = [$e($match['rfq_no']), $e($match['contract_no'] ?: '—'), Cui::money((float) $match['contract_amount']), (int) $match['order_count'] . ' 单 / ' . Cui::money((float) $match['order_amount']), Cui::money((float) $match['payment_amount']), CuiBadge::render((string) $match['status'], $match['status'] === 'matched' ? 'ok' : 'warn'), $e(implode('；', $match['findings']))];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['需求', '合同', '合同金额', '订单', '已支付', '匹配状态', '差异说明'], $rows) . '</div></div>';
+}
 echo '<div class="service-panel"><div class="section-head"><h2>财务系统入口</h2><span>需求财务桥与既有账单/结算/对账页面共享金额口径</span></div>';
 echo '<div class="demand-form-grid">';
 echo '<a class="service-card" href="' . Cui::url('/finance/statements') . '"><b>财务报表</b><span>资产负债/利润/现金流</span></a>';

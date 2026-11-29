@@ -94,7 +94,7 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 56 项
+tests/demand-center.php                        repo/service 59 项
 tests/demand-center-ui.php                     页面渲染 13 项
 ```
 
@@ -369,10 +369,50 @@ GET  /demands/dashboard/export
   sc_demand_award_allocation
 ```
 
-## 16. 验收
+## 16. 第八轮迭代：反馈学习 + 财务多单匹配
+
+1. **匹配反馈学习**
+   - `sc_demand_recommendation_event` 记录曝光/点击/承接/报价/授标；
+   - 推荐曝光按“需求+供应商+用户+日期”幂等；
+   - 供应商反馈分进入匹配 v2：反馈权重 15%；
+   - 驾驶舱展示曝光→承接→报价→授标转化；
+   - 用反馈分排序，不改变人工决策权。
+
+2. **财务多单匹配**
+   - `sc_demand_finance_match` 对每个需求核对：
+     - 需求预算
+     - 合同金额
+     - 订单金额
+     - 支付金额
+   - 输出 `matched / mismatch / incomplete` 与差异说明；
+   - 财务页面展示多单匹配结果；
+   - 只读核对，不自动修改账单。
+
+3. **导入批次批量编辑**
+   - 批次页展示导入明细；
+   - 支持统一修改标题、品类、截止日；
+   - 仅修改待审/待补充需求；
+   - 已审核/已授标自动跳过；
+   - 写 Trace 与审计。
+
+新增路由：
 
 ```text
-php platform/tests/demand-center.php     56 PASS
+POST /demands/import/batch/update
+```
+
+新增迁移：
+
+```text
+103_demand_feedback_match.sql
+  sc_demand_recommendation_event
+  sc_demand_finance_match
+```
+
+## 17. 验收
+
+```text
+php platform/tests/demand-center.php     59 PASS
 php platform/tests/demand-center-ui.php  13 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
@@ -395,6 +435,7 @@ SOURCE database/099_demand_finance.sql;
 SOURCE database/100_demand_import.sql;
 SOURCE database/101_demand_import_items.sql;
 SOURCE database/102_demand_split_award.sql;
+SOURCE database/103_demand_feedback_match.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

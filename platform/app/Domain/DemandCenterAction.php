@@ -167,6 +167,15 @@ final class DemandCenterAction
                     Cui::flash('demand_notice', '批量导入完成：新增 ' . $result['created'] . ' 条，重复 ' . $result['duplicates'] . ' 条，失败 ' . $result['failed'] . ' 条');
                     $redirect = '/demands?tab=mine#import';
                 }
+            } elseif ($path === '/demands/import/batch/update') {
+                $batchId = (int) ($_POST['batch_id'] ?? 0);
+                $importer = new DemandImportService($service, Database::pdo());
+                $result = $importer->updateBatch($batchId, [
+                    'title' => (string) ($_POST['title'] ?? ''), 'category_key' => (string) ($_POST['category_key'] ?? ''),
+                    'deadline' => (string) ($_POST['deadline'] ?? ''),
+                ], $viewer);
+                Cui::flash('demand_notice', '批次 #' . $batchId . ' 批量更新 ' . $result['updated'] . ' 条，跳过 ' . $result['skipped'] . ' 条');
+                $redirect = '/demands?tab=mine&batch_id=' . $batchId . '#import-batch';
             } elseif ($path === '/demands/import/rollback') {
                 $batchId = (int) ($_POST['batch_id'] ?? 0);
                 $importer = new DemandImportService($service, Database::pdo());
