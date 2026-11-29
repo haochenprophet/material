@@ -40,6 +40,7 @@ php platform/bin/demand-automation-schedule.php --buyer=7 --execute --actor=1
 
 - 运行失败写 `sc_demand_automation_run.status=failed`；
 - 运营通知 `automation_failed`；
+- 连续失败 ≥3 次升级为“自动化连续失败”告警；
 - 财务页失败记录可一键“重试”；
 - 差异超 24 小时自动通知；
 - 不自动删除任何数据。

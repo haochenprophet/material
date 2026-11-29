@@ -372,7 +372,7 @@ if (($model['automation_runs'] ?? []) !== []) {
     echo '<div class="kpis demand-kpis">'
         . '<div class="kpi"><b>' . (int) ($monitor['total'] ?? 0) . '</b><span>最近运行</span><em>最多 50 次</em></div>'
         . '<div class="kpi"><b>' . (int) ($monitor['success'] ?? 0) . '</b><span>成功</span><em>success</em></div>'
-        . '<div class="kpi"><b>' . (int) ($monitor['failed'] ?? 0) . '</b><span>失败</span><em>failed</em></div>'
+        . '<div class="kpi"><b>' . (int) ($monitor['failed'] ?? 0) . '</b><span>失败</span><em>' . (int) ($monitor['failure_streak'] ?? 0) . ' 连败</em></div>'
         . '<div class="kpi"><b>' . (int) ($monitor['avg_duration_ms'] ?? 0) . 'ms</b><span>平均耗时</span><em>' . (int) ($monitor['skipped'] ?? 0) . ' 次跳过</em></div>'
         . '</div>';
     $rows = [];

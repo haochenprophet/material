@@ -31,6 +31,12 @@ final class DemandAutomationScheduler
         $duration = (int) round((microtime(true) - $start) * 1000);
         $this->pdo->prepare('UPDATE sc_demand_automation_run SET status=?,finished_at=?,duration_ms=?,metrics_json=?,error_message=? WHERE run_no=?')
             ->execute([$status, date('Y-m-d H:i:s'), $duration, json_encode($result, JSON_UNESCAPED_UNICODE), mb_substr($error, 0, 1000), $runNo]);
+        if ($status === 'failed') {
+            $streak = (new DemandAutomationMonitorService($this->pdo))->consecutiveFailures();
+            if ($streak >= 3) {
+                try { (new PdoDemandNotificationRepository($this->pdo))->push(0, 'admin', '', 'automation_failed', '自动化连续失败 ' . $streak . ' 次', '请检查自动化任务与依赖服务：' . $error, '/demands/finance', 'demand:automation:streak:' . $streak . ':' . date('YmdH')); } catch (Throwable) {}
+            }
+        }
         $this->releaseLock($runNo);
         return ['run_no' => $runNo, 'status' => $status, 'duration_ms' => $duration, 'result' => $result, 'error' => $error];
     }

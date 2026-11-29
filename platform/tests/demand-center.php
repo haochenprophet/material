@@ -375,6 +375,12 @@ $automationMonitor = (new DemandAutomationMonitorService($pdo))->overview(50);
 dc_check('自动化运行监控', ($automationMonitor['total'] ?? 0) >= 1 && ($automationMonitor['success'] ?? 0) >= 1 && ($automationMonitor['last'] ?? null) !== null);
 $retryRun = $scheduler->retry((string) ($scheduledRun['run_no'] ?? ''), 1);
 dc_check('自动化失败重试', ($retryRun['status'] ?? '') === 'success' && str_starts_with((string) ($retryRun['run_no'] ?? ''), 'AUTO-'));
+foreach ([1, 2, 3] as $i) {
+    $pdo->prepare("INSERT INTO sc_demand_automation_run (run_no,trigger_type,status,started_at,duration_ms,metrics_json,error_message) VALUES (?, 'test', 'failed', ?, 1, '{}', '模拟失败')")
+        ->execute(['AUTO-FAIL-' . $i, date('Y-m-d H:i:s')]);
+}
+$failureStreak = (new DemandAutomationMonitorService($pdo))->consecutiveFailures();
+dc_check('自动化连续失败告警', $failureStreak >= 3);
 $gwBill = 'BILL-GW-TEST';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,?,?,?)")
     ->execute([$gwBill, $batchRfq, '', 'SO-GW-ALIPAY', 7, '模拟供应商', 100, 'CNY', 0.13, 11.5, 'issued', date('Y-m-d', time() + 86400 * 30), date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
