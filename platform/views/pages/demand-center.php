@@ -1,0 +1,204 @@
+<?php
+declare(strict_types=1);
+/** @var array<string,mixed> $model */
+$model = $model ?? DemandCenterService::demoPageData(Auth::user());
+$viewer = $model['viewer'] ?? Auth::user();
+$detail = $model['detail'] ?? null;
+$reviewLabels = $model['review_labels'] ?? DemandCenterService::REVIEW_LABELS;
+$rfqLabels = RfqQuoteService::RFQ_STATUS_LABELS;
+$tab = (string) ($model['tab'] ?? 'square');
+$notice = Cui::flash('demand_notice');
+$error = Cui::flash('demand_error');
+$e = static fn (mixed $value): string => CuiHtml::e((string) $value);
+$categoryName = static function (string $key): string {
+    $meta = $key !== '' ? MaterialCategory::find($key) : null;
+    return $meta !== null ? (string) ($meta['name'] ?? $key) : ($key !== '' ? $key : '未分类');
+};
+$reviewBadge = static function (string $status) use ($reviewLabels): string {
+    $variant = $status === 'approved' ? 'ok' : ($status === 'rejected' ? 'danger' : 'warn');
+    return CuiBadge::render((string) ($reviewLabels[$status] ?? $status), $variant);
+};
+$rfqBadge = static function (string $status) use ($rfqLabels): string {
+    $variant = in_array($status, ['open'], true) ? 'ok' : (in_array($status, ['closed', 'cancelled'], true) ? 'danger' : 'warn');
+    return CuiBadge::render((string) ($rfqLabels[$status] ?? $status), $variant);
+};
+$detailUrl = static fn (array $row): string => '/demands?tab=' . rawurlencode($tab) . '&rfq_no=' . rawurlencode((string) ($row['rfq']['rfq_no'] ?? ''));
+
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '需求中心']]);
+echo CuiPageHeader::render([
+    'title' => '需求中心 · 发布与承接',
+    'subtitle' => '买家发布真实采购需求，平台按信用评级审核，供应商承接并报价；从需求到成交留痕可追溯。',
+    'actions' => [
+        CuiButton::render(['label' => !empty($model['can_publish']) ? '发布需求' : '登录后发布', 'variant' => 'primary', 'icon' => 'plus', 'href' => !empty($model['can_publish']) ? '/demands#demand-publish' : '/login']),
+        CuiButton::render(['label' => '我发布的', 'icon' => 'list', 'href' => '/demands?tab=mine']),
+    ],
+]);
+if ($notice !== null && $notice !== '') {
+    echo '<div class="alert alert-ok" role="status">' . $e($notice) . '</div>';
+}
+if ($error !== null && $error !== '') {
+    echo '<div class="alert alert-error" role="alert">' . $e($error) . '</div>';
+}
+if (($model['error'] ?? '') !== '') {
+    echo '<div class="alert alert-warn" role="alert">' . $e($model['error']) . '</div>';
+}
+
+echo '<div class="kpis demand-kpis">';
+foreach (($model['kpis'] ?? []) as $kpi) {
+    echo '<div class="kpi"><b>' . $e($kpi['value']) . '</b><span>' . $e($kpi['label']) . '</span><em>' . $e($kpi['hint']) . '</em></div>';
+}
+echo '</div>';
+
+echo '<nav class="demand-tabs" aria-label="需求中心视图">';
+foreach (($model['tabs'] ?? []) as $item) {
+    echo '<a class="demand-tab' . (!empty($item['active']) ? ' is-active' : '') . '" href="' . $e($item['href']) . '"' . (!empty($item['active']) ? ' aria-current="page"' : '') . '>'
+        . $e($item['label']) . '<span>' . (int) $item['count'] . '</span></a>';
+}
+echo '</nav>';
+
+if (!empty($model['can_publish'])) {
+    $categories = MaterialCategory::all();
+    echo '<section class="service-panel demand-publish" id="demand-publish">';
+    echo '<div class="section-head"><h2>发布采购需求</h2><span>提交后进入平台审核，审核通过才对外公开</span></div>';
+    echo '<form method="post" action="' . Cui::url('/demands/publish') . '" class="demand-form">' . Cui::csrfField();
+    echo '<div class="demand-form-grid">';
+    echo '<label class="filter-group"><span>需求标题 *</span><input class="input" name="title" required minlength="4" maxlength="160" placeholder="如：2026Q4 连接器集中采购"></label>';
+    echo '<label class="filter-group"><span>物料类别</span><select class="input" name="category_key"><option value="">未分类</option>';
+    foreach ($categories as $key => $category) {
+        echo '<option value="' . $e($key) . '">' . $e((string) ($category['name'] ?? $key)) . '</option>';
+    }
+    echo '</select></label>';
+    echo '<label class="filter-group"><span>报价截止日</span><input class="input" type="date" name="deadline"></label>';
+    echo '<label class="filter-group"><span>打包价格</span><input class="input" type="number" min="0" step="0.01" name="package_price" value="0"></label>';
+    echo '<label class="filter-group"><span>币种</span><input class="input" name="currency" value="CNY" maxlength="3"></label>';
+    echo '<label class="filter-group"><span>规格书文件 key（可选）</span><input class="input" name="datasheet_file_key" placeholder="已上传文件 key"></label>';
+    echo '</div>';
+    echo '<label class="filter-group demand-wide"><span>技术规格与核心要素 *</span><textarea class="input" name="spec" rows="5" required placeholder="型号/封装/参数/工作温度/镀层/认证等；关联规格书时请填写文件 key"></textarea></label>';
+    echo '<label class="filter-group demand-wide"><span>品质与交付要求 *</span><textarea class="input" name="quality_requirements" rows="3" required placeholder="原厂/授权、COC、批次追溯、AQL、包装、交期、质保"></textarea></label>';
+    echo '<div class="demand-lines"><div class="section-head"><h3>需求物料行</h3><span>至少填写 1 行</span></div>';
+    for ($i = 0; $i < 3; $i++) {
+        echo '<div class="demand-line-row">';
+        echo '<input class="input" name="material_part[]" placeholder="料号 *">';
+        echo '<input class="input" name="material_name[]" placeholder="物料名称">';
+        echo '<input class="input" type="number" min="0" step="0.0001" name="quantity[]" placeholder="数量">';
+        echo '<input class="input" name="unit[]" placeholder="单位" value="pcs">';
+        echo '<input class="input" type="number" min="0" step="0.0001" name="target_price[]" placeholder="目标单价">';
+        echo '<input class="input" type="date" name="need_date[]" aria-label="到货日期">';
+        echo '<input class="input" name="line_note[]" placeholder="行备注">';
+        echo '</div>';
+    }
+    echo '</div>';
+    echo '<label class="filter-group demand-wide"><span>补充说明</span><input class="input" name="note" maxlength="500" placeholder="验收地址、付款方式、包装等"></label>';
+    echo '<div class="form-actions">' . CuiButton::render(['label' => '提交平台审核', 'variant' => 'primary', 'type' => 'submit']) . '<span class="hint">提交后可在“我发布的”查看审核进度与 Trace。</span></div>';
+    echo '</form></section>';
+}
+
+echo '<div class="demand-layout">';
+echo '<section class="service-panel demand-list"><div class="section-head"><h2>需求列表</h2><span>' . count(($model['items'] ?? [])) . ' 条</span></div>';
+if (($model['items'] ?? []) === []) {
+    echo CuiEmpty::render('暂无需求', $tab === 'square' ? '审核通过的需求会展示在这里。' : '发布需求后会出现在这里。');
+} else {
+    foreach ($model['items'] as $row) {
+        $rfq = $row['rfq'];
+        $profile = $row['profile'];
+        echo '<article class="demand-card">';
+        echo '<div class="demand-card-head"><a href="' . $e($detailUrl($row)) . '">' . $e($rfq['title']) . '</a><div>' . $reviewBadge((string) $profile['review_status']) . ' ' . $rfqBadge((string) $rfq['status']) . '</div></div>';
+        echo '<div class="demand-card-meta"><span>编号 ' . $e($rfq['rfq_no']) . '</span><span>发布方 ' . $e($profile['buyer_name']) . '</span><span>类别 ' . $e($categoryName((string) $profile['category_key'])) . '</span><span>截止 ' . $e($rfq['deadline'] ?: '未设置') . '</span><span>报价 ' . (int) $rfq['quote_count'] . '</span></div>';
+        $specText = (string) ($profile['spec_text'] ?? '');
+        $creditLevel = (string) ($profile['credit_level'] ?? '—');
+        $creditScore = (int) ($profile['credit_score'] ?? 0);
+        echo '<p class="demand-card-spec">' . $e(mb_substr($specText, 0, 140)) . (mb_strlen($specText) > 140 ? '…' : '') . '</p>';
+        echo '<div class="demand-card-foot"><span>信用 ' . $e($creditLevel) . ' · ' . $creditScore . ' 分</span><a class="link" href="' . $e($detailUrl($row)) . '">查看 Trace →</a></div>';
+        echo '</article>';
+    }
+}
+echo '</section>';
+
+echo '<aside class="service-panel demand-detail" id="demand-detail">';
+if ($detail === null) {
+    echo CuiEmpty::render('选择一条需求', '点击左侧需求查看规格、报价、承接与完整 Trace。');
+} else {
+    $rfq = $detail['rfq'];
+    $profile = $detail['profile'];
+    $isOwner = ((int) ($viewer['id'] ?? 0)) > 0 && (int) $profile['buyer_id'] === (int) ($viewer['id'] ?? 0);
+    echo '<div class="section-head"><h2>' . $e($rfq['title']) . '</h2><span>' . $rfqBadge((string) $rfq['status']) . '</span></div>';
+    echo '<div class="demand-meta-grid">';
+    echo '<div><span>需求编号</span><b>' . $e($rfq['rfq_no']) . '</b></div>';
+    echo '<div><span>发布方</span><b>' . $e($profile['buyer_name']) . '</b></div>';
+    echo '<div><span>信用评级</span><b>' . $e($profile['credit_level']) . ' · ' . (int) $profile['credit_score'] . ' 分</b></div>';
+    echo '<div><span>打包价格</span><b>' . Cui::money((float) $profile['package_price']) . '</b></div>';
+    echo '<div><span>报价截止</span><b>' . $e($rfq['deadline'] ?: '未设置') . '</b></div>';
+    echo '<div><span>规格书</span><b>' . ($profile['datasheet_file_key'] !== '' ? '<a class="link" href="' . $e('/files/view?key=' . rawurlencode((string) $profile['datasheet_file_key'])) . '">查看规格书</a>' : '未关联') . '</b></div>';
+    echo '</div>';
+    echo '<div class="demand-block"><h3>技术规格与核心要素</h3><pre class="demand-spec">' . $e($profile['spec_text']) . '</pre></div>';
+    echo '<div class="demand-block"><h3>品质与交付要求</h3><p>' . nl2br($e($profile['quality_requirements'])) . '</p></div>';
+    echo '<div class="demand-block"><h3>需求物料</h3>';
+    $lineRows = [];
+    foreach ($detail['lines'] as $line) {
+        $lineRows[] = [$e($line['material_part']), $e($line['material_name']), number_format((float) $line['quantity'], 2), $e($line['unit']), Cui::money((float) $line['target_price']), $e($line['need_date'] ?: '—'), $e($line['note'])];
+    }
+    echo CuiTable::render(['料号', '名称', '数量', '单位', '目标单价', '到货日', '备注'], $lineRows);
+    echo '</div>';
+    echo '<div class="demand-block"><h3>供应商报价</h3>';
+    if ($detail['quotes'] === []) {
+        echo '<p class="hint">暂无报价。</p>';
+    } else {
+        $quoteRows = [];
+        foreach ($detail['quotes'] as $quote) {
+            $quoteRows[] = [$e($quote['supplier_name'] ?: $quote['supplier_code']), $e($quote['quote_no']), Cui::money((float) $quote['total_amount']), $e($quote['lead_days_max'] . ' 天'), CuiBadge::render((string) $quote['status'], 'warn'), $e($quote['submitted_at'])];
+        }
+        echo CuiTable::render(['供应商', '报价单', '总价', '交期', '状态', '提交时间'], $quoteRows);
+    }
+    echo '</div>';
+    echo '<div class="demand-block"><h3>已承接供应商</h3>';
+    if ($detail['claims'] === []) {
+        echo '<p class="hint">暂无承接。</p>';
+    } else {
+        $claimRows = [];
+        foreach ($detail['claims'] as $claim) {
+            $claimRows[] = [$e($claim['supplier_name']), $e($claim['message'] ?: '—'), CuiBadge::render((string) $claim['status'], 'ok'), $e($claim['created_at'])];
+        }
+        echo CuiTable::render(['供应商', '说明', '状态', '承接时间'], $claimRows);
+    }
+    echo '</div>';
+    echo '<div class="demand-block"><h3>需求 Trace</h3><ol class="demand-trace">';
+    foreach ($detail['events'] as $event) {
+        echo '<li class="demand-trace-item"><span class="demand-trace-dot" aria-hidden="true"></span><div><b>' . $e($event['message']) . '</b><small>' . $e($event['event_type']) . ' · ' . $e($event['actor_role']) . ' · ' . $e($event['created_at']) . '</small></div></li>';
+    }
+    echo '</ol></div>';
+
+    if (($isOwner || !empty($model['can_review'])) && (string) $rfq['status'] !== 'closed') {
+        echo '<div class="demand-block"><h3>关闭需求</h3><form method="post" action="' . Cui::url('/demands/close') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+            . '<input class="input" name="reason" placeholder="关闭原因（可选）" maxlength="500">'
+            . CuiButton::render(['label' => '关闭需求', 'variant' => 'danger', 'type' => 'submit']) . '</form></div>';
+    }
+    if (!empty($model['can_review'])) {
+        echo '<div class="demand-block"><h3>平台审核</h3>';
+        echo '<form method="post" action="' . Cui::url('/demands/review') . '" class="demand-form">' . Cui::csrfField()
+            . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+            . '<div class="demand-form-grid"><label class="filter-group"><span>审核结论</span><select class="input" name="decision">'
+            . '<option value="approved">通过并公开</option><option value="needs_changes">要求补充资料</option><option value="rejected">驳回</option></select></label>'
+            . '<label class="filter-group"><span>审核备注</span><input class="input" name="note" maxlength="500" placeholder="信用/内容审核结论"></label></div>'
+            . '<label class="demand-check"><input type="checkbox" name="override" value="1"> 人工放行（信用不足/内容风险时仍通过，留痕）</label>'
+            . '<div class="form-actions">' . CuiButton::render(['label' => '提交审核', 'variant' => 'primary', 'type' => 'submit']) . '</div></form></div>';
+    }
+    if (!$isOwner && (string) $profile['review_status'] === 'approved' && (string) $rfq['status'] === 'open') {
+        echo '<div class="demand-block"><h3>承接与报价</h3>';
+        echo '<form method="post" action="' . Cui::url('/demands/claim') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+            . '<input class="input" name="message" placeholder="给买家的承接说明">'
+            . CuiButton::render(['label' => '承接需求', 'type' => 'submit']) . '</form>';
+        echo '<form method="post" action="' . Cui::url('/demands/quote') . '" class="demand-form">' . Cui::csrfField()
+            . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+            . '<div class="demand-form-grid"><label class="filter-group"><span>供应商代码</span><input class="input" name="supplier_code" maxlength="40" placeholder="可选，默认 SUP-ID"></label>'
+            . '<label class="filter-group"><span>交期（天）</span><input class="input" type="number" min="0" name="lead_days" value="7"></label>'
+            . '<label class="filter-group"><span>税率（0.13 = 13%）</span><input class="input" type="number" min="0" max="1" step="0.01" name="tax_rate" value="0.13"></label>'
+            . '<label class="filter-group"><span>账期（天）</span><input class="input" type="number" min="0" name="payment_days" value="30"></label></div>';
+        foreach ($detail['lines'] as $line) {
+            echo '<label class="filter-group demand-wide"><span>第 ' . (int) $line['line_no'] . ' 行 · ' . $e($line['material_part']) . ' 单价（目标 ' . $e($line['target_price']) . '）</span><input class="input" type="number" min="0.0001" step="0.0001" name="price[' . (int) $line['line_no'] . ']" required></label>';
+        }
+        echo '<div class="form-actions">' . CuiButton::render(['label' => '提交报价', 'variant' => 'primary', 'type' => 'submit']) . '</div></form></div>';
+    }
+}
+echo '</aside></div>';

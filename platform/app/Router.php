@@ -48,6 +48,7 @@ final class CuiRouter
             '/quotes/compare' => ['view' => 'quote-compare', 'layout' => ['title' => '询价比价', 'active' => 'buyer']],
             '/buyer/requirements' => ['view' => 'buyer-purchase-requirements', 'permission' => 'quote.create', 'layout' => ['title' => '采购需求', 'active' => 'buyer']],
             '/buyer/rfqs' => ['view' => 'buyer-rfq-quotes', 'permission' => 'quote.create', 'layout' => ['title' => 'RFQ 与报价', 'active' => 'buyer']],
+            '/demands' => ['view' => 'demand-center', 'layout' => ['title' => '需求中心', 'active' => 'demands']],
             '/buyer/comparisons' => ['view' => 'buyer-comparisons', 'permission' => 'quote.create', 'layout' => ['title' => '比价与选择', 'active' => 'buyer']],
             '/buyer/contracts' => ['view' => 'buyer-contracts', 'permission' => 'quote.create', 'layout' => ['title' => '合同', 'active' => 'buyer']],
             '/buyer/orders' => ['view' => 'buyer-orders', 'permission' => 'quote.create', 'layout' => ['title' => '订单', 'active' => 'buyer']],
@@ -255,6 +256,12 @@ final class CuiRouter
                 $uid = Auth::check() ? (int) (Auth::id() ?? 0) : 0;
                 require PLATFORM_PATH . '/views/components/comment-items.php';
             } catch (Throwable $e) { http_response_code(404); echo '评论对象不存在'; }
+            return;
+        }
+
+        // ---- 需求发布中心：发布 / 平台审核 / 供应商承接与报价 / 关闭 ----
+        if (str_starts_with($path, '/demands') && $method === 'POST') {
+            DemandCenterAction::handle($path);
             return;
         }
 
@@ -2871,6 +2878,10 @@ final class CuiRouter
                     header('Cache-Control: public, max-age=60');
                 }
             }
+            if (($route['view'] ?? '') === 'demand-center') {
+                $data['model'] = self::demandCenterModel();
+                $route['layout']['description'] = '需求中心：发布采购需求 → 平台信用/内容审核 → 供应商承接报价 → 关闭与 Trace 留痕。';
+            }
             if (($route['view'] ?? '') === 'buyer-purchase-requirements') {
                 $data['model'] = self::purchaseRequirementModel();
                 $data['model']['layout'] = $data['model']['layout'] ?? [];
@@ -3502,6 +3513,23 @@ final class CuiRouter
      *
      * @return array<string,mixed>
      */
+    private static function demandCenterModel(): array
+    {
+        $viewer = Auth::user();
+        if (!Database::configured()) {
+            return DemandCenterService::demoPageData($viewer);
+        }
+        try {
+            $service = new DemandCenterService(new PdoDemandCenterRepository(Database::pdo()));
+            return $service->pageData($viewer, $_GET);
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+            $demo = DemandCenterService::demoPageData($viewer);
+            $demo['error'] = '需求数据读取失败，已展示演示视图：' . UserError::message($e, '请稍后重试');
+            return $demo;
+        }
+    }
+
     private static function purchaseRequirementModel(): array
     {
         $query = array_filter(array_map(

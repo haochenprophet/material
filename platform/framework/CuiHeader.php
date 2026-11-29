@@ -9,6 +9,7 @@ final class CuiHeader
         ['label' => '品类寻料', 'href' => '/search', 'key' => 'search'],
         ['label' => '物料商城', 'href' => '/shops', 'key' => 'shops'],
         ['label' => 'BOM 配单', 'href' => '/bom', 'key' => 'bom'],
+        ['label' => '需求中心', 'href' => '/demands', 'key' => 'demands'],
         ['label' => '项目', 'href' => '/projects', 'key' => 'projects'],
         ['label' => '供应链', 'href' => '/supply-chain', 'key' => 'supply'],
         ['label' => '买家', 'href' => '/account', 'key' => 'buyer'],

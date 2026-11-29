@@ -1,0 +1,29 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+$pass = 0;
+$fail = 0;
+function dcu_check(string $label, bool $ok): void
+{
+    global $pass, $fail;
+    if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; }
+    else { $fail++; echo '  FAIL  ' . $label . PHP_EOL; }
+}
+echo '需求中心页面 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
+$viewer = ['id' => 1, 'account' => 'admin@demo', 'name' => '平台运营', 'role' => 'admin'];
+$model = DemandCenterService::demoPageData($viewer);
+$model['can_publish'] = true;
+$model['can_review'] = true;
+$model['tabs'][] = ['key' => 'review', 'label' => '平台审核', 'count' => 1, 'href' => '/demands?tab=review', 'active' => false];
+ob_start();
+require PLATFORM_PATH . '/views/pages/demand-center.php';
+$html = (string) ob_get_clean();
+dcu_check('页面标题与发布入口', str_contains($html, '需求中心 · 发布与承接') && str_contains($html, '发布采购需求'));
+dcu_check('需求列表与详情', str_contains($html, '需求列表') && str_contains($html, '技术规格与核心要素'));
+dcu_check('供应商承接与报价表单', str_contains($html, '承接需求') && str_contains($html, '提交报价'));
+dcu_check('平台审核表单', str_contains($html, '平台审核') && str_contains($html, '人工放行'));
+dcu_check('需求 Trace 列表', str_contains($html, '需求 Trace') && str_contains($html, 'review_approved'));
+dcu_check('无内联脚本', !str_contains($html, '<script>'));
+echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
+exit($fail === 0 ? 0 : 1);

@@ -38,6 +38,7 @@ final class CuiBottomNav
             ['label' => '首页', 'href' => '/', 'icon' => 'home', 'key' => 'home'],
             ['label' => '寻料', 'href' => '/search', 'icon' => 'search', 'key' => 'search'],
             ['label' => 'BOM', 'href' => '/bom', 'icon' => 'upload', 'key' => 'bom'],
+            ['label' => '需求', 'href' => '/demands', 'icon' => 'list', 'key' => 'demands'],
             ['label' => '订单', 'href' => '/orders/SO-20261124-0081', 'icon' => 'list', 'key' => 'orders'],
             ['label' => '我的', 'href' => '/account', 'icon' => 'user', 'key' => 'buyer'],
         ];
