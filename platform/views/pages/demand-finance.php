@@ -31,22 +31,41 @@ echo '</div>';
 if (($model['mock_payment'] ?? null) !== null) {
     $pay = $model['mock_payment'];
     $providers = $model['payment_providers'] ?? [];
-    echo '<div class="service-panel demand-pay-cashier"><div class="section-head"><h2>模拟收银台</h2><span>' . $e((string) ($providers[$pay['provider']] ?? $pay['provider'])) . '</span></div>';
+    $paymentMode = (string) ($model['payment_mode'] ?? 'mock');
+    echo '<div class="service-panel demand-pay-cashier"><div class="section-head"><h2>' . ($paymentMode === 'live' ? '收银台' : '模拟收银台') . '</h2><span>' . $e((string) ($providers[$pay['provider']] ?? $pay['provider'])) . ' · ' . $e($paymentMode) . '</span></div>';
     echo '<div class="kpis demand-kpis"><div class="kpi"><b>' . Cui::money((float) $pay['amount']) . '</b><span>支付金额</span></div><div class="kpi"><b>' . $e((string) $pay['status']) . '</b><span>状态</span></div><div class="kpi"><b>' . $e((string) $pay['out_trade_no']) . '</b><span>商户订单号</span></div></div>';
-    echo '<p class="hint">模拟支付渠道：支付宝电脑网站支付 / 微信 Native / 银联全渠道网关。真实上线后替换为对应开放平台接口，回调验签逻辑不变。</p>';
-    if ((string) $pay['status'] === 'created') {
-        echo '<form method="post" action="' . Cui::url('/demands/pay/simulate') . '" class="demand-inline-form">' . Cui::csrfField()
-            . '<input type="hidden" name="out_trade_no" value="' . $e($pay['out_trade_no']) . '"><input type="hidden" name="success" value="1">'
-            . CuiButton::render(['label' => '模拟支付成功', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
-        echo '<form method="post" action="' . Cui::url('/demands/pay/simulate') . '" class="demand-inline-form">' . Cui::csrfField()
-            . '<input type="hidden" name="out_trade_no" value="' . $e($pay['out_trade_no']) . '"><input type="hidden" name="success" value="0">'
-            . CuiButton::render(['label' => '模拟支付失败', 'type' => 'submit']) . '</form>';
-    } elseif ((string) $pay['status'] === 'paid') {
+    if ($paymentMode === 'live') {
+        echo '<p class="hint">真实支付模式：支付宝/微信/银联回调验签后更新账单；当前页面不提供模拟支付。</p>';
+        $raw = json_decode((string) ($pay['raw_response'] ?? '{}'), true);
+        $raw = is_array($raw) ? $raw : [];
+        if ((string) $pay['status'] === 'created') {
+            if (($raw['form_action'] ?? '') !== '' && ($raw['form_params'] ?? []) !== []) {
+                echo '<form method="post" action="' . $e((string) $raw['form_action']) . '">';
+                foreach ((array) $raw['form_params'] as $key => $value) { echo '<input type="hidden" name="' . $e((string) $key) . '" value="' . $e((string) $value) . '">'; }
+                echo CuiButton::render(['label' => '前往渠道收银台', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
+            } elseif (($raw['qr_code'] ?? '') !== '') {
+                echo '<p>请使用微信扫码支付：<code>' . $e((string) $raw['qr_code']) . '</code></p>';
+            } else {
+                echo '<p class="hint">渠道已创建，请通过渠道客户端完成支付；如长时间未更新，请联系财务。</p>';
+            }
+        }
+    } else {
+        echo '<p class="hint">模拟支付渠道：支付宝电脑网站支付 / 微信 Native / 银联全渠道网关。真实上线后替换为对应开放平台接口，回调验签逻辑不变。</p>';
+        if ((string) $pay['status'] === 'created') {
+            echo '<form method="post" action="' . Cui::url('/demands/pay/simulate') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="out_trade_no" value="' . $e($pay['out_trade_no']) . '"><input type="hidden" name="success" value="1">'
+                . CuiButton::render(['label' => '模拟支付成功', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
+            echo '<form method="post" action="' . Cui::url('/demands/pay/simulate') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="out_trade_no" value="' . $e($pay['out_trade_no']) . '"><input type="hidden" name="success" value="0">'
+                . CuiButton::render(['label' => '模拟支付失败', 'type' => 'submit']) . '</form>';
+        }
+    }
+    if ((string) $pay['status'] === 'paid') {
         echo '<form method="post" action="' . Cui::url('/demands/pay/refund') . '" class="demand-inline-form">' . Cui::csrfField()
             . '<input type="hidden" name="out_trade_no" value="' . $e($pay['out_trade_no']) . '">'
             . '<input class="input" type="number" min="0.01" step="0.01" name="amount" placeholder="退款金额">'
             . '<input class="input" name="reason" placeholder="退款原因">'
-            . CuiButton::render(['label' => '模拟退款', 'type' => 'submit']) . '</form>';
+            . CuiButton::render(['label' => $paymentMode === 'live' ? '退款' : '模拟退款', 'type' => 'submit']) . '</form>';
     }
     echo '<a class="link" href="/demands/finance">返回财务页</a></div>';
 }
