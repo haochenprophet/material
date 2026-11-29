@@ -20,16 +20,25 @@ echo CuiCard::render(CuiCard::header('创建 token', 'scope + 额度') . '<div c
 echo '</form>';
 
 $rows = [];
+$activeCount = 0; $highPrivilege = 0;
 foreach ($tokens as $t) {
+    $scopes = (array) (json_decode((string) $t['scopes_json'], true) ?: []);
+    if ((string) $t['status'] === 'active') { $activeCount++; }
+    if (in_array('admin', $scopes, true)) { $highPrivilege++; }
+    $lastUsed = (string) ($t['last_used_at'] ?? '');
+    $risk = in_array('admin', $scopes, true) ? '高权限' : ($lastUsed === '' || strtotime($lastUsed) < time() - 86400 * 30 ? '长期未用/需轮换' : '正常');
     $rows[] = [
         '#' . (int) $t['id'],
         CuiHtml::e((string) $t['client_name']),
-        CuiHtml::e(implode(',', (array) (json_decode((string) $t['scopes_json'], true) ?: []))),
+        CuiHtml::e(implode(',', $scopes)),
         (int) $t['rate_limit'] . ' / 分',
         '<span class="badge badge-' . ($t['status'] === 'active' ? 'ok' : '') . '">' . CuiHtml::e((string) $t['status']) . '</span>',
-        CuiHtml::e((string) ($t['last_used_at'] ?? '—')),
+        CuiHtml::e($lastUsed !== '' ? $lastUsed : '—'),
+        CuiHtml::e($risk),
         $t['status'] === 'active' ? '<form method="post" action="' . Cui::url('/admin/api-tokens/' . (int) $t['id'] . '/revoke') . '" style="display:inline">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit">吊销</button></form>' : '—',
     ];
 }
-echo CuiCard::render(CuiCard::header('Token', count($tokens) . ' 个') . ($tokens === [] ? '<div class="notice">暂无 token。</div>' : CuiTable::render(['ID', '客户端', 'scope', '额度', '状态', '最后使用', '操作'], $rows)));
+echo '<div class="kpis"><div class="kpi"><b>' . count($tokens) . '</b><span>Token</span><em>全部</em></div><div class="kpi"><b>' . $activeCount . '</b><span>有效</span><em>active</em></div><div class="kpi"><b>' . $highPrivilege . '</b><span>高权限</span><em>admin scope</em></div></div>';
+if ($highPrivilege > 0) { echo '<div class="callout warn"><b>最小权限提示：</b>有 ' . $highPrivilege . ' 个 token 含 admin scope；生产接入建议只给 read/write，并定期轮换。</div>'; }
+echo CuiCard::render(CuiCard::header('Token', count($tokens) . ' 个') . ($tokens === [] ? '<div class="notice">暂无 token。</div>' : CuiTable::render(['ID', '客户端', 'scope', '额度', '状态', '最后使用', '风险', '操作'], $rows)));
 echo '<p class="small muted">token 只存 SHA-256；吊销后立即失效。计数固定窗口 60 秒，生产建议 Redis 滑动窗口。</p>';
