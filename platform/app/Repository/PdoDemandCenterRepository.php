@@ -97,12 +97,12 @@ final class PdoDemandCenterRepository
 
             $this->pdo->prepare(
                 'INSERT INTO ' . self::PROFILE_TABLE
-                . ' (rfq_no,buyer_id,buyer_name,buyer_role,category_key,spec_json,quality_requirements,package_price,currency,datasheet_file_key,credit_score,credit_level,review_status,review_note,reviewed_by,reviewed_at,published_at,close_reason,closed_at,created_at,updated_at)'
-                . ' VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+                . ' (rfq_no,buyer_id,buyer_name,buyer_role,category_key,spec_json,quality_requirements,package_price,estimated_total,currency,datasheet_file_key,credit_score,credit_level,review_status,review_note,reviewed_by,reviewed_at,published_at,close_reason,closed_at,created_at,updated_at)'
+                . ' VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
             )->execute([
                 $normalized['rfq_no'], $normalized['buyer_id'], $normalized['buyer_name'], $normalized['buyer_role'],
                 $normalized['category_key'], $normalized['spec_json'], $normalized['quality_requirements'],
-                $normalized['package_price'], $normalized['currency'], $normalized['datasheet_file_key'] !== '' ? $normalized['datasheet_file_key'] : null,
+                $normalized['package_price'], $normalized['estimated_total'], $normalized['currency'], $normalized['datasheet_file_key'] !== '' ? $normalized['datasheet_file_key'] : null,
                 $credit['score'], $credit['level'], 'pending', '', null, null, null, '', null,
                 $normalized['now'], $normalized['now'],
             ]);
@@ -146,6 +146,8 @@ final class PdoDemandCenterRepository
         }
         if ($rfq === null || $profile === null) { return null; }
         $lines = $this->rfq->linesOf($rfqNo);
+        $lineTotal = array_sum(array_map(static fn (array $line): float => (float) ($line['quantity'] ?? 0) * (float) ($line['target_price'] ?? 0), $lines));
+        if ((float) $profile['estimated_total'] <= 0 && $lineTotal > 0) { $profile['estimated_total'] = round($lineTotal, 4); }
         $quotes = $this->rfq->listQuotes($rfqNo, [], null, 20);
         $quoteRows = (array) ($quotes['items'] ?? []);
         $versionRepo = new PdoDemandQuoteVersionRepository($this->pdo);
@@ -204,7 +206,7 @@ final class PdoDemandCenterRepository
             $where[] = "(r.title LIKE ? ESCAPE '!' OR r.rfq_no LIKE ? ESCAPE '!' OR p.category_key LIKE ? ESCAPE '!')";
             array_push($args, $like, $like, $like);
         }
-        $sql = 'SELECT p.*, r.id AS r_id, r.rfq_no AS r_rfq_no, r.requirement_no AS r_requirement_no, r.buyer_id AS r_buyer_id,'
+        $sql = 'SELECT p.*, (SELECT COALESCE(SUM(l.quantity*l.target_price),0) FROM sc_rfq_line l WHERE l.rfq_no=p.rfq_no) AS calc_total, r.id AS r_id, r.rfq_no AS r_rfq_no, r.requirement_no AS r_requirement_no, r.buyer_id AS r_buyer_id,'
             . ' r.title AS r_title, r.currency AS r_currency, r.status AS r_status, r.deadline AS r_deadline,'
             . ' r.invited_count AS r_invited_count, r.quote_count AS r_quote_count, r.created_at AS r_created_at,'
             . ' r.updated_at AS r_updated_at, r.closed_at AS r_closed_at, r.awarded_at AS r_awarded_at'
@@ -221,7 +223,7 @@ final class PdoDemandCenterRepository
     {
         $limit = max(1, min(50, $limit));
         if ($buyerId < 1) { return []; }
-        $stmt = $this->pdo->prepare('SELECT p.*, r.id AS r_id, r.rfq_no AS r_rfq_no, r.requirement_no AS r_requirement_no, r.buyer_id AS r_buyer_id,'
+        $stmt = $this->pdo->prepare('SELECT p.*, (SELECT COALESCE(SUM(l.quantity*l.target_price),0) FROM sc_rfq_line l WHERE l.rfq_no=p.rfq_no) AS calc_total, r.id AS r_id, r.rfq_no AS r_rfq_no, r.requirement_no AS r_requirement_no, r.buyer_id AS r_buyer_id,'
             . ' r.title AS r_title, r.currency AS r_currency, r.status AS r_status, r.deadline AS r_deadline,'
             . ' r.invited_count AS r_invited_count, r.quote_count AS r_quote_count, r.created_at AS r_created_at,'
             . ' r.updated_at AS r_updated_at, r.closed_at AS r_closed_at, r.awarded_at AS r_awarded_at'
@@ -235,7 +237,7 @@ final class PdoDemandCenterRepository
     public function listReviewQueue(int $limit = 30): array
     {
         $limit = max(1, min(100, $limit));
-        $stmt = $this->pdo->query('SELECT p.*, r.id AS r_id, r.rfq_no AS r_rfq_no, r.requirement_no AS r_requirement_no, r.buyer_id AS r_buyer_id,'
+        $stmt = $this->pdo->query('SELECT p.*, (SELECT COALESCE(SUM(l.quantity*l.target_price),0) FROM sc_rfq_line l WHERE l.rfq_no=p.rfq_no) AS calc_total, r.id AS r_id, r.rfq_no AS r_rfq_no, r.requirement_no AS r_requirement_no, r.buyer_id AS r_buyer_id,'
             . ' r.title AS r_title, r.currency AS r_currency, r.status AS r_status, r.deadline AS r_deadline,'
             . ' r.invited_count AS r_invited_count, r.quote_count AS r_quote_count, r.created_at AS r_created_at,'
             . ' r.updated_at AS r_updated_at, r.closed_at AS r_closed_at, r.awarded_at AS r_awarded_at'
@@ -868,7 +870,8 @@ final class PdoDemandCenterRepository
             'title' => $title, 'category_key' => $category,
             'spec_json' => json_encode(['text' => $spec], JSON_UNESCAPED_UNICODE),
             'quality_requirements' => mb_substr($quality, 0, 4000),
-            'package_price' => round($packagePrice, 4), 'currency' => $currency,
+            'package_price' => round($packagePrice, 4), 'estimated_total' => round(array_sum(array_map(static fn (array $line): float => (float) $line['quantity'] * (float) $line['target_price'], $lines)), 4),
+            'currency' => $currency,
             'datasheet_file_key' => $datasheet, 'deadline' => $deadline !== '' ? $deadline : null,
             'note' => mb_substr(trim((string) ($input['note'] ?? '')), 0, 500),
             'lines' => $lines, 'dedupe_key' => $dedupeKey, 'now' => date('Y-m-d H:i:s'),
@@ -939,6 +942,7 @@ final class PdoDemandCenterRepository
             'spec_text' => is_array($spec) ? (string) ($spec['text'] ?? '') : '',
             'quality_requirements' => (string) ($row['quality_requirements'] ?? ''),
             'package_price' => (float) ($row['package_price'] ?? 0),
+            'estimated_total' => (float) ($row['estimated_total'] ?? 0),
             'currency' => (string) ($row['currency'] ?? 'CNY'),
             'datasheet_file_key' => $row['datasheet_file_key'] !== null ? (string) $row['datasheet_file_key'] : '',
             'credit_score' => (int) ($row['credit_score'] ?? 0),
@@ -972,7 +976,8 @@ final class PdoDemandCenterRepository
     private function mapJoined(array $row): array
     {
         $profileRow = $row;
-        unset($profileRow['r_id'], $profileRow['r_rfq_no'], $profileRow['r_requirement_no'], $profileRow['r_buyer_id'], $profileRow['r_title'], $profileRow['r_currency'], $profileRow['r_status'], $profileRow['r_deadline'], $profileRow['r_invited_count'], $profileRow['r_quote_count'], $profileRow['r_created_at'], $profileRow['r_updated_at'], $profileRow['r_closed_at'], $profileRow['r_awarded_at']);
+        if (array_key_exists('calc_total', $row)) { $profileRow['estimated_total'] = (float) $row['calc_total']; }
+        unset($profileRow['calc_total'], $profileRow['r_id'], $profileRow['r_rfq_no'], $profileRow['r_requirement_no'], $profileRow['r_buyer_id'], $profileRow['r_title'], $profileRow['r_currency'], $profileRow['r_status'], $profileRow['r_deadline'], $profileRow['r_invited_count'], $profileRow['r_quote_count'], $profileRow['r_created_at'], $profileRow['r_updated_at'], $profileRow['r_closed_at'], $profileRow['r_awarded_at']);
         return [
             'profile' => $this->castProfile($profileRow),
             'rfq' => [

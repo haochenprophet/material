@@ -1,0 +1,54 @@
+<?php
+declare(strict_types=1);
+/** @var array<string,mixed> $model */
+$model = $model ?? ['summary' => [], 'items' => [], 'viewer' => Auth::user()];
+$e = static fn (mixed $value): string => CuiHtml::e((string) $value);
+$summary = $model['summary'] ?? [];
+$notice = Cui::flash('demand_notice');
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '需求中心', 'href' => '/demands'], ['label' => '需求财务']]);
+echo CuiPageHeader::render([
+    'title' => '需求财务视图',
+    'subtitle' => '需求预算、合同金额、订单金额、保证金与财务账单/结算系统联动。',
+    'actions' => [
+        CuiButton::render(['label' => '账单/结算', 'icon' => 'card', 'href' => '/finance/statements']),
+        CuiButton::render(['label' => '返回需求', 'icon' => 'back', 'href' => '/demands']),
+    ],
+]);
+if ($notice !== null && $notice !== '') { echo '<div class="alert alert-ok" role="status">' . $e($notice) . '</div>'; }
+if (($model['error'] ?? '') !== '') { echo '<div class="alert alert-error" role="alert">' . $e($model['error']) . '</div>'; }
+echo '<form id="finance-sync-form" method="post" action="' . Cui::url('/demands/finance/sync') . '" class="demand-inline-form">' . Cui::csrfField()
+    . CuiButton::render(['label' => '同步需求财务', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
+echo '<div class="kpis demand-kpis">';
+$kpis = [
+    ['需求预算合计', $summary['demand_amount'] ?? 0], ['打包价合计', $summary['package_amount'] ?? 0],
+    ['合同金额合计', $summary['contract_amount'] ?? 0], ['订单金额合计', $summary['order_amount'] ?? 0],
+    ['保证金已确认', $summary['deposit_confirmed'] ?? 0],
+];
+foreach ($kpis as $kpi) {
+    echo '<div class="kpi"><b>' . Cui::money((float) $kpi[1]) . '</b><span>' . $e($kpi[0]) . '</span><em>需求数 ' . (int) ($summary['count'] ?? 0) . '</em></div>';
+}
+echo '</div>';
+echo '<div class="service-panel"><div class="section-head"><h2>需求财务桥</h2><span>共 ' . (int) ($summary['count'] ?? 0) . ' 条</span></div>';
+if (($model['items'] ?? []) === []) {
+    echo CuiEmpty::render('暂无财务数据', '发布并审核需求后，系统会把预算、合同、订单、保证金同步到这里。');
+} else {
+    $rows = [];
+    foreach ($model['items'] as $row) {
+        $rows[] = [
+            $e($row['rfq_no']), CuiBadge::render((string) $row['status'], 'warn'),
+            Cui::money((float) $row['demand_amount']), Cui::money((float) $row['package_amount']),
+            $e($row['contract_no'] ?: '—'), Cui::money((float) $row['contract_amount']),
+            (int) $row['order_count'] . ' 单', Cui::money((float) $row['order_amount']),
+            Cui::money((float) $row['deposit_confirmed']), $e($row['last_synced_at']),
+        ];
+    }
+    echo '<div class="table-wrap">' . CuiTable::render(['需求编号', '状态', '需求预算', '打包价', '合同', '合同金额', '订单', '订单金额', '已确认保证金', '同步时间'], $rows) . '</div>';
+}
+echo '</div>';
+echo '<div class="service-panel"><div class="section-head"><h2>财务系统入口</h2><span>需求财务桥与既有账单/结算/对账页面共享金额口径</span></div>';
+echo '<div class="demand-form-grid">';
+echo '<a class="service-card" href="' . Cui::url('/finance/statements') . '"><b>财务报表</b><span>资产负债/利润/现金流</span></a>';
+echo '<a class="service-card" href="' . Cui::url('/finance/settlements') . '"><b>结算分账</b><span>供应商结算与放款</span></a>';
+echo '<a class="service-card" href="' . Cui::url('/finance/reconciliation') . '"><b>支付对账</b><span>支付/退款/渠道对账单</span></a>';
+echo '<a class="service-card" href="' . Cui::url('/finance/invoices') . '"><b>发票管理</b><span>开票与红冲</span></a>';
+echo '</div></div>';

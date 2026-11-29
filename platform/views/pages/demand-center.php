@@ -32,6 +32,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => !empty($model['can_publish']) ? '发布需求' : '登录后发布', 'variant' => 'primary', 'icon' => 'plus', 'href' => !empty($model['can_publish']) ? '/demands#demand-publish' : '/login']),
         CuiButton::render(['label' => '我发布的', 'icon' => 'list', 'href' => '/demands?tab=mine']),
         CuiButton::render(['label' => '通知' . ((int) ($model['unread_notifications'] ?? 0) > 0 ? ' (' . (int) $model['unread_notifications'] . ')' : ''), 'icon' => 'alert', 'href' => '/demands/notifications']),
+        CuiButton::render(['label' => '财务视图', 'icon' => 'card', 'href' => '/demands/finance']),
     ],
 ]);
 if ($notice !== null && $notice !== '') {
@@ -64,6 +65,12 @@ foreach (($model['tabs'] ?? []) as $item) {
         . $e($item['label']) . '<span>' . (int) $item['count'] . '</span></a>';
 }
 echo '</nav>';
+
+$summary = $model['summary'] ?? ['count' => 0, 'estimated_total' => 0, 'package_total' => 0, 'avg_estimated' => 0];
+echo '<div class="demand-amount-summary"><b>当前视图 ' . (int) $summary['count'] . ' 条需求</b>'
+    . '<span>物料目标合计 <strong>' . Cui::money((float) $summary['estimated_total']) . '</strong></span>'
+    . '<span>打包价合计 <strong>' . Cui::money((float) $summary['package_total']) . '</strong></span>'
+    . '<span>单需求均值 <strong>' . Cui::money((float) $summary['avg_estimated']) . '</strong></span></div>';
 
 if (!empty($model['can_publish'])) {
     $categories = MaterialCategory::all();
@@ -117,12 +124,24 @@ echo '<section class="service-panel demand-list"><div class="section-head"><h2>�
 if (($model['items'] ?? []) === []) {
     echo CuiEmpty::render('暂无需求', $tab === 'square' ? '审核通过的需求会展示在这里。' : '发布需求后会出现在这里。');
 } else {
+    $amountRows = [];
+    foreach ($model['items'] as $row) {
+        $amountRows[] = [
+            $e($row['rfq']['rfq_no']),
+            $e($row['rfq']['title']),
+            Cui::money((float) ($row['profile']['estimated_total'] ?? 0)),
+            Cui::money((float) ($row['profile']['package_price'] ?? 0)),
+            CuiBadge::render((string) ($row['profile']['review_status'] ?? ''), 'warn'),
+        ];
+    }
+    $amountRows[] = ['<b>合计</b>', '<b>' . (int) $summary['count'] . ' 条</b>', '<b>' . Cui::money((float) $summary['estimated_total']) . '</b>', '<b>' . Cui::money((float) $summary['package_total']) . '</b>', ''];
+    echo '<div class="table-wrap">' . CuiTable::render(['需求编号', '标题', '物料目标合计', '打包价', '审核状态'], $amountRows) . '</div>';
     foreach ($model['items'] as $row) {
         $rfq = $row['rfq'];
         $profile = $row['profile'];
         echo '<article class="demand-card">';
         echo '<div class="demand-card-head"><a href="' . $e($detailUrl($row)) . '">' . $e($rfq['title']) . '</a><div>' . $reviewBadge((string) $profile['review_status']) . ' ' . $rfqBadge((string) $rfq['status']) . '</div></div>';
-        echo '<div class="demand-card-meta"><span>编号 ' . $e($rfq['rfq_no']) . '</span><span>发布方 ' . $e($profile['buyer_name']) . '</span><span>类别 ' . $e($categoryName((string) $profile['category_key'])) . '</span><span>截止 ' . $e($rfq['deadline'] ?: '未设置') . '</span><span>报价 ' . (int) $rfq['quote_count'] . '</span></div>';
+        echo '<div class="demand-card-meta"><span>编号 ' . $e($rfq['rfq_no']) . '</span><span>发布方 ' . $e($profile['buyer_name']) . '</span><span>类别 ' . $e($categoryName((string) $profile['category_key'])) . '</span><span>截止 ' . $e($rfq['deadline'] ?: '未设置') . '</span><span>报价 ' . (int) $rfq['quote_count'] . '</span><span>物料合计 ' . Cui::money((float) ($profile['estimated_total'] ?? 0)) . '</span><span>打包价 ' . Cui::money((float) ($profile['package_price'] ?? 0)) . '</span></div>';
         $specText = (string) ($profile['spec_text'] ?? '');
         $creditLevel = (string) ($profile['credit_level'] ?? '—');
         $creditScore = (int) ($profile['credit_score'] ?? 0);
@@ -146,6 +165,7 @@ if ($detail === null) {
     echo '<div><span>发布方</span><b>' . $e($profile['buyer_name']) . '</b></div>';
     echo '<div><span>信用评级</span><b>' . $e($profile['credit_level']) . ' · ' . (int) $profile['credit_score'] . ' 分</b></div>';
     echo '<div><span>打包价格</span><b>' . Cui::money((float) $profile['package_price']) . '</b></div>';
+    echo '<div><span>物料目标合计</span><b>' . Cui::money((float) ($profile['estimated_total'] ?? 0)) . '</b></div>';
     echo '<div><span>报价截止</span><b>' . $e($rfq['deadline'] ?: '未设置') . '</b></div>';
     echo '<div><span>规格书</span><b>' . ($profile['datasheet_file_key'] !== '' ? '<a class="link" href="' . $e('/files/view?key=' . rawurlencode((string) $profile['datasheet_file_key'])) . '">查看规格书</a>' : '未关联') . '</b></div>';
     echo '</div>';
@@ -295,6 +315,15 @@ if ($detail === null) {
         echo '<li class="demand-trace-item"><span class="demand-trace-dot" aria-hidden="true"></span><div><b>' . $e($event['message']) . '</b><small>' . $e($event['event_type']) . ' · ' . $e($event['actor_role']) . ' · ' . $e($event['created_at']) . '</small></div></li>';
     }
     echo '</ol></div>';
+    if (($model['finance'] ?? null) !== null && ($isOwner || !empty($model['can_review']))) {
+        $fin = $model['finance'];
+        echo '<div class="demand-block"><h3>财务视图</h3><div class="demand-meta-grid">';
+        echo '<div><span>需求预算</span><b>' . Cui::money((float) ($fin['demand_amount'] ?? 0)) . '</b></div>';
+        echo '<div><span>合同金额</span><b>' . Cui::money((float) ($fin['contract_amount'] ?? 0)) . '</b></div>';
+        echo '<div><span>订单金额</span><b>' . Cui::money((float) ($fin['order_amount'] ?? 0)) . '</b></div>';
+        echo '<div><span>已确认保证金</span><b>' . Cui::money((float) ($fin['deposit_confirmed'] ?? 0)) . '</b></div>';
+        echo '</div><a class="link" href="/demands/finance">打开需求财务桥 →</a></div>';
+    }
     if (($detail['feedback'] ?? []) !== []) {
         echo '<div class="demand-block"><h3>复盘评分</h3>';
         $fbRows = [];

@@ -50,6 +50,7 @@ final class CuiRouter
             '/buyer/rfqs' => ['view' => 'buyer-rfq-quotes', 'permission' => 'quote.create', 'layout' => ['title' => 'RFQ 与报价', 'active' => 'buyer']],
             '/demands' => ['view' => 'demand-center', 'layout' => ['title' => '需求中心', 'active' => 'demands']],
             '/demands/notifications' => ['view' => 'demand-notifications', 'layout' => ['title' => '需求通知', 'active' => 'demands']],
+            '/demands/finance' => ['view' => 'demand-finance', 'layout' => ['title' => '需求财务', 'active' => 'demands']],
             '/buyer/comparisons' => ['view' => 'buyer-comparisons', 'permission' => 'quote.create', 'layout' => ['title' => '比价与选择', 'active' => 'buyer']],
             '/buyer/contracts' => ['view' => 'buyer-contracts', 'permission' => 'quote.create', 'layout' => ['title' => '合同', 'active' => 'buyer']],
             '/buyer/orders' => ['view' => 'buyer-orders', 'permission' => 'quote.create', 'layout' => ['title' => '订单', 'active' => 'buyer']],
@@ -2905,6 +2906,10 @@ final class CuiRouter
                 $data['model'] = self::demandNotificationModel();
                 $route['layout']['description'] = '需求中心通知：审核、承接、报价、保证金、合同与到期提醒。';
             }
+            if (($route['view'] ?? '') === 'demand-finance') {
+                $data['model'] = self::demandFinanceModel();
+                $route['layout']['description'] = '需求财务：需求预算、合同金额、订单金额、保证金与财务系统对账桥。';
+            }
             if (($route['view'] ?? '') === 'buyer-purchase-requirements') {
                 $data['model'] = self::purchaseRequirementModel();
                 $data['model']['layout'] = $data['model']['layout'] ?? [];
@@ -3554,8 +3559,7 @@ final class CuiRouter
     }
 
     private static function demandNotificationModel(): array
-    {
-        $viewer = Auth::user();
+    {        $viewer = Auth::user();
         $empty = ['notifications' => [], 'unread' => 0, 'preferences' => [], 'viewer' => $viewer];
         if (!Database::configured() || $viewer === null) { return $empty; }
         try {
@@ -3571,6 +3575,21 @@ final class CuiRouter
         } catch (Throwable $e) {
             AppLog::warning(__FILE__, $e);
             return $empty;
+        }
+    }
+
+    private static function demandFinanceModel(): array
+    {
+        $viewer = Auth::user();
+        if ($viewer === null) { return ['summary' => ['count' => 0, 'demand_amount' => 0, 'package_amount' => 0, 'contract_amount' => 0, 'order_amount' => 0, 'deposit_amount' => 0, 'deposit_confirmed' => 0, 'deposit_refunded' => 0], 'items' => [], 'viewer' => null]; }
+        $service = new DemandCenterService(new PdoDemandCenterRepository(Database::pdo()));
+        try {
+            $data = $service->financeDashboard((int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? '') === 'admin');
+            $data['viewer'] = $viewer;
+            return $data;
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+            return ['summary' => ['count' => 0, 'demand_amount' => 0, 'package_amount' => 0, 'contract_amount' => 0, 'order_amount' => 0, 'deposit_amount' => 0, 'deposit_confirmed' => 0, 'deposit_refunded' => 0], 'items' => [], 'viewer' => $viewer, 'error' => UserError::message($e, '财务数据读取失败')];
         }
     }
 

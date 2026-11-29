@@ -259,11 +259,45 @@ php platform/bin/demand-notify-worker.php --dry-run
 php platform/bin/demand-notify-worker.php --limit=50
 ```
 
-## 13. 验收
+## 13. 第五轮迭代：金额统计与财务生态融合
+
+本轮完成“需求金额统计 + 需求财务桥”：
+
+1. **单需求金额**：`sc_demand_profile.estimated_total = Σ(数量 × 目标单价)`；列表/详情同时展示物料目标合计与打包价。
+2. **全部需求合计**：需求中心顶部汇总条展示当前视图的需求数、物料目标合计、打包价合计、单需求均值；列表增加金额汇总表并带合计行。
+3. **财务桥**：新增 `sc_demand_finance`，按需求聚合：
+   - 需求预算 `demand_amount`
+   - 打包价 `package_amount`
+   - 合同金额/合同号
+   - 订单数与订单金额
+   - 保证金应缴/已确认/已退
+   - 状态：`draft / contracted / ordered / settled`
+4. **财务系统整合**：
+   - 需求详情增加“财务视图”；
+   - 新增 `/demands/finance` 财务桥页面，汇总 KPI + 明细；
+   - 一键同步需求财务；
+   - 入口直连既有 `/finance/statements`、`/finance/settlements`、`/finance/reconciliation`、`/finance/invoices`；
+   - 合同生成、报价、保证金确认、关闭需求后自动回写财务桥。
+5. 新增路由：
 
 ```text
-php platform/tests/demand-center.php     38 PASS
-php platform/tests/demand-center-ui.php   9 PASS
+GET  /demands/finance
+POST /demands/finance/sync
+```
+
+新增迁移：
+
+```text
+099_demand_finance.sql
+  ALTER sc_demand_profile ADD estimated_total
+  CREATE sc_demand_finance
+```
+
+## 14. 验收
+
+```text
+php platform/tests/demand-center.php     42 PASS
+php platform/tests/demand-center-ui.php  10 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 ```
@@ -280,6 +314,7 @@ SOURCE database/095_demand_iteration2.sql;
 SOURCE database/096_demand_operations.sql;
 SOURCE database/097_demand_p0_hardening.sql;
 SOURCE database/098_notification_im_channel.sql;
+SOURCE database/099_demand_finance.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

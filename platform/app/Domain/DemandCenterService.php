@@ -18,11 +18,13 @@ final class DemandCenterService
         $this->notifications = new PdoDemandNotificationRepository($repository->connection());
         $this->templates = new PdoDemandTemplateRepository($repository->connection());
         $this->negotiations = new PdoDemandNegotiationRepository($repository->connection());
+        $this->financeService = new DemandFinanceService($repository->connection());
     }
 
     private readonly PdoDemandNotificationRepository $notifications;
     private readonly PdoDemandTemplateRepository $templates;
     private readonly PdoDemandNegotiationRepository $negotiations;
+    private readonly DemandFinanceService $financeService;
 
     /**
      * @param array{id?:int|null,account?:string,name?:string,role?:string}|null $viewer
@@ -69,6 +71,10 @@ final class DemandCenterService
                 $notifications = [];
             }
         }
+        $finance = null;
+        if ($detail !== null) {
+            try { $finance = $this->financeService->forDemand((string) $detail['rfq']['rfq_no']); } catch (Throwable) { $finance = null; }
+        }
         $templates = [];
         $selectedTemplate = null;
         if ($userId > 0) {
@@ -88,13 +94,23 @@ final class DemandCenterService
         if ($canReview) {
             $tabs[] = ['key' => 'review', 'label' => '平台审核', 'count' => count($review), 'href' => '/demands?tab=review', 'active' => $tab === 'review'];
         }
+        $summary = ['count' => count($items), 'estimated_total' => 0.0, 'package_total' => 0.0, 'avg_estimated' => 0.0];
+        foreach ($items as $row) {
+            $summary['estimated_total'] += (float) ($row['profile']['estimated_total'] ?? 0);
+            $summary['package_total'] += (float) ($row['profile']['package_price'] ?? 0);
+        }
+        $summary['estimated_total'] = round($summary['estimated_total'], 2);
+        $summary['package_total'] = round($summary['package_total'], 2);
+        $summary['avg_estimated'] = $summary['count'] > 0 ? round($summary['estimated_total'] / $summary['count'], 2) : 0.0;
 
         return [
             'source' => 'database',
             'tab' => $tab,
             'tabs' => $tabs,
             'items' => $items,
+            'summary' => $summary,
             'detail' => $detail,
+            'finance' => $finance,
             'recommendations' => $recommendations,
             'reminders' => $reminders,
             'notifications' => $notifications,
@@ -108,7 +124,7 @@ final class DemandCenterService
                 ['key' => 'open', 'label' => '公开需求', 'value' => count($square), 'hint' => '审核通过且在承接中'],
                 ['key' => 'mine', 'label' => '我发布的', 'value' => count($mine), 'hint' => '含待审/已关闭'],
                 ['key' => 'review', 'label' => '待审核', 'value' => count($review), 'hint' => '平台风控队列'],
-                ['key' => 'quotes', 'label' => '需求报价', 'value' => array_sum(array_map(static fn (array $row): int => (int) ($row['rfq']['quote_count'] ?? 0), $square)), 'hint' => '公开需求累计报价'],
+                ['key' => 'amount', 'label' => '需求合计金额', 'value' => '¥' . number_format($summary['estimated_total'], 2), 'hint' => '当前视图物料目标合计'],
             ],
             'review_labels' => self::REVIEW_LABELS,
             'error' => '',
@@ -123,7 +139,7 @@ final class DemandCenterService
         $profile = [
             'rfq_no' => 'RFQ-DEMO-0001', 'buyer_id' => 0, 'buyer_name' => '演示买家', 'buyer_role' => 'buyer',
             'category_key' => 'connector', 'spec_text' => "TE 170364-1 / 4Pin\n工作温度 -40~105°C\n镀金厚度 ≥0.38μm",
-            'quality_requirements' => '原厂或授权渠道；提供 COC、批次追溯与 8D 承诺。', 'package_price' => 128000,
+            'quality_requirements' => '原厂或授权渠道；提供 COC、批次追溯与 8D 承诺。', 'package_price' => 128000, 'estimated_total' => 37600,
             'currency' => 'CNY', 'datasheet_file_key' => '', 'credit_score' => 720, 'credit_level' => 'B',
             'review_status' => 'approved', 'review_note' => '信用分与资质通过', 'reviewed_at' => $now,
             'published_at' => $now, 'close_reason' => '', 'closed_at' => null, 'created_at' => $now, 'updated_at' => $now,
@@ -144,11 +160,13 @@ final class DemandCenterService
                 ['key' => 'mine', 'label' => '我发布的', 'count' => 1, 'href' => '/demands?tab=mine', 'active' => false],
             ],
             'items' => $items,
+            'summary' => ['count' => 1, 'estimated_total' => 37600.0, 'package_total' => 128000.0, 'avg_estimated' => 37600.0],
             'detail' => ['rfq' => $rfq, 'profile' => $profile, 'lines' => $lines, 'quotes' => [], 'claims' => [], 'deposits' => [], 'feedback' => [], 'comparison' => [], 'negotiations' => [], 'events' => [
                 ['event_type' => 'submitted', 'message' => '需求已提交平台审核', 'actor_role' => 'buyer', 'created_at' => $now],
                 ['event_type' => 'review_approved', 'message' => '审核通过，已公开到需求广场', 'actor_role' => 'admin', 'created_at' => $now],
                 ['event_type' => 'quoted', 'message' => '供应商已提交报价 Q-DEMO-01', 'actor_role' => 'supplier', 'created_at' => $now],
             ]],
+            'finance' => null,
             'recommendations' => [],
             'reminders' => [],
             'notifications' => [],
@@ -162,7 +180,7 @@ final class DemandCenterService
                 ['key' => 'open', 'label' => '公开需求', 'value' => 1, 'hint' => '演示数据'],
                 ['key' => 'mine', 'label' => '我发布的', 'value' => 1, 'hint' => '演示数据'],
                 ['key' => 'review', 'label' => '待审核', 'value' => 1, 'hint' => '演示数据'],
-                ['key' => 'quotes', 'label' => '需求报价', 'value' => 3, 'hint' => '演示数据'],
+                ['key' => 'amount', 'label' => '需求合计金额', 'value' => '¥37,600.00', 'hint' => '演示数据'],
             ],
             'review_labels' => self::REVIEW_LABELS,
             'error' => '',
@@ -222,6 +240,7 @@ final class DemandCenterService
             $quoteNo = (string) ($result['quote']['quote_no'] ?? '');
             $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'quoted', '收到新的供应商报价', (string) ($viewer['name'] ?? '') . ' 已提交报价 ' . $quoteNo . '。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:quoted:' . $rfqNo . ':' . $quoteNo);
         }
+        try { $this->financeService->sync($rfqNo); } catch (Throwable) { /* 财务桥失败不阻断报价 */ }
         return $result;
     }
 
@@ -233,6 +252,7 @@ final class DemandCenterService
             foreach ($demand['claims'] as $claim) {
                 $this->notify((int) $claim['supplier_id'], '', $rfqNo, 'closed', '需求已关闭', $reason !== '' ? $reason : '发布方已关闭需求。', '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo), 'demand:closed:' . $rfqNo . ':' . (int) $claim['supplier_id']);
             }
+            try { $this->financeService->sync($rfqNo); } catch (Throwable) { /* 财务桥失败不阻断关闭 */ }
         }
     }
 
@@ -242,6 +262,7 @@ final class DemandCenterService
         $ok = $this->repository->confirmDeposit($rfqNo, $supplierId, (int) ($viewer['id'] ?? 0), $note);
         if ($ok) {
             $this->notify($supplierId, '', $rfqNo, 'deposit_confirmed', '保证金已确认', '平台已确认你的承接保证金，可以提交报价了。', '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo), 'demand:deposit_confirmed:' . $rfqNo . ':' . $supplierId);
+            try { $this->financeService->sync($rfqNo); } catch (Throwable) { /* 财务桥失败不阻断 */ }
         }
         return $ok;
     }
@@ -263,6 +284,7 @@ final class DemandCenterService
                     $this->notify((int) $quote['supplier_id'], '', $rfqNo, 'contracted', '合同草稿已生成', '买家已按你的报价生成合同：' . (string) ($result['contract']['contract_no'] ?? ''), '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo), 'demand:contracted:' . $rfqNo . ':' . $quoteNo);
                 }
             }
+            try { $this->financeService->sync($rfqNo); } catch (Throwable) { /* 财务桥失败不阻断合同 */ }
         }
         return $result;
     }
@@ -379,6 +401,12 @@ final class DemandCenterService
             $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'negotiation_reply', '供应商已响应还价', '供应商动作：' . $action, '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:negotiation_reply:' . (int) $record['id']);
         }
         return $record;
+    }
+
+    /** @return array<string,mixed> */
+    public function financeDashboard(int $buyerId, bool $isAdmin = false): array
+    {
+        return $this->financeService->dashboard($buyerId, $isAdmin);
     }
 
     /** @param array<string,mixed> $input @param array<string,mixed> $viewer */

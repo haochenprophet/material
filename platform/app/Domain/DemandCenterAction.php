@@ -121,6 +121,10 @@ final class DemandCenterAction
                 ]);
                 Cui::flash('demand_notice', '通知偏好已保存');
                 $redirect = '/demands/notifications';
+            } elseif ($path === '/demands/finance/sync') {
+                $service->financeDashboard((int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? '') === 'admin');
+                Cui::flash('demand_notice', '需求财务数据已同步');
+                $redirect = '/demands/finance';
             } else {
                 throw new InvalidArgumentException('未知需求动作');
             }

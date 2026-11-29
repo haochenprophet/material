@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-29T11:04:23+08:00",
+    "generated_at": "2026-11-29T11:24:02+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1002,14 +1002,14 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "app/Domain/DemandCenterAction.php": {
-            "size": 11196,
-            "sha256": "3cd4c1c2dde946c079308b391d48169273ccb3d452c4581e1834390d2aca8c28",
-            "mtime": "2026-11-29T10:55:48+08:00"
+            "size": 11497,
+            "sha256": "805f289e8bbbcb4f0b87694f2bd8ff0502727165e284368be898fffbc63d2024",
+            "mtime": "2026-11-29T11:20:57+08:00"
         },
         "app/Domain/DemandCenterService.php": {
-            "size": 22647,
-            "sha256": "f0773e43425987fb644732852273d1c1a7f87025f1e23b7eee715fc9e34bbd19",
-            "mtime": "2026-11-29T10:55:48+08:00"
+            "size": 24516,
+            "sha256": "3adcbe65d83bbccb971cb91e501a96f9552b1a95f9d7ac6a9be10c35d86706a2",
+            "mtime": "2026-11-29T11:20:48+08:00"
         },
         "app/Domain/DemandDepositCallbackService.php": {
             "size": 8068,
@@ -1025,6 +1025,11 @@
             "size": 3170,
             "sha256": "9dbb20f9d5bcb31e06d08c7717ea1a76d3ea80c49c232a9242823326f82b2c4f",
             "mtime": "2026-11-29T10:54:48+08:00"
+        },
+        "app/Domain/DemandFinanceService.php": {
+            "size": 4566,
+            "sha256": "a8c159c422821728dfa30ac7bc7842f8a217e44bb4b6788d6e7241aac6a075ad",
+            "mtime": "2026-11-29T11:20:23+08:00"
         },
         "app/Domain/EnterpriseDirectoryService.php": {
             "size": 8049,
@@ -1707,9 +1712,14 @@
             "mtime": "2026-11-26T23:49:08+08:00"
         },
         "app/Repository/PdoDemandCenterRepository.php": {
-            "size": 56263,
-            "sha256": "a426eff8c1ce0a30ff2b592fdf9401c567e222535bcbbb95b4d20964e1294eea",
-            "mtime": "2026-11-29T10:53:52+08:00"
+            "size": 57310,
+            "sha256": "8e9221387e3f53518713091b5df4d9b904347217c7d6faa4aa861beb124532b9",
+            "mtime": "2026-11-29T11:19:24+08:00"
+        },
+        "app/Repository/PdoDemandFinanceRepository.php": {
+            "size": 4890,
+            "sha256": "b698f4a8a81fb847b3df82096dbd8f60d7451674e86c19f727644e46b64806a8",
+            "mtime": "2026-11-29T11:20:16+08:00"
         },
         "app/Repository/PdoDemandNegotiationRepository.php": {
             "size": 4951,
@@ -2057,9 +2067,9 @@
             "mtime": "2026-11-29T04:04:31+08:00"
         },
         "app/Router.php": {
-            "size": 302909,
-            "sha256": "497cb7a9f55615672ad9759f63b514e70a13b9a58a90ddca3db862bc43a6407d",
-            "mtime": "2026-11-29T10:55:48+08:00"
+            "size": 304386,
+            "sha256": "2b284767cb6ba0c87783c5f3f0b563b0472ab4cf7318b9ea513bb85d1a7a4b77",
+            "mtime": "2026-11-29T11:20:57+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -3366,6 +3376,11 @@
             "sha256": "ef85700da0a295195eff88562f621a22637a485b70bc77109657d2c2de365dc6",
             "mtime": "2026-11-29T10:56:30+08:00"
         },
+        "database/099_demand_finance.sql": {
+            "size": 1410,
+            "sha256": "0cdf3eb8848a007e57a91866750e77890cd20c5dc87fd24eeeb395fb47904140",
+            "mtime": "2026-11-29T11:18:52+08:00"
+        },
         "database/100_supplier_org_link.sql": {
             "size": 243,
             "sha256": "d3cdf2be2ed579b25c597632250d3bd230c5e36a89b9005ccf65464924254f72",
@@ -4567,9 +4582,9 @@
             "mtime": "2026-11-25T23:19:59+08:00"
         },
         "docs/DEMAND-CENTER.md": {
-            "size": 13153,
-            "sha256": "81799261eddedb8547201b1bdbcd27fd80edfce30f8aab5586fc38714061aebc",
-            "mtime": "2026-11-29T10:57:14+08:00"
+            "size": 14536,
+            "sha256": "d8672e0c78c1ad59ce730eddf23bb694feac5249dab14822201c2e5b6eee76b5",
+            "mtime": "2026-11-29T11:22:04+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -5599,7 +5614,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-29T11:00:18+08:00"
+            "mtime": "2026-11-29T11:04:58+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7257,9 +7272,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 118790,
-            "sha256": "7eb1f9a2cec5863d84fb12d9b831bc53117e7abc50e9644fa3bbc1344f698e91",
-            "mtime": "2026-11-29T10:43:04+08:00"
+            "size": 119077,
+            "sha256": "6c2ec32b9ac50c66254491c3cbf914caef1c61ff049c8b45e177a94fd83f275f",
+            "mtime": "2026-11-29T11:19:59+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -7877,14 +7892,14 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/demand-center-ui.php": {
-            "size": 3340,
-            "sha256": "5205e99b8e34c6c9c1446d6a2f5f143b870f5dd8bc35abfc76eb5a6aef11593f",
-            "mtime": "2026-11-29T10:56:05+08:00"
+            "size": 4118,
+            "sha256": "7ddfd995212232b8f2f64afaadc6c979d0704f4edb5d86fd9d159eb79706d6e9",
+            "mtime": "2026-11-29T11:21:57+08:00"
         },
         "tests/demand-center.php": {
-            "size": 23955,
-            "sha256": "e541d69376993dd63bbc0f66b35d188b134b2712e0fadda4d2fc71cf94e8bcec",
-            "mtime": "2026-11-29T10:57:05+08:00"
+            "size": 26368,
+            "sha256": "d1e2d6844474ffde8e0ccfaf65785a22dd0b36e0c63cb5b0f6a413dda969a617",
+            "mtime": "2026-11-29T11:21:50+08:00"
         },
         "tests/deploy.php": {
             "size": 2606,
@@ -9557,9 +9572,14 @@
             "mtime": "2026-11-28T13:00:11+08:00"
         },
         "views/pages/demand-center.php": {
-            "size": 30181,
-            "sha256": "a50db4ac379160f459416e5982cebd143e0d82ca95b83cdfc66f494a9826a4b2",
-            "mtime": "2026-11-29T10:54:12+08:00"
+            "size": 32735,
+            "sha256": "5a9010f3c040cc290ac50d0617ee848994042f4fe65eb35269c38188180abd9d",
+            "mtime": "2026-11-29T11:21:26+08:00"
+        },
+        "views/pages/demand-finance.php": {
+            "size": 3847,
+            "sha256": "147356fca820b53ed30b721b0f41b466c86b3dad8e598d9cd44b199a8b37c994",
+            "mtime": "2026-11-29T11:21:22+08:00"
         },
         "views/pages/demand-notifications.php": {
             "size": 4448,

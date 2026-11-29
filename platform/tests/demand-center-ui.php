@@ -45,5 +45,14 @@ ob_start();
 require PLATFORM_PATH . '/views/pages/demand-notifications.php';
 $html3 = (string) ob_get_clean();
 dcu_check('通知中心页面', str_contains($html3, '需求通知') && str_contains($html3, '全部标为已读') && str_contains($html3, '需求审核通过') && str_contains($html3, '通知外发偏好'));
+$model = [
+    'summary' => ['count' => 1, 'demand_amount' => 37600, 'package_amount' => 128000, 'contract_amount' => 35000, 'order_amount' => 35000, 'deposit_confirmed' => 6400],
+    'items' => [['rfq_no' => 'RFQ-DEMO-0001', 'status' => 'ordered', 'demand_amount' => 37600, 'package_amount' => 128000, 'contract_no' => 'CT-DEMO', 'contract_amount' => 35000, 'order_count' => 1, 'order_amount' => 35000, 'deposit_confirmed' => 6400, 'last_synced_at' => date('Y-m-d H:i:s')]],
+    'viewer' => $viewer,
+];
+ob_start();
+require PLATFORM_PATH . '/views/pages/demand-finance.php';
+$html4 = (string) ob_get_clean();
+dcu_check('需求财务桥页面', str_contains($html4, '需求财务视图') && str_contains($html4, '需求财务桥') && str_contains($html4, '同步需求财务'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
