@@ -230,6 +230,18 @@ final class DemandCenterAction
                 (new DemandInvoiceAutomationService(Database::pdo()))->saveProfile((string) ($_POST['bill_no'] ?? ''), (string) ($_POST['invoice_title'] ?? ''), (string) ($_POST['invoice_tax_no'] ?? ''), $viewer);
                 Cui::flash('demand_notice', '开票资料已保存');
                 $redirect = '/demands/finance';
+            } elseif ($path === '/demands/settlement/create') {
+                (new DemandSettlementService(Database::pdo()))->createFromBill((string) ($_POST['bill_no'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '需求结算单已生成');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/settlement/approve') {
+                (new DemandSettlementService(Database::pdo()))->approve((int) ($_POST['settlement_id'] ?? 0), $viewer);
+                Cui::flash('demand_notice', '结算已复核');
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/settlement/pay') {
+                (new DemandSettlementService(Database::pdo()))->pay((int) ($_POST['settlement_id'] ?? 0), $viewer);
+                Cui::flash('demand_notice', '结算已放款');
+                $redirect = '/demands/finance';
             } elseif ($path === '/demands/bank/assign') {
                 (new DemandBankReconcileService(Database::pdo()))->assignException((int) ($_POST['exception_id'] ?? 0), (int) ($viewer['id'] ?? 0));
                 Cui::flash('demand_notice', '差异已分派');

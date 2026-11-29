@@ -65,6 +65,7 @@ $model = [
     'channel_recon' => ['gateway_paid' => 1, 'trade_captured' => 1, 'findings' => [], 'clean' => true],
     'collection_tasks' => [['id' => 1, 'bill_no' => 'BILL-DEMO-1', 'overdue_days' => 35, 'outstanding' => 35000, 'level' => 2, 'status' => 'open', 'assignee_id' => 0, 'promise_date' => null]],
     'invoice_pending' => [['bill_no' => 'BILL-DEMO-2', 'rfq_no' => 'RFQ-DEMO-0001', 'amount' => 1000, 'invoice_title' => '', 'invoice_tax_no' => '']],
+    'settlements' => [['id' => 1, 'settlement_no' => 'STL-DEMO-1', 'bill_no' => 'BILL-DEMO-1', 'gross_amount' => 35000, 'commission' => 1750, 'net_amount' => 33250, 'status' => 'draft']],
     'payment_providers' => ['alipay' => '支付宝（模拟）', 'wechat' => '微信支付（模拟）', 'unionpay' => '银联全渠道（模拟）'],
     'gateway_orders' => [['provider' => 'alipay', 'out_trade_no' => 'GW-1', 'bill_no' => 'BILL-DEMO-1', 'amount' => 35000, 'status' => 'paid', 'trade_no' => 'MOCK-ALI-1']],
     'mock_payment' => ['provider' => 'alipay', 'out_trade_no' => 'GW-1', 'amount' => 35000, 'status' => 'created'],
@@ -80,6 +81,7 @@ dcu_check('信用控制与自动对账', str_contains($html4, '信用控制 / �
 dcu_check('渠道对账', str_contains($html4, '渠道对账') && str_contains($html4, '网关支付 ↔ 交易支付单'));
 dcu_check('逾期催收任务', str_contains($html4, '逾期催收任务') && str_contains($html4, '扫描逾期并催收'));
 dcu_check('自动开票合规保护', str_contains($html4, '待开票账单') && str_contains($html4, '自动开票（仅资料齐备）'));
+dcu_check('需求结算放款', str_contains($html4, '需求结算 / 放款') && str_contains($html4, '复核通过'));
 dcu_check('模拟支付收银台', str_contains($html4, '模拟收银台') && str_contains($html4, '支付网关交易') && str_contains($html4, '支付宝（模拟）'));
 $model = [
     'summary' => ['demand_count' => 3, 'approved' => 2, 'pending' => 1, 'open' => 2, 'closed' => 1, 'estimated_total' => 80000, 'package_total' => 200000, 'quote_count' => 4, 'claim_count' => 2, 'contract_count' => 1, 'contract_amount' => 35000, 'order_count' => 1, 'order_amount' => 35000, 'conversion_rate' => 50],

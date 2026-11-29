@@ -349,6 +349,29 @@ if (($model['channel_recon'] ?? []) !== []) {
     } else { echo '<p class="hint">网关已支付订单都能匹配到交易支付单，金额一致。</p>'; }
     echo '</div>';
 }
+if (($model['settlements'] ?? []) !== []) {
+    $canManage = in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true);
+    echo '<div class="service-panel"><div class="section-head"><h2>需求结算 / 放款</h2><span>已支付账单 → 结算 → 复核 → 放款</span></div>';
+    $rows = [];
+    foreach ($model['settlements'] as $st) { $rows[] = [CuiHtml::e((string) ($st['settlement_no'] ?? '')), CuiHtml::e((string) ($st['bill_no'] ?? '')), Cui::money((float) ($st['gross_amount'] ?? 0)), Cui::money((float) ($st['commission'] ?? 0)), Cui::money((float) ($st['net_amount'] ?? 0)), CuiBadge::render((string) ($st['status'] ?? ''), (string) ($st['status'] ?? '') === 'paid' ? 'ok' : 'warn')]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['结算单', '账单', '成交额', '平台佣金', '供应商净额', '状态'], $rows) . '</div>';
+    if ($canManage) {
+        foreach ($model['settlements'] as $st) {
+            if ((string) $st['status'] === 'draft') {
+                echo '<form method="post" action="' . Cui::url('/demands/settlement/approve') . '" class="demand-inline-form">' . Cui::csrfField() . '<input type="hidden" name="settlement_id" value="' . (int) $st['id'] . '"><span>' . CuiHtml::e((string) $st['settlement_no']) . '</span>' . CuiButton::render(['label' => '复核通过', 'type' => 'submit']) . '</form>';
+            } elseif ((string) $st['status'] === 'approved') {
+                echo '<form method="post" action="' . Cui::url('/demands/settlement/pay') . '" class="demand-inline-form">' . Cui::csrfField() . '<input type="hidden" name="settlement_id" value="' . (int) $st['id'] . '"><span>' . CuiHtml::e((string) $st['settlement_no']) . '</span>' . CuiButton::render(['label' => '确认放款', 'type' => 'submit']) . '</form>';
+            }
+        }
+        $paidBills = array_values(array_filter($model['bills'], static fn (array $b): bool => (string) ($b['status'] ?? '') === 'paid'));
+        if ($paidBills !== []) {
+            echo '<form method="post" action="' . Cui::url('/demands/settlement/create') . '" class="demand-inline-form">' . Cui::csrfField() . '<select class="input" name="bill_no">';
+            foreach ($paidBills as $bill) { echo '<option value="' . CuiHtml::e((string) $bill['bill_no']) . '">' . CuiHtml::e((string) $bill['bill_no']) . ' · ' . Cui::money((float) $bill['amount']) . '</option>'; }
+            echo '</select>' . CuiButton::render(['label' => '生成结算', 'type' => 'submit']) . '</form>';
+        }
+    }
+    echo '</div>';
+}
 if (($model['matches'] ?? []) !== []) {
     echo '<div class="service-panel"><div class="section-head"><h2>多单匹配</h2><span>需求预算 / 合同 / 订单 / 支付</span></div>';
     $rows = [];
