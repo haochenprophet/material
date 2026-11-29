@@ -442,6 +442,11 @@ for ($i = 0; $i < 10; $i++) {
 for ($i = 0; $i < 8; $i++) { $eventRepo->record('RFQ-AB-B-' . $i, 9, 'award', 1, 50, 200 + $i, [], 'ab:b:award:' . $i); }
 $tuned = $experimentService->autoTune();
 dc_check('匹配权重自动调优', ($tuned['changed'] ?? false) === true && ($tuned['active'] ?? '') === 'B' && $experimentService->activeVariant() === 'B');
+$aiParsed = (new DemandAiParseService())->parse('采购 TE 170364-1 连接器 5000 个，目标价 1.75 元，2026-12-15 到货；STM32F103C8T6 120 颗，目标价 9.8 元');
+$aiLines = (array) ($aiParsed['lines'] ?? []);
+dc_check('AI 需求解析：品类/数量/目标价/交期', ($aiParsed['category_key'] ?? '') === 'connector' && count($aiLines) === 2 && ($aiLines[0]['material_part'] ?? '') === 'TE 170364-1' && (float) ($aiLines[0]['quantity'] ?? 0) === 5000.0 && (float) ($aiLines[0]['target_price'] ?? 0) === 1.75 && ($aiParsed['deadline'] ?? '') === '2026-12-15' && (int) ($aiParsed['confidence'] ?? 0) >= 70);
+$aiEmpty = (new DemandAiParseService())->parse('');
+dc_check('AI 解析空输入保护', ($aiEmpty['lines'] ?? []) === [] && ($aiEmpty['warnings'] ?? []) !== []);
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

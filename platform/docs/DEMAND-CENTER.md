@@ -94,8 +94,8 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 76 项
-tests/demand-center-ui.php                     页面渲染 17 项
+tests/demand-center.php                        repo/service 78 项
+tests/demand-center-ui.php                     页面渲染 18 项
 ```
 
 路由：
@@ -756,16 +756,55 @@ POST /demands/pay/notify/{provider}
   sc_payment_gateway_refund
 ```
 
-## 24. 验收
+## 24. 第十六轮迭代：AI 需求解析
+
+1. **统一 AI 适配器**
+   - `RequirementAiProviderInterface`；
+   - `MockRequirementAiProvider` 本地规则，离线可用；
+   - `LiveRequirementAiProvider` OpenAI 兼容接口；
+   - `DemandAiParseService` 按 `AI_MODE` 选择。
+
+2. **解析能力**
+   - 标题；
+   - 品类；
+   - 料号/型号；
+   - 数量与单位；
+   - 目标单价；
+   - 到货日；
+   - 交期；
+   - 置信度；
+   - 待补充警告。
+
+3. **需求中心交互**
+   - “AI 需求解析”输入框；
+   - 解析预览表；
+   - 确认发布需求；
+   - 丢弃；
+   - 解析结果只作为草稿，不自动绕过审核。
+
+4. **CLI**
+   ```powershell
+   php platform/bin/demand-ai-parse.php --text="采购 TE 170364-1 连接器 5000 个，目标价 1.75 元"
+   ```
+
+5. **配置**
+   ```text
+   config/ai.php
+   AI_MODE=mock|live
+   AI_ENDPOINT / AI_API_KEY / AI_MODEL
+   ```
+   未配置真实 Key 时明确报错，不伪造大模型结果。
+
+## 25. 验收
 
 ```text
-php platform/tests/demand-center.php     76 PASS
-php platform/tests/demand-center-ui.php  17 PASS
+php platform/tests/demand-center.php     78 PASS
+php platform/tests/demand-center-ui.php  18 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
+php platform/bin/demand-ai-parse.php      AI 需求解析
 php platform/bin/demand-gl-close.php      总账试算/结账
 php platform/bin/demand-automation-schedule.php  自动调度
-php platform/bin/demand-match-tune.php    匹配自动调权
 ```
 
 部署前执行：

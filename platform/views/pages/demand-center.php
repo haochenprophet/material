@@ -143,6 +143,22 @@ if (($model['reminders'] ?? []) !== []) {
     echo implode('、', $reminderParts) . '</div>';
 }
 
+$aiDraft = $_SESSION['demand_ai_parse'] ?? null;
+echo '<section class="service-panel demand-ai" id="demand-ai"><div class="section-head"><h2>AI 需求解析</h2><span>一句话生成需求草稿，确认后发布</span></div>';
+echo '<form method="post" action="' . Cui::url('/demands/ai/parse') . '" class="demand-form">' . Cui::csrfField()
+    . '<label class="filter-group"><span>描述你的采购需求</span><textarea class="input" name="text" rows="3" placeholder="例：采购 TE 170364-1 连接器 5000 个，目标价 1.75 元，2026-12-15 到货；STM32F103C8T6 120 颗，目标价 9.8 元"></textarea></label>'
+    . '<div class="form-actions">' . CuiButton::render(['label' => 'AI 解析', 'variant' => 'primary', 'type' => 'submit']) . '<span class="hint">默认本地离线规则解析；配置 AI_MODE=live 后可接大模型。</span></div></form>';
+if (is_array($aiDraft)) {
+    echo '<div class="ai-preview"><div class="ai-preview-head"><b>' . $e((string) ($aiDraft['title'] ?? '')) . '</b><span>置信度 ' . (int) ($aiDraft['confidence'] ?? 0) . '% · ' . $e((string) ($aiDraft['provider_label'] ?? '')) . ' · 品类 ' . $e((string) ($aiDraft['category_key'] ?? '未识别')) . '</span></div>';
+    $aiRows = [];
+    foreach ((array) ($aiDraft['lines'] ?? []) as $line) { $aiRows[] = [$e((string) ($line['material_part'] ?? '')), $e((string) ($line['material_name'] ?? '')), $e((string) ($line['quantity'] ?? 0)), $e((string) ($line['unit'] ?? '个')), Cui::money((float) ($line['target_price'] ?? 0))]; }
+    echo CuiTable::render(['料号', '名称', '数量', '单位', '目标单价'], $aiRows);
+    if (($aiDraft['warnings'] ?? []) !== []) { echo '<div class="alert alert-warn">' . implode('<br>', array_map($e, (array) $aiDraft['warnings'])) . '</div>'; }
+    echo '<div class="form-actions"><form method="post" action="' . Cui::url('/demands/ai/publish') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '确认发布需求', 'variant' => 'primary', 'type' => 'submit']) . '</form>'
+        . '<form method="post" action="' . Cui::url('/demands/ai/discard') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '丢弃', 'type' => 'submit']) . '</form></div></div>';
+}
+echo '</section>';
+
 echo '<div class="kpis demand-kpis">';
 foreach (($model['kpis'] ?? []) as $kpi) {
     echo '<div class="kpi"><b>' . $e($kpi['value']) . '</b><span>' . $e($kpi['label']) . '</span><em>' . $e($kpi['hint']) . '</em></div>';

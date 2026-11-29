@@ -27,9 +27,34 @@ final class DemandCenterAction
         $service = new DemandCenterService(new PdoDemandCenterRepository(Database::pdo()));
         $redirect = '/demands?tab=square';
         try {
-            if ($path === '/demands/publish') {
-                $result = $service->publish(self::publishInput(), $viewer);
-                Cui::flash('demand_notice', $result['duplicate'] ? '相同需求已存在，已为你打开原需求' : '需求已提交，平台审核通过后进入需求广场');
+            if ($path === '/demands/ai/parse') {
+                $text = trim((string) ($_POST['text'] ?? ''));
+                $parsed = (new DemandAiParseService())->parse($text);
+                $_SESSION['demand_ai_parse'] = $parsed;
+                Cui::flash('demand_notice', 'AI 解析完成：识别 ' . count((array) $parsed['lines']) . ' 行，置信度 ' . (int) $parsed['confidence'] . '%，请确认后发布');
+                $redirect = '/demands?tab=mine#demand-ai';
+            } elseif ($path === '/demands/ai/publish') {
+                $parsed = $_SESSION['demand_ai_parse'] ?? null;
+                if (!is_array($parsed) || (array) ($parsed['lines'] ?? []) === []) { throw new RuntimeException('没有可发布的 AI 解析结果'); }
+                $input = [
+                    'title' => (string) ($parsed['title'] ?? 'AI 采购需求'),
+                    'category_key' => (string) ($parsed['category_key'] ?? ''),
+                    'spec' => 'AI 解析草稿，请审核确认',
+                    'delivery_place' => '',
+                    'deadline' => (string) ($parsed['deadline'] ?? ''),
+                    'package_price' => 0,
+                    'lines' => (array) $parsed['lines'],
+                ];
+                $result = $service->publish($input, $viewer);
+                unset($_SESSION['demand_ai_parse']);
+                Cui::flash('demand_notice', 'AI 解析结果已提交需求：' . (string) $result['rfq_no']);
+                $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode((string) $result['rfq_no']);
+            } elseif ($path === '/demands/ai/discard') {
+                unset($_SESSION['demand_ai_parse']);
+                Cui::flash('demand_notice', '已丢弃 AI 解析结果');
+                $redirect = '/demands?tab=mine';
+            } elseif ($path === '/demands/publish') {
+                $result = $service->publish(self::publishInput(), $viewer);                Cui::flash('demand_notice', $result['duplicate'] ? '相同需求已存在，已为你打开原需求' : '需求已提交，平台审核通过后进入需求广场');
                 $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode((string) $result['rfq_no']);
             } elseif ($path === '/demands/review') {
                 $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));

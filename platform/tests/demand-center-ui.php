@@ -21,6 +21,7 @@ require PLATFORM_PATH . '/views/pages/demand-center.php';
 $html = (string) ob_get_clean();
 dcu_check('页面标题与发布入口', str_contains($html, '需求中心 · 发布与承接') && str_contains($html, '发布采购需求'));
 dcu_check('批量导入与金额合计', str_contains($html, '批量导入 CSV') && str_contains($html, '预览导入') && str_contains($html, '物料目标合计'));
+dcu_check('AI 需求解析入口', str_contains($html, 'AI 需求解析') && str_contains($html, '描述你的采购需求'));
 dcu_check('需求列表与详情', str_contains($html, '需求列表') && str_contains($html, '技术规格与核心要素'));
 dcu_check('供应商承接与报价表单', str_contains($html, '承接需求') && str_contains($html, '提交报价'));
 dcu_check('平台审核表单', str_contains($html, '平台审核') && str_contains($html, '人工放行'));
