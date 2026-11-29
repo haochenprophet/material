@@ -24,6 +24,11 @@ final class PdoDemandCenterRepository
         $this->rfq = new PdoRfqQuoteRepository($pdo);
     }
 
+    public function connection(): PDO
+    {
+        return $this->pdo;
+    }
+
     /**
      * 买家信用快照：优先取交易信用账户，缺失时给中性分，审核页明确展示来源。
      *
@@ -155,6 +160,7 @@ final class PdoDemandCenterRepository
             'claims' => $this->claims($rfqNo),
             'deposits' => $this->deposits($rfqNo),
             'feedback' => $this->feedback($rfqNo),
+            'negotiations' => (new PdoDemandNegotiationRepository($this->pdo))->listFor($rfqNo),
             'comparison' => $this->quoteComparison($lines, $quoteRows),
             'events' => $this->events($rfqNo),
         ];
@@ -380,6 +386,12 @@ final class PdoDemandCenterRepository
             'metadata' => json_decode((string) ($row['metadata_json'] ?? '{}'), true) ?: [],
             'created_at' => (string) ($row['created_at'] ?? ''),
         ], $stmt->fetchAll(PDO::FETCH_ASSOC) ?: []);
+    }
+
+    /** @param array<string,mixed> $meta */
+    public function traceEvent(string $rfqNo, string $type, int $actorId, string $actorRole, string $message, array $meta = []): void
+    {
+        $this->event($rfqNo, $type, $actorId, $actorRole, $message, $meta);
     }
 
     /** 既有 RFQ 授标后补写需求 Trace；无扩展档的普通 RFQ 直接忽略。 */
@@ -764,6 +776,13 @@ final class PdoDemandCenterRepository
             if ((string) $row['quote_no'] === $quoteNo) { $quote = $row; break; }
         }
         if ($quote === null) { throw new RuntimeException('报价不存在'); }
+        $amount = (float) $quote['total_amount'];
+        foreach ((new PdoDemandNegotiationRepository($this->pdo))->listFor($rfqNo, 100) as $negotiation) {
+            if ((string) $negotiation['quote_no'] === $quoteNo && (string) $negotiation['status'] === 'accepted') {
+                $amount = (float) $negotiation['amount'];
+                break;
+            }
+        }
         $service = new ContractService(new PdoContractRepository($this->pdo));
         $result = $service->create([
             'buyer_id' => (int) $demand['profile']['buyer_id'],
@@ -771,7 +790,7 @@ final class PdoDemandCenterRepository
             'seller_name' => (string) $quote['supplier_name'],
             'title' => (string) $demand['rfq']['title'],
             'category' => (string) $demand['profile']['category_key'],
-            'amount' => (float) $quote['total_amount'],
+            'amount' => $amount,
             'currency' => (string) $quote['currency'],
             'source_type' => 'rfq',
             'source_no' => $rfqNo,

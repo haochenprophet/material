@@ -36,5 +36,14 @@ require PLATFORM_PATH . '/views/pages/demand-center.php';
 $html2 = (string) ob_get_clean();
 dcu_check('推荐供应商与到期提醒', str_contains($html2, '推荐供应商') && str_contains($html2, '即将截止'));
 dcu_check('保证金确认与复盘评分', str_contains($html2, '承接保证金') && str_contains($html2, '确认保证金') && str_contains($html2, '关闭后复盘'));
+$model = [
+    'notifications' => [['id' => 1, 'title' => '需求审核通过', 'message' => '已公开到需求广场', 'link' => '/demands?rfq_no=RFQ-DEMO-0001', 'status' => 'unread', 'notice_type' => 'review_approved', 'created_at' => date('Y-m-d H:i:s')]],
+    'unread' => 1,
+    'viewer' => $viewer,
+];
+ob_start();
+require PLATFORM_PATH . '/views/pages/demand-notifications.php';
+$html3 = (string) ob_get_clean();
+dcu_check('通知中心页面', str_contains($html3, '需求通知') && str_contains($html3, '全部标为已读') && str_contains($html3, '需求审核通过'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

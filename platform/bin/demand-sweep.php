@@ -34,7 +34,7 @@ if (!$execute) {
     echo 'DRY-RUN：加 --execute 执行到期关闭' . PHP_EOL;
     exit(0);
 }
-$closed = $repo->expireDueDemands($today);
+$closed = (new DemandCenterService(new PdoDemandCenterRepository(Database::pdo())))->expireDueDemands($today);
 echo 'expired: ' . count($closed) . PHP_EOL;
 foreach ($closed as $rfqNo) { echo '  closed ' . $rfqNo . PHP_EOL; }
 exit(0);

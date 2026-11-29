@@ -15,7 +15,14 @@ final class DemandCenterService
 
     public function __construct(private readonly PdoDemandCenterRepository $repository)
     {
+        $this->notifications = new PdoDemandNotificationRepository($repository->connection());
+        $this->templates = new PdoDemandTemplateRepository($repository->connection());
+        $this->negotiations = new PdoDemandNegotiationRepository($repository->connection());
     }
+
+    private readonly PdoDemandNotificationRepository $notifications;
+    private readonly PdoDemandTemplateRepository $templates;
+    private readonly PdoDemandNegotiationRepository $negotiations;
 
     /**
      * @param array{id?:int|null,account?:string,name?:string,role?:string}|null $viewer
@@ -47,8 +54,32 @@ final class DemandCenterService
             }
         }
         $recommendations = $detail !== null ? $this->repository->recommendSuppliers((string) ($detail['rfq']['rfq_no'] ?? ''), 5) : [];
+        if ($detail !== null) {
+            try { $detail['negotiations'] = $this->negotiations->listFor((string) $detail['rfq']['rfq_no'], 30); } catch (Throwable) { $detail['negotiations'] = []; }
+        }
         $reminders = [];
         try { $reminders = $this->repository->dueReminders(3); } catch (Throwable) { $reminders = []; }
+        $notifications = [];
+        $unreadNotifications = 0;
+        if ($userId > 0 || $role === 'admin') {
+            try {
+                $notifications = $this->notifications->listFor($userId, $role, 20);
+                $unreadNotifications = $this->notifications->unreadCount($userId, $role);
+            } catch (Throwable) {
+                $notifications = [];
+            }
+        }
+        $templates = [];
+        $selectedTemplate = null;
+        if ($userId > 0) {
+            try {
+                $templates = $this->templates->listFor($userId, 20);
+                $templateId = (int) ($query['template'] ?? 0);
+                if ($templateId > 0) { $selectedTemplate = $this->templates->find($templateId, $userId); }
+            } catch (Throwable) {
+                $templates = [];
+            }
+        }
 
         $tabs = [
             ['key' => 'square', 'label' => '需求广场', 'count' => count($square), 'href' => '/demands?tab=square', 'active' => $tab === 'square'],
@@ -66,6 +97,10 @@ final class DemandCenterService
             'detail' => $detail,
             'recommendations' => $recommendations,
             'reminders' => $reminders,
+            'notifications' => $notifications,
+            'unread_notifications' => $unreadNotifications,
+            'templates' => $templates,
+            'selected_template' => $selectedTemplate,
             'viewer' => $viewer,
             'can_publish' => $userId > 0,
             'can_review' => $canReview,
@@ -109,13 +144,17 @@ final class DemandCenterService
                 ['key' => 'mine', 'label' => '我发布的', 'count' => 1, 'href' => '/demands?tab=mine', 'active' => false],
             ],
             'items' => $items,
-            'detail' => ['rfq' => $rfq, 'profile' => $profile, 'lines' => $lines, 'quotes' => [], 'claims' => [], 'deposits' => [], 'feedback' => [], 'comparison' => [], 'events' => [
+            'detail' => ['rfq' => $rfq, 'profile' => $profile, 'lines' => $lines, 'quotes' => [], 'claims' => [], 'deposits' => [], 'feedback' => [], 'comparison' => [], 'negotiations' => [], 'events' => [
                 ['event_type' => 'submitted', 'message' => '需求已提交平台审核', 'actor_role' => 'buyer', 'created_at' => $now],
                 ['event_type' => 'review_approved', 'message' => '审核通过，已公开到需求广场', 'actor_role' => 'admin', 'created_at' => $now],
                 ['event_type' => 'quoted', 'message' => '供应商已提交报价 Q-DEMO-01', 'actor_role' => 'supplier', 'created_at' => $now],
             ]],
             'recommendations' => [],
             'reminders' => [],
+            'notifications' => [],
+            'unread_notifications' => 0,
+            'templates' => [],
+            'selected_template' => null,
             'viewer' => $viewer,
             'can_publish' => false,
             'can_review' => false,
@@ -139,7 +178,12 @@ final class DemandCenterService
         $input['buyer_id'] = (int) ($viewer['id'] ?? 0);
         $input['buyer_name'] = (string) ($viewer['name'] ?? '');
         $input['buyer_role'] = (string) ($viewer['role'] ?? 'buyer');
-        return $this->repository->createDemand($input);
+        $result = $this->repository->createDemand($input);
+        $rfqNo = (string) $result['rfq_no'];
+        $buyerId = (int) $result['profile']['buyer_id'];
+        $this->notify($buyerId, '', $rfqNo, 'submitted', '需求已提交审核', '平台审核通过后会进入需求广场。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:submitted:' . $rfqNo);
+        $this->notify(0, 'admin', $rfqNo, 'review_pending', '新需求待审核', (string) $result['profile']['buyer_name'] . ' 提交了需求：' . (string) $result['rfq']['title'], '/demands?tab=review&rfq_no=' . rawurlencode($rfqNo), 'demand:review_pending:' . $rfqNo);
+        return $result;
     }
 
     public function review(string $rfqNo, string $decision, string $note, array $viewer, bool $override = false): array
@@ -147,32 +191,59 @@ final class DemandCenterService
         if ((string) ($viewer['role'] ?? '') !== 'admin') {
             throw new RuntimeException('只有平台运营可以审核需求');
         }
-        return $this->repository->review($rfqNo, $decision, $note, (int) ($viewer['id'] ?? 0), 'admin', $override);
+        $result = $this->repository->review($rfqNo, $decision, $note, (int) ($viewer['id'] ?? 0), 'admin', $override);
+        $demand = $this->repository->findDemand($rfqNo);
+        if ($demand !== null) {
+            $label = self::REVIEW_LABELS[$decision] ?? $decision;
+            $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'review_' . $decision, '需求审核结果：' . $label, (string) $note, '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:review_result:' . $rfqNo);
+        }
+        return $result;
     }
 
     public function claim(string $rfqNo, string $message, array $viewer): array
     {
         $supplierId = (int) ($viewer['id'] ?? 0);
         if ($supplierId < 1) { throw new RuntimeException('请先登录后承接需求'); }
-        return $this->repository->claim($rfqNo, $supplierId, (string) ($viewer['name'] ?? ''), $message);
+        $result = $this->repository->claim($rfqNo, $supplierId, (string) ($viewer['name'] ?? ''), $message);
+        $demand = $this->repository->findDemand($rfqNo);
+        if ($demand !== null) {
+            $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'claimed', '供应商已承接需求', (string) ($viewer['name'] ?? '') . ' 已承接你的需求。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:claimed:' . $rfqNo . ':' . $supplierId);
+        }
+        return $result;
     }
 
     public function quote(string $rfqNo, array $input, array $viewer): array
     {
         $supplierId = (int) ($viewer['id'] ?? 0);
         if ($supplierId < 1) { throw new RuntimeException('请先登录后报价'); }
-        return $this->repository->quote($rfqNo, $input, $supplierId, (string) ($viewer['name'] ?? ''));
+        $result = $this->repository->quote($rfqNo, $input, $supplierId, (string) ($viewer['name'] ?? ''));
+        $demand = $this->repository->findDemand($rfqNo);
+        if ($demand !== null) {
+            $quoteNo = (string) ($result['quote']['quote_no'] ?? '');
+            $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'quoted', '收到新的供应商报价', (string) ($viewer['name'] ?? '') . ' 已提交报价 ' . $quoteNo . '。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:quoted:' . $rfqNo . ':' . $quoteNo);
+        }
+        return $result;
     }
 
     public function close(string $rfqNo, string $reason, array $viewer): void
     {
+        $demand = $this->repository->findDemand($rfqNo);
         $this->repository->close($rfqNo, (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? 'guest'), $reason);
+        if ($demand !== null) {
+            foreach ($demand['claims'] as $claim) {
+                $this->notify((int) $claim['supplier_id'], '', $rfqNo, 'closed', '需求已关闭', $reason !== '' ? $reason : '发布方已关闭需求。', '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo), 'demand:closed:' . $rfqNo . ':' . (int) $claim['supplier_id']);
+            }
+        }
     }
 
     public function confirmDeposit(string $rfqNo, int $supplierId, array $viewer, string $note = ''): bool
     {
         if ((string) ($viewer['role'] ?? '') !== 'admin') { throw new RuntimeException('只有平台运营可以确认保证金'); }
-        return $this->repository->confirmDeposit($rfqNo, $supplierId, (int) ($viewer['id'] ?? 0), $note);
+        $ok = $this->repository->confirmDeposit($rfqNo, $supplierId, (int) ($viewer['id'] ?? 0), $note);
+        if ($ok) {
+            $this->notify($supplierId, '', $rfqNo, 'deposit_confirmed', '保证金已确认', '平台已确认你的承接保证金，可以提交报价了。', '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo), 'demand:deposit_confirmed:' . $rfqNo . ':' . $supplierId);
+        }
+        return $ok;
     }
 
     public function feedback(string $rfqNo, int $rating, string $comment, array $viewer): bool
@@ -184,12 +255,106 @@ final class DemandCenterService
 
     public function createContract(string $rfqNo, string $quoteNo, array $viewer): array
     {
-        return $this->repository->createContract($rfqNo, $quoteNo, (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? 'guest'));
+        $result = $this->repository->createContract($rfqNo, $quoteNo, (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? 'guest'));
+        $demand = $this->repository->findDemand($rfqNo);
+        if ($demand !== null && !empty($result['created'])) {
+            foreach ($demand['quotes'] as $quote) {
+                if ((string) $quote['quote_no'] === $quoteNo) {
+                    $this->notify((int) $quote['supplier_id'], '', $rfqNo, 'contracted', '合同草稿已生成', '买家已按你的报价生成合同：' . (string) ($result['contract']['contract_no'] ?? ''), '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo), 'demand:contracted:' . $rfqNo . ':' . $quoteNo);
+                }
+            }
+        }
+        return $result;
     }
 
     /** @return array<int,string> */
     public function expireDueDemands(?string $today = null): array
     {
-        return $this->repository->expireDueDemands($today);
+        $closed = $this->repository->expireDueDemands($today);
+        foreach ($closed as $rfqNo) {
+            $demand = $this->repository->findDemand($rfqNo);
+            if ($demand !== null) {
+                $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'expired', '需求已到期关闭', '需求已到报价截止日，已自动下架。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:expired:' . $rfqNo);
+            }
+        }
+        return $closed;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function notifications(int $userId, string $role, int $limit = 30, bool $unreadOnly = false): array
+    {
+        return $this->notifications->listFor($userId, $role, $limit, $unreadOnly);
+    }
+
+    public function unreadNotifications(int $userId, string $role): int
+    {
+        return $this->notifications->unreadCount($userId, $role);
+    }
+
+    public function markNotificationRead(int $id, int $userId, string $role): bool
+    {
+        return $this->notifications->markRead($id, $userId, $role);
+    }
+
+    public function markAllNotificationsRead(int $userId, string $role): int
+    {
+        return $this->notifications->markAllRead($userId, $role);
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function templates(int $userId, int $limit = 20): array
+    {
+        return $this->templates->listFor($userId, $limit);
+    }
+
+    /** @return array<string,mixed> */
+    public function saveTemplateFromDemand(string $rfqNo, string $name, array $viewer): array
+    {
+        $demand = $this->repository->findDemand($rfqNo);
+        if ($demand === null) { throw new RuntimeException('需求不存在'); }
+        if ((int) $demand['profile']['buyer_id'] !== (int) ($viewer['id'] ?? 0)) { throw new RuntimeException('只有发布方可以保存需求模板'); }
+        return $this->templates->save((int) ($viewer['id'] ?? 0), $name, [
+            'title' => $demand['rfq']['title'], 'category_key' => $demand['profile']['category_key'],
+            'spec' => $demand['profile']['spec_text'], 'quality_requirements' => $demand['profile']['quality_requirements'],
+            'package_price' => $demand['profile']['package_price'], 'currency' => $demand['profile']['currency'],
+        ], $demand['lines']);
+    }
+
+    /** @return array<string,mixed> */
+    public function counterOffer(string $rfqNo, string $quoteNo, float $amount, string $message, array $viewer): array
+    {
+        $demand = $this->repository->findDemand($rfqNo);
+        if ($demand === null) { throw new RuntimeException('需求不存在'); }
+        $owner = (int) $demand['profile']['buyer_id'] === (int) ($viewer['id'] ?? 0) && (int) ($viewer['id'] ?? 0) > 0;
+        if (!$owner && (string) ($viewer['role'] ?? '') !== 'admin') { throw new RuntimeException('只有发布方可以发起还价'); }
+        $quote = null;
+        foreach ($demand['quotes'] as $row) { if ((string) $row['quote_no'] === $quoteNo) { $quote = $row; break; } }
+        if ($quote === null) { throw new RuntimeException('报价不存在'); }
+        $record = $this->negotiations->counter($rfqNo, $quoteNo, (int) $quote['supplier_id'], (int) ($viewer['id'] ?? 0), $amount, $message);
+        $this->repository->traceEvent($rfqNo, 'negotiation_counter', (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? 'buyer'), '买家发起第 ' . (int) $record['round_no'] . ' 轮还价 ¥' . number_format($amount, 2), ['quote_no' => $quoteNo]);
+        $this->notify((int) $quote['supplier_id'], '', $rfqNo, 'negotiation', '买家发起还价', '目标总价 ¥' . number_format($amount, 2) . '，请响应。', '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo), 'demand:negotiation:' . (int) $record['id']);
+        return $record;
+    }
+
+    /** @return array<string,mixed> */
+    public function respondOffer(string $rfqNo, string $quoteNo, string $action, float $amount, string $message, array $viewer): array
+    {
+        $supplierId = (int) ($viewer['id'] ?? 0);
+        if ($supplierId < 1) { throw new RuntimeException('请先登录'); }
+        $record = $this->negotiations->respond($rfqNo, $quoteNo, $supplierId, $supplierId, $action, $amount, $message);
+        $demand = $this->repository->findDemand($rfqNo);
+        $this->repository->traceEvent($rfqNo, 'negotiation_' . $action, $supplierId, 'supplier', '供应商' . ($action === 'accept' ? '接受还价' : ($action === 'decline' ? '拒绝还价' : '反报价 ¥' . number_format($amount, 2))), ['quote_no' => $quoteNo]);
+        if ($demand !== null) {
+            $this->notify((int) $demand['profile']['buyer_id'], '', $rfqNo, 'negotiation_reply', '供应商已响应还价', '供应商动作：' . $action, '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:negotiation_reply:' . (int) $record['id']);
+        }
+        return $record;
+    }
+
+    /** @param array<string,mixed> $input @param array<string,mixed> $viewer */
+    private function notify(int $userId, string $role, string $rfqNo, string $type, string $title, string $message, string $link, string $dedupe): void
+    {
+        try { $this->notifications->push($userId, $role, $rfqNo, $type, $title, $message, $link, $dedupe); } catch (Throwable) {
+            // 通知失败不影响主交易动作。
+        }
     }
 }

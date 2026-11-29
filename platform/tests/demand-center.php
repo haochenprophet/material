@@ -24,6 +24,12 @@ $pdo->exec("CREATE TABLE sc_demand_event (id INTEGER PRIMARY KEY AUTOINCREMENT, 
 $pdo->exec("CREATE TABLE sc_demand_quote_attachment (id INTEGER PRIMARY KEY AUTOINCREMENT, quote_no TEXT NOT NULL, rfq_no TEXT NOT NULL, file_key TEXT NOT NULL, label TEXT NOT NULL DEFAULT '', kind TEXT NOT NULL DEFAULT 'datasheet', created_at TEXT NOT NULL, UNIQUE(quote_no,file_key))");
 $pdo->exec("CREATE TABLE sc_demand_feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, actor_id INTEGER NOT NULL DEFAULT 0, actor_role TEXT NOT NULL DEFAULT '', rating INTEGER NOT NULL DEFAULT 0, comment TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, UNIQUE(rfq_no,actor_id))");
 $pdo->exec("CREATE TABLE sc_demand_deposit (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, supplier_id INTEGER NOT NULL DEFAULT 0, amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending', note TEXT NOT NULL DEFAULT '', confirmed_by INTEGER, confirmed_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(rfq_no,supplier_id))");
+$pdo->exec("CREATE TABLE sc_demand_deposit_payment (id INTEGER PRIMARY KEY AUTOINCREMENT, deposit_id INTEGER NOT NULL DEFAULT 0, rfq_no TEXT NOT NULL, supplier_id INTEGER NOT NULL DEFAULT 0, payment_no TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'created', refunded_amount REAL NOT NULL DEFAULT 0, note TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, paid_at TEXT, refunded_at TEXT, updated_at TEXT NOT NULL, UNIQUE(rfq_no,supplier_id))");
+$pdo->exec("CREATE TABLE sc_trade_payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT NOT NULL UNIQUE, order_no TEXT NOT NULL DEFAULT '', buyer_id INTEGER NOT NULL DEFAULT 0, channel TEXT NOT NULL DEFAULT 'sandbox', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'created', idempotency_key TEXT UNIQUE, external_ref TEXT NOT NULL DEFAULT '', failure_reason TEXT NOT NULL DEFAULT '', refunded_amount REAL NOT NULL DEFAULT 0, note TEXT NOT NULL DEFAULT '', version INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, authorized_at TEXT, captured_at TEXT, failed_at TEXT, refunded_at TEXT, cancelled_at TEXT)");
+$pdo->exec("CREATE TABLE sc_trade_payment_event (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT NOT NULL, event_type TEXT NOT NULL, from_status TEXT NOT NULL DEFAULT '', to_status TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '', actor TEXT NOT NULL DEFAULT '', dedupe_key TEXT NOT NULL UNIQUE, occurred_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_notification (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL DEFAULT 0, audience_role TEXT NOT NULL DEFAULT '', rfq_no TEXT NOT NULL DEFAULT '', notice_type TEXT NOT NULL, title TEXT NOT NULL, message TEXT NOT NULL DEFAULT '', link TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'unread', dedupe_key TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL, read_at TEXT)");
+$pdo->exec("CREATE TABLE sc_demand_template (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_id INTEGER NOT NULL, name TEXT NOT NULL, title TEXT NOT NULL, category_key TEXT NOT NULL DEFAULT '', spec_text TEXT NOT NULL, quality_requirements TEXT NOT NULL, package_price REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', lines_json TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
+$pdo->exec("CREATE TABLE sc_demand_negotiation (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT NOT NULL, quote_no TEXT NOT NULL DEFAULT '', supplier_id INTEGER NOT NULL DEFAULT 0, round_no INTEGER NOT NULL DEFAULT 1, actor_id INTEGER NOT NULL DEFAULT 0, actor_role TEXT NOT NULL DEFAULT '', action TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0, message TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'open', created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_store_product_directory (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER NOT NULL, store_name TEXT NOT NULL, part_no TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'listed')");
 $pdo->exec("CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', rating REAL NOT NULL DEFAULT 0, lead_days INTEGER NOT NULL DEFAULT 0, store_id INTEGER)");
 $pdo->exec("CREATE TABLE sc_supplier_qualification (id INTEGER PRIMARY KEY AUTOINCREMENT, supplier_id INTEGER NOT NULL, qualification_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'valid', valid_until TEXT)");
@@ -81,13 +87,16 @@ dc_check('供应商资格通过后承接与幂等', $claim['created'] === true &
 dc_check('承接保证金待确认', ($claim['deposit']['amount'] ?? 0) === 6400.0 && ($claim['deposit']['status'] ?? '') === 'pending');
 $recommendations = $repo->recommendSuppliers((string) $created['rfq_no']);
 dc_check('按料号推荐供应商', $recommendations !== [] && (int) $recommendations[0]['supplier_id'] === 9);
+dc_check('发布/审核通知落库', count($service->notifications(7, 'buyer')) >= 1 && count($service->notifications(0, 'admin')) >= 1);
 
 $quoteBlocked = false;
 try {
     $service->quote((string) $created['rfq_no'], ['supplier_code' => 'SUP-HQ', 'price_1' => '1.80', 'price_2' => '0.0115'], ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
 } catch (RuntimeException) { $quoteBlocked = true; }
 dc_check('保证金未确认拒绝报价', $quoteBlocked);
-$repo->confirmDeposit((string) $created['rfq_no'], 9, 1, '线下到账');
+$depositService = new DemandDepositPaymentService($pdo);
+$paid = $depositService->pay((string) $created['rfq_no'], 9, 9);
+dc_check('在线支付确认保证金', ($paid['paid'] ?? false) === true && ($paid['deposit']['status'] ?? '') === 'confirmed' && ($paid['payment']['status'] ?? '') === 'paid');
 $quoted = $service->quote((string) $created['rfq_no'], [
     'supplier_code' => 'SUP-HQ',
     'supplier_name' => '华强北供应链',
@@ -103,6 +112,16 @@ $detail = $repo->findDemand((string) $created['rfq_no']);
 dc_check('供应商报价落库', count($detail['quotes'] ?? []) === 1 && (float) $detail['quotes'][0]['total_amount'] > 0);
 dc_check('报价附件与横向对比', count($detail['quotes'][0]['attachments'] ?? []) === 1 && count($detail['comparison'] ?? []) === 2);
 dc_check('报价写入 Trace', in_array('quoted', array_column($detail['events'], 'event_type'), true));
+$quoteNoForNeg = (string) $detail['quotes'][0]['quote_no'];
+$counter = $service->counterOffer((string) $created['rfq_no'], $quoteNoForNeg, 35000, '目标总价下调', $viewer);
+$reply = $service->respondOffer((string) $created['rfq_no'], $quoteNoForNeg, 'accept', 35000, '接受目标价', ['id' => 9, 'name' => '华强北供应链', 'role' => 'seller']);
+$detail = $repo->findDemand((string) $created['rfq_no']);
+dc_check('多轮议价闭环', ($counter['round_no'] ?? 0) === 1 && ($reply['round_no'] ?? 0) === 2 && count($detail['negotiations'] ?? []) === 2);
+$template = $service->saveTemplateFromDemand((string) $created['rfq_no'], '连接器标准模板', $viewer);
+dc_check('需求保存为模板', ($template['id'] ?? 0) > 0 && count($service->templates(7)) === 1);
+$notices = $service->notifications(7, 'buyer');
+$service->markNotificationRead((int) $notices[0]['id'], 7, 'buyer');
+dc_check('通知已读', $service->unreadNotifications(7, 'buyer') < count($notices));
 $repo->recordAward((string) $created['rfq_no'], ['mode' => 'auto', 'awarded' => true, 'totals' => ['total' => 36000]], 7);
 $repo->recordOrders((string) $created['rfq_no'], [['order_no' => 'SO-DEMAND-1']], 7);
 $afterAward = $repo->events((string) $created['rfq_no']);
@@ -122,6 +141,8 @@ dc_check('发布方关闭需求', $closed['rfq']['status'] === 'closed' && $clos
 dc_check('关闭写入 Trace', in_array('closed', array_column($closed['events'], 'event_type'), true));
 $service->feedback((string) $created['rfq_no'], 5, '交付及时，复盘完成', $viewer);
 dc_check('关闭后复盘评分', count($repo->feedback((string) $created['rfq_no'])) === 1 && $repo->feedback((string) $created['rfq_no'])[0]['rating'] === 5);
+$refunded = $depositService->refund((string) $created['rfq_no'], 9, 7);
+dc_check('关闭后退还保证金', ($refunded['refunded'] ?? false) === true && ($refunded['deposit']['status'] ?? '') === 'refunded');
 
 $badClose = false;
 try { $service->close((string) $created['rfq_no'], '别人关闭', ['id' => 8, 'role' => 'buyer']); } catch (RuntimeException) { $badClose = true; }

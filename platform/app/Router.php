@@ -49,6 +49,7 @@ final class CuiRouter
             '/buyer/requirements' => ['view' => 'buyer-purchase-requirements', 'permission' => 'quote.create', 'layout' => ['title' => '采购需求', 'active' => 'buyer']],
             '/buyer/rfqs' => ['view' => 'buyer-rfq-quotes', 'permission' => 'quote.create', 'layout' => ['title' => 'RFQ 与报价', 'active' => 'buyer']],
             '/demands' => ['view' => 'demand-center', 'layout' => ['title' => '需求中心', 'active' => 'demands']],
+            '/demands/notifications' => ['view' => 'demand-notifications', 'layout' => ['title' => '需求通知', 'active' => 'demands']],
             '/buyer/comparisons' => ['view' => 'buyer-comparisons', 'permission' => 'quote.create', 'layout' => ['title' => '比价与选择', 'active' => 'buyer']],
             '/buyer/contracts' => ['view' => 'buyer-contracts', 'permission' => 'quote.create', 'layout' => ['title' => '合同', 'active' => 'buyer']],
             '/buyer/orders' => ['view' => 'buyer-orders', 'permission' => 'quote.create', 'layout' => ['title' => '订单', 'active' => 'buyer']],
@@ -2882,6 +2883,10 @@ final class CuiRouter
                 $data['model'] = self::demandCenterModel();
                 $route['layout']['description'] = '需求中心：发布采购需求 → 平台信用/内容审核 → 供应商承接报价 → 关闭与 Trace 留痕。';
             }
+            if (($route['view'] ?? '') === 'demand-notifications') {
+                $data['model'] = self::demandNotificationModel();
+                $route['layout']['description'] = '需求中心通知：审核、承接、报价、保证金、合同与到期提醒。';
+            }
             if (($route['view'] ?? '') === 'buyer-purchase-requirements') {
                 $data['model'] = self::purchaseRequirementModel();
                 $data['model']['layout'] = $data['model']['layout'] ?? [];
@@ -3527,6 +3532,26 @@ final class CuiRouter
             $demo = DemandCenterService::demoPageData($viewer);
             $demo['error'] = '需求数据读取失败，已展示演示视图：' . UserError::message($e, '请稍后重试');
             return $demo;
+        }
+    }
+
+    private static function demandNotificationModel(): array
+    {
+        $viewer = Auth::user();
+        $empty = ['notifications' => [], 'unread' => 0, 'viewer' => $viewer];
+        if (!Database::configured() || $viewer === null) { return $empty; }
+        try {
+            $service = new DemandCenterService(new PdoDemandCenterRepository(Database::pdo()));
+            $userId = (int) ($viewer['id'] ?? 0);
+            $role = (string) ($viewer['role'] ?? '');
+            return [
+                'notifications' => $service->notifications($userId, $role, 50),
+                'unread' => $service->unreadNotifications($userId, $role),
+                'viewer' => $viewer,
+            ];
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+            return $empty;
         }
     }
 

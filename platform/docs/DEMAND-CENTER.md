@@ -185,11 +185,44 @@ php platform/bin/demand-sweep.php
 php platform/bin/demand-sweep.php --execute
 ```
 
-## 11. 验收
+## 11. 第三轮迭代：运营化能力
+
+本轮继续补齐“可运营”能力：
+
+1. **通知中心**：发布、审核、承接、报价、保证金、合同、议价、到期通知写入 `sc_demand_notification`，支持未读/已读、角色广播、Outbox 事件；新增 `/demands/notifications` 页面。
+2. **保证金在线支付/退款**：复用 `PaymentIntentService` 与 `sc_trade_payment`，沙箱/微信/支付宝通道创建支付单，支付成功自动确认保证金；需求关闭后退款，写 `sc_demand_deposit_payment` 与 Trace。
+3. **需求模板**：发布方把需求保存为 `sc_demand_template`，发布表单可从模板预填标题、规格、品质、价格和物料行。
+4. **多轮议价**：买家对报价还价，供应商接受/拒绝/反报价，写 `sc_demand_negotiation` 并进入 Trace；支持轮次记录。
+5. 新增路由：
 
 ```text
-php platform/tests/demand-center.php     26 PASS
-php platform/tests/demand-center-ui.php   8 PASS
+GET  /demands/notifications
+POST /demands/notifications/read
+POST /demands/notifications/read-all
+POST /demands/template
+POST /demands/negotiate/counter
+POST /demands/negotiate/respond
+POST /demands/deposit/pay
+POST /demands/deposit/refund
+```
+
+新增迁移：
+
+```text
+096_demand_operations.sql
+  sc_demand_notification
+  sc_demand_template
+  sc_demand_negotiation
+  sc_demand_deposit_payment
+```
+
+依赖支付表 `077_payment_intent.sql`、合同表 `075_contract.sql`。
+
+## 12. 验收
+
+```text
+php platform/tests/demand-center.php     32 PASS
+php platform/tests/demand-center-ui.php   9 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 ```
@@ -200,8 +233,10 @@ php platform/bin/release-check.php        release 全量测试
 -- additive only
 SOURCE database/073_rfq_quote.sql;
 SOURCE database/075_contract.sql;
+SOURCE database/077_payment_intent.sql;
 SOURCE database/094_demand_center.sql;
 SOURCE database/095_demand_iteration2.sql;
+SOURCE database/096_demand_operations.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

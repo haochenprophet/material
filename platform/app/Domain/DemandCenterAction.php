@@ -74,6 +74,44 @@ final class DemandCenterAction
                 $result = $service->createContract($rfqNo, $quoteNo, $viewer);
                 Cui::flash('demand_notice', '合同草稿已生成：' . (string) ($result['contract']['contract_no'] ?? ''));
                 $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/template') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $name = (string) ($_POST['name'] ?? '');
+                $result = $service->saveTemplateFromDemand($rfqNo, $name, $viewer);
+                Cui::flash('demand_notice', '已保存为需求模板：' . (string) ($result['name'] ?? ''));
+                $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/negotiate/counter') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $quoteNo = strtoupper(trim((string) ($_POST['quote_no'] ?? '')));
+                $service->counterOffer($rfqNo, $quoteNo, (float) ($_POST['amount'] ?? 0), (string) ($_POST['message'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '还价已提交，等待供应商响应');
+                $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/negotiate/respond') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $quoteNo = strtoupper(trim((string) ($_POST['quote_no'] ?? '')));
+                $service->respondOffer($rfqNo, $quoteNo, (string) ($_POST['decision'] ?? 'decline'), (float) ($_POST['amount'] ?? 0), (string) ($_POST['message'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '议价响应已提交');
+                $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/deposit/pay') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $supplierId = (int) ($viewer['id'] ?? 0);
+                $result = (new DemandDepositPaymentService(Database::pdo()))->pay($rfqNo, $supplierId, $supplierId, (string) ($_POST['channel'] ?? 'sandbox'));
+                Cui::flash('demand_notice', '保证金支付成功，已确认可报价');
+                $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/deposit/refund') {
+                $rfqNo = strtoupper(trim((string) ($_POST['rfq_no'] ?? '')));
+                $supplierId = (int) ($_POST['supplier_id'] ?? 0);
+                $result = (new DemandDepositPaymentService(Database::pdo()))->refund($rfqNo, $supplierId, (int) ($viewer['id'] ?? 0));
+                Cui::flash('demand_notice', '保证金已退款');
+                $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo);
+            } elseif ($path === '/demands/notifications/read') {
+                $id = (int) ($_POST['id'] ?? 0);
+                $service->markNotificationRead($id, (int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? ''));
+                $redirect = '/demands/notifications';
+            } elseif ($path === '/demands/notifications/read-all') {
+                $service->markAllNotificationsRead((int) ($viewer['id'] ?? 0), (string) ($viewer['role'] ?? ''));
+                Cui::flash('demand_notice', '通知已全部标记已读');
+                $redirect = '/demands/notifications';
             } else {
                 throw new InvalidArgumentException('未知需求动作');
             }
