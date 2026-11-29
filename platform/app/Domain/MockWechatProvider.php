@@ -54,7 +54,7 @@ final class MockWechatProvider implements PaymentProviderInterface
         return ['headers' => $headers, 'payload' => $payload];
     }
 
-    public function verifyNotify(array $headers, array $payload): bool
+    public function verifyNotify(array $headers, array $payload, ?string $rawBody = null): bool
     {
         $timestamp = (string) ($headers['Wechatpay-Timestamp'] ?? $headers['wechatpay-timestamp'] ?? '');
         $nonce = (string) ($headers['Wechatpay-Nonce'] ?? $headers['wechatpay-nonce'] ?? '');
@@ -62,7 +62,7 @@ final class MockWechatProvider implements PaymentProviderInterface
         return $timestamp !== '' && $nonce !== '' && $signature !== '' && hash_equals($this->sign($timestamp, $nonce, $payload), $signature);
     }
 
-    public function parseNotify(array $headers, array $payload): array
+    public function parseNotify(array $headers, array $payload, ?string $rawBody = null): array
     {
         $resource = (array) ($payload['resource'] ?? []);
         return [

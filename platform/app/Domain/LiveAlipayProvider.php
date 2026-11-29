@@ -48,7 +48,7 @@ final class LiveAlipayProvider implements PaymentProviderInterface
         throw new RuntimeException('真实支付宝回调由支付宝发起，不使用模拟回调载荷');
     }
 
-    public function verifyNotify(array $headers, array $payload): bool
+    public function verifyNotify(array $headers, array $payload, ?string $rawBody = null): bool
     {
         $sign = (string) ($payload['sign'] ?? '');
         if ($sign === '') { return false; }
@@ -58,7 +58,7 @@ final class LiveAlipayProvider implements PaymentProviderInterface
         return openssl_verify($data, base64_decode($sign, true) ?: '', $publicKey, OPENSSL_ALGO_SHA256) === 1;
     }
 
-    public function parseNotify(array $headers, array $payload): array
+    public function parseNotify(array $headers, array $payload, ?string $rawBody = null): array
     {
         return ['out_trade_no' => (string) ($payload['out_trade_no'] ?? ''), 'trade_no' => (string) ($payload['trade_no'] ?? ''), 'amount' => (float) ($payload['total_amount'] ?? 0), 'success' => in_array((string) ($payload['trade_status'] ?? ''), ['TRADE_SUCCESS', 'TRADE_FINISHED'], true), 'raw' => $payload];
     }

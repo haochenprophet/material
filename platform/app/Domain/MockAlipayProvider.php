@@ -47,13 +47,13 @@ final class MockAlipayProvider implements PaymentProviderInterface
         return ['headers' => ['X-Mock-Alipay-Signature' => (string) $payload['sign'], 'Content-Type' => 'application/x-www-form-urlencoded'], 'payload' => $payload];
     }
 
-    public function verifyNotify(array $headers, array $payload): bool
+    public function verifyNotify(array $headers, array $payload, ?string $rawBody = null): bool
     {
         $sign = (string) ($headers['X-Mock-Alipay-Signature'] ?? $headers['x-mock-alipay-signature'] ?? ($payload['sign'] ?? ''));
         return $sign !== '' && hash_equals($this->sign($payload), $sign);
     }
 
-    public function parseNotify(array $headers, array $payload): array
+    public function parseNotify(array $headers, array $payload, ?string $rawBody = null): array
     {
         return [
             'out_trade_no' => (string) ($payload['out_trade_no'] ?? ''),

@@ -112,11 +112,11 @@ final class MockPaymentGatewayService
     }
 
     /** @param array<string,string> $headers @param array<string,mixed> $payload @return array<string,mixed> */
-    public function handleNotify(string $providerCode, array $headers, array $payload): array
+    public function handleNotify(string $providerCode, array $headers, array $payload, ?string $rawBody = null): array
     {
         $provider = $this->provider($providerCode);
-        $valid = $provider->verifyNotify($headers, $payload);
-        $parsed = $provider->parseNotify($headers, $payload);
+        $valid = $provider->verifyNotify($headers, $payload, $rawBody);
+        $parsed = $provider->parseNotify($headers, $payload, $rawBody);
         $outTradeNo = (string) ($parsed['out_trade_no'] ?? '');
         $this->logNotify($providerCode, $outTradeNo, $headers, $payload, $valid);
         if (!$valid) { throw new RuntimeException('支付回调验签失败'); }

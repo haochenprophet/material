@@ -823,7 +823,7 @@ POST /demands/pay/notify/{provider}
 ```text
 php platform/tests/demand-center.php     103 PASS
 php platform/tests/demand-center-ui.php  26 PASS
-php platform/tests/payment-live.php      12 PASS
+php platform/tests/payment-live.php      13 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试
 php platform/bin/demand-ai-parse.php      AI 需求解析

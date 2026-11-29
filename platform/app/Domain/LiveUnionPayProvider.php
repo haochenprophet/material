@@ -44,7 +44,7 @@ final class LiveUnionPayProvider implements PaymentProviderInterface
         throw new RuntimeException('真实银联回调由银联发起，不使用模拟回调载荷');
     }
 
-    public function verifyNotify(array $headers, array $payload): bool
+    public function verifyNotify(array $headers, array $payload, ?string $rawBody = null): bool
     {
         $signature = (string) ($payload['signature'] ?? '');
         if ($signature === '') { return false; }
@@ -54,7 +54,7 @@ final class LiveUnionPayProvider implements PaymentProviderInterface
         return openssl_verify($data, base64_decode($signature, true) ?: '', $publicKey, OPENSSL_ALGO_SHA256) === 1;
     }
 
-    public function parseNotify(array $headers, array $payload): array
+    public function parseNotify(array $headers, array $payload, ?string $rawBody = null): array
     {
         return [
             'out_trade_no' => (string) ($payload['orderId'] ?? ''), 'trade_no' => (string) ($payload['queryId'] ?? ''),

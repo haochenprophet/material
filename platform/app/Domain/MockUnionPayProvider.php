@@ -49,13 +49,13 @@ final class MockUnionPayProvider implements PaymentProviderInterface
         return ['headers' => ['X-Mock-UnionPay-Signature' => (string) $payload['signature'], 'Content-Type' => 'application/x-www-form-urlencoded'], 'payload' => $payload];
     }
 
-    public function verifyNotify(array $headers, array $payload): bool
+    public function verifyNotify(array $headers, array $payload, ?string $rawBody = null): bool
     {
         $signature = (string) ($headers['X-Mock-UnionPay-Signature'] ?? $headers['x-mock-unionpay-signature'] ?? ($payload['signature'] ?? ''));
         return $signature !== '' && hash_equals($this->sign($payload), $signature);
     }
 
-    public function parseNotify(array $headers, array $payload): array
+    public function parseNotify(array $headers, array $payload, ?string $rawBody = null): array
     {
         return [
             'out_trade_no' => (string) ($payload['orderId'] ?? ''),

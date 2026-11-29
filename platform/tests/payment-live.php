@@ -73,6 +73,10 @@ $parsed = $wx->parseNotify($headers, $payload);
 pl_check('微信 APIv3 回调验签与 AES-GCM 解密', ($parsed['out_trade_no'] ?? '') === 'WX-LIVE-1' && (float) ($parsed['amount'] ?? 0) === 100.5 && !empty($parsed['success']));
 $tampered = $payload; $tampered['event_type'] = 'OTHER';
 pl_check('微信回调防篡改', $wx->verifyNotify($headers, $tampered) === false);
+$rawSpaced = str_replace(':', ': ', $body);
+$spacedSig = ''; openssl_sign($ts . "\n" . $nonceHeader . "\n" . $rawSpaced . "\n", $spacedSig, $privatePem, OPENSSL_ALGO_SHA256);
+$spacedHeaders = ['wechatpay-timestamp' => $ts, 'wechatpay-nonce' => $nonceHeader, 'wechatpay-signature' => base64_encode($spacedSig)];
+pl_check('微信回调原始报文验签', $wx->verifyNotify($spacedHeaders, $payload, $rawSpaced) === true && $wx->verifyNotify($spacedHeaders, $payload) === false);
 
 // 银联全渠道：表单签名 + 后台通知验签
 $upConfig = ['mer_id' => 'UP-TEST-MER', 'cert_path' => $privateFile, 'cert_password' => '', 'public_cert_path' => $publicFile, 'cert_id' => 'UP-CERT', 'gateway' => 'https://gateway.95516.com/gateway/api/frontTransReq.do'];

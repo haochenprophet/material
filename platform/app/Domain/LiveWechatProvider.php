@@ -55,21 +55,21 @@ final class LiveWechatProvider implements PaymentProviderInterface
         throw new RuntimeException('真实微信支付回调由微信支付发起，不使用模拟回调载荷');
     }
 
-    public function verifyNotify(array $headers, array $payload): bool
+    public function verifyNotify(array $headers, array $payload, ?string $rawBody = null): bool
     {
         $timestamp = (string) ($headers['wechatpay-timestamp'] ?? $headers['Wechatpay-Timestamp'] ?? '');
         $nonce = (string) ($headers['wechatpay-nonce'] ?? $headers['Wechatpay-Nonce'] ?? '');
         $signature = (string) ($headers['wechatpay-signature'] ?? $headers['Wechatpay-Signature'] ?? '');
         if ($timestamp === '' || $nonce === '' || $signature === '') { return false; }
-        $body = json_encode($payload, JSON_UNESCAPED_UNICODE);
+        $body = $rawBody ?? json_encode($payload, JSON_UNESCAPED_UNICODE);
         $platformKey = $this->readPublicKey('platform_cert_path');
         if ($platformKey === '') { return false; }
         return openssl_verify($timestamp . "\n" . $nonce . "\n" . $body . "\n", base64_decode($signature, true) ?: '', $platformKey, OPENSSL_ALGO_SHA256) === 1;
     }
 
-    public function parseNotify(array $headers, array $payload): array
+    public function parseNotify(array $headers, array $payload, ?string $rawBody = null): array
     {
-        if (!$this->verifyNotify($headers, $payload)) { throw new RuntimeException('微信回调验签失败'); }
+        if (!$this->verifyNotify($headers, $payload, $rawBody)) { throw new RuntimeException('微信回调验签失败'); }
         $resource = (array) ($payload['resource'] ?? []);
         $plain = $this->decryptResource($resource);
         return [

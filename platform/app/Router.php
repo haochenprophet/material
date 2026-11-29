@@ -329,7 +329,7 @@ final class CuiRouter
             $payload = $_POST;
             if ($payload === [] && $raw !== '') { $decoded = json_decode($raw, true); if (is_array($decoded)) { $payload = $decoded; } }
             try {
-                (new MockPaymentGatewayService(Database::pdo()))->handleNotify(strtolower($m[1]), $headers, $payload);
+                (new MockPaymentGatewayService(Database::pdo()))->handleNotify(strtolower($m[1]), $headers, $payload, $raw);
                 header('Content-Type: text/plain; charset=utf-8');
                 echo ($m[1] === 'wechat' ? '{"code":"SUCCESS","message":"成功"}' : 'success');
             } catch (Throwable $e) {

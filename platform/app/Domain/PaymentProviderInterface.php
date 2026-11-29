@@ -21,8 +21,8 @@ interface PaymentProviderInterface
     public function notifyPayload(array $order): array;
 
     /** @param array<string,string> $headers @param array<string,mixed> $payload */
-    public function verifyNotify(array $headers, array $payload): bool;
+    public function verifyNotify(array $headers, array $payload, ?string $rawBody = null): bool;
 
     /** @param array<string,string> $headers @param array<string,mixed> $payload @return array<string,mixed> */
-    public function parseNotify(array $headers, array $payload): array;
+    public function parseNotify(array $headers, array $payload, ?string $rawBody = null): array;
 }
