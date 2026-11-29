@@ -2,8 +2,10 @@
 declare(strict_types=1);
 $orders = DemoData::orders();
 $buyerFinance = null;
+$buyerOverview = null;
 if (Database::configured()) {
     try { $buyerFinance = (new PdoFinanceRepository(Database::pdo()))->buyerSummary(Auth::id()); } catch (Throwable) { $buyerFinance = null; }
+    try { $buyerOverview = (new BuyerAccountOverviewService(Database::pdo()))->overview((int) (Auth::id() ?? 0)); } catch (Throwable) { $buyerOverview = null; }
 }
 
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '买家中心']]);
@@ -27,11 +29,22 @@ if (Auth::check()) {
 }
 
 echo '<div class="kpis account-kpis">';
-echo CuiKpi::render('128', 'BOM 行', '+12 本周');
-echo CuiKpi::render('4', '进行中项目', '2 个待报价');
-echo CuiKpi::render('12', '订单', '3 个待收货');
-echo CuiKpi::render('A', '买家信用', '履约良好');
-echo '</div>';
+if (is_array($buyerOverview)) {
+    echo CuiKpi::render((string) $buyerOverview['pending_demands'], '待完善需求', '审核前需补齐信息');
+    echo CuiKpi::render((string) $buyerOverview['pending_quotes'], '待处理报价', '供应商已报价');
+    echo CuiKpi::render((string) $buyerOverview['active_orders'], '进行中订单', '待确认/待收货');
+    echo CuiKpi::render((string) $buyerOverview['pending_payments'], '待支付', '点击进入财务');
+    echo '</div>';
+    echo '<div class="account-next"><div><b>下一步：' . CuiHtml::e((string) $buyerOverview['next']['label']) . '</b>';
+    if (($buyerOverview['latest_demand']['title'] ?? '') !== '') { echo '<span>最近需求：' . CuiHtml::e((string) $buyerOverview['latest_demand']['title']) . ' · ' . CuiHtml::e((string) ($buyerOverview['latest_demand']['status'] ?? '')) . '</span>'; }
+    echo '</div><a class="btn btn-primary" href="' . Cui::url((string) $buyerOverview['next']['href']) . '">立即处理 →</a></div>';
+} else {
+    echo CuiKpi::render('128', 'BOM 表', '+12 本周');
+    echo CuiKpi::render('4', '进行中项目', '2 个待报价');
+    echo CuiKpi::render('12', '订单', '3 个待收货');
+    echo CuiKpi::render('A', '买家信用', '履约良好');
+    echo '</div>';
+}
 
 if (is_array($buyerFinance)) {
     $bf = $buyerFinance;
