@@ -32,6 +32,18 @@ if ($q !== '' && $supplierRows !== []) {
         return mb_stripos($haystack, $q) !== false;
     }));
 }
+$riskFilter = trim((string) ($_GET['risk'] ?? ''));
+if ($riskFilter !== '' && $supplierRows !== []) {
+    $supplierRows = array_values(array_filter($supplierRows, static function (array $s) use ($qualifications, $riskFilter): bool {
+        foreach ($qualifications[(int) $s['id']] ?? [] as $qualification) {
+            $until = strtotime((string) ($qualification['valid_until'] ?? ''));
+            if ($until === false) { continue; }
+            if ($riskFilter === 'expired' && $until < time()) { return true; }
+            if ($riskFilter === 'near' && $until >= time() && $until < time() + 86400 * 30) { return true; }
+        }
+        return false;
+    }));
+}
 $notice = Cui::flash('supplier_notice');
 $error = Cui::flash('supplier_error');
 
@@ -54,6 +66,7 @@ foreach ($qualifications as $qualificationRows) {
     }
 }
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $summary['suppliers'] . '</b><span>供应商</span><em>档案</em></div><div class="kpi"><b>' . (int) $summary['qualified'] . '</b><span>已准入</span><em>qualified/active</em></div><div class="kpi"><b>' . (int) $summary['valid_qualifications'] . '</b><span>有效资质</span><em>证书</em></div><div class="kpi"><b>' . $expiredQualifications . '</b><span>资质已过期</span><em>需更新</em></div><div class="kpi"><b>' . $nearExpiryQualifications . '</b><span>30 天内到期</span><em>提前续证</em></div><div class="kpi"><b>' . number_format((float) $summary['avg_rating'], 2) . '</b><span>平均评分</span><em>0–5</em></div></div>';
+echo '<p class="hint"><a class="link" href="' . Cui::url('/suppliers?risk=expired') . '">只看资质已过期</a> · <a class="link" href="' . Cui::url('/suppliers?risk=near') . '">只看 30 天内到期</a>' . ($riskFilter !== '' ? ' · <a class="link" href="' . Cui::url('/suppliers') . '">清除风险筛选</a>' : '') . '</p>';
 
 echo '<div class="dev-columns"><section class="service-panel"><div class="section-head"><h3>新建供应商</h3><span>编码唯一</span></div>';
 if (!Auth::check()) { echo '<p class="hint">需要登录。</p>'; } else {
