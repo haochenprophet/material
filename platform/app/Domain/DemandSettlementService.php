@@ -48,7 +48,9 @@ final class DemandSettlementService
         if ($row === null) { throw new RuntimeException('结算单不存在'); }
         if ((string) $row['status'] !== 'approved') { throw new RuntimeException('只有已复核结算可以放款'); }
         $this->pdo->prepare("UPDATE sc_demand_settlement SET status='paid',paid_at=?,updated_at=? WHERE id=?")->execute([date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $id]);
-        return $this->find($id) ?? [];
+        $paid = $this->find($id) ?? [];
+        $this->postPayoutEntry($paid);
+        return $paid;
     }
 
     /** @return array<string,mixed>|null */
@@ -67,5 +69,27 @@ final class DemandSettlementService
     public function list(int $limit = 50): array
     {
         try { return $this->pdo->query('SELECT * FROM sc_demand_settlement ORDER BY id DESC LIMIT ' . max(1, min(200, $limit)))->fetchAll(PDO::FETCH_ASSOC) ?: []; } catch (Throwable) { return []; }
+    }
+
+    /** 放款凭证：借应付-卖家，贷支付机构备付金，贷佣金收入。 @param array<string,mixed> $settlement */
+    private function postPayoutEntry(array $settlement): void
+    {
+        $gross = round((float) ($settlement['gross_amount'] ?? 0), 2);
+        $net = round((float) ($settlement['net_amount'] ?? 0), 2);
+        $commission = round((float) ($settlement['commission'] ?? 0), 2);
+        if ($gross <= 0) { return; }
+        $accounts = [];
+        try {
+            $stmt = $this->pdo->prepare('SELECT id,code FROM ledger_account WHERE code IN (\'2202\',\'1001\',\'6002\')');
+            $stmt->execute();
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) { $accounts[(string) $row['code']] = (int) $row['id']; }
+        } catch (Throwable) { return; }
+        if (!isset($accounts['2202'], $accounts['1001'], $accounts['6002'])) { return; }
+        $lines = [
+            ['account_id' => $accounts['2202'], 'debit' => $gross, 'credit' => 0],
+            ['account_id' => $accounts['1001'], 'debit' => 0, 'credit' => $net],
+            ['account_id' => $accounts['6002'], 'debit' => 0, 'credit' => $commission],
+        ];
+        try { (new PdoLedgerRepository($this->pdo))->post('demand-settlement-pay:' . (string) ($settlement['settlement_no'] ?? ''), 'demand_settlement', (string) ($settlement['settlement_no'] ?? ''), $lines); } catch (Throwable) { /* 总账不可用不阻断放款 */ }
     }
 }

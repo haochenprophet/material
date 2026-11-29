@@ -51,7 +51,7 @@ $pdo->exec("CREATE TABLE sc_notification_outbox (id INTEGER PRIMARY KEY AUTOINCR
 $pdo->exec("CREATE TABLE ledger_voucher (id INTEGER PRIMARY KEY AUTOINCREMENT, entry_no TEXT NOT NULL UNIQUE, event_key TEXT NOT NULL UNIQUE, biz_type TEXT NOT NULL, biz_id TEXT NOT NULL, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'posted', posted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, reversed_by TEXT)");
 $pdo->exec("CREATE TABLE ledger_entry (id INTEGER PRIMARY KEY AUTOINCREMENT, entry_no TEXT NOT NULL, line_no INTEGER NOT NULL, account_id INTEGER NOT NULL, debit REAL NOT NULL DEFAULT 0, credit REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', biz_type TEXT NOT NULL DEFAULT '', biz_id TEXT NOT NULL DEFAULT '')");
 $pdo->exec("CREATE TABLE ledger_account (id INTEGER PRIMARY KEY, code TEXT NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
-$pdo->exec("INSERT INTO ledger_account (id,code,name,type) VALUES (1,'1001','支付机构备付金','asset'),(4,'2202','应付账款-卖家','liability')");
+$pdo->exec("INSERT INTO ledger_account (id,code,name,type) VALUES (1,'1001','支付机构备付金','asset'),(4,'2202','应付账款-卖家','liability'),(8,'6002','主营业务收入-佣金','revenue')");
 $pdo->exec("CREATE TABLE sc_ledger_period (period TEXT NOT NULL PRIMARY KEY, status TEXT NOT NULL DEFAULT 'open', closed_at TEXT, closed_by INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_invoice (id INTEGER PRIMARY KEY AUTOINCREMENT, invoice_no TEXT NOT NULL UNIQUE, bill_no TEXT NOT NULL, rfq_no TEXT NOT NULL, invoice_type TEXT NOT NULL DEFAULT 'blue', original_invoice_no TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, tax_amount REAL NOT NULL DEFAULT 0, title TEXT NOT NULL DEFAULT '', tax_no TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'issued', reason TEXT NOT NULL DEFAULT '', issued_by INTEGER NOT NULL DEFAULT 0, issued_at TEXT NOT NULL, created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_billing_refund (id INTEGER PRIMARY KEY AUTOINCREMENT, bill_no TEXT NOT NULL, rfq_no TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0, reason TEXT NOT NULL DEFAULT '', actor_id INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)");
@@ -482,8 +482,10 @@ dc_check('自动开票合规保护与执行', ($autoInvoice['issued'] ?? []) !==
 $settlementService = new DemandSettlementService($pdo);
 $settlement = $settlementService->createFromBill($autoBill, $financeRole);
 $settlementApproved = $settlementService->approve((int) ($settlement['id'] ?? 0), $financeRole);
+$settleLedgerBefore = (int) $pdo->query('SELECT COUNT(*) FROM ledger_entry')->fetchColumn();
 $settlementPaid = $settlementService->pay((int) ($settlement['id'] ?? 0), $financeRole);
-dc_check('需求结算复核与放款', ($settlement['status'] ?? '') === 'draft' && (float) ($settlement['commission'] ?? 0) === 5.0 && ($settlementApproved['status'] ?? '') === 'approved' && ($settlementPaid['status'] ?? '') === 'paid');
+$settleLedgerAfter = (int) $pdo->query('SELECT COUNT(*) FROM ledger_entry')->fetchColumn();
+dc_check('需求结算复核与放款', ($settlement['status'] ?? '') === 'draft' && (float) ($settlement['commission'] ?? 0) === 5.0 && ($settlementApproved['status'] ?? '') === 'approved' && ($settlementPaid['status'] ?? '') === 'paid' && $settleLedgerAfter >= $settleLedgerBefore + 3);
 $settleAutoBill = 'BILL-SETTLE-AUTO';
 $pdo->prepare("INSERT INTO sc_demand_billing (bill_no,rfq_no,contract_no,order_no,buyer_id,seller_name,amount,currency,tax_rate,tax_amount,status,paid_amount,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'paid',?,?,?)")
     ->execute([$settleAutoBill, $batchRfq, '', 'SO-SETTLE-AUTO', 7, '自动结算供应商', 200, 'CNY', 0.13, 23, 200, date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
