@@ -264,6 +264,27 @@ if (($model['credit_control'] ?? []) !== []) {
     }
     echo '</div>';
 }
+if (($model['collection_tasks'] ?? []) !== []) {
+    $canManage = in_array((string) ($model['viewer']['role'] ?? ''), ['admin', 'finance'], true);
+    echo '<div class="service-panel"><div class="section-head"><h2>逾期催收任务</h2><span>分级催收 · 承诺还款 · 关闭</span></div>';
+    $rows = [];
+    foreach ($model['collection_tasks'] as $task) { $rows[] = [CuiHtml::e((string) ($task['bill_no'] ?? '')), (int) ($task['overdue_days'] ?? 0), Cui::money((float) ($task['outstanding'] ?? 0)), 'L' . (int) ($task['level'] ?? 1), CuiBadge::render((string) ($task['status'] ?? ''), (string) ($task['status'] ?? '') === 'closed' ? 'ok' : 'warn'), (int) ($task['assignee_id'] ?? 0), CuiHtml::e((string) ($task['promise_date'] ?? '—'))]; }
+    echo '<div class="table-wrap">' . CuiTable::render(['账单', '逾期天数', '未收金额', '等级', '状态', '处理人', '承诺还款'], $rows) . '</div>';
+    if ($canManage) {
+        echo '<form method="post" action="' . Cui::url('/demands/collection/run') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '扫描逾期并催收', 'type' => 'submit']) . '</form>';
+        foreach (array_slice($model['collection_tasks'], 0, 5) as $task) {
+            if ((string) ($task['status'] ?? '') === 'closed') { continue; }
+            echo '<form method="post" action="' . Cui::url('/demands/collection/status') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="task_id" value="' . (int) $task['id'] . '">'
+                . '<span>' . CuiHtml::e((string) $task['bill_no']) . '</span>'
+                . '<select class="input" name="status"><option value="contacted">已联系</option><option value="promised">承诺还款</option><option value="closed">关闭</option></select>'
+                . '<input class="input" type="date" name="promise_date">'
+                . '<input class="input" name="note" placeholder="备注">'
+                . CuiButton::render(['label' => '更新', 'type' => 'submit']) . '</form>';
+        }
+    }
+    echo '</div>';
+}
 if (($model['bank_statements'] ?? []) !== []) {
     echo '<div class="service-panel"><div class="section-head"><h2>银行流水对账</h2><span>自动匹配 / 差异池</span></div>';
     $rows = [];

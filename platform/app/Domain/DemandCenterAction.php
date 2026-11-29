@@ -212,7 +212,15 @@ final class DemandCenterAction
             } elseif ($path === '/demands/automation/run') {
                 $result = (new DemandAutomationScheduler(Database::pdo()))->run('ui', true, null, (int) ($viewer['id'] ?? 0));
                 $out = $result['result'] ?? [];
-                Cui::flash('demand_notice', '自动化 ' . $result['run_no'] . ' 完成：冻结买家 ' . (int) ($out['credit_freeze']['frozen'] ?? 0) . '，匹配流水 ' . (int) ($out['bank_reconcile']['matched'] ?? 0) . '，差异 ' . (int) ($out['bank_reconcile']['exceptions'] ?? 0));
+                Cui::flash('demand_notice', '自动化 ' . $result['run_no'] . ' 完成：冻结买家 ' . (int) ($out['credit_freeze']['frozen'] ?? 0) . '，匹配流水 ' . (int) ($out['bank_reconcile']['matched'] ?? 0) . '，催收任务 ' . (int) ($out['collection']['created'] ?? 0));
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/collection/run') {
+                $result = (new DemandCollectionService(Database::pdo()))->scan(true);
+                Cui::flash('demand_notice', '催收扫描完成：新建 ' . (int) $result['created'] . '，更新 ' . (int) $result['updated'] . '，通知 ' . (int) $result['notified']);
+                $redirect = '/demands/finance';
+            } elseif ($path === '/demands/collection/status') {
+                (new DemandCollectionService(Database::pdo()))->updateStatus((int) ($_POST['task_id'] ?? 0), (string) ($_POST['status'] ?? 'contacted'), (int) ($viewer['id'] ?? 0), (string) ($_POST['promise_date'] ?? '') ?: null, (string) ($_POST['note'] ?? ''));
+                Cui::flash('demand_notice', '催收任务已更新');
                 $redirect = '/demands/finance';
             } elseif ($path === '/demands/bank/assign') {
                 (new DemandBankReconcileService(Database::pdo()))->assignException((int) ($_POST['exception_id'] ?? 0), (int) ($viewer['id'] ?? 0));

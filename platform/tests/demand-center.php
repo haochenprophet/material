@@ -63,6 +63,7 @@ $pdo->exec("CREATE TABLE sc_demand_bank_statement (id INTEGER PRIMARY KEY AUTOIN
 $pdo->exec("CREATE TABLE sc_demand_automation_run (id INTEGER PRIMARY KEY AUTOINCREMENT, run_no TEXT NOT NULL UNIQUE, trigger_type TEXT NOT NULL DEFAULT 'manual', status TEXT NOT NULL DEFAULT 'running', started_at TEXT NOT NULL, finished_at TEXT, duration_ms INTEGER NOT NULL DEFAULT 0, metrics_json TEXT NOT NULL, error_message TEXT NOT NULL DEFAULT '', actor_id INTEGER NOT NULL DEFAULT 0)");
 $pdo->exec("CREATE TABLE sc_demand_bank_exception (id INTEGER PRIMARY KEY AUTOINCREMENT, statement_id INTEGER NOT NULL UNIQUE, bank_ref TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', assigned_to INTEGER NOT NULL DEFAULT 0, note TEXT NOT NULL DEFAULT '', resolution TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_demand_bad_debt_provision (id INTEGER PRIMARY KEY AUTOINCREMENT, period TEXT NOT NULL, buyer_id INTEGER NOT NULL DEFAULT 0, amount REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'posted', entry_no TEXT NOT NULL DEFAULT '', reversal_entry_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(period,buyer_id))");
+$pdo->exec("CREATE TABLE sc_demand_collection_task (id INTEGER PRIMARY KEY AUTOINCREMENT, bill_no TEXT NOT NULL UNIQUE, rfq_no TEXT NOT NULL DEFAULT '', buyer_id INTEGER NOT NULL DEFAULT 0, overdue_days INTEGER NOT NULL DEFAULT 0, outstanding REAL NOT NULL DEFAULT 0, level INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT 'open', assignee_id INTEGER NOT NULL DEFAULT 0, promise_date TEXT, note TEXT NOT NULL DEFAULT '', last_notified_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_payment_gateway_order (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL UNIQUE, payment_no TEXT NOT NULL DEFAULT '', bill_no TEXT NOT NULL DEFAULT '', rfq_no TEXT NOT NULL DEFAULT '', amount REAL NOT NULL DEFAULT 0, currency TEXT NOT NULL DEFAULT 'CNY', status TEXT NOT NULL DEFAULT 'created', trade_no TEXT NOT NULL DEFAULT '', pay_url TEXT NOT NULL DEFAULT '', raw_request TEXT NOT NULL DEFAULT '{}', raw_response TEXT NOT NULL DEFAULT '{}', paid_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_payment_gateway_notify (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL, headers_json TEXT NOT NULL, payload_json TEXT NOT NULL, signature_valid INTEGER NOT NULL DEFAULT 0, processed INTEGER NOT NULL DEFAULT 0, message TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)");
 $pdo->exec("CREATE TABLE sc_payment_gateway_refund (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, out_trade_no TEXT NOT NULL, refund_no TEXT NOT NULL UNIQUE, amount REAL NOT NULL DEFAULT 0, reason TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'success', trade_no TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)");
@@ -463,6 +464,12 @@ $cardHtml = CuiProductCard::render(['id' => 'p1', 'title' => 'TE 连接器', 'sp
 dc_check('搜索结果卡展示交期', str_contains($cardHtml, '交期 3 天'));
 $channelRecon = (new PaymentChannelReconcileService($pdo))->reconcile();
 dc_check('支付渠道对账', is_array($channelRecon) && array_key_exists('findings', $channelRecon) && array_key_exists('gateway_paid', $channelRecon) && array_key_exists('clean', $channelRecon));
+$pdo->prepare("UPDATE sc_demand_receivable SET due_date='2026-01-01' WHERE bill_no=?")->execute([$billNo]);
+$collection = new DemandCollectionService($pdo);
+$collectionScan = $collection->scan(true);
+$collectionTasks = $collection->list(10);
+$collection->updateStatus((int) ($collectionTasks[0]['id'] ?? 0), 'promised', 1, date('Y-m-d', time() + 86400 * 7), '客户承诺下周还款');
+dc_check('逾期催收任务与状态更新', ($collectionScan['created'] ?? 0) >= 1 && $collectionTasks !== [] && ($collection->find($billNo)['status'] ?? '') === 'promised');
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
