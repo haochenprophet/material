@@ -95,7 +95,7 @@ views/pages/demand-center.php                 需求广场 + 发布表单 + 详�
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
 tests/demand-center.php                        repo/service 133 项
-tests/demand-center-ui.php                     页面渲染 32 项
+tests/demand-center-ui.php                     页面渲染 34 项
 ```
 
 路由：
@@ -822,14 +822,16 @@ POST /demands/pay/notify/{provider}
    - 置信度；
    - 待补充警告。
 
-3. **需求中心交互**
-   - “AI 需求解析”输入框（可只填文字）；
-   - 可在同一表单内附加需求文档（CSV / XLSX / DOCX / PDF / TXT，≤8MB，≤2000 行）；
+3. **需求中心交互（UI 2.0：标题行工具条 + 业务流指引）**
+   - 标题行右侧即工具条：`选择需求文档`（附文件框）+ `AI 解析`，文件选择与解析入口不再分散在表单底部；
+   - 标题下方给出业务流方向：`填写或上传 → 解析预览 → 确认发布 → 平台审核 → 供应商承接报价`，
+     草稿存在时第 3 步高亮，并提示“草稿确认前不会创建需求 / 文档批次可整批回滚”；
+   - 左侧“文字描述（可选）”带字数统计，右侧“上传需求文档”卡片列出格式、上限、自动处理与产出（信息型，不是纯输入指引）；
+   - 文档草稿：标题 + `草稿` 徽标 + 置信度/需求/物料行/合并行/待修正 摘要 + 明细表（多需求带“需求”分组列，仅预览前 20 行）；
    - 文本文稿：解析预览表 → 确认发布需求 → 丢弃；
-   - 文档草稿：预览文件名称、需求条数、物料行、自动合并行与错误行；多需求时表格带“需求”分组列；
    - 文档草稿只提供「批量发布 N 条需求（可回滚）」：复用需求导入批次
      （`sc_demand_import_batch`），支持同文档重复上传幂等与整批回滚；
-   - 解析结果只作为草稿，不自动绕过审核。
+   - 交互增强：选择/拖拽文件后按钮显示文件名与大小；提交时按钮进入 loading；进度条（步骤条）实时反映当前阶段。
 
 4. **CLI**
    ```powershell
@@ -856,7 +858,7 @@ POST /demands/pay/notify/{provider}
 
 ```text
 php platform/tests/demand-center.php     133 PASS
-php platform/tests/demand-center-ui.php  32 PASS
+php platform/tests/demand-center-ui.php  34 PASS
 php platform/tests/payment-live.php      14 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试

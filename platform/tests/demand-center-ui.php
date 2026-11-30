@@ -21,8 +21,9 @@ require PLATFORM_PATH . '/views/pages/demand-center.php';
 $html = (string) ob_get_clean();
 dcu_check('页面标题与发布入口', str_contains($html, '需求中心 · 发布与承接') && str_contains($html, '发布采购需求'));
 dcu_check('批量导入与金额合计', str_contains($html, '上传需求文档批量生成') && str_contains($html, 'DOCX') && str_contains($html, 'PDF') && str_contains($html, '预览导入') && str_contains($html, '物料目标合计'));
-dcu_check('AI 需求解析入口', str_contains($html, 'AI 需求解析') && str_contains($html, '描述你的采购需求'));
-dcu_check('AI 需求解析支持附加上传文档', str_contains($html, 'name="ai_file"') && str_contains($html, 'enctype="multipart/form-data"') && str_contains($html, '批量解析') && str_contains($html, '≤2000 行'));
+dcu_check('AI 需求解析入口', str_contains($html, 'AI 需求解析') && str_contains($html, '填写或上传') && str_contains($html, '确认发布'));
+dcu_check('AI 需求解析业务流指向', str_contains($html, '平台审核') && str_contains($html, '供应商承接报价') && str_contains($html, '草稿确认前不会创建需求'));
+dcu_check('AI 需求解析支持附加上传文档', str_contains($html, 'name="ai_file"') && str_contains($html, 'enctype="multipart/form-data"') && str_contains($html, 'ai-file-pick') && str_contains($html, '≤2000 行') && str_contains($html, '下载标准 XLSX 模板') && str_contains($html, 'data-ai-drop'));
 $_SESSION['demand_ai_parse'] = [
     'title' => '连接器补货', 'category_key' => 'connector', 'deadline' => '2026-12-15',
     'lines' => [
@@ -37,6 +38,7 @@ require PLATFORM_PATH . '/views/pages/demand-center.php';
 $htmlAiDoc = (string) ob_get_clean();
 unset($_SESSION['demand_ai_parse']);
 dcu_check('AI 文档草稿预览与批量发布入口', str_contains($htmlAiDoc, '需求清单.xlsx') && str_contains($htmlAiDoc, '2 条需求 / 2 行物料') && str_contains($htmlAiDoc, '批量发布 2 条需求') && str_contains($htmlAiDoc, '/demands/ai/publish-batch') && str_contains($htmlAiDoc, 'MCU 补货'));
+dcu_check('AI 文档草稿状态与产出摘要', str_contains($htmlAiDoc, 'ai-draft-badge') && str_contains($htmlAiDoc, '草稿') && str_contains($htmlAiDoc, '置信度') && str_contains($htmlAiDoc, '物料行') && str_contains($htmlAiDoc, '待修正'));
 dcu_check('AI 文档草稿不再显示单条发布入口', !str_contains($htmlAiDoc, '/demands/ai/publish"'));
 dcu_check('需求列表与详情', str_contains($html, '需求列表') && str_contains($html, '技术规格与核心要素'));
 dcu_check('供应商承接与报价表单', str_contains($html, '承接需求') && str_contains($html, '提交报价'));

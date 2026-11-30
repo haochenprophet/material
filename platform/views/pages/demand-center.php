@@ -206,20 +206,59 @@ if (($model['reminders'] ?? []) !== []) {
 $aiDraft = $_SESSION['demand_ai_parse'] ?? null;
 $aiIsDocument = is_array($aiDraft) && (string) ($aiDraft['source'] ?? '') === 'document';
 $aiGroupCount = is_array($aiDraft) ? max(1, (int) ($aiDraft['groups'] ?? 1)) : 0;
-echo '<section class="service-panel demand-ai" id="demand-ai"><div class="section-head"><h2>AI 需求解析</h2><span>一句话或一份文档生成需求草稿，确认后发布</span></div>';
-echo '<form method="post" action="' . Cui::url('/demands/ai/parse') . '" enctype="multipart/form-data" class="demand-form">' . Cui::csrfField()
-    . '<label class="filter-group"><span>描述你的采购需求（可选，也可只上传文档）</span><textarea class="input" name="text" rows="3" placeholder="例：采购 TE 170364-1 连接器 5000 个，目标价 1.75 元，2026-12-15 到货；STM32F103C8T6 120 颗，目标价 9.8 元"></textarea></label>'
-    . '<label class="filter-group"><span>或附加需求文档批量解析（CSV / XLSX / DOCX / PDF / TXT，≤8MB，≤2000 行）</span><input class="input" type="file" name="ai_file" accept=".csv,.xlsx,.docx,.pdf,.txt,.md,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/pdf"></label>'
-    . '<div class="form-actions">' . CuiButton::render(['label' => 'AI 解析', 'variant' => 'primary', 'type' => 'submit']) . '<span class="hint">纯文字走离线规则；附文档时以文档为准，逐行识别并可批量发布、回滚。配置 AI_MODE=live 后可接大模型。</span></div></form>';
-if (is_array($aiDraft)) {
-    $aiHeadMeta = '置信度 ' . (int) ($aiDraft['confidence'] ?? 0) . '% · ' . $e((string) ($aiDraft['provider_label'] ?? ''));
-    if ($aiIsDocument) {
-        $aiHeadMeta .= ' · 文档 ' . $e((string) ($aiDraft['filename'] ?? '')) . ' · ' . $aiGroupCount . ' 条需求 / ' . (int) ($aiDraft['rows'] ?? 0) . ' 行物料'
-            . ((int) ($aiDraft['merged'] ?? 0) > 0 ? '（自动合并 ' . (int) $aiDraft['merged'] . ' 行重复物料）' : '');
-    } else {
-        $aiHeadMeta .= ' · 品类 ' . $e((string) ($aiDraft['category_key'] ?? '未识别'));
-    }
-    echo '<div class="ai-preview"><div class="ai-preview-head"><b>' . $e((string) ($aiDraft['title'] ?? '')) . '</b><span>' . $aiHeadMeta . '</span></div>';
+$aiRowCount = is_array($aiDraft) ? (int) ($aiDraft['rows'] ?? 0) : 0;
+$aiMergedCount = is_array($aiDraft) ? (int) ($aiDraft['merged'] ?? 0) : 0;
+$aiWarnings = is_array($aiDraft) ? array_values((array) ($aiDraft['warnings'] ?? [])) : [];
+$aiStep = is_array($aiDraft) ? 3 : 1;
+$aiSteps = [];
+foreach (['填写或上传', '解析预览', '确认发布', '平台审核', '供应商承接报价'] as $aiStepIndex => $aiStepLabel) {
+    $aiStepNo = $aiStepIndex + 1;
+    $aiSteps[] = ['label' => $aiStepLabel, 'done' => $aiStepNo < $aiStep, 'current' => $aiStepNo === $aiStep];
+}
+echo '<section class="service-panel demand-ai" id="demand-ai">';
+echo '<form method="post" action="' . Cui::url('/demands/ai/parse') . '" enctype="multipart/form-data" class="demand-form ai-form">' . Cui::csrfField();
+echo '<div class="section-head ai-head"><div class="ai-head-main">'
+    . '<h2>' . Cui::icon('scan') . 'AI 需求解析</h2>'
+    . '<p class="ai-sub">文字或需求文档 → 结构化草稿；发布后经平台审核进入需求广场，由供应商承接报价。</p>'
+    . '<div class="ai-tags"><span class="ai-tag">离线可用</span><span class="ai-tag">多需求一次发布</span><span class="ai-tag">批次可回滚</span></div>'
+    . '</div><div class="ai-tools">'
+    . '<label class="ai-file-pick" title="上传需求文档（CSV / XLSX / DOCX / PDF / TXT）">' . Cui::icon('upload')
+    . '<input class="ai-file-input" type="file" name="ai_file" data-ai-file accept=".csv,.xlsx,.docx,.pdf,.txt,.md,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/pdf">'
+    . '<span data-ai-file-label aria-live="polite">选择需求文档</span></label>'
+    . CuiButton::render(['label' => 'AI 解析', 'variant' => 'primary', 'type' => 'submit', 'icon' => 'scan'])
+    . '</div></div>';
+echo '<div class="ai-flow">' . CuiStepper::render($aiSteps)
+    . '<span class="ai-flow-note">草稿确认前不会创建需求' . (is_array($aiDraft) ? '；文档批次可在「我发布的」整批回滚' : '') . '</span></div>';
+echo '<div class="ai-grid"><div class="ai-input">'
+    . '<div class="ai-input-head"><label class="ai-label" for="ai-text">文字描述（可选）</label><span class="ai-counter" data-ai-counter>0 字</span></div>'
+    . '<textarea class="input" id="ai-text" name="text" rows="3" data-ai-text placeholder="例：采购 TE 170364-1 连接器 5000 个，目标价 1.75 元，2026-12-15 到货；STM32F103C8T6 120 颗，目标价 9.8 元"></textarea>'
+    . '<p class="ai-note">支持换行或分号分隔多条；自动识别标题、品类、料号、数量、单位、目标价、到货日；识别置信度与待补充项会在预览中标出。</p>'
+    . '</div><aside class="ai-aside" data-ai-drop><div class="ai-aside-head"><b>上传需求文档</b><span>批量识别</span></div>'
+    . '<ul class="ai-facts">'
+    . '<li><b>格式</b>CSV / XLSX / DOCX / PDF / TXT</li>'
+    . '<li><b>上限</b>单文件 ≤8MB，单次 ≤2000 行</li>'
+    . '<li><b>自动</b>表头识别、重复物料行合并、缺规格/品质兜底为“待补充”</li>'
+    . '<li><b>产出</b>按“需求标题”分组，可一次发布多条需求</li>'
+    . '</ul>'
+    . '<div class="ai-aside-foot"><a class="link" href="' . Cui::url('/demands/import/template') . '">下载标准 XLSX 模板</a>'
+    . '<span>也可把文件拖到本卡片</span><span>当前解析方式：离线规则（可接入大模型）</span></div></aside></div>';
+echo '</form>';
+if (!is_array($aiDraft)) {
+    echo '<p class="ai-empty">尚未解析：填写文字或选择文档后点「AI 解析」，草稿会显示在这里。</p>';
+} else {
+    $aiSourceText = $aiIsDocument
+        ? '文档 ' . $e((string) ($aiDraft['filename'] ?? '')) . ' · ' . $aiGroupCount . ' 条需求 / ' . $aiRowCount . ' 行物料' . ($aiMergedCount > 0 ? ' · 自动合并 ' . $aiMergedCount . ' 行' : '')
+        : '文字解析 · 品类 ' . $e((string) ($aiDraft['category_key'] ?? '未识别'));
+    echo '<div class="ai-result"><div class="ai-result-head"><div class="ai-result-title">'
+        . '<div class="ai-result-titleline"><b>' . $e((string) ($aiDraft['title'] ?? '')) . '</b><span class="ai-draft-badge">草稿</span></div>'
+        . '<span class="ai-result-sub">' . $aiSourceText . ' · ' . $e((string) ($aiDraft['provider_label'] ?? '')) . ' · ' . $e((string) ($aiDraft['parsed_at'] ?? '')) . '</span></div>'
+        . '<div class="ai-result-kpis">'
+        . '<span><b>' . (int) ($aiDraft['confidence'] ?? 0) . '%</b>置信度</span>'
+        . '<span><b>' . $aiGroupCount . '</b>需求</span>'
+        . '<span><b>' . $aiRowCount . '</b>物料行</span>'
+        . '<span><b>' . $aiMergedCount . '</b>合并行</span>'
+        . ($aiWarnings !== [] ? '<span class="is-warn"><b>' . count($aiWarnings) . '</b>待修正</span>' : '<span class="is-ok"><b>0</b>待修正</span>')
+        . '</div></div><div class="ai-result-body">';
     $aiShowGroup = $aiIsDocument && $aiGroupCount > 1;
     $aiHeaders = $aiShowGroup ? ['需求', '料号', '名称', '数量', '单位', '目标单价'] : ['料号', '名称', '数量', '单位', '目标单价'];
     $aiRows = [];
@@ -228,18 +267,22 @@ if (is_array($aiDraft)) {
         if ($aiShowGroup) { array_unshift($aiRow, $e((string) ($line['group_title'] ?? ''))); }
         $aiRows[] = $aiRow;
     }
-    echo CuiTable::render($aiHeaders, $aiRows);
-    $aiWarnings = (array) ($aiDraft['warnings'] ?? []);
+    echo CuiTable::render($aiHeaders, array_slice($aiRows, 0, 20));
+    if (count($aiRows) > 20) {
+        echo '<p class="ai-more">仅预览前 20 行，共 ' . count($aiRows) . ' 行；发布后可在需求/批次详情中查看全部物料行。</p>';
+    }
     if ($aiWarnings !== []) {
         echo '<div class="alert alert-warn">' . implode('<br>', array_map($e, array_slice($aiWarnings, 0, 10))) . (count($aiWarnings) > 10 ? '<br>……另有 ' . (count($aiWarnings) - 10) . ' 行有误，可改用「上传需求文档批量生成」查看逐行错误' : '') . '</div>';
     }
-    echo '<div class="form-actions">';
+    echo '</div><div class="ai-result-foot"><div class="ai-actions">';
     if ($aiIsDocument) {
         echo '<form method="post" action="' . Cui::url('/demands/ai/publish-batch') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '批量发布 ' . $aiGroupCount . ' 条需求（可回滚）', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
     } else {
         echo '<form method="post" action="' . Cui::url('/demands/ai/publish') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '确认发布需求', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
     }
-    echo '<form method="post" action="' . Cui::url('/demands/ai/discard') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '丢弃', 'type' => 'submit']) . '</form></div></div>';
+    echo '<form method="post" action="' . Cui::url('/demands/ai/discard') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '丢弃', 'type' => 'submit']) . '</form></div>'
+        . '<p class="ai-after">确认发布后：平台审核（运营按信用评级复核）→ 通过后展示在需求广场 → 供应商承接并报价' . ($aiIsDocument ? '；本次文档批次可在「我发布的」整批回滚。' : '。') . '</p>'
+        . '</div></div>';
 }
 echo '</section>';
 

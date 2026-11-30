@@ -2563,6 +2563,71 @@
     });
   }
 
+  function initDemandAiPanel() {
+    var form = document.querySelector('.ai-form');
+    if (!form) return;
+    var input = form.querySelector('[data-ai-file]');
+    var label = form.querySelector('[data-ai-file-label]');
+    var pick = form.querySelector('.ai-file-pick');
+    var drop = form.querySelector('[data-ai-drop]');
+    var text = form.querySelector('[data-ai-text]');
+    var counter = form.querySelector('[data-ai-counter]');
+
+    function humanSize(bytes) {
+      if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + 'MB';
+      return Math.max(1, Math.round(bytes / 1024)) + 'KB';
+    }
+
+    function showFile(files) {
+      if (!input || !label || !files || !files.length) return;
+      var file = files[0];
+      label.textContent = file.name + ' · ' + humanSize(file.size || 0);
+      if (pick) {
+        pick.classList.add('is-set');
+        pick.setAttribute('title', file.name);
+      }
+    }
+
+    if (input) {
+      input.addEventListener('change', function () { showFile(input.files); });
+    }
+
+    if (drop && input) {
+      ['dragenter', 'dragover'].forEach(function (evt) {
+        drop.addEventListener(evt, function (e) { e.preventDefault(); drop.classList.add('is-drag'); });
+      });
+      ['dragleave', 'dragend', 'drop'].forEach(function (evt) {
+        drop.addEventListener(evt, function (e) { e.preventDefault(); drop.classList.remove('is-drag'); });
+      });
+      drop.addEventListener('drop', function (e) {
+        var dt = e.dataTransfer;
+        if (!dt || !dt.files || !dt.files.length) return;
+        try {
+          var transfer = new DataTransfer();
+          transfer.items.add(dt.files[0]);
+          input.files = transfer.files;
+        } catch (err) {
+          return;
+        }
+        showFile(input.files);
+      });
+    }
+
+    if (text && counter) {
+      var sync = function () { counter.textContent = text.value.trim().length + ' 字'; };
+      text.addEventListener('input', sync);
+      sync();
+    }
+
+    var submit = form.querySelector('button[type="submit"]');
+    if (submit) {
+      form.addEventListener('submit', function () {
+        submit.classList.add('is-loading');
+        submit.setAttribute('aria-busy', 'true');
+      });
+    }
+  }
+
   window.CuiTradeUi = {
     ready: ready, isTyping: isTyping, cursorOf: cursorOf, cell: cell, codeCell: codeCell, linkCell: linkCell,
     initStatusTabs: initStatusTabs, initCreateShortcut: initCreateShortcut, initAsyncForms: initAsyncForms
@@ -2571,5 +2636,6 @@
   ready(function () {
     initPurchaseRequirements();
     initRfqQuotes();
+    initDemandAiPanel();
   });
 })();

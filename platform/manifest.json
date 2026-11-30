@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T18:30:56+08:00",
+    "generated_at": "2026-11-30T18:53:28+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5072,14 +5072,14 @@
             "mtime": "2026-11-30T00:27:18+08:00"
         },
         "docs/DEMAND-CENTER.md": {
-            "size": 33417,
-            "sha256": "397b13acece0d908cdfd84a9987548007575187b8e14a6c9e9c44fbe926a6b3f",
-            "mtime": "2026-11-30T18:24:52+08:00"
+            "size": 34023,
+            "sha256": "472491d4c6bfca589f4bbe00bbfb76ab2f5e5f5402d72af480412d44b0e22a5a",
+            "mtime": "2026-11-30T18:43:28+08:00"
         },
         "docs/DEMAND-DOCUMENT-IMPORT.md": {
-            "size": 4382,
-            "sha256": "d3e10e96fded2419ac77ba84143d043c07447f12114eacfc2e6c0d40572be132",
-            "mtime": "2026-11-30T18:29:31+08:00"
+            "size": 5288,
+            "sha256": "4b244084ea901a4c94430df435f3fb5855cc0f7abd6033e60324e94d03ec332a",
+            "mtime": "2026-11-30T18:43:40+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -6129,7 +6129,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T18:30:20+08:00"
+            "mtime": "2026-11-30T18:49:44+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7792,9 +7792,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 127098,
-            "sha256": "e947a18a75f41238c776501d980a0844cb019b842b8efe7d6ddb8a8c672fdfbb",
-            "mtime": "2026-11-30T11:10:05+08:00"
+            "size": 132942,
+            "sha256": "0f56699e95dd83726aff99f1940e1b653cb649550a78282596adeea57a3dd4f0",
+            "mtime": "2026-11-30T18:42:36+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -7862,9 +7862,9 @@
             "mtime": "2026-11-26T11:15:16+08:00"
         },
         "public/assets/js/app.js": {
-            "size": 102737,
-            "sha256": "e8551dfd4c33ef1490ef2c07444a2f609859aacc49e517b0c523158e2388fee7",
-            "mtime": "2026-11-26T19:23:06+08:00"
+            "size": 104981,
+            "sha256": "d433e2241f73626a9ac538922524a6ef5e9e1d981a47c4150d78a8c6d4f14641",
+            "mtime": "2026-11-30T18:41:54+08:00"
         },
         "public/assets/js/commerce.js": {
             "size": 849,
@@ -8412,9 +8412,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/demand-center-ui.php": {
-            "size": 15265,
-            "sha256": "5d2852c5e868398631a3be0927c8c9127dce86eb5a2484899ba27d7d71453b47",
-            "mtime": "2026-11-30T18:23:47+08:00"
+            "size": 15831,
+            "sha256": "ed03753ea7cdf153f97831acdc1d42c40339c3e51d9aea9b44e71fd5188f9023",
+            "mtime": "2026-11-30T18:43:08+08:00"
         },
         "tests/demand-center.php": {
             "size": 89457,
@@ -10102,9 +10102,9 @@
             "mtime": "2026-11-28T13:00:11+08:00"
         },
         "views/pages/demand-center.php": {
-            "size": 60494,
-            "sha256": "2814fc98daef12a902b4118bdf5babc49b9aeaf896d8310858eafc26c175bae4",
-            "mtime": "2026-11-30T18:27:35+08:00"
+            "size": 63871,
+            "sha256": "892b5393ae11ecc0547a98b6ece24c3994790a248230584aad14204c068c7b7d",
+            "mtime": "2026-11-30T18:43:05+08:00"
         },
         "views/pages/demand-dashboard.php": {
             "size": 7573,
