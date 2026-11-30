@@ -161,6 +161,7 @@ DEMAND_OCR_LANG=chi_sim+eng
 - upload_id 32 位 hex；
 - 单分片 ≤2MB、总分片 ≤200、总大小 ≤50MB；
 - 私有目录 0700，完成后清理；
+- worker 启动清理超过 24 小时的未完成分片目录；
 - 不写公开目录。
 ```bash
 php platform/bin/demand-import-worker.php --limit=10
@@ -223,6 +224,7 @@ PDF 文本层解析
 英文表头需求文档解析
 可插拔 OCR 适配器
 大文件分片上传拼装入队
+分片上传僵尸目录清理
 OCR 表格结构化
 超过 2000 行自动拆分任务
 超过 2000 行拒绝解析

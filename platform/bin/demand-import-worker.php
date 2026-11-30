@@ -8,5 +8,9 @@ foreach ($argv as $arg) { if (preg_match('/^--limit=(\d+)$/', $arg, $m) === 1) {
 $pdo = Database::pdo();
 $service = new DemandImportJobService($pdo, new DemandCenterService(new PdoDemandCenterRepository($pdo)));
 $recovered = $service->recoverStale(15);
+$chunkCleanup = 0;
+try {
+    $chunkCleanup = (new DemandChunkUploadService($pdo, new DemandCenterService(new PdoDemandCenterRepository($pdo)), PLATFORM_PATH . '/storage/import-uploads'))->cleanupStale(24);
+} catch (Throwable) {}
 $done = $service->process($limit);
-echo 'demand import worker recovered=' . $recovered . ' done=' . $done . ' limit=' . $limit . PHP_EOL;
+echo 'demand import worker recovered=' . $recovered . ' chunk_cleanup=' . $chunkCleanup . ' done=' . $done . ' limit=' . $limit . PHP_EOL;
