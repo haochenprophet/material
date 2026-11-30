@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-11-30T21:46:50+08:00",
+    "generated_at": "2026-11-30T22:01:04+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2915,6 +2915,11 @@
             "size": 4111,
             "sha256": "426d7f0a4759f1d50c3897dcea7c719e482b7261b280e63bb668a5b039d8df48",
             "mtime": "2026-11-30T21:36:02+08:00"
+        },
+        "bin/i18n-coverage.php": {
+            "size": 6576,
+            "sha256": "49011787d45f99d0c217fd10e1db858251bdcae559a86682f7abcf066219364b",
+            "mtime": "2026-11-30T21:59:52+08:00"
         },
         "bin/i18n-extract.php": {
             "size": 7773,
@@ -6144,7 +6149,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-11-30T21:43:33+08:00"
+            "mtime": "2026-11-30T21:53:38+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7822,9 +7827,9 @@
             "mtime": "2026-11-30T19:06:18+08:00"
         },
         "i18n/README.md": {
-            "size": 6758,
-            "sha256": "c238ac9ee703d38cf449b7eff187322ea6297b60da724adf3646d6f3a0f32ef1",
-            "mtime": "2026-11-30T21:46:37+08:00"
+            "size": 7847,
+            "sha256": "e0df91a83bb2b9cd2c2d53db24ff7a52ffc2f760c9fa0e1edd90e24e1cdeeea5",
+            "mtime": "2026-11-30T22:00:48+08:00"
         },
         "i18n/locales/ar-SA.php": {
             "size": 1240,
@@ -7887,9 +7892,9 @@
             "mtime": "2026-11-30T19:06:38+08:00"
         },
         "i18n/phrases/en-US.php": {
-            "size": 21676,
-            "sha256": "03bc8f5973d21f1796e07eb863b2ea364d56522ad84813700548e23b8d04d21a",
-            "mtime": "2026-11-30T21:46:25+08:00"
+            "size": 35854,
+            "sha256": "2110843be479efaafcf5efb6a9ee4b0ec511ec29bd23ce1d60a85062189cd594",
+            "mtime": "2026-11-30T22:00:29+08:00"
         },
         "i18n/phrases/patterns.en-US.php": {
             "size": 2983,
