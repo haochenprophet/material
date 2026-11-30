@@ -15,6 +15,7 @@ if (Database::configured()) {
 $notice = Cui::flash('notification_notice');
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => '通知队列']]);
 echo CuiPageHeader::render(['title' => '通知队列', 'subtitle' => 'outbox 水位、失败原因、重试；只改状态，不删除历史。', 'actions' => [CuiButton::render(['label' => '运营后台', 'href' => '/admin/orders'])]]);
+echo CuiSectionSearch::render('notification_queue', '', '搜索收件人 / 主题 / 模板');
 if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }
 if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
 echo '<form method="post" action="' . Cui::url('/admin/notifications/retry') . '" style="margin-bottom:12px">' . Cui::csrfField() . CuiButton::render(['label' => '重投失败通知', 'type' => 'submit']) . '</form>';

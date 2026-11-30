@@ -23,6 +23,7 @@ echo CuiPageHeader::render([
     'subtitle' => '买家档案、联系人、商机与信用，一条线索贯穿到项目和订单。',
     'actions' => [CuiButton::render(['label' => '线索与广告', 'icon' => 'chart', 'href' => '/leads']), CuiButton::render(['label' => '买家中心', 'icon' => 'user', 'href' => '/account'])],
 ]);
+echo CuiSectionSearch::render('customers', '', '搜索客户名称 / 编码 / 邮箱');
 if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }
 

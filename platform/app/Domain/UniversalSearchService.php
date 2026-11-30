@@ -41,6 +41,9 @@ final class UniversalSearchService
             'sellers' => ['label' => '卖家', 'icon' => 'user'],
             'merchants' => ['label' => '商家', 'icon' => 'box'],
             'stores' => ['label' => '店铺', 'icon' => 'box'],
+            'categories' => ['label' => '品类', 'icon' => 'box'],
+            'customers' => ['label' => '客户', 'icon' => 'user'],
+            'notification_queue' => ['label' => '通知队列', 'icon' => 'alert'],
         ];
     }
 
@@ -78,6 +81,9 @@ final class UniversalSearchService
             'sellers' => ['/seller'],
             'merchants' => ['/merchant'],
             'stores' => ['/shops'],
+            'categories' => ['/category/*'],
+            'customers' => ['/customers'],
+            'notification_queue' => ['/admin/notifications'],
         ];
         $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation'];
         $rows = [];
@@ -196,6 +202,9 @@ final class UniversalSearchService
             'sellers' => $this->sellers($q, $viewer, $limit),
             'merchants' => $this->merchants($q, $limit),
             'stores' => $this->stores($q, $limit),
+            'categories' => $this->categories($q, $limit),
+            'customers' => $this->customers($q, $viewer, $limit),
+            'notification_queue' => $this->notificationQueue($q, $viewer, $limit),
             default => [],
         };
     }
@@ -647,6 +656,47 @@ final class UniversalSearchService
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
             $out[] = $this->item('stores', (string) ($row['id'] ?? ''), (string) ($row['name'] ?? ''), mb_substr((string) ($row['description'] ?? ''), 0, 80) . ' · 评分 ' . (string) ($row['rating'] ?? ''), '/shop/' . rawurlencode((string) ($row['slug'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function categories(string $q, int $limit): array
+    {
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,code,name,level,path,status FROM category WHERE (name LIKE ? OR code LIKE ? OR path LIKE ?) ORDER BY level ASC,sort ASC,id ASC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('categories', (string) ($row['code'] ?? ''), (string) ($row['name'] ?? ''), '品类层级 ' . (int) ($row['level'] ?? 0), '/category/' . rawurlencode((string) ($row['code'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function customers(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,code,name,customer_type,status,email,phone,note FROM sc_customer WHERE (name LIKE ? OR code LIKE ? OR email LIKE ? OR phone LIKE ? OR note LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('customers', (string) ($row['code'] ?? ''), (string) ($row['name'] ?? ''), (string) ($row['customer_type'] ?? '') . ' · ' . (string) ($row['email'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/customers?q=' . rawurlencode((string) ($row['name'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function notificationQueue(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,channel,template,recipient,subject,status FROM sc_notification_outbox WHERE (recipient LIKE ? OR subject LIKE ? OR template LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('notification_queue', (string) ($row['id'] ?? ''), (string) ($row['subject'] ?? ''), (string) ($row['channel'] ?? '') . ' · ' . (string) ($row['recipient'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/admin/notifications', (string) ($row['status'] ?? ''));
         }
         return $out;
     }
