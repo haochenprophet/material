@@ -313,9 +313,9 @@ if ($detail === null) {
     echo '<div class="demand-block"><h3>需求物料</h3>';
     $lineRows = [];
     foreach ($detail['lines'] as $line) {
-        $lineRows[] = [$e($line['material_part']), $e($line['material_name']), number_format((float) $line['quantity'], 2), $e($line['unit']), Cui::money((float) $line['target_price']), $e($line['need_date'] ?: '—'), $e($line['note'])];
+        $lineRows[] = [$e($line['material_part']), $e($line['material_name']), $e($line['brand'] ?? ''), $e($line['package_type'] ?? ''), $e($line['params_text'] ?? ''), number_format((float) $line['quantity'], 2), $e($line['unit']), Cui::money((float) $line['target_price']), $e($line['need_date'] ?: '—'), $e($line['note'])];
     }
-    echo CuiTable::render(['料号', '名称', '数量', '单位', '目标单价', '到货日', '备注'], $lineRows);
+    echo CuiTable::render(['料号', '名称', '品牌', '封装', '参数', '数量', '单位', '目标单价', '到货日', '备注'], $lineRows);
     echo '</div>';
     echo '<div class="demand-block"><h3>供应商报价</h3>';
     if ($detail['quotes'] === []) {

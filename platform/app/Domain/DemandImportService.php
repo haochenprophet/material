@@ -17,8 +17,11 @@ final class DemandImportService
         'package_price' => ['package_price', '打包价格', '打包价'],
         'currency' => ['currency', '币种'],
         'material_part' => ['material_part', '料号', '物料编码', '型号'],
-        'material_name' => ['material_name', '物料名称', '名称'],
-        'quantity' => ['quantity', '数量'],
+        'material_name' => ['material_name', '物料名称', '名称', '品名'],
+        'brand' => ['brand', '品牌', '厂家', '制造商'],
+        'package_type' => ['package_type', '封装', '封装形式'],
+        'params_text' => ['params_text', 'params', '参数', '规格参数', '关键参数'],
+        'quantity' => ['quantity', '数量', 'qty'],
         'unit' => ['unit', '单位'],
         'target_price' => ['target_price', '目标单价', '单价'],
         'need_date' => ['need_date', '到货日期', '需求日期'],
@@ -80,6 +83,7 @@ final class DemandImportService
             }
             $groups[$title]['lines'][] = [
                 'material_part' => $part, 'material_name' => $get('material_name'),
+                'brand' => $get('brand'), 'package_type' => $get('package_type'), 'params_text' => $get('params_text'),
                 'quantity' => $qty, 'unit' => $get('unit') ?: 'pcs', 'target_price' => $target,
                 'need_date' => $needDate ?: '', 'note' => $get('note'),
             ];

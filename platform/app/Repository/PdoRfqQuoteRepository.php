@@ -27,7 +27,7 @@ final class PdoRfqQuoteRepository
 
     private const RFQ_COLUMNS = 'id,rfq_no,requirement_no,buyer_id,title,currency,status,deadline,invited_count,quote_count,'
         . 'dedupe_key,note,created_at,updated_at,closed_at,awarded_at';
-    private const LINE_COLUMNS = 'id,rfq_no,line_no,material_part,material_name,quantity,unit,target_price,need_date,note,created_at';
+    private const LINE_COLUMNS = 'id,rfq_no,line_no,material_part,material_name,brand,package_type,params_text,quantity,unit,target_price,need_date,note,created_at';
     private const QUOTE_COLUMNS = 'id,quote_no,rfq_no,supplier_id,supplier_code,supplier_name,currency,status,tax_rate,'
         . 'payment_days,lead_days_max,subtotal,total_amount,valid_until,lines_json,reasons_json,valid,dedupe_key,submitted_at,updated_at';
 
@@ -453,13 +453,16 @@ final class PdoRfqQuoteRepository
     {
         try {
             $stmt = $this->pdo->prepare('INSERT INTO ' . self::LINE_TABLE
-                . ' (rfq_no,line_no,material_part,material_name,quantity,unit,target_price,need_date,note,created_at)'
-                . ' VALUES (?,?,?,?,?,?,?,?,?,?)');
+                . ' (rfq_no,line_no,material_part,material_name,brand,package_type,params_text,quantity,unit,target_price,need_date,note,created_at)'
+                . ' VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)');
             $stmt->execute([
                 $rfqNo,
                 $line['line_no'],
                 $line['material_part'],
                 $line['material_name'],
+                $line['brand'] ?? '',
+                $line['package_type'] ?? '',
+                $line['params_text'] ?? '',
                 $line['quantity'],
                 $line['unit'],
                 $line['target_price'],
@@ -504,6 +507,9 @@ final class PdoRfqQuoteRepository
             'line_no' => (int) ($row['line_no'] ?? 0),
             'material_part' => (string) ($row['material_part'] ?? ''),
             'material_name' => (string) ($row['material_name'] ?? ''),
+            'brand' => (string) ($row['brand'] ?? ''),
+            'package_type' => (string) ($row['package_type'] ?? ''),
+            'params_text' => (string) ($row['params_text'] ?? ''),
             'quantity' => round((float) ($row['quantity'] ?? 0), 4),
             'unit' => (string) ($row['unit'] ?? 'pcs'),
             'target_price' => round((float) ($row['target_price'] ?? 0), 4),
@@ -600,6 +606,9 @@ final class PdoRfqQuoteRepository
                 'line_no' => $lineNo,
                 'material_part' => $part,
                 'material_name' => mb_substr(trim((string) ($line['material_name'] ?? '')), 0, 160),
+                'brand' => mb_substr(trim((string) ($line['brand'] ?? '')), 0, 80),
+                'package_type' => mb_substr(trim((string) ($line['package_type'] ?? '')), 0, 64),
+                'params_text' => mb_substr(trim((string) ($line['params_text'] ?? '')), 0, 500),
                 'quantity' => $qty,
                 'unit' => mb_substr(trim((string) ($line['unit'] ?? 'pcs')) ?: 'pcs', 0, 16),
                 'target_price' => $targetPrice,
