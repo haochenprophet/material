@@ -30,7 +30,7 @@ $detailUrl = static fn (array $row): string => '/demands?tab=' . rawurlencode($t
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '需求中心']]);
 echo CuiPageHeader::render([
     'title' => '需求中心 · 发布与承接',
-    'subtitle' => '买家发布真实采购需求，平台按信用评级审核，供应商承接并报价；从需求到成交留痕可追溯。',
+    'subtitle' => '发布采购需求，平台审核后进入需求广场；供应商承接报价，从需求到成交全程留痕。',
     'actions' => [
         CuiButton::render(['label' => !empty($model['can_publish']) ? '发布需求' : '登录后发布', 'variant' => 'primary', 'icon' => 'plus', 'href' => !empty($model['can_publish']) ? '/demands#demand-publish' : '/login']),
         CuiButton::render(['label' => '我发布的', 'icon' => 'list', 'href' => '/demands?tab=mine']),
@@ -203,6 +203,100 @@ if (($model['reminders'] ?? []) !== []) {
     echo implode('、', $reminderParts) . '</div>';
 }
 
+if (!empty($model['can_publish'])) {
+    $categories = MaterialCategory::all();
+    $tpl = $model['selected_template'] ?? null;
+    $tplData = is_array($tpl) ? $tpl : [];
+    $tplLines = is_array($tplData['lines'] ?? null) ? $tplData['lines'] : [];
+    $tplHasMoreLines = count($tplLines) > 1;
+    $tplCurrency = (string) ($tplData['currency'] ?? 'CNY');
+    $tplAdvanced = (float) ($tplData['package_price'] ?? 0) > 0
+        || ($tplCurrency !== '' && $tplCurrency !== 'CNY')
+        || trim((string) ($tplData['datasheet_file_key'] ?? '')) !== ''
+        || trim((string) ($tplData['note'] ?? '')) !== '';
+    $renderLine = static function (int $index, array $line) use ($e): string {
+        $field = static function (string $label, string $name, string $value, string $placeholder, string $type = 'text', string $extra = '') use ($e): string {
+            return '<label class="publish-line-field"><span>' . $e($label) . '</span>'
+                . '<input class="input" type="' . $type . '" name="' . $name . '[]" value="' . $e($value) . '"'
+                . ' placeholder="' . $e($placeholder) . '"' . $extra . '></label>';
+        };
+        return '<div class="publish-line" data-line="' . ($index + 1) . '" role="group" aria-label="物料行 ' . ($index + 1) . '">'
+            . $field('料号 *', 'material_part', (string) ($line['material_part'] ?? ''), '如 TE-170364-1')
+            . $field('名称', 'material_name', (string) ($line['material_name'] ?? ''), '可选')
+            . $field('数量', 'quantity', (string) ($line['quantity'] ?? ''), '0', 'number', ' min="0" step="0.0001"')
+            . $field('单位', 'unit', (string) ($line['unit'] ?? 'pcs'), 'pcs')
+            . $field('目标单价', 'target_price', (string) ($line['target_price'] ?? ''), '0.00', 'number', ' min="0" step="0.0001"')
+            . $field('到货日', 'need_date', (string) ($line['need_date'] ?? ''), '', 'date')
+            . $field('备注', 'line_note', (string) ($line['note'] ?? ''), '可选')
+            . '</div>';
+    };
+    echo '<section class="service-panel demand-publish" id="demand-publish">';
+    echo '<div class="publish-head"><div class="publish-head-main">'
+        . '<span class="publish-kicker">发布采购需求</span>'
+        . '<h2>把需求说清楚，供应商才能报准价</h2>'
+        . '<p class="publish-sub">填写标题、规格与物料行，提交后由平台审核；审核通过进入需求广场，供应商承接并报价。</p>'
+        . '</div><div class="publish-head-side">'
+        . '<a class="publish-alt" href="#demand-ai">用 AI / 文档快速填充 →</a>'
+        . '<ol class="publish-steps" aria-label="发布流程">'
+        . '<li class="is-current"><span>1</span>填写</li><li><span>2</span>平台审核</li><li><span>3</span>供应商承接报价</li>'
+        . '</ol></div></div>';
+    if (($model['templates'] ?? []) !== []) {
+        echo '<div class="publish-templates"><span>我的模板</span>';
+        foreach ($model['templates'] as $template) {
+            echo '<a class="publish-template" href="/demands?template=' . (int) $template['id'] . '#demand-publish">' . $e($template['name']) . '</a>';
+        }
+        echo '</div>';
+    }
+    echo '<form method="post" action="' . Cui::url('/demands/publish') . '" class="publish-form">' . Cui::csrfField();
+    echo '<div class="publish-block"><div class="publish-block-head"><h3>基本信息</h3><span>带 * 为必填</span></div>'
+        . '<div class="publish-grid publish-grid-2">'
+        . '<label class="publish-field publish-field-full"><span>需求标题 *</span><input class="input" name="title" required minlength="4" maxlength="160" value="' . $e((string) ($tplData['title'] ?? '')) . '" placeholder="如：2026Q4 连接器集中采购"></label>'
+        . '<label class="publish-field"><span>物料类别</span><select class="input" name="category_key"><option value="">未分类</option>';
+    foreach ($categories as $key => $category) {
+        echo '<option value="' . $e($key) . '"' . ((string) ($tplData['category_key'] ?? '') === (string) $key ? ' selected' : '') . '>' . $e((string) ($category['name'] ?? $key)) . '</option>';
+    }
+    echo '</select></label>'
+        . '<label class="publish-field"><span>报价截止日</span><input class="input" type="date" name="deadline"></label>'
+        . '</div></div>';
+    echo '<div class="publish-block"><div class="publish-block-head"><h3>需求内容</h3><span>描述越具体，报价越准确</span></div>'
+        . '<div class="publish-grid">'
+        . '<label class="publish-field publish-field-full"><span>技术规格与核心要素 *</span><textarea class="input" name="spec" rows="3" required placeholder="型号 / 封装 / 参数 / 工作温度 / 镀层 / 认证等；关联规格书时请填写文件 key">' . $e((string) ($tplData['spec'] ?? '')) . '</textarea></label>'
+        . '<label class="publish-field publish-field-full"><span>品质与交付要求 *</span><textarea class="input" name="quality_requirements" rows="2" required placeholder="原厂/授权、COC、批次追溯、AQL、包装、交期、质保">' . $e((string) ($tplData['quality_requirements'] ?? '')) . '</textarea></label>'
+        . '</div></div>';
+    echo '<div class="publish-block"><div class="publish-block-head"><h3>物料明细</h3><span>第 1 行必填，第 2 / 3 行可选</span></div>'
+        . '<div class="publish-lines">'
+        . '<div class="publish-line-head" aria-hidden="true"><span>料号 *</span><span>名称</span><span>数量</span><span>单位</span><span>目标单价</span><span>到货日</span><span>备注</span></div>'
+        . $renderLine(0, $tplLines[0] ?? [])
+        . '<details class="publish-more-lines"' . ($tplHasMoreLines ? ' open' : '') . '><summary>添加第 2 / 3 行物料（可选）</summary>'
+        . $renderLine(1, $tplLines[1] ?? [])
+        . $renderLine(2, $tplLines[2] ?? [])
+        . '</details></div>'
+        . '<p class="publish-hint">料号必填；数量、目标单价与到货日建议填写，供应商报价会更准确。更多物料可提交后用「上传需求文档批量生成」。</p>'
+        . '</div>';
+    echo '<details class="publish-advanced"' . ($tplAdvanced ? ' open' : '') . '><summary>更多设置 <small>打包价、币种、规格书、补充说明（可选）</small></summary>'
+        . '<div class="publish-grid publish-grid-2">'
+        . '<label class="publish-field"><span>打包价格</span><input class="input" type="number" min="0" step="0.01" name="package_price" value="' . $e((string) ($tplData['package_price'] ?? 0)) . '"></label>'
+        . '<label class="publish-field"><span>币种</span><input class="input" name="currency" value="' . $e($tplCurrency !== '' ? $tplCurrency : 'CNY') . '" maxlength="3"></label>'
+        . '<label class="publish-field publish-field-full"><span>规格书文件 key</span><input class="input" name="datasheet_file_key" value="' . $e((string) ($tplData['datasheet_file_key'] ?? '')) . '" placeholder="已上传文件 key，可选"></label>'
+        . '<label class="publish-field publish-field-full"><span>补充说明</span><input class="input" name="note" maxlength="500" value="' . $e((string) ($tplData['note'] ?? '')) . '" placeholder="验收地址、付款方式、包装等"></label>'
+        . '</div></details>';
+    echo '<div class="publish-submit"><div class="publish-submit-copy"><b>提交后进入平台审核</b><span>审核通过后展示到需求广场；可在「我发布的」查看进度与 Trace。</span></div>'
+        . CuiButton::render(['label' => '提交平台审核', 'variant' => 'primary', 'type' => 'submit'])
+        . '</div></form>';
+    echo '<details class="demand-import publish-import" id="demand-import"><summary>上传需求文档批量生成（CSV / XLSX / DOCX / PDF / TXT，&#8804;2000 行）</summary>';
+    echo '<form method="post" action="' . Cui::url('/demands/import') . '" enctype="multipart/form-data" class="demand-form">' . Cui::csrfField();
+    echo '<div class="form-actions"><a class="btn" href="' . Cui::url('/demands/import/template') . '">下载标准 XLSX 模板</a><span class="hint">相同“需求标题”自动合并；自动识别常见表头别名与逗号/分号/制表符；Word 表格优先；PDF 仅支持文本层。</span></div>';
+    echo '<label class="filter-group demand-wide"><span>需求文档（&#8804;8MB；CSV / XLSX / DOCX / PDF / TXT）</span><input class="input" type="file" name="csv_file" accept=".csv,.xlsx,.docx,.pdf,.txt,text/csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>';
+    echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
+    echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . '</div></form>';
+    echo '</details></section>';
+} else {
+    echo '<section class="service-panel demand-login-cta" id="demand-publish"><div>'
+        . '<span class="publish-kicker">发布采购需求</span><h2>登录后发布需求</h2>'
+        . '<p>发布后由平台审核，通过后进入需求广场，供应商承接并报价；也可先上传需求文档批量生成草稿。</p>'
+        . '</div>' . CuiButton::render(['label' => '登录后发布', 'variant' => 'primary', 'icon' => 'plus', 'href' => '/login?next=' . rawurlencode('/demands#demand-publish')]) . '</section>';
+}
+
 $aiDraft = $_SESSION['demand_ai_parse'] ?? null;
 $aiIsDocument = is_array($aiDraft) && (string) ($aiDraft['source'] ?? '') === 'document';
 $aiGroupCount = is_array($aiDraft) ? max(1, (int) ($aiDraft['groups'] ?? 1)) : 0;
@@ -216,6 +310,10 @@ foreach (['填写或上传', '解析预览', '确认发布', '平台审核', '�
     $aiSteps[] = ['label' => $aiStepLabel, 'done' => $aiStepNo < $aiStep, 'current' => $aiStepNo === $aiStep];
 }
 echo '<section class="service-panel demand-ai" id="demand-ai">';
+echo '<details class="ai-collapse"' . (is_array($aiDraft) ? ' open' : '') . '>';
+echo '<summary class="ai-collapse-summary"><span class="ai-collapse-icon">' . Cui::icon('scan') . '</span>'
+    . '<span class="ai-collapse-copy"><b>AI 需求解析</b><small>文字或需求文档一键生成结构化草稿（可选）</small></span>'
+    . '<span class="ai-collapse-badge">' . (is_array($aiDraft) ? '已生成草稿' : '省时') . '</span></summary>';
 echo '<form method="post" action="' . Cui::url('/demands/ai/parse') . '" enctype="multipart/form-data" class="demand-form ai-form">' . Cui::csrfField();
 echo '<div class="section-head ai-head"><div class="ai-head-main">'
     . '<h2>' . Cui::icon('scan') . 'AI 需求解析</h2>'
@@ -284,6 +382,7 @@ if (!is_array($aiDraft)) {
         . '<p class="ai-after">确认发布后：平台审核（运营按信用评级复核）→ 通过后展示在需求广场 → 供应商承接并报价' . ($aiIsDocument ? '；本次文档批次可在「我发布的」整批回滚。' : '。') . '</p>'
         . '</div></div>';
 }
+echo '</details>';
 echo '</section>';
 
 echo '<div class="kpis demand-kpis">';
@@ -309,6 +408,7 @@ if (($model['detail'] ?? null) !== null) {
     echo '<a class="btn btn-primary" href="' . $e(Cui::url($focusPrimary['href'])) . '">' . $e($focusPrimary['label']) . ' →</a></div>';
 }
 
+echo '<nav class="demand-tabs" aria-label="需求视图">';
 foreach (($model['tabs'] ?? []) as $item) {
     echo '<a class="demand-tab' . (!empty($item['active']) ? ' is-active' : '') . '" href="' . $e($item['href']) . '"' . (!empty($item['active']) ? ' aria-current="page"' : '') . '>'
         . $e($item['label']) . '<span>' . (int) $item['count'] . '</span></a>';
@@ -320,60 +420,6 @@ echo '<div class="demand-amount-summary"><b>当前视图 ' . (int) $summary['cou
     . '<span>物料目标合计 <strong>' . Cui::money((float) $summary['estimated_total']) . '</strong></span>'
     . '<span>打包价合计 <strong>' . Cui::money((float) $summary['package_total']) . '</strong></span>'
     . '<span>单需求均值 <strong>' . Cui::money((float) $summary['avg_estimated']) . '</strong></span></div>';
-
-if (!empty($model['can_publish'])) {
-    $categories = MaterialCategory::all();
-    $tpl = $model['selected_template'] ?? null;
-    $tplLines = is_array($tpl['lines'] ?? null) ? $tpl['lines'] : [];
-    echo '<section class="service-panel demand-publish" id="demand-publish">';
-    echo '<div class="section-head"><h2>发布采购需求</h2><span>提交后进入平台审核，审核通过才对外公开</span></div>';
-    if (($model['templates'] ?? []) !== []) {
-        echo '<div class="demand-template-bar"><b>我的模板：</b>';
-        foreach ($model['templates'] as $template) {
-            echo '<a class="demand-tab" href="/demands?template=' . (int) $template['id'] . '#demand-publish">' . $e($template['name']) . '</a>';
-        }
-        echo '</div>';
-    }
-    echo '<form method="post" action="' . Cui::url('/demands/publish') . '" class="demand-form">' . Cui::csrfField();
-    echo '<div class="demand-form-grid">';
-    echo '<label class="filter-group"><span>需求标题 *</span><input class="input" name="title" required minlength="4" maxlength="160" value="' . $e((string) ($tpl['title'] ?? '')) . '" placeholder="如：2026Q4 连接器集中采购"></label>';
-    echo '<label class="filter-group"><span>物料类别</span><select class="input" name="category_key"><option value="">未分类</option>';
-    foreach ($categories as $key => $category) {
-        echo '<option value="' . $e($key) . '"' . ((string) ($tpl['category_key'] ?? '') === (string) $key ? ' selected' : '') . '>' . $e((string) ($category['name'] ?? $key)) . '</option>';
-    }
-    echo '</select></label>';
-    echo '<label class="filter-group"><span>报价截止日</span><input class="input" type="date" name="deadline"></label>';
-    echo '<label class="filter-group"><span>打包价格</span><input class="input" type="number" min="0" step="0.01" name="package_price" value="' . $e((string) ($tpl['package_price'] ?? 0)) . '"></label>';
-    echo '<label class="filter-group"><span>币种</span><input class="input" name="currency" value="' . $e((string) ($tpl['currency'] ?? 'CNY')) . '" maxlength="3"></label>';
-    echo '<label class="filter-group"><span>规格书文件 key（可选）</span><input class="input" name="datasheet_file_key" placeholder="已上传文件 key"></label>';
-    echo '</div>';
-    echo '<label class="filter-group demand-wide"><span>技术规格与核心要素 *</span><textarea class="input" name="spec" rows="5" required placeholder="型号/封装/参数/工作温度/镀层/认证等；关联规格书时请填写文件 key">' . $e((string) ($tpl['spec'] ?? '')) . '</textarea></label>';
-    echo '<label class="filter-group demand-wide"><span>品质与交付要求 *</span><textarea class="input" name="quality_requirements" rows="3" required placeholder="原厂/授权、COC、批次追溯、AQL、包装、交期、质保">' . $e((string) ($tpl['quality_requirements'] ?? '')) . '</textarea></label>';
-    echo '<div class="demand-lines"><div class="section-head"><h3>需求物料行</h3><span>至少填写 1 行</span></div>';
-    for ($i = 0; $i < 3; $i++) {
-        $line = $tplLines[$i] ?? [];
-        echo '<div class="demand-line-row">';
-        echo '<input class="input" name="material_part[]" value="' . $e((string) ($line['material_part'] ?? '')) . '" placeholder="料号 *">';
-        echo '<input class="input" name="material_name[]" value="' . $e((string) ($line['material_name'] ?? '')) . '" placeholder="物料名称">';
-        echo '<input class="input" type="number" min="0" step="0.0001" name="quantity[]" value="' . $e((string) ($line['quantity'] ?? '')) . '" placeholder="数量">';
-        echo '<input class="input" name="unit[]" value="' . $e((string) ($line['unit'] ?? 'pcs')) . '" placeholder="单位">';
-        echo '<input class="input" type="number" min="0" step="0.0001" name="target_price[]" value="' . $e((string) ($line['target_price'] ?? '')) . '" placeholder="目标单价">';
-        echo '<input class="input" type="date" name="need_date[]" value="' . $e((string) ($line['need_date'] ?? '')) . '" aria-label="到货日期">';
-        echo '<input class="input" name="line_note[]" value="' . $e((string) ($line['note'] ?? '')) . '" placeholder="行备注">';
-        echo '</div>';
-    }
-    echo '</div>';
-    echo '<label class="filter-group demand-wide"><span>补充说明</span><input class="input" name="note" maxlength="500" placeholder="验收地址、付款方式、包装等"></label>';
-    echo '<div class="form-actions">' . CuiButton::render(['label' => '提交平台审核', 'variant' => 'primary', 'type' => 'submit']) . '<span class="hint">提交后可在“我发布的”查看审核进度与 Trace。</span></div>';
-    echo '</form>';
-    echo '<details class="demand-import" id="demand-import"><summary>上传需求文档批量生成（CSV / XLSX / DOCX / PDF / TXT，&#8804;2000 行）</summary>';
-    echo '<form method="post" action="' . Cui::url('/demands/import') . '" enctype="multipart/form-data" class="demand-form">' . Cui::csrfField();
-    echo '<div class="form-actions"><a class="btn" href="' . Cui::url('/demands/import/template') . '">下载标准 XLSX 模板</a><span class="hint">相同“需求标题”自动合并；自动识别常见表头别名与逗号/分号/制表符；Word 表格优先；PDF 仅支持文本层。</span></div>';
-    echo '<label class="filter-group demand-wide"><span>需求文档（&#8804;8MB；CSV / XLSX / DOCX / PDF / TXT）</span><input class="input" type="file" name="csv_file" accept=".csv,.xlsx,.docx,.pdf,.txt,text/csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>';
-    echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
-    echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . '</div></form>';
-    echo '</details></section>';
-}
 
 echo '<div class="demand-layout">';
 echo '<section class="service-panel demand-list"><div class="section-head"><h2>需求列表</h2><span>' . count(($model['items'] ?? [])) . ' 条</span></div>';
