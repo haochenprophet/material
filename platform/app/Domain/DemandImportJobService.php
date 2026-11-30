@@ -151,10 +151,25 @@ final class DemandImportJobService
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 
-    /** @return array{queued:int,running:int,done:int,failed:int,rows:int} */
+    /** 取消排队中的任务；running/done/failed 不可取消。 */
+    public function cancel(int $id, int $ownerId = 0): array
+    {
+        $job = $this->find($id, $ownerId);
+        if ($job === null) { throw new InvalidArgumentException('导入任务不存在'); }
+        if ((string) $job['status'] !== 'queued') { throw new RuntimeException('只有排队中的任务可以取消'); }
+        $sql = "UPDATE sc_demand_import_job SET status='cancelled',finished_at=?,updated_at=? WHERE id=? AND status='queued'";
+        $args = [date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $id];
+        if ($ownerId > 0) { $sql .= ' AND owner_id=?'; $args[] = $ownerId; }
+        $this->pdo->prepare($sql)->execute($args);
+        $fresh = $this->find($id, $ownerId);
+        if ($fresh === null) { throw new RuntimeException('取消后读取任务失败'); }
+        return $fresh;
+    }
+
+    /** @return array{queued:int,running:int,done:int,failed:int,cancelled:int,rows:int} */
     public function stats(int $ownerId = 0): array
     {
-        $out = ['queued' => 0, 'running' => 0, 'done' => 0, 'failed' => 0, 'rows' => 0];
+        $out = ['queued' => 0, 'running' => 0, 'done' => 0, 'failed' => 0, 'cancelled' => 0, 'rows' => 0];
         try {
             $sql = 'SELECT status,COUNT(*) AS c,COALESCE(SUM(total_rows),0) AS rows FROM sc_demand_import_job';
             $args = [];

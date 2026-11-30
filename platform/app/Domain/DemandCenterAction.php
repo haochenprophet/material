@@ -339,6 +339,15 @@ final class DemandCenterAction
                     ? '需求文档超过 2000 行，已拆分为 ' . count($jobIds) . ' 个后台导入任务：#' . implode('、#', $jobIds)
                     : '需求文档已进入后台导入队列 #' . $jobId . '，可等待 worker 或点击“立即处理”');
                 $redirect = '/demands?tab=mine&job_id=' . $jobId . '#import-job';
+            } elseif ($path === '/demands/import/job/cancel' && $method === 'POST') {
+                $jobId = (int) ($_POST['job_id'] ?? 0);
+                try {
+                    (new DemandImportJobService(Database::pdo(), $service))->cancel($jobId, (int) ($viewer['id'] ?? 0));
+                    Cui::flash('demand_notice', '导入任务 #' . $jobId . ' 已取消');
+                } catch (Throwable $e) {
+                    Cui::flash('demand_error', UserError::message($e, '取消失败'));
+                }
+                $redirect = '/demands/import/jobs';
             } elseif ($path === '/demands/import/job/retry' && $method === 'POST') {
                 $jobId = (int) ($_POST['job_id'] ?? 0);
                 try {

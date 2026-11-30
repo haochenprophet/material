@@ -21,6 +21,7 @@ echo '<div class="kpis">'
     . '<div class="kpi"><b>' . (int) $stats['running'] . '</b><span>处理中</span><em>running</em></div>'
     . '<div class="kpi"><b>' . (int) $stats['done'] . '</b><span>已完成</span><em>done</em></div>'
     . '<div class="kpi"><b>' . (int) $stats['failed'] . '</b><span>失败</span><em>failed</em></div>'
+    . '<div class="kpi"><b>' . (int) ($stats['cancelled'] ?? 0) . '</b><span>已取消</span><em>cancelled</em></div>'
     . '<div class="kpi"><b>' . number_format((int) $stats['rows']) . '</b><span>已导行数</span><em>done rows</em></div>'
     . '</div>';
 echo '<div class="kpis">'
@@ -34,7 +35,7 @@ echo '<div class="kpis">'
 $errorRows = [];
 foreach ((array) $quality['top_errors'] as $error) { $errorRows[] = [CuiHtml::e((string) ($error['message'] ?? '')), (int) ($error['hits'] ?? 0)]; }
 echo '<section class="service-panel"><div class="section-head"><h2>高频错误</h2><span>Top 10 · 30 天</span></div>' . CuiTable::render(['错误', '次数'], $errorRows) . '</section>';
-$labels = ['queued' => '排队中', 'running' => '处理中', 'done' => '已完成', 'failed' => '失败'];
+$labels = ['queued' => '排队中', 'running' => '处理中', 'done' => '已完成', 'failed' => '失败', 'cancelled' => '已取消'];
 $rows = [];
 foreach ($jobs as $job) {
     $id = (int) $job['id'];
@@ -42,6 +43,9 @@ foreach ($jobs as $job) {
     $actions = '<a class="link" href="' . Cui::url('/demands?tab=mine&job_id=' . $id . '#import-job') . '">查看</a>';
     if ($status === 'queued' || $status === 'running') {
         $actions .= ' <form method="post" action="' . Cui::url('/demands/import/job/run') . '" class="demand-inline-form">' . Cui::csrfField() . '<input type="hidden" name="job_id" value="' . $id . '">' . CuiButton::render(['label' => '立即处理', 'type' => 'submit']) . '</form>';
+    }
+    if ($status === 'queued') {
+        $actions .= ' <form method="post" action="' . Cui::url('/demands/import/job/cancel') . '" class="demand-inline-form">' . Cui::csrfField() . '<input type="hidden" name="job_id" value="' . $id . '">' . CuiButton::render(['label' => '取消', 'type' => 'submit']) . '</form>';
     }
     if ($status === 'failed') {
         if ((int) ($job['attempts'] ?? 0) >= 3) {

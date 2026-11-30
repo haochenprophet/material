@@ -383,6 +383,11 @@ touch($staleDir, time() - 86400 * 2);
 touch($staleDir . DIRECTORY_SEPARATOR . 'chunk-0.part', time() - 86400 * 2);
 $cleaned = $chunkUpload->cleanupStale(24);
 dc_check('分片上传僵尸目录清理', $cleaned >= 1 && !is_dir($staleDir));
+$cancelId = $jobService->enqueue("需求标题,料号,数量,目标单价\n取消任务,PART-CANCEL,1,1.0", $viewer, 'cancel.csv');
+$cancelled = $jobService->cancel($cancelId, (int) $viewer['id']);
+$cancelAgainBlocked = false;
+try { $jobService->cancel($cancelId, (int) $viewer['id']); } catch (Throwable) { $cancelAgainBlocked = true; }
+dc_check('导入任务取消', (string) ($cancelled['status'] ?? '') === 'cancelled' && $cancelAgainBlocked);
 $jobId = $jobService->enqueue($jobCsv, $viewer, 'async.csv');
 $jobRun = $jobService->run($jobId, (int) $viewer['id']);
 $jobRow = $jobService->find($jobId, (int) $viewer['id']);
