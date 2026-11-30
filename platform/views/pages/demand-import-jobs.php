@@ -3,12 +3,14 @@ declare(strict_types=1);
 $uid = (int) (Auth::id() ?? 0);
 $jobs = [];
 $stats = ['queued' => 0, 'running' => 0, 'done' => 0, 'failed' => 0, 'rows' => 0];
+$quality = ['batches' => 0, 'rows' => 0, 'groups' => 0, 'created' => 0, 'duplicates' => 0, 'failed' => 0, 'error_rate' => 0.0, 'top_errors' => []];
 if (Database::configured() && $uid > 0) {
     try {
         $pdo = Database::pdo();
         $jobService = new DemandImportJobService($pdo, new DemandCenterService(new PdoDemandCenterRepository($pdo)));
         $jobs = $jobService->recent($uid, 30);
         $stats = $jobService->stats($uid);
+        $quality = (new DemandImportAnalyticsService($pdo))->summary($uid, 30);
     } catch (Throwable) {}
 }
 echo CuiBreadcrumb::render([['label' => '需求中心', 'href' => '/demands'], ['label' => '导入任务']]);
@@ -21,6 +23,17 @@ echo '<div class="kpis">'
     . '<div class="kpi"><b>' . (int) $stats['failed'] . '</b><span>失败</span><em>failed</em></div>'
     . '<div class="kpi"><b>' . number_format((int) $stats['rows']) . '</b><span>已导行数</span><em>done rows</em></div>'
     . '</div>';
+echo '<div class="kpis">'
+    . '<div class="kpi"><b>' . (int) $quality['batches'] . '</b><span>导入批次</span><em>30 天</em></div>'
+    . '<div class="kpi"><b>' . number_format((int) $quality['rows']) . '</b><span>导入行数</span><em>30 天</em></div>'
+    . '<div class="kpi"><b>' . (int) $quality['created'] . '</b><span>成功组</span><em>created</em></div>'
+    . '<div class="kpi"><b>' . (int) $quality['duplicates'] . '</b><span>重复组</span><em>duplicate</em></div>'
+    . '<div class="kpi"><b>' . (int) $quality['failed'] . '</b><span>失败组</span><em>failed</em></div>'
+    . '<div class="kpi"><b>' . CuiHtml::e((string) $quality['error_rate']) . '%</b><span>组失败率</span><em>error rate</em></div>'
+    . '</div>';
+$errorRows = [];
+foreach ((array) $quality['top_errors'] as $error) { $errorRows[] = [CuiHtml::e((string) ($error['message'] ?? '')), (int) ($error['hits'] ?? 0)]; }
+echo '<section class="service-panel"><div class="section-head"><h2>高频错误</h2><span>Top 10 · 30 天</span></div>' . CuiTable::render(['错误', '次数'], $errorRows) . '</section>';
 $labels = ['queued' => '排队中', 'running' => '处理中', 'done' => '已完成', 'failed' => '失败'];
 $rows = [];
 foreach ($jobs as $job) {

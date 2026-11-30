@@ -344,6 +344,8 @@ $staleId = $jobService->enqueue("需求标题,料号,数量,目标单价,技术�
 $pdo->prepare("UPDATE sc_demand_import_job SET status='running',started_at='2020-01-01 00:00:00' WHERE id=?")->execute([$staleId]);
 $recovered = $jobService->recoverStale(15);
 dc_check('导入任务僵尸状态回收', $recovered >= 1 && (string) ($jobService->find($staleId, (int) $viewer['id'])['status'] ?? '') === 'queued');
+$quality = (new DemandImportAnalyticsService($pdo))->summary((int) $viewer['id'], 30);
+dc_check('需求导入质量报表', ($quality['batches'] ?? 0) >= 1 && ($quality['rows'] ?? 0) >= 1 && ($quality['groups'] ?? 0) >= 1 && is_array($quality['top_errors'] ?? null));
 $mappedCsv = "A,B,C,D\n映射需求,MAP-1,12,3.4";
 $parsedMapped = $importer->parse($mappedCsv, ['title' => 0, 'material_part' => 1, 'quantity' => 2, 'target_price' => 3]);
 dc_check('未知表头手工列映射', count($parsedMapped['groups']) === 1 && ($parsedMapped['groups'][0]['title'] ?? '') === '映射需求' && ($parsedMapped['groups'][0]['lines'][0]['material_part'] ?? '') === 'MAP-1' && (float) ($parsedMapped['groups'][0]['lines'][0]['quantity'] ?? 0) === 12.0);
