@@ -118,6 +118,26 @@ final class DemandImportJobService
         return $fresh;
     }
 
+    /** 超过单任务行数时自动按表头拆分为多个任务。 @param array<string,int> $mapping @return array<int,int> */
+    public function enqueueChunks(string $csv, array $viewer, string $filename, array $mapping = [], bool $draft = false, int $chunkRows = 2000): array
+    {
+        $csv = preg_replace('/^\xEF\xBB\xBF/', '', $csv) ?? $csv;
+        $lines = preg_split('/\r\n|\r|\n/', $csv) ?: [];
+        $lines = array_values(array_filter($lines, static fn (string $line): bool => trim($line) !== ''));
+        if (count($lines) < 2) { throw new InvalidArgumentException('导入内容为空或缺少数据行'); }
+        $chunkRows = max(1, min(2000, $chunkRows));
+        $header = array_shift($lines);
+        if (count($lines) <= $chunkRows) { return [$this->enqueue($csv, $viewer, $filename, $mapping, $draft)]; }
+        $ids = [];
+        $chunks = array_chunk($lines, $chunkRows);
+        $total = count($chunks);
+        foreach ($chunks as $index => $chunk) {
+            $partCsv = $header . "\n" . implode("\n", $chunk) . "\n";
+            $ids[] = $this->enqueue($partCsv, $viewer, '[' . ($index + 1) . '/' . $total . '] ' . $filename, $mapping, $draft);
+        }
+        return $ids;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function recent(int $ownerId = 0, int $limit = 20): array
     {

@@ -333,8 +333,11 @@ final class DemandCenterAction
             } elseif ($path === '/demands/import/async' && $method === 'POST') {
                 [$csv, $filename] = self::importCsvInput();
                 if (trim($csv) === '') { throw new InvalidArgumentException('没有可入队的导入内容'); }
-                $jobId = (new DemandImportJobService(Database::pdo(), $service))->enqueue($csv, $viewer, $filename, [], !empty($_POST['draft']));
-                Cui::flash('demand_notice', '需求文档已进入后台导入队列 #' . $jobId . '，可等待 worker 或点击“立即处理”');
+                $jobIds = (new DemandImportJobService(Database::pdo(), $service))->enqueueChunks($csv, $viewer, $filename, [], !empty($_POST['draft']));
+                $jobId = (int) ($jobIds[0] ?? 0);
+                Cui::flash('demand_notice', count($jobIds) > 1
+                    ? '需求文档超过 2000 行，已拆分为 ' . count($jobIds) . ' 个后台导入任务：#' . implode('、#', $jobIds)
+                    : '需求文档已进入后台导入队列 #' . $jobId . '，可等待 worker 或点击“立即处理”');
                 $redirect = '/demands?tab=mine&job_id=' . $jobId . '#import-job';
             } elseif ($path === '/demands/import/job/retry' && $method === 'POST') {
                 $jobId = (int) ($_POST['job_id'] ?? 0);

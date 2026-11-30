@@ -359,6 +359,10 @@ $batchSubmit = $service->submitDraftBatch([(string) ($draftImport2['rfqs'][0] ??
 dc_check('批量提交草稿单条失败不阻断', ($batchSubmit['submitted'] ?? 0) === 1 && count($batchSubmit['errors'] ?? []) === 1);
 $jobCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求\n异步任务需求,PART-JOB,2,3.0,规格J,品质J";
 $jobService = new DemandImportJobService($pdo, $service);
+$chunkCsv = "需求标题,料号,数量,目标单价\n";
+for ($i = 1; $i <= 5; $i++) { $chunkCsv .= '拆分需求,PART-CHUNK-' . $i . ',1,1.0' . "\n"; }
+$chunkIds = $jobService->enqueueChunks($chunkCsv, $viewer, 'chunk.csv', [], false, 2);
+dc_check('超过 2000 行自动拆分任务', count($chunkIds) === 3 && count($jobService->recent((int) $viewer['id'], 10)) >= 3);
 $jobId = $jobService->enqueue($jobCsv, $viewer, 'async.csv');
 $jobRun = $jobService->run($jobId, (int) $viewer['id']);
 $jobRow = $jobService->find($jobId, (int) $viewer['id']);

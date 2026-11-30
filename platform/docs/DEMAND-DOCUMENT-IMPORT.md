@@ -148,6 +148,7 @@ php platform/bin/demand-import-worker.php --limit=10
 - Web 表单“后台导入”写入 `sc_demand_import_job`；
 - worker 按 queued 顺序领取并执行；
 - 页面可“立即处理”单任务；
+- 后台导入超过 2000 行时自动按表头拆分为多个任务；
 - worker 启动先回收 running 超过 15 分钟的僵尸任务；
 - 任务领取用 `UPDATE ... WHERE status='queued'` 原子抢占，可多 worker 并发；
 - 失败任务可“重试”，状态 failed → queued，最多 3 次；
@@ -200,6 +201,7 @@ PDF 文本层解析
 500+ 行一次性导入生成需求
 英文表头需求文档解析
 可插拔 OCR 适配器
+超过 2000 行自动拆分任务
 超过 2000 行拒绝解析
 未知表头手工列映射
 列映射配置保存与复用
