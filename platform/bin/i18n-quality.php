@@ -132,8 +132,7 @@ foreach ($dict as $zh => $en) {
     }
 }
 
-$labels = [
-    'chinese'  => '译文仍含中文',
+$labels = [    'chinese'  => '译文仍含中文',
     'identity' => '键值相同（漏翻）',
     'dblspace' => '连续空格',
     'short'    => '长键配极短值',
@@ -162,4 +161,20 @@ foreach ($labels as $k => $label) {
 }
 echo str_repeat('-', 64) . "\n";
 echo "阻断项合计（不含同值多键/粘合空格）: {$total}\n";
+// 各语种 UI 词典完整度（缺键会静默回退英文，属于"混合语言"体验，需可见）
+$master = I18n::loadPhrases('');
+$uiMaster = [];
+foreach (I18n::codes() as $code) {
+    $file = dirname(__DIR__) . '/i18n/locales/' . $code . '.php';
+    $uiMaster[$code] = is_file($file) ? array_keys((array) include $file) : [];
+}
+$baseKeys = $uiMaster[(string) I18n::config()['default']] ?? [];
+if ($baseKeys !== []) {
+    echo "\nUI 词典完整度（以源语言 " . count($baseKeys) . " 键为基准）\n";
+    echo str_repeat('-', 64) . "\n";
+    foreach ($uiMaster as $code => $keys) {
+        $missing = count($baseKeys) - count(array_intersect($baseKeys, $keys));
+        printf("%-8s %4d 键  缺 %3d  %s\n", $code, count($keys), $missing, $missing > 0 ? '← 回退英文' : '');
+    }
+}
 exit($total === 0 ? 0 : 1);
