@@ -1,7 +1,7 @@
 # 全站统一搜索系统
 
 > 目标：主菜单不再单独占“搜索物料”入口；搜索升级为贯穿全站的能力。
-> 当前阶段：统一注册表 + 22 类数据源 + 子栏目入口；后续按菜单逐页扩展。
+> 当前阶段：统一注册表 + 26 类数据源 + 子栏目入口；后续按菜单逐页扩展。
 
 ## 1. 主菜单调整
 
@@ -50,6 +50,10 @@ GET /api/v1/search/all?q=连接器&scope=demands
 | kyc | merchant_kyc | 管理员 |
 | audit | audit_log | 管理员 |
 | legacy | legacy_part | 公开 |
+| payments | sc_trade_payment | 本人 + 管理员 |
+| refunds | refund | 管理员 |
+| deposits | sc_demand_deposit | 订单买家 + 管理员 |
+| reconciliation | reconciliation | 管理员 |
 
 ## 3. 代码
 
@@ -73,6 +77,9 @@ app/Api.php                             /api/v1/search/all
 /issues        scope=issues
 /buyer/orders  scope=orders
 /finance/invoices scope=invoices
+/buyer/payments scope=payments
+/finance/reconciliation scope=reconciliation
+/demands/finance scope=deposits
 ```
 
 组件：
@@ -94,7 +101,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    24 PASS
+tests/universal-search.php    27 PASS
 ```
 
 覆盖：
@@ -117,7 +124,10 @@ tests/universal-search.php    24 PASS
 - 售后参与人；
 - 消息发送人；
 - 佣金/服务费/认证/审计管理员；
-- 旧库公开。
+- 旧库公开；
+- 支付本人/管理员；
+- 退款/对账管理员；
+- 保证金管理员。
 
 ## 7. 后续路线
 

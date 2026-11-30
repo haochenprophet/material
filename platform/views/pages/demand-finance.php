@@ -14,6 +14,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '返回需求', 'icon' => 'back', 'href' => '/demands']),
     ],
 ]);
+echo CuiSectionSearch::render('deposits', '', '搜索 RFQ / 保证金备注');
 if ($notice !== null && $notice !== '') { echo '<div class="alert alert-ok" role="status">' . $e($notice) . '</div>'; }
 if (($model['error'] ?? '') !== '') { echo '<div class="alert alert-error" role="alert">' . $e($model['error']) . '</div>'; }
 echo '<form id="finance-sync-form" method="post" action="' . Cui::url('/demands/finance/sync') . '" class="demand-inline-form">' . Cui::csrfField()

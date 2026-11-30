@@ -4,7 +4,7 @@ if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
 require dirname(__DIR__) . '/app/bootstrap.php';
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$pdo->exec("CREATE TABLE sc_rfq (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT, requirement_no TEXT, title TEXT, status TEXT, deadline TEXT)");
+$pdo->exec("CREATE TABLE sc_rfq (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT, requirement_no TEXT, title TEXT, status TEXT, deadline TEXT, buyer_id INTEGER)");
 $pdo->exec("CREATE TABLE sc_demand_profile (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT, buyer_id INTEGER, buyer_name TEXT, review_status TEXT)");
 $pdo->exec("CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, name TEXT, supplier_type TEXT, status TEXT, rating REAL, lead_days INTEGER, email TEXT, phone TEXT, note TEXT)");
 $pdo->exec("CREATE TABLE sc_enterprise (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, name TEXT, industry TEXT, region TEXT, scale TEXT, status TEXT)");
@@ -26,7 +26,11 @@ $pdo->exec("CREATE TABLE sc_service_charge (id INTEGER PRIMARY KEY AUTOINCREMENT
 $pdo->exec("CREATE TABLE merchant_kyc (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER, legal_name TEXT, license_no TEXT, tax_no TEXT, status TEXT)");
 $pdo->exec("CREATE TABLE audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_id INTEGER, action TEXT, object_type TEXT, object_id TEXT, created_at TEXT)");
 $pdo->exec("CREATE TABLE legacy_part (id INTEGER PRIMARY KEY AUTOINCREMENT, part_number TEXT, component_name TEXT, description TEXT, category_key TEXT, package_type TEXT)");
-$pdo->exec("INSERT INTO sc_rfq (rfq_no,requirement_no,title,status,deadline) VALUES ('RFQ-A','REQ-A','连接器年度采购','open','2026-12-31'),('RFQ-B','REQ-B','连接器保密需求','draft','2026-12-31')");
+$pdo->exec("CREATE TABLE sc_trade_payment (id INTEGER PRIMARY KEY AUTOINCREMENT, payment_no TEXT, order_no TEXT, buyer_id INTEGER, channel TEXT, amount REAL, currency TEXT, status TEXT, external_ref TEXT)");
+$pdo->exec("CREATE TABLE refund (id INTEGER PRIMARY KEY AUTOINCREMENT, refund_no TEXT, order_id INTEGER, amount REAL, status TEXT, reason TEXT)");
+$pdo->exec("CREATE TABLE sc_demand_deposit (id INTEGER PRIMARY KEY AUTOINCREMENT, rfq_no TEXT, supplier_id INTEGER, amount REAL, status TEXT, note TEXT)");
+$pdo->exec("CREATE TABLE reconciliation (id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT, biz_date TEXT, platform_amount REAL, external_amount REAL, diff REAL, status TEXT, remark TEXT)");
+$pdo->exec("INSERT INTO sc_rfq (rfq_no,requirement_no,title,status,deadline,buyer_id) VALUES ('RFQ-A','REQ-A','连接器年度采购','open','2026-12-31',7),('RFQ-B','REQ-B','连接器保密需求','draft','2026-12-31',8)");
 $pdo->exec("INSERT INTO sc_demand_profile (rfq_no,buyer_id,buyer_name,review_status) VALUES ('RFQ-A',7,'采购张工','approved'),('RFQ-B',8,'其它买家','pending')");
 $pdo->exec("INSERT INTO sc_supplier (code,name,supplier_type,status,rating,lead_days,email,phone,note) VALUES ('S1','华强北连接器','manufacturer','active',4.8,3,'s1@example.com','13800000001','连接器')");
 $pdo->exec("INSERT INTO sc_enterprise (code,name,industry,region,scale,status) VALUES ('E1','深圳连接器科技','电子','深圳','中型','active')");
@@ -48,6 +52,10 @@ $pdo->exec("INSERT INTO sc_service_charge (charge_no,order_no,charge_type,amount
 $pdo->exec("INSERT INTO merchant_kyc (store_id,legal_name,license_no,tax_no,status) VALUES (1,'连接器商家','LIC-1','TAX-1','approved')");
 $pdo->exec("INSERT INTO audit_log (actor_id,action,object_type,object_id,created_at) VALUES (1,'连接器审计','rfq','RFQ-A','2026-12-01')");
 $pdo->exec("INSERT INTO legacy_part (part_number,component_name,description,category_key,package_type) VALUES ('LP-1','连接器旧库','连接器描述','connector','DIP')");
+$pdo->exec("INSERT INTO sc_trade_payment (payment_no,order_no,buyer_id,channel,amount,currency,status,external_ref) VALUES ('PAY-1','SO-1',7,'alipay',1000,'CNY','succeeded','连接器')");
+$pdo->exec("INSERT INTO refund (refund_no,order_id,amount,status,reason) VALUES ('RF-1',1,100,'pending_approval','连接器退款')");
+$pdo->exec("INSERT INTO sc_demand_deposit (rfq_no,supplier_id,amount,status,note) VALUES ('RFQ-A',1,500,'pending','连接器保证金')");
+$pdo->exec("INSERT INTO reconciliation (type,biz_date,platform_amount,external_amount,diff,status,remark) VALUES ('alipay','2026-12-01',1000,990,10,'diff','连接器对账')");
 
 $pass = 0;
 $fail = 0;
@@ -95,6 +103,9 @@ us_check('售后参与人可见', ($service->search('连接器', 'aftersales', $
 us_check('消息仅发送人/管理员', ($service->search('连接器', 'messages', $buyer, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'messages', $other, 10)['total'] ?? 0) === 0);
 us_check('佣金/服务费/认证/审计仅管理员', ($service->search('连接器', 'commission', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'commission', $buyer, 10)['total'] ?? 0) === 0 && ($service->search('连接器', 'charges', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'kyc', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'audit', $admin, 10)['total'] ?? 0) === 1);
 us_check('旧库公开可搜', ($service->search('连接器', 'legacy', $buyer, 10)['total'] ?? 0) === 1);
+us_check('支付仅本人/管理员', ($service->search('连接器', 'payments', $buyer, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'payments', $other, 10)['total'] ?? 0) === 0);
+us_check('退款/对账仅管理员', ($service->search('连接器', 'refunds', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'refunds', $buyer, 10)['total'] ?? 0) === 0 && ($service->search('连接器', 'reconciliation', $admin, 10)['total'] ?? 0) === 1);
+us_check('保证金管理员可搜', ($service->search('连接器', 'deposits', $admin, 10)['total'] ?? 0) === 1);
 $headerHtml = CuiHeader::render('', 'home');
 us_check('主菜单已移除搜索物料入口', preg_match('/<a[^>]+class="app-menu-item[^"]*"[^>]+href="\/search"/', $headerHtml) !== 1 && str_contains($headerHtml, '/search/all'));
 $bottomItems = CuiBottomNav::items('buyer');

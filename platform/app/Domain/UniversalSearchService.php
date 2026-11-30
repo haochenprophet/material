@@ -33,6 +33,10 @@ final class UniversalSearchService
             'kyc' => ['label' => '认证', 'icon' => 'user'],
             'audit' => ['label' => '审计', 'icon' => 'file'],
             'legacy' => ['label' => '旧库', 'icon' => 'file'],
+            'payments' => ['label' => '支付', 'icon' => 'card'],
+            'refunds' => ['label' => '退款', 'icon' => 'card'],
+            'deposits' => ['label' => '保证金', 'icon' => 'card'],
+            'reconciliation' => ['label' => '对账', 'icon' => 'card'],
         ];
     }
 
@@ -96,6 +100,10 @@ final class UniversalSearchService
             'kyc' => $this->kyc($q, $viewer, $limit),
             'audit' => $this->audit($q, $viewer, $limit),
             'legacy' => $this->legacy($q, $limit),
+            'payments' => $this->payments($q, $viewer, $limit),
+            'refunds' => $this->refunds($q, $viewer, $limit),
+            'deposits' => $this->deposits($q, $viewer, $limit),
+            'reconciliation' => $this->reconciliation($q, $viewer, $limit),
             default => [],
         };
     }
@@ -432,6 +440,66 @@ final class UniversalSearchService
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
             $out[] = $this->item('legacy', (string) ($row['id'] ?? ''), (string) ($row['part_number'] ?? ''), (string) ($row['component_name'] ?? '') . ' · ' . (string) ($row['package_type'] ?? ''), '/category/' . rawurlencode((string) ($row['category_key'] ?? 'resistor')) . '/parts?q=' . rawurlencode((string) ($row['part_number'] ?? '')), '旧库');
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function payments(string $q, ?array $viewer, int $limit): array
+    {
+        $uid = (int) ($viewer['id'] ?? 0);
+        $admin = (string) ($viewer['role'] ?? '') === 'admin';
+        if ($uid < 1) { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,payment_no,order_no,channel,amount,currency,status FROM sc_trade_payment WHERE (payment_no LIKE ? OR order_no LIKE ? OR external_ref LIKE ?) AND (buyer_id=" . $uid . " OR " . ($admin ? '1' : '0') . ") ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('payments', (string) ($row['payment_no'] ?? ''), (string) ($row['payment_no'] ?? ''), (string) ($row['channel'] ?? '') . ' · ' . number_format((float) ($row['amount'] ?? 0), 2) . ' ' . (string) ($row['currency'] ?? 'CNY') . ' · ' . (string) ($row['status'] ?? ''), '/buyer/payments?q=' . rawurlencode((string) ($row['payment_no'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function refunds(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,refund_no,order_id,amount,status,reason FROM refund WHERE (refund_no LIKE ? OR reason LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('refunds', (string) ($row['refund_no'] ?? ''), (string) ($row['refund_no'] ?? ''), '订单 #' . (string) ($row['order_id'] ?? '') . ' · ' . number_format((float) ($row['amount'] ?? 0), 2) . ' · ' . (string) ($row['status'] ?? ''), '/finance?q=' . rawurlencode((string) ($row['refund_no'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function deposits(string $q, ?array $viewer, int $limit): array
+    {
+        $uid = (int) ($viewer['id'] ?? 0);
+        $admin = (string) ($viewer['role'] ?? '') === 'admin';
+        if ($uid < 1) { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT d.id,d.rfq_no,d.supplier_id,d.amount,d.status,d.note,r.buyer_id FROM sc_demand_deposit d LEFT JOIN sc_rfq r ON r.rfq_no=d.rfq_no WHERE (d.rfq_no LIKE ? OR d.note LIKE ?) AND (r.buyer_id=" . $uid . " OR " . ($admin ? '1' : '0') . ") ORDER BY d.id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('deposits', (string) ($row['id'] ?? ''), '保证金 · ' . (string) ($row['rfq_no'] ?? ''), '供应商 #' . (string) ($row['supplier_id'] ?? '') . ' · ' . number_format((float) ($row['amount'] ?? 0), 2) . ' · ' . (string) ($row['status'] ?? ''), '/demands/finance?q=' . rawurlencode((string) ($row['rfq_no'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function reconciliation(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,type,biz_date,platform_amount,external_amount,diff,status,remark FROM reconciliation WHERE (type LIKE ? OR remark LIKE ? OR status LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('reconciliation', (string) ($row['id'] ?? ''), (string) ($row['type'] ?? '') . ' ' . (string) ($row['biz_date'] ?? ''), '平台 ' . number_format((float) ($row['platform_amount'] ?? 0), 2) . ' / 外部 ' . number_format((float) ($row['external_amount'] ?? 0), 2) . ' · 差异 ' . number_format((float) ($row['diff'] ?? 0), 2), '/finance/reconciliation', (string) ($row['status'] ?? ''));
         }
         return $out;
     }

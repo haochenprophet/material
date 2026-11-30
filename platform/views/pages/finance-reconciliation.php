@@ -17,6 +17,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '财务首页', 'href' => '/finance']),
     ],
 ]);
+echo CuiSectionSearch::render('reconciliation', '', '搜索对账类型 / 状态 / 备注');
 if ($error !== null) { echo '<div class="alert alert-error" role="alert">对账读取失败：' . CuiHtml::e($error) . '</div>'; }
 echo '<div class="kpis">';
 echo '<div class="kpi"><b>' . (int) $summary['critical'] . '</b><span>严重差异</span><em>critical</em></div>';
