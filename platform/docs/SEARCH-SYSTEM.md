@@ -156,6 +156,22 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 → 建议
 ```
 
+同义词运营配置：
+
+```text
+platform/config/search-synonyms.php
+```
+
+结构：
+
+```php
+return ['连接器' => ['connector'], 'connector' => ['连接器']];
+```
+
+- 大小写不敏感；
+- 逐词匹配；
+- 配置缺失时回退最小默认词表。
+
 单 scope 结果支持 `page` + `limit`：
 
 ```text

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T04:49:16+08:00",
+    "generated_at": "2026-12-01T04:54:49+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1822,9 +1822,9 @@
             "mtime": "2026-11-26T15:02:07+08:00"
         },
         "app/Domain/SearchSynonymService.php": {
-            "size": 2035,
-            "sha256": "0990534cbdb19b5139b68d620b9732a21ce9a27be451a2486469310a4dfd4f8e",
-            "mtime": "2026-12-01T04:36:45+08:00"
+            "size": 2106,
+            "sha256": "040ab87e737fc2e0968381cff4f5998539201223c6a74f8b31681b7074eaa323",
+            "mtime": "2026-12-01T04:53:06+08:00"
         },
         "app/Domain/SecurityComplianceService.php": {
             "size": 2650,
@@ -3375,6 +3375,11 @@
             "size": 1634,
             "sha256": "e71e907690941f89ce3a4b75e7d33aa69a5f2d4b5cf3acffc860eae43a4c17f2",
             "mtime": "2026-11-29T22:06:01+08:00"
+        },
+        "config/search-synonyms.php": {
+            "size": 939,
+            "sha256": "a064d64453a0825ae54c41b6e9bda032b67ca8eefe63950c3089636a2df91f34",
+            "mtime": "2026-12-01T04:53:06+08:00"
         },
         "database/007_commerce.sql": {
             "size": 3636,
@@ -6249,7 +6254,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T04:44:14+08:00"
+            "mtime": "2026-12-01T04:49:51+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7327,9 +7332,9 @@
             "mtime": "2026-11-26T17:21:07+08:00"
         },
         "docs/SEARCH-SYSTEM.md": {
-            "size": 8758,
-            "sha256": "56e1b81f1983c2d7435118406a1abd5ceea2d2220d39745b05f88941c5b9b206",
-            "mtime": "2026-12-01T04:36:55+08:00"
+            "size": 9013,
+            "sha256": "35341cfcf15d75ee8ca2d411661acad062f2d37595c3140ed50f2a172e5e7f45",
+            "mtime": "2026-12-01T04:53:10+08:00"
         },
         "docs/SECRETS-ENCRYPTION.md": {
             "size": 637,
