@@ -291,6 +291,8 @@ $noSpecCsv = "需求标题,料号,数量,目标单价\n无规格文档,PART-NOSP
 $noSpecImport = $importer->import($noSpecCsv, $viewer, 'nospec.csv');
 $noSpecProfile = $pdo->query("SELECT spec_json FROM sc_demand_profile WHERE rfq_no='" . (string) ($noSpecImport['rfqs'][0] ?? '') . "'")->fetch(PDO::FETCH_ASSOC);
 dc_check('文档缺规格/品质自动兜底', ($noSpecImport['created'] ?? 0) === 1 && ($noSpecImport['failed'] ?? 1) === 0 && ($noSpecProfile['spec_json'] ?? '') !== '');
+$errorCsv = (new DemandImportErrorExportService())->csv(['第 2 行数量必须大于 0', '第 9 行料号重复']);
+dc_check('导入错误行 CSV 导出', str_starts_with($errorCsv, "\xEF\xBB\xBF") && str_contains($errorCsv, '错误内容') && str_contains($errorCsv, '第 2 行数量必须大于 0') && str_contains($errorCsv, '第 9 行料号重复'));
 $dedupeCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求\n去重需求,PART-DUP,10,1.5,规格D,品质D\n去重需求,PART-DUP,20,1.5,规格D,品质D";
 $parsedDedupe = $importer->parse($dedupeCsv);
 dc_check('同需求重复物料行合并', ($parsedDedupe['merged'] ?? 0) === 1 && count($parsedDedupe['groups'][0]['lines'] ?? []) === 1 && (float) ($parsedDedupe['groups'][0]['lines'][0]['quantity'] ?? 0) === 30.0);
@@ -589,6 +591,44 @@ $aiLines = (array) ($aiParsed['lines'] ?? []);
 dc_check('AI 需求解析：品类/数量/目标价/交期', ($aiParsed['category_key'] ?? '') === 'connector' && count($aiLines) === 2 && ($aiLines[0]['material_part'] ?? '') === 'TE 170364-1' && (float) ($aiLines[0]['quantity'] ?? 0) === 5000.0 && (float) ($aiLines[0]['target_price'] ?? 0) === 1.75 && ($aiParsed['deadline'] ?? '') === '2026-12-15' && (int) ($aiParsed['confidence'] ?? 0) >= 70);
 $aiEmpty = (new DemandAiParseService())->parse('');
 dc_check('AI 解析空输入保护', ($aiEmpty['lines'] ?? []) === [] && ($aiEmpty['warnings'] ?? []) !== []);
+
+// AI 需求解析：附加上传文档 → 结构化 → 批量发布草稿
+$docCsv = "需求标题,料号,物料名称,数量,单位,目标单价,到货日期\n"
+    . "连接器补货,TE 170364-1,连接器,5000,pcs,1.75,2026-12-15\n"
+    . "连接器补货,STM32F103C8T6,MCU,120,pcs,9.8,2026-12-20\n";
+$docImporter = new DemandImportService($service, $pdo);
+$docImportParsed = $docImporter->parse($docCsv);
+$docDraft = (new DemandAiParseService())->parseDocument($docImportParsed, '需求清单.csv');
+dc_check('AI 文档草稿：来源/需求数/物料行/文件名', ($docDraft['source'] ?? '') === 'document' && (int) ($docDraft['groups'] ?? 0) === 1 && (int) ($docDraft['rows'] ?? 0) === 2 && count((array) ($docDraft['lines'] ?? [])) === 2 && ($docDraft['filename'] ?? '') === '需求清单.csv');
+dc_check('AI 文档草稿：字段归一/分组标题/置信度', ($docDraft['lines'][0]['material_part'] ?? '') === 'TE 170364-1' && (float) ($docDraft['lines'][0]['quantity'] ?? 0) === 5000.0 && (string) ($docDraft['lines'][0]['group_title'] ?? '') === '连接器补货' && (int) ($docDraft['confidence'] ?? 0) >= 90 && ($docDraft['title'] ?? '') === '连接器补货');
+
+$docTmpBase = tempnam(sys_get_temp_dir(), 'demanddoc');
+$docTmpPath = $docTmpBase . '.csv';
+@unlink($docTmpBase);
+file_put_contents($docTmpPath, $docCsv);
+$docFileDraft = (new DemandAiDocumentImportService($service, $pdo))->fromPath($docTmpPath, '需求清单.csv');
+@unlink($docTmpPath);
+dc_check('AI 文档上传：CSV 读取→草稿（含批量用 csv_b64）', (int) ($docFileDraft['rows'] ?? 0) === 2 && count((array) ($docFileDraft['lines'] ?? [])) === 2 && base64_decode((string) ($docFileDraft['csv_b64'] ?? ''), true) !== '');
+
+$docTxtBase = tempnam(sys_get_temp_dir(), 'demandtxt');
+$docTxtPath = $docTxtBase . '.txt';
+@unlink($docTxtBase);
+file_put_contents($docTxtPath, "STM32F103C8T6 qty 5000 pcs price 1.75\n");
+$docTxtDraft = (new DemandAiDocumentImportService($service, $pdo))->fromPath($docTxtPath, '需求说明.txt');
+@unlink($docTxtPath);
+dc_check('AI 文档上传：TXT 文本层→草稿', count((array) ($docTxtDraft['lines'] ?? [])) === 1 && (string) ($docTxtDraft['source'] ?? '') === 'document');
+
+$badDocParsed = $docImporter->parse("名称,数量\nA,1\n");
+$badDocDraft = (new DemandAiParseService())->parseDocument($badDocParsed, 'bad.csv');
+dc_check('AI 文档草稿：无效表头给出错误且无草稿行', (array) ($badDocDraft['lines'] ?? []) === [] && (array) ($badDocDraft['errors'] ?? []) !== []);
+$badDocBase = tempnam(sys_get_temp_dir(), 'demandbad');
+$badDocPath = $badDocBase . '.csv';
+@unlink($badDocBase);
+file_put_contents($badDocPath, "名称,数量\nA,1\n");
+$badThrew = false;
+try { (new DemandAiDocumentImportService($service, $pdo))->fromPath($badDocPath, 'bad.csv'); } catch (RuntimeException $e) { $badThrew = str_contains($e->getMessage(), '文档解析'); }
+@unlink($badDocPath);
+dc_check('AI 文档上传：无效文档拒绝并给出原因', $badThrew);
 $enterpriseOverview = (new EnterpriseProcurementOverviewService($pdo))->overview(7);
 dc_check('企业采购实时概览', is_array($enterpriseOverview) && array_key_exists('year_amount', $enterpriseOverview) && array_key_exists('pending_quotes', $enterpriseOverview) && is_array($enterpriseOverview['recent']));
 $projectOverview = (new ProjectPortfolioOverviewService($pdo))->overview();

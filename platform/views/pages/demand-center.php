@@ -54,6 +54,9 @@ if ($importResult !== null) {
     foreach (($importResult['errors'] ?? []) as $rowError) { echo '<br><small>' . $e($rowError) . '</small>'; }
     if ((int) ($importResult['batch_id'] ?? 0) > 0) {
         echo '<a class="link" href="/demands?tab=mine&batch_id=' . (int) $importResult['batch_id'] . '#import-batch">查看/批量编辑本批次 →</a>';
+        if (($importResult['errors'] ?? []) !== []) {
+            echo ' · <a class="link" href="' . Cui::url('/demands/import/errors?batch_id=' . (int) $importResult['batch_id']) . '">下载错误行 CSV</a>';
+        }
         echo '<form method="post" action="' . Cui::url('/demands/import/rollback') . '" class="demand-inline-form">' . Cui::csrfField()
             . '<input type="hidden" name="batch_id" value="' . (int) $importResult['batch_id'] . '">'
             . CuiButton::render(['label' => '回滚本批次', 'type' => 'submit']) . '</form>';
@@ -162,6 +165,7 @@ if ($importPreview !== null) {    echo '<div class="service-panel demand-import-
         echo '<div class="alert alert-error"><b>校验错误：</b>' . implode('<br>', array_map($e, $shown));
         if (count($previewErrors) > 20) { echo '<br>……另有 ' . (count($previewErrors) - 20) . ' 条错误，请修正文件后重新上传。'; }
         echo '</div>';
+        echo '<div class="form-actions"><a class="btn" href="' . Cui::url('/demands/import/errors/preview') . '">下载全部错误行 CSV</a></div>';
     }
     $previewGroups = (array) ($importPreview['groups'] ?? []);
     $previewHeaders = array_values((array) ($importPreview['headers'] ?? []));
@@ -200,18 +204,42 @@ if (($model['reminders'] ?? []) !== []) {
 }
 
 $aiDraft = $_SESSION['demand_ai_parse'] ?? null;
-echo '<section class="service-panel demand-ai" id="demand-ai"><div class="section-head"><h2>AI 需求解析</h2><span>一句话生成需求草稿，确认后发布</span></div>';
-echo '<form method="post" action="' . Cui::url('/demands/ai/parse') . '" class="demand-form">' . Cui::csrfField()
-    . '<label class="filter-group"><span>描述你的采购需求</span><textarea class="input" name="text" rows="3" placeholder="例：采购 TE 170364-1 连接器 5000 个，目标价 1.75 元，2026-12-15 到货；STM32F103C8T6 120 颗，目标价 9.8 元"></textarea></label>'
-    . '<div class="form-actions">' . CuiButton::render(['label' => 'AI 解析', 'variant' => 'primary', 'type' => 'submit']) . '<span class="hint">默认本地离线规则解析；配置 AI_MODE=live 后可接大模型。</span></div></form>';
+$aiIsDocument = is_array($aiDraft) && (string) ($aiDraft['source'] ?? '') === 'document';
+$aiGroupCount = is_array($aiDraft) ? max(1, (int) ($aiDraft['groups'] ?? 1)) : 0;
+echo '<section class="service-panel demand-ai" id="demand-ai"><div class="section-head"><h2>AI 需求解析</h2><span>一句话或一份文档生成需求草稿，确认后发布</span></div>';
+echo '<form method="post" action="' . Cui::url('/demands/ai/parse') . '" enctype="multipart/form-data" class="demand-form">' . Cui::csrfField()
+    . '<label class="filter-group"><span>描述你的采购需求（可选，也可只上传文档）</span><textarea class="input" name="text" rows="3" placeholder="例：采购 TE 170364-1 连接器 5000 个，目标价 1.75 元，2026-12-15 到货；STM32F103C8T6 120 颗，目标价 9.8 元"></textarea></label>'
+    . '<label class="filter-group"><span>或附加需求文档批量解析（CSV / XLSX / DOCX / PDF / TXT，≤8MB，≤2000 行）</span><input class="input" type="file" name="ai_file" accept=".csv,.xlsx,.docx,.pdf,.txt,.md,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/pdf"></label>'
+    . '<div class="form-actions">' . CuiButton::render(['label' => 'AI 解析', 'variant' => 'primary', 'type' => 'submit']) . '<span class="hint">纯文字走离线规则；附文档时以文档为准，逐行识别并可批量发布、回滚。配置 AI_MODE=live 后可接大模型。</span></div></form>';
 if (is_array($aiDraft)) {
-    echo '<div class="ai-preview"><div class="ai-preview-head"><b>' . $e((string) ($aiDraft['title'] ?? '')) . '</b><span>置信度 ' . (int) ($aiDraft['confidence'] ?? 0) . '% · ' . $e((string) ($aiDraft['provider_label'] ?? '')) . ' · 品类 ' . $e((string) ($aiDraft['category_key'] ?? '未识别')) . '</span></div>';
+    $aiHeadMeta = '置信度 ' . (int) ($aiDraft['confidence'] ?? 0) . '% · ' . $e((string) ($aiDraft['provider_label'] ?? ''));
+    if ($aiIsDocument) {
+        $aiHeadMeta .= ' · 文档 ' . $e((string) ($aiDraft['filename'] ?? '')) . ' · ' . $aiGroupCount . ' 条需求 / ' . (int) ($aiDraft['rows'] ?? 0) . ' 行物料'
+            . ((int) ($aiDraft['merged'] ?? 0) > 0 ? '（自动合并 ' . (int) $aiDraft['merged'] . ' 行重复物料）' : '');
+    } else {
+        $aiHeadMeta .= ' · 品类 ' . $e((string) ($aiDraft['category_key'] ?? '未识别'));
+    }
+    echo '<div class="ai-preview"><div class="ai-preview-head"><b>' . $e((string) ($aiDraft['title'] ?? '')) . '</b><span>' . $aiHeadMeta . '</span></div>';
+    $aiShowGroup = $aiIsDocument && $aiGroupCount > 1;
+    $aiHeaders = $aiShowGroup ? ['需求', '料号', '名称', '数量', '单位', '目标单价'] : ['料号', '名称', '数量', '单位', '目标单价'];
     $aiRows = [];
-    foreach ((array) ($aiDraft['lines'] ?? []) as $line) { $aiRows[] = [$e((string) ($line['material_part'] ?? '')), $e((string) ($line['material_name'] ?? '')), $e((string) ($line['quantity'] ?? 0)), $e((string) ($line['unit'] ?? '个')), Cui::money((float) ($line['target_price'] ?? 0))]; }
-    echo CuiTable::render(['料号', '名称', '数量', '单位', '目标单价'], $aiRows);
-    if (($aiDraft['warnings'] ?? []) !== []) { echo '<div class="alert alert-warn">' . implode('<br>', array_map($e, (array) $aiDraft['warnings'])) . '</div>'; }
-    echo '<div class="form-actions"><form method="post" action="' . Cui::url('/demands/ai/publish') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '确认发布需求', 'variant' => 'primary', 'type' => 'submit']) . '</form>'
-        . '<form method="post" action="' . Cui::url('/demands/ai/discard') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '丢弃', 'type' => 'submit']) . '</form></div></div>';
+    foreach ((array) ($aiDraft['lines'] ?? []) as $line) {
+        $aiRow = [$e((string) ($line['material_part'] ?? '')), $e((string) ($line['material_name'] ?? '')), $e((string) ($line['quantity'] ?? 0)), $e((string) ($line['unit'] ?? '个')), Cui::money((float) ($line['target_price'] ?? 0))];
+        if ($aiShowGroup) { array_unshift($aiRow, $e((string) ($line['group_title'] ?? ''))); }
+        $aiRows[] = $aiRow;
+    }
+    echo CuiTable::render($aiHeaders, $aiRows);
+    $aiWarnings = (array) ($aiDraft['warnings'] ?? []);
+    if ($aiWarnings !== []) {
+        echo '<div class="alert alert-warn">' . implode('<br>', array_map($e, array_slice($aiWarnings, 0, 10))) . (count($aiWarnings) > 10 ? '<br>……另有 ' . (count($aiWarnings) - 10) . ' 行有误，可改用「上传需求文档批量生成」查看逐行错误' : '') . '</div>';
+    }
+    echo '<div class="form-actions">';
+    if ($aiIsDocument) {
+        echo '<form method="post" action="' . Cui::url('/demands/ai/publish-batch') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '批量发布 ' . $aiGroupCount . ' 条需求（可回滚）', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
+    } else {
+        echo '<form method="post" action="' . Cui::url('/demands/ai/publish') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '确认发布需求', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
+    }
+    echo '<form method="post" action="' . Cui::url('/demands/ai/discard') . '" class="demand-inline-form">' . Cui::csrfField() . CuiButton::render(['label' => '丢弃', 'type' => 'submit']) . '</form></div></div>';
 }
 echo '</section>';
 

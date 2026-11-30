@@ -94,8 +94,8 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 126 项
-tests/demand-center-ui.php                     页面渲染 29 项
+tests/demand-center.php                        repo/service 133 项
+tests/demand-center-ui.php                     页面渲染 32 项
 ```
 
 路由：
@@ -823,10 +823,12 @@ POST /demands/pay/notify/{provider}
    - 待补充警告。
 
 3. **需求中心交互**
-   - “AI 需求解析”输入框；
-   - 解析预览表；
-   - 确认发布需求；
-   - 丢弃；
+   - “AI 需求解析”输入框（可只填文字）；
+   - 可在同一表单内附加需求文档（CSV / XLSX / DOCX / PDF / TXT，≤8MB，≤2000 行）；
+   - 文本文稿：解析预览表 → 确认发布需求 → 丢弃；
+   - 文档草稿：预览文件名称、需求条数、物料行、自动合并行与错误行；多需求时表格带“需求”分组列；
+   - 文档草稿只提供「批量发布 N 条需求（可回滚）」：复用需求导入批次
+     （`sc_demand_import_batch`），支持同文档重复上传幂等与整批回滚；
    - 解析结果只作为草稿，不自动绕过审核。
 
 4. **CLI**
@@ -842,11 +844,19 @@ POST /demands/pay/notify/{provider}
    ```
    未配置真实 Key 时明确报错，不伪造大模型结果。
 
+6. **文档草稿入口（AI 面板内批量发布）**
+   - `DemandAiDocumentImportService::fromPath()`：磁盘文档 → `DemandDocumentReader` → `DemandImportService::parse()` → AI 草稿（含批量发布所需 `csv_b64`）；
+   - `DemandAiParseService::parseDocument()`：结构化结果 → 与文本解析同构的草稿（`source=document`、`groups`、`rows`、`merged`、`errors`、分组标题）；
+   - 表单动作：`POST /demands/ai/parse`（multipart，字段 `ai_file`）→ 草稿；
+     `POST /demands/ai/publish-batch` → `DemandImportService::import()` 批量发布；
+   - 限制与文档导入一致：单文件 ≤8MB、单次 ≤2000 行、单条需求物料 ≤2000 行；
+   - 文本文稿仍走 `POST /demands/ai/publish`（单条多行需求），避免把多条需求误合并为一条。
+
 ## 25. 验收
 
 ```text
-php platform/tests/demand-center.php     126 PASS
-php platform/tests/demand-center-ui.php  29 PASS
+php platform/tests/demand-center.php     133 PASS
+php platform/tests/demand-center-ui.php  32 PASS
 php platform/tests/payment-live.php      14 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试

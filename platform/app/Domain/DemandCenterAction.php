@@ -28,14 +28,28 @@ final class DemandCenterAction
         $redirect = '/demands?tab=square';
         try {
             if ($path === '/demands/ai/parse') {
-                $text = trim((string) ($_POST['text'] ?? ''));
-                $parsed = (new DemandAiParseService())->parse($text);
-                $_SESSION['demand_ai_parse'] = $parsed;
-                Cui::flash('demand_notice', 'AI 解析完成：识别 ' . count((array) $parsed['lines']) . ' 行，置信度 ' . (int) $parsed['confidence'] . '%，请确认后发布');
-                $redirect = '/demands?tab=mine#demand-ai';
+                $file = $_FILES['ai_file'] ?? null;
+                if (is_array($file) && (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                    $parsed = self::aiDocumentDraft($file, $service);
+                    $_SESSION['demand_ai_parse'] = $parsed;
+                    Cui::flash('demand_notice', '文档解析完成：' . (int) $parsed['groups'] . ' 条需求 / ' . (int) $parsed['rows'] . ' 行物料'
+                        . ((array) $parsed['errors'] !== [] ? '，' . count((array) $parsed['errors']) . ' 行有误' : '')
+                        . '，确认后可批量发布');
+                    $redirect = '/demands?tab=mine#demand-ai';
+                } else {
+                    $text = trim((string) ($_POST['text'] ?? ''));
+                    $parsed = (new DemandAiParseService())->parse($text);
+                    $parsed['source'] = 'text';
+                    $_SESSION['demand_ai_parse'] = $parsed;
+                    Cui::flash('demand_notice', 'AI 解析完成：识别 ' . count((array) $parsed['lines']) . ' 行，置信度 ' . (int) $parsed['confidence'] . '%，请确认后发布');
+                    $redirect = '/demands?tab=mine#demand-ai';
+                }
             } elseif ($path === '/demands/ai/publish') {
                 $parsed = $_SESSION['demand_ai_parse'] ?? null;
                 if (!is_array($parsed) || (array) ($parsed['lines'] ?? []) === []) { throw new RuntimeException('没有可发布的 AI 解析结果'); }
+                if ((string) ($parsed['source'] ?? '') === 'document') {
+                    throw new RuntimeException('文档草稿包含多条需求，请使用“批量发布”，或丢弃后重新解析');
+                }
                 $input = [
                     'title' => (string) ($parsed['title'] ?? 'AI 采购需求'),
                     'category_key' => (string) ($parsed['category_key'] ?? ''),
@@ -49,6 +63,23 @@ final class DemandCenterAction
                 unset($_SESSION['demand_ai_parse']);
                 Cui::flash('demand_notice', 'AI 解析结果已提交需求：' . (string) $result['rfq_no']);
                 $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode((string) $result['rfq_no']);
+            } elseif ($path === '/demands/ai/publish-batch') {
+                $parsed = $_SESSION['demand_ai_parse'] ?? null;
+                if (!is_array($parsed) || (string) ($parsed['source'] ?? '') !== 'document') {
+                    throw new RuntimeException('没有可批量发布的文档草稿，请先在 AI 需求解析中上传需求文档');
+                }
+                $csv = base64_decode((string) ($parsed['csv_b64'] ?? ''), true) ?: '';
+                if (trim($csv) === '') { throw new RuntimeException('文档草稿已过期，请重新上传需求文档'); }
+                $filename = (string) ($parsed['filename'] ?? 'AI 文档需求');
+                $result = (new DemandImportService($service, Database::pdo()))->import($csv, $viewer, $filename);
+                unset($_SESSION['demand_ai_parse']);
+                $batchNo = (int) ($result['batch_id'] ?? 0);
+                Cui::flash('demand_import_result', json_encode($result, JSON_UNESCAPED_UNICODE));
+                Cui::flash('demand_notice', !empty($result['idempotent'])
+                    ? '检测到同一份文档已发布过，已打开批次 #' . $batchNo . '，未重复创建需求'
+                    : '批量发布完成：新增 ' . (int) $result['created'] . ' 条需求，重复 ' . (int) $result['duplicates'] . ' 条，失败 ' . (int) $result['failed'] . ' 条'
+                        . ($batchNo > 0 ? '，批次 #' . $batchNo . ' 可回滚' : ''));
+                $redirect = '/demands?tab=mine' . ($batchNo > 0 ? '&batch_id=' . $batchNo . '#import-batch' : '#demand-ai');
             } elseif ($path === '/demands/ai/discard') {
                 unset($_SESSION['demand_ai_parse']);
                 Cui::flash('demand_notice', '已丢弃 AI 解析结果');
@@ -299,6 +330,29 @@ final class DemandCenterAction
                 $service->recordRecommendationClick($rfqNo, $supplierId, $viewer);
                 Cui::flash('demand_notice', '已记录你对推荐供应商的关注，平台会持续优化匹配');
                 $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo) . '#demand-detail';
+            } elseif ($path === '/demands/import/errors' || $path === '/demands/import/errors/preview') {
+                $errors = [];
+                $filename = 'demand-import-errors.csv';
+                if ($path === '/demands/import/errors/preview') {
+                    $preview = $_SESSION['demand_import_preview'] ?? null;
+                    if (!is_array($preview)) { throw new InvalidArgumentException('预览已过期，请重新上传需求文档'); }
+                    $errors = array_values((array) ($preview['errors'] ?? []));
+                } else {
+                    $batchId = (int) ($_GET['batch_id'] ?? 0);
+                    $stmt = Database::pdo()->prepare('SELECT id,errors_json FROM sc_demand_import_batch WHERE id=? AND owner_id=?');
+                    $stmt->execute([$batchId, (int) ($viewer['id'] ?? 0)]);
+                    $batch = $stmt->fetch(PDO::FETCH_ASSOC);
+                    if (!is_array($batch)) { throw new InvalidArgumentException('导入批次不存在'); }
+                    $decoded = json_decode((string) ($batch['errors_json'] ?? '[]'), true);
+                    $errors = is_array($decoded) ? array_values($decoded) : [];
+                    $filename = 'demand-import-errors-' . $batchId . '.csv';
+                }
+                $csv = (new DemandImportErrorExportService())->csv($errors);
+                header('Content-Type: text/csv; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="' . $filename . '"');
+                header('Content-Length: ' . strlen($csv));
+                echo $csv;
+                return;
             } elseif ($path === '/demands/import/mapping/save' || $path === '/demands/import/mapping/apply') {
                 $preview = $_SESSION['demand_import_preview'] ?? null;
                 if (!is_array($preview)) { throw new InvalidArgumentException('预览已过期，请重新上传需求文档'); }
@@ -484,6 +538,28 @@ final class DemandCenterAction
             }
         }
         return [$csv, $filename];
+    }
+
+    /**
+     * AI 需求解析：把上传的需求文档转成 AI 草稿（附带批量发布所需的 csv_b64）。
+     * 只校验上传本身，文档读取/结构化交给 DemandAiDocumentImportService。
+     * @param array{name?:string,type?:string,tmp_name?:string,error?:int,size?:int} $file
+     * @return array<string,mixed>
+     */
+    private static function aiDocumentDraft(array $file, DemandCenterService $service): array
+    {
+        $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
+        if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE) {
+            throw new RuntimeException('文档超过服务器上传上限（php upload_max_filesize），请压缩或拆分后重试');
+        }
+        if ($error !== UPLOAD_ERR_OK) { throw new RuntimeException('文档上传失败（错误码 ' . $error . '），请重新选择文件'); }
+        $size = (int) ($file['size'] ?? 0);
+        if ($size <= 0) { throw new RuntimeException('上传的文档为空'); }
+        if ($size > DemandDocumentReader::MAX_BYTES) { throw new RuntimeException('需求文档不能超过 ' . (int) (DemandDocumentReader::MAX_BYTES / 1024 / 1024) . 'MB'); }
+        $tmp = (string) ($file['tmp_name'] ?? '');
+        if ($tmp === '' || !is_uploaded_file($tmp)) { throw new RuntimeException('上传文件无效，请重新选择'); }
+        $filename = mb_substr((string) ($file['name'] ?? '需求文档'), 0, 160);
+        return (new DemandAiDocumentImportService($service, Database::pdo()))->fromPath($tmp, $filename);
     }
 
     /** @return array<string,mixed> */
