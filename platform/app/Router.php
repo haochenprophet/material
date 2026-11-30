@@ -332,6 +332,15 @@ final class CuiRouter
         }
 
         // ---- 需求驾驶舱 CSV 导出（admin） ----
+        if ($path === '/admin/search-insights/export' && $method === 'GET') {
+            if (!Auth::can('admin.view')) { http_response_code(403); echo 'Forbidden'; return; }
+            if (!Database::configured()) { http_response_code(503); echo 'DB not configured'; return; }
+            header('Content-Type: text/csv; charset=UTF-8');
+            header('Content-Disposition: attachment; filename="search-zero-results.csv"');
+            echo (new UniversalSearchEventLogger(Database::pdo()))->exportZeroCsv(30);
+            return;
+        }
+
         if ($path === '/demands/dashboard/export' && $method === 'GET') {
             if (!Auth::can('admin.view')) { http_response_code(403); echo 'Forbidden'; return; }
             try {

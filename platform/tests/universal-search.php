@@ -133,6 +133,8 @@ $logger->log('不存在', 'all', 0, $buyer, 5.0);
 $logger->logClick('连接器', 'all', 'P-1', $buyer);
 $insights = $logger->summary(30);
 us_check('搜索埋点与洞察', ($insights['total'] ?? 0) === 3 && (float) ($insights['zero_rate'] ?? -1) === 33.3 && count((array) $insights['zero_queries']) === 1 && (int) ($insights['clicks'] ?? 0) === 1);
+$zeroCsv = $logger->exportZeroCsv(30);
+us_check('零结果词 CSV 导出', str_starts_with($zeroCsv, "\xEF\xBB\xBF") && str_contains($zeroCsv, '关键词') && str_contains($zeroCsv, '不存在'));
 $highlight = SearchHighlighter::mark('<连接器>', '连接器');
 us_check('搜索结果高亮且转义', str_contains($highlight, '<mark>连接器</mark>') && str_contains($highlight, '&lt;') && !str_contains($highlight, '<连接器>'));
 $order = $service->search('连接器', 'orders', $buyer, 10);

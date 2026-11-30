@@ -32,6 +32,23 @@ final class UniversalSearchEventLogger
         }
     }
 
+    /** 零结果词 CSV（管理员导出）。 */
+    public function exportZeroCsv(int $days = 30): string
+    {
+        $summary = $this->summary($days);
+        $fp = fopen('php://temp', 'r+');
+        if ($fp === false) { return ''; }
+        fwrite($fp, "\xEF\xBB\xBF");
+        fputcsv($fp, ['关键词', 'scope', '次数', '类型'], ',', '"', '');
+        foreach ((array) $summary['zero_queries'] as $row) {
+            fputcsv($fp, [(string) ($row['query_text'] ?? ''), (string) ($row['scope'] ?? ''), (int) ($row['hits'] ?? 0), 'zero_result'], ',', '"', '');
+        }
+        rewind($fp);
+        $csv = (string) stream_get_contents($fp);
+        fclose($fp);
+        return $csv;
+    }
+
     /** @return array{total:int,clicks:int,ctr:float,zero_rate:float,avg_latency:float,top_queries:array<int,array<string,mixed>>,zero_queries:array<int,array<string,mixed>>,by_scope:array<int,array<string,mixed>>} */
     public function summary(int $days = 30): array
     {

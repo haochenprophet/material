@@ -159,7 +159,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    47 PASS
+tests/universal-search.php    48 PASS
 ```
 
 覆盖：
@@ -201,7 +201,8 @@ tests/universal-search.php    47 PASS
 - 全站模式按 scope 分组展示；
 - 查询归一化（全角转半角、压缩空白、去首尾标点）；
 - 整串零结果时按空格分词召回并去重；
-- 单 scope 状态筛选（`status=`，匹配结果 badge）；
+- 状态筛选（`status=`，匹配结果 badge）；
+- 零结果词 CSV 导出（管理员）；
 - 结果点击反馈与 CTR。
 
 ## 6.1 搜索演示数据
@@ -271,6 +272,18 @@ sc_universal_search_event
 - 热门搜索词；
 - 零结果词（优先补 provider / 词典）；
 - 按 scope 使用分布。
+
+零结果词导出：
+
+```text
+/admin/search-insights/export
+```
+
+CSV（UTF-8 BOM）：
+
+```text
+关键词, scope, 次数, 类型
+```
 
 点击链路：
 

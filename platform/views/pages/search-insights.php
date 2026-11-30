@@ -5,7 +5,7 @@ echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin'], ['l
 echo CuiPageHeader::render([
     'title' => '搜索洞察',
     'subtitle' => '近 30 天全站搜索：查询量、零结果率、平均耗时、热门词与零结果词，用数据迭代每个 scope。',
-    'actions' => [CuiButton::render(['label' => '覆盖矩阵', 'icon' => 'list', 'href' => '/admin/search-coverage']), CuiButton::render(['label' => '全站搜索', 'icon' => 'search', 'href' => '/search/all'])],
+    'actions' => [CuiButton::render(['label' => '导出零结果词', 'icon' => 'download', 'href' => '/admin/search-insights/export']), CuiButton::render(['label' => '覆盖矩阵', 'icon' => 'list', 'href' => '/admin/search-coverage']), CuiButton::render(['label' => '全站搜索', 'icon' => 'search', 'href' => '/search/all'])],
 ]);
 echo '<div class="kpis">'
     . '<div class="kpi"><b>' . (int) $summary['total'] . '</b><span>搜索次数</span><em>30 天</em></div>'
