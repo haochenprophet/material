@@ -1,7 +1,9 @@
 # 全站统一搜索系统
 
 > 目标：主菜单不再单独占“搜索物料”入口；搜索升级为贯穿全站的能力。
-> 当前阶段：统一注册表 + 39 类数据源 + 子栏目入口；后续按菜单逐页扩展。
+> 当前阶段：统一注册表 + 41 类数据源 + 子栏目入口；后续按菜单逐页扩展。
+>
+> 专题设计：[问题中心 / 供应链 / BOM 搜索](SEARCH-MODULES-ISSUE-SUPPLY-BOM.md)
 
 ## 1. 主菜单调整
 
@@ -67,7 +69,8 @@ GET /api/v1/search/all?q=连接器&scope=demands
 | admin | 运营后台聚合 | 管理员 |
 | account | 买家中心聚合 | 本人 |
 | analytics | event_log 运营事件 | 管理员 |
-
+| supply_chain | 项目/库存/批次/发货 | 管理员 |
+| bom | bom + bom_line | 上传人 + 管理员 |
 ## 3. 代码
 
 ```text
@@ -112,6 +115,13 @@ app/Api.php                             /api/v1/search/all
 /admin                 scope=admin
 /account               scope=account
 /analytics             scope=analytics
+/supply-chain          scope=supply_chain
+/inventory             scope=inventory
+/bom                   scope=bom
+/issues/board          scope=issues
+/issues/overview       scope=issues
+/issues/trace          scope=issues
+/issues/report         scope=issues
 ```
 
 组件：
@@ -184,7 +194,7 @@ return ['连接器' => ['connector'], 'connector' => ['连接器']];
 ## 6. 测试
 
 ```text
-tests/universal-search.php    50 PASS
+tests/universal-search.php    54 PASS
 ```
 
 覆盖：
@@ -228,6 +238,9 @@ tests/universal-search.php    50 PASS
 - 整串零结果时按空格分词召回并去重；
 - 零结果时按轻量同义词扩展召回；
 - 状态筛选（`status=`，匹配结果 badge）；
+- 问题 5W2H/备注/参与人检索；
+- 供应链项目/库存/批次/发货检索；
+- BOM 名称/版本/项目/料号检索；
 - 零结果词 CSV 导出（管理员）；
 - 全部 39 个 scope 查询回归；
 - 结果点击反馈与 CTR。

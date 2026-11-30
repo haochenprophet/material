@@ -12,6 +12,7 @@ echo CuiPageHeader::render([
     'subtitle' => '需求、库存、品质、生产领料一屏对齐；物料批次是共同语言。',
     'actions' => [CuiButton::render(['label' => '项目中心', 'icon' => 'file', 'href' => '/projects']), CuiButton::render(['label' => '导出演示', 'icon' => 'upload'])],
 ]);
+echo CuiSectionSearch::render('supply_chain', '', '搜索项目 / 库存物料 / 批次 / 发货');
 
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $supplyOverview['active_projects'] . '</b><span>进行中项目</span><em>数据库实时</em></div><div class="kpi"><b>' . (int) $supplyOverview['open_demands'] . '</b><span>未满足需求</span><em>项目需求行</em></div><div class="kpi"><b>' . Cui::money((float) $supplyOverview['inventory_value']) . '</b><span>库存价值</span><em>可用 ' . number_format((float) $supplyOverview['available_qty'], 0) . '</em></div><div class="kpi"><b>' . (int) $supplyOverview['shortage_lines'] . '</b><span>缺料行</span><em>质检异常 ' . (int) $supplyOverview['quality_fail'] . '</em></div></div>';
 

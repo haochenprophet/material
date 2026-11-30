@@ -6,6 +6,7 @@ $notice=Cui::flash('inv_notice');$error=Cui::flash('inv_error');
 $labels=[7=>'1周',30=>'1个月',90=>'1个季度',180=>'半年',365=>'1年'];
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'库存管理']]);
 echo CuiPageHeader::render(['title'=>'库存管理','subtitle'=>'数量、价格、成本三条趋势，按周/月/季/半年/年预测；给出补货、维持、去库存建议。','actions'=>[CuiButton::render(['label'=>'问题反馈','href'=>'/issues/new?source_channel=order&source_ref_type=inventory&title='.rawurlencode('库存异常')]),CuiButton::render(['label'=>'供应链控制台','href'=>'/supply-chain']),CuiButton::render(['label'=>'消息中心','href'=>'/messages'])]]);
+echo CuiSectionSearch::render('inventory', '', '搜索物料 / 批次 / 仓库');
 if($notice!==null)echo '<div class="alert alert-ok">'.CuiHtml::e($notice).'</div>';if($error!==null)echo '<div class="alert alert-error">'.CuiHtml::e($error).'</div>';
 echo '<div class="kpis"><div class="kpi"><b>5</b><span>预测周期</span><em>周/月/季/半年/年</em></div><div class="kpi"><b>3</b><span>趋势维度</span><em>数量/价格/成本</em></div><div class="kpi"><b>4</b><span>决策建议</span><em>补货/维持/去库存/预警</em></div><div class="kpi"><b>1</b><span>政策</span><em>安全库存/提前期</em></div></div>';
 echo '<section class="service-panel"><div class="section-head"><h3>如何做库存管理</h3><span>5 步闭环</span></div><div class="service-steps">';

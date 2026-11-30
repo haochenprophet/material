@@ -39,6 +39,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '导出 CSV', 'href' => '/issues/export']),
     ],
 ]);
+echo CuiSectionSearch::render('issues', '', '搜索问题编号 / 标题 / 5W2H / 备注');
 if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($error) . '</div>'; }
 if ($uid < 1) {

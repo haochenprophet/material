@@ -50,6 +50,8 @@ final class UniversalSearchService
             'admin' => ['label' => '运营后台', 'icon' => 'settings'],
             'account' => ['label' => '我的账户', 'icon' => 'user'],
             'analytics' => ['label' => '运营数据', 'icon' => 'chart'],
+            'supply_chain' => ['label' => '供应链', 'icon' => 'box'],
+            'bom' => ['label' => 'BOM', 'icon' => 'file'],
         ];
     }
 
@@ -96,6 +98,8 @@ final class UniversalSearchService
             'admin' => ['/admin'],
             'account' => ['/account'],
             'analytics' => ['/analytics'],
+            'supply_chain' => ['/supply-chain', '/inventory'],
+            'bom' => ['/bom', '/bom/*'],
         ];
         $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation'];
         $rows = [];
@@ -329,6 +333,8 @@ final class UniversalSearchService
             'admin' => $this->adminHub($q, $viewer, $limit),
             'account' => $this->accountHub($q, $viewer, $limit),
             'analytics' => $this->analytics($q, $viewer, $limit),
+            'supply_chain' => $this->supplyChain($q, $viewer, $limit),
+            'bom' => $this->bom($q, $viewer, $limit),
             default => [],
         };
     }
@@ -440,14 +446,92 @@ final class UniversalSearchService
 
     /** @return array<int,array<string,mixed>> */
     private function issues(string $q, ?array $viewer, int $limit): array
-    {        $uid = (int) ($viewer['id'] ?? 0);
+    {
+        $uid = (int) ($viewer['id'] ?? 0);
         $admin = (string) ($viewer['role'] ?? '') === 'admin';
+        if ($uid < 1 && !$admin) { return []; }
         $like = $this->like($q);
-        $stmt = $this->pdo->prepare("SELECT id,issue_no,title,status_code,priority,reporter_user_id,assignee_user_id FROM sc_issue WHERE (title LIKE ? OR description LIKE ? OR issue_no LIKE ?) AND (reporter_user_id=" . $uid . " OR assignee_user_id=" . $uid . " OR " . ($admin ? '1' : '0') . ") ORDER BY id DESC LIMIT " . $limit);
-        $stmt->execute([$like, $like, $like]);
+        $sql = "SELECT i.id,i.issue_no,i.title,i.status_code,i.priority,i.severity,i.queue_code,i.sla_due_at,i.source_channel,i.source_ref_id
+                FROM sc_issue i
+                WHERE (i.title LIKE ? OR i.description LIKE ? OR i.issue_no LIKE ? OR i.labels_json LIKE ? OR i.queue_code LIKE ? OR i.source_ref_id LIKE ?
+                    OR EXISTS (SELECT 1 FROM sc_issue_5w2h w WHERE w.issue_id=i.id AND (w.what_issue LIKE ? OR w.why_reason LIKE ? OR w.where_scene LIKE ? OR w.root_cause LIKE ? OR w.corrective_action LIKE ?))
+                    OR EXISTS (SELECT 1 FROM sc_issue_note n WHERE n.issue_id=i.id AND n.body LIKE ?))
+                  AND (i.reporter_user_id=" . $uid . " OR i.assignee_user_id=" . $uid . " OR " . ($admin ? '1' : '0') . "
+                    OR EXISTS (SELECT 1 FROM sc_issue_participant p WHERE p.issue_id=i.id AND p.user_id=" . $uid . " AND p.active=1)
+                    OR EXISTS (SELECT 1 FROM sc_issue_watcher w2 WHERE w2.issue_id=i.id AND w2.user_id=" . $uid . "))
+                ORDER BY i.id DESC LIMIT " . $limit;
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$like, $like, $like, $like, $like, $like, $like, $like, $like, $like, $like, $like]);
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
-            $out[] = $this->item('issues', (string) ($row['issue_no'] ?? ''), (string) ($row['title'] ?? ''), (string) ($row['priority'] ?? '') . ' · ' . (string) ($row['status_code'] ?? ''), '/issues/' . (int) ($row['id'] ?? 0), (string) ($row['status_code'] ?? ''));
+            $meta = array_filter([(string) ($row['priority'] ?? ''), (string) ($row['severity'] ?? ''), (string) ($row['queue_code'] ?? '')], static fn (string $v): bool => $v !== '');
+            $source = array_filter([(string) ($row['source_channel'] ?? ''), (string) ($row['source_ref_id'] ?? '')], static fn (string $v): bool => $v !== '');
+            $out[] = $this->item(
+                'issues',
+                (string) ($row['issue_no'] ?? ''),
+                (string) ($row['title'] ?? ''),
+                ($meta !== [] ? implode(' · ', $meta) . ' · ' : '') . (string) ($row['status_code'] ?? '') . ($source !== [] ? ' · 来源 ' . implode(' / ', $source) : '') . (!empty($row['sla_due_at']) ? ' · SLA ' . (string) $row['sla_due_at'] : ''),
+                '/issues/' . (int) ($row['id'] ?? 0),
+                (string) ($row['status_code'] ?? '')
+            );
+        }
+        return $out;
+    }
+
+    /** 供应链控制台：项目 / 库存汇总 / 批次 / 发货。 @return array<int,array<string,mixed>> */
+    private function supplyChain(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $out = [];
+        $stmt = $this->pdo->prepare("SELECT id,code,name,project_type,stage,status,owner FROM sc_project WHERE (name LIKE ? OR code LIKE ? OR owner LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('supply_chain', 'project:' . (string) ($row['id'] ?? ''), (string) ($row['name'] ?? ''), '项目 · ' . (string) ($row['code'] ?? '') . ' · ' . (string) ($row['stage'] ?? '') . ' · 负责人 ' . (string) ($row['owner'] ?? ''), '/projects/' . (int) ($row['id'] ?? 0), (string) ($row['status'] ?? ''));
+        }
+        try {
+            $stmt = $this->pdo->prepare("SELECT material_part,warehouse,quantity,reserved,available,stock_value FROM sc_inventory_summary WHERE (material_part LIKE ? OR warehouse LIKE ?) ORDER BY material_part ASC LIMIT " . $limit);
+            $stmt->execute([$like, $like]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $out[] = $this->item('supply_chain', 'inventory:' . (string) ($row['material_part'] ?? '') . ':' . (string) ($row['warehouse'] ?? ''), (string) ($row['material_part'] ?? ''), '库存 · ' . (string) ($row['warehouse'] ?? '') . ' · 可用 ' . number_format((float) ($row['available'] ?? 0), 2) . ' · 价值 ' . number_format((float) ($row['stock_value'] ?? 0), 2), '/inventory?part=' . rawurlencode((string) ($row['material_part'] ?? '')), '');
+            }
+        } catch (Throwable) {}
+        try {
+            $stmt = $this->pdo->prepare("SELECT id,project_id,material_part,material_name,warehouse,lot_no,quantity,reserved,status FROM sc_inventory_lot WHERE (material_part LIKE ? OR material_name LIKE ? OR lot_no LIKE ? OR warehouse LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+            $stmt->execute([$like, $like, $like, $like]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $out[] = $this->item('supply_chain', 'lot:' . (string) ($row['id'] ?? ''), 'LOT ' . (string) ($row['lot_no'] ?? '') . ' · ' . (string) ($row['material_part'] ?? ''), (string) ($row['warehouse'] ?? '') . ' · 数量 ' . number_format((float) ($row['quantity'] ?? 0), 2) . ' · 预留 ' . number_format((float) ($row['reserved'] ?? 0), 2), '/inventory?part=' . rawurlencode((string) ($row['material_part'] ?? '')), (string) ($row['status'] ?? ''));
+            }
+        } catch (Throwable) {}
+        try {
+            $stmt = $this->pdo->prepare("SELECT id,shipment_no,order_id,type,carrier,tracking_no,status FROM shipment WHERE (shipment_no LIKE ? OR tracking_no LIKE ? OR carrier LIKE ? OR status LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+            $stmt->execute([$like, $like, $like, $like]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $out[] = $this->item('supply_chain', 'shipment:' . (string) ($row['id'] ?? ''), (string) ($row['shipment_no'] ?? ''), (string) ($row['carrier'] ?? '') . ' · ' . (string) ($row['tracking_no'] ?? '') . ' · ' . (string) ($row['type'] ?? ''), '/buyer/orders?q=' . rawurlencode((string) ($row['shipment_no'] ?? '')), (string) ($row['status'] ?? ''));
+            }
+        } catch (Throwable) {}
+        return $out;
+    }
+
+    /** BOM 配单：按 BOM 名称/版本/项目/料号检索。 @return array<int,array<string,mixed>> */
+    private function bom(string $q, ?array $viewer, int $limit): array
+    {
+        $uid = (int) ($viewer['id'] ?? 0);
+        $admin = (string) ($viewer['role'] ?? '') === 'admin';
+        if ($uid < 1 && !$admin) { return []; }
+        $like = $this->like($q);
+        $sql = "SELECT b.id,b.name,b.version,b.status,b.project_id,p.name AS project_name
+                FROM bom b LEFT JOIN project p ON p.id=b.project_id
+                WHERE (b.name LIKE ? OR b.version LIKE ? OR b.status LIKE ? OR p.name LIKE ?
+                    OR EXISTS (SELECT 1 FROM bom_line l WHERE l.bom_id=b.id AND (l.part_number LIKE ? OR l.brand_text LIKE ? OR l.note LIKE ?)))
+                  AND (b.created_by=" . $uid . " OR " . ($admin ? '1' : '0') . ")
+                ORDER BY b.id DESC LIMIT " . $limit;
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$like, $like, $like, $like, $like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $subtitle = array_filter([(string) ($row['project_name'] ?? ''), 'v' . (string) ($row['version'] ?? ''), (string) ($row['status'] ?? '')], static fn (string $v): bool => $v !== '');
+            $out[] = $this->item('bom', (string) ($row['id'] ?? ''), (string) ($row['name'] ?? ''), implode(' · ', $subtitle), '/bom/' . (int) ($row['id'] ?? 0), (string) ($row['status'] ?? ''));
         }
         return $out;
     }

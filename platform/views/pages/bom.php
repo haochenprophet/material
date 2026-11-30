@@ -31,6 +31,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '问题反馈', 'href' => '/issues/new?source_channel=bom&source_ref_type=bom&title=' . rawurlencode('BOM 配单问题')]), CuiButton::render(['label' => '帮助', 'variant' => 'ghost']),
     ],
 ]);
+echo CuiSectionSearch::render('bom', '', '搜索 BOM 名称 / 版本 / 料号 / 项目');
 $interactionType = 'bom';
 $interactionId = 'demo-bom';
 $interactionReturn = '/bom';

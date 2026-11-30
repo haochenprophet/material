@@ -2974,6 +2974,14 @@ final class CuiRouter
             $service = new BomUploadService(new LocalStorage());
             $result = $service->handle(is_array($_FILES['file'] ?? null) ? $_FILES['file'] : []);
             if ($result['ok']) {
+                try {
+                    if (Database::configured()) {
+                        $bomId = (new BomPersistenceService(Database::pdo()))->persist($result, (string) (($_FILES['file']['name'] ?? '') ?: 'bom.csv'), (int) (Auth::id() ?? 0));
+                        $_SESSION['bom_last_id'] = $bomId;
+                    }
+                } catch (Throwable $e) {
+                    AppLog::warning(__FILE__, $e);
+                }
                 $_SESSION['bom_upload_result'] = ['count' => (int) $result['count'], 'key' => (string) $result['key'], 'lines' => (array) ($result['lines'] ?? []), 'at' => date('Y-m-d H:i:s')];
                 Cui::flash('bom_result', '已解析 ' . (int) $result['count'] . ' 行，原件已存储：' . $result['key']);
             } else {
