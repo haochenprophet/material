@@ -143,6 +143,25 @@ DEMAND_OCR_LANG=chi_sim+eng
 - 指南页 `/demands/import/guide` 显示 OCR 配置状态。
 
 ## 5.1 异步导入
+
+大文件分片：
+
+```text
+前端 1MB 分片 → POST /demands/import/chunk
+→ 私有目录 storage/import-uploads/<upload_id>
+→ 全部分片到达后拼装
+→ DemandDocumentReader 解析
+→ 后台导入队列
+```
+
+安全：
+
+- 仅登录用户；
+- `X-CSRF-Token` 校验；
+- upload_id 32 位 hex；
+- 单分片 ≤2MB、总分片 ≤200、总大小 ≤50MB；
+- 私有目录 0700，完成后清理；
+- 不写公开目录。
 ```bash
 php platform/bin/demand-import-worker.php --limit=10
 ```
@@ -203,6 +222,7 @@ PDF 文本层解析
 500+ 行一次性导入生成需求
 英文表头需求文档解析
 可插拔 OCR 适配器
+大文件分片上传拼装入队
 OCR 表格结构化
 超过 2000 行自动拆分任务
 超过 2000 行拒绝解析
@@ -228,6 +248,7 @@ AI 面板文档草稿：批量发布按钮与单条发布互斥
 
 - PDF：文本层已支持；扫描件可配置 OCR 回退；
 - 大文件异步解析已支持“后台导入”入队；worker 或页面“立即处理”消费；
+- 大文件分片上传已支持（1MB 分片，≤50MB）；
 - 跨文档重复行合并；
 - 需求行超过 2000 时分片/拆分策略；
 - 需求详情/报价页 500+ 行分页与虚拟滚动。

@@ -13,8 +13,8 @@ final class DemandImportJobService
     {
         if (trim($csv) === '') { throw new InvalidArgumentException('导入内容为空'); }
         $now = date('Y-m-d H:i:s');
-        $this->pdo->prepare('INSERT INTO sc_demand_import_job (owner_id,filename,csv_text,mapping_json,draft,status,total_rows,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)')
-            ->execute([(int) ($viewer['id'] ?? 0), mb_substr($filename, 0, 160), $csv, json_encode($mapping, JSON_UNESCAPED_UNICODE), $draft ? 1 : 0, 'queued', 0, $now, $now]);
+        $this->pdo->prepare('INSERT INTO sc_demand_import_job (owner_id,filename,csv_text,mapping_json,draft,status,total_rows,result_json,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)')
+            ->execute([(int) ($viewer['id'] ?? 0), mb_substr($filename, 0, 160), $csv, json_encode($mapping, JSON_UNESCAPED_UNICODE), $draft ? 1 : 0, 'queued', 0, '{}', $now, $now]);
         return (int) $this->pdo->lastInsertId();
     }
 

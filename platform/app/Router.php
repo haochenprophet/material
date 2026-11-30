@@ -332,6 +332,27 @@ final class CuiRouter
         }
 
         // ---- 需求驾驶舱 CSV 导出（admin） ----
+        if ($path === '/demands/import/chunk' && $method === 'POST') {
+            if (!Auth::check()) { Cui::json(['ok' => false, 'error' => '请先登录'], 401); return; }
+            $token = (string) ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+            if (!hash_equals(Cui::csrf(), $token)) { Cui::json(['ok' => false, 'error' => 'CSRF 校验失败'], 419); return; }
+            $uploadId = (string) ($_GET['upload_id'] ?? '');
+            $index = (int) ($_GET['index'] ?? 0);
+            $total = (int) ($_GET['total'] ?? 0);
+            $filename = mb_substr(basename((string) ($_GET['filename'] ?? '')), 0, 160);
+            $draft = (string) ($_GET['draft'] ?? '') === '1';
+            $data = (string) file_get_contents('php://input');
+            try {
+                $service = new DemandChunkUploadService(Database::pdo(), new DemandCenterService(new PdoDemandCenterRepository(Database::pdo())), PLATFORM_PATH . '/storage/import-uploads');
+                $state = $service->append($uploadId, $index, $total, $data);
+                if (!$state['complete']) { Cui::json(['ok' => true, 'received' => $state['received'], 'total' => $state['total'], 'complete' => false]); return; }
+                $ids = $service->complete($uploadId, $filename, Auth::user(), $draft);
+                Cui::json(['ok' => true, 'complete' => true, 'job_ids' => $ids, 'redirect' => '/demands?tab=mine&job_id=' . (int) ($ids[0] ?? 0) . '#import-job']);
+            } catch (InvalidArgumentException $e) { Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 422); }
+            catch (Throwable $e) { Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 500); }
+            return;
+        }
+
         if ($path === '/admin/search-insights/export' && $method === 'GET') {
             if (!Auth::can('admin.view')) { http_response_code(403); echo 'Forbidden'; return; }
             if (!Database::configured()) { http_response_code(503); echo 'DB not configured'; return; }

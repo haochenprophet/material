@@ -351,7 +351,14 @@ if (!empty($model['can_publish'])) {
     echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
     echo '<label class="filter-group"><span><input type="checkbox" name="draft" value="1"> 仅保存草稿（不提交平台审核，可在「我发布的」稍后提交）</span></label>';
     echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . CuiButton::render(['label' => '后台导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/async')]]) . '</div></form>';
-    echo '</details></section>';
+    echo '</details>';
+    echo '<details class="demand-import"><summary>大文件分片上传（超过 8MB；自动拆分为 1MB 分片，完成后进入后台导入队列）</summary>'
+        . '<div class="filter-group demand-wide"><span>选择文档（CSV / XLSX / DOCX / PDF / TXT，≤50MB）</span><input class="input" type="file" id="chunkFile" accept=".csv,.xlsx,.docx,.pdf,.txt"></div>'
+        . '<div class="form-actions">' . CuiButton::render(['label' => '开始分片上传', 'type' => 'button', 'attrs' => ['id' => 'chunkUpload']]) . '<span class="hint" id="chunkProgress">未开始</span></div>'
+        . '<p class="hint">分片仅写入私有目录，完成后拼装解析并入队；不建议在移动网络下上传超大文件。</p>'
+        . '<div id="chunkUploadConfig" hidden data-csrf="' . CuiHtml::e(Cui::csrf()) . '" data-endpoint="' . CuiHtml::e(Cui::url('/demands/import/chunk')) . '" data-redirect="' . CuiHtml::e(Cui::url('/demands')) . '"></div>'
+        . '</details>';
+    echo '</section>';
 } else {
     echo '<section class="service-panel demand-login-cta" id="demand-publish"><div>'
         . '<span class="publish-kicker">发布采购需求</span><h2>登录后发布需求</h2>'

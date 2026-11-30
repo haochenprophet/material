@@ -100,6 +100,7 @@ final class CuiLayout
         echo '<script src="' . CuiHtml::e(Cui::asset('js/app.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/trade.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/commerce.js')) . '" defer></script>';
+        echo '<script src="' . CuiHtml::e(Cui::asset('js/demand-chunk-upload.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/pwa.js')) . '" defer></script>';
         echo '</body></html>';
 

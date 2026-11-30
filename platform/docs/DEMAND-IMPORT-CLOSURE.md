@@ -70,6 +70,7 @@ php platform/bin/release-check.php
 ## 5. 已知边界
 
 - OCR 需运维配置 `DEMAND_OCR_CMD` / `DEMAND_PDFTOPPM_BIN`，未配置时明确报错；
+- 大文件分片上传已支持（1MB 分片，≤50MB）；
 - 单次同步导入 >2000 行拒绝；后台导入自动按 2000 行拆分为多个任务；
 - PDF 复杂 CID 字体仍建议转 Word/Excel；
 - 大文件分片上传未实现，当前依赖 PHP 上传上限 + 后台队列。
