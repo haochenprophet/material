@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T06:13:55+08:00",
+    "generated_at": "2026-12-01T06:35:52+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5202,9 +5202,9 @@
             "mtime": "2026-12-01T06:12:22+08:00"
         },
         "docs/DEMAND-IMPORT-CLOSURE.md": {
-            "size": 3428,
-            "sha256": "f1c829071bc9cd8bcd1701d99844bb8c7248c1cef126137a69eebd1988b6687d",
-            "mtime": "2026-12-01T06:06:32+08:00"
+            "size": 3561,
+            "sha256": "2133f26ba756d22d6ac0e32993b35fd6730c978a588d48fe77c71828479a6ab4",
+            "mtime": "2026-12-01T06:33:03+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -5786,6 +5786,11 @@
             "sha256": "a427d2a09a176efbff2f9e02578824321b23920a9c75925b5bcf674aa7673b22",
             "mtime": "2026-11-25T23:13:24+08:00"
         },
+        "docs/LOCAL-DEPLOYMENT-VERIFICATION.md": {
+            "size": 1645,
+            "sha256": "01467f879eb24c9b85906535b008df7c1cef0581f9b21d0f05c7133b03c733e8",
+            "mtime": "2026-12-01T06:32:47+08:00"
+        },
         "docs/LOGISTICS-RATING.md": {
             "size": 479,
             "sha256": "8eb7c04f373c55010bf4b85ecc07de273a402c5c8ebfacfe17cb7ba7d100a43d",
@@ -6254,7 +6259,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T05:11:12+08:00"
+            "mtime": "2026-12-01T06:19:38+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7332,9 +7337,9 @@
             "mtime": "2026-11-26T17:21:07+08:00"
         },
         "docs/SEARCH-SYSTEM.md": {
-            "size": 9013,
-            "sha256": "35341cfcf15d75ee8ca2d411661acad062f2d37595c3140ed50f2a172e5e7f45",
-            "mtime": "2026-12-01T04:53:10+08:00"
+            "size": 9611,
+            "sha256": "59030d92e2ccca4d9446f8538f799487fc982e05369783b3f0bbe2e7bc784d2a",
+            "mtime": "2026-12-01T06:32:47+08:00"
         },
         "docs/SECRETS-ENCRYPTION.md": {
             "size": 637,

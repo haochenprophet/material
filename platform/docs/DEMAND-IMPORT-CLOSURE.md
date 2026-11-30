@@ -9,15 +9,16 @@
 | 目标 | 实现 | 证据 |
 |---|---|---|
 | 上传 Excel/CSV/Word/PDF/文本需求文档 | XLSX / CSV / DOCX / PDF 文本层 / TXT / MD；扫描 PDF 可配置 OCR 回退 | `DemandDocumentReader`、`DemandOcrService` |
-| 解析一批物料需求 500+ 行 | 500 行端到端导入；2000 行上限 | `demand-center.php` 测试：500+ 行解析、500+ 行导入、2000 行拒绝 |
+| 解析一批物料需求 500+ 行 | 500 行端到端导入；2000 行同步上限；后台导入自动拆分 | `demand-center.php` 测试：500+ 行解析、500+ 行导入、2000 行边界、2001 行拒绝 |
 | 标准化料号/数量/目标价/交期/品牌/封装/参数/备注 | 表头别名、单位/金额/日期/参数标准化 | `DemandImportService` + 品牌/封装/参数测试 |
-| 预览校验后生成草稿或批量发布 | 预览、错误行、重复行、草稿、批量提交、批量回滚 | demand-center tests 150 项 |
+| 预览校验后生成草稿或批量发布 | 预览、错误行、重复行、草稿、批量提交、批量回滚 | demand-center tests 161 项 |
 | 解决逐条提单效率低 | 多文件合并、同标题分组、跨文档表头对齐、异步队列 | `DemandImportService::mergeCsvDocuments`、`DemandImportJobService` |
 | 错误行提示 | 行号错误、错误 CSV 导出、高频错误报表 | `DemandImportErrorExportService`、`DemandImportAnalyticsService` |
 | 去重合并 | 文档 SHA-256 幂等；同组料号+属性合并数量 | demand-center tests |
 | 分批处理 | 草稿批次、100 行/页编辑、异步任务、worker | demand-center tests |
 | 幂等 | 相同文档复用批次，不重复建需求 | `source_hash`、幂等测试 |
 | 权限与安全边界 | 登录买家、格式/大小/行数限制、DOCX `LIBXML_NONET`、PDF 文本层、OCR 命令白名单、无 DB 删除 | code-audit --gate PASS |
+| 浏览器端验证 | 分片上传 → 后台任务面板 | E2E 通过 + 截图 |
 | 页面 UI | 需求中心、导入面板、指南、任务列表、质量报表 | demand-center-ui 40 项 |
 | 测试 | 150 项 service/repo + 40 项 UI | 见下 |
 | 验证/发布 | verify 1142 PASS / release READY | `storage/release-*.txt` |

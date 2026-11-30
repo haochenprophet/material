@@ -329,6 +329,28 @@ CSV（UTF-8 BOM）：
 
 ## 7. 后续路线
 
+### 7.1 当前决策（2026-12-01）
+
+```text
+不启用 OpenSearch；继续使用 MySQL provider。
+```
+
+依据：
+
+- 本机 9200 无 OpenSearch/Elasticsearch 服务；
+- 本机 Java 8 不满足 OpenSearch 运行要求；
+- 没有可用远端搜索地址/索引前缀/凭据；
+- 现有 39 scope + 全站聚合 + 权限 + 测试已满足当前业务量。
+
+后续接入时需要：
+
+1. 提供 OpenSearch 地址、索引前缀、凭据；
+2. 定义索引文档与权限过滤字段；
+3. 增加 bulk outbox 消费者；
+4. 接入后跑全 scope 回归与权限隔离测试。
+
+### 7.2 其他路线
+
 1. 为每个菜单逐页接入 `CuiSectionSearch`；
 2. 补齐订单、合同、发票、结算、质检、库存、佣金、API Token、通知、审计等 provider；
 3. 结果排序/高亮/分页/建议；
