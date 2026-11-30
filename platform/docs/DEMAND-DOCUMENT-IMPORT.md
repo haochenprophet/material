@@ -79,6 +79,13 @@ CSV / XLSX / DOCX / TXT，≤2000 行
 /demands/import/guide
 ```
 
+模板：
+
+```text
+/demands/import/template            XLSX
+/demands/import/template?format=csv CSV（UTF-8 BOM）
+```
+
 内容：
 
 - 支持格式与限制；

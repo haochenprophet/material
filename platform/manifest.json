@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T04:54:49+08:00",
+    "generated_at": "2026-12-01T05:00:00+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2452,9 +2452,9 @@
             "mtime": "2026-11-29T04:04:31+08:00"
         },
         "app/Router.php": {
-            "size": 320117,
-            "sha256": "a013ef6c2cb5378f051d7d4a8203095e6774bda49e8b2bf437f8cd28e630a1e5",
-            "mtime": "2026-12-01T04:47:41+08:00"
+            "size": 321138,
+            "sha256": "6841d80a0adb8f357ff80f0b7ea7f45e49a1127563699d085120e7debef355d8",
+            "mtime": "2026-12-01T04:58:22+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -5192,14 +5192,14 @@
             "mtime": "2026-11-30T00:27:18+08:00"
         },
         "docs/DEMAND-CENTER.md": {
-            "size": 34746,
-            "sha256": "d7552ddb639d0d391e630bf768b46632a1fc4d8283b6823096ce91dd76b27c49",
-            "mtime": "2026-12-01T04:42:04+08:00"
+            "size": 34794,
+            "sha256": "29eaa483fddd4d9437babb0d9abcd0906ad14cbbeeed4d89cbdec77057d7af4a",
+            "mtime": "2026-12-01T04:58:35+08:00"
         },
         "docs/DEMAND-DOCUMENT-IMPORT.md": {
-            "size": 9789,
-            "sha256": "53a8afcc353ce4c93fb53cd63ad1f91321eebc170bb9c48c84e48bfe4b15433e",
-            "mtime": "2026-12-01T04:47:46+08:00"
+            "size": 9909,
+            "sha256": "fca426b7dd690ad0308beb9500d43c23b0d912fdcd28e17b7130855b0962c37e",
+            "mtime": "2026-12-01T04:58:35+08:00"
         },
         "docs/DEMAND-IMPORT-CLOSURE.md": {
             "size": 3397,
@@ -6254,7 +6254,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T04:49:51+08:00"
+            "mtime": "2026-12-01T04:55:20+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -10377,9 +10377,9 @@
             "mtime": "2026-12-01T00:39:49+08:00"
         },
         "views/pages/demand-import-guide.php": {
-            "size": 4091,
-            "sha256": "be42ecf1d0121ebdab09bf9952440c137308908e1270cba0917d1274acfbc140",
-            "mtime": "2026-12-01T03:23:10+08:00"
+            "size": 4215,
+            "sha256": "489fa5c81b23014153af402b282a80cb9b9fdf5c6002f3e736797aea35b0d27f",
+            "mtime": "2026-12-01T04:58:22+08:00"
         },
         "views/pages/demand-import-jobs.php": {
             "size": 4964,

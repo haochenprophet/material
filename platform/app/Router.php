@@ -318,6 +318,16 @@ final class CuiRouter
         if ($path === '/demands/import/template' && $method === 'GET') {
             if (!Auth::check()) { http_response_code(403); echo 'Forbidden'; return; }
             try {
+                if ((string) ($_GET['format'] ?? '') === 'csv') {
+                    $headers = ['需求标题', '物料类别', '技术规格', '品质要求', '报价截止日', '打包价格', '币种', '料号', '物料名称', '品牌', '封装', '参数', '数量', '单位', '目标单价', '到货日期', '备注'];
+                    $example = ['示例需求', 'connector', '工业级，-40~85℃', '符合 RoHS', '2026-12-31', '', 'CNY', 'PART-001', '4Pin 连接器', 'TE', '0603', '10K/1%', '1000', 'pcs', '1.85', '2026-12-20', '可替代型号请备注'];
+                    header('Content-Type: text/csv; charset=UTF-8');
+                    header('Content-Disposition: attachment; filename="demand-import-template.csv"');
+                    echo "\xEF\xBB\xBF";
+                    $out = fopen('php://output', 'w');
+                    if ($out !== false) { fputcsv($out, $headers, ',', '"', ''); fputcsv($out, $example, ',', '"', ''); fclose($out); }
+                    return;
+                }
                 $data = XlsxTemplateBuilder::xlsx();
                 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
                 header('Content-Disposition: attachment; filename="demand-import-template.xlsx"');

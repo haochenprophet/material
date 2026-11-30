@@ -915,6 +915,7 @@ SOURCE database/122_universal_search_event.sql;
 SOURCE database/123_demand_import_job.sql;
 SOURCE database/124_demand_import_job_attempts.sql;
 SOURCE database/125_demand_import_job_progress.sql;
+SOURCE database/126_universal_search_click.sql;
 ```
 
 在未执行迁移的开发库中，页面会降级到演示视图并在页面提示读取失败；迁移后自动使用真实数据。

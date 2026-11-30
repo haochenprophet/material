@@ -5,7 +5,7 @@ echo CuiBreadcrumb::render([['label' => '需求中心', 'href' => '/demands'], [
 echo CuiPageHeader::render([
     'title' => '需求文档导入指南',
     'subtitle' => '支持 CSV / XLSX / DOCX / PDF 文本层 / TXT；先预览校验，再生成草稿或批量发布。',
-    'actions' => [CuiButton::render(['label' => '下载 XLSX 模板', 'icon' => 'download', 'href' => '/demands/import/template']), CuiButton::render(['label' => '返回需求中心', 'icon' => 'back', 'href' => '/demands'])],
+    'actions' => [CuiButton::render(['label' => '下载 XLSX 模板', 'icon' => 'download', 'href' => '/demands/import/template']), CuiButton::render(['label' => '下载 CSV 模板', 'icon' => 'download', 'href' => '/demands/import/template?format=csv']), CuiButton::render(['label' => '返回需求中心', 'icon' => 'back', 'href' => '/demands'])],
 ]);
 echo '<section class="service-panel"><div class="section-head"><h2>支持格式与限制</h2><span>上传前先看</span></div><div class="table-wrap">';
 echo CuiTable::render(['项目', '说明'], [
