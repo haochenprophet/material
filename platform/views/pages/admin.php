@@ -12,6 +12,7 @@ echo CuiPageHeader::render([
     'subtitle' => '今天需要处理的审核、异常、结算；移动端只保留查看/审批。',
     'actions' => [CuiButton::render(['label' => '导出', 'icon' => 'file']), CuiButton::render(['label' => '批量审核', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：批量审核']])],
 ]);
+echo CuiSectionSearch::render('admin', '', '搜索后台订单 / 问题 / 认证 / 通知');
 
 echo '<nav class="admin-tabs" aria-label="后台模块">';
 $adminTabs = [

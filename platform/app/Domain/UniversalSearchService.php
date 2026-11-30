@@ -47,6 +47,8 @@ final class UniversalSearchService
             'help' => ['label' => '帮助', 'icon' => 'file'],
             'listings' => ['label' => '在售物料', 'icon' => 'box'],
             'seller_orders' => ['label' => '卖家订单', 'icon' => 'list'],
+            'admin' => ['label' => '运营后台', 'icon' => 'settings'],
+            'account' => ['label' => '我的账户', 'icon' => 'user'],
         ];
     }
 
@@ -90,13 +92,15 @@ final class UniversalSearchService
             'help' => ['/service', '/support', '/developers'],
             'listings' => ['/shops', '/p/*', '/seller/listings', '/seller'],
             'seller_orders' => ['/seller/orders'],
+            'admin' => ['/admin'],
+            'account' => ['/account'],
         ];
         $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation'];
         $rows = [];
         foreach (self::scopes() as $key => $meta) {
             $rows[] = ['scope' => $key, 'label' => $meta['label'], 'sections' => $sections[$key] ?? [], 'permission' => in_array($key, $restricted, true) ? '受限' : '公开/本人'];
         }
-        return ['scope_count' => count($rows), 'sections_count' => count($sections), 'rows' => $rows, 'uncovered_menu_hints' => ['/admin', '/analytics', '/account']];
+        return ['scope_count' => count($rows), 'sections_count' => count($sections), 'rows' => $rows, 'uncovered_menu_hints' => ['/analytics：数据实体搜索后续；当前已接 help 搜索']];
     }
 
     public function __construct(private readonly PDO $pdo)
@@ -214,6 +218,8 @@ final class UniversalSearchService
             'help' => $this->help($q, $limit),
             'listings' => $this->listings($q, $limit),
             'seller_orders' => $this->sellerOrders($q, $viewer, $limit),
+            'admin' => $this->adminHub($q, $viewer, $limit),
+            'account' => $this->accountHub($q, $viewer, $limit),
             default => [],
         };
     }
@@ -769,5 +775,33 @@ final class UniversalSearchService
             $out[] = $this->item('seller_orders', (string) ($row['order_no'] ?? ''), (string) ($row['order_no'] ?? ''), (string) ($row['buyer_name'] ?? '') . ' · ' . number_format((float) ($row['total'] ?? 0), 2) . ' · ' . (string) ($row['status'] ?? ''), '/seller/orders', (string) ($row['status'] ?? ''));
         }
         return $out;
+    }
+
+    /** 运营后台聚合搜索：订单/问题/认证/服务费/佣金/通知队列。 @return array<int,array<string,mixed>> */
+    private function adminHub(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $per = max(2, (int) ceil($limit / 4));
+        return array_merge(
+            $this->orders($q, $viewer, $per),
+            $this->issues($q, $viewer, $per),
+            $this->kyc($q, $viewer, $per),
+            $this->charges($q, $viewer, $per),
+            $this->notificationQueue($q, $viewer, $per)
+        );
+    }
+
+    /** 买家中心聚合搜索：需求/订单/支付/文件/通知。 @return array<int,array<string,mixed>> */
+    private function accountHub(string $q, ?array $viewer, int $limit): array
+    {
+        if ((int) ($viewer['id'] ?? 0) < 1) { return []; }
+        $per = max(2, (int) ceil($limit / 4));
+        return array_merge(
+            $this->demands($q, $viewer, $per),
+            $this->orders($q, $viewer, $per),
+            $this->payments($q, $viewer, $per),
+            $this->files($q, $viewer, $per),
+            $this->notifications($q, $viewer, $per)
+        );
     }
 }

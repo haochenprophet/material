@@ -21,6 +21,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '服务与支持', 'icon' => 'file', 'href' => '/service']),
     ],
 ]);
+echo CuiSectionSearch::render('account', '', '搜索我的需求 / 订单 / 支付 / 文件 / 通知');
 if (Auth::check()) {
     $interactionType = 'buyer';
     $interactionId = (string) (Auth::id() ?? 0);
