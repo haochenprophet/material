@@ -153,6 +153,7 @@ $checks = [
     'batch18_rfq_quote' => PLATFORM_PATH . '/tests/batch18-rfq-quote.php',
     'demand_center' => PLATFORM_PATH . '/tests/demand-center.php',
     'demand_center_ui' => PLATFORM_PATH . '/tests/demand-center-ui.php',
+    'universal_search' => PLATFORM_PATH . '/tests/universal-search.php',
     'batch18_price_comparison' => PLATFORM_PATH . '/tests/batch18-price-comparison.php',
     'batch18_degradation_interaction' => PLATFORM_PATH . '/tests/batch18-degradation-interaction.php',
     'batch19_contract' => PLATFORM_PATH . '/tests/batch19-contract.php',

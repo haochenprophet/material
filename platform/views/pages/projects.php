@@ -15,6 +15,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => 'NPI-2026-001', 'icon' => 'file', 'href' => '/projects/1']),
     ],
 ]);
+echo CuiSectionSearch::render('projects', '', '搜索项目名称 / 编码 / 负责人');
 
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $projectOverview['active'] . '</b><span>进行中项目</span><em>数据库实时</em></div><div class="kpi"><b>' . (int) $projectOverview['open_demands'] . '</b><span>未满足需求行</span><em>待寻源/待覆盖</em></div><div class="kpi"><b>' . (int) $projectOverview['shortage_lines'] . '</b><span>缺料行</span><em>库存不足</em></div><div class="kpi"><b>' . (int) $projectOverview['pending_events'] . '</b><span>待处理事件</span><em>Gate/异常</em></div></div>';
 

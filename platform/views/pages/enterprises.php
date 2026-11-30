@@ -58,6 +58,7 @@ echo CuiPageHeader::render([
     'subtitle' => '面向 10 万买家 / 10 万卖家 / 10 万商家 / 10 万企业的公开目录；游标分页，避免深分页。',
     'actions' => [CuiButton::render(['label' => '企业工作台', 'icon' => 'box', 'href' => '/enterprise'])],
 ]);
+echo CuiSectionSearch::render('enterprises', '', '搜索企业名称 / 行业 / 地区');
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $summary['active'] . '</b><span>展示企业</span><em>active</em></div><div class="kpi"><b>' . (int) $summary['buyers'] . '</b><span>买家</span><em>公开</em></div><div class="kpi"><b>' . (int) $summary['sellers'] . '</b><span>卖家</span><em>公开</em></div><div class="kpi"><b>' . EnterpriseDirectoryPageData::PAGE_SIZE . '</b><span>每页</span><em>cursor</em></div></div>';
 
 // 目录主区域：四态 + 键盘可达

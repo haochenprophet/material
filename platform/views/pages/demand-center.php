@@ -39,6 +39,7 @@ echo CuiPageHeader::render([
         !empty($model['can_review']) ? CuiButton::render(['label' => '经营驾驶舱', 'icon' => 'list', 'href' => '/demands/dashboard']) : '',
     ],
 ]);
+echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 买家');
 if ($notice !== null && $notice !== '') {
     echo '<div class="alert alert-ok" role="status">' . $e($notice) . '</div>';
 }

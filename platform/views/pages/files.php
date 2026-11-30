@@ -19,6 +19,7 @@ echo CuiPageHeader::render([
     'subtitle' => '上传、下载、分类、可见性、分享、回收站与配额；文件内容按 SHA-256 内容寻址存储。',
     'actions' => [CuiButton::render(['label' => '消息中心', 'href' => '/messages'])],
 ]);
+echo CuiSectionSearch::render('files', '', '搜索文件名 / 类型 / 分类');
 if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($error) . '</div>'; }
 

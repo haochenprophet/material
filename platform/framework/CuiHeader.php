@@ -9,7 +9,6 @@ final class CuiHeader
      */
     private const MENU = [
         ['label' => 'nav.home', 'href' => '/', 'key' => 'home'],
-        ['label' => 'nav.search', 'href' => '/search', 'key' => 'search'],
         ['label' => 'nav.shops', 'href' => '/shops', 'key' => 'shops'],
         ['label' => 'nav.bom', 'href' => '/bom', 'key' => 'bom'],
         ['label' => 'nav.demands', 'href' => '/demands', 'key' => 'demands'],
@@ -45,9 +44,9 @@ final class CuiHeader
             $html .= '<a class="app-menu-item' . ($isActive ? ' active' : '') . '" href="' . Cui::url($item['href']) . '"' . ($isActive ? ' aria-current="page"' : '') . '>' . te($item['label']) . '</a>';
         }
         $html .= '</nav>';
-        $html .= '<form class="app-search" action="' . Cui::url('/search') . '" method="get" role="search">';
+        $html .= '<form class="app-search" action="' . Cui::url('/search/all') . '" method="get" role="search">';
         $html .= Cui::icon('search');
-        $html .= '<input type="search" name="q" value="' . CuiHtml::e($query) . '" placeholder="' . te('aria.search') . '" aria-label="' . te('aria.search') . '">';
+        $html .= '<input type="search" name="q" value="' . CuiHtml::e($query) . '" placeholder="全站搜索：物料 / 需求 / 供应商 / 项目" aria-label="全站搜索">';
         $html .= '<kbd>⌘K</kbd></form>';
         $html .= '<div class="app-head-actions">';
         // 语言菜单：无 JS 的 <details> 下拉，服务端渲染，点击即切换并记住选择。

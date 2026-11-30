@@ -38,7 +38,6 @@ final class CuiBottomNav
         }
         return [
             ['label' => 'bottom.home', 'href' => '/', 'icon' => 'home', 'key' => 'home'],
-            ['label' => 'bottom.search', 'href' => '/search', 'icon' => 'search', 'key' => 'search'],
             ['label' => 'bottom.bom', 'href' => '/bom', 'icon' => 'upload', 'key' => 'bom'],
             ['label' => 'bottom.demands', 'href' => '/demands', 'icon' => 'list', 'key' => 'demands'],
             ['label' => 'bottom.orders', 'href' => '/orders/SO-20261124-0081', 'icon' => 'list', 'key' => 'orders'],

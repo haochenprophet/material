@@ -51,6 +51,15 @@ final class Api
                 ]);
                 return;
             }
+            if ($method === 'GET' && $path === '/api/v1/search/all') {
+                if (!Database::configured()) { self::fail('DB_NOT_READY', '搜索数据库未配置', 503); return; }
+                $q = trim((string) ($_GET['q'] ?? ''));
+                $scope = (string) ($_GET['scope'] ?? 'all');
+                $limit = max(1, min(50, (int) ($_GET['limit'] ?? 20)));
+                $result = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit);
+                self::ok($result);
+                return;
+            }
             if (str_starts_with($path, '/api/v1/issues')) {
                 if (!Database::configured()) { self::fail('DB_NOT_READY', '问题中心数据库未配置', 503); return; }
                 $issueRepo = new PdoIssueRepository(Database::pdo());

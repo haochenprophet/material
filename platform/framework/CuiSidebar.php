@@ -15,7 +15,6 @@ final class CuiSidebar
     {
         $tech = [
             ['label' => 'nav.home', 'href' => '/', 'icon' => 'home', 'key' => 'home'],
-            ['label' => 'nav.search', 'href' => '/search', 'icon' => 'search', 'key' => 'search'],
             ['label' => 'nav.shops', 'href' => '/shops', 'icon' => 'box', 'key' => 'shops'],
             ['label' => 'nav.legacy', 'href' => '/category/resistor/parts', 'icon' => 'file', 'key' => 'legacy'],
             ['label' => 'nav.bom', 'href' => '/bom', 'icon' => 'upload', 'key' => 'bom'],

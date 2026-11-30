@@ -1,0 +1,62 @@
+<?php
+declare(strict_types=1);
+/** 全站统一搜索：物料 / 需求 / 供应商 / 企业 / 项目 / 文件 / 问题。 */
+$q = trim((string) ($_GET['q'] ?? ''));
+$scope = (string) ($_GET['scope'] ?? 'all');
+$scopes = UniversalSearchService::scopes();
+$universal = null;
+$notice = '';
+if (Database::configured()) {
+    try {
+        $limit = $scope === 'all' ? 40 : 24;
+        $universal = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit);
+        $scope = (string) ($universal['scope'] ?? $scope);
+    } catch (Throwable $e) {
+        $notice = UserError::message($e, '搜索暂不可用，请稍后重试');
+    }
+}
+
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '全站搜索']]);
+echo CuiPageHeader::render([
+    'title' => $q !== '' ? '全站搜索：' . $q : '全站搜索',
+    'subtitle' => '一次检索物料、需求、供应商、企业、项目、文件与问题；按范围可继续精确筛选。',
+    'actions' => [CuiButton::render(['label' => '精准物料搜索', 'icon' => 'search', 'href' => '/search' . ($q !== '' ? '?q=' . rawurlencode($q) : '')])],
+]);
+if ($notice !== '') { echo '<div class="alert alert-error">' . CuiHtml::e($notice) . '</div>'; }
+
+echo '<form class="filter-bar" action="' . Cui::url('/search/all') . '" method="get">';
+echo '<input type="search" class="input" name="q" value="' . CuiHtml::e($q) . '" placeholder="料号 / 需求编号 / 供应商 / 企业 / 项目 / 文件 / 问题" aria-label="全站搜索">';
+echo '<input type="hidden" name="scope" value="' . CuiHtml::e($scope) . '">';
+echo CuiButton::render(['label' => '搜索', 'variant' => 'primary', 'type' => 'submit']);
+echo '</form>';
+
+echo '<nav class="search-scope-tabs" aria-label="搜索范围">';
+$tabs = ['all' => '全部'] + array_map(static fn (array $meta): string => (string) $meta['label'], $scopes);
+foreach ($tabs as $key => $label) {
+    echo '<a class="search-scope-tab' . ($scope === $key ? ' is-active' : '') . '" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $key], static fn ($v): bool => $v !== ''))) . '">' . CuiHtml::e($label) . '</a>';
+}
+echo '</nav>';
+
+if ($q === '') {
+    echo CuiEmpty::render('输入关键词开始全站搜索', '可搜索料号、需求编号、供应商名称、企业、项目、文件名或问题编号。');
+} elseif ($universal !== null && ($universal['error'] ?? '') !== '') {
+    echo '<div class="alert alert-warn">' . CuiHtml::e((string) $universal['error']) . '</div>';
+}
+if ($universal !== null && $q !== '') {
+    $items = (array) ($universal['items'] ?? []);
+    echo '<div class="section-head"><h2>' . CuiHtml::e((string) ($universal['label'] ?? '全站')) . '结果</h2><span>' . count($items) . ' 条</span></div>';
+    if ($items === []) {
+        echo CuiEmpty::render('没有找到匹配结果', '尝试更短的料号/编号，或切换到其它搜索范围。');
+    } else {
+        echo '<div class="universal-results">';
+        foreach ($items as $item) {
+            $badge = trim((string) ($item['badge'] ?? ''));
+            echo '<a class="universal-result" href="' . Cui::url((string) ($item['url'] ?? '/search/all')) . '">';
+            echo '<span class="universal-result-type">' . CuiHtml::e((string) (UniversalSearchService::scopes()[(string) ($item['scope'] ?? '')]['label'] ?? $item['scope'] ?? '')) . '</span>';
+            echo '<span class="universal-result-copy"><b>' . CuiHtml::e((string) ($item['title'] ?? '')) . '</b><small>' . CuiHtml::e((string) ($item['subtitle'] ?? '')) . '</small></span>';
+            if ($badge !== '') { echo '<span class="universal-result-badge">' . CuiHtml::e($badge) . '</span>'; }
+            echo '</a>';
+        }
+        echo '</div>';
+    }
+}

@@ -1,0 +1,104 @@
+# 全站统一搜索系统
+
+> 目标：主菜单不再单独占“搜索物料”入口；搜索升级为贯穿全站的能力。
+> 当前阶段：统一注册表 + 7 类数据源 + 子栏目入口；后续按菜单逐页扩展。
+
+## 1. 主菜单调整
+
+已从以下位置移除“搜索物料 / 寻料”菜单项：
+
+- 顶部主导航 `CuiHeader`
+- 左侧主导航 `CuiSidebar`
+- 移动端底栏 `CuiBottomNav`
+
+保留：
+
+- 顶部全局搜索框（提交到 `/search/all`）
+- 首页“品类寻料”内容入口
+- 精准物料搜索 `/search`
+
+## 2. 统一搜索入口
+
+```text
+GET /search/all?q=连接器&scope=all
+GET /api/v1/search/all?q=连接器&scope=demands
+```
+
+范围：
+
+| scope | 数据源 | 权限 |
+|---|---|---|
+| materials | 物料 listing / 站内索引 / 旧库 / 企业 | 公开 |
+| demands | sc_rfq + sc_demand_profile | 公开已审核 + 本人 + 管理员 |
+| suppliers | sc_supplier | 登录 |
+| enterprises | sc_enterprise | 公开 |
+| projects | sc_project | 管理员 |
+| files | sc_file | 文件所有者 + 管理员 |
+| issues | sc_issue | 报告人 / 处理人 / 管理员 |
+
+## 3. 代码
+
+```text
+app/Domain/UniversalSearchService.php   注册表 + 各 scope 查询
+views/pages/search-all.php              全站结果页 + scope tabs
+framework/components/CuiSectionSearch.php 子栏目搜索框
+app/Api.php                             /api/v1/search/all
+```
+
+## 4. 子栏目搜索
+
+已接入：
+
+```text
+/demands       scope=demands
+/suppliers     scope=suppliers
+/enterprises   scope=enterprises
+/projects      scope=projects
+/files         scope=files
+/issues        scope=issues
+```
+
+组件：
+
+```php
+echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 买家');
+```
+
+## 5. 权限规则
+
+- 公开物料/企业：匿名可搜；
+- 需求：已审核公开 + 本人草稿/待审 + 管理员全部；
+- 文件：仅文件所有者或管理员；
+- 问题：仅报告人/处理人或管理员；
+- 项目：当前仅管理员（后续按项目成员表扩展）。
+
+所有查询使用参数绑定；`scope`、`limit` 白名单/整数化；不拼接用户输入。
+
+## 6. 测试
+
+```text
+tests/universal-search.php    14 PASS
+```
+
+覆盖：
+
+- 范围注册；
+- 需求公开/本人/管理员可见性；
+- 供应商/企业搜索；
+- 文件隔离；
+- 问题参与人可见；
+- 项目仅管理员；
+- 全站合并；
+- 空关键词；
+- 主菜单/底栏搜索入口移除；
+- 子栏目搜索 scope 限定。
+
+## 7. 后续路线
+
+1. 为每个菜单逐页接入 `CuiSectionSearch`；
+2. 补齐订单、合同、发票、结算、质检、库存、佣金、API Token、通知、审计等 provider；
+3. 结果排序/高亮/分页/建议；
+4. 搜索埋点与零结果归因；
+5. 子栏目专属筛选（状态、日期、金额、角色）；
+6. 全局搜索与 OpenSearch 索引同步；
+7. 搜索结果权限单测覆盖全部 provider。
