@@ -1422,6 +1422,8 @@ body.emoji-open{overflow:hidden}
 .search-result-group{margin:18px 0}
 .search-result-group>.section-head{margin-bottom:8px}
 .search-result-group>.section-head h2{font-size:15px}
+.demand-progress{height:8px;border-radius:999px;background:#eef2f7;overflow:hidden;margin:8px 0 4px}
+.demand-progress>span{display:block;height:100%;background:linear-gradient(90deg,#0b5cad,#3b82f6);border-radius:999px;transition:width .3s ease}
 @media(max-width:560px){.universal-result{align-items:flex-start;gap:8px;padding:10px}.universal-result-type{min-width:46px}.universal-result-badge{display:none}}
 .demand-spec{margin:0;padding:12px;border:1px solid #eef0f3;border-radius:10px;background:#fafbfc;white-space:pre-wrap;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
 .demand-inline-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

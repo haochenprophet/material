@@ -62,6 +62,10 @@ if ($importJob !== null) {
     $jobLabels = ['queued' => '排队中', 'running' => '处理中', 'done' => '已完成', 'failed' => '失败'];
     echo '<div class="service-panel" id="import-job"><div class="section-head"><h2>后台导入任务 #' . (int) ($importJob['id'] ?? 0) . '</h2><span>' . $e($jobLabels[$jobStatus] ?? $jobStatus) . ' · <a class="link" href="' . Cui::url('/demands/import/jobs') . '">全部任务</a></span></div>';
     echo '<p class="hint">文件 ' . $e((string) ($importJob['filename'] ?? '')) . ' · 行数 ' . (int) ($importJob['total_rows'] ?? 0) . '</p>';
+    $jobProgressTotal = (int) ($importJob['progress_total'] ?? 0);
+    $jobProgress = (int) ($importJob['progress'] ?? 0);
+    $jobPercent = $jobProgressTotal > 0 ? min(100, (int) round($jobProgress / $jobProgressTotal * 100)) : ($jobStatus === 'done' ? 100 : 0);
+    echo '<div class="demand-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . $jobPercent . '"><span style="width:' . $jobPercent . '%"></span></div><p class="hint">进度 ' . $jobPercent . '%（' . $jobProgress . ' / ' . $jobProgressTotal . ' 组）</p>';
     if (in_array($jobStatus, ['queued', 'running'], true)) {
         echo '<form method="post" action="' . Cui::url('/demands/import/job/run') . '" class="demand-inline-form">' . Cui::csrfField()
             . '<input type="hidden" name="job_id" value="' . (int) ($importJob['id'] ?? 0) . '">'

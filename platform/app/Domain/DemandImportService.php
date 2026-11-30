@@ -203,9 +203,11 @@ final class DemandImportService
     }
 
     /** @param array<string,mixed> $viewer @return array<string,mixed> */
-    public function import(string $csv, array $viewer, string $filename = '', array $mapping = [], bool $draft = false): array
+    public function import(string $csv, array $viewer, string $filename = '', array $mapping = [], bool $draft = false, ?callable $onProgress = null): array
     {
         $parsed = $this->parse($csv, $mapping);
+        $groupTotal = count($parsed['groups']);
+        if ($onProgress !== null) { $onProgress(0, $groupTotal); }
         $sourceHash = hash('sha256', $csv . '|' . json_encode($mapping) . '|draft=' . ($draft ? '1' : '0'));
         $ownerId = (int) ($viewer['id'] ?? 0);
         if ($parsed['groups'] !== []) {
@@ -245,7 +247,9 @@ final class DemandImportService
                 $failed++;
                 $errors[] = $group['title'] . '：' . UserError::message($e, '导入失败');
             }
+            if ($onProgress !== null) { $onProgress($created + $duplicates + $failed, $groupTotal); }
         }
+        if ($onProgress !== null && $groupTotal === 0) { $onProgress(0, 0); }
         $batchId = 0;
         try {
             $this->pdo->prepare('INSERT INTO sc_demand_import_batch (owner_id,filename,source_hash,total_rows,groups_created,groups_duplicate,groups_failed,errors_json,created_at) VALUES (?,?,?,?,?,?,?,?,?)')

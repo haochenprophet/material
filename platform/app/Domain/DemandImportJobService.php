@@ -60,7 +60,12 @@ final class DemandImportJobService
             } catch (Throwable) {}
             $viewer = ['id' => $ownerId, 'name' => $ownerName, 'role' => 'buyer'];
             // 任务不保存用户名，发布方以 owner id 为准；display name 从用户表补齐。
-            $result = $importer->import((string) $job['csv_text'], $viewer, (string) $job['filename'], $mapping, (bool) $job['draft']);
+            $result = $importer->import((string) $job['csv_text'], $viewer, (string) $job['filename'], $mapping, (bool) $job['draft'], function (int $done, int $total) use ($id): void {
+                try {
+                    $this->pdo->prepare('UPDATE sc_demand_import_job SET progress=?,progress_total=?,updated_at=? WHERE id=?')
+                        ->execute([max(0, $done), max(0, $total), date('Y-m-d H:i:s'), $id]);
+                } catch (Throwable) {}
+            });
             $this->pdo->prepare("UPDATE sc_demand_import_job SET status='done',total_rows=?,batch_id=?,result_json=?,finished_at=?,updated_at=? WHERE id=?")
                 ->execute([(int) ($result['rows'] ?? 0), (int) ($result['batch_id'] ?? 0) ?: null, json_encode($result, JSON_UNESCAPED_UNICODE), date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $id]);
             return ['status' => 'done', 'result' => $result, 'skipped' => false];
