@@ -53,7 +53,9 @@ final class DemandDocumentReader
                 if (!$ocr->enabled()) {
                     throw new RuntimeException($e->getMessage() . '；如需扫描件 OCR，请先配置 DEMAND_OCR_CMD / DEMAND_PDFTOPPM_BIN');
                 }
-                return $this->textToCsv($ocr->textFromPdf($path), $filename);
+                $ocrText = $ocr->textFromPdf($path);
+                $ocrCsv = (new DemandOcrTableParser())->toCsv($ocrText, $filename);
+                return $ocrCsv ?? $this->textToCsv($ocrText, $filename);
             }
         }
         throw new RuntimeException('不支持的需求文档格式：' . ($ext !== '' ? $ext : '未知'));

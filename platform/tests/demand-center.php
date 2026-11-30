@@ -307,6 +307,10 @@ putenv('DEMAND_OCR_CMD=' . ($oldOcrCmd === false ? '' : $oldOcrCmd));
 putenv('DEMAND_PDFTOPPM_BIN=' . ($oldTopdf === false ? '' : $oldTopdf));
 @unlink($fakeOcrScript);
 dc_check('可插拔 OCR 适配器', !$ocrDisabled->enabled() && $ocrDisabledBlocked && $ocrFake === 'OCR-PART,3');
+$ocrText = "料号       数量   单价   品牌\nPART-OCR-1  100   1.50   TE\nPART-OCR-2  200   2.00   MOLEX";
+$ocrCsv = (new DemandOcrTableParser())->toCsv($ocrText, '扫描件.pdf');
+$ocrParsed = $ocrCsv !== null ? $importer->parse($ocrCsv) : [];
+dc_check('OCR 表格结构化', ($ocrParsed['groups'][0]['lines'][0]['material_part'] ?? '') === 'PART-OCR-1' && (float) ($ocrParsed['groups'][0]['lines'][0]['quantity'] ?? 0) === 100.0 && (float) ($ocrParsed['groups'][0]['lines'][1]['target_price'] ?? 0) === 2.0);
 $bulkCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求,交期\n";
 for ($i = 1; $i <= 500; $i++) { $bulkCsv .= '批量500需求,PART-' . $i . ',10,1.0,规格' . $i . ',品质,2026-12-31' . "\n"; }
 $bulkStart = microtime(true);
