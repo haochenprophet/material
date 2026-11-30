@@ -18,6 +18,14 @@ final class UniversalSearchService
             'projects' => ['label' => '项目', 'icon' => 'file'],
             'files' => ['label' => '文件', 'icon' => 'file'],
             'issues' => ['label' => '问题', 'icon' => 'alert'],
+            'orders' => ['label' => '订单', 'icon' => 'list'],
+            'contracts' => ['label' => '合同', 'icon' => 'file'],
+            'invoices' => ['label' => '发票', 'icon' => 'card'],
+            'settlements' => ['label' => '结算', 'icon' => 'card'],
+            'inventory' => ['label' => '库存', 'icon' => 'box'],
+            'quality' => ['label' => '质检', 'icon' => 'check'],
+            'notifications' => ['label' => '通知', 'icon' => 'alert'],
+            'tokens' => ['label' => 'API Token', 'icon' => 'scan'],
         ];
     }
 
@@ -66,6 +74,14 @@ final class UniversalSearchService
             'projects' => $this->projects($q, $viewer, $limit),
             'files' => $this->files($q, $viewer, $limit),
             'issues' => $this->issues($q, $viewer, $limit),
+            'orders' => $this->orders($q, $viewer, $limit),
+            'contracts' => $this->contracts($q, $viewer, $limit),
+            'invoices' => $this->invoices($q, $viewer, $limit),
+            'settlements' => $this->settlements($q, $viewer, $limit),
+            'inventory' => $this->inventory($q, $viewer, $limit),
+            'quality' => $this->quality($q, $viewer, $limit),
+            'notifications' => $this->notifications($q, $viewer, $limit),
+            'tokens' => $this->tokens($q, $viewer, $limit),
             default => [],
         };
     }
@@ -177,8 +193,7 @@ final class UniversalSearchService
 
     /** @return array<int,array<string,mixed>> */
     private function issues(string $q, ?array $viewer, int $limit): array
-    {
-        $uid = (int) ($viewer['id'] ?? 0);
+    {        $uid = (int) ($viewer['id'] ?? 0);
         $admin = (string) ($viewer['role'] ?? '') === 'admin';
         $like = $this->like($q);
         $stmt = $this->pdo->prepare("SELECT id,issue_no,title,status_code,priority,reporter_user_id,assignee_user_id FROM sc_issue WHERE (title LIKE ? OR description LIKE ? OR issue_no LIKE ?) AND (reporter_user_id=" . $uid . " OR assignee_user_id=" . $uid . " OR " . ($admin ? '1' : '0') . ") ORDER BY id DESC LIMIT " . $limit);
@@ -186,6 +201,122 @@ final class UniversalSearchService
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
             $out[] = $this->item('issues', (string) ($row['issue_no'] ?? ''), (string) ($row['title'] ?? ''), (string) ($row['priority'] ?? '') . ' · ' . (string) ($row['status_code'] ?? ''), '/issues/' . (int) ($row['id'] ?? 0), (string) ($row['status_code'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function orders(string $q, ?array $viewer, int $limit): array
+    {
+        $uid = (int) ($viewer['id'] ?? 0);
+        $admin = (string) ($viewer['role'] ?? '') === 'admin';
+        if ($uid < 1) { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,order_no,status,currency,total,created_at FROM sales_order WHERE (order_no LIKE ? OR remark LIKE ?) AND (buyer_user_id=" . $uid . " OR " . ($admin ? '1' : '0') . ") ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('orders', (string) ($row['order_no'] ?? ''), (string) ($row['order_no'] ?? ''), (string) ($row['status'] ?? '') . ' · ' . (string) ($row['currency'] ?? 'CNY') . ' ' . number_format((float) ($row['total'] ?? 0), 2), '/orders/' . rawurlencode((string) ($row['order_no'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function contracts(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,contract_no,supplier_name,status,amount,currency FROM sc_contract WHERE (contract_no LIKE ? OR supplier_name LIKE ? OR terms LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('contracts', (string) ($row['contract_no'] ?? ''), (string) ($row['supplier_name'] ?? ''), (string) ($row['status'] ?? '') . ' · ' . number_format((float) ($row['amount'] ?? 0), 2) . ' ' . (string) ($row['currency'] ?? 'CNY'), '/buyer/contracts?q=' . rawurlencode((string) ($row['contract_no'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function invoices(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,invoice_no,title,tax_no,status,amount,currency FROM invoice WHERE (invoice_no LIKE ? OR title LIKE ? OR tax_no LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('invoices', (string) ($row['invoice_no'] ?? ''), (string) ($row['title'] ?? ''), (string) ($row['status'] ?? '') . ' · ' . number_format((float) ($row['amount'] ?? 0), 2) . ' ' . (string) ($row['currency'] ?? 'CNY'), '/finance/invoices?q=' . rawurlencode((string) ($row['invoice_no'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function settlements(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT settlement_no,bill_no,seller_name,status,net_amount FROM sc_demand_settlement WHERE (settlement_no LIKE ? OR bill_no LIKE ? OR seller_name LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('settlements', (string) ($row['settlement_no'] ?? ''), (string) ($row['seller_name'] ?? ''), (string) ($row['status'] ?? '') . ' · 净额 ' . number_format((float) ($row['net_amount'] ?? 0), 2), '/finance/settlements?q=' . rawurlencode((string) ($row['settlement_no'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function inventory(string $q, ?array $viewer, int $limit): array
+    {
+        $role = (string) ($viewer['role'] ?? '');
+        if (!in_array($role, ['admin', 'seller'], true)) { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT material_part,warehouse,quantity,available FROM sc_inventory_summary WHERE (material_part LIKE ? OR warehouse LIKE ?) ORDER BY updated_at DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('inventory', (string) ($row['material_part'] ?? ''), (string) ($row['material_part'] ?? ''), '仓 ' . (string) ($row['warehouse'] ?? '') . ' · 可用 ' . (string) ($row['available'] ?? 0) . ' / 总 ' . (string) ($row['quantity'] ?? 0), '/inventory?part=' . rawurlencode((string) ($row['material_part'] ?? '')), '');
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function quality(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,rule_code,severity,detail,status FROM sc_material_quality_issue WHERE (rule_code LIKE ? OR detail LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('quality', (string) ($row['rule_code'] ?? ''), (string) ($row['detail'] ?? ''), (string) ($row['severity'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/quality/analytics', (string) ($row['severity'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function notifications(string $q, ?array $viewer, int $limit): array
+    {
+        $uid = (int) ($viewer['id'] ?? 0);
+        if ($uid < 1) { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,rfq_no,notice_type,title,message,status FROM sc_demand_notification WHERE user_id=" . $uid . " AND (title LIKE ? OR message LIKE ? OR rfq_no LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('notifications', (string) ($row['rfq_no'] ?? ''), (string) ($row['title'] ?? ''), (string) ($row['message'] ?? ''), '/demands/notifications', (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function tokens(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,client_name,status FROM api_token WHERE (client_name LIKE ? OR scopes_json LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('tokens', (string) ($row['id'] ?? ''), (string) ($row['client_name'] ?? ''), 'API Token · ' . (string) ($row['status'] ?? ''), '/admin/api-tokens', (string) ($row['status'] ?? ''));
         }
         return $out;
     }

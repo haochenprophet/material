@@ -35,6 +35,14 @@ GET /api/v1/search/all?q=连接器&scope=demands
 | projects | sc_project | 管理员 |
 | files | sc_file | 文件所有者 + 管理员 |
 | issues | sc_issue | 报告人 / 处理人 / 管理员 |
+| orders | sales_order | 本人订单 + 管理员 |
+| contracts | sc_contract | 管理员 |
+| invoices | invoice | 管理员 |
+| settlements | sc_demand_settlement | 管理员 |
+| inventory | sc_inventory_summary | 卖家 / 管理员 |
+| quality | sc_material_quality_issue | 管理员 |
+| notifications | sc_demand_notification | 本人 |
+| tokens | api_token | 管理员 |
 
 ## 3. 代码
 
@@ -77,7 +85,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    14 PASS
+tests/universal-search.php    20 PASS
 ```
 
 覆盖：
@@ -91,7 +99,12 @@ tests/universal-search.php    14 PASS
 - 全站合并；
 - 空关键词；
 - 主菜单/底栏搜索入口移除；
-- 子栏目搜索 scope 限定。
+- 子栏目搜索 scope 限定；
+- 订单本人/管理员；
+- 合同/发票/结算管理员；
+- 库存卖家/管理员；
+- 质检/Token 管理员；
+- 通知本人。
 
 ## 7. 后续路线
 
