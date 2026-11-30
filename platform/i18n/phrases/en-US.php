@@ -197,7 +197,7 @@ return [
     '微信' => 'WeChat',
     '灰度' => 'Canary',
     '进行中' => 'In progress',
-    '批次号' => 'Batch No.',
+    '批次号' => 'Lot No.',
     '质量分析' => 'Quality Analytics',
     '已付' => 'Paid',
     '退款金额' => 'Refund amount',
@@ -615,7 +615,7 @@ return [
     '关心' => 'Watched', '按阻值' => 'By resistance', '芯片组' => 'Chipset', '线束' => 'Harness',
     '快捷键按键行为' => 'Keyboard shortcut behavior', '只增不删' => 'Append-only', '示例' => 'Example',
     '卡片两列' => 'Two-column cards', '加载态齐备' => 'Loading states covered', '错态' => 'Error state',
-    '标记' => 'Flag', '毛利假设' => 'Gross margin assumption', '拦截' => 'Block', '复核' => 'Review',
+    '标记' => 'Flag', '毛利假设' => 'Gross margin assumption', '拦截' => 'Block', '复核' => 'Re-check',
     '毛利' => 'Gross margin', '仓储' => 'Warehousing', '规划' => 'Planning', '分派' => 'Assignment',
     '分诊' => 'Triage', '维持' => 'Maintain', '一对一' => 'One-to-one',
     '所有变更留痕' => 'All changes audited', '跟踪和闭环' => 'Tracking and closure', '模块' => 'Module',
@@ -773,7 +773,7 @@ return [
     '未绑定' => 'Unbound', '告警' => 'Alerts', '选择' => 'Select', '管理' => 'Manage',
     '广场' => 'Square', '反馈' => 'Feedback', '展示' => 'Display', '深圳' => 'Shenzhen',
     '流程' => 'Process', '规则' => 'Rules', '独立' => 'Independent', '生成' => 'Generate',
-    '延迟' => 'Latency', '留痕' => 'Audit trail', '点评' => 'Review', '结果区' => 'Results area',
+    '延迟' => 'Latency', '留痕' => 'Audit trail', '点评' => 'Comment', '结果区' => 'Results area',
     '唯一' => 'Unique', '视角' => 'View', '看板' => 'Board', '清除' => 'Clear',
     '全程留痕' => 'Fully audited', '年度框架' => 'Annual framework', '贴片' => 'SMD',
     '零结果' => 'No results', '页面' => 'Page', '功率' => 'Power', '开始' => 'Start',
@@ -1066,7 +1066,7 @@ return [
     '线缆、线束、FFC/FPC 与连接组件' => 'Cables, harnesses, FFC/FPC and connector assemblies',
     '线规' => 'Wire gauge', '线规 AWG' => 'AWG gauge',
     '线规决定载流与压降' => 'Gauge determines current capacity and voltage drop',
-    '结构/连接' => 'Structure / Connection', '结构件' => 'Structural parts',
+    '结构/连接' => 'Structure / Connection', '结构件' => 'Structural parts', '编码器' => 'Encoders',
     '结构件类型' => 'Structural part type',
     '结构尺寸与分辨率决定整机适配' => 'Dimensions and resolution determine device fit',
     '结电容' => 'Junction capacitance', '缓存' => 'Cache',
@@ -1163,7 +1163,7 @@ return [
 
     // ---- 子页面残留清理（第六轮） ---------------------------------------
     '启用' => 'Enable', '发送' => 'Send', '本页' => 'This page', '佛山' => 'Foshan',
-    '引擎' => 'Engine', '直接' => 'Direct', '来自' => 'From', '评审' => 'Review',
+    '引擎' => 'Engine', '直接' => 'Direct', '来自' => 'From', '评审' => 'Evaluation',
     '允许' => 'Allow', '出现' => 'Appear', '回退' => 'Fallback', '用于' => 'Used for ',
     '避免' => 'Avoid', '学校任意' => 'school any ', '补货' => 'Replenish', '破损' => 'Damaged',
     '链路' => 'Link', '收益' => 'Revenue', '成员' => 'Members', '表格' => 'Table',
@@ -1202,4 +1202,27 @@ return [
     '）' => ') ',
     '！' => '! ',
     '？' => '? ',
+
+    // ---- 术语定稿（覆盖早期同名条目，PHP 数组后写生效） ------------------
+    // 这些键在早期批次和品类批次里各出现过一次，取值不一致；这里统一以
+    // 本块为准，保证"同一中文概念只有一个英文说法"。
+    '批次' => 'Lot',            // 不用 Batch：电子行业以 Lot 表示批次
+    '批次号' => 'Lot No.',
+    '批次状态' => 'Lot status',
+    '连接器' => 'Connectors',
+    '显示' => 'Display',        // 不用 Show
+    '电缆' => 'Cables',
+    '散热' => 'Cooling',
+    '线束' => 'Harnesses',
+    '线缆' => 'Cable assemblies',
+    '单线' => 'Single wire',
+    '功能' => 'Features',
+    '电位器' => 'Potentiometers',
+    '光耦' => 'Optocouplers',
+    '接口' => 'Interface',
+    '通道' => 'Channels',
+    '贴装方式' => 'Mounting method',
+    '报价单' => 'Quotation',
+    '共' => 'Total ',
+    '无' => 'No ',
 ];

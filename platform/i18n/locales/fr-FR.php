@@ -11,8 +11,8 @@ return [
     'aria.language' => 'Changer de langue',
 
     'nav.home'       => 'Accueil',
-    'nav.search'     => 'Sourcing',
-    'nav.shops'      => 'Marketplace',
+    'nav.search'     => 'Approvisionnement',
+    'nav.shops'      => 'Place de marché',
     'nav.bom'        => 'BOM',
     'nav.demands'    => 'Centre de demande',
     'nav.projects'   => 'Projets',

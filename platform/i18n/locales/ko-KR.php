@@ -11,8 +11,8 @@ return [
     'aria.language' => '언어 전환',
 
     'nav.home'       => '홈',
-    'nav.search'     => '소싱',
-    'nav.shops'      => '마켓',
+    'nav.search'     => '조달',
+    'nav.shops'      => '마켓플레이스',
     'nav.bom'        => 'BOM 구성',
     'nav.demands'    => '수요 센터',
     'nav.projects'   => '프로젝트',

@@ -116,15 +116,25 @@ final class PhraseTranslator
     }
 
     /**
-     * 连词粘合 + 收尾归一（在 strtr 之后执行）。
+     * 连词粘合 + 空白归一（在 strtr 之后执行）。
+     *
+     * 词条里大量"带前导/尾随空格的连接词"（如 '与' => ' and '），拼到已有空格的
+     * 句子里会产生双空格、标点前空格。HTML 本身折叠空白，这里统一收干净，
+     * 避免出现 "Total  12  records ," 这类脏输出。
      */
     private static function applyGlue(string $text): string
     {
-        if (preg_match('/[与及和或]/u', $text) !== 1) {
-            return $text;
+        $out = $text;
+        if (preg_match('/[与及和或]/u', $out) === 1) {
+            $out = preg_replace(array_keys(self::GLUE), array_values(self::GLUE), $out) ?? $out;
         }
-        $out = preg_replace(array_keys(self::GLUE), array_values(self::GLUE), $text);
-        return $out ?? $text;
+        if (str_contains($out, '  ') || preg_match('/ [,.;:!?)]/u', $out) === 1 || preg_match('/\( /u', $out) === 1) {
+            $out = preg_replace('/ {2,}/u', ' ', $out) ?? $out;
+            $out = preg_replace('/ +([,.;:!?])/u', '$1', $out) ?? $out;
+            $out = preg_replace('/\(\s+/u', '(', $out) ?? $out;
+            $out = preg_replace('/\s+\)/u', ')', $out) ?? $out;
+        }
+        return $out;
     }
 
     /**
