@@ -112,7 +112,7 @@ final class UniversalSearchService
     /** @return array{scope:string,label:string,query:string,items:array<int,array<string,mixed>>,total:int,error:?string} */
     public function search(string $q, string $scope = 'all', ?array $viewer = null, int $limit = 20, int $page = 1): array
     {
-        $q = trim($q);
+        $q = SearchQueryNormalizer::normalize($q);
         $scope = array_key_exists($scope, self::scopes()) ? $scope : 'all';
         $perPage = max(1, min(50, $limit));
         $page = max(1, $page);

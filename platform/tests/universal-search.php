@@ -94,6 +94,8 @@ echo '全站搜索 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 us_check('搜索范围注册', count(UniversalSearchService::scopes()) >= 7 && isset(UniversalSearchService::scopes()['materials'], UniversalSearchService::scopes()['demands'], UniversalSearchService::scopes()['issues']));
 $coverage = UniversalSearchService::coverage();
 us_check('搜索覆盖矩阵', ($coverage['scope_count'] ?? 0) === count(UniversalSearchService::scopes()) && count((array) ($coverage['rows'] ?? [])) === count(UniversalSearchService::scopes()) && is_array($coverage['uncovered_menu_hints'] ?? null));
+$normalized = $service->search('　ＣＯＮＮＥＣＴＯＲ　', 'stores', $buyer, 10);
+us_check('查询全角/空白归一化', ($normalized['query'] ?? '') === 'CONNECTOR' && ($normalized['total'] ?? 0) >= 1);
 $demand = $service->search('连接器', 'demands', $buyer, 10);
 us_check('需求搜索公开+本人可见', ($demand['total'] ?? 0) === 1 && str_contains((string) ($demand['items'][0]['title'] ?? ''), '年度采购'));
 $otherDemand = $service->search('连接器', 'demands', $other, 10);
