@@ -289,6 +289,10 @@ dc_check('需求行品牌/封装/参数标准化', ($parsedStandard['groups'][0]
 $dedupeCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求\n去重需求,PART-DUP,10,1.5,规格D,品质D\n去重需求,PART-DUP,20,1.5,规格D,品质D";
 $parsedDedupe = $importer->parse($dedupeCsv);
 dc_check('同需求重复物料行合并', ($parsedDedupe['merged'] ?? 0) === 1 && count($parsedDedupe['groups'][0]['lines'] ?? []) === 1 && (float) ($parsedDedupe['groups'][0]['lines'][0]['quantity'] ?? 0) === 30.0);
+$nonStandardCsv = "采购单号;物料编码;物料名称;厂商;封装形式;规格参数;采购数量;含税单价;需求交期\n非标准表头需求;PART-ALT;连接器;TE;DIP-4;4Pin/5A;8;2.8;2026-12-25";
+$parsedNonStandard = $importer->parse($nonStandardCsv);
+$nonStdLine = $parsedNonStandard['groups'][0]['lines'][0] ?? [];
+dc_check('非标准表头/分号分隔兼容', ($parsedNonStandard['rows'] ?? 0) === 1 && ($nonStdLine['material_part'] ?? '') === 'PART-ALT' && ($nonStdLine['brand'] ?? '') === 'TE' && (float) ($nonStdLine['quantity'] ?? 0) === 8.0 && ($nonStdLine['need_date'] ?? '') === '2026-12-25');
 $docxPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-doc-' . bin2hex(random_bytes(4)) . '.docx';
 $docx = new ZipArchive();
 $docx->open($docxPath, ZipArchive::CREATE);

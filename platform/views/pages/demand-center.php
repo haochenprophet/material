@@ -258,7 +258,7 @@ if (!empty($model['can_publish'])) {
     echo '</form>';
     echo '<details class="demand-import" id="demand-import"><summary>上传需求文档批量生成（CSV / XLSX / DOCX / PDF / TXT，&#8804;2000 行）</summary>';
     echo '<form method="post" action="' . Cui::url('/demands/import') . '" enctype="multipart/form-data" class="demand-form">' . Cui::csrfField();
-    echo '<div class="form-actions"><a class="btn" href="' . Cui::url('/demands/import/template') . '">下载标准 XLSX 模板</a><span class="hint">相同“需求标题”自动合并；Word 表格优先；PDF 仅支持文本层。</span></div>';
+    echo '<div class="form-actions"><a class="btn" href="' . Cui::url('/demands/import/template') . '">下载标准 XLSX 模板</a><span class="hint">相同“需求标题”自动合并；自动识别常见表头别名与逗号/分号/制表符；Word 表格优先；PDF 仅支持文本层。</span></div>';
     echo '<label class="filter-group demand-wide"><span>需求文档（&#8804;8MB；CSV / XLSX / DOCX / PDF / TXT）</span><input class="input" type="file" name="csv_file" accept=".csv,.xlsx,.docx,.pdf,.txt,text/csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>';
     echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
     echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . '</div></form>';

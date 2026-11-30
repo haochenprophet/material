@@ -9,23 +9,23 @@ final class DemandImportService
 {
     public const MAX_ROWS = 2000;
     private const HEADER_ALIASES = [
-        'title' => ['title', '需求标题', '标题', '需求名称', 'group', '分组'],
-        'category' => ['category', 'category_key', '物料类别', '品类'],
-        'spec' => ['spec', '技术规格', '规格', '规格要求'],
-        'quality' => ['quality', 'quality_requirements', '品质要求', '品质与交付要求'],
-        'deadline' => ['deadline', '报价截止日', '截止日期'],
-        'package_price' => ['package_price', '打包价格', '打包价'],
-        'currency' => ['currency', '币种'],
-        'material_part' => ['material_part', '料号', '物料编码', '型号'],
-        'material_name' => ['material_name', '物料名称', '名称', '品名'],
-        'brand' => ['brand', '品牌', '厂家', '制造商'],
-        'package_type' => ['package_type', '封装', '封装形式'],
-        'params_text' => ['params_text', 'params', '参数', '规格参数', '关键参数'],
-        'quantity' => ['quantity', '数量', 'qty'],
-        'unit' => ['unit', '单位'],
-        'target_price' => ['target_price', '目标单价', '单价'],
-        'need_date' => ['need_date', '到货日期', '需求日期'],
-        'note' => ['note', '备注'],
+        'title' => ['title', '需求标题', '标题', '需求名称', 'group', '分组', '需求单号', '采购单号', '项目名称'],
+        'category' => ['category', 'category_key', '物料类别', '品类', '物料分类'],
+        'spec' => ['spec', '技术规格', '规格', '规格要求', '规格描述'],
+        'quality' => ['quality', 'quality_requirements', '品质要求', '品质与交付要求', '质量要求'],
+        'deadline' => ['deadline', '报价截止日', '截止日期', '报价截止日期'],
+        'package_price' => ['package_price', '打包价格', '打包价', '整包价'],
+        'currency' => ['currency', '币种', '货币'],
+        'material_part' => ['material_part', '料号', '物料编码', '物料编号', '零件号', '型号', 'mpn', 'part_number', 'part no', 'partno'],
+        'material_name' => ['material_name', '物料名称', '名称', '品名', '物料描述', '描述'],
+        'brand' => ['brand', '品牌', '厂家', '制造商', '厂商'],
+        'package_type' => ['package_type', '封装', '封装形式', '封装规格'],
+        'params_text' => ['params_text', 'params', '参数', '规格参数', '关键参数', '参数描述'],
+        'quantity' => ['quantity', '数量', 'qty', '需求数量', '采购数量', '订购数量'],
+        'unit' => ['unit', '单位', '计量单位'],
+        'target_price' => ['target_price', '目标单价', '单价', '价格', '含税单价', '目标价'],
+        'need_date' => ['need_date', '到货日期', '需求日期', '交期', '需求交期', '要求交期', '到货时间'],
+        'note' => ['note', '备注', '说明'],
     ];
 
     public function __construct(private readonly DemandCenterService $service, private readonly PDO $pdo)
@@ -40,9 +40,10 @@ final class DemandImportService
         $csv = preg_replace('/^\xEF\xBB\xBF/', '', $csv) ?? $csv;
         $lines = preg_split('/\r\n|\r|\n/', $csv) ?: [];
         $rows = [];
+        $delimiter = $this->detectDelimiter($lines);
         foreach ($lines as $line) {
             if (trim($line) === '') { continue; }
-            $cells = str_getcsv($line, ',', '"', '\\');
+            $cells = str_getcsv($line, $delimiter, '"', '\\');
             if ($cells === false) { continue; }
             $rows[] = array_map(static fn ($v): string => trim((string) $v), $cells);
         }
@@ -353,14 +354,28 @@ final class DemandImportService
 
     /** @param array<int,string> $header @return array<string,int> */
     private function mapHeader(array $header): array    {
-        $normalized = array_map(static fn (string $v): string => strtolower(trim($v)), $header);
+        $normalize = static fn (string $v): string => (string) preg_replace('/[\s_\-（）()\/]+/u', '', strtolower(trim($v)));
+        $normalized = array_map($normalize, $header);
         $map = [];
         foreach (self::HEADER_ALIASES as $key => $aliases) {
             foreach ($aliases as $alias) {
-                $idx = array_search(strtolower($alias), $normalized, true);
+                $idx = array_search($normalize($alias), $normalized, true);
                 if ($idx !== false) { $map[$key] = (int) $idx; break; }
             }
         }
         return $map;
+    }
+
+    /** @param array<int,string> $lines */
+    private function detectDelimiter(array $lines): string
+    {
+        foreach ($lines as $line) {
+            if (trim($line) === '') { continue; }
+            $counts = [',' => substr_count($line, ','), "\t" => substr_count($line, "\t"), ';' => substr_count($line, ';')];
+            arsort($counts);
+            $key = (string) array_key_first($counts);
+            return ($counts[$key] > 0) ? $key : ',';
+        }
+        return ',';
     }
 }
