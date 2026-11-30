@@ -5,7 +5,7 @@ echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin'], ['l
 echo CuiPageHeader::render([
     'title' => '搜索覆盖矩阵',
     'subtitle' => '逐个子菜单检查：数据源是否已注册 provider、入口页面、权限边界、尚未覆盖的菜单提示。',
-    'actions' => [CuiButton::render(['label' => '全站搜索', 'icon' => 'search', 'href' => '/search/all'])],
+    'actions' => [CuiButton::render(['label' => '搜索洞察', 'icon' => 'chart', 'href' => '/admin/search-insights']), CuiButton::render(['label' => '全站搜索', 'icon' => 'search', 'href' => '/search/all'])],
 ]);
 echo '<div class="kpis">'
     . '<div class="kpi"><b>' . (int) $coverage['scope_count'] . '</b><span>搜索范围</span><em>scope</em></div>'

@@ -57,7 +57,9 @@ final class Api
                 $scope = (string) ($_GET['scope'] ?? 'all');
                 $limit = max(1, min(50, (int) ($_GET['limit'] ?? 20)));
                 $page = max(1, (int) ($_GET['page'] ?? 1));
+                $started = microtime(true);
                 $result = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit, $page);
+                (new UniversalSearchEventLogger(Database::pdo()))->log($q, (string) ($result['scope'] ?? $scope), (int) ($result['total'] ?? 0), Auth::user(), (microtime(true) - $started) * 1000);
                 self::ok($result);
                 return;
             }

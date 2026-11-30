@@ -39,6 +39,7 @@ $pdo->exec("CREATE TABLE sc_customer (id INTEGER PRIMARY KEY AUTOINCREMENT, code
 $pdo->exec("CREATE TABLE sc_notification_outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT, template TEXT, recipient TEXT, subject TEXT, status TEXT)");
 $pdo->exec("CREATE TABLE listing (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, description TEXT, status TEXT, price REAL, currency TEXT)");
 $pdo->exec("CREATE TABLE sc_seller_order_read (id INTEGER PRIMARY KEY AUTOINCREMENT, seller_id INTEGER, order_no TEXT, status TEXT, total REAL, buyer_name TEXT)");
+$pdo->exec("CREATE TABLE sc_universal_search_event (id INTEGER PRIMARY KEY AUTOINCREMENT, query_text TEXT, scope TEXT, result_count INTEGER, viewer_role TEXT, latency_ms REAL, created_at TEXT)");
 $pdo->exec("INSERT INTO sc_rfq (rfq_no,requirement_no,title,status,deadline,buyer_id) VALUES ('RFQ-A','REQ-A','连接器年度采购','open','2026-12-31',7),('RFQ-B','REQ-B','连接器保密需求','draft','2026-12-31',8)");
 $pdo->exec("INSERT INTO sc_demand_profile (rfq_no,buyer_id,buyer_name,review_status) VALUES ('RFQ-A',7,'采购张工','approved'),('RFQ-B',8,'其它买家','pending')");
 $pdo->exec("INSERT INTO sc_supplier (code,name,supplier_type,status,rating,lead_days,email,phone,note) VALUES ('S1','华强北连接器','manufacturer','active',4.8,3,'s1@example.com','13800000001','连接器')");
@@ -113,6 +114,12 @@ us_check('全站合并多来源', ($all['total'] ?? 0) >= 4 && ($all['scope'] ??
 us_check('空关键词不查询', ($service->search('', 'all', $buyer, 10)['total'] ?? -1) === 0);
 $noResult = $service->search('不存在的料号XYZ', 'all', $buyer, 10);
 us_check('零结果返回建议字段', ($noResult['total'] ?? -1) === 0 && array_key_exists('suggestions', $noResult) && is_array($noResult['suggestions']));
+$logger = new UniversalSearchEventLogger($pdo);
+$logger->log('连接器', 'all', 3, $buyer, 12.5);
+$logger->log('连接器', 'demands', 1, $buyer, 8.0);
+$logger->log('不存在', 'all', 0, $buyer, 5.0);
+$insights = $logger->summary(30);
+us_check('搜索埋点与洞察', ($insights['total'] ?? 0) === 3 && (float) ($insights['zero_rate'] ?? -1) === 33.3 && count((array) $insights['zero_queries']) === 1);
 $order = $service->search('连接器', 'orders', $buyer, 10);
 us_check('订单仅本人/管理员可见', ($order['total'] ?? 0) === 1 && ($service->search('连接器', 'orders', $other, 10)['total'] ?? 0) === 0);
 us_check('合同/发票/结算仅管理员', ($service->search('连接器', 'contracts', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'contracts', $buyer, 10)['total'] ?? 0) === 0 && ($service->search('连接器', 'invoices', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'settlements', $admin, 10)['total'] ?? 0) === 1);

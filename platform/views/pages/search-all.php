@@ -9,10 +9,12 @@ $universal = null;
 $notice = '';
 if (Database::configured()) {
     try {
+        $started = microtime(true);
         $limit = $scope === 'all' ? 40 : 20;
         $universal = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit, $page);
         $scope = (string) ($universal['scope'] ?? $scope);
         $page = (int) ($universal['page'] ?? $page);
+        (new UniversalSearchEventLogger(Database::pdo()))->log($q, $scope, (int) ($universal['total'] ?? 0), Auth::user(), (microtime(true) - $started) * 1000);
     } catch (Throwable $e) {
         $notice = UserError::message($e, '搜索暂不可用，请稍后重试');
     }

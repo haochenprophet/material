@@ -158,7 +158,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    40 PASS
+tests/universal-search.php    41 PASS
 ```
 
 覆盖：
@@ -194,7 +194,8 @@ tests/universal-search.php    40 PASS
 - 品类公开、客户/通知队列管理员；
 - 静态帮助主题搜索；
 - 在售物料/卖家订单；
-- 运营后台/账户中心聚合搜索。
+- 运营后台/账户中心聚合搜索；
+- 搜索埋点与洞察。
 
 ## 6.1 搜索演示数据
 
@@ -235,12 +236,34 @@ stores 搜索“搜索测试” → 3 条
 
 展示：
 
-- 30 个 scope；
+- 38 个 scope；
 - 对应页面；
 - 权限（公开/受限）；
 - 已接入状态；
-- 下一批待补菜单：
-  `/admin`、`/analytics`、`/service`、`/developers`、`/help`、`/account`、`/seller/workbench`。
+- 下一批待补菜单。
+
+## 6.3 搜索洞察
+
+```text
+/admin/search-insights
+```
+
+数据表：
+
+```text
+sc_universal_search_event
+```
+
+指标：
+
+- 近 30 天搜索次数；
+- 零结果率；
+- 平均耗时；
+- 热门搜索词；
+- 零结果词（优先补 provider / 词典）；
+- 按 scope 使用分布。
+
+埋点在 `/search/all` 与 `/api/v1/search/all` 自动记录；写入失败静默降级，不影响搜索。
 
 ## 7. 后续路线
 
