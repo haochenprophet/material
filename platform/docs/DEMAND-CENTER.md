@@ -2,6 +2,13 @@
 
 版本：v3.44.0 · 2026-11-29
 
+## 0. 相关文档
+
+- 本文：需求中心业务与接口
+- [DEMAND-DOCUMENT-IMPORT.md](DEMAND-DOCUMENT-IMPORT.md)：批量导入实现
+- [DEMAND-IMPORT-CLOSURE.md](DEMAND-IMPORT-CLOSURE.md)：批量导入闭环验收
+- [UI-CUSTOMER-HIT-AUDIT.md](UI-CUSTOMER-HIT-AUDIT.md)：客户命中度审计
+
 ## 1. 目标
 
 把“买家有采购需求 → 平台审核 → 供应商发现/承接/报价 → 买家比价与成交 → 关闭与复盘”做成平台内可追溯的完整业务链，而不是散落在聊天、邮件或广告帖中。

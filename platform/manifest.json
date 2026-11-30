@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T03:27:39+08:00",
+    "generated_at": "2026-12-01T03:32:36+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5167,14 +5167,19 @@
             "mtime": "2026-11-30T00:27:18+08:00"
         },
         "docs/DEMAND-CENTER.md": {
-            "size": 34447,
-            "sha256": "8ba7655306670e900fc6b097652b16fe115db267d154abb22fc0c1625b8c74e5",
-            "mtime": "2026-12-01T03:23:15+08:00"
+            "size": 34746,
+            "sha256": "e9233b59c4ef260524fcfc5b5ff6f430b972bb0ab280ab8e59680cf875034109",
+            "mtime": "2026-12-01T03:31:20+08:00"
         },
         "docs/DEMAND-DOCUMENT-IMPORT.md": {
             "size": 8515,
             "sha256": "0b67323605f45efe6e2101976066fffa41e54d3f063dfefd2b55b52b4c19e507",
             "mtime": "2026-12-01T03:27:29+08:00"
+        },
+        "docs/DEMAND-IMPORT-CLOSURE.md": {
+            "size": 3278,
+            "sha256": "68ba78e42cda1624c98b86790d2999ec90aeaaf06027067270c9184eb116300b",
+            "mtime": "2026-12-01T03:31:13+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -6224,7 +6229,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T03:19:53+08:00"
+            "mtime": "2026-12-01T03:28:11+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
