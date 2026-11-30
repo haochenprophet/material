@@ -121,14 +121,31 @@ if (($model['import_batch'] ?? null) !== null) {
         . '<input class="input" name="title" placeholder="统一标题（可选）"><input class="input" name="category_key" placeholder="统一品类（可选）"><input class="input" type="date" name="deadline">'
         . CuiButton::render(['label' => '统一批量更新', 'type' => 'submit']) . '</form></div></div>';
 }
-if ($importPreview !== null) {    echo '<div class="service-panel demand-import-preview" id="import-preview"><div class="section-head"><h2>导入预览</h2><span>' . count($importPreview['groups'] ?? []) . ' 条需求 · ' . (int) ($importPreview['rows'] ?? 0) . ' 行物料</span></div>';
+if ($importPreview !== null) {    echo '<div class="service-panel demand-import-preview" id="import-preview"><div class="section-head"><h2>导入预览</h2><span>' . count($importPreview['groups'] ?? []) . ' 条需求 · ' . (int) ($importPreview['rows'] ?? 0) . ' 行物料 · 合并 ' . (int) ($importPreview['merged'] ?? 0) . ' 行</span></div>';
     echo '<div class="alert alert-warn">确认后才写入数据库；可先取消返回修改。</div>';
     $previewRows = [];
     foreach (($importPreview['groups'] ?? []) as $group) {
         $previewRows[] = [$e($group['title']), $e($group['category_key'] ?: '未分类'), count($group['lines']), Cui::money(array_sum(array_map(static fn (array $line): float => (float) $line['quantity'] * (float) $line['target_price'], $group['lines'])))];
     }
     echo CuiTable::render(['需求标题', '品类', '物料行', '目标合计'], $previewRows);
-    if (($importPreview['errors'] ?? []) !== []) { echo '<div class="alert alert-error">' . implode('<br>', array_map($e, $importPreview['errors'])) . '</div>'; }
+    $sampleRows = [];
+    foreach (($importPreview['groups'] ?? []) as $group) {
+        foreach (($group['lines'] ?? []) as $line) {
+            if (count($sampleRows) >= 20) { break 2; }
+            $sampleRows[] = [$e($group['title']), $e($line['material_part'] ?? ''), $e($line['brand'] ?? ''), $e($line['package_type'] ?? ''), $e((string) ($line['quantity'] ?? 0)), Cui::money((float) ($line['target_price'] ?? 0)), $e((string) ($line['need_date'] ?? ''))];
+        }
+    }
+    if ($sampleRows !== []) {
+        echo '<h3>物料行样例（前 20 行）</h3>';
+        echo CuiTable::render(['需求标题', '料号', '品牌', '封装', '数量', '目标单价', '到货日'], $sampleRows);
+    }
+    $previewErrors = array_values((array) ($importPreview['errors'] ?? []));
+    if ($previewErrors !== []) {
+        $shown = array_slice($previewErrors, 0, 20);
+        echo '<div class="alert alert-error"><b>校验错误：</b>' . implode('<br>', array_map($e, $shown));
+        if (count($previewErrors) > 20) { echo '<br>……另有 ' . (count($previewErrors) - 20) . ' 条错误，请修正文件后重新上传。'; }
+        echo '</div>';
+    }
     echo '<form method="post" action="' . Cui::url('/demands/import') . '" class="demand-inline-form">' . Cui::csrfField()
         . '<input type="hidden" name="preview_token" value="1">'
         . CuiButton::render(['label' => '确认导入', 'variant' => 'primary', 'type' => 'submit'])

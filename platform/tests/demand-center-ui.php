@@ -38,6 +38,12 @@ require PLATFORM_PATH . '/views/pages/demand-center.php';
 $html2 = (string) ob_get_clean();
 dcu_check('推荐供应商与到期提醒', str_contains($html2, '推荐供应商') && str_contains($html2, '即将截止'));
 dcu_check('保证金确认与复盘评分', str_contains($html2, '承接保证金') && str_contains($html2, '确认保证金') && str_contains($html2, '关闭后复盘'));
+$_SESSION['demand_import_preview'] = ['rows' => 2, 'merged' => 1, 'errors' => ['第 2 行数量必须大于 0'], 'groups' => [['title' => '预览需求', 'category_key' => 'connector', 'lines' => [['material_part' => 'PART-PREVIEW', 'brand' => 'TE', 'package_type' => 'DIP', 'quantity' => 10, 'target_price' => 1.5, 'need_date' => '2026-12-20']]]]];
+ob_start();
+require PLATFORM_PATH . '/views/pages/demand-center.php';
+$html3 = (string) ob_get_clean();
+unset($_SESSION['demand_import_preview']);
+dcu_check('导入预览物料样例与错误行', str_contains($html3, '物料行样例（前 20 行）') && str_contains($html3, 'PART-PREVIEW') && str_contains($html3, '合并 1 行') && str_contains($html3, '第 2 行数量必须大于 0'));
 $model = [
     'notifications' => [['id' => 1, 'title' => '需求审核通过', 'message' => '已公开到需求广场', 'link' => '/demands?rfq_no=RFQ-DEMO-0001', 'status' => 'unread', 'notice_type' => 'review_approved', 'created_at' => date('Y-m-d H:i:s')]],
     'unread' => 1,

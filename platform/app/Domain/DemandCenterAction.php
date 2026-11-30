@@ -306,7 +306,7 @@ final class DemandCenterAction
                     $parsed = $importer->parse($csv);
                     $_SESSION['demand_import_preview'] = [
                         'csv_b64' => base64_encode($csv), 'filename' => $filename,
-                        'rows' => $parsed['rows'], 'groups' => $parsed['groups'], 'errors' => $parsed['errors'],
+                        'rows' => $parsed['rows'], 'groups' => $parsed['groups'], 'errors' => $parsed['errors'], 'merged' => (int) ($parsed['merged'] ?? 0),
                     ];
                     Cui::flash('demand_notice', '预览完成：' . count($parsed['groups']) . ' 条需求，' . (int) $parsed['rows'] . ' 行物料，合并 ' . (int) ($parsed['merged'] ?? 0) . ' 行，' . count($parsed['errors']) . ' 个错误');
                     $redirect = '/demands?tab=mine#import';
