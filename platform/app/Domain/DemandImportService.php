@@ -162,7 +162,9 @@ final class DemandImportService
                 'need_date' => $needDate ?: '', 'note' => $get('note'),
             ];
             $lineIndex = count($groups[$title]['lines']) - 1;
-            $key = mb_strtolower($part) . '|' . ($needDate ?: '') . '|' . ($get('unit') ?: 'pcs') . '|' . $target . '|' . $get('brand') . '|' . $get('package_type') . '|' . $get('params_text') . '|' . $get('note');
+            $norm = static fn (string $value): string => mb_strtolower((string) preg_replace('/[\s\-_\/]+/u', '', trim($value)));
+            $unitKey = mb_strtolower($get('unit') ?: 'pcs');
+            $key = $norm($part) . '|' . ($needDate ?: '') . '|' . $unitKey . '|' . $target . '|' . $norm($get('brand')) . '|' . $norm($get('package_type')) . '|' . $norm($get('params_text')) . '|' . trim($get('note'));
             if (isset($groups[$title]['merge_map'][$key])) {
                 $prevIndex = (int) $groups[$title]['merge_map'][$key];
                 $groups[$title]['lines'][$prevIndex]['quantity'] += $qty;

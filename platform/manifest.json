@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T04:38:17+08:00",
+    "generated_at": "2026-12-01T04:43:39+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1162,9 +1162,9 @@
             "mtime": "2026-11-30T11:39:20+08:00"
         },
         "app/Domain/DemandImportService.php": {
-            "size": 32849,
-            "sha256": "2998f2f738051d89cb3cbb26d9e4c01d1a7fa5f172e0eebc29db981b400b4a42",
-            "mtime": "2026-12-01T03:11:41+08:00"
+            "size": 33044,
+            "sha256": "481ad3b81973b8d7fd011bd499c99a871a22e4f9e5457005977688b54d725403",
+            "mtime": "2026-12-01T04:41:59+08:00"
         },
         "app/Domain/DemandInvoiceAutomationService.php": {
             "size": 2931,
@@ -5188,13 +5188,13 @@
         },
         "docs/DEMAND-CENTER.md": {
             "size": 34746,
-            "sha256": "35854de2da99407d64b85cd079af9081404493ecd3456496131cd68e0224b1d3",
-            "mtime": "2026-12-01T04:31:55+08:00"
+            "sha256": "d7552ddb639d0d391e630bf768b46632a1fc4d8283b6823096ce91dd76b27c49",
+            "mtime": "2026-12-01T04:42:04+08:00"
         },
         "docs/DEMAND-DOCUMENT-IMPORT.md": {
-            "size": 9593,
-            "sha256": "1e9294a3943cd72e5a8b45713c32e5b52ae348690310ec67c89f9d6c5fd044c6",
-            "mtime": "2026-12-01T04:31:55+08:00"
+            "size": 9678,
+            "sha256": "a77f38f2161e2a0c247657d2eabea08c4c457b97f7171392140e14b2636bd5ec",
+            "mtime": "2026-12-01T04:42:13+08:00"
         },
         "docs/DEMAND-IMPORT-CLOSURE.md": {
             "size": 3397,
@@ -6249,7 +6249,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T04:33:54+08:00"
+            "mtime": "2026-12-01T04:38:49+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8667,9 +8667,9 @@
             "mtime": "2026-12-01T04:15:50+08:00"
         },
         "tests/demand-center.php": {
-            "size": 101006,
-            "sha256": "4f106aeac9fdff7f899a7022de173d49d95b77b4fc07ac8604f8cf2826bf3411",
-            "mtime": "2026-12-01T04:31:50+08:00"
+            "size": 101489,
+            "sha256": "e81b9d3162006b9af1a9e9e192cb5ae617eab214a6065841f1918f325688f2fd",
+            "mtime": "2026-12-01T04:41:59+08:00"
         },
         "tests/deploy.php": {
             "size": 2606,
