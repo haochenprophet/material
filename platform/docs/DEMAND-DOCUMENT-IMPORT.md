@@ -158,7 +158,8 @@ DEMAND_OCR_LANG=chi_sim+eng
 
 - 仅登录用户；
 - `X-CSRF-Token` 校验；
-- upload_id 32 位 hex；
+- `upload_id` 32 位 hex；
+- 支持断点续传：`GET /demands/import/chunk/status?upload_id=` 返回已收分片；
 - 单分片 ≤2MB、总分片 ≤200、总大小 ≤50MB；
 - 私有目录 0700，完成后清理；
 - worker 启动清理超过 24 小时的未完成分片目录；
@@ -226,6 +227,7 @@ PDF 文本层解析
 可插拔 OCR 适配器
 大文件分片上传拼装入队
 分片上传僵尸目录清理
+分片上传断点状态
 导入任务取消
 OCR 表格结构化
 超过 2000 行自动拆分任务

@@ -332,6 +332,15 @@ final class CuiRouter
         }
 
         // ---- 需求驾驶舱 CSV 导出（admin） ----
+        if ($path === '/demands/import/chunk/status' && $method === 'GET') {
+            if (!Auth::check()) { Cui::json(['ok' => false, 'error' => '请先登录'], 401); return; }
+            try {
+                $status = (new DemandChunkUploadService(Database::pdo(), new DemandCenterService(new PdoDemandCenterRepository(Database::pdo())), PLATFORM_PATH . '/storage/import-uploads'))->status((string) ($_GET['upload_id'] ?? ''));
+                Cui::json(['ok' => true] + $status);
+            } catch (Throwable $e) { Cui::json(['ok' => false, 'error' => UserError::message($e, '读取失败')], 422); }
+            return;
+        }
+
         if ($path === '/demands/import/chunk' && $method === 'POST') {
             if (!Auth::check()) { Cui::json(['ok' => false, 'error' => '请先登录'], 401); return; }
             $token = (string) ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');

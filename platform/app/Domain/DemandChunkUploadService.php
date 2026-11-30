@@ -18,6 +18,18 @@ final class DemandChunkUploadService
         return rtrim($this->dir, '/\\') . DIRECTORY_SEPARATOR . $uploadId;
     }
 
+    /** @return array{received:int,indices:array<int,int>} */
+    public function status(string $uploadId): array
+    {
+        $dir = $this->dirFor($uploadId);
+        $indices = [];
+        foreach (glob($dir . DIRECTORY_SEPARATOR . 'chunk-*.part') ?: [] as $file) {
+            if (preg_match('/chunk-(\d+)\.part$/', basename($file), $m) === 1) { $indices[] = (int) $m[1]; }
+        }
+        sort($indices);
+        return ['received' => count($indices), 'indices' => $indices];
+    }
+
     /** 清理超过 N 小时的未完成分片目录；只处理 upload_id 命名的私有目录。 */
     public function cleanupStale(int $hours = 24): int
     {
