@@ -14,7 +14,7 @@ final class PdoDemandCenterRepository
 
     public const REVIEW_STATUSES = ['pending', 'approved', 'rejected', 'needs_changes'];
     public const CLAIM_STATUSES = ['active', 'withdrawn', 'won', 'lost'];
-    private const MAX_LINES = 50;
+    private const MAX_LINES = 2000;
     public const MIN_CREDIT_SCORE = 550;
 
     private PdoRfqQuoteRepository $rfq;

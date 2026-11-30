@@ -281,7 +281,39 @@ $templateCsv = (new XlsxReader())->toCsv($templatePath);
 $parsedTemplate = $importer->parse($templateCsv);
 @unlink($templatePath);
 dc_check('XLSX 标准模板', count($parsedTemplate['groups']) === 1 && ($parsedTemplate['groups'][0]['lines'][0]['material_part'] ?? '') !== '' && ($parsedTemplate['groups'][0]['spec'] ?? '') !== '');
-dc_check('批量导入需求并审计', $imported['created'] === 2 && $imported['failed'] === 0 && (int) $pdo->query('SELECT COUNT(*) FROM sc_demand_import_batch')->fetchColumn() === 1);
+$docxPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-doc-' . bin2hex(random_bytes(4)) . '.docx';
+$docx = new ZipArchive();
+$docx->open($docxPath, ZipArchive::CREATE);
+$docx->addFromString('[Content_Types].xml', '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/></Types>');
+$docx->addFromString('word/document.xml', '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:tbl>'
+    . '<w:tr><w:tc><w:p><w:r><w:t>料号</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>物料名称</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>数量</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>单位</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>目标单价</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>到货日期</w:t></w:r></w:p></w:tc></w:tr>'
+    . '<w:tr><w:tc><w:p><w:r><w:t>PART-DOCX</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>文档连接器</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>10</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>pcs</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>2.5</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>2026-12-20</w:t></w:r></w:p></w:tc></w:tr>'
+    . '</w:tbl></w:body></w:document>');
+$docx->close();
+$docxCsv = (new DemandDocumentReader())->toCsv($docxPath, 'DOCX需求.docx');
+$parsedDocx = $importer->parse($docxCsv);
+@unlink($docxPath);
+dc_check('DOCX 需求表格解析', count($parsedDocx['groups']) === 1 && ($parsedDocx['groups'][0]['lines'][0]['material_part'] ?? '') === 'PART-DOCX' && ($parsedDocx['groups'][0]['lines'][0]['quantity'] ?? 0) === 10.0);
+$txtLines = ['文档需求A'];
+for ($i = 1; $i <= 45; $i++) { $txtLines[] = 'PART-' . str_pad((string) $i, 4, '0', STR_PAD_LEFT) . ' 数量 ' . ($i * 10) . ' 目标价 1.5'; }
+$txtPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-text-' . bin2hex(random_bytes(4)) . '.txt';
+file_put_contents($txtPath, implode("\n", $txtLines));
+$txtCsv = (new DemandDocumentReader())->toCsv($txtPath, '客户需求.txt');
+$parsedTxt = $importer->parse($txtCsv);
+@unlink($txtPath);
+dc_check('TXT 需求文档 AI 分块解析', count($parsedTxt['groups']) === 1 && count($parsedTxt['groups'][0]['lines']) === 45);
+$largeCsv = "需求标题,料号,数量,目标单价\n大批次,"
+    . implode("\n大批次,", array_map(static fn (int $i): string => 'BULK-' . $i . ',1,0.01', range(1, 600)));
+$parsedLarge = $importer->parse($largeCsv);
+dc_check('600 行需求批量解析', ($parsedLarge['rows'] ?? 0) === 600 && count($parsedLarge['groups'][0]['lines'] ?? []) === 600);
+$pdo->exec("UPDATE sc_trade_credit_account SET score=720 WHERE buyer_id=7");
+$largeImportCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求\n超大批次,"
+    . implode("\n超大批次,", array_map(static fn (int $i): string => 'LARGE-' . $i . ',1,0.01,批量规格,批量品质', range(1, 501)));
+$largeImport = $importer->import($largeImportCsv, $viewer, 'large.csv');
+$largeRfq = (string) ($largeImport['rfqs'][0] ?? '');
+$largeLineCount = $largeRfq !== '' ? (int) $pdo->query("SELECT COUNT(*) FROM sc_rfq_line WHERE rfq_no='" . $largeRfq . "'")->fetchColumn() : 0;
+dc_check('500+ 行批量发布闭环', ($largeImport['created'] ?? 0) === 1 && ($largeImport['rows'] ?? 0) === 501 && $largeLineCount === 501);
+dc_check('批量导入需求并审计', $imported['created'] === 2 && $imported['failed'] === 0 && (int) $pdo->query('SELECT COUNT(*) FROM sc_demand_import_batch')->fetchColumn() >= 1);
 $dashboard = (new DemandDashboardService($pdo))->dashboard();
 dc_check('需求经营驾驶舱', (int) ($dashboard['summary']['demand_count'] ?? 0) >= 1 && (float) ($dashboard['summary']['estimated_total'] ?? 0) > 0 && ($dashboard['categories'] ?? []) !== []);
 dc_check('驾驶舱漏斗与趋势', ($dashboard['funnel']['published'] ?? 0) >= 1 && ($dashboard['series'] ?? []) !== []);

@@ -431,11 +431,10 @@ final class DemandCenterAction
         if (isset($_FILES['csv_file']) && is_array($_FILES['csv_file']) && (int) ($_FILES['csv_file']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
             $tmp = (string) ($_FILES['csv_file']['tmp_name'] ?? '');
             $size = (int) ($_FILES['csv_file']['size'] ?? 0);
-            if ($size > 4 * 1024 * 1024) { throw new RuntimeException('导入文件不能超过 4MB'); }
+            if ($size > DemandDocumentReader::MAX_BYTES) { throw new RuntimeException('需求文档不能超过 ' . (int) (DemandDocumentReader::MAX_BYTES / 1024 / 1024) . 'MB'); }
             if ($tmp !== '' && is_uploaded_file($tmp)) {
                 $filename = (string) ($_FILES['csv_file']['name'] ?? '导入文件');
-                $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-                $csv = $ext === 'xlsx' ? (new XlsxReader())->toCsv($tmp) : (string) file_get_contents($tmp);
+                $csv = (new DemandDocumentReader())->toCsv($tmp, $filename);
             }
         }
         return [$csv, $filename];

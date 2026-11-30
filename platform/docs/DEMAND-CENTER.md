@@ -94,7 +94,7 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 114 项
+tests/demand-center.php                        repo/service 118 项
 tests/demand-center-ui.php                     页面渲染 26 项
 ```
 
@@ -135,6 +135,26 @@ Tabs：需求广场 / 我发布的 / 平台审核（admin）
 ```
 
 无内联脚本，全部表单在无 JS 情况下可用；CSS 与现有 `service-panel`/`kpis`/`CuiTable` 体系一致。
+
+### 8.1 需求文档批量导入
+
+```text
+CSV / XLSX / DOCX / TXT（≤8MB）
+→ 表格优先；正文交 AI 每 30 行分块
+→ 标准 CSV 校验
+→ 预览需求数/物料行/错误行
+→ 确认导入
+→ 相同标题合并，批次审计/逐条编辑/回滚
+```
+
+上限：
+
+```text
+单次 2000 行
+单条需求 2000 行物料
+```
+
+详见：[DEMAND-DOCUMENT-IMPORT.md](DEMAND-DOCUMENT-IMPORT.md)。
 
 ## 9. 与现有交易闭环的衔接
 
@@ -821,7 +841,7 @@ POST /demands/pay/notify/{provider}
 ## 25. 验收
 
 ```text
-php platform/tests/demand-center.php     114 PASS
+php platform/tests/demand-center.php     118 PASS
 php platform/tests/demand-center-ui.php  26 PASS
 php platform/tests/payment-live.php      14 PASS
 php platform/bin/verify.php               全量资产/质量门禁

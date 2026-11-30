@@ -23,7 +23,7 @@ final class PdoRfqQuoteRepository
     public const QUOTE_NO_PATTERN = '/^[A-Z0-9][A-Z0-9._-]{2,47}$/';
     public const SUPPLIER_CODE_PATTERN = '/^[A-Z0-9._-]{1,40}$/';
     public const QUOTE_STATUSES = ['draft', 'submitted', 'accepted', 'rejected', 'withdrawn', 'expired'];
-    public const MAX_LINES = 50;
+    public const MAX_LINES = 2000;
 
     private const RFQ_COLUMNS = 'id,rfq_no,requirement_no,buyer_id,title,currency,status,deadline,invited_count,quote_count,'
         . 'dedupe_key,note,created_at,updated_at,closed_at,awarded_at';

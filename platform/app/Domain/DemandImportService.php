@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 final class DemandImportService
 {
-    public const MAX_ROWS = 500;
+    public const MAX_ROWS = 2000;
     private const HEADER_ALIASES = [
         'title' => ['title', '需求标题', '标题', '需求名称', 'group', '分组'],
         'category' => ['category', 'category_key', '物料类别', '品类'],

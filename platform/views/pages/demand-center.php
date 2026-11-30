@@ -239,10 +239,10 @@ if (!empty($model['can_publish'])) {
     echo '<label class="filter-group demand-wide"><span>补充说明</span><input class="input" name="note" maxlength="500" placeholder="验收地址、付款方式、包装等"></label>';
     echo '<div class="form-actions">' . CuiButton::render(['label' => '提交平台审核', 'variant' => 'primary', 'type' => 'submit']) . '<span class="hint">提交后可在“我发布的”查看审核进度与 Trace。</span></div>';
     echo '</form>';
-    echo '<details class="demand-import" id="demand-import"><summary>批量导入 CSV / BOM（相同标题自动合并为一条需求）</summary>';
+    echo '<details class="demand-import" id="demand-import"><summary>上传需求文档批量生成（CSV / XLSX / DOCX / TXT，&#8804;2000 行）</summary>';
     echo '<form method="post" action="' . Cui::url('/demands/import') . '" enctype="multipart/form-data" class="demand-form">' . Cui::csrfField();
-    echo '<div class="form-actions"><a class="btn" href="' . Cui::url('/demands/import/template') . '">下载标准 XLSX 模板</a></div>';
-    echo '<label class="filter-group demand-wide"><span>CSV / XLSX 文件（≤4MB）</span><input class="input" type="file" name="csv_file" accept=".csv,.xlsx,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>';
+    echo '<div class="form-actions"><a class="btn" href="' . Cui::url('/demands/import/template') . '">下载标准 XLSX 模板</a><span class="hint">相同“需求标题”自动合并为一条需求；Word 表格优先识别。</span></div>';
+    echo '<label class="filter-group demand-wide"><span>需求文档（&#8804;8MB；CSV / XLSX / DOCX / TXT）</span><input class="input" type="file" name="csv_file" accept=".csv,.xlsx,.docx,.txt,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>';
     echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
     echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . '</div></form>';
     echo '</details></section>';
