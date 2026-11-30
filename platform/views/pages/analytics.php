@@ -15,7 +15,7 @@ if (Database::configured()) {
 }
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'数据快照']]);
 echo CuiPageHeader::render(['title'=>'运营数据快照','subtitle'=>'订单、结算、环比、趋势与 Top 榜单；只读聚合，不展示买家隐私。','actions'=>[CuiButton::render(['label'=>'财务总览','href'=>'/finance']),CuiButton::render(['label'=>'线索与广告','href'=>'/leads'])]]);
-echo CuiSectionSearch::render('help', '', '搜索指标 / 报表 / 帮助');
+echo CuiSectionSearch::render('analytics', '', '搜索运营事件 / 聚合对象 / 指标');
 echo '<div class="kpis"><div class="kpi"><b>'.(int)$summary['orders'].'</b><span>订单</span><em>最近5000</em></div><div class="kpi"><b>¥'.number_format((float)$summary['gmv'],0).'</b><span>GMV</span><em>累计</em></div><div class="kpi"><b>¥'.number_format((float)$summary['paid'],0).'</b><span>已付</span><em>累计</em></div><div class="kpi"><b>'.(int)$summary['buyers'].'</b><span>买家</span><em>去重</em></div><div class="kpi"><b>'.(int)$summary['sellers'].'</b><span>卖家</span><em>去重</em></div><div class="kpi"><b>'.number_format((float)$summary['completion_rate']*100,1).'%</b><span>完成率</span><em>completed/orders</em></div></div>';
 echo '<section class="service-panel"><div class="section-head"><h3>最近 14 天</h3><span>订单 / GMV</span></div>';
 if($daily===[]){echo '<p class="hint">暂无订单数据。</p>';}else{$rows=[];foreach($daily as $d){$rows[]=[CuiHtml::e((string)$d['bucket']),(int)$d['orders'],'¥'.number_format((float)$d['gmv'],2)];}echo CuiTable::render(['日期','订单','GMV'],$rows);}

@@ -1,7 +1,7 @@
 # 全站统一搜索系统
 
 > 目标：主菜单不再单独占“搜索物料”入口；搜索升级为贯穿全站的能力。
-> 当前阶段：统一注册表 + 38 类数据源 + 子栏目入口；后续按菜单逐页扩展。
+> 当前阶段：统一注册表 + 39 类数据源 + 子栏目入口；后续按菜单逐页扩展。
 
 ## 1. 主菜单调整
 
@@ -66,6 +66,7 @@ GET /api/v1/search/all?q=连接器&scope=demands
 | seller_orders | sc_seller_order_read | 卖家 + 管理员 |
 | admin | 运营后台聚合 | 管理员 |
 | account | 买家中心聚合 | 本人 |
+| analytics | event_log 运营事件 | 管理员 |
 
 ## 3. 代码
 
@@ -110,7 +111,7 @@ app/Api.php                             /api/v1/search/all
 /seller/orders         scope=seller_orders
 /admin                 scope=admin
 /account               scope=account
-/analytics             scope=help
+/analytics             scope=analytics
 ```
 
 组件：
@@ -158,7 +159,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    42 PASS
+tests/universal-search.php    43 PASS
 ```
 
 覆盖：

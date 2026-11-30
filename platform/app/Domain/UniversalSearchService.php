@@ -49,6 +49,7 @@ final class UniversalSearchService
             'seller_orders' => ['label' => '卖家订单', 'icon' => 'list'],
             'admin' => ['label' => '运营后台', 'icon' => 'settings'],
             'account' => ['label' => '我的账户', 'icon' => 'user'],
+            'analytics' => ['label' => '运营数据', 'icon' => 'chart'],
         ];
     }
 
@@ -94,13 +95,14 @@ final class UniversalSearchService
             'seller_orders' => ['/seller/orders'],
             'admin' => ['/admin'],
             'account' => ['/account'],
+            'analytics' => ['/analytics'],
         ];
         $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation'];
         $rows = [];
         foreach (self::scopes() as $key => $meta) {
             $rows[] = ['scope' => $key, 'label' => $meta['label'], 'sections' => $sections[$key] ?? [], 'permission' => in_array($key, $restricted, true) ? '受限' : '公开/本人'];
         }
-        return ['scope_count' => count($rows), 'sections_count' => count($sections), 'rows' => $rows, 'uncovered_menu_hints' => ['/analytics：数据实体搜索后续；当前已接 help 搜索']];
+        return ['scope_count' => count($rows), 'sections_count' => count($sections), 'rows' => $rows, 'uncovered_menu_hints' => []];
     }
 
     public function __construct(private readonly PDO $pdo)
@@ -220,6 +222,7 @@ final class UniversalSearchService
             'seller_orders' => $this->sellerOrders($q, $viewer, $limit),
             'admin' => $this->adminHub($q, $viewer, $limit),
             'account' => $this->accountHub($q, $viewer, $limit),
+            'analytics' => $this->analytics($q, $viewer, $limit),
             default => [],
         };
     }
@@ -803,5 +806,19 @@ final class UniversalSearchService
             $this->files($q, $viewer, $per),
             $this->notifications($q, $viewer, $per)
         );
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function analytics(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,event_type,aggregate_type,aggregate_id,occurred_at FROM event_log WHERE (event_type LIKE ? OR aggregate_type LIKE ? OR aggregate_id LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('analytics', (string) ($row['id'] ?? ''), (string) ($row['event_type'] ?? ''), (string) ($row['aggregate_type'] ?? '') . '#' . (string) ($row['aggregate_id'] ?? '') . ' · ' . (string) ($row['occurred_at'] ?? ''), '/analytics', '事件');
+        }
+        return $out;
     }
 }
