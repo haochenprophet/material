@@ -1,0 +1,118 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * 正文翻译层（输出阶段翻译）。
+ *
+ * 为什么需要它：整站有 120 个 view、约 3700 条中文短语，逐条改成 t() 调用
+ * 风险高、回归难控。这里在 HTML 输出阶段做"中文原文 → 译文"的最长匹配替换，
+ * 一次接入即可覆盖全部页面正文，且：
+ *
+ *   - 不进入 <script>/<style>/<pre>/<code>/注释（避免破坏 JS 与代码样例）；
+ *   - 文本节点整体替换，标签内只翻译 placeholder/title/aria-label/alt/content；
+ *   - name/value/id/class/data-* 一律不动，避免把表单提交值翻掉；
+ *   - 中文缺失时不启用（locale 等于源语言直接返回，零开销）；
+ *   - 整段无中文时快速返回，不构建任何中间数组。
+ *
+ * 词典见 i18n/phrases/<locale>.php，抽取见 bin/i18n-extract.php。
+ */
+final class PhraseTranslator
+{
+    /** 源语言页面不做任何处理。 */
+    public static function enabled(): bool
+    {
+        return I18n::locale() !== I18n::sourceLocale();
+    }
+
+    /** ob_start() 回调。 */
+    public static function filter(string $html): string
+    {
+        if ($html === '' || !self::enabled()) {
+            return $html;
+        }
+        // 快速路径：整页没有中文（例如纯数字报表）直接返回
+        if (preg_match('/[\x{4e00}-\x{9fff}]/u', $html) !== 1) {
+            return $html;
+        }
+        if (!mb_check_encoding($html, 'UTF-8')) {
+            return $html;
+        }
+        $dict = I18n::phraseDict();
+        if ($dict === []) {
+            return $html;
+        }
+
+        // 受保护区块：脚本、样式、预格式、代码、注释
+        $re = '~<(script|style|pre|code)\b[^>]*>.*?</\1>|<!--.*?-->~is';
+        if (preg_match_all($re, $html, $m, PREG_OFFSET_CAPTURE) === false || $m[0] === []) {
+            return self::translateSegment($html, $dict);
+        }
+
+        $out = '';
+        $offset = 0;
+        foreach ($m[0] as $hit) {
+            [$block, $pos] = $hit;
+            $out .= self::translateSegment(substr($html, $offset, $pos - $offset), $dict);
+            $out .= $block;
+            $offset = $pos + strlen($block);
+        }
+        return $out . self::translateSegment(substr($html, $offset), $dict);
+    }
+
+    /**
+     * 一段"标签 + 文本"的混合片段。
+     *
+     * @param array<string,string> $dict
+     */
+    private static function translateSegment(string $seg, array $dict): string
+    {
+        if ($seg === '') {
+            return '';
+        }
+        // 没有"含中文的标签"时，直接整体替换（最常见的路径）
+        if (preg_match('~<[a-z][^>]*[\x{4e00}-\x{9fff}][^>]*>~iu', $seg) !== 1) {
+            return strtr($seg, $dict);
+        }
+        $parts = preg_split('~(<[a-z][^>]*>)~iu', $seg, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if ($parts === false) {
+            return strtr($seg, $dict);
+        }
+        foreach ($parts as $i => $part) {
+            $parts[$i] = ($i % 2 === 1)
+                ? self::translateTag($part, $dict)
+                : strtr($part, $dict);
+        }
+        return implode('', $parts);
+    }
+
+    /**
+     * 标签只翻译展示型属性；value/name/id/class/data-* 保持原样。
+     *
+     * @param array<string,string> $dict
+     */
+    private static function translateTag(string $tag, array $dict): string
+    {
+        $result = preg_replace_callback(
+            '~\b(placeholder|title|aria-label|alt|content)="([^"]*)"~iu',
+            static function (array $m) use ($dict): string {
+                if (preg_match('/[\x{4e00}-\x{9fff}]/u', $m[2]) !== 1) {
+                    return $m[0];
+                }
+                return $m[1] . '="' . strtr($m[2], $dict) . '"';
+            },
+            $tag
+        );
+        return $result ?? $tag;
+    }
+
+    /**
+     * 统计一段 HTML 里剩余的中文字符数，供 bin/i18n-extract.php 做覆盖率验收。
+     */
+    public static function chineseCharCount(string $html): int
+    {
+        if (preg_match_all('/[\x{4e00}-\x{9fff}]/u', $html, $m) === false) {
+            return 0;
+        }
+        return count($m[0]);
+    }
+}

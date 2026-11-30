@@ -60,6 +60,7 @@ require_once FRAMEWORK_PATH . '/CuiIcon.php';
 require_once FRAMEWORK_PATH . '/GeoIp.php';
 require_once FRAMEWORK_PATH . '/I18n.php';
 require_once FRAMEWORK_PATH . '/i18n-helpers.php';
+require_once FRAMEWORK_PATH . '/PhraseTranslator.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     ini_set('session.use_strict_mode', '1');

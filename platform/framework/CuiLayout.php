@@ -10,12 +10,20 @@ final class CuiLayout
     private static string $layout = 'app';
     private static string $variant = 'buyer';
     private static string $active = '';
+    /** 正文翻译层的输出缓冲层级，0 表示未启用 */
+    private static int $bufferLevel = 0;
 
     /**
      * @param array{title?:string, active?:string, variant?:string, layout?:string, description?:string} $o
      */
     public static function start(array $o = []): void
     {
+        // 正文翻译层：非源语言时把整页 HTML 缓冲起来，输出前统一做短语替换。
+        // 源语言（zh-CN）不启用，零开销。
+        if (PhraseTranslator::enabled() && self::$bufferLevel === 0) {
+            self::$bufferLevel = ob_get_level();
+            ob_start([PhraseTranslator::class, 'filter']);
+        }
         $title = (string) ($o['title'] ?? APP_NAME);
         $active = (string) ($o['active'] ?? '');
         $variant = (string) ($o['variant'] ?? 'buyer');
@@ -94,6 +102,12 @@ final class CuiLayout
         echo '<script src="' . CuiHtml::e(Cui::asset('js/commerce.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/pwa.js')) . '" defer></script>';
         echo '</body></html>';
+
+        // 结束正文翻译缓冲：此时整页已生成，一次性翻译后输出。
+        if (self::$bufferLevel > 0 && ob_get_level() > self::$bufferLevel) {
+            ob_end_flush();
+            self::$bufferLevel = 0;
+        }
     }
 
     /** 公开页默认可索引；内部搜索和私有工作台不进入 Google 索引。 */

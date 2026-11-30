@@ -36,6 +36,10 @@ final class I18n
     private static ?array $own = null;
     /** @var array<string,array<string,string>> */
     private static array $files = [];
+    /** @var array<string,array<string,string>> 正文短语词典，按语种缓存 */
+    private static array $phraseFiles = [];
+    /** @var array<string,string>|null 当前语言合并后的短语表 */
+    private static ?array $phraseDict = null;
     private static ?string $cleanUrl = null;
 
     // ---------------------------------------------------------------- 配置
@@ -466,6 +470,57 @@ final class I18n
             . json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>';
     }
 
+    // ---------------------------------------------------------- 正文短语词典
+
+    /** 源语言（正文原文的语言，通常是 zh-CN）。 */
+    public static function sourceLocale(): string
+    {
+        return (string) (self::config()['default'] ?? 'zh-CN');
+    }
+
+    /**
+     * 读取某个语种的正文短语词典（中文原文 => 译文）。
+     *
+     * @return array<string,string>
+     */
+    public static function loadPhrases(string $locale): array
+    {
+        if (isset(self::$phraseFiles[$locale])) {
+            return self::$phraseFiles[$locale];
+        }
+        $file = self::ROOT . '/phrases/' . $locale . '.php';
+        $data = is_file($file) ? include $file : [];
+        if (!is_array($data)) {
+            $data = [];
+        }
+        /** @var array<string,string> $data */
+        return self::$phraseFiles[$locale] = $data;
+    }
+
+    /**
+     * 当前语言的正文短语表：本语言 + 回退语言合并（本语言优先），
+     * 构建期可预合并到 i18n/cache/phrases.<locale>.php。
+     *
+     * @return array<string,string>
+     */
+    public static function phraseDict(): array
+    {
+        if (self::$phraseDict !== null) {
+            return self::$phraseDict;
+        }
+        $locale = self::locale();
+        if (($compiled = self::compiledPath('phrases.' . $locale)) !== null && is_file($compiled)) {
+            /** @var array<string,string>|false $merged */
+            $merged = include $compiled;
+            if (is_array($merged) && $merged !== []) {
+                return self::$phraseDict = $merged;
+            }
+        }
+        $own = self::loadPhrases($locale);
+        $fallback = self::loadPhrases((string) self::config()['fallback']);
+        return self::$phraseDict = $own + $fallback;
+    }
+
     // ---------------------------------------------------------------- 格式
 
     public static function number(float|int $value, int $decimals = 0): string
@@ -503,6 +558,8 @@ final class I18n
         self::$dict = null;
         self::$own = null;
         self::$files = [];
+        self::$phraseFiles = [];
+        self::$phraseDict = null;
         self::$cleanUrl = null;
         if ($locale === null) {
             self::$booted = false;

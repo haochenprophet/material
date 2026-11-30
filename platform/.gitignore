@@ -1,3 +1,6 @@
 # ai release branch: generated/test assets live on ai-test
 /storage/
 /public/uploads/
+
+# i18n 编译缓存：由 bin/i18n-build.php 生成，不入库
+/i18n/cache/
