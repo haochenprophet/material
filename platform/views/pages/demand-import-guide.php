@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+$ocr = (new DemandOcrService())->status();
 echo CuiBreadcrumb::render([['label' => '需求中心', 'href' => '/demands'], ['label' => '导入指南']]);
 echo CuiPageHeader::render([
     'title' => '需求文档导入指南',
@@ -31,6 +32,11 @@ echo CuiTable::render(['字段', '必填', '常见别名'], [
     ['备注 / note', '否', '备注 / remark / notes / comment'],
 ]);
 echo '</div></section>';
+echo '<section class="service-panel"><div class="section-head"><h2>扫描件 OCR</h2><span>' . (!empty($ocr['enabled']) ? '已配置' : '未配置') . '</span></div>';
+echo '<p class="hint">' . CuiHtml::e((string) ($ocr['message'] ?? '')) . '</p>';
+echo '<p class="hint">配置：<code>DEMAND_OCR_CMD</code>（JSON 命令数组，支持 <code>{image}</code> 占位）、<code>DEMAND_PDFTOPPM_BIN</code>、<code>DEMAND_OCR_LANG</code>。</p>';
+echo '<p class="hint">示例：<code>DEMAND_OCR_CMD=["tesseract","{image}","stdout","-l","chi_sim+eng"]</code>。</p>';
+echo '</section>';
 echo '<section class="service-panel"><div class="section-head"><h2>推荐流程</h2><span>四步</span></div><ol>'
     . '<li>选择文件 → 预览导入（可选列映射）。</li>'
     . '<li>检查错误行、合并行、金额合计。</li>'

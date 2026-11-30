@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T03:19:22+08:00",
+    "generated_at": "2026-12-01T03:27:39+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1117,9 +1117,9 @@
             "mtime": "2026-11-29T10:54:48+08:00"
         },
         "app/Domain/DemandDocumentReader.php": {
-            "size": 11057,
-            "sha256": "5df5d8371c2c44f6c2fafae90a5beb7b9bc2813e7044299d8eeebe46b6ba99b9",
-            "mtime": "2026-11-30T10:53:25+08:00"
+            "size": 11485,
+            "sha256": "3da2f1c3c5a66d060a7e562f6fa2cdcc5b2dbe533590bbc5c77f11110164b4fd",
+            "mtime": "2026-12-01T03:22:51+08:00"
         },
         "app/Domain/DemandFinanceMatchService.php": {
             "size": 4565,
@@ -1180,6 +1180,11 @@
             "size": 7664,
             "sha256": "44f0114602a88f0e7377063eb9ed8f8888122b33b60a286c81ce49244cd71537",
             "mtime": "2026-11-29T13:43:00+08:00"
+        },
+        "app/Domain/DemandOcrService.php": {
+            "size": 5133,
+            "sha256": "49f086cf4658182b4c27b19472ec506ce52830bd5b08b1c03c1916942247bc85",
+            "mtime": "2026-12-01T03:22:51+08:00"
         },
         "app/Domain/DemandPaymentAllocationService.php": {
             "size": 2749,
@@ -3302,9 +3307,9 @@
             "mtime": "2026-11-25T16:59:43+08:00"
         },
         "config/code-audit-allowlist.php": {
-            "size": 2754,
-            "sha256": "96ece667a329551bfcfc2f75831dc53fd20e6cac146745285bb23095ebb3df50",
-            "mtime": "2026-11-26T21:06:57+08:00"
+            "size": 2929,
+            "sha256": "5b49c437767fa9b5d1201b32fc2f6c535f14d26f6332d97458d0379d48ae4ac3",
+            "mtime": "2026-12-01T03:26:02+08:00"
         },
         "config/database.php": {
             "size": 576,
@@ -5163,13 +5168,13 @@
         },
         "docs/DEMAND-CENTER.md": {
             "size": 34447,
-            "sha256": "e4b3eb74959d48caac9f716a7b5ac10e1ab402203c78dd4373155f23dce81116",
-            "mtime": "2026-12-01T03:11:46+08:00"
+            "sha256": "8ba7655306670e900fc6b097652b16fe115db267d154abb22fc0c1625b8c74e5",
+            "mtime": "2026-12-01T03:23:15+08:00"
         },
         "docs/DEMAND-DOCUMENT-IMPORT.md": {
-            "size": 7893,
-            "sha256": "5f13b1bcb8cdb393cce03f7a3b1df011583aa485cafd70fd96dc693041f7e6bd",
-            "mtime": "2026-12-01T03:19:20+08:00"
+            "size": 8515,
+            "sha256": "0b67323605f45efe6e2101976066fffa41e54d3f063dfefd2b55b52b4c19e507",
+            "mtime": "2026-12-01T03:27:29+08:00"
         },
         "docs/DEV-BATCH-1-DEMAND.md": {
             "size": 1797,
@@ -6219,7 +6224,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T03:13:39+08:00"
+            "mtime": "2026-12-01T03:19:53+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8632,9 +8637,9 @@
             "mtime": "2026-12-01T03:17:03+08:00"
         },
         "tests/demand-center.php": {
-            "size": 97354,
-            "sha256": "e94cfae4f49c2127d70327259d70afcde60899dce4b0e69636e9cd2c2abedec0",
-            "mtime": "2026-12-01T03:11:41+08:00"
+            "size": 98248,
+            "sha256": "731e1d14d392c7b507e38d0b62d14f5eeed74d7cc51eea5db075e1e54fdaafc0",
+            "mtime": "2026-12-01T03:22:57+08:00"
         },
         "tests/deploy.php": {
             "size": 2606,
@@ -10337,9 +10342,9 @@
             "mtime": "2026-12-01T00:39:49+08:00"
         },
         "views/pages/demand-import-guide.php": {
-            "size": 3466,
-            "sha256": "1967e72e68a4c22411e426eec3c5f069813f2b95e9bf505abfc66acba50b489f",
-            "mtime": "2026-12-01T03:17:03+08:00"
+            "size": 4091,
+            "sha256": "be42ecf1d0121ebdab09bf9952440c137308908e1270cba0917d1274acfbc140",
+            "mtime": "2026-12-01T03:23:10+08:00"
         },
         "views/pages/demand-import-jobs.php": {
             "size": 4497,

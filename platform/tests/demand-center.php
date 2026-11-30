@@ -292,6 +292,21 @@ $englishCsv = "Requirement Title,Part Number,Qty,Target Price,Delivery Date,Bran
 $englishParsed = $importer->parse($englishCsv);
 $englishLine = $englishParsed['groups'][0]['lines'][0] ?? [];
 dc_check('英文表头需求文档解析', ($englishParsed['groups'][0]['title'] ?? '') === 'English Demand' && ($englishLine['material_part'] ?? '') === 'EN-PART-1' && (float) ($englishLine['quantity'] ?? 0) === 5.0 && ($englishLine['brand'] ?? '') === 'TI' && ($englishLine['package_type'] ?? '') === '0603');
+$oldOcrCmd = getenv('DEMAND_OCR_CMD');
+$oldTopdf = getenv('DEMAND_PDFTOPPM_BIN');
+putenv('DEMAND_OCR_CMD=');
+putenv('DEMAND_PDFTOPPM_BIN=');
+$ocrDisabled = new DemandOcrService();
+$ocrDisabledBlocked = false;
+try { $ocrDisabled->textFromImage(__FILE__); } catch (Throwable) { $ocrDisabledBlocked = true; }
+$fakeOcrScript = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'fake-ocr-' . bin2hex(random_bytes(4)) . '.php';
+file_put_contents($fakeOcrScript, "<?php echo 'OCR-PART,3';");
+putenv('DEMAND_OCR_CMD=' . json_encode([PHP_BINARY, $fakeOcrScript]));
+$ocrFake = (new DemandOcrService())->textFromImage(__FILE__);
+putenv('DEMAND_OCR_CMD=' . ($oldOcrCmd === false ? '' : $oldOcrCmd));
+putenv('DEMAND_PDFTOPPM_BIN=' . ($oldTopdf === false ? '' : $oldTopdf));
+@unlink($fakeOcrScript);
+dc_check('可插拔 OCR 适配器', !$ocrDisabled->enabled() && $ocrDisabledBlocked && $ocrFake === 'OCR-PART,3');
 $bulkCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求,交期\n";
 for ($i = 1; $i <= 500; $i++) { $bulkCsv .= '批量500需求,PART-' . $i . ',10,1.0,规格' . $i . ',品质,2026-12-31' . "\n"; }
 $bulkStart = microtime(true);

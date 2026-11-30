@@ -45,7 +45,17 @@ final class DemandDocumentReader
         if ($ext === 'csv') { return $this->normalizeCsvText((string) file_get_contents($path)); }
         if ($ext === 'docx') { return $this->docx($path, $filename); }
         if (in_array($ext, self::TEXT_EXTENSIONS, true)) { return $this->textToCsv((string) file_get_contents($path), $filename); }
-        if ($ext === 'pdf') { return $this->textToCsv((new DemandPdfTextExtractor())->text($path), $filename); }
+        if ($ext === 'pdf') {
+            try {
+                return $this->textToCsv((new DemandPdfTextExtractor())->text($path), $filename);
+            } catch (RuntimeException $e) {
+                $ocr = new DemandOcrService();
+                if (!$ocr->enabled()) {
+                    throw new RuntimeException($e->getMessage() . '；如需扫描件 OCR，请先配置 DEMAND_OCR_CMD / DEMAND_PDFTOPPM_BIN');
+                }
+                return $this->textToCsv($ocr->textFromPdf($path), $filename);
+            }
+        }
         throw new RuntimeException('不支持的需求文档格式：' . ($ext !== '' ? $ext : '未知'));
     }
 

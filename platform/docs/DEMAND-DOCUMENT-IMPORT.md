@@ -120,8 +120,27 @@ CSV / XLSX / DOCX / TXT，≤2000 行
 - 文档解析不直接写需求库，必须预览确认；
 - 导入失败只记录错误，不删除历史数据。
 
-## 5.1 异步导入
+## 5.0 扫描件 OCR（可插拔）
 
+PDF 文本层提取失败时，若配置了 OCR 则自动回退：
+
+```bash
+DEMAND_OCR_CMD='["tesseract","{image}","stdout","-l","chi_sim+eng"]'
+DEMAND_PDFTOPPM_BIN=/usr/bin/pdftoppm
+DEMAND_OCR_LANG=chi_sim+eng
+```
+
+特性：
+
+- 命令使用 JSON 数组 + `proc_open`，不经 shell；
+- 支持 `{image}` 占位，缺省追加图片路径；
+- 30 秒超时；
+- PDF 每页 150 DPI 转 PNG 后 OCR；
+- 临时目录 0700，结束后清理；
+- 未配置时明确提示，不假装成功；
+- 指南页 `/demands/import/guide` 显示 OCR 配置状态。
+
+## 5.1 异步导入
 ```bash
 php platform/bin/demand-import-worker.php --limit=10
 ```
@@ -180,6 +199,7 @@ PDF 文本层解析
 500+ 行解析与合并
 500+ 行一次性导入生成需求
 英文表头需求文档解析
+可插拔 OCR 适配器
 超过 2000 行拒绝解析
 未知表头手工列映射
 列映射配置保存与复用
@@ -201,7 +221,7 @@ AI 面板文档草稿：批量发布按钮与单条发布互斥
 
 ## 7. 后续
 
-- PDF：文本层已支持；扫描件/OCR 后续；
+- PDF：文本层已支持；扫描件可配置 OCR 回退；
 - 大文件异步解析已支持“后台导入”入队；worker 或页面“立即处理”消费；
 - 跨文档重复行合并；
 - 需求行超过 2000 时分片/拆分策略；

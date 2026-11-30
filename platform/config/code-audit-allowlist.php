@@ -26,4 +26,5 @@ return [
     'bin/search-index-backfill.php' => ['SQL_INTERPOLATION' => 'LIMIT 为整型收敛，值绑定'],
     'framework/AppLog.php' => ['ERROR_SUPPRESSION' => '日志写入自身必须避免递归/二次失败，允许静默降级'],
     'app/bootstrap.php' => ['ERROR_SUPPRESSION' => '异常处理器自身写日志必须避免递归，允许静默降级'],
+    'app/Domain/DemandOcrService.php' => ['DANGEROUS_FUNCTION' => 'OCR 命令来自运维环境变量 JSON 数组，proc_open 数组参数不经 shell；未配置时禁用'],
 ];
