@@ -7,5 +7,6 @@ $limit = 10;
 foreach ($argv as $arg) { if (preg_match('/^--limit=(\d+)$/', $arg, $m) === 1) { $limit = (int) $m[1]; } }
 $pdo = Database::pdo();
 $service = new DemandImportJobService($pdo, new DemandCenterService(new PdoDemandCenterRepository($pdo)));
+$recovered = $service->recoverStale(15);
 $done = $service->process($limit);
-echo 'demand import worker done=' . $done . ' limit=' . $limit . PHP_EOL;
+echo 'demand import worker recovered=' . $recovered . ' done=' . $done . ' limit=' . $limit . PHP_EOL;

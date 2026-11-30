@@ -112,6 +112,8 @@ php platform/bin/demand-import-worker.php --limit=10
 - Web 表单“后台导入”写入 `sc_demand_import_job`；
 - worker 按 queued 顺序领取并执行；
 - 页面可“立即处理”单任务；
+- worker 启动先回收 running 超过 15 分钟的僵尸任务；
+- 任务领取用 `UPDATE ... WHERE status='queued'` 原子抢占，可多 worker 并发；
 - 失败任务可“重试”，状态 failed → queued，最多 3 次；
 - 任务页显示进度条：已处理组 / 总组数；
 - 失败写入 `sc_notification_outbox` 告警（表不可用时静默）；
@@ -142,6 +144,7 @@ PDF 文本层解析
 导入任务统计
 导入任务重试次数上限
 导入任务进度记录
+导入任务僵尸状态回收
 未知表头手工列映射
 列映射配置保存与复用
 文档缺规格/品质自动兜底

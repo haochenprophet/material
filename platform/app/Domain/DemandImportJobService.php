@@ -150,4 +150,17 @@ final class DemandImportJobService
         } catch (Throwable) {}
         return $out;
     }
+
+    /** worker 崩溃后回收长时间 running 的任务；不删除任务。 */
+    public function recoverStale(int $minutes = 15): int
+    {
+        $minutes = max(1, min(1440, $minutes));
+        try {
+            $stmt = $this->pdo->prepare("UPDATE sc_demand_import_job SET status='queued',started_at=NULL,updated_at=? WHERE status='running' AND started_at IS NOT NULL AND started_at < ?");
+            $stmt->execute([date('Y-m-d H:i:s'), date('Y-m-d H:i:s', time() - $minutes * 60)]);
+            return $stmt->rowCount();
+        } catch (Throwable) {
+            return 0;
+        }
+    }
 }
