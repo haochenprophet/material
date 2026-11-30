@@ -32,10 +32,11 @@ final class DemandImportService
     {
     }
 
-    /** @param array<int,string> $csvs 多份同表头需求 CSV 合并为一份（保留首份表头）。 */
+    /** @param array<int,string> $csvs 多份需求 CSV 合并为一份（保留首份表头，后续文件按表头对齐）。 */
     public static function mergeCsvDocuments(array $csvs): string
     {
         $header = null;
+        $headerNorm = [];
         $rows = [];
         foreach ($csvs as $csv) {
             $csv = preg_replace('/^\xEF\xBB\xBF/', '', (string) $csv) ?? (string) $csv;
@@ -49,9 +50,26 @@ final class DemandImportService
                 $fileRows[] = array_map(static fn ($v): string => trim((string) $v), $cells);
             }
             if ($fileRows === []) { continue; }
-            if ($header === null) { $header = array_shift($fileRows); }
-            else { array_shift($fileRows); }
-            foreach ($fileRows as $row) { $rows[] = $row; }
+            $fileHeader = array_shift($fileRows);
+            if ($header === null) {
+                $header = $fileHeader;
+                $headerNorm = array_map(static fn (string $v): string => self::normalizeHeader($v), $header);
+                foreach ($fileRows as $row) { $rows[] = $row; }
+                continue;
+            }
+            $fileNorm = array_map(static fn (string $v): string => self::normalizeHeader($v), $fileHeader);
+            $fileMap = [];
+            foreach ($fileNorm as $idx => $name) { if ($name !== '') { $fileMap[$name] = $idx; } }
+            $matched = 0;
+            foreach ($headerNorm as $name) { if ($name !== '' && isset($fileMap[$name])) { $matched++; } }
+            foreach ($fileRows as $row) {
+                if ($matched === 0) { $rows[] = $row; continue; }
+                $aligned = [];
+                foreach ($headerNorm as $name) {
+                    $aligned[] = ($name !== '' && isset($fileMap[$name])) ? (string) ($row[$fileMap[$name]] ?? '') : '';
+                }
+                $rows[] = $aligned;
+            }
         }
         if ($header === null) { return ''; }
         $stream = fopen('php://temp', 'r+');
@@ -62,6 +80,11 @@ final class DemandImportService
         $merged = (string) stream_get_contents($stream);
         fclose($stream);
         return $merged;
+    }
+
+    private static function normalizeHeader(string $value): string
+    {
+        return (string) preg_replace('/[\s_\-（）()\/]+/u', '', strtolower(trim($value)));
     }
 
     /** @param array<int,string> $lines */

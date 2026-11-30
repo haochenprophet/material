@@ -305,6 +305,10 @@ $multiB = "需求标题,料号,数量,目标单价,技术规格,品质要求\n�
 $multiMerged = DemandImportService::mergeCsvDocuments([$multiA, $multiB]);
 $multiParsed = $importer->parse($multiMerged);
 dc_check('多份需求文档合并解析', ($multiParsed['rows'] ?? 0) === 3 && count($multiParsed['groups'][0]['lines'] ?? []) === 2 && (float) ($multiParsed['groups'][0]['lines'][0]['quantity'] ?? 0) === 15.0);
+$multiReorder = "料号,需求标题,目标单价,数量,技术规格,品质要求\nPART-M3,多文档需求,3.5,7,规格M,品质M";
+$multiReorderParsed = $importer->parse(DemandImportService::mergeCsvDocuments([$multiA, $multiReorder]));
+$reorderLine = $multiReorderParsed['groups'][0]['lines'][1] ?? [];
+dc_check('多文档不同列序按表头对齐', ($reorderLine['material_part'] ?? '') === 'PART-M3' && (float) ($reorderLine['quantity'] ?? 0) === 7.0 && (float) ($reorderLine['target_price'] ?? 0) === 3.5);
 $lineCsv = (new DemandLineExportService())->csv([['line_no' => 1, 'material_part' => 'PART-EXP', 'material_name' => '导出物料', 'brand' => 'TE', 'package_type' => 'DIP', 'params_text' => '5A', 'quantity' => 10, 'unit' => 'pcs', 'target_price' => 1.5, 'need_date' => '2026-12-20', 'note' => '']]);
 dc_check('需求物料行 CSV 导出', str_starts_with($lineCsv, "\xEF\xBB\xBF") && str_contains($lineCsv, 'PART-EXP') && str_contains($lineCsv, '品牌') && str_contains($lineCsv, '目标单价'));
 $mappedCsv = "A,B,C,D\n映射需求,MAP-1,12,3.4";
