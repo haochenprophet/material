@@ -32,6 +32,51 @@ final class DemandImportService
     {
     }
 
+    /** @param array<int,string> $csvs 多份同表头需求 CSV 合并为一份（保留首份表头）。 */
+    public static function mergeCsvDocuments(array $csvs): string
+    {
+        $header = null;
+        $rows = [];
+        foreach ($csvs as $csv) {
+            $csv = preg_replace('/^\xEF\xBB\xBF/', '', (string) $csv) ?? (string) $csv;
+            $lines = preg_split('/\r\n|\r|\n/', $csv) ?: [];
+            $delimiter = self::detectDelimiterStatic($lines);
+            $fileRows = [];
+            foreach ($lines as $line) {
+                if (trim($line) === '') { continue; }
+                $cells = str_getcsv($line, $delimiter, '"', '\\');
+                if ($cells === false) { continue; }
+                $fileRows[] = array_map(static fn ($v): string => trim((string) $v), $cells);
+            }
+            if ($fileRows === []) { continue; }
+            if ($header === null) { $header = array_shift($fileRows); }
+            else { array_shift($fileRows); }
+            foreach ($fileRows as $row) { $rows[] = $row; }
+        }
+        if ($header === null) { return ''; }
+        $stream = fopen('php://temp', 'r+');
+        if ($stream === false) { throw new RuntimeException('合并缓冲区创建失败'); }
+        fputcsv($stream, $header, ',', '"', '');
+        foreach ($rows as $row) { fputcsv($stream, $row, ',', '"', ''); }
+        rewind($stream);
+        $merged = (string) stream_get_contents($stream);
+        fclose($stream);
+        return $merged;
+    }
+
+    /** @param array<int,string> $lines */
+    private static function detectDelimiterStatic(array $lines): string
+    {
+        foreach ($lines as $line) {
+            if (trim($line) === '') { continue; }
+            $counts = [',' => substr_count($line, ','), "\t" => substr_count($line, "\t"), ';' => substr_count($line, ';')];
+            arsort($counts);
+            $key = (string) array_key_first($counts);
+            return ($counts[$key] > 0) ? $key : ',';
+        }
+        return ',';
+    }
+
     /**
      * @param array<string,int> $mapping 可选列映射：字段 => 列下标
      * @return array{groups:array<int,array<string,mixed>>,errors:array<int,string>,rows:int,merged:int,headers:array<int,string>}

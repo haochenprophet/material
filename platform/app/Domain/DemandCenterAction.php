@@ -528,12 +528,36 @@ final class DemandCenterAction
     private static function importCsvInput(): array    {
         $csv = (string) ($_POST['csv_text'] ?? '');
         $filename = '粘贴导入';
-        if (isset($_FILES['csv_file']) && is_array($_FILES['csv_file']) && (int) ($_FILES['csv_file']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-            $tmp = (string) ($_FILES['csv_file']['tmp_name'] ?? '');
-            $size = (int) ($_FILES['csv_file']['size'] ?? 0);
+        $file = $_FILES['csv_file'] ?? null;
+        if (is_array($file) && isset($file['name']) && is_array($file['name'])) {
+            $names = (array) $file['name'];
+            $tmpNames = (array) ($file['tmp_name'] ?? []);
+            $errors = (array) ($file['error'] ?? []);
+            $sizes = (array) ($file['size'] ?? []);
+            $csvs = [];
+            $usedNames = [];
+            foreach ($names as $index => $name) {
+                $error = (int) ($errors[$index] ?? UPLOAD_ERR_NO_FILE);
+                if ($error === UPLOAD_ERR_NO_FILE) { continue; }
+                if ($error !== UPLOAD_ERR_OK) { throw new RuntimeException('第 ' . ((int) $index + 1) . ' 个需求文档上传失败（错误码 ' . $error . '）'); }
+                $size = (int) ($sizes[$index] ?? 0);
+                if ($size > DemandDocumentReader::MAX_BYTES) { throw new RuntimeException('单个需求文档不能超过 ' . (int) (DemandDocumentReader::MAX_BYTES / 1024 / 1024) . 'MB'); }
+                $tmp = (string) ($tmpNames[$index] ?? '');
+                if ($tmp === '' || !is_uploaded_file($tmp)) { throw new RuntimeException('第 ' . ((int) $index + 1) . ' 个需求文档无效'); }
+                $name = (string) $name;
+                $csvs[] = (new DemandDocumentReader())->toCsv($tmp, $name);
+                $usedNames[] = $name;
+            }
+            if ($csvs !== []) {
+                $csv = count($csvs) === 1 ? $csvs[0] : DemandImportService::mergeCsvDocuments($csvs);
+                $filename = (string) ($usedNames[0] ?? '导入文件') . (count($usedNames) > 1 ? ' 等 ' . count($usedNames) . ' 个文档' : '');
+            }
+        } elseif (is_array($file) && (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            $tmp = (string) ($file['tmp_name'] ?? '');
+            $size = (int) ($file['size'] ?? 0);
             if ($size > DemandDocumentReader::MAX_BYTES) { throw new RuntimeException('需求文档不能超过 ' . (int) (DemandDocumentReader::MAX_BYTES / 1024 / 1024) . 'MB'); }
             if ($tmp !== '' && is_uploaded_file($tmp)) {
-                $filename = (string) ($_FILES['csv_file']['name'] ?? '导入文件');
+                $filename = (string) ($file['name'] ?? '导入文件');
                 $csv = (new DemandDocumentReader())->toCsv($tmp, $filename);
             }
         }

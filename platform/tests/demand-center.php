@@ -300,6 +300,11 @@ $nonStandardCsv = "采购单号;物料编码;物料名称;厂商;封装形式;�
 $parsedNonStandard = $importer->parse($nonStandardCsv);
 $nonStdLine = $parsedNonStandard['groups'][0]['lines'][0] ?? [];
 dc_check('非标准表头/分号分隔兼容', ($parsedNonStandard['rows'] ?? 0) === 1 && ($nonStdLine['material_part'] ?? '') === 'PART-ALT' && ($nonStdLine['brand'] ?? '') === 'TE' && (float) ($nonStdLine['quantity'] ?? 0) === 8.0 && ($nonStdLine['need_date'] ?? '') === '2026-12-25');
+$multiA = "需求标题,料号,数量,目标单价,技术规格,品质要求\n多文档需求,PART-M1,10,1.5,规格M,品质M";
+$multiB = "需求标题,料号,数量,目标单价,技术规格,品质要求\n多文档需求,PART-M1,5,1.5,规格M,品质M\n多文档需求,PART-M2,20,2.0,规格M,品质M";
+$multiMerged = DemandImportService::mergeCsvDocuments([$multiA, $multiB]);
+$multiParsed = $importer->parse($multiMerged);
+dc_check('多份需求文档合并解析', ($multiParsed['rows'] ?? 0) === 3 && count($multiParsed['groups'][0]['lines'] ?? []) === 2 && (float) ($multiParsed['groups'][0]['lines'][0]['quantity'] ?? 0) === 15.0);
 $mappedCsv = "A,B,C,D\n映射需求,MAP-1,12,3.4";
 $parsedMapped = $importer->parse($mappedCsv, ['title' => 0, 'material_part' => 1, 'quantity' => 2, 'target_price' => 3]);
 dc_check('未知表头手工列映射', count($parsedMapped['groups']) === 1 && ($parsedMapped['groups'][0]['title'] ?? '') === '映射需求' && ($parsedMapped['groups'][0]['lines'][0]['material_part'] ?? '') === 'MAP-1' && (float) ($parsedMapped['groups'][0]['lines'][0]['quantity'] ?? 0) === 12.0);
