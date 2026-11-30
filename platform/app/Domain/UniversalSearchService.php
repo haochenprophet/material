@@ -37,6 +37,10 @@ final class UniversalSearchService
             'refunds' => ['label' => '退款', 'icon' => 'card'],
             'deposits' => ['label' => '保证金', 'icon' => 'card'],
             'reconciliation' => ['label' => '对账', 'icon' => 'card'],
+            'buyers' => ['label' => '买家', 'icon' => 'user'],
+            'sellers' => ['label' => '卖家', 'icon' => 'user'],
+            'merchants' => ['label' => '商家', 'icon' => 'box'],
+            'stores' => ['label' => '店铺', 'icon' => 'box'],
         ];
     }
 
@@ -104,6 +108,10 @@ final class UniversalSearchService
             'refunds' => $this->refunds($q, $viewer, $limit),
             'deposits' => $this->deposits($q, $viewer, $limit),
             'reconciliation' => $this->reconciliation($q, $viewer, $limit),
+            'buyers' => $this->buyers($q, $viewer, $limit),
+            'sellers' => $this->sellers($q, $viewer, $limit),
+            'merchants' => $this->merchants($q, $limit),
+            'stores' => $this->stores($q, $limit),
             default => [],
         };
     }
@@ -500,6 +508,61 @@ final class UniversalSearchService
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
             $out[] = $this->item('reconciliation', (string) ($row['id'] ?? ''), (string) ($row['type'] ?? '') . ' ' . (string) ($row['biz_date'] ?? ''), '平台 ' . number_format((float) ($row['platform_amount'] ?? 0), 2) . ' / 外部 ' . number_format((float) ($row['external_amount'] ?? 0), 2) . ' · 差异 ' . number_format((float) ($row['diff'] ?? 0), 2), '/finance/reconciliation', (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function buyers(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT b.id,e.id AS enterprise_id,e.code,e.name,b.procurement_categories,b.procurement_note FROM sc_buyer_profile b LEFT JOIN sc_enterprise e ON e.id=b.enterprise_id WHERE (e.name LIKE ? OR e.code LIKE ? OR b.procurement_categories LIKE ? OR b.procurement_note LIKE ?) ORDER BY b.id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('buyers', (string) ($row['code'] ?? ''), (string) ($row['name'] ?? ''), '采购品类 ' . (string) ($row['procurement_categories'] ?? ''), '/enterprises/' . (int) ($row['enterprise_id'] ?? 0), '买家');
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function sellers(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT s.id,e.id AS enterprise_id,e.code,e.name,s.supply_categories,s.supply_note,s.lead_time_days FROM sc_seller_profile s LEFT JOIN sc_enterprise e ON e.id=s.enterprise_id WHERE (e.name LIKE ? OR e.code LIKE ? OR s.supply_categories LIKE ? OR s.supply_note LIKE ?) ORDER BY s.id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('sellers', (string) ($row['code'] ?? ''), (string) ($row['name'] ?? ''), '供应品类 ' . (string) ($row['supply_categories'] ?? '') . ' · 交期 ' . (int) ($row['lead_time_days'] ?? 0) . ' 天', '/enterprises/' . (int) ($row['enterprise_id'] ?? 0), '卖家');
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function merchants(string $q, int $limit): array
+    {
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT m.id,m.enterprise_id,m.store_name,m.store_slug,m.store_status FROM sc_merchant_profile m WHERE (m.store_name LIKE ? OR m.store_slug LIKE ?) ORDER BY m.id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $slug = (string) ($row['store_slug'] ?? '');
+            $out[] = $this->item('merchants', (string) ($row['enterprise_id'] ?? ''), (string) ($row['store_name'] ?? ''), '店铺 ' . $slug . ' · ' . (string) ($row['store_status'] ?? ''), '/shop/' . rawurlencode($slug), (string) ($row['store_status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function stores(string $q, int $limit): array
+    {
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,name,slug,description,status,rating FROM store WHERE (name LIKE ? OR slug LIKE ? OR description LIKE ?) ORDER BY rating DESC,id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('stores', (string) ($row['id'] ?? ''), (string) ($row['name'] ?? ''), mb_substr((string) ($row['description'] ?? ''), 0, 80) . ' · 评分 ' . (string) ($row['rating'] ?? ''), '/shop/' . rawurlencode((string) ($row['slug'] ?? '')), (string) ($row['status'] ?? ''));
         }
         return $out;
     }

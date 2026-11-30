@@ -44,6 +44,7 @@ echo CuiPageHeader::render([
     'subtitle' => '按商家信用等级选料；每个商家一个独立商城，点评可追溯。',
     'actions' => [CuiButton::render(['label' => '寻料', 'href' => '/search'])],
 ]);
+echo CuiSectionSearch::render('stores', '', '搜索店铺名称 / 描述');
 if ($fallbackNotice !== '') {
     echo '<div class="alert alert-warn">' . CuiHtml::e($fallbackNotice) . '</div>';
 }

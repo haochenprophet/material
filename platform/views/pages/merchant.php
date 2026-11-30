@@ -17,6 +17,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '商家服务', 'icon' => 'chat', 'href' => '/support']),
     ],
 ]);
+echo CuiSectionSearch::render('merchants', '', '搜索商家店铺名称 / slug');
 
 echo '<section class="service-hero"><div><span class="pill">MERCHANT PROGRAM</span><h2>好料，值得被更多买家看见</h2><p>统一物料数据、报价与履约基础设施；认证商家获得商城展示、询价与结算能力。</p></div>';
 echo '<div class="service-hero-metrics"><div><b>' . (int) $merchantOverview['listings'] . '<span>条</span></b><small>已提报物料</small></div><div><b>' . (int) $merchantOverview['listed'] . '<span>条</span></b><small>已上架</small></div><div><b>' . (int) $merchantOverview['pending'] . '<span>条</span></b><small>待审核</small></div></div></section>';

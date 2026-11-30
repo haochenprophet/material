@@ -1,7 +1,7 @@
 # 全站统一搜索系统
 
 > 目标：主菜单不再单独占“搜索物料”入口；搜索升级为贯穿全站的能力。
-> 当前阶段：统一注册表 + 26 类数据源 + 子栏目入口；后续按菜单逐页扩展。
+> 当前阶段：统一注册表 + 30 类数据源 + 子栏目入口；后续按菜单逐页扩展。
 
 ## 1. 主菜单调整
 
@@ -54,6 +54,10 @@ GET /api/v1/search/all?q=连接器&scope=demands
 | refunds | refund | 管理员 |
 | deposits | sc_demand_deposit | 订单买家 + 管理员 |
 | reconciliation | reconciliation | 管理员 |
+| buyers | sc_buyer_profile + 企业 | 管理员 |
+| sellers | sc_seller_profile + 企业 | 管理员 |
+| merchants | sc_merchant_profile | 公开 |
+| stores | store | 公开 |
 
 ## 3. 代码
 
@@ -86,6 +90,8 @@ app/Api.php                             /api/v1/search/all
 /admin/commission      scope=commission
 /admin/service-charges scope=charges
 /admin/api-tokens      scope=tokens
+/shops                 scope=stores
+/merchant              scope=merchants
 ```
 
 组件：
@@ -107,7 +113,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    27 PASS
+tests/universal-search.php    29 PASS
 ```
 
 覆盖：
@@ -134,6 +140,35 @@ tests/universal-search.php    27 PASS
 - 支付本人/管理员；
 - 退款/对账管理员；
 - 保证金管理员。
+
+## 6.1 搜索演示数据
+
+```bash
+php platform/bin/seed-search-demo.php --execute
+```
+
+创建：
+
+```text
+3 个买家 + 3 个卖家 + 3 个商家
+3 个店铺
+对应企业/组织/画像
+```
+
+特性：
+
+- 只增不删；
+- 按 enterprise code 幂等，重复执行跳过；
+- 前缀 `SEARCH-DEMO-`，便于识别测试数据。
+
+实测：
+
+```text
+buyers  搜索“搜索测试” → 3 条
+sellers 搜索“搜索测试” → 3 条
+merchants 搜索“搜索测试” → 3 条
+stores 搜索“搜索测试” → 3 条
+```
 
 ## 7. 后续路线
 
