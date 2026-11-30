@@ -40,27 +40,27 @@ final class MockRequirementAiProvider implements RequirementAiProviderInterface
             $part = trim($part);
             if ($part === '') { continue; }
             $qty = null; $unit = '个';
-            if (preg_match('/(?:数量|需要|采购|买)?\s*([0-9][0-9,]*)\s*(个|只|片|颗|米|卷|套|件|pcs|PCS|K|k)/u', $part, $qm) === 1) {
+            if (preg_match('/(?:数量|需要|采购|买|qty|quantity)?\s*([0-9][0-9,]*)\s*(个|只|片|颗|米|卷|套|件|pcs|PCS|K|k)/u', $part, $qm) === 1) {
                 $qty = (float) str_replace(',', '', $qm[1]);
                 $unit = $qm[2];
                 if (in_array($qm[2], ['K', 'k'], true)) { $qty *= 1000; $unit = '个'; }
             }
             $price = null;
-            if (preg_match('/(?:目标价|单价|预算|价格|报价)\s*[:：]?\s*[¥￥]?\s*([0-9]+(?:\.[0-9]+)?)/u', $part, $pm) === 1) {
+            if (preg_match('/(?:目标价|单价|预算|价格|报价|price|target price)\s*[:：]?\s*[¥￥]?\s*([0-9]+(?:\.[0-9]+)?)/iu', $part, $pm) === 1) {
                 $price = (float) $pm[1];
             } elseif (preg_match('/[¥￥]\s*([0-9]+(?:\.[0-9]+)?)/u', $part, $pm) === 1) {
                 $price = (float) $pm[1];
             }
             $mpn = '';
-            if (preg_match('/(?:料号|型号|MPN|物料)\s*[:：]?\s*([A-Za-z0-9][A-Za-z0-9._\/ -]{2,40})/u', $part, $mm) === 1) { $mpn = trim($mm[1]); }
+            if (preg_match('/(?:料号|型号|MPN|物料|part_no|part)\s*[:：]?\s*([A-Za-z0-9][A-Za-z0-9._\/-]{2,40})/iu', $part, $mm) === 1) { $mpn = trim($mm[1]); }
             elseif (preg_match('/\b([A-Za-z]{1,10}[\s-]?[0-9][A-Za-z0-9._\/-]{2,40})\b/u', $part, $mm) === 1) { $mpn = trim($mm[1]); }
             elseif (preg_match('/\b([A-Z]{2,10}[\s-]?[0-9][A-Z0-9._\/-]{2,40})\b/u', $part, $mm) === 1) { $mpn = trim($mm[1]); }
             if ($mpn === '') {
                 $candidate = trim((string) preg_replace('/[0-9,.]+\s*(个|只|片|颗|米|卷|套|件|pcs|PCS|K|k)?|[¥￥].*$/u', '', $part));
-                $candidate = trim((string) preg_replace('/^(?:请|帮我|需要|采购|购买)\s*/u', '', $candidate));
+                $candidate = trim((string) preg_replace('/^(?:请|帮我|需要|采购|购买|part|pcs)\s*/iu', '', $candidate));
                 if ($candidate !== '') { $mpn = mb_substr($candidate, 0, 40); }
             }
-            $name = trim((string) preg_replace('/(?:数量|需要|采购|目标价|单价|预算|价格|报价)[:：]?\s*[0-9¥￥].*$/u', '', $part));
+            $name = trim((string) preg_replace('/(?:数量|需要|采购|目标价|单价|预算|价格|报价|qty|quantity|price|target price)[:：]?\s*[0-9¥￥].*$/iu', '', $part));
             $name = trim((string) preg_replace('/(?:^|[\s，,])' . preg_quote($mpn, '/') . '/u', '', $name));
             $name = trim($name, " \t\n\r\0\x0B，,。.;；:：");
             if ($name === '') { $name = $mpn; }

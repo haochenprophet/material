@@ -310,6 +310,12 @@ $txtCsv = (new DemandDocumentReader())->toCsv($txtPath, '客户需求.txt');
 $parsedTxt = $importer->parse($txtCsv);
 @unlink($txtPath);
 dc_check('TXT 需求文档 AI 分块解析', count($parsedTxt['groups']) === 1 && count($parsedTxt['groups'][0]['lines']) === 45);
+$pdfPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-pdf-' . bin2hex(random_bytes(4)) . '.pdf';
+file_put_contents($pdfPath, "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [] /Count 0 >>\nendobj\n4 0 obj\n<< /Length 70 >>\nstream\nBT /F1 12 Tf 72 720 Td (PART-PDF-1 qty 10 pcs price 1.5) Tj ET\nendstream\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n");
+$pdfCsv = (new DemandDocumentReader())->toCsv($pdfPath, '客户PDF需求.pdf');
+$parsedPdf = $importer->parse($pdfCsv);
+@unlink($pdfPath);
+dc_check('PDF 文本层解析', ($parsedPdf['groups'][0]['lines'][0]['material_part'] ?? '') === 'PART-PDF-1' && (float) ($parsedPdf['groups'][0]['lines'][0]['quantity'] ?? 0) === 10.0);
 $largeCsv = "需求标题,料号,数量,目标单价\n大批次,"
     . implode("\n大批次,", array_map(static fn (int $i): string => 'BULK-' . $i . ',1,0.01', range(1, 600)));
 $parsedLarge = $importer->parse($largeCsv);

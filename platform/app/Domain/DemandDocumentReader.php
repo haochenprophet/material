@@ -45,7 +45,7 @@ final class DemandDocumentReader
         if ($ext === 'csv') { return $this->normalizeCsvText((string) file_get_contents($path)); }
         if ($ext === 'docx') { return $this->docx($path, $filename); }
         if (in_array($ext, self::TEXT_EXTENSIONS, true)) { return $this->textToCsv((string) file_get_contents($path), $filename); }
-        if ($ext === 'pdf') { throw new RuntimeException('PDF 暂不支持直接解析，请上传 XLSX/CSV/DOCX 或把 PDF 另存为 Word/Excel'); }
+        if ($ext === 'pdf') { return $this->textToCsv((new DemandPdfTextExtractor())->text($path), $filename); }
         throw new RuntimeException('不支持的需求文档格式：' . ($ext !== '' ? $ext : '未知'));
     }
 
@@ -149,6 +149,8 @@ final class DemandDocumentReader
         $parsed = [];
         $warnings = [];
         $chunks = array_chunk($lines, self::AI_CHUNK_LINES);
+        $structured = $this->structuredRows($lines, $title);
+        if ($structured !== null) { return $structured; }
         $service = new DemandAiParseService();
         foreach ($chunks as $index => $chunk) {
             $result = $service->parse(implode("\n", $chunk));
@@ -168,6 +170,18 @@ final class DemandDocumentReader
         if ($parsed === []) { throw new RuntimeException('文档解析后没有有效需求行' . ($warnings !== [] ? '：' . implode('；', array_slice($warnings, 0, 3)) : '')); }
         $rows = array_merge([['需求标题', '料号', '物料名称', '数量', '单位', '目标单价', '到货日期', '备注']], $parsed);
         return $this->writeCsv($rows);
+    }
+
+    /** @param array<int,string> $lines */
+    private function structuredRows(array $lines, string $title): ?string
+    {
+        $rows = [];
+        foreach ($lines as $line) {
+            if (preg_match('/^(?<part>[A-Za-z0-9][A-Za-z0-9._\/-]{2,60})\s+(?:qty|quantity)\s*[:=]?\s*(?<qty>[0-9][0-9,.]*)\s*(?<unit>pcs|PCS|个|只|片|颗|米|卷|套|件)?\s+(?:price|target\s*price)\s*[:=]?\s*(?<price>[0-9]+(?:\.[0-9]+)?)/iu', trim($line), $m) !== 1) { return null; }
+            $rows[] = [$title, $m['part'], '', (float) str_replace(',', '', $m['qty']), $m['unit'] ?: 'pcs', (float) $m['price'], '', ''];
+        }
+        if ($rows === []) { return null; }
+        return $this->writeCsv(array_merge([['需求标题', '料号', '物料名称', '数量', '单位', '目标单价', '到货日期', '备注']], $rows));
     }
 
     /** @param array<int,array<int,mixed>> $rows */
