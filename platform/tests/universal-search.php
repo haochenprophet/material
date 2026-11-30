@@ -58,7 +58,7 @@ $pdo->exec("INSERT INTO sc_demand_notification (user_id,rfq_no,notice_type,title
 $pdo->exec("INSERT INTO sc_buyer_profile (enterprise_id,procurement_categories,procurement_note) VALUES (1,'连接器/电阻','搜索测试买家')");
 $pdo->exec("INSERT INTO sc_seller_profile (enterprise_id,supply_categories,supply_note,lead_time_days) VALUES (2,'连接器/PCB','搜索测试卖家',3)");
 $pdo->exec("INSERT INTO sc_merchant_profile (enterprise_id,store_name,store_slug,store_status) VALUES (3,'搜索测试商家店铺','search-demo-store','active')");
-$pdo->exec("INSERT INTO store (name,slug,description,status,rating) VALUES ('搜索测试店铺','search-demo-store','连接器搜索测试店铺','active',4.9),('连接器优选','connector-store','连接器现货','active',4.2),('分页店铺1','page-store-1','分页测试','active',4.1),('分页店铺2','page-store-2','分页测试','active',4.1),('分页店铺3','page-store-3','分页测试','active',4.1),('分页店铺4','page-store-4','分页测试','active',4.1),('分页店铺5','page-store-5','分页测试','active',4.1)");
+$pdo->exec("INSERT INTO store (name,slug,description,status,rating) VALUES ('搜索测试店铺','search-demo-store','连接器搜索测试店铺','active',4.9),('连接器优选','connector-store','连接器现货','active',4.2),('分页店铺1','page-store-1','分页测试','active',4.1),('分页店铺2','page-store-2','分页测试','active',4.1),('分页店铺3','page-store-3','分页测试','active',4.1),('分页店铺4','page-store-4','分页测试','active',4.1),('分页店铺5','page-store-5','分页测试','active',4.1),('Resistor Store','resistor-store','Passive parts','active',4.0)");
 $pdo->exec("INSERT INTO category (code,name,level,path,sort,status) VALUES ('connector','连接器',1,'/connector',1,'active')");
 $pdo->exec("INSERT INTO sc_customer (code,name,customer_type,status,email,phone,note) VALUES ('C-1','连接器客户','buyer','active','c1@example.com','13800000002','连接器')");
 $pdo->exec("INSERT INTO sc_notification_outbox (channel,template,recipient,subject,status) VALUES ('email','demand_review','buyer@example.com','连接器需求待审核','queued')");
@@ -107,6 +107,8 @@ us_check('整串零结果按词召回', ($tokenSearch['total'] ?? 0) >= 1 && in_
 $activeStores = $service->search('连接器', 'stores', $buyer, 10, 1, ['status' => 'active']);
 $closedStores = $service->search('连接器', 'stores', $buyer, 10, 1, ['status' => 'closed']);
 us_check('状态筛选', ($activeStores['total'] ?? 0) === 2 && ($closedStores['total'] ?? -1) === 0);
+$synonymStores = $service->search('电阻', 'stores', $buyer, 10);
+us_check('同义词召回', ($synonymStores['total'] ?? 0) === 1 && str_contains((string) ($synonymStores['items'][0]['title'] ?? ''), 'Resistor'));
 $demand = $service->search('连接器', 'demands', $buyer, 10);
 us_check('需求搜索公开+本人可见', ($demand['total'] ?? 0) === 1 && str_contains((string) ($demand['items'][0]['title'] ?? ''), '年度采购'));
 $otherDemand = $service->search('连接器', 'demands', $other, 10);

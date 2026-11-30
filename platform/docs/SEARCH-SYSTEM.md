@@ -147,6 +147,15 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 
 零结果时返回 `suggestions`（物料搜索建议 + 帮助主题 + scope 名称），页面展示“试试”关键词。
 
+召回顺序：
+
+```text
+整串 LIKE
+→ 空格分词 AND/OR 召回
+→ 同义词扩展（连接器/connector、电阻/resistor、PCB/电路板等）
+→ 建议
+```
+
 单 scope 结果支持 `page` + `limit`：
 
 ```text
@@ -159,7 +168,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    49 PASS
+tests/universal-search.php    50 PASS
 ```
 
 覆盖：
@@ -201,6 +210,7 @@ tests/universal-search.php    49 PASS
 - 全站模式按 scope 分组展示；
 - 查询归一化（全角转半角、压缩空白、去首尾标点）；
 - 整串零结果时按空格分词召回并去重；
+- 零结果时按轻量同义词扩展召回；
 - 状态筛选（`status=`，匹配结果 badge）；
 - 零结果词 CSV 导出（管理员）；
 - 全部 39 个 scope 查询回归；

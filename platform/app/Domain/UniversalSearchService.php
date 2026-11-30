@@ -128,6 +128,9 @@ final class UniversalSearchService
                 if ($ranked === [] && count($this->queryTokens($q)) > 1) {
                     $ranked = $this->rank($this->tokenFallback($scope, $q, $viewer, $fetchLimit), $q);
                 }
+                if ($ranked === []) {
+                    $ranked = $this->rank($this->synonymFallback($scope, $q, $viewer, $fetchLimit), $q);
+                }
                 if ($statusFilter !== '') {
                     $ranked = array_values(array_filter($ranked, static fn (array $item): bool => mb_strtolower(trim((string) ($item['badge'] ?? ''))) === $statusFilter));
                 }
@@ -158,6 +161,14 @@ final class UniversalSearchService
             }
             $items = $this->rank($items, $q);
         }
+        if ($items === []) {
+            foreach (array_keys(self::scopes()) as $key) {
+                try {
+                    foreach ($this->synonymFallback($key, $q, $viewer, 5) as $item) { $items[] = $item; }
+                } catch (Throwable) {}
+            }
+            $items = $this->rank($items, $q);
+        }
         return ['scope' => 'all', 'label' => '全站', 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => $errors !== [] ? implode('；', array_unique($errors)) : null, 'suggestions' => $items === [] ? $this->suggest($q) : [], 'page' => 1, 'pages' => 1, 'has_more' => false];
     }
 
@@ -180,6 +191,22 @@ final class UniversalSearchService
         $seen = [];
         foreach ($this->queryTokens($q) as $token) {
             foreach ($this->scopeItems($scope, $token, $viewer, $limit) as $item) {
+                $key = (string) ($item['scope'] ?? '') . '|' . (string) ($item['id'] ?? '');
+                if (isset($seen[$key])) { continue; }
+                $seen[$key] = true;
+                $out[] = $item;
+            }
+        }
+        return $out;
+    }
+
+    /** 同义词召回；权限仍由 provider 执行。 @return array<int,array<string,mixed>> */
+    private function synonymFallback(string $scope, string $q, ?array $viewer, int $limit): array
+    {
+        $out = [];
+        $seen = [];
+        foreach (SearchSynonymService::variants($q) as $variant) {
+            foreach ($this->scopeItems($scope, $variant, $viewer, $limit) as $item) {
                 $key = (string) ($item['scope'] ?? '') . '|' . (string) ($item['id'] ?? '');
                 if (isset($seen[$key])) { continue; }
                 $seen[$key] = true;
