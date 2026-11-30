@@ -38,12 +38,12 @@ require PLATFORM_PATH . '/views/pages/demand-center.php';
 $html2 = (string) ob_get_clean();
 dcu_check('推荐供应商与到期提醒', str_contains($html2, '推荐供应商') && str_contains($html2, '即将截止'));
 dcu_check('保证金确认与复盘评分', str_contains($html2, '承接保证金') && str_contains($html2, '确认保证金') && str_contains($html2, '关闭后复盘'));
-$_SESSION['demand_import_preview'] = ['rows' => 2, 'merged' => 1, 'errors' => ['第 2 行数量必须大于 0'], 'groups' => [['title' => '预览需求', 'category_key' => 'connector', 'lines' => [['material_part' => 'PART-PREVIEW', 'brand' => 'TE', 'package_type' => 'DIP', 'quantity' => 10, 'target_price' => 1.5, 'need_date' => '2026-12-20']]]]];
+$_SESSION['demand_import_preview'] = ['rows' => 2, 'merged' => 1, 'errors' => ['第 2 行数量必须大于 0'], 'groups' => [['title' => '预览需求', 'category_key' => 'connector', 'spec' => '文档导入：待补充技术规格', 'quality_requirements' => '文档导入：待补充品质要求', 'lines' => [['material_part' => 'PART-PREVIEW', 'brand' => 'TE', 'package_type' => 'DIP', 'quantity' => 10, 'target_price' => 1.5, 'need_date' => '2026-12-20']]]]];
 ob_start();
 require PLATFORM_PATH . '/views/pages/demand-center.php';
 $html3 = (string) ob_get_clean();
 unset($_SESSION['demand_import_preview']);
-dcu_check('导入预览物料样例与错误行', str_contains($html3, '物料行样例（前 20 行）') && str_contains($html3, 'PART-PREVIEW') && str_contains($html3, '合并 1 行') && str_contains($html3, '第 2 行数量必须大于 0'));
+dcu_check('导入预览物料样例与错误行', str_contains($html3, '物料行样例（前 20 行）') && str_contains($html3, 'PART-PREVIEW') && str_contains($html3, '合并 1 行') && str_contains($html3, '第 2 行数量必须大于 0') && str_contains($html3, '待补规格/品质'));
 $model['detail']['lines'] = [];
 for ($i = 1; $i <= 150; $i++) { $model['detail']['lines'][] = ['material_part' => 'BULK-' . $i, 'material_name' => '批量物料', 'brand' => 'TE', 'package_type' => '0603', 'params_text' => '10K', 'quantity' => 1, 'unit' => 'pcs', 'target_price' => 1.0, 'need_date' => '2026-12-20', 'note' => '']; }
 $_GET['line_page'] = 2;

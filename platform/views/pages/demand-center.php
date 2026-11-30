@@ -141,9 +141,10 @@ if ($importPreview !== null) {    echo '<div class="service-panel demand-import-
     }
     $previewRows = [];
     foreach (($importPreview['groups'] ?? []) as $group) {
-        $previewRows[] = [$e($group['title']), $e($group['category_key'] ?: '未分类'), count($group['lines']), Cui::money(array_sum(array_map(static fn (array $line): float => (float) $line['quantity'] * (float) $line['target_price'], $group['lines'])))];
+        $needsCompletion = str_contains((string) ($group['spec'] ?? ''), '待补充') || str_contains((string) ($group['quality_requirements'] ?? ''), '待补充');
+        $previewRows[] = [$e($group['title']), $e($group['category_key'] ?: '未分类'), count($group['lines']), Cui::money(array_sum(array_map(static fn (array $line): float => (float) $line['quantity'] * (float) $line['target_price'], $group['lines']))), $needsCompletion ? '待补规格/品质' : '—'];
     }
-    echo CuiTable::render(['需求标题', '品类', '物料行', '目标合计'], $previewRows);
+    echo CuiTable::render(['需求标题', '品类', '物料行', '目标合计', '补充提示'], $previewRows);
     $sampleRows = [];
     foreach (($importPreview['groups'] ?? []) as $group) {
         foreach (($group['lines'] ?? []) as $line) {

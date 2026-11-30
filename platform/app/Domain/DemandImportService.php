@@ -76,9 +76,13 @@ final class DemandImportService
             $needDate = $this->normalizeDate($needDateRaw);
             if ($needDateRaw !== '' && $needDate === null) { $errors[] = '第 ' . $lineNo . ' 行到货日期格式非法'; continue; }
             if (!isset($groups[$title])) {
+                $spec = $get('spec');
+                $quality = $get('quality');
                 $groups[$title] = [
-                    'title' => $title, 'category_key' => $get('category'), 'spec' => $get('spec'),
-                    'quality_requirements' => $get('quality'), 'deadline' => $deadline ?: '',
+                    'title' => $title, 'category_key' => $get('category'),
+                    'spec' => $spec !== '' ? $spec : '文档导入：待补充技术规格',
+                    'quality_requirements' => $quality !== '' ? $quality : '文档导入：待补充品质要求',
+                    'deadline' => $deadline ?: '',
                     'package_price' => (float) str_replace([',', ' '], '', $get('package_price')),
                     'currency' => $get('currency') ?: 'CNY', 'lines' => [],
                 ];
