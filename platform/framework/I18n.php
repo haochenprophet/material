@@ -375,6 +375,15 @@ final class I18n
                 if ($name === $param) {
                     continue;
                 }
+                // 不把外站地址/协议相对地址带进 hreflang 与切换链接：
+                // 既避免回显攻击者构造的 return=，也避免生成指向站外的多语言链接。
+                $value = urldecode((string) substr($pair, strlen($name) + 1));
+                if (preg_match('~^(?:[a-z][a-z0-9+.\-]*:)?//~i', trim($value)) === 1) {
+                    continue;
+                }
+                if (preg_match('/[\x00-\x1F\x7F]/', $value) === 1) {
+                    continue;
+                }
                 $query[] = $pair;
             }
         }
@@ -417,7 +426,7 @@ final class I18n
     public static function menuSection(): string
     {
         $current = self::locale();
-        $html = '<details class="side-group side-lang" open><summary class="side-group-title">'
+        $html = '<details class="side-lang" open><summary class="side-group-title">'
             . self::e('layout.language') . '</summary>';
         foreach (self::locales() as $code => $meta) {
             $active = $code === $current;

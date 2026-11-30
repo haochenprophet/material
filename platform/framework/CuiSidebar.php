@@ -109,12 +109,23 @@ final class CuiSidebar
             ['label' => 'side.about', 'href' => '/trace', 'icon' => 'settings', 'key' => 'other-about'],
         ];
 
-        return [
+        $groups = [
             ['title' => 'side.group.tech', 'items' => $tech],
             ['title' => 'side.group.commercial', 'items' => $commercial],
             ['title' => 'side.group.backend', 'items' => $backend],
             ['title' => 'side.group.other', 'items' => $other],
         ];
+
+        // 数据层直接产出可直接展示的文案：groups()/items() 的调用方（测试、
+        // 前端复用、站点地图）拿到的都是当前语言的可读字符串，而不是键名。
+        foreach ($groups as $gi => $group) {
+            $groups[$gi]['title'] = t($group['title']);
+            foreach ($group['items'] as $ii => $item) {
+                $groups[$gi]['items'][$ii]['label'] = t($item['label']);
+            }
+        }
+
+        return $groups;
     }
 
     /** @return array<int, array{label:string, href:string, icon:string, key:string}> */
@@ -137,11 +148,11 @@ final class CuiSidebar
             if ($group['items'] === []) {
                 continue;
             }
-            $html .= '<details class="side-group" open><summary class="side-group-title">' . te($group['title']) . '</summary>';
+            $html .= '<details class="side-group" open><summary class="side-group-title">' . CuiHtml::e($group['title']) . '</summary>';
             foreach ($group['items'] as $item) {
                 $isActive = Cui::isActive($active, $item['key']);
                 $html .= '<a class="side-item' . ($isActive ? ' active' : '') . '" href="' . Cui::url($item['href']) . '"' . ($isActive ? ' aria-current="page"' : '') . '>';
-                $html .= Cui::icon($item['icon']) . '<span>' . te($item['label']) . '</span></a>';
+                $html .= Cui::icon($item['icon']) . '<span>' . CuiHtml::e($item['label']) . '</span></a>';
             }
             $html .= '</details>';
         }
