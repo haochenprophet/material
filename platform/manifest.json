@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T07:19:12+08:00",
+    "generated_at": "2026-12-01T07:19:43+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2495,6 +2495,11 @@
             "size": 1592,
             "sha256": "42093895a3901fd3f8226973afef8df2ffc83338fe7e5e43615c1f69509df7ce",
             "mtime": "2026-11-27T11:04:58+08:00"
+        },
+        "app/Storage/BomPersistenceService.php": {
+            "size": 2316,
+            "sha256": "581afb3fb7c7b247a5d13e5f9706fc46e0a4a89dab07e484a3bbe99b2646108f",
+            "mtime": "2026-12-01T07:09:39+08:00"
         },
         "app/Storage/BomUploadService.php": {
             "size": 2359,
