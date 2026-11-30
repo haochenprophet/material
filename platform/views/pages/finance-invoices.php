@@ -23,6 +23,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '财务报表', 'href' => '/finance/statements']),
     ],
 ]);
+echo CuiSectionSearch::render('invoices', '', '搜索发票号 / 抬头 / 税号');
 if ($error !== null) { echo '<div class="alert alert-error" role="alert">发票读取失败：' . CuiHtml::e($error) . '</div>'; }
 if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
 if ($invoiceError !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($invoiceError) . '</div>'; }

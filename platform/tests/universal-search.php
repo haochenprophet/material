@@ -19,6 +19,13 @@ $pdo->exec("CREATE TABLE sc_inventory_summary (id INTEGER PRIMARY KEY AUTOINCREM
 $pdo->exec("CREATE TABLE sc_material_quality_issue (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_code TEXT, severity TEXT, detail TEXT, status TEXT)");
 $pdo->exec("CREATE TABLE sc_demand_notification (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, rfq_no TEXT, notice_type TEXT, title TEXT, message TEXT, status TEXT)");
 $pdo->exec("CREATE TABLE api_token (id INTEGER PRIMARY KEY AUTOINCREMENT, client_name TEXT, scopes_json TEXT, status TEXT)");
+$pdo->exec("CREATE TABLE sc_service_ticket (id INTEGER PRIMARY KEY AUTOINCREMENT, ticket_no TEXT, subject TEXT, description TEXT, status TEXT, priority TEXT, user_id INTEGER, assignee_user_id INTEGER)");
+$pdo->exec("CREATE TABLE sc_message (id INTEGER PRIMARY KEY AUTOINCREMENT, conversation_id TEXT, sender_user_id INTEGER, body TEXT, created_at TEXT)");
+$pdo->exec("CREATE TABLE commission_rule (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_key TEXT, category_id TEXT, rate REAL, status TEXT, note TEXT)");
+$pdo->exec("CREATE TABLE sc_service_charge (id INTEGER PRIMARY KEY AUTOINCREMENT, charge_no TEXT, order_no TEXT, charge_type TEXT, amount REAL, status TEXT, note TEXT)");
+$pdo->exec("CREATE TABLE merchant_kyc (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER, legal_name TEXT, license_no TEXT, tax_no TEXT, status TEXT)");
+$pdo->exec("CREATE TABLE audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_id INTEGER, action TEXT, object_type TEXT, object_id TEXT, created_at TEXT)");
+$pdo->exec("CREATE TABLE legacy_part (id INTEGER PRIMARY KEY AUTOINCREMENT, part_number TEXT, component_name TEXT, description TEXT, category_key TEXT, package_type TEXT)");
 $pdo->exec("INSERT INTO sc_rfq (rfq_no,requirement_no,title,status,deadline) VALUES ('RFQ-A','REQ-A','连接器年度采购','open','2026-12-31'),('RFQ-B','REQ-B','连接器保密需求','draft','2026-12-31')");
 $pdo->exec("INSERT INTO sc_demand_profile (rfq_no,buyer_id,buyer_name,review_status) VALUES ('RFQ-A',7,'采购张工','approved'),('RFQ-B',8,'其它买家','pending')");
 $pdo->exec("INSERT INTO sc_supplier (code,name,supplier_type,status,rating,lead_days,email,phone,note) VALUES ('S1','华强北连接器','manufacturer','active',4.8,3,'s1@example.com','13800000001','连接器')");
@@ -34,6 +41,13 @@ $pdo->exec("INSERT INTO sc_inventory_summary (material_part,warehouse,quantity,a
 $pdo->exec("INSERT INTO sc_material_quality_issue (rule_code,severity,detail,status) VALUES ('QC-1','high','连接器虚焊','open')");
 $pdo->exec("INSERT INTO sc_demand_notification (user_id,rfq_no,notice_type,title,message,status) VALUES (7,'RFQ-A','submitted','需求提交','连接器需求已提交','unread')");
 $pdo->exec("INSERT INTO api_token (client_name,scopes_json,status) VALUES ('连接器集成','[\"read\"]','active')");
+$pdo->exec("INSERT INTO sc_service_ticket (ticket_no,subject,description,status,priority,user_id,assignee_user_id) VALUES ('T-1','连接器售后','连接器损坏','open','high',7,8)");
+$pdo->exec("INSERT INTO sc_message (conversation_id,sender_user_id,body,created_at) VALUES ('C-1',7,'连接器报价已发','2026-12-01')");
+$pdo->exec("INSERT INTO commission_rule (rule_key,category_id,rate,status,note) VALUES ('连接器佣金','connector',0.03,'active','连接器')");
+$pdo->exec("INSERT INTO sc_service_charge (charge_no,order_no,charge_type,amount,status,note) VALUES ('CH-1','SO-1','连接器服务费',10,'billed','连接器')");
+$pdo->exec("INSERT INTO merchant_kyc (store_id,legal_name,license_no,tax_no,status) VALUES (1,'连接器商家','LIC-1','TAX-1','approved')");
+$pdo->exec("INSERT INTO audit_log (actor_id,action,object_type,object_id,created_at) VALUES (1,'连接器审计','rfq','RFQ-A','2026-12-01')");
+$pdo->exec("INSERT INTO legacy_part (part_number,component_name,description,category_key,package_type) VALUES ('LP-1','连接器旧库','连接器描述','connector','DIP')");
 
 $pass = 0;
 $fail = 0;
@@ -77,6 +91,10 @@ us_check('库存卖家/管理员可搜', ($service->search('PART-INV', 'inventor
 us_check('质检仅管理员', ($service->search('虚焊', 'quality', $admin, 10)['total'] ?? 0) === 1 && ($service->search('虚焊', 'quality', $buyer, 10)['total'] ?? 0) === 0);
 us_check('通知仅本人', ($service->search('提交', 'notifications', $buyer, 10)['total'] ?? 0) === 1 && ($service->search('提交', 'notifications', $other, 10)['total'] ?? 0) === 0);
 us_check('API Token 仅管理员', ($service->search('连接器', 'tokens', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'tokens', $buyer, 10)['total'] ?? 0) === 0);
+us_check('售后参与人可见', ($service->search('连接器', 'aftersales', $buyer, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'aftersales', ['id' => 99, 'role' => 'buyer'], 10)['total'] ?? 0) === 0);
+us_check('消息仅发送人/管理员', ($service->search('连接器', 'messages', $buyer, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'messages', $other, 10)['total'] ?? 0) === 0);
+us_check('佣金/服务费/认证/审计仅管理员', ($service->search('连接器', 'commission', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'commission', $buyer, 10)['total'] ?? 0) === 0 && ($service->search('连接器', 'charges', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'kyc', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'audit', $admin, 10)['total'] ?? 0) === 1);
+us_check('旧库公开可搜', ($service->search('连接器', 'legacy', $buyer, 10)['total'] ?? 0) === 1);
 $headerHtml = CuiHeader::render('', 'home');
 us_check('主菜单已移除搜索物料入口', preg_match('/<a[^>]+class="app-menu-item[^"]*"[^>]+href="\/search"/', $headerHtml) !== 1 && str_contains($headerHtml, '/search/all'));
 $bottomItems = CuiBottomNav::items('buyer');

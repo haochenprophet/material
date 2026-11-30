@@ -26,6 +26,13 @@ final class UniversalSearchService
             'quality' => ['label' => '质检', 'icon' => 'check'],
             'notifications' => ['label' => '通知', 'icon' => 'alert'],
             'tokens' => ['label' => 'API Token', 'icon' => 'scan'],
+            'aftersales' => ['label' => '售后', 'icon' => 'check'],
+            'messages' => ['label' => '消息', 'icon' => 'chat'],
+            'commission' => ['label' => '佣金', 'icon' => 'card'],
+            'charges' => ['label' => '服务费', 'icon' => 'card'],
+            'kyc' => ['label' => '认证', 'icon' => 'user'],
+            'audit' => ['label' => '审计', 'icon' => 'file'],
+            'legacy' => ['label' => '旧库', 'icon' => 'file'],
         ];
     }
 
@@ -82,6 +89,13 @@ final class UniversalSearchService
             'quality' => $this->quality($q, $viewer, $limit),
             'notifications' => $this->notifications($q, $viewer, $limit),
             'tokens' => $this->tokens($q, $viewer, $limit),
+            'aftersales' => $this->aftersales($q, $viewer, $limit),
+            'messages' => $this->messages($q, $viewer, $limit),
+            'commission' => $this->commission($q, $viewer, $limit),
+            'charges' => $this->charges($q, $viewer, $limit),
+            'kyc' => $this->kyc($q, $viewer, $limit),
+            'audit' => $this->audit($q, $viewer, $limit),
+            'legacy' => $this->legacy($q, $limit),
             default => [],
         };
     }
@@ -317,6 +331,107 @@ final class UniversalSearchService
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
             $out[] = $this->item('tokens', (string) ($row['id'] ?? ''), (string) ($row['client_name'] ?? ''), 'API Token · ' . (string) ($row['status'] ?? ''), '/admin/api-tokens', (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function aftersales(string $q, ?array $viewer, int $limit): array
+    {
+        $uid = (int) ($viewer['id'] ?? 0);
+        $admin = (string) ($viewer['role'] ?? '') === 'admin';
+        if ($uid < 1) { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,ticket_no,subject,status,priority,user_id,assignee_user_id FROM sc_service_ticket WHERE (ticket_no LIKE ? OR subject LIKE ? OR description LIKE ?) AND (user_id=" . $uid . " OR assignee_user_id=" . $uid . " OR " . ($admin ? '1' : '0') . ") ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('aftersales', (string) ($row['ticket_no'] ?? ''), (string) ($row['subject'] ?? ''), (string) ($row['priority'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/buyer/after-sales?q=' . rawurlencode((string) ($row['ticket_no'] ?? '')), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function messages(string $q, ?array $viewer, int $limit): array
+    {
+        $uid = (int) ($viewer['id'] ?? 0);
+        $admin = (string) ($viewer['role'] ?? '') === 'admin';
+        if ($uid < 1) { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,conversation_id,sender_user_id,body,created_at FROM sc_message WHERE body LIKE ? AND (sender_user_id=" . $uid . " OR " . ($admin ? '1' : '0') . ") ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('messages', (string) ($row['id'] ?? ''), mb_substr((string) ($row['body'] ?? ''), 0, 60), '会话 ' . (string) ($row['conversation_id'] ?? ''), '/messages?conversation=' . rawurlencode((string) ($row['conversation_id'] ?? '')), '');
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function commission(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,rule_key,category_id,rate,status FROM commission_rule WHERE (rule_key LIKE ? OR note LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('commission', (string) ($row['rule_key'] ?? ''), '佣金规则 ' . (string) ($row['rule_key'] ?? ''), '费率 ' . (string) ($row['rate'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/admin/commission', (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function charges(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,charge_no,order_no,charge_type,amount,status FROM sc_service_charge WHERE (charge_no LIKE ? OR order_no LIKE ? OR note LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('charges', (string) ($row['charge_no'] ?? ''), (string) ($row['charge_type'] ?? '') . ' · ' . number_format((float) ($row['amount'] ?? 0), 2), '订单 ' . (string) ($row['order_no'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/admin/service-charges', (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function kyc(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,store_id,legal_name,license_no,tax_no,status FROM merchant_kyc WHERE (legal_name LIKE ? OR license_no LIKE ? OR tax_no LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('kyc', (string) ($row['id'] ?? ''), (string) ($row['legal_name'] ?? ''), '店铺 ' . (string) ($row['store_id'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/admin/kyc', (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function audit(string $q, ?array $viewer, int $limit): array
+    {
+        if ((string) ($viewer['role'] ?? '') !== 'admin') { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,actor_id,action,object_type,object_id,created_at FROM audit_log WHERE (action LIKE ? OR object_type LIKE ? OR object_id LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('audit', (string) ($row['id'] ?? ''), (string) ($row['action'] ?? ''), '对象 ' . (string) ($row['object_type'] ?? '') . '#' . (string) ($row['object_id'] ?? ''), '/admin/risk-control', '');
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function legacy(string $q, int $limit): array
+    {
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,part_number,component_name,category_key,package_type FROM legacy_part WHERE (part_number LIKE ? OR component_name LIKE ? OR description LIKE ?) ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('legacy', (string) ($row['id'] ?? ''), (string) ($row['part_number'] ?? ''), (string) ($row['component_name'] ?? '') . ' · ' . (string) ($row['package_type'] ?? ''), '/category/' . rawurlencode((string) ($row['category_key'] ?? 'resistor')) . '/parts?q=' . rawurlencode((string) ($row['part_number'] ?? '')), '旧库');
         }
         return $out;
     }

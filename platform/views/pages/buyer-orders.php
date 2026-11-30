@@ -40,6 +40,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '支付', 'icon' => 'list', 'href' => '/buyer/payments']),
     ],
 ]);
+echo CuiSectionSearch::render('orders', '', '搜索订单号 / 备注');
 
 if ($notice !== null && $notice !== '') {
     echo '<div class="alert" data-order-notice role="status">' . CuiHtml::e($notice) . '</div>';
