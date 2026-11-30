@@ -51,7 +51,7 @@ $pdo->exec("INSERT INTO sc_demand_notification (user_id,rfq_no,notice_type,title
 $pdo->exec("INSERT INTO sc_buyer_profile (enterprise_id,procurement_categories,procurement_note) VALUES (1,'连接器/电阻','搜索测试买家')");
 $pdo->exec("INSERT INTO sc_seller_profile (enterprise_id,supply_categories,supply_note,lead_time_days) VALUES (2,'连接器/PCB','搜索测试卖家',3)");
 $pdo->exec("INSERT INTO sc_merchant_profile (enterprise_id,store_name,store_slug,store_status) VALUES (3,'搜索测试商家店铺','search-demo-store','active')");
-$pdo->exec("INSERT INTO store (name,slug,description,status,rating) VALUES ('搜索测试店铺','search-demo-store','连接器搜索测试店铺','active',4.9)");
+$pdo->exec("INSERT INTO store (name,slug,description,status,rating) VALUES ('搜索测试店铺','search-demo-store','连接器搜索测试店铺','active',4.9),('连接器优选','connector-store','连接器现货','active',4.2)");
 $pdo->exec("INSERT INTO api_token (client_name,scopes_json,status) VALUES ('连接器集成','[\"read\"]','active')");
 $pdo->exec("INSERT INTO sc_service_ticket (ticket_no,subject,description,status,priority,user_id,assignee_user_id) VALUES ('T-1','连接器售后','连接器损坏','open','high',7,8)");
 $pdo->exec("INSERT INTO sc_message (conversation_id,sender_user_id,body,created_at) VALUES ('C-1',7,'连接器报价已发','2026-12-01')");
@@ -115,7 +115,9 @@ us_check('支付仅本人/管理员', ($service->search('连接器', 'payments',
 us_check('退款/对账仅管理员', ($service->search('连接器', 'refunds', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'refunds', $buyer, 10)['total'] ?? 0) === 0 && ($service->search('连接器', 'reconciliation', $admin, 10)['total'] ?? 0) === 1);
 us_check('保证金管理员可搜', ($service->search('连接器', 'deposits', $admin, 10)['total'] ?? 0) === 1);
 us_check('买家/卖家搜索仅管理员', ($service->search('连接器', 'buyers', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'buyers', $buyer, 10)['total'] ?? 0) === 0 && ($service->search('连接器', 'sellers', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'sellers', $buyer, 10)['total'] ?? 0) === 0);
-us_check('商家/店铺搜索公开', ($service->search('搜索测试', 'merchants', $buyer, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'stores', $buyer, 10)['total'] ?? 0) === 1);
+us_check('商家/店铺搜索公开', ($service->search('搜索测试', 'merchants', $buyer, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'stores', $buyer, 10)['total'] ?? 0) === 2);
+$rankedStores = $service->search('连接器', 'stores', $buyer, 10)['items'] ?? [];
+us_check('搜索结果按标题相关度排序', ($rankedStores[0]['title'] ?? '') === '连接器优选' && (int) ($rankedStores[0]['score'] ?? 0) > (int) ($rankedStores[1]['score'] ?? 0));
 $headerHtml = CuiHeader::render('', 'home');
 us_check('主菜单已移除搜索物料入口', preg_match('/<a[^>]+class="app-menu-item[^"]*"[^>]+href="\/search"/', $headerHtml) !== 1 && str_contains($headerHtml, '/search/all'));
 $bottomItems = CuiBottomNav::items('buyer');

@@ -110,10 +110,25 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 
 所有查询使用参数绑定；`scope`、`limit` 白名单/整数化；不拼接用户输入。
 
+## 5.1 相关性排序
+
+统一结果按匹配质量排序：
+
+```text
+标题精确匹配 100
+标题前缀 80
+标题包含 60
+编号包含 50
+摘要包含 30
+其它 10
+```
+
+同分保持 provider 原顺序；单 scope 与全站聚合均使用同一排序。
+
 ## 6. 测试
 
 ```text
-tests/universal-search.php    29 PASS
+tests/universal-search.php    30 PASS
 ```
 
 覆盖：
@@ -139,7 +154,10 @@ tests/universal-search.php    29 PASS
 - 旧库公开；
 - 支付本人/管理员；
 - 退款/对账管理员；
-- 保证金管理员。
+- 保证金管理员；
+- 买家/卖家管理员；
+- 商家/店铺公开；
+- 搜索结果按标题相关度排序。
 
 ## 6.1 搜索演示数据
 

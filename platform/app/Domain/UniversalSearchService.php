@@ -60,7 +60,7 @@ final class UniversalSearchService
         if ($scope !== 'all') {
             $label = (string) (self::scopes()[$scope]['label'] ?? $scope);
             try {
-                $items = $this->scopeItems($scope, $q, $viewer, $limit);
+                $items = $this->rank($this->scopeItems($scope, $q, $viewer, $limit), $q);
                 return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => null];
             } catch (Throwable $e) {
                 return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => [], 'total' => 0, 'error' => UserError::message($e, '搜索暂不可用')];
@@ -75,7 +75,37 @@ final class UniversalSearchService
                 $errors[] = UserError::message($e, '搜索暂不可用');
             }
         }
+        $items = $this->rank($items, $q);
         return ['scope' => 'all', 'label' => '全站', 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => $errors !== [] ? implode('；', array_unique($errors)) : null];
+    }
+
+    /**
+     * 相关性排序：标题精确 > 标题前缀 > 标题包含 > 编号包含 > 摘要包含。
+     * @param array<int,array<string,mixed>> $items
+     * @return array<int,array<string,mixed>>
+     */
+    private function rank(array $items, string $q): array
+    {
+        $needle = mb_strtolower(trim($q));
+        if ($needle === '') { return $items; }
+        foreach ($items as $index => &$item) {
+            $title = mb_strtolower(trim((string) ($item['title'] ?? '')));
+            $id = mb_strtolower(trim((string) ($item['id'] ?? '')));
+            $subtitle = mb_strtolower((string) ($item['subtitle'] ?? ''));
+            $score = 10;
+            if ($title === $needle) { $score = 100; }
+            elseif (str_starts_with($title, $needle)) { $score = 80; }
+            elseif (mb_strpos($title, $needle) !== false) { $score = 60; }
+            elseif ($id !== '' && mb_strpos($id, $needle) !== false) { $score = 50; }
+            elseif (mb_strpos($subtitle, $needle) !== false) { $score = 30; }
+            $item['score'] = $score;
+            $item['_order'] = $index;
+        }
+        unset($item);
+        usort($items, static fn (array $a, array $b): int => ((int) ($b['score'] ?? 0) <=> (int) ($a['score'] ?? 0)) ?: ((int) ($a['_order'] ?? 0) <=> (int) ($b['_order'] ?? 0)));
+        foreach ($items as &$item) { unset($item['_order']); }
+        unset($item);
+        return $items;
     }
 
     /** @return array<int,array<string,mixed>> */
