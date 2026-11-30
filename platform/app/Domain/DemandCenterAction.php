@@ -330,6 +330,10 @@ final class DemandCenterAction
                 $service->recordRecommendationClick($rfqNo, $supplierId, $viewer);
                 Cui::flash('demand_notice', '已记录你对推荐供应商的关注，平台会持续优化匹配');
                 $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo) . '#demand-detail';
+            } elseif ($path === '/demands/draft/submit' && $method === 'POST') {
+                $profile = $service->submitDraft((string) ($_POST['rfq_no'] ?? ''), $viewer);
+                Cui::flash('demand_notice', '需求草稿已提交平台审核：' . (string) ($profile['rfq_no'] ?? ''));
+                $redirect = '/demands?tab=mine&rfq_no=' . rawurlencode((string) ($_POST['rfq_no'] ?? ''));
             } elseif ($path === '/demands/lines-export' && $method === 'GET') {
                 $rfqNo = strtoupper(trim((string) ($_GET['rfq_no'] ?? '')));
                 if ($rfqNo === '') { throw new InvalidArgumentException('缺少需求编号'); }
@@ -388,6 +392,7 @@ final class DemandCenterAction
                     'csv_b64' => base64_encode($csv), 'filename' => (string) ($preview['filename'] ?? '导入文件'),
                     'rows' => $parsed['rows'], 'groups' => $parsed['groups'], 'errors' => $parsed['errors'],
                     'merged' => (int) ($parsed['merged'] ?? 0), 'headers' => $parsed['headers'] ?? [], 'mapping' => $mapping,
+                    'draft' => !empty($preview['draft']),
                 ];
                 $redirect = '/demands?tab=mine#import';
             } elseif ($path === '/demands/import/mapping') {
@@ -404,6 +409,7 @@ final class DemandCenterAction
                     'csv_b64' => base64_encode($csv), 'filename' => (string) ($preview['filename'] ?? '导入文件'),
                     'rows' => $parsed['rows'], 'groups' => $parsed['groups'], 'errors' => $parsed['errors'],
                     'merged' => (int) ($parsed['merged'] ?? 0), 'headers' => $parsed['headers'] ?? [], 'mapping' => $mapping,
+                    'draft' => !empty($preview['draft']),
                 ];
                 Cui::flash('demand_notice', '列映射完成：' . count($parsed['groups']) . ' 条需求，' . (int) $parsed['rows'] . ' 行物料，' . count($parsed['errors']) . ' 个错误');
                 $redirect = '/demands?tab=mine#import';
@@ -415,28 +421,29 @@ final class DemandCenterAction
                     $_SESSION['demand_import_preview'] = [
                         'csv_b64' => base64_encode($csv), 'filename' => $filename,
                         'rows' => $parsed['rows'], 'groups' => $parsed['groups'], 'errors' => $parsed['errors'], 'merged' => (int) ($parsed['merged'] ?? 0),
-                        'headers' => $parsed['headers'] ?? [], 'mapping' => [],
+                        'headers' => $parsed['headers'] ?? [], 'mapping' => [], 'draft' => !empty($_POST['draft']),
                     ];
-                    Cui::flash('demand_notice', '预览完成：' . count($parsed['groups']) . ' 条需求，' . (int) $parsed['rows'] . ' 行物料，合并 ' . (int) ($parsed['merged'] ?? 0) . ' 行，' . count($parsed['errors']) . ' 个错误');
+                    Cui::flash('demand_notice', '预览完成：' . count($parsed['groups']) . ' 条需求，' . (int) $parsed['rows'] . ' 行物料，合并 ' . (int) ($parsed['merged'] ?? 0) . ' 行，' . count($parsed['errors']) . ' 个错误' . (!empty($_POST['draft']) ? '（将保存为草稿）' : ''));
                     $redirect = '/demands?tab=mine#import';
                 } else {
                     $token = (string) ($_POST['preview_token'] ?? '');
-                    $csv = ''; $filename = '预览确认导入'; $mapping = [];
+                    $csv = ''; $filename = '预览确认导入'; $mapping = []; $draft = !empty($_POST['draft']);
                     if ($token !== '' && isset($_SESSION['demand_import_preview']) && is_array($_SESSION['demand_import_preview'])) {
                         $preview = $_SESSION['demand_import_preview'];
                         $csv = base64_decode((string) ($preview['csv_b64'] ?? ''), true) ?: '';
                         $filename = (string) ($preview['filename'] ?? $filename);
                         $mapping = (array) ($preview['mapping'] ?? []);
+                        $draft = !empty($preview['draft']);
                     } else {
                         [$csv, $filename] = self::importCsvInput();
                     }
                     if (trim($csv) === '') { throw new InvalidArgumentException('请粘贴 CSV 或选择 CSV/XLSX 文件'); }
-                    $result = $importer->import($csv, $viewer, $filename, $mapping);
+                    $result = $importer->import($csv, $viewer, $filename, $mapping, $draft);
                     unset($_SESSION['demand_import_preview']);
                     Cui::flash('demand_import_result', json_encode($result, JSON_UNESCAPED_UNICODE));
                     Cui::flash('demand_notice', !empty($result['idempotent'])
                         ? '检测到重复需求文档，已复用批次 #' . (int) ($result['batch_id'] ?? 0) . '，未重复创建需求'
-                        : '批量导入完成：新增 ' . $result['created'] . ' 条，重复 ' . $result['duplicates'] . ' 条，合并 ' . (int) ($result['merged'] ?? 0) . ' 行，失败 ' . $result['failed'] . ' 条');
+                        : ($draft ? '草稿已保存：' . $result['created'] . ' 条需求，可在「我发布的」继续编辑并提交审核' : '批量导入完成：新增 ' . $result['created'] . ' 条，重复 ' . $result['duplicates'] . ' 条，合并 ' . (int) ($result['merged'] ?? 0) . ' 行，失败 ' . $result['failed'] . ' 条'));
                     $redirect = '/demands?tab=mine#import';
                 }
             } elseif ($path === '/demands/import/batch/lines/preview') {

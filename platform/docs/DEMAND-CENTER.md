@@ -94,7 +94,7 @@ app/Domain/DemandCenterAction.php             POST/CSRF/Flash/跳转
 views/pages/demand-center.php                 需求广场 + 发布表单 + 详情 + Trace + 审核/承接/报价/关闭
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
-tests/demand-center.php                        repo/service 136 项
+tests/demand-center.php                        repo/service 137 项
 tests/demand-center-ui.php                     页面渲染 39 项
 ```
 
@@ -859,7 +859,7 @@ POST /demands/pay/notify/{provider}
 ## 25. 验收
 
 ```text
-php platform/tests/demand-center.php     136 PASS
+php platform/tests/demand-center.php     137 PASS
 php platform/tests/demand-center-ui.php  34 PASS
 php platform/tests/payment-live.php      14 PASS
 php platform/bin/verify.php               全量资产/质量门禁

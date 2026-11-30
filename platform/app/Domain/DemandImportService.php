@@ -203,10 +203,10 @@ final class DemandImportService
     }
 
     /** @param array<string,mixed> $viewer @return array<string,mixed> */
-    public function import(string $csv, array $viewer, string $filename = '', array $mapping = []): array
+    public function import(string $csv, array $viewer, string $filename = '', array $mapping = [], bool $draft = false): array
     {
         $parsed = $this->parse($csv, $mapping);
-        $sourceHash = hash('sha256', $csv . '|' . json_encode($mapping));
+        $sourceHash = hash('sha256', $csv . '|' . json_encode($mapping) . '|draft=' . ($draft ? '1' : '0'));
         $ownerId = (int) ($viewer['id'] ?? 0);
         if ($parsed['groups'] !== []) {
             try {
@@ -226,7 +226,7 @@ final class DemandImportService
                         'errors' => is_array($errors) ? $errors : [], 'rfqs' => $rfqs,
                         'groups' => (int) ($existing['groups_created'] ?? 0) + (int) ($existing['groups_duplicate'] ?? 0) + (int) ($existing['groups_failed'] ?? 0),
                         'rows' => (int) ($existing['total_rows'] ?? 0), 'merged' => 0,
-                        'batch_id' => (int) $existing['id'], 'idempotent' => true,
+                        'batch_id' => (int) $existing['id'], 'idempotent' => true, 'draft' => $draft,
                     ];
                 }
             } catch (Throwable) {
@@ -236,7 +236,7 @@ final class DemandImportService
         $created = 0; $duplicates = 0; $failed = 0; $errors = $parsed['errors']; $rfqs = []; $items = [];
         foreach ($parsed['groups'] as $group) {
             try {
-                $result = $this->service->publish($group, $viewer);
+                $result = $this->service->publish($group, $viewer, !$draft);
                 $isDuplicate = !empty($result['duplicate']);
                 if ($isDuplicate) { $duplicates++; } else { $created++; }
                 $rfqs[] = (string) $result['rfq_no'];
@@ -256,7 +256,7 @@ final class DemandImportService
                 try { $ins->execute([$batchId, $item['rfq_no'], mb_substr($item['title'], 0, 160), $item['status'], date('Y-m-d H:i:s')]); } catch (Throwable) { /* 单条审计失败不阻断 */ }
             }
         } catch (Throwable) { /* 审计表未就绪不阻断导入 */ }
-        return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows'], 'merged' => (int) ($parsed['merged'] ?? 0), 'batch_id' => $batchId, 'idempotent' => false];
+        return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows'], 'merged' => (int) ($parsed['merged'] ?? 0), 'batch_id' => $batchId, 'idempotent' => false, 'draft' => $draft];
     }
 
     /**
@@ -274,7 +274,7 @@ final class DemandImportService
             $rfqNo = (string) $rfqNo;
             $item = $items[$rfqNo] ?? null;
             if ($item === null) { $errors[] = $rfqNo . '：不属于该批次'; continue; }
-            if (!in_array((string) ($item['review_status'] ?? ''), ['pending', 'needs_changes'], true)) { $errors[] = $rfqNo . '：已审核/已授标，不可编辑'; continue; }
+            if (!in_array((string) ($item['review_status'] ?? ''), ['draft', 'pending', 'needs_changes'], true)) { $errors[] = $rfqNo . '：已审核/已授标，不可编辑'; continue; }
             foreach (['title' => '标题', 'category_key' => '品类', 'deadline' => '截止日'] as $field => $label) {
                 $new = trim((string) ($fields[$field] ?? ''));
                 if ($new === '') { continue; }
@@ -330,7 +330,7 @@ final class DemandImportService
             $rfqNo = (string) $rfqNo;
             $entry = $items[$rfqNo] ?? null;
             if ($entry === null) { $errors[] = $rfqNo . '：不属于该批次'; continue; }
-            if (!in_array((string) ($entry['item']['review_status'] ?? ''), ['pending', 'needs_changes'], true)) { $errors[] = $rfqNo . '：已审核/已授标，不可编辑'; continue; }
+            if (!in_array((string) ($entry['item']['review_status'] ?? ''), ['draft', 'pending', 'needs_changes'], true)) { $errors[] = $rfqNo . '：已审核/已授标，不可编辑'; continue; }
             foreach ($lineChanges as $lineNo => $fields) {
                 $lineNo = (int) $lineNo;
                 $line = $entry['lines'][$lineNo] ?? null;
@@ -417,7 +417,7 @@ final class DemandImportService
         $updated = 0; $skipped = 0;
         foreach ($data['items'] as $item) {
             $rfqNo = (string) ($item['rfq_no'] ?? '');
-            if ($rfqNo === '' || !in_array((string) ($item['review_status'] ?? ''), ['pending', 'needs_changes'], true)) { $skipped++; continue; }
+            if ($rfqNo === '' || !in_array((string) ($item['review_status'] ?? ''), ['draft', 'pending', 'needs_changes'], true)) { $skipped++; continue; }
             $now = date('Y-m-d H:i:s');
             if ($title !== '') { $this->pdo->prepare('UPDATE sc_rfq SET title=?,updated_at=? WHERE rfq_no=?')->execute([mb_substr($title, 0, 160), $now, $rfqNo]); }
             if ($category !== '') { $this->pdo->prepare('UPDATE sc_demand_profile SET category_key=?,updated_at=? WHERE rfq_no=?')->execute([mb_substr($category, 0, 60), $now, $rfqNo]); }

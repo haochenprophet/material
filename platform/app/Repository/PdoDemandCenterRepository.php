@@ -70,6 +70,7 @@ final class PdoDemandCenterRepository
     public function createDemand(array $input): array
     {
         $normalized = $this->normalizeDemand($input);
+        $draft = !empty($input['draft']);
         $credit = $this->creditSnapshot($normalized['buyer_id']);
 
         $own = !$this->pdo->inTransaction();
@@ -103,10 +104,10 @@ final class PdoDemandCenterRepository
                 $normalized['rfq_no'], $normalized['buyer_id'], $normalized['buyer_name'], $normalized['buyer_role'],
                 $normalized['category_key'], $normalized['spec_json'], $normalized['quality_requirements'],
                 $normalized['package_price'], $normalized['estimated_total'], $normalized['currency'], $normalized['datasheet_file_key'] !== '' ? $normalized['datasheet_file_key'] : null,
-                $credit['score'], $credit['level'], 'pending', '', null, null, null, '', null,
+                $credit['score'], $credit['level'], $draft ? 'draft' : 'pending', '', null, null, null, '', null,
                 $normalized['now'], $normalized['now'],
             ]);
-            $this->event($normalized['rfq_no'], 'submitted', $normalized['buyer_id'], $normalized['buyer_role'], '需求已提交平台审核', [
+            $this->event($normalized['rfq_no'], $draft ? 'draft_saved' : 'submitted', $normalized['buyer_id'], $normalized['buyer_role'], $draft ? '需求草稿已保存' : '需求已提交平台审核', [
                 'credit_score' => $credit['score'],
                 'line_count' => count($normalized['lines']),
             ]);
@@ -129,6 +130,23 @@ final class PdoDemandCenterRepository
         $stmt->execute([$rfqNo]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         return is_array($row) ? $this->castProfile($row) : null;
+    }
+
+    /** 草稿提交审核：仅发布方本人、仅 draft 状态。 */
+    public function submitDraft(string $rfqNo, int $buyerId): array
+    {
+        $rfqNo = strtoupper(trim($rfqNo));
+        if ($rfqNo === '' || $buyerId < 1) { throw new InvalidArgumentException('需求编号或用户非法'); }
+        $profile = $this->profile($rfqNo);
+        if ($profile === null) { throw new RuntimeException('需求草稿不存在'); }
+        if ((int) ($profile['buyer_id'] ?? 0) !== $buyerId) { throw new RuntimeException('只能提交自己创建的需求草稿'); }
+        if ((string) ($profile['review_status'] ?? '') !== 'draft') { throw new RuntimeException('该需求不是草稿状态'); }
+        $now = date('Y-m-d H:i:s');
+        $this->pdo->prepare("UPDATE " . self::PROFILE_TABLE . " SET review_status='pending',updated_at=? WHERE rfq_no=?")->execute([$now, $rfqNo]);
+        $this->event($rfqNo, 'submitted', $buyerId, (string) ($profile['buyer_role'] ?? 'buyer'), '需求草稿已提交平台审核', []);
+        $fresh = $this->profile($rfqNo);
+        if ($fresh === null) { throw new RuntimeException('提交后读取需求失败'); }
+        return $fresh;
     }
 
     /**

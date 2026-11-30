@@ -82,7 +82,7 @@ if (($model['import_batch'] ?? null) !== null) {
         . '<div class="table-wrap"><table class="trace-table"><thead><tr><th>需求编号</th><th>标题</th><th>品类</th><th>截止日</th><th>审核</th><th>状态</th></tr></thead><tbody>';
     foreach ($batchModel['items'] as $item) {
         $rfqNo = (string) $item['rfq_no'];
-        $editable = in_array((string) ($item['review_status'] ?? ''), ['pending', 'needs_changes'], true);
+        $editable = in_array((string) ($item['review_status'] ?? ''), ['draft', 'pending', 'needs_changes'], true);
         echo '<tr><td>' . $e($rfqNo) . '</td>'
             . '<td><input class="input" name="title[' . $e($rfqNo) . ']" value="' . $e($item['title']) . '" maxlength="160"' . ($editable ? '' : ' disabled') . '></td>'
             . '<td><input class="input" name="category_key[' . $e($rfqNo) . ']" value="' . $e($item['category_key'] ?: '') . '" maxlength="60"' . ($editable ? '' : ' disabled') . '></td>'
@@ -106,7 +106,7 @@ if (($model['import_batch'] ?? null) !== null) {
         . '<div class="table-wrap"><table class="trace-table"><thead><tr><th>需求</th><th>行</th><th>料号</th><th>名称</th><th>数量</th><th>单位</th><th>目标单价</th><th>到货日</th></tr></thead><tbody>';
     foreach ($batchModel['items'] as $item) {
         $rfqNo = (string) $item['rfq_no'];
-        $editable = in_array((string) ($item['review_status'] ?? ''), ['pending', 'needs_changes'], true);
+        $editable = in_array((string) ($item['review_status'] ?? ''), ['draft', 'pending', 'needs_changes'], true);
         foreach (($item['lines'] ?? []) as $line) {
             $ln = (int) ($line['line_no'] ?? 0);
             $prefix = 'line_';
@@ -289,6 +289,7 @@ if (!empty($model['can_publish'])) {
     echo '<div class="form-actions"><a class="btn" href="' . Cui::url('/demands/import/template') . '">下载标准 XLSX 模板</a><span class="hint">相同“需求标题”自动合并；自动识别常见表头别名与逗号/分号/制表符；可一次选多份同表头文档；Word 表格优先；PDF 仅支持文本层。</span></div>';
     echo '<label class="filter-group demand-wide"><span>需求文档（&#8804;8MB/份；CSV / XLSX / DOCX / PDF / TXT，可多选）</span><input class="input" type="file" name="csv_file[]" multiple accept=".csv,.xlsx,.docx,.pdf,.txt,text/csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>';
     echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
+    echo '<label class="filter-group"><span><input type="checkbox" name="draft" value="1"> 仅保存草稿（不提交平台审核，可在「我发布的」稍后提交）</span></label>';
     echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . '</div></form>';
     echo '</details></section>';
 } else {
@@ -728,6 +729,12 @@ if ($detail === null) {
     if ($isOwner && (string) $rfq['status'] === 'open') {
         echo '<div class="demand-block"><h3>成交推进</h3><p class="hint">供应商报价后，进入 RFQ 页面比价、授标；授标成功会自动生成订单并回写本需求 Trace。</p>'
             . '<a class="btn btn-primary" href="' . $e('/buyer/rfqs?rfq_no=' . rawurlencode((string) $rfq['rfq_no'])) . '">进入比价 / 授标</a></div>';
+    }
+    if ($isOwner && (string) ($profile['review_status'] ?? '') === 'draft') {
+        echo '<div class="demand-block"><h3>需求草稿</h3><p class="hint">草稿尚未提交平台审核；提交后进入审核队列。</p>'
+            . '<form method="post" action="' . Cui::url('/demands/draft/submit') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="rfq_no" value="' . $e($rfq['rfq_no']) . '">'
+            . CuiButton::render(['label' => '提交平台审核', 'variant' => 'primary', 'type' => 'submit']) . '</form></div>';
     }
     if (($isOwner || !empty($model['can_review'])) && (string) $rfq['status'] !== 'closed') {
         echo '<div class="demand-block"><h3>关闭需求</h3><form method="post" action="' . Cui::url('/demands/close') . '" class="demand-inline-form">' . Cui::csrfField()

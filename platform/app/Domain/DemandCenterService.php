@@ -7,6 +7,7 @@ declare(strict_types=1);
 final class DemandCenterService
 {
     public const REVIEW_LABELS = [
+        'draft' => '草稿',
         'pending' => '待平台审核',
         'approved' => '已公开',
         'rejected' => '已驳回',
@@ -214,7 +215,7 @@ final class DemandCenterService
     }
 
     /** @param array<string,mixed> $input @param array<string,mixed> $viewer */
-    public function publish(array $input, array $viewer): array
+    public function publish(array $input, array $viewer, bool $submit = true): array
     {
         if ((int) ($viewer['id'] ?? 0) < 1) {
             throw new RuntimeException('请先使用平台账号登录后发布需求');
@@ -222,15 +223,30 @@ final class DemandCenterService
         $input['buyer_id'] = (int) ($viewer['id'] ?? 0);
         $input['buyer_name'] = (string) ($viewer['name'] ?? '');
         $input['buyer_role'] = (string) ($viewer['role'] ?? 'buyer');
+        $input['draft'] = !$submit;
         $creditAmount = 0.0;
         foreach ((array) ($input['lines'] ?? []) as $line) { $creditAmount += (float) ($line['quantity'] ?? 0) * (float) ($line['target_price'] ?? 0); }
         (new DemandCreditControlService($this->repository->connection()))->assertCanTransact((int) $input['buyer_id'], $creditAmount);
         $result = $this->repository->createDemand($input);
         $rfqNo = (string) $result['rfq_no'];
         $buyerId = (int) $result['profile']['buyer_id'];
+        if (!$submit) {
+            $this->notify($buyerId, '', $rfqNo, 'draft_saved', '需求草稿已保存', '可在「我发布的」中继续编辑并提交审核。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:draft:' . $rfqNo);
+            return $result;
+        }
         $this->notify($buyerId, '', $rfqNo, 'submitted', '需求已提交审核', '平台审核通过后会进入需求广场。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:submitted:' . $rfqNo);
         $this->notify(0, 'admin', $rfqNo, 'review_pending', '新需求待审核', (string) $result['profile']['buyer_name'] . ' 提交了需求：' . (string) $result['rfq']['title'], '/demands?tab=review&rfq_no=' . rawurlencode($rfqNo), 'demand:review_pending:' . $rfqNo);
         return $result;
+    }
+
+    public function submitDraft(string $rfqNo, array $viewer): array
+    {
+        $buyerId = (int) ($viewer['id'] ?? 0);
+        if ($buyerId < 1) { throw new RuntimeException('请先登录'); }
+        $profile = $this->repository->submitDraft($rfqNo, $buyerId);
+        $this->notify($buyerId, '', $rfqNo, 'submitted', '需求已提交审核', '平台审核通过后会进入需求广场。', '/demands?tab=mine&rfq_no=' . rawurlencode($rfqNo), 'demand:submitted:' . $rfqNo);
+        $this->notify(0, 'admin', $rfqNo, 'review_pending', '新需求待审核', (string) ($profile['buyer_name'] ?? '') . ' 提交了需求', '/demands?tab=review&rfq_no=' . rawurlencode($rfqNo), 'demand:review_pending:' . $rfqNo);
+        return $profile;
     }
 
     public function review(string $rfqNo, string $decision, string $note, array $viewer, bool $override = false): array
