@@ -1,0 +1,158 @@
+/*
+ * patent-sys / material platform — 多语言 UI 样式
+ *
+ * 只负责两件事：
+ *   1. 顶部语言菜单（<details> 原生下拉，无 JS）
+ *   2. RTL（阿语）方向修正
+ *
+ * 依赖 app.css 的现有变量/类名，不覆盖布局，只做增量。
+ */
+
+/* ------------------------------------------------------------ 顶部语言菜单 */
+
+.lang-switch {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.lang-switch > summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 999px;
+    background: #fff;
+    color: inherit;
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.lang-switch > summary::-webkit-details-marker {
+    display: none;
+}
+
+.lang-switch > summary:hover,
+.lang-switch[open] > summary {
+    border-color: rgba(0, 0, 0, 0.28);
+}
+
+.lang-switch .lang-code,
+.lang-menu .lang-code {
+    display: inline-block;
+    min-width: 24px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.lang-switch .lang-name {
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lang-switch .lang-menu {
+    position: absolute;
+    z-index: 60;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 210px;
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+.lang-switch .lang-menu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.lang-switch .lang-menu a:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.lang-switch .lang-menu a.active {
+    background: rgba(0, 0, 0, 0.07);
+    font-weight: 600;
+}
+
+.lang-switch .lang-menu .lang-label {
+    flex: 1 1 auto;
+}
+
+.lang-switch .lang-menu .lang-en {
+    flex: 0 0 auto;
+    font-size: 11px;
+    opacity: 0.55;
+}
+
+/* 侧栏语言分组：复用 .side-item，仅收尾 */
+.side-lang {
+    margin-top: 4px;
+}
+
+.side-lang .side-item .lang-code {
+    display: none;
+}
+
+/* ---------------------------------------------------------------- RTL ---- */
+
+[dir="rtl"] body {
+    text-align: right;
+}
+
+[dir="rtl"] .lang-switch .lang-menu {
+    right: auto;
+    left: 0;
+}
+
+[dir="rtl"] .app-menu,
+[dir="rtl"] .app-header {
+    direction: rtl;
+}
+
+[dir="rtl"] .app-footer,
+[dir="rtl"] .bottom-nav {
+    direction: rtl;
+}
+
+/* 图标/箭头方向翻转 */
+[dir="rtl"] .side-item .ic,
+[dir="rtl"] .app-menu-item .ic {
+    transform: scaleX(-1);
+}
+
+/* 数字与金额保持从左到右，避免 "100 ر.س." 显示错乱 */
+[dir="rtl"] .money,
+[dir="rtl"] .price,
+[dir="rtl"] .num,
+[dir="rtl"] .kpi-value {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+@media (max-width: 720px) {
+    .lang-switch > summary .lang-name {
+        display: none;
+    }
+}

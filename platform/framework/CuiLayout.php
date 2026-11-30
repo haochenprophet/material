@@ -20,7 +20,7 @@ final class CuiLayout
         $active = (string) ($o['active'] ?? '');
         $variant = (string) ($o['variant'] ?? 'buyer');
         $layout = (string) ($o['layout'] ?? 'app');
-        $description = (string) ($o['description'] ?? '格物致知 · 分布式物料管理与交易平台');
+        $description = (string) ($o['description'] ?? t('layout.description'));
         $path = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
         $robots = (string) ($o['robots'] ?? self::robotsForPath($path));
         $canonical = (string) ($o['canonical'] ?? Cui::absoluteUrl($path));
@@ -33,8 +33,10 @@ final class CuiLayout
         if (!headers_sent()) {
             header('Content-Type: text/html; charset=UTF-8');
         }
-        echo '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">';
+        echo '<!doctype html><html lang="' . CuiHtml::e(I18n::locale()) . '" dir="' . CuiHtml::e(I18n::dir()) . '"><head><meta charset="utf-8">';
         echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
+        // 多语言 SEO：hreflang 互指 + x-default
+        echo I18n::headLinks();
         echo '<meta name="theme-color" content="' . CuiHtml::e(CuiTheme::themeColor()) . '">';
         echo '<meta name="description" content="' . CuiHtml::e($description) . '">';
         echo '<link rel="canonical" href="' . CuiHtml::e($canonical) . '">';
@@ -51,12 +53,13 @@ final class CuiLayout
         echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/app.css')) . '">';
         echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/app-extra.css')) . '">';
         echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/spec-facets.css')) . '">';
+        echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/i18n.css')) . '">';
         echo '<link rel="manifest" href="' . CuiHtml::e(Cui::url('/manifest.webmanifest')) . '">';
         echo '<link rel="icon" type="image/svg+xml" href="' . CuiHtml::e(Cui::asset('img/app-icon.svg')) . '">';
         echo '<link rel="apple-touch-icon" href="' . CuiHtml::e(Cui::asset('img/app-icon.svg')) . '">';
         echo '</head><body class="' . CuiHtml::e($bodyClass) . '" data-release="' . CuiHtml::e(APP_RELEASE_ID) . '" data-version="' . CuiHtml::e(APP_VERSION) . '">';
         echo CuiIcon::sprite();
-        echo '<a class="skip-link" href="#main">跳到主内容</a>';
+        echo '<a class="skip-link" href="#main">' . te('layout.skip') . '</a>';
 
         if ($layout === 'app') {
             echo '<div class="app-shell">';
@@ -76,7 +79,7 @@ final class CuiLayout
     public static function end(): void
     {
         if (self::$layout === 'app') {
-            echo '<footer class="app-footer">' . CuiHtml::e(APP_NAME) . ' · v' . CuiHtml::e(APP_VERSION) . ' · release ' . CuiHtml::e(APP_RELEASE_ID) . ' · <a href="' . Cui::url('/accessibility') . '">无障碍</a></footer>';
+            echo '<footer class="app-footer">' . CuiHtml::e(APP_NAME) . ' · v' . CuiHtml::e(APP_VERSION) . ' · release ' . CuiHtml::e(APP_RELEASE_ID) . ' · <a href="' . Cui::url('/accessibility') . '">' . te('layout.accessibility') . '</a></footer>';
             echo '</main>';
             echo CuiBottomNav::render(self::$active, self::$variant);
             echo '</div></div>';
@@ -85,6 +88,7 @@ final class CuiLayout
         }
         if (self::$layout === 'app') { echo IssueFeedbackFab::render(); }
         echo '<div id="toast" class="toast" role="status" aria-live="polite"></div>';
+        echo I18n::jsPayload(['layout.skip', 'layout.language']);
         echo '<script src="' . CuiHtml::e(Cui::asset('js/app.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/trade.js')) . '" defer></script>';
         echo '<script src="' . CuiHtml::e(Cui::asset('js/commerce.js')) . '" defer></script>';

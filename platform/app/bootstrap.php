@@ -57,6 +57,9 @@ require_once FRAMEWORK_PATH . '/CuiHtml.php';
 require_once FRAMEWORK_PATH . '/Cui.php';
 require_once FRAMEWORK_PATH . '/CuiTheme.php';
 require_once FRAMEWORK_PATH . '/CuiIcon.php';
+require_once FRAMEWORK_PATH . '/GeoIp.php';
+require_once FRAMEWORK_PATH . '/I18n.php';
+require_once FRAMEWORK_PATH . '/i18n-helpers.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     ini_set('session.use_strict_mode', '1');
@@ -97,6 +100,12 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style
 if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
     header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
 }
+
+// 语言解析必须在这里完成：
+//   - 会话已启动，可读到登录用户注册的国家/地区；
+//   - CSP_NONCE 已定义，jsPayload() 才能注入带 nonce 的脚本；
+//   - 还没有任何 HTML 输出，header()/setcookie() 仍然有效。
+I18n::boot();
 
 set_exception_handler(static function (Throwable $e): void {
     $log = STORAGE_PATH . '/logs/error.log';
