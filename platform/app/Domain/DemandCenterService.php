@@ -249,6 +249,27 @@ final class DemandCenterService
         return $profile;
     }
 
+    /**
+     * 批量提交草稿：逐条校验归属与状态，单条失败不阻断其它草稿。
+     * @param array<int,string> $rfqNos
+     * @return array{submitted:int,errors:array<int,string>}
+     */
+    public function submitDraftBatch(array $rfqNos, array $viewer): array
+    {
+        $submitted = 0;
+        $errors = [];
+        foreach (array_values(array_unique(array_map(static fn ($no): string => strtoupper(trim((string) $no)), $rfqNos))) as $rfqNo) {
+            if ($rfqNo === '') { continue; }
+            try {
+                $this->submitDraft($rfqNo, $viewer);
+                $submitted++;
+            } catch (Throwable $e) {
+                $errors[] = $rfqNo . '：' . UserError::message($e, '提交失败');
+            }
+        }
+        return ['submitted' => $submitted, 'errors' => $errors];
+    }
+
     public function review(string $rfqNo, string $decision, string $note, array $viewer, bool $override = false): array
     {
         if ((string) ($viewer['role'] ?? '') !== 'admin') {

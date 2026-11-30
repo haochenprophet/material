@@ -330,6 +330,16 @@ final class DemandCenterAction
                 $service->recordRecommendationClick($rfqNo, $supplierId, $viewer);
                 Cui::flash('demand_notice', '已记录你对推荐供应商的关注，平台会持续优化匹配');
                 $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo) . '#demand-detail';
+            } elseif ($path === '/demands/draft/submit-batch' && $method === 'POST') {
+                $batchId = (int) ($_POST['batch_id'] ?? 0);
+                $batch = (new DemandImportService($service, Database::pdo()))->batch($batchId, $viewer);
+                $rfqNos = [];
+                foreach ((array) ($batch['items'] ?? []) as $item) {
+                    if ((string) ($item['review_status'] ?? '') === 'draft') { $rfqNos[] = (string) ($item['rfq_no'] ?? ''); }
+                }
+                $result = $service->submitDraftBatch($rfqNos, $viewer);
+                Cui::flash('demand_notice', '批量提交草稿：成功 ' . (int) $result['submitted'] . ' 条' . ($result['errors'] !== [] ? '，失败 ' . count($result['errors']) . ' 条' : ''));
+                $redirect = '/demands?tab=mine&batch_id=' . $batchId . '#import-batch';
             } elseif ($path === '/demands/draft/submit' && $method === 'POST') {
                 $profile = $service->submitDraft((string) ($_POST['rfq_no'] ?? ''), $viewer);
                 Cui::flash('demand_notice', '需求草稿已提交平台审核：' . (string) ($profile['rfq_no'] ?? ''));

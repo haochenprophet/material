@@ -66,6 +66,13 @@ if ($importResult !== null) {
 if (($model['import_batch'] ?? null) !== null) {
     $batchModel = $model['import_batch'];
     echo '<div class="service-panel" id="import-batch"><div class="section-head"><h2>导入批次 #' . (int) ($batchModel['batch']['id'] ?? 0) . ' 逐条编辑</h2><span>' . count($batchModel['items'] ?? []) . ' 条需求</span></div>';
+    $batchDraftCount = 0;
+    foreach ((array) ($batchModel['items'] ?? []) as $batchItem) { if ((string) ($batchItem['review_status'] ?? '') === 'draft') { $batchDraftCount++; } }
+    if ($batchDraftCount > 0) {
+        echo '<div class="form-actions"><form method="post" action="' . Cui::url('/demands/draft/submit-batch') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
+            . CuiButton::render(['label' => '批量提交 ' . $batchDraftCount . ' 条草稿审核', 'variant' => 'primary', 'type' => 'submit']) . '</form></div>';
+    }
     $batchPreview = isset($_SESSION['demand_import_batch_preview']) && (int) ($_SESSION['demand_import_batch_preview']['batch_id'] ?? 0) === (int) ($batchModel['batch']['id'] ?? 0) ? $_SESSION['demand_import_batch_preview'] : null;
     if ($batchPreview !== null) {
         echo '<div class="alert alert-warn"><b>差异预览：</b>确认后才写库。</div>';
