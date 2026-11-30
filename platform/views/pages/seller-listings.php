@@ -17,6 +17,7 @@ echo CuiPageHeader::render([
     'subtitle' => '待审核/已上架/已驳回全状态；上架后才进入公开目录。',
     'actions' => [CuiButton::render(['label' => '提报物料', 'variant' => 'primary', 'href' => '/seller/listings/new'])],
 ]);
+echo CuiSectionSearch::render('listings', '', '搜索在售物料标题 / 描述');
 if ($ok !== null) {
     echo '<div class="alert alert-ok">' . CuiHtml::e($ok) . '</div>';
 }

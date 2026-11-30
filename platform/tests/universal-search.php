@@ -37,6 +37,8 @@ $pdo->exec("CREATE TABLE store (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT,
 $pdo->exec("CREATE TABLE category (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, name TEXT, level INTEGER, path TEXT, sort INTEGER, status TEXT)");
 $pdo->exec("CREATE TABLE sc_customer (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, name TEXT, customer_type TEXT, status TEXT, email TEXT, phone TEXT, note TEXT)");
 $pdo->exec("CREATE TABLE sc_notification_outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT, template TEXT, recipient TEXT, subject TEXT, status TEXT)");
+$pdo->exec("CREATE TABLE listing (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, description TEXT, status TEXT, price REAL, currency TEXT)");
+$pdo->exec("CREATE TABLE sc_seller_order_read (id INTEGER PRIMARY KEY AUTOINCREMENT, seller_id INTEGER, order_no TEXT, status TEXT, total REAL, buyer_name TEXT)");
 $pdo->exec("INSERT INTO sc_rfq (rfq_no,requirement_no,title,status,deadline,buyer_id) VALUES ('RFQ-A','REQ-A','连接器年度采购','open','2026-12-31',7),('RFQ-B','REQ-B','连接器保密需求','draft','2026-12-31',8)");
 $pdo->exec("INSERT INTO sc_demand_profile (rfq_no,buyer_id,buyer_name,review_status) VALUES ('RFQ-A',7,'采购张工','approved'),('RFQ-B',8,'其它买家','pending')");
 $pdo->exec("INSERT INTO sc_supplier (code,name,supplier_type,status,rating,lead_days,email,phone,note) VALUES ('S1','华强北连接器','manufacturer','active',4.8,3,'s1@example.com','13800000001','连接器')");
@@ -58,6 +60,8 @@ $pdo->exec("INSERT INTO store (name,slug,description,status,rating) VALUES ('搜
 $pdo->exec("INSERT INTO category (code,name,level,path,sort,status) VALUES ('connector','连接器',1,'/connector',1,'active')");
 $pdo->exec("INSERT INTO sc_customer (code,name,customer_type,status,email,phone,note) VALUES ('C-1','连接器客户','buyer','active','c1@example.com','13800000002','连接器')");
 $pdo->exec("INSERT INTO sc_notification_outbox (channel,template,recipient,subject,status) VALUES ('email','demand_review','buyer@example.com','连接器需求待审核','queued')");
+$pdo->exec("INSERT INTO listing (title,description,status,price,currency) VALUES ('连接器现货','TE 连接器 5000 个','active',1.5,'CNY')");
+$pdo->exec("INSERT INTO sc_seller_order_read (seller_id,order_no,status,total,buyer_name) VALUES (9,'SO-SELLER-1','paid',1000,'采购张工')");
 $pdo->exec("INSERT INTO api_token (client_name,scopes_json,status) VALUES ('连接器集成','[\"read\"]','active')");
 $pdo->exec("INSERT INTO sc_service_ticket (ticket_no,subject,description,status,priority,user_id,assignee_user_id) VALUES ('T-1','连接器售后','连接器损坏','open','high',7,8)");
 $pdo->exec("INSERT INTO sc_message (conversation_id,sender_user_id,body,created_at) VALUES ('C-1',7,'连接器报价已发','2026-12-01')");
@@ -137,6 +141,8 @@ us_check('客户搜索仅管理员', ($service->search('连接器', 'customers',
 us_check('通知队列仅管理员', ($service->search('连接器', 'notification_queue', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'notification_queue', $buyer, 10)['total'] ?? 0) === 0);
 $help = $service->search('发票', 'help', $buyer, 10);
 us_check('帮助中心静态搜索', ($help['total'] ?? 0) >= 1 && str_contains((string) ($help['items'][0]['url'] ?? ''), '/finance/invoices'));
+us_check('在售物料公开搜索', ($service->search('连接器', 'listings', $buyer, 10)['total'] ?? 0) === 1);
+us_check('卖家订单仅卖家/管理员', ($service->search('SO-SELLER', 'seller_orders', $seller, 10)['total'] ?? 0) === 1 && ($service->search('SO-SELLER', 'seller_orders', $buyer, 10)['total'] ?? 0) === 0);
 $headerHtml = CuiHeader::render('', 'home');
 us_check('主菜单已移除搜索物料入口', preg_match('/<a[^>]+class="app-menu-item[^"]*"[^>]+href="\/search"/', $headerHtml) !== 1 && str_contains($headerHtml, '/search/all'));
 $bottomItems = CuiBottomNav::items('buyer');

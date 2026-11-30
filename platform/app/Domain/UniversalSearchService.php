@@ -45,6 +45,8 @@ final class UniversalSearchService
             'customers' => ['label' => '客户', 'icon' => 'user'],
             'notification_queue' => ['label' => '通知队列', 'icon' => 'alert'],
             'help' => ['label' => '帮助', 'icon' => 'file'],
+            'listings' => ['label' => '在售物料', 'icon' => 'box'],
+            'seller_orders' => ['label' => '卖家订单', 'icon' => 'list'],
         ];
     }
 
@@ -86,13 +88,15 @@ final class UniversalSearchService
             'customers' => ['/customers'],
             'notification_queue' => ['/admin/notifications'],
             'help' => ['/service', '/support', '/developers'],
+            'listings' => ['/shops', '/p/*', '/seller/listings', '/seller'],
+            'seller_orders' => ['/seller/orders'],
         ];
         $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation'];
         $rows = [];
         foreach (self::scopes() as $key => $meta) {
             $rows[] = ['scope' => $key, 'label' => $meta['label'], 'sections' => $sections[$key] ?? [], 'permission' => in_array($key, $restricted, true) ? '受限' : '公开/本人'];
         }
-        return ['scope_count' => count($rows), 'sections_count' => count($sections), 'rows' => $rows, 'uncovered_menu_hints' => ['/admin', '/analytics', '/account', '/seller/workbench']];
+        return ['scope_count' => count($rows), 'sections_count' => count($sections), 'rows' => $rows, 'uncovered_menu_hints' => ['/admin', '/analytics', '/account']];
     }
 
     public function __construct(private readonly PDO $pdo)
@@ -208,6 +212,8 @@ final class UniversalSearchService
             'customers' => $this->customers($q, $viewer, $limit),
             'notification_queue' => $this->notificationQueue($q, $viewer, $limit),
             'help' => $this->help($q, $limit),
+            'listings' => $this->listings($q, $limit),
+            'seller_orders' => $this->sellerOrders($q, $viewer, $limit),
             default => [],
         };
     }
@@ -706,8 +712,7 @@ final class UniversalSearchService
 
     /** @return array<int,array<string,mixed>> */
     private function help(string $q, int $limit): array
-    {
-        $topics = [
+    {        $topics = [
             ['title' => 'BOM 批量配单', 'url' => '/bom', 'keywords' => 'BOM 上传 配单 缺料 替代 齐套率 报价'],
             ['title' => '需求发布与审核', 'url' => '/demands', 'keywords' => '需求 发布 RFQ 审核 报价 承接 文档上传 批量导入 草稿'],
             ['title' => '询价与报价', 'url' => '/buyer/rfqs', 'keywords' => 'RFQ 询价 报价 比价 授标 拆单'],
@@ -733,6 +738,35 @@ final class UniversalSearchService
                 $out[] = $this->item('help', $topic['url'], $topic['title'], '帮助中心 · ' . $topic['keywords'], $topic['url'], '帮助');
             }
             if (count($out) >= $limit) { break; }
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function listings(string $q, int $limit): array
+    {
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,title,description,status,price,currency FROM listing WHERE (title LIKE ? OR description LIKE ?) AND status='active' ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('listings', (string) ($row['id'] ?? ''), (string) ($row['title'] ?? ''), mb_substr((string) ($row['description'] ?? ''), 0, 80) . ' · ' . (string) ($row['currency'] ?? 'CNY') . ' ' . number_format((float) ($row['price'] ?? 0), 2), '/p/' . (int) ($row['id'] ?? 0), (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function sellerOrders(string $q, ?array $viewer, int $limit): array
+    {
+        $uid = (int) ($viewer['id'] ?? 0);
+        $role = (string) ($viewer['role'] ?? '');
+        if ($uid < 1 || !in_array($role, ['seller', 'admin'], true)) { return []; }
+        $like = $this->like($q);
+        $stmt = $this->pdo->prepare("SELECT id,order_no,status,total,buyer_name FROM sc_seller_order_read WHERE (order_no LIKE ? OR buyer_name LIKE ?) AND (seller_id=" . $uid . " OR " . ($role === 'admin' ? '1' : '0') . ") ORDER BY id DESC LIMIT " . $limit);
+        $stmt->execute([$like, $like]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $out[] = $this->item('seller_orders', (string) ($row['order_no'] ?? ''), (string) ($row['order_no'] ?? ''), (string) ($row['buyer_name'] ?? '') . ' · ' . number_format((float) ($row['total'] ?? 0), 2) . ' · ' . (string) ($row['status'] ?? ''), '/seller/orders', (string) ($row['status'] ?? ''));
         }
         return $out;
     }

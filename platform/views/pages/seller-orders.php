@@ -24,6 +24,7 @@ echo CuiPageHeader::render([
     'subtitle' => '只读卖家订单读模型：按卖家聚合并脱敏买家信息，不直连买家分片。',
     'actions' => [CuiButton::render(['label' => '返回工作台', 'icon' => 'back', 'href' => '/seller'])],
 ]);
+echo CuiSectionSearch::render('seller_orders', '', '搜索订单号 / 买家');
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $data['stats']['orders'] . '</b><span>订单</span><em>orders</em></div>'
     . '<div class="kpi"><b>¥' . number_format((float) $data['stats']['gmv'], 2) . '</b><span>GMV</span><em>合计</em></div>'
     . '<div class="kpi"><b>' . (int) $data['stats']['pending'] . '</b><span>待处理</span><em>pending</em></div>'

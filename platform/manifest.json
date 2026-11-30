@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T01:31:25+08:00",
+    "generated_at": "2026-12-01T01:37:41+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1902,9 +1902,9 @@
             "mtime": "2026-11-26T19:45:56+08:00"
         },
         "app/Domain/UniversalSearchService.php": {
-            "size": 46797,
-            "sha256": "208d4f04296e7189dd10bc80865c7e24a4a1a5e658062325d4ce98876e99fbdf",
-            "mtime": "2026-12-01T01:30:01+08:00"
+            "size": 49106,
+            "sha256": "530b0ddf10437ec994fd0dfec77975720f92c46da50bc2af3fd670bff32421b3",
+            "mtime": "2026-12-01T01:36:14+08:00"
         },
         "app/Domain/ViewportBudget.php": {
             "size": 2457,
@@ -6169,7 +6169,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T01:26:38+08:00"
+            "mtime": "2026-12-01T01:32:00+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7247,9 +7247,9 @@
             "mtime": "2026-11-26T17:21:07+08:00"
         },
         "docs/SEARCH-SYSTEM.md": {
-            "size": 6756,
-            "sha256": "d4ac64112bb051802e769a022178830f484c8a51324c73e008f1d37fd93ab8f4",
-            "mtime": "2026-12-01T01:30:01+08:00"
+            "size": 7013,
+            "sha256": "fcbce1a09d0ba108959d3862ebed5ddeab2ca80e38998bf0a8d1283748fc8787",
+            "mtime": "2026-12-01T01:36:15+08:00"
         },
         "docs/SECRETS-ENCRYPTION.md": {
             "size": 637,
@@ -9917,9 +9917,9 @@
             "mtime": "2026-11-27T10:34:54+08:00"
         },
         "tests/universal-search.php": {
-            "size": 20625,
-            "sha256": "45714d7e8d485b7f7a2f13cda7605627a0c7f2d49a6885e481a60b17d55cae92",
-            "mtime": "2026-12-01T01:29:45+08:00"
+            "size": 21553,
+            "sha256": "1543a63430a097e3bb0c6f8fbf1704acd66a097926503b6dbd8ba0aa5e0a9dee",
+            "mtime": "2026-12-01T01:35:58+08:00"
         },
         "tests/upload-security.php": {
             "size": 2182,
@@ -10552,19 +10552,19 @@
             "mtime": "2026-11-30T01:10:27+08:00"
         },
         "views/pages/seller-listings.php": {
-            "size": 2166,
-            "sha256": "185457a1f4f97a5263608f0fb81c6ebe8db4b9711d4d459b11d5f2df75040c8a",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 2250,
+            "sha256": "ad797d746774c23ca7cdf82944ba068f21bb77e9ffd6ca681d10b23fb4d4b8a8",
+            "mtime": "2026-12-01T01:36:08+08:00"
         },
         "views/pages/seller-orders.php": {
-            "size": 3265,
-            "sha256": "d77175f611b9b0b5911808c1997de53b00fd0b10d4e1a49d1e25c9982dab21a0",
-            "mtime": "2026-11-28T18:24:28+08:00"
+            "size": 3345,
+            "sha256": "bccb1df9a9dd0cfa5f5c8f0b9d17bdc16c5d5f1a3708a9c15cac5768461454ba",
+            "mtime": "2026-12-01T01:36:08+08:00"
         },
         "views/pages/seller-workbench.php": {
-            "size": 6534,
-            "sha256": "2fc3c040890f55f361f7961870c29440e59b37735eb6248095ec484f00849eca",
-            "mtime": "2026-11-29T21:01:11+08:00"
+            "size": 6618,
+            "sha256": "85cd87a998faf8fc58ad5f3de213c10f58235c72ea149940aa619030d0632f18",
+            "mtime": "2026-12-01T01:36:08+08:00"
         },
         "views/pages/seller.php": {
             "size": 14662,

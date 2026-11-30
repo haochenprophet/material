@@ -51,6 +51,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '卖家订单', 'href' => '/seller/orders']),
     ],
 ]);
+echo CuiSectionSearch::render('listings', '', '搜索在售物料标题 / 描述');
 if (!$dbReady) {
     echo '<div class="alert alert-info">演示模式未配置数据库：工作台只展示空态与入口。</div>';
 } elseif ($storeId === null && !Auth::can('admin.view')) {
