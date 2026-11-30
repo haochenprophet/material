@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T03:02:08+08:00",
+    "generated_at": "2026-12-01T03:08:05+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1922,9 +1922,9 @@
             "mtime": "2026-12-01T03:00:07+08:00"
         },
         "app/Domain/UniversalSearchService.php": {
-            "size": 51714,
-            "sha256": "eb8dac75b787dd5f83f0d54a3a3bb519ea9c89a871df9768719eb114cc901042",
-            "mtime": "2026-12-01T02:03:20+08:00"
+            "size": 52589,
+            "sha256": "55f82b8e0457e3c7892d11b73f964c9a3e528d1de529a8f7e8b6747fb13f4035",
+            "mtime": "2026-12-01T03:06:18+08:00"
         },
         "app/Domain/ViewportBudget.php": {
             "size": 2457,
@@ -6219,7 +6219,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T02:56:58+08:00"
+            "mtime": "2026-12-01T03:02:39+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7297,9 +7297,9 @@
             "mtime": "2026-11-26T17:21:07+08:00"
         },
         "docs/SEARCH-SYSTEM.md": {
-            "size": 8046,
-            "sha256": "96257c26e130c7e4e03bbcf20497ebf045a74f82a1d20b7dc2a0fe8121d0cf92",
-            "mtime": "2026-12-01T03:00:29+08:00"
+            "size": 8118,
+            "sha256": "9b0d97667e793ab2c32debbef13e5740ac20563b96165bba31fffbe3249577d0",
+            "mtime": "2026-12-01T03:06:23+08:00"
         },
         "docs/SECRETS-ENCRYPTION.md": {
             "size": 637,
@@ -9967,9 +9967,9 @@
             "mtime": "2026-11-27T10:34:54+08:00"
         },
         "tests/universal-search.php": {
-            "size": 23389,
-            "sha256": "44714d31dfa7d568660b76e9beecb41bfaed0f56cdea2bf47ab8f1eec3b011c3",
-            "mtime": "2026-12-01T03:00:14+08:00"
+            "size": 23618,
+            "sha256": "828abaec0cd45bf6974e645b5660e9c8929fea52076a841e4119a704f08e3daa",
+            "mtime": "2026-12-01T03:06:08+08:00"
         },
         "tests/upload-security.php": {
             "size": 2182,

@@ -116,6 +116,8 @@ us_check('全站合并多来源', ($all['total'] ?? 0) >= 4 && ($all['scope'] ??
 us_check('空关键词不查询', ($service->search('', 'all', $buyer, 10)['total'] ?? -1) === 0);
 $noResult = $service->search('不存在的料号XYZ', 'all', $buyer, 10);
 us_check('零结果返回建议字段', ($noResult['total'] ?? -1) === 0 && array_key_exists('suggestions', $noResult) && is_array($noResult['suggestions']));
+$helpSuggest = $service->search('BOM', 'stores', $buyer, 10);
+us_check('零结果建议包含帮助主题', ($helpSuggest['total'] ?? -1) === 0 && in_array('BOM 批量配单', (array) ($helpSuggest['suggestions'] ?? []), true));
 $logger = new UniversalSearchEventLogger($pdo);
 $logger->log('连接器', 'all', 3, $buyer, 12.5);
 $logger->log('连接器', 'demands', 1, $buyer, 8.0);

@@ -145,7 +145,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 
 同分保持 provider 原顺序；单 scope 与全站聚合均使用同一排序。
 
-零结果时返回 `suggestions`（来自物料搜索建议），页面展示“试试”关键词。
+零结果时返回 `suggestions`（物料搜索建议 + 帮助主题 + scope 名称），页面展示“试试”关键词。
 
 单 scope 结果支持 `page` + `limit`：
 
@@ -159,7 +159,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    43 PASS
+tests/universal-search.php    44 PASS
 ```
 
 覆盖：
@@ -190,7 +190,7 @@ tests/universal-search.php    43 PASS
 - 商家/店铺公开；
 - 搜索结果按标题相关度排序；
 - 搜索结果分页；
-- 零结果返回建议字段；
+- 零结果返回建议字段（物料词典 + 帮助主题 + scope 名称）；
 - 搜索覆盖矩阵；
 - 品类公开、客户/通知队列管理员；
 - 静态帮助主题搜索；
