@@ -38,8 +38,7 @@ $localesDir = dirname(__DIR__) . '/i18n/locales';
 $ui = [];
 foreach ($codes as $code) {
     $file = $localesDir . '/' . $code . '.php';
-    $data = is_file($file) ? include $file : [];
-    $ui[$code] = is_array($data) ? $data : [];
+    $ui[$code] = I18n::uiDict($code);
 }
 $baseKeys = array_keys($ui[$source]);
 foreach ($codes as $code) {

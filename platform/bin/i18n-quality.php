@@ -165,8 +165,7 @@ echo "阻断项合计（不含同值多键/粘合空格）: {$total}\n";
 $master = I18n::loadPhrases('');
 $uiMaster = [];
 foreach (I18n::codes() as $code) {
-    $file = dirname(__DIR__) . '/i18n/locales/' . $code . '.php';
-    $uiMaster[$code] = is_file($file) ? array_keys((array) include $file) : [];
+    $uiMaster[$code] = array_keys(I18n::uiDict($code));
 }
 $baseKeys = $uiMaster[(string) I18n::config()['default']] ?? [];
 if ($baseKeys !== []) {

@@ -304,14 +304,33 @@ final class I18n
             return self::$files[$code];
         }
         $code = self::isSupported($code) ? $code : (string) self::config()['fallback'];
-        $file = self::ROOT . '/locales/' . $code . '.php';
+        /** @var array<string,string> $data */
+        $data = self::uiDict($code);
+        return self::$files[$code] = $data;
+    }
 
+    /**
+     * 读取某语种的 UI 词典（基础文件 + locales/extra 增量补词）。
+     * 增量文件只放新增/覆盖键，避免每次补翻译都重写整份词典。
+     *
+     * @return array<string,string>
+     */
+    public static function uiDict(string $code): array
+    {
+        $file = self::ROOT . '/locales/' . $code . '.php';
         $data = is_file($file) ? include $file : [];
         if (!is_array($data)) {
             $data = [];
         }
+        $extra = self::ROOT . '/locales/extra/' . $code . '.php';
+        if (is_file($extra)) {
+            $patch = include $extra;
+            if (is_array($patch)) {
+                $data = $patch + $data;
+            }
+        }
         /** @var array<string,string> $data */
-        return self::$files[$code] = $data;
+        return $data;
     }
 
     private static function compiledPath(string $code): ?string
