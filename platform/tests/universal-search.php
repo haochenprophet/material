@@ -120,6 +120,8 @@ $logger->log('连接器', 'demands', 1, $buyer, 8.0);
 $logger->log('不存在', 'all', 0, $buyer, 5.0);
 $insights = $logger->summary(30);
 us_check('搜索埋点与洞察', ($insights['total'] ?? 0) === 3 && (float) ($insights['zero_rate'] ?? -1) === 33.3 && count((array) $insights['zero_queries']) === 1);
+$highlight = SearchHighlighter::mark('<连接器>', '连接器');
+us_check('搜索结果高亮且转义', str_contains($highlight, '<mark>连接器</mark>') && str_contains($highlight, '&lt;') && !str_contains($highlight, '<连接器>'));
 $order = $service->search('连接器', 'orders', $buyer, 10);
 us_check('订单仅本人/管理员可见', ($order['total'] ?? 0) === 1 && ($service->search('连接器', 'orders', $other, 10)['total'] ?? 0) === 0);
 us_check('合同/发票/结算仅管理员', ($service->search('连接器', 'contracts', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'contracts', $buyer, 10)['total'] ?? 0) === 0 && ($service->search('连接器', 'invoices', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'settlements', $admin, 10)['total'] ?? 0) === 1);

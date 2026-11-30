@@ -158,7 +158,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    41 PASS
+tests/universal-search.php    42 PASS
 ```
 
 覆盖：
@@ -195,7 +195,8 @@ tests/universal-search.php    41 PASS
 - 静态帮助主题搜索；
 - 在售物料/卖家订单；
 - 运营后台/账户中心聚合搜索；
-- 搜索埋点与洞察。
+- 搜索埋点与洞察；
+- 结果关键词高亮（先转义再高亮，防 XSS）。
 
 ## 6.1 搜索演示数据
 

@@ -65,7 +65,7 @@ if ($universal !== null && $q !== '') {
             $badge = trim((string) ($item['badge'] ?? ''));
             echo '<a class="universal-result" href="' . Cui::url((string) ($item['url'] ?? '/search/all')) . '">';
             echo '<span class="universal-result-type">' . CuiHtml::e((string) (UniversalSearchService::scopes()[(string) ($item['scope'] ?? '')]['label'] ?? $item['scope'] ?? '')) . '</span>';
-            echo '<span class="universal-result-copy"><b>' . CuiHtml::e((string) ($item['title'] ?? '')) . '</b><small>' . CuiHtml::e((string) ($item['subtitle'] ?? '')) . '</small></span>';
+            echo '<span class="universal-result-copy"><b>' . SearchHighlighter::mark((string) ($item['title'] ?? ''), $q) . '</b><small>' . SearchHighlighter::mark((string) ($item['subtitle'] ?? ''), $q) . '</small></span>';
             if ($badge !== '') { echo '<span class="universal-result-badge">' . CuiHtml::e($badge) . '</span>'; }
             echo '</a>';
         }
