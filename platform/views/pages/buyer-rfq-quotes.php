@@ -131,12 +131,28 @@ if ($detail !== null) {
         . ' · 邀请 ' . (int) $detail['invited_count'] . ' 家 · 报价 ' . (int) $detail['quote_count'] . ' 份</p>';
 
     echo '<h3>需求行</h3>';
-    echo '<table class="table rfq-line-table"><caption class="sr-only">RFQ 需求行</caption>';
-    echo '<thead><tr><th scope="col">行号</th><th scope="col">物料编码</th><th scope="col">名称</th><th scope="col">数量</th><th scope="col">目标单价</th><th scope="col">到货日</th></tr></thead><tbody>';
-    foreach ($detail['lines'] as $line) {
+    $lineTotal = count((array) $detail['lines']);
+    $linePageSize = 100;
+    $linePage = max(1, (int) ($_GET['line_page'] ?? 1));
+    $linePages = max(1, (int) ceil($lineTotal / $linePageSize));
+    if ($linePage > $linePages) { $linePage = $linePages; }
+    $lineOffset = ($linePage - 1) * $linePageSize;
+    $lineSlice = array_slice((array) $detail['lines'], $lineOffset, $linePageSize);
+    if ($lineTotal > $linePageSize) {
+        $lineUrl = static fn (int $page): string => '/buyer/rfqs?' . http_build_query(['rfq_no' => (string) $detail['rfq_no'], 'line_page' => $page]) . '#rfq-lines';
+        echo '<div class="rfq-line-pager"><span>需求行 ' . ($lineOffset + 1) . '–' . min($lineTotal, $lineOffset + $linePageSize) . ' / ' . $lineTotal . '</span>';
+        if ($linePage > 1) { echo '<a class="link" href="' . Cui::url($lineUrl($linePage - 1)) . '">上一页</a>'; }
+        if ($linePage < $linePages) { echo '<a class="link" href="' . Cui::url($lineUrl($linePage + 1)) . '">下一页</a>'; }
+        echo '</div>';
+    }
+    echo '<table class="table rfq-line-table" id="rfq-lines"><caption class="sr-only">RFQ 需求行</caption>';
+    echo '<thead><tr><th scope="col">行号</th><th scope="col">物料编码</th><th scope="col">名称</th><th scope="col">品牌</th><th scope="col">封装</th><th scope="col">数量</th><th scope="col">目标单价</th><th scope="col">到货日</th></tr></thead><tbody>';
+    foreach ($lineSlice as $line) {
         echo '<tr data-rfq-line><td data-label="行号">' . (int) $line['line_no'] . '</td>'
             . '<td data-label="物料编码"><code>' . CuiHtml::e((string) $line['material_part']) . '</code></td>'
             . '<td data-label="名称">' . CuiHtml::e((string) $line['material_name']) . '</td>'
+            . '<td data-label="品牌">' . CuiHtml::e((string) ($line['brand'] ?? '')) . '</td>'
+            . '<td data-label="封装">' . CuiHtml::e((string) ($line['package_type'] ?? '')) . '</td>'
             . '<td data-label="数量">' . CuiHtml::e((string) $line['quantity_display']) . ' ' . CuiHtml::e((string) $line['unit']) . '</td>'
             . '<td data-label="目标单价">' . CuiHtml::e((string) $line['target_price_display']) . '</td>'
             . '<td data-label="到货日">' . CuiHtml::e((string) ($line['need_date'] !== '' ? $line['need_date'] : '—')) . '</td></tr>';
