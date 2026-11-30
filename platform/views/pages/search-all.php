@@ -60,9 +60,11 @@ if ($universal !== null && $q !== '') {
             echo '</div>';
         }
     } else {
-        $renderItem = static function (array $item) use ($q): void {
+        $renderItem = static function (array $item) use ($q, $scope): void {
             $badge = trim((string) ($item['badge'] ?? ''));
-            echo '<a class="universal-result" href="' . Cui::url((string) ($item['url'] ?? '/search/all')) . '">';
+            $target = (string) ($item['url'] ?? '/search/all');
+            $clickHref = '/search/click?' . http_build_query(['q' => $q, 'scope' => (string) ($item['scope'] ?? $scope), 'id' => (string) ($item['id'] ?? ''), 'target' => $target]);
+            echo '<a class="universal-result" href="' . Cui::url($clickHref) . '">';
             echo '<span class="universal-result-type">' . CuiHtml::e((string) (UniversalSearchService::scopes()[(string) ($item['scope'] ?? '')]['label'] ?? $item['scope'] ?? '')) . '</span>';
             echo '<span class="universal-result-copy"><b>' . SearchHighlighter::mark((string) ($item['title'] ?? ''), $q) . '</b><small>' . SearchHighlighter::mark((string) ($item['subtitle'] ?? ''), $q) . '</small></span>';
             if ($badge !== '') { echo '<span class="universal-result-badge">' . CuiHtml::e($badge) . '</span>'; }

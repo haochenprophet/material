@@ -202,6 +202,22 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/search/click' && $method === 'GET') {
+            $target = (string) ($_GET['target'] ?? '');
+            if ($target === '' || $target[0] !== '/' || str_starts_with($target, '//') || str_contains($target, "\n") || str_contains($target, "\r")) {
+                http_response_code(400);
+                echo 'invalid target';
+                return;
+            }
+            if (Database::configured()) {
+                try {
+                    (new UniversalSearchEventLogger(Database::pdo()))->logClick((string) ($_GET['q'] ?? ''), (string) ($_GET['scope'] ?? 'all'), (string) ($_GET['id'] ?? ''), Auth::user());
+                } catch (Throwable) {}
+            }
+            header('Location: ' . Cui::url($target), true, 302);
+            return;
+        }
+
         if ($path === '/interactions/state' && $method === 'GET') {
             if (!Database::configured()) { Cui::json(['ok' => false, 'error' => '数据库未配置'], 503); return; }
             try {

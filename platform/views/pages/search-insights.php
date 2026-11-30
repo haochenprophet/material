@@ -9,6 +9,8 @@ echo CuiPageHeader::render([
 ]);
 echo '<div class="kpis">'
     . '<div class="kpi"><b>' . (int) $summary['total'] . '</b><span>搜索次数</span><em>30 天</em></div>'
+    . '<div class="kpi"><b>' . (int) ($summary['clicks'] ?? 0) . '</b><span>结果点击</span><em>click</em></div>'
+    . '<div class="kpi"><b>' . CuiHtml::e((string) ($summary['ctr'] ?? 0)) . '%</b><span>点击率</span><em>CTR</em></div>'
     . '<div class="kpi"><b>' . CuiHtml::e((string) $summary['zero_rate']) . '%</b><span>零结果率</span><em>越低越好</em></div>'
     . '<div class="kpi"><b>' . CuiHtml::e((string) $summary['avg_latency']) . ' ms</b><span>平均耗时</span><em>服务端</em></div>'
     . '</div>';

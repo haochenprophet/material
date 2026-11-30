@@ -198,7 +198,8 @@ tests/universal-search.php    43 PASS
 - 运营后台/账户中心聚合搜索；
 - 搜索埋点与洞察；
 - 结果关键词高亮（先转义再高亮，防 XSS）；
-- 全站模式按 scope 分组展示。
+- 全站模式按 scope 分组展示；
+- 结果点击反馈与 CTR。
 
 ## 6.1 搜索演示数据
 
@@ -260,11 +261,26 @@ sc_universal_search_event
 指标：
 
 - 近 30 天搜索次数；
+- 结果点击次数；
+- 点击率 CTR；
 - 零结果率；
 - 平均耗时；
 - 热门搜索词；
 - 零结果词（优先补 provider / 词典）；
 - 按 scope 使用分布。
+
+点击链路：
+
+```text
+/search/all 结果 → /search/click?q=&scope=&id=&target=站内路径
+→ 记录 click → 302 到 target
+```
+
+安全：
+
+- target 必须以 `/` 开头；
+- 拒绝 `//`、换行、外链；
+- 非法 target 返回 400。
 
 埋点在 `/search/all` 与 `/api/v1/search/all` 自动记录；写入失败静默降级，不影响搜索。
 
