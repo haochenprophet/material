@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T01:54:28+08:00",
+    "generated_at": "2026-12-01T01:59:40+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6184,7 +6184,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T01:49:32+08:00"
+            "mtime": "2026-12-01T01:55:00+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7262,9 +7262,9 @@
             "mtime": "2026-11-26T17:21:07+08:00"
         },
         "docs/SEARCH-SYSTEM.md": {
-            "size": 7629,
-            "sha256": "4b7654b45c2e4992c8b5e671be56df03289595ca64ef77f3dc2c642c3ec4e292",
-            "mtime": "2026-12-01T01:53:01+08:00"
+            "size": 7669,
+            "sha256": "6be643cc603479cfbbc4164b80ffaf19e10c8ac6f32bbecf5766f4a58aa61ac0",
+            "mtime": "2026-12-01T01:59:38+08:00"
         },
         "docs/SECRETS-ENCRYPTION.md": {
             "size": 637,
@@ -7967,9 +7967,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 141795,
-            "sha256": "d1c485db1cb5aeeceba0c8d2669ae37c42ec336387cf7684782b3922c4b8f56a",
-            "mtime": "2026-12-01T01:52:53+08:00"
+            "size": 141939,
+            "sha256": "eaf75cfbe3074a96f9ec35970131b8bace369e59d7fef648b8fa33956ce012db",
+            "mtime": "2026-12-01T01:57:58+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -10537,9 +10537,9 @@
             "mtime": "2026-11-26T14:47:24+08:00"
         },
         "views/pages/search-all.php": {
-            "size": 5427,
-            "sha256": "aa50fcf4b8c8558d39c3e4524ec153645315759bf2618bd03f2cda354f21a0fe",
-            "mtime": "2026-12-01T01:52:53+08:00"
+            "size": 6174,
+            "sha256": "c1de2f2a22e516483ccde6e162a624d057f1013b2f36ae82219e2492b87f5402",
+            "mtime": "2026-12-01T01:57:58+08:00"
         },
         "views/pages/search-coverage.php": {
             "size": 1945,

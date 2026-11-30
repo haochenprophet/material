@@ -60,16 +60,28 @@ if ($universal !== null && $q !== '') {
             echo '</div>';
         }
     } else {
-        echo '<div class="universal-results">';
-        foreach ($items as $item) {
+        $renderItem = static function (array $item) use ($q): void {
             $badge = trim((string) ($item['badge'] ?? ''));
             echo '<a class="universal-result" href="' . Cui::url((string) ($item['url'] ?? '/search/all')) . '">';
             echo '<span class="universal-result-type">' . CuiHtml::e((string) (UniversalSearchService::scopes()[(string) ($item['scope'] ?? '')]['label'] ?? $item['scope'] ?? '')) . '</span>';
             echo '<span class="universal-result-copy"><b>' . SearchHighlighter::mark((string) ($item['title'] ?? ''), $q) . '</b><small>' . SearchHighlighter::mark((string) ($item['subtitle'] ?? ''), $q) . '</small></span>';
             if ($badge !== '') { echo '<span class="universal-result-badge">' . CuiHtml::e($badge) . '</span>'; }
             echo '</a>';
+        };
+        if ($scope === 'all') {
+            $grouped = [];
+            foreach ($items as $item) { $grouped[(string) ($item['scope'] ?? '')][] = $item; }
+            foreach ($grouped as $groupScope => $groupItems) {
+                $label = (string) (UniversalSearchService::scopes()[$groupScope]['label'] ?? $groupScope);
+                echo '<section class="search-result-group"><div class="section-head"><h2>' . CuiHtml::e($label) . '</h2><span>' . count($groupItems) . ' 条</span></div>';
+                foreach ($groupItems as $item) { $renderItem($item); }
+                echo '</section>';
+            }
+        } else {
+            echo '<div class="universal-results">';
+            foreach ($items as $item) { $renderItem($item); }
+            echo '</div>';
         }
-        echo '</div>';
     }
     $pages = (int) ($universal['pages'] ?? 1);
     if ($pages > 1) {
