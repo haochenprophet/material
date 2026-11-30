@@ -299,6 +299,31 @@ final class DemandCenterAction
                 $service->recordRecommendationClick($rfqNo, $supplierId, $viewer);
                 Cui::flash('demand_notice', '已记录你对推荐供应商的关注，平台会持续优化匹配');
                 $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo) . '#demand-detail';
+            } elseif ($path === '/demands/import/mapping/save' || $path === '/demands/import/mapping/apply') {
+                $preview = $_SESSION['demand_import_preview'] ?? null;
+                if (!is_array($preview)) { throw new InvalidArgumentException('预览已过期，请重新上传需求文档'); }
+                $csv = base64_decode((string) ($preview['csv_b64'] ?? ''), true) ?: '';
+                if (trim($csv) === '') { throw new InvalidArgumentException('预览文件为空，请重新上传'); }
+                $mappings = new DemandImportMappingService(Database::pdo());
+                if ($path === '/demands/import/mapping/save') {
+                    $mapping = [];
+                    foreach ((array) ($_POST['mapping'] ?? []) as $field => $index) { $mapping[(string) $field] = (int) $index; }
+                    $saved = $mappings->save((int) ($viewer['id'] ?? 0), (string) ($_POST['mapping_name'] ?? ''), $mapping, (array) ($preview['headers'] ?? []));
+                    Cui::flash('demand_notice', '列映射已保存：' . (string) ($saved['name'] ?? ''));
+                    $mapping = (array) ($saved['mapping'] ?? $mapping);
+                } else {
+                    $saved = $mappings->find((int) ($viewer['id'] ?? 0), (int) ($_POST['mapping_id'] ?? 0));
+                    if ($saved === null) { throw new InvalidArgumentException('映射配置不存在'); }
+                    $mapping = (array) $saved['mapping'];
+                    Cui::flash('demand_notice', '已应用映射：' . (string) $saved['name']);
+                }
+                $parsed = (new DemandImportService($service, Database::pdo()))->parse($csv, $mapping);
+                $_SESSION['demand_import_preview'] = [
+                    'csv_b64' => base64_encode($csv), 'filename' => (string) ($preview['filename'] ?? '导入文件'),
+                    'rows' => $parsed['rows'], 'groups' => $parsed['groups'], 'errors' => $parsed['errors'],
+                    'merged' => (int) ($parsed['merged'] ?? 0), 'headers' => $parsed['headers'] ?? [], 'mapping' => $mapping,
+                ];
+                $redirect = '/demands?tab=mine#import';
             } elseif ($path === '/demands/import/mapping') {
                 $preview = $_SESSION['demand_import_preview'] ?? null;
                 if (!is_array($preview)) { throw new InvalidArgumentException('预览已过期，请重新上传需求文档'); }

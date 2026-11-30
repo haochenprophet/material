@@ -124,6 +124,21 @@ if (($model['import_batch'] ?? null) !== null) {
 }
 if ($importPreview !== null) {    echo '<div class="service-panel demand-import-preview" id="import-preview"><div class="section-head"><h2>导入预览</h2><span>' . count($importPreview['groups'] ?? []) . ' 条需求 · ' . (int) ($importPreview['rows'] ?? 0) . ' 行物料 · 合并 ' . (int) ($importPreview['merged'] ?? 0) . ' 行</span></div>';
     echo '<div class="alert alert-warn">确认后才写入数据库；可先取消返回修改。</div>';
+    $savedMappings = [];
+    try {
+        if ((int) ($viewer['id'] ?? 0) > 0 && (array) ($importPreview['headers'] ?? []) !== []) {
+            $savedMappings = (new DemandImportMappingService(Database::pdo()))->listFor((int) $viewer['id']);
+        }
+    } catch (Throwable) {}
+    if ($savedMappings !== []) {
+        echo '<div class="form-actions"><span class="hint">已保存的列映射：</span>';
+        foreach ($savedMappings as $savedMapping) {
+            echo '<form method="post" action="' . Cui::url('/demands/import/mapping/apply') . '" class="demand-inline-form">' . Cui::csrfField()
+                . '<input type="hidden" name="mapping_id" value="' . (int) $savedMapping['id'] . '">'
+                . CuiButton::render(['label' => '使用 ' . (string) $savedMapping['name'], 'type' => 'submit']) . '</form>';
+        }
+        echo '</div>';
+    }
     $previewRows = [];
     foreach (($importPreview['groups'] ?? []) as $group) {
         $previewRows[] = [$e($group['title']), $e($group['category_key'] ?: '未分类'), count($group['lines']), Cui::money(array_sum(array_map(static fn (array $line): float => (float) $line['quantity'] * (float) $line['target_price'], $group['lines'])))];
@@ -162,7 +177,10 @@ if ($importPreview !== null) {    echo '<div class="service-panel demand-import-
             }
             echo '</select></label>';
         }
-        echo '<div class="form-actions">' . CuiButton::render(['label' => '应用列映射并预览', 'variant' => 'primary', 'type' => 'submit']) . '<a class="link" href="/demands?tab=mine">取消</a></div></form>';
+        echo '<label class="filter-group"><span>保存为我的映射（可选）</span><input class="input" name="mapping_name" maxlength="80" placeholder="如：华强北供应商表头"></label>';
+        echo '<div class="form-actions">' . CuiButton::render(['label' => '应用列映射并预览', 'variant' => 'primary', 'type' => 'submit'])
+            . CuiButton::render(['label' => '保存映射并预览', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/mapping/save')]])
+            . '</div></form>';
     } else {
         echo '<form method="post" action="' . Cui::url('/demands/import') . '" class="demand-inline-form">' . Cui::csrfField()
             . '<input type="hidden" name="preview_token" value="1">'
