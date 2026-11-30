@@ -330,6 +330,18 @@ final class DemandCenterAction
                 $service->recordRecommendationClick($rfqNo, $supplierId, $viewer);
                 Cui::flash('demand_notice', '已记录你对推荐供应商的关注，平台会持续优化匹配');
                 $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo) . '#demand-detail';
+            } elseif ($path === '/demands/lines-export' && $method === 'GET') {
+                $rfqNo = strtoupper(trim((string) ($_GET['rfq_no'] ?? '')));
+                if ($rfqNo === '') { throw new InvalidArgumentException('缺少需求编号'); }
+                $model = $service->pageData($viewer, ['rfq_no' => $rfqNo]);
+                $detail = $model['detail'] ?? null;
+                if (!is_array($detail)) { throw new InvalidArgumentException('需求不存在或无权限查看'); }
+                $csv = (new DemandLineExportService())->csv((array) ($detail['lines'] ?? []));
+                header('Content-Type: text/csv; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="demand-lines-' . preg_replace('/[^A-Za-z0-9_-]/', '', $rfqNo) . '.csv"');
+                header('Content-Length: ' . strlen($csv));
+                echo $csv;
+                return;
             } elseif ($path === '/demands/import/errors' || $path === '/demands/import/errors/preview') {
                 $errors = [];
                 $filename = 'demand-import-errors.csv';

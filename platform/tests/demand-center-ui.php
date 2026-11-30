@@ -44,7 +44,7 @@ unset($_SESSION['demand_ai_parse']);
 dcu_check('AI 文档草稿预览与批量发布入口', str_contains($htmlAiDoc, '需求清单.xlsx') && str_contains($htmlAiDoc, '2 条需求 / 2 行物料') && str_contains($htmlAiDoc, '批量发布 2 条需求') && str_contains($htmlAiDoc, '/demands/ai/publish-batch') && str_contains($htmlAiDoc, 'MCU 补货'));
 dcu_check('AI 文档草稿状态与产出摘要', str_contains($htmlAiDoc, 'ai-draft-badge') && str_contains($htmlAiDoc, '草稿') && str_contains($htmlAiDoc, '置信度') && str_contains($htmlAiDoc, '物料行') && str_contains($htmlAiDoc, '待修正'));
 dcu_check('AI 文档草稿不再显示单条发布入口', !str_contains($htmlAiDoc, '/demands/ai/publish"'));
-dcu_check('需求列表与详情', str_contains($html, '需求列表') && str_contains($html, '技术规格与核心要素'));
+dcu_check('需求列表与详情', str_contains($html, '需求列表') && str_contains($html, '技术规格与核心要素') && str_contains($html, '导出物料行 CSV'));
 dcu_check('供应商承接与报价表单', str_contains($html, '承接需求') && str_contains($html, '提交报价'));
 dcu_check('平台审核表单', str_contains($html, '平台审核') && str_contains($html, '人工放行'));
 dcu_check('需求 Trace 列表', str_contains($html, '需求 Trace') && str_contains($html, 'review_approved'));

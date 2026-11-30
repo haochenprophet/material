@@ -487,7 +487,7 @@ if ($detail === null) {
         echo '</ul></div>';
     }
     echo '<div class="demand-block"><h3>技术规格与核心要素</h3><pre class="demand-spec">' . $e($profile['spec_text']) . '</pre></div>';    echo '<div class="demand-block"><h3>品质与交付要求</h3><p>' . nl2br($e($profile['quality_requirements'])) . '</p></div>';
-    echo '<div class="demand-block" id="demand-lines"><h3>需求物料</h3>';
+    echo '<div class="demand-block" id="demand-lines"><div class="section-head"><h3>需求物料</h3><a class="link" href="' . Cui::url('/demands/lines-export?rfq_no=' . rawurlencode((string) ($detail['rfq']['rfq_no'] ?? ''))) . '">导出物料行 CSV</a></div>';
     $lineTotal = count((array) $detail['lines']);
     $linePageSize = 100;
     $linePage = max(1, (int) ($_GET['line_page'] ?? 1));
