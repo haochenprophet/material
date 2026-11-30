@@ -161,6 +161,8 @@ DEMAND_OCR_LANG=chi_sim+eng
 - `upload_id` 32 位 hex；
 - 支持断点续传：`GET /demands/import/chunk/status?upload_id=` 返回已收分片；
 - 单分片 ≤2MB、总分片 ≤200、总大小 ≤50MB；
+- 分片上传限流：120 片/分钟/会话；
+- 完成时写入 AppLog（文件名、任务数、owner）；
 - 私有目录 0700，完成后清理；
 - worker 启动清理超过 24 小时的未完成分片目录；
 - 不写公开目录。

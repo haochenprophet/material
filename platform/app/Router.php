@@ -351,11 +351,18 @@ final class CuiRouter
             $filename = mb_substr(basename((string) ($_GET['filename'] ?? '')), 0, 160);
             $draft = (string) ($_GET['draft'] ?? '') === '1';
             $data = (string) file_get_contents('php://input');
+            $now = time();
+            $bucket = $_SESSION['demand_chunk_rate'] ?? ['window' => $now, 'count' => 0];
+            if (!is_array($bucket) || ($now - (int) ($bucket['window'] ?? 0)) >= 60) { $bucket = ['window' => $now, 'count' => 0]; }
+            $bucket['count'] = (int) ($bucket['count'] ?? 0) + 1;
+            $_SESSION['demand_chunk_rate'] = $bucket;
+            if ($bucket['count'] > 120) { Cui::json(['ok' => false, 'error' => '分片上传过于频繁，请稍后重试'], 429); return; }
             try {
                 $service = new DemandChunkUploadService(Database::pdo(), new DemandCenterService(new PdoDemandCenterRepository(Database::pdo())), PLATFORM_PATH . '/storage/import-uploads');
                 $state = $service->append($uploadId, $index, $total, $data);
                 if (!$state['complete']) { Cui::json(['ok' => true, 'received' => $state['received'], 'total' => $state['total'], 'complete' => false]); return; }
                 $ids = $service->complete($uploadId, $filename, Auth::user(), $draft);
+                AppLog::info('demand.chunk.complete', ['filename' => $filename, 'jobs' => count($ids), 'owner_id' => (int) (Auth::id() ?? 0)]);
                 Cui::json(['ok' => true, 'complete' => true, 'job_ids' => $ids, 'redirect' => '/demands?tab=mine&job_id=' . (int) ($ids[0] ?? 0) . '#import-job']);
             } catch (InvalidArgumentException $e) { Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 422); }
             catch (Throwable $e) { Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 500); }
