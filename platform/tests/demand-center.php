@@ -294,6 +294,11 @@ $bulkStart = microtime(true);
 $bulk = $importer->parse($bulkCsv);
 $bulkElapsed = microtime(true) - $bulkStart;
 dc_check('500+ 行解析与合并', ($bulk['rows'] ?? 0) === 500 && count($bulk['groups'] ?? []) === 1 && count($bulk['groups'][0]['lines'] ?? []) === 500 && $bulkElapsed < 5.0);
+$bulkImportStart = microtime(true);
+$bulkImport = $importer->import($bulkCsv, $viewer, 'bulk-500.csv');
+$bulkImportElapsed = microtime(true) - $bulkImportStart;
+$bulkLineCount = (int) $pdo->query("SELECT COUNT(*) FROM sc_rfq_line WHERE rfq_no='" . (string) ($bulkImport['rfqs'][0] ?? '') . "'")->fetchColumn();
+dc_check('500+ 行一次性导入生成需求', ($bulkImport['created'] ?? 0) === 1 && ($bulkImport['rows'] ?? 0) === 500 && $bulkLineCount === 500 && $bulkImportElapsed < 10.0);
 $overCsv = "需求标题,料号,数量,目标单价\n";
 for ($i = 1; $i <= 2001; $i++) { $overCsv .= '超限需求,PART-' . $i . ',10,1.0' . "\n"; }
 $over = $importer->parse($overCsv);
