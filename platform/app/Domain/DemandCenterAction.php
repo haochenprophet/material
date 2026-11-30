@@ -308,7 +308,7 @@ final class DemandCenterAction
                         'csv_b64' => base64_encode($csv), 'filename' => $filename,
                         'rows' => $parsed['rows'], 'groups' => $parsed['groups'], 'errors' => $parsed['errors'],
                     ];
-                    Cui::flash('demand_notice', '预览完成：' . count($parsed['groups']) . ' 条需求，' . (int) $parsed['rows'] . ' 行物料，' . count($parsed['errors']) . ' 个错误');
+                    Cui::flash('demand_notice', '预览完成：' . count($parsed['groups']) . ' 条需求，' . (int) $parsed['rows'] . ' 行物料，合并 ' . (int) ($parsed['merged'] ?? 0) . ' 行，' . count($parsed['errors']) . ' 个错误');
                     $redirect = '/demands?tab=mine#import';
                 } else {
                     $token = (string) ($_POST['preview_token'] ?? '');
@@ -324,7 +324,7 @@ final class DemandCenterAction
                     $result = $importer->import($csv, $viewer, $filename);
                     unset($_SESSION['demand_import_preview']);
                     Cui::flash('demand_import_result', json_encode($result, JSON_UNESCAPED_UNICODE));
-                    Cui::flash('demand_notice', '批量导入完成：新增 ' . $result['created'] . ' 条，重复 ' . $result['duplicates'] . ' 条，失败 ' . $result['failed'] . ' 条');
+                    Cui::flash('demand_notice', '批量导入完成：新增 ' . $result['created'] . ' 条，重复 ' . $result['duplicates'] . ' 条，合并 ' . (int) ($result['merged'] ?? 0) . ' 行，失败 ' . $result['failed'] . ' 条');
                     $redirect = '/demands?tab=mine#import';
                 }
             } elseif ($path === '/demands/import/batch/lines/preview') {

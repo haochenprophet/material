@@ -49,7 +49,7 @@ if (($model['error'] ?? '') !== '') {
     echo '<div class="alert alert-warn" role="alert">' . $e($model['error']) . '</div>';
 }
 if ($importResult !== null) {
-    echo '<div class="alert alert-warn" role="status"><b>导入结果：</b>总行数 ' . (int) ($importResult['rows'] ?? 0) . '，新增 ' . (int) ($importResult['created'] ?? 0) . '，重复 ' . (int) ($importResult['duplicates'] ?? 0) . '，失败 ' . (int) ($importResult['failed'] ?? 0);
+    echo '<div class="alert alert-warn" role="status"><b>导入结果：</b>总行数 ' . (int) ($importResult['rows'] ?? 0) . '，新增 ' . (int) ($importResult['created'] ?? 0) . '，重复 ' . (int) ($importResult['duplicates'] ?? 0) . '，合并 ' . (int) ($importResult['merged'] ?? 0) . '，失败 ' . (int) ($importResult['failed'] ?? 0);
     foreach (($importResult['errors'] ?? []) as $rowError) { echo '<br><small>' . $e($rowError) . '</small>'; }
     if ((int) ($importResult['batch_id'] ?? 0) > 0) {
         echo '<a class="link" href="/demands?tab=mine&batch_id=' . (int) $importResult['batch_id'] . '#import-batch">查看/批量编辑本批次 →</a>';

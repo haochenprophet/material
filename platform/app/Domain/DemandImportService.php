@@ -33,7 +33,7 @@ final class DemandImportService
     }
 
     /**
-     * @return array{groups:array<int,array<string,mixed>>,errors:array<int,string>,rows:int}
+     * @return array{groups:array<int,array<string,mixed>>,errors:array<int,string>,rows:int,merged:int}
      */
     public function parse(string $csv): array
     {
@@ -46,14 +46,14 @@ final class DemandImportService
             if ($cells === false) { continue; }
             $rows[] = array_map(static fn ($v): string => trim((string) $v), $cells);
         }
-        if ($rows === []) { return ['groups' => [], 'errors' => ['CSV 为空'], 'rows' => 0]; }
+        if ($rows === []) { return ['groups' => [], 'errors' => ['CSV 为空'], 'rows' => 0, 'merged' => 0]; }
         $header = array_shift($rows);
         $map = $this->mapHeader($header);
         if (!isset($map['title'], $map['material_part'])) {
-            return ['groups' => [], 'errors' => ['表头必须包含“需求标题/标题”和“料号/material_part”'], 'rows' => 0];
+            return ['groups' => [], 'errors' => ['表头必须包含“需求标题/标题”和“料号/material_part”'], 'rows' => 0, 'merged' => 0];
         }
-        if (count($rows) > self::MAX_ROWS) { return ['groups' => [], 'errors' => ['单次最多导入 ' . self::MAX_ROWS . ' 行'], 'rows' => count($rows)]; }
-        $groups = []; $errors = [];
+        if (count($rows) > self::MAX_ROWS) { return ['groups' => [], 'errors' => ['单次最多导入 ' . self::MAX_ROWS . ' 行'], 'rows' => count($rows), 'merged' => 0]; }
+        $groups = []; $errors = []; $merged = 0;
         foreach ($rows as $index => $cells) {
             $lineNo = $index + 2;
             $get = static function (string $key) use ($map, $cells): string {
@@ -87,9 +87,21 @@ final class DemandImportService
                 'quantity' => $qty, 'unit' => $get('unit') ?: 'pcs', 'target_price' => $target,
                 'need_date' => $needDate ?: '', 'note' => $get('note'),
             ];
+            $lineIndex = count($groups[$title]['lines']) - 1;
+            $key = mb_strtolower($part) . '|' . ($needDate ?: '') . '|' . ($get('unit') ?: 'pcs') . '|' . $target . '|' . $get('brand') . '|' . $get('package_type') . '|' . $get('params_text') . '|' . $get('note');
+            if (isset($groups[$title]['merge_map'][$key])) {
+                $prevIndex = (int) $groups[$title]['merge_map'][$key];
+                $groups[$title]['lines'][$prevIndex]['quantity'] += $qty;
+                array_pop($groups[$title]['lines']);
+                $merged++;
+            } else {
+                $groups[$title]['merge_map'][$key] = $lineIndex;
+            }
         }
+        foreach ($groups as &$group) { unset($group['merge_map']); }
+        unset($group);
         ksort($groups);
-        return ['groups' => array_values($groups), 'errors' => $errors, 'rows' => count($rows)];
+        return ['groups' => array_values($groups), 'errors' => $errors, 'rows' => count($rows), 'merged' => $merged];
     }
 
     /** @param array<string,mixed> $viewer @return array<string,mixed> */
@@ -119,7 +131,7 @@ final class DemandImportService
                 try { $ins->execute([$batchId, $item['rfq_no'], mb_substr($item['title'], 0, 160), $item['status'], date('Y-m-d H:i:s')]); } catch (Throwable) { /* 单条审计失败不阻断 */ }
             }
         } catch (Throwable) { /* 审计表未就绪不阻断导入 */ }
-        return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows'], 'batch_id' => $batchId];
+        return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows'], 'merged' => (int) ($parsed['merged'] ?? 0), 'batch_id' => $batchId];
     }
 
     /**
