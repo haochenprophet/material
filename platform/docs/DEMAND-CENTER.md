@@ -95,7 +95,7 @@ views/pages/demand-center.php                 需求广场 + 发布表单 + 详�
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
 tests/demand-center.php                        repo/service 121 项
-tests/demand-center-ui.php                     页面渲染 27 项
+tests/demand-center-ui.php                     页面渲染 28 项
 ```
 
 路由：
@@ -135,6 +135,10 @@ Tabs：需求广场 / 我发布的 / 平台审核（admin）
 ```
 
 无内联脚本，全部表单在无 JS 情况下可用；CSS 与现有 `service-panel`/`kpis`/`CuiTable` 体系一致。
+
+### 8.2 500+ 行详情分页
+
+需求详情物料行按 100 行/页展示，保留 `rfq_no`、`tab` 与 `line_page`，500+ 行需求不会一次渲染整张超大表格。
 
 ### 8.1 需求文档批量导入
 
@@ -842,7 +846,7 @@ POST /demands/pay/notify/{provider}
 
 ```text
 php platform/tests/demand-center.php     121 PASS
-php platform/tests/demand-center-ui.php  27 PASS
+php platform/tests/demand-center-ui.php  28 PASS
 php platform/tests/payment-live.php      14 PASS
 php platform/bin/verify.php               全量资产/质量门禁
 php platform/bin/release-check.php        release 全量测试

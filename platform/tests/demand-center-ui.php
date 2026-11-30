@@ -44,6 +44,14 @@ require PLATFORM_PATH . '/views/pages/demand-center.php';
 $html3 = (string) ob_get_clean();
 unset($_SESSION['demand_import_preview']);
 dcu_check('导入预览物料样例与错误行', str_contains($html3, '物料行样例（前 20 行）') && str_contains($html3, 'PART-PREVIEW') && str_contains($html3, '合并 1 行') && str_contains($html3, '第 2 行数量必须大于 0'));
+$model['detail']['lines'] = [];
+for ($i = 1; $i <= 150; $i++) { $model['detail']['lines'][] = ['material_part' => 'BULK-' . $i, 'material_name' => '批量物料', 'brand' => 'TE', 'package_type' => '0603', 'params_text' => '10K', 'quantity' => 1, 'unit' => 'pcs', 'target_price' => 1.0, 'need_date' => '2026-12-20', 'note' => '']; }
+$_GET['line_page'] = 2;
+ob_start();
+require PLATFORM_PATH . '/views/pages/demand-center.php';
+$html4 = (string) ob_get_clean();
+unset($_GET['line_page']);
+dcu_check('500+ 行需求详情分页', str_contains($html4, '物料行 101–150 / 150') && str_contains($html4, '上一页') && str_contains($html4, 'BULK-150'));
 $model = [
     'notifications' => [['id' => 1, 'title' => '需求审核通过', 'message' => '已公开到需求广场', 'link' => '/demands?rfq_no=RFQ-DEMO-0001', 'status' => 'unread', 'notice_type' => 'review_approved', 'created_at' => date('Y-m-d H:i:s')]],
     'unread' => 1,

@@ -327,9 +327,23 @@ if ($detail === null) {
         echo '</ul></div>';
     }
     echo '<div class="demand-block"><h3>技术规格与核心要素</h3><pre class="demand-spec">' . $e($profile['spec_text']) . '</pre></div>';    echo '<div class="demand-block"><h3>品质与交付要求</h3><p>' . nl2br($e($profile['quality_requirements'])) . '</p></div>';
-    echo '<div class="demand-block"><h3>需求物料</h3>';
+    echo '<div class="demand-block" id="demand-lines"><h3>需求物料</h3>';
+    $lineTotal = count((array) $detail['lines']);
+    $linePageSize = 100;
+    $linePage = max(1, (int) ($_GET['line_page'] ?? 1));
+    $linePages = max(1, (int) ceil($lineTotal / $linePageSize));
+    if ($linePage > $linePages) { $linePage = $linePages; }
+    $lineOffset = ($linePage - 1) * $linePageSize;
+    $lineSlice = array_slice((array) $detail['lines'], $lineOffset, $linePageSize);
+    if ($lineTotal > $linePageSize) {
+        $lineUrl = static fn (int $page): string => '/demands?' . http_build_query(['tab' => $tab, 'rfq_no' => (string) ($detail['rfq']['rfq_no'] ?? ''), 'line_page' => $page]) . '#demand-lines';
+        echo '<div class="demand-line-pager"><span>物料行 ' . ($lineOffset + 1) . '–' . min($lineTotal, $lineOffset + $linePageSize) . ' / ' . $lineTotal . '</span>';
+        if ($linePage > 1) { echo '<a class="link" href="' . Cui::url($lineUrl($linePage - 1)) . '">上一页</a>'; }
+        if ($linePage < $linePages) { echo '<a class="link" href="' . Cui::url($lineUrl($linePage + 1)) . '">下一页</a>'; }
+        echo '</div>';
+    }
     $lineRows = [];
-    foreach ($detail['lines'] as $line) {
+    foreach ($lineSlice as $line) {
         $lineRows[] = [$e($line['material_part']), $e($line['material_name']), $e($line['brand'] ?? ''), $e($line['package_type'] ?? ''), $e($line['params_text'] ?? ''), number_format((float) $line['quantity'], 2), $e($line['unit']), Cui::money((float) $line['target_price']), $e($line['need_date'] ?: '—'), $e($line['note'])];
     }
     echo CuiTable::render(['料号', '名称', '品牌', '封装', '参数', '数量', '单位', '目标单价', '到货日', '备注'], $lineRows);
