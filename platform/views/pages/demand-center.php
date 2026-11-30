@@ -12,6 +12,14 @@ $error = Cui::flash('demand_error');
 $importResult = json_decode((string) (Cui::flash('demand_import_result') ?? ''), true);
 $importResult = is_array($importResult) ? $importResult : null;
 $importPreview = isset($_SESSION['demand_import_preview']) && is_array($_SESSION['demand_import_preview']) ? $_SESSION['demand_import_preview'] : null;
+$importJob = null;
+$jobId = (int) ($_GET['job_id'] ?? 0);
+if ($jobId > 0 && Database::configured() && (int) ($viewer['id'] ?? 0) > 0) {
+    try {
+        $jobPdo = Database::pdo();
+        $importJob = (new DemandImportJobService($jobPdo, new DemandCenterService(new PdoDemandCenterRepository($jobPdo))))->find($jobId, (int) $viewer['id']);
+    } catch (Throwable) {}
+}
 $e = static fn (mixed $value): string => CuiHtml::e((string) $value);
 $categoryName = static function (string $key): string {
     $meta = $key !== '' ? MaterialCategory::find($key) : null;
@@ -48,6 +56,25 @@ if ($error !== null && $error !== '') {
 }
 if (($model['error'] ?? '') !== '') {
     echo '<div class="alert alert-warn" role="alert">' . $e($model['error']) . '</div>';
+}
+if ($importJob !== null) {
+    $jobStatus = (string) ($importJob['status'] ?? 'queued');
+    $jobLabels = ['queued' => '排队中', 'running' => '处理中', 'done' => '已完成', 'failed' => '失败'];
+    echo '<div class="service-panel" id="import-job"><div class="section-head"><h2>后台导入任务 #' . (int) ($importJob['id'] ?? 0) . '</h2><span>' . $e($jobLabels[$jobStatus] ?? $jobStatus) . '</span></div>';
+    echo '<p class="hint">文件 ' . $e((string) ($importJob['filename'] ?? '')) . ' · 行数 ' . (int) ($importJob['total_rows'] ?? 0) . '</p>';
+    if (in_array($jobStatus, ['queued', 'running'], true)) {
+        echo '<form method="post" action="' . Cui::url('/demands/import/job/run') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="job_id" value="' . (int) ($importJob['id'] ?? 0) . '">'
+            . CuiButton::render(['label' => '立即处理', 'variant' => 'primary', 'type' => 'submit'])
+            . '<span class="hint">也可由 cron 执行 php bin/demand-import-worker.php 消费队列。</span></form>';
+    } elseif ($jobStatus === 'done') {
+        $batchId = (int) ($importJob['batch_id'] ?? 0);
+        echo '<div class="alert alert-ok">导入完成：批次 #' . $batchId . '，新增 ' . (int) ($importJob['result']['created'] ?? 0) . ' 条，失败 ' . (int) ($importJob['result']['failed'] ?? 0) . ' 条。</div>';
+        if ($batchId > 0) { echo '<a class="link" href="' . Cui::url('/demands?tab=mine&batch_id=' . $batchId . '#import-batch') . '">查看/编辑本批次 →</a>'; }
+    } else {
+        echo '<div class="alert alert-error">' . $e((string) ($importJob['error_text'] ?? '导入失败')) . '</div>';
+    }
+    echo '</div>';
 }
 if ($importResult !== null) {
     echo '<div class="alert alert-warn" role="status"><b>导入结果：</b>总行数 ' . (int) ($importResult['rows'] ?? 0) . '，新增 ' . (int) ($importResult['created'] ?? 0) . '，重复 ' . (int) ($importResult['duplicates'] ?? 0) . '，合并 ' . (int) ($importResult['merged'] ?? 0) . '，失败 ' . (int) ($importResult['failed'] ?? 0);
@@ -318,7 +345,7 @@ if (!empty($model['can_publish'])) {
     echo '<label class="filter-group demand-wide"><span>需求文档（&#8804;8MB/份；CSV / XLSX / DOCX / PDF / TXT，可多选）</span><input class="input" type="file" name="csv_file[]" multiple accept=".csv,.xlsx,.docx,.pdf,.txt,text/csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>';
     echo '<label class="filter-group demand-wide"><span>或直接粘贴 CSV</span><textarea class="input" name="csv_text" rows="4" placeholder="需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期"></textarea></label>';
     echo '<label class="filter-group"><span><input type="checkbox" name="draft" value="1"> 仅保存草稿（不提交平台审核，可在「我发布的」稍后提交）</span></label>';
-    echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . '</div></form>';
+    echo '<div class="form-actions">' . CuiButton::render(['label' => '预览导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/preview')]]) . CuiButton::render(['label' => '直接导入', 'type' => 'submit']) . CuiButton::render(['label' => '后台导入', 'type' => 'submit', 'attrs' => ['formaction' => Cui::url('/demands/import/async')]]) . '</div></form>';
     echo '</details></section>';
 } else {
     echo '<section class="service-panel demand-login-cta" id="demand-publish"><div>'

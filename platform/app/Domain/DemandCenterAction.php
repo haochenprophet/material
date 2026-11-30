@@ -330,6 +330,20 @@ final class DemandCenterAction
                 $service->recordRecommendationClick($rfqNo, $supplierId, $viewer);
                 Cui::flash('demand_notice', '已记录你对推荐供应商的关注，平台会持续优化匹配');
                 $redirect = '/demands?tab=square&rfq_no=' . rawurlencode($rfqNo) . '#demand-detail';
+            } elseif ($path === '/demands/import/async' && $method === 'POST') {
+                [$csv, $filename] = self::importCsvInput();
+                if (trim($csv) === '') { throw new InvalidArgumentException('没有可入队的导入内容'); }
+                $jobId = (new DemandImportJobService(Database::pdo(), $service))->enqueue($csv, $viewer, $filename, [], !empty($_POST['draft']));
+                Cui::flash('demand_notice', '需求文档已进入后台导入队列 #' . $jobId . '，可等待 worker 或点击“立即处理”');
+                $redirect = '/demands?tab=mine&job_id=' . $jobId . '#import-job';
+            } elseif ($path === '/demands/import/job/run' && $method === 'POST') {
+                $jobId = (int) ($_POST['job_id'] ?? 0);
+                $result = (new DemandImportJobService(Database::pdo(), $service))->run($jobId, (int) ($viewer['id'] ?? 0));
+                $batchId = (int) ($result['result']['batch_id'] ?? 0);
+                Cui::flash('demand_notice', ($result['status'] ?? '') === 'done'
+                    ? '后台导入完成：批次 #' . $batchId . '，新增 ' . (int) ($result['result']['created'] ?? 0) . ' 条'
+                    : '后台导入状态：' . (string) ($result['status'] ?? 'unknown') . ((string) ($result['error'] ?? '') !== '' ? '，' . (string) $result['error'] : ''));
+                $redirect = '/demands?tab=mine&job_id=' . $jobId . ($batchId > 0 ? '&batch_id=' . $batchId . '#import-batch' : '#import-job');
             } elseif ($path === '/demands/draft/submit-batch' && $method === 'POST') {
                 $batchId = (int) ($_POST['batch_id'] ?? 0);
                 $batch = (new DemandImportService($service, Database::pdo()))->batch($batchId, $viewer);
