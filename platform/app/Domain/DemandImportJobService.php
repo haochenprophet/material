@@ -107,4 +107,24 @@ final class DemandImportJobService
         $stmt->execute($args);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
+
+    /** @return array{queued:int,running:int,done:int,failed:int,rows:int} */
+    public function stats(int $ownerId = 0): array
+    {
+        $out = ['queued' => 0, 'running' => 0, 'done' => 0, 'failed' => 0, 'rows' => 0];
+        try {
+            $sql = 'SELECT status,COUNT(*) AS c,COALESCE(SUM(total_rows),0) AS rows FROM sc_demand_import_job';
+            $args = [];
+            if ($ownerId > 0) { $sql .= ' WHERE owner_id=?'; $args[] = $ownerId; }
+            $sql .= ' GROUP BY status';
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute($args);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $key = (string) ($row['status'] ?? '');
+                if (array_key_exists($key, $out)) { $out[$key] = (int) $row['c']; }
+                if ($key === 'done') { $out['rows'] = (int) ($row['rows'] ?? 0); }
+            }
+        } catch (Throwable) {}
+        return $out;
+    }
 }

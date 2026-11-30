@@ -2,15 +2,25 @@
 declare(strict_types=1);
 $uid = (int) (Auth::id() ?? 0);
 $jobs = [];
+$stats = ['queued' => 0, 'running' => 0, 'done' => 0, 'failed' => 0, 'rows' => 0];
 if (Database::configured() && $uid > 0) {
     try {
         $pdo = Database::pdo();
-        $jobs = (new DemandImportJobService($pdo, new DemandCenterService(new PdoDemandCenterRepository($pdo))))->recent($uid, 30);
+        $jobService = new DemandImportJobService($pdo, new DemandCenterService(new PdoDemandCenterRepository($pdo)));
+        $jobs = $jobService->recent($uid, 30);
+        $stats = $jobService->stats($uid);
     } catch (Throwable) {}
 }
 echo CuiBreadcrumb::render([['label' => '需求中心', 'href' => '/demands'], ['label' => '导入任务']]);
 echo CuiPageHeader::render(['title' => '需求导入任务', 'subtitle' => '后台导入队列：queued / running / done / failed；失败可重试，不删除历史。', 'actions' => [CuiButton::render(['label' => '返回需求中心', 'icon' => 'back', 'href' => '/demands'])] 
 ]);
+echo '<div class="kpis">'
+    . '<div class="kpi"><b>' . (int) $stats['queued'] . '</b><span>排队中</span><em>queued</em></div>'
+    . '<div class="kpi"><b>' . (int) $stats['running'] . '</b><span>处理中</span><em>running</em></div>'
+    . '<div class="kpi"><b>' . (int) $stats['done'] . '</b><span>已完成</span><em>done</em></div>'
+    . '<div class="kpi"><b>' . (int) $stats['failed'] . '</b><span>失败</span><em>failed</em></div>'
+    . '<div class="kpi"><b>' . number_format((int) $stats['rows']) . '</b><span>已导行数</span><em>done rows</em></div>'
+    . '</div>';
 $labels = ['queued' => '排队中', 'running' => '处理中', 'done' => '已完成', 'failed' => '失败'];
 $rows = [];
 foreach ($jobs as $job) {

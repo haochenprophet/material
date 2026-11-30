@@ -114,6 +114,7 @@ php platform/bin/demand-import-worker.php --limit=10
 - 页面可“立即处理”单任务；
 - 失败任务可“重试”，状态 failed → queued；
 - `/demands/import/jobs` 查看最近 30 个任务；
+- 任务页 KPI：排队中 / 处理中 / 已完成 / 失败 / 已导行数；
 - 任务只增不删，状态 queued/running/done/failed；
 - 写入使用 owner 身份，失败记录 error_text。
 
@@ -136,6 +137,7 @@ PDF 文本层解析
 需求物料行 CSV 导出
 需求文档异步导入任务
 导入任务失败重试与列表
+导入任务统计
 未知表头手工列映射
 列映射配置保存与复用
 文档缺规格/品质自动兜底

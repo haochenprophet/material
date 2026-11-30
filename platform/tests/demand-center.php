@@ -333,6 +333,8 @@ $pdo->prepare("UPDATE sc_demand_import_job SET status='failed',error_text='模�
 $retryJob = $jobService->retry($jobId, (int) $viewer['id']);
 $recentJobs = $jobService->recent((int) $viewer['id'], 5);
 dc_check('导入任务失败重试与列表', ($retryJob['status'] ?? '') === 'queued' && count($recentJobs) >= 1 && (int) ($recentJobs[0]['id'] ?? 0) === $jobId);
+$jobStats = $jobService->stats((int) $viewer['id']);
+dc_check('导入任务统计', ($jobStats['queued'] ?? 0) >= 1 && array_key_exists('done', $jobStats) && array_key_exists('rows', $jobStats));
 $mappedCsv = "A,B,C,D\n映射需求,MAP-1,12,3.4";
 $parsedMapped = $importer->parse($mappedCsv, ['title' => 0, 'material_part' => 1, 'quantity' => 2, 'target_price' => 3]);
 dc_check('未知表头手工列映射', count($parsedMapped['groups']) === 1 && ($parsedMapped['groups'][0]['title'] ?? '') === '映射需求' && ($parsedMapped['groups'][0]['lines'][0]['material_part'] ?? '') === 'MAP-1' && (float) ($parsedMapped['groups'][0]['lines'][0]['quantity'] ?? 0) === 12.0);
