@@ -19,15 +19,25 @@ final class DemandOcrService
     public function command(): array
     {
         $raw = trim((string) (getenv('DEMAND_OCR_CMD') ?: ''));
-        if ($raw === '') { return []; }
-        $decoded = json_decode($raw, true);
-        if (!is_array($decoded) || $decoded === []) { return []; }
-        $cmd = [];
-        foreach ($decoded as $part) {
-            if (!is_string($part) || $part === '') { return []; }
-            $cmd[] = $part;
+        if ($raw !== '') {
+            $decoded = json_decode($raw, true);
+            if (!is_array($decoded) || $decoded === []) { return []; }
+            $cmd = [];
+            foreach ($decoded as $part) {
+                if (!is_string($part) || $part === '') { return []; }
+                $cmd[] = $part;
+            }
+            return $cmd;
         }
-        return $cmd;
+        // Windows 自带 Windows.Media.Ocr；无需安装第三方 OCR。
+        if (PHP_OS_FAMILY === 'Windows') {
+            $script = PLATFORM_PATH . '/tool/windows-ocr.ps1';
+            $powershell = (string) (getenv('SystemRoot') ?: 'C:\\Windows') . '\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
+            if (is_file($script) && is_file($powershell)) {
+                return [$powershell, '-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', $script, '-Path', '{image}'];
+            }
+        }
+        return [];
     }
 
     public function enabled(): bool
@@ -68,6 +78,9 @@ final class DemandOcrService
     public function textFromPdf(string $path): string
     {
         $pdftoppm = trim((string) (getenv('DEMAND_PDFTOPPM_BIN') ?: ''));
+        if ($pdftoppm === '' && $this->supportsPdfDirectly()) {
+            return $this->textFromPdfDirect($path);
+        }
         if ($pdftoppm === '') { throw new RuntimeException('未配置 PDF 转图片：请设置 DEMAND_PDFTOPPM_BIN'); }
         if ($this->command() === []) { throw new RuntimeException('未配置 OCR：请设置 DEMAND_OCR_CMD'); }
         $dir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-ocr-' . bin2hex(random_bytes(6));
@@ -85,6 +98,60 @@ final class DemandOcrService
             foreach (glob($dir . DIRECTORY_SEPARATOR . '*') ?: [] as $file) { @unlink($file); }
             @rmdir($dir);
         }
+    }
+
+    private function supportsPdfDirectly(): bool
+    {
+        if (trim((string) (getenv('DEMAND_OCR_PDF') ?: '')) === '1') { return true; }
+        foreach ($this->command() as $part) {
+            if (str_contains($part, 'windows-ocr.ps1')) { return true; }
+        }
+        return false;
+    }
+
+    /** Windows 自带 OCR 可直接读 PDF；结果写临时文件，规避 WinRT 退出崩溃导致管道丢失。 */
+    private function textFromPdfDirect(string $path): string
+    {
+        if (!is_file($path) || !is_readable($path)) { throw new RuntimeException('OCR PDF 不可读'); }
+        $command = $this->command();
+        if ($command === []) { throw new RuntimeException('未配置 OCR'); }
+        $output = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-ocr-' . bin2hex(random_bytes(6)) . '.txt';
+        $log = $output . '.log';
+        $cmd = [];
+        foreach ($command as $part) {
+            $cmd[] = str_replace('{image}', $path, $part);
+        }
+        $cmd[] = '-OutputPath';
+        $cmd[] = $output;
+        try {
+            $this->runToFile($cmd, $log);
+            $text = is_file($output) ? trim((string) file_get_contents($output)) : '';
+            if ($text === '') {
+                $error = is_file($log) ? trim((string) file_get_contents($log)) : '';
+                throw new RuntimeException('OCR 未识别到文本' . ($error !== '' ? '：' . mb_substr($error, 0, 200) : ''));
+            }
+            return $text;
+        } finally {
+            @unlink($output);
+            @unlink($log);
+        }
+    }
+
+    /** 直接 PDF OCR 用文件描述符收集输出，避免 WinRT 退出崩溃丢失管道。 @param array<int,string> $cmd */
+    private function runToFile(array $cmd, string $log): void
+    {
+        $descriptors = [0 => ['pipe', 'r'], 1 => ['file', $log, 'a'], 2 => ['file', $log, 'a']];
+        $process = @proc_open($cmd, $descriptors, $pipes);
+        if (!is_resource($process)) { throw new RuntimeException('OCR 进程启动失败'); }
+        fclose($pipes[0]);
+        $started = time();
+        while (true) {
+            $status = proc_get_status($process);
+            if (!$status['running']) { break; }
+            if (time() - $started > self::TIMEOUT_SECONDS) { proc_terminate($process, 9); break; }
+            usleep(50000);
+        }
+        proc_close($process);
     }
 
     /** @param array<int,string> $cmd */

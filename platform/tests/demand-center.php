@@ -297,9 +297,10 @@ $englishLine = $englishParsed['groups'][0]['lines'][0] ?? [];
 dc_check('英文表头需求文档解析', ($englishParsed['groups'][0]['title'] ?? '') === 'English Demand' && ($englishLine['material_part'] ?? '') === 'EN-PART-1' && (float) ($englishLine['quantity'] ?? 0) === 5.0 && ($englishLine['brand'] ?? '') === 'TI' && ($englishLine['package_type'] ?? '') === '0603');
 $oldOcrCmd = getenv('DEMAND_OCR_CMD');
 $oldTopdf = getenv('DEMAND_PDFTOPPM_BIN');
-putenv('DEMAND_OCR_CMD=');
+putenv('DEMAND_OCR_CMD=[]');
 putenv('DEMAND_PDFTOPPM_BIN=');
 $ocrDisabled = new DemandOcrService();
+$ocrDisabledEnabled = $ocrDisabled->enabled();
 $ocrDisabledBlocked = false;
 try { $ocrDisabled->textFromImage(__FILE__); } catch (Throwable) { $ocrDisabledBlocked = true; }
 $fakeOcrScript = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'fake-ocr-' . bin2hex(random_bytes(4)) . '.php';
@@ -309,7 +310,31 @@ $ocrFake = (new DemandOcrService())->textFromImage(__FILE__);
 putenv('DEMAND_OCR_CMD=' . ($oldOcrCmd === false ? '' : $oldOcrCmd));
 putenv('DEMAND_PDFTOPPM_BIN=' . ($oldTopdf === false ? '' : $oldTopdf));
 @unlink($fakeOcrScript);
-dc_check('可插拔 OCR 适配器', !$ocrDisabled->enabled() && $ocrDisabledBlocked && $ocrFake === 'OCR-PART,3');
+dc_check('可插拔 OCR 适配器', !$ocrDisabledEnabled && $ocrDisabledBlocked && $ocrFake === 'OCR-PART,3');
+$defaultOcr = new DemandOcrService();
+dc_check('Windows 自带 OCR 默认可用', PHP_OS_FAMILY !== 'Windows' || ($defaultOcr->enabled() && str_contains(implode(' ', $defaultOcr->command()), 'windows-ocr.ps1')));
+$ocrRealOk = true;
+if (PHP_OS_FAMILY === 'Windows' && function_exists('imagettftext') && is_file('C:\\Windows\\Fonts\\arial.ttf')) {
+    $realImage = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-ocr-real-' . bin2hex(random_bytes(4)) . '.png';
+    $im = imagecreatetruecolor(760, 120);
+    $white = imagecolorallocate($im, 255, 255, 255);
+    $black = imagecolorallocate($im, 0, 0, 0);
+    imagefilledrectangle($im, 0, 0, 760, 120, $white);
+    imagettftext($im, 28, 0, 20, 70, $black, 'C:\\Windows\\Fonts\\arial.ttf', 'PART-OCR-1 100 1.50 TE');
+    imagepng($im, $realImage);
+    imagedestroy($im);
+    try { $ocrRealText = (new DemandOcrService())->textFromImage($realImage); $ocrRealOk = str_contains($ocrRealText, 'PART-OCR'); } catch (Throwable) { $ocrRealOk = false; }
+    @unlink($realImage);
+}
+dc_check('Windows OCR 真实图片识别', $ocrRealOk);
+$ocrPdfOk = true;
+if (PHP_OS_FAMILY === 'Windows') {
+    try {
+        $ocrPdfText = (new DemandOcrService())->textFromPdf(dirname(__FILE__) . DIRECTORY_SEPARATOR . 'fixtures' . DIRECTORY_SEPARATOR . 'scanned-demand.pdf');
+        $ocrPdfOk = str_contains($ocrPdfText, 'PART-OCR');
+    } catch (Throwable) { $ocrPdfOk = false; }
+}
+dc_check('Windows OCR 扫描 PDF 识别', $ocrPdfOk);
 $ocrText = "料号       数量   单价   品牌\nPART-OCR-1  100   1.50   TE\nPART-OCR-2  200   2.00   MOLEX";
 $ocrCsv = (new DemandOcrTableParser())->toCsv($ocrText, '扫描件.pdf');
 $ocrParsed = $ocrCsv !== null ? $importer->parse($ocrCsv) : [];

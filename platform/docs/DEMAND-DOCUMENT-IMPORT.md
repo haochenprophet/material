@@ -127,14 +127,35 @@ CSV / XLSX / DOCX / TXT，≤2000 行
 - 文档解析不直接写需求库，必须预览确认；
 - 导入失败只记录错误，不删除历史数据。
 
-## 5.0 扫描件 OCR（可插拔）
+## 5.0 扫描件 OCR（默认可用）
 
-PDF 文本层提取失败时，若配置了 OCR 则自动回退：
+Windows 环境默认调用系统自带 `Windows.Media.Ocr`：
+
+```text
+platform/tool/windows-ocr.ps1
+```
+
+- 无需安装第三方 OCR；
+- 图片直接识别；
+- PDF 逐页渲染后识别；
+- 按词坐标还原表格列，输出 Tab 分隔文本；
+- 文本层质量不足时自动回退 OCR；
+- OCR 表格结构化 / 通用文本解析兜底。
+
+Linux 或自定义 OCR：
 
 ```bash
 DEMAND_OCR_CMD='["tesseract","{image}","stdout","-l","chi_sim+eng"]'
 DEMAND_PDFTOPPM_BIN=/usr/bin/pdftoppm
 DEMAND_OCR_LANG=chi_sim+eng
+# 自定义命令能直接读 PDF 时：
+DEMAND_OCR_PDF=1
+```
+
+禁用 OCR：
+
+```bash
+DEMAND_OCR_CMD='[]'
 ```
 
 特性：
@@ -142,9 +163,6 @@ DEMAND_OCR_LANG=chi_sim+eng
 - 命令使用 JSON 数组 + `proc_open`，不经 shell；
 - 支持 `{image}` 占位，缺省追加图片路径；
 - 30 秒超时；
-- PDF 每页 150 DPI 转 PNG 后 OCR；
-- OCR 文本优先按表格结构解析：料号/数量/单价/品牌；
-- 表格无法识别时回退通用文本解析；
 - 临时目录 0700，结束后清理；
 - 未配置时明确提示，不假装成功；
 - 指南页 `/demands/import/guide` 显示 OCR 配置状态。
@@ -219,6 +237,25 @@ php platform/bin/demand-import-worker.php --limit=10
 
 ## 6. 测试
 
+浏览器 E2E（需本地 app 运行）：
+
+```bash
+node material/platform/tests/e2e/demand-chunk-upload.js
+```
+
+覆盖：
+
+```text
+登录 → 需求中心 → 展开分片上传 → 选择文件 → 点击上传
+→ 等待 job_id 跳转 → 看到“后台导入任务”面板
+```
+
+证据：
+
+```text
+material/platform/storage/e2e/e2e-chunk-upload.png
+```
+
 ```text
 DOCX 需求表格解析
 TXT 需求文档 AI 分块解析
@@ -246,6 +283,8 @@ PDF 文本层解析
 500+ 行一次性导入生成需求
 英文表头需求文档解析
 可插拔 OCR 适配器
+Windows OCR 真实图片识别
+Windows OCR 扫描 PDF 识别
 大文件分片上传拼装入队
 分片上传僵尸目录清理
 分片上传断点状态

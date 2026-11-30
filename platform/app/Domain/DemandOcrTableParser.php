@@ -51,8 +51,8 @@ final class DemandOcrTableParser
         if ($rows === []) { return null; }
         $fp = fopen('php://temp', 'r+');
         if ($fp === false) { return null; }
-        fputcsv($fp, ['需求标题', '料号', '物料名称', '数量', '单位', '目标单价', '到货日期', '备注']);
-        foreach ($rows as $row) { fputcsv($fp, $row); }
+        fputcsv($fp, ['需求标题', '料号', '物料名称', '数量', '单位', '目标单价', '到货日期', '备注'], ',', '"', '');
+        foreach ($rows as $row) { fputcsv($fp, $row, ',', '"', ''); }
         rewind($fp);
         $csv = (string) stream_get_contents($fp);
         fclose($fp);
@@ -82,7 +82,7 @@ final class DemandOcrTableParser
     {
         foreach ($cells as $i => $cell) {
             $cell = trim($cell);
-            if (preg_match(self::PART_RE, $cell) === 1 && preg_match('/\d/', $cell) === 1) { return $i; }
+            if (preg_match(self::PART_RE, $cell) === 1 && preg_match('/[A-Za-z]/', $cell) === 1 && preg_match('/^\d+$/', $cell) !== 1) { return $i; }
         }
         return null;
     }

@@ -34,6 +34,12 @@ final class DemandPdfTextExtractor
         if (mb_strlen($text) < self::MIN_TEXT_CHARS) {
             throw new RuntimeException('PDF 未提取到文本层，请上传 Word/Excel 或转为文本后重试');
         }
+        $length = max(1, mb_strlen($text));
+        $meaningful = (int) preg_match_all('/[\p{L}\p{N}\p{P}\p{Zs}]/u', $text);
+        $control = (int) preg_match_all('/[\x00-\x08\x0B\x0C\x0E-\x1F\x{FFFD}]/u', $text);
+        if ($meaningful / $length < 0.7 || $control > max(0, (int) ($length * 0.05))) {
+            throw new RuntimeException('PDF 文本层质量不足，可能是扫描件或编码字体，请使用 OCR 或转 Word/Excel');
+        }
         return $text;
     }
 
