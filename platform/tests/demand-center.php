@@ -288,6 +288,10 @@ $parsedStandard = $importer->parse($standardCsv);
 $standardImport = $importer->import($standardCsv, $viewer, 'standard.csv');
 $standardLine = $pdo->query("SELECT brand,package_type,params_text FROM sc_rfq_line WHERE rfq_no='" . (string) ($standardImport['rfqs'][0] ?? '') . "' LIMIT 1")->fetch(PDO::FETCH_ASSOC);
 dc_check('需求行品牌/封装/参数标准化', ($parsedStandard['groups'][0]['lines'][0]['brand'] ?? '') === 'TE' && ($standardLine['brand'] ?? '') === 'TE' && ($standardLine['package_type'] ?? '') === '0603' && ($standardLine['params_text'] ?? '') === '10K/1%');
+$englishCsv = "Requirement Title,Part Number,Qty,Target Price,Delivery Date,Brand,Package,Parameters,Remarks\nEnglish Demand,EN-PART-1,5,2.5,2026-12-31,TI,0603,10K/1%,English note";
+$englishParsed = $importer->parse($englishCsv);
+$englishLine = $englishParsed['groups'][0]['lines'][0] ?? [];
+dc_check('英文表头需求文档解析', ($englishParsed['groups'][0]['title'] ?? '') === 'English Demand' && ($englishLine['material_part'] ?? '') === 'EN-PART-1' && (float) ($englishLine['quantity'] ?? 0) === 5.0 && ($englishLine['brand'] ?? '') === 'TI' && ($englishLine['package_type'] ?? '') === '0603');
 $bulkCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求,交期\n";
 for ($i = 1; $i <= 500; $i++) { $bulkCsv .= '批量500需求,PART-' . $i . ',10,1.0,规格' . $i . ',品质,2026-12-31' . "\n"; }
 $bulkStart = microtime(true);
