@@ -56,7 +56,8 @@ final class Api
                 $q = trim((string) ($_GET['q'] ?? ''));
                 $scope = (string) ($_GET['scope'] ?? 'all');
                 $limit = max(1, min(50, (int) ($_GET['limit'] ?? 20)));
-                $result = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit);
+                $page = max(1, (int) ($_GET['page'] ?? 1));
+                $result = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit, $page);
                 self::ok($result);
                 return;
             }

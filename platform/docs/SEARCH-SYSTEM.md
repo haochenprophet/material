@@ -127,10 +127,19 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 
 零结果时返回 `suggestions`（来自物料搜索建议），页面展示“试试”关键词。
 
+单 scope 结果支持 `page` + `limit`：
+
+```text
+/search/all?q=连接器&scope=stores&page=2
+/api/v1/search/all?q=连接器&scope=orders&page=2&limit=20
+```
+
+返回 `page / pages / has_more / total`。
+
 ## 6. 测试
 
 ```text
-tests/universal-search.php    31 PASS
+tests/universal-search.php    32 PASS
 ```
 
 覆盖：
@@ -160,6 +169,7 @@ tests/universal-search.php    31 PASS
 - 买家/卖家管理员；
 - 商家/店铺公开；
 - 搜索结果按标题相关度排序；
+- 搜索结果分页；
 - 零结果返回建议字段。
 
 ## 6.1 搜索演示数据

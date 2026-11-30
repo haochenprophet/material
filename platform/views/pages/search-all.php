@@ -3,14 +3,16 @@ declare(strict_types=1);
 /** 全站统一搜索：物料 / 需求 / 供应商 / 企业 / 项目 / 文件 / 问题。 */
 $q = trim((string) ($_GET['q'] ?? ''));
 $scope = (string) ($_GET['scope'] ?? 'all');
+$page = max(1, (int) ($_GET['page'] ?? 1));
 $scopes = UniversalSearchService::scopes();
 $universal = null;
 $notice = '';
 if (Database::configured()) {
     try {
-        $limit = $scope === 'all' ? 40 : 24;
-        $universal = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit);
+        $limit = $scope === 'all' ? 40 : 20;
+        $universal = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit, $page);
         $scope = (string) ($universal['scope'] ?? $scope);
+        $page = (int) ($universal['page'] ?? $page);
     } catch (Throwable $e) {
         $notice = UserError::message($e, '搜索暂不可用，请稍后重试');
     }
@@ -66,5 +68,17 @@ if ($universal !== null && $q !== '') {
             echo '</a>';
         }
         echo '</div>';
+    }
+    $pages = (int) ($universal['pages'] ?? 1);
+    if ($pages > 1) {
+        echo '<nav class="search-pager" aria-label="搜索结果分页">';
+        if ($page > 1) {
+            echo '<a class="link" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $scope, 'page' => $page - 1], static fn ($v): bool => $v !== ''))) . '">上一页</a>';
+        }
+        echo '<span>第 ' . $page . ' / ' . $pages . ' 页 · 共 ' . (int) ($universal['total'] ?? 0) . ' 条</span>';
+        if (!empty($universal['has_more'])) {
+            echo '<a class="link" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $scope, 'page' => $page + 1], static fn ($v): bool => $v !== ''))) . '">下一页</a>';
+        }
+        echo '</nav>';
     }
 }

@@ -49,21 +49,26 @@ final class UniversalSearchService
     }
 
     /** @return array{scope:string,label:string,query:string,items:array<int,array<string,mixed>>,total:int,error:?string} */
-    public function search(string $q, string $scope = 'all', ?array $viewer = null, int $limit = 20): array
+    public function search(string $q, string $scope = 'all', ?array $viewer = null, int $limit = 20, int $page = 1): array
     {
         $q = trim($q);
         $scope = array_key_exists($scope, self::scopes()) ? $scope : 'all';
-        $limit = max(1, min(50, $limit));
+        $perPage = max(1, min(50, $limit));
+        $page = max(1, $page);
         if ($q === '') {
-            return ['scope' => $scope, 'label' => $scope === 'all' ? '全站' : (self::scopes()[$scope]['label'] ?? $scope), 'query' => $q, 'items' => [], 'total' => 0, 'error' => null, 'suggestions' => []];
+            return ['scope' => $scope, 'label' => $scope === 'all' ? '全站' : (self::scopes()[$scope]['label'] ?? $scope), 'query' => $q, 'items' => [], 'total' => 0, 'error' => null, 'suggestions' => [], 'page' => 1, 'pages' => 1, 'has_more' => false];
         }
         if ($scope !== 'all') {
             $label = (string) (self::scopes()[$scope]['label'] ?? $scope);
             try {
-                $items = $this->rank($this->scopeItems($scope, $q, $viewer, $limit), $q);
-                return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => null, 'suggestions' => $items === [] ? $this->suggest($q) : []];
+                $fetchLimit = 500;
+                $ranked = $this->rank($this->scopeItems($scope, $q, $viewer, $fetchLimit), $q);
+                $total = count($ranked);
+                $pages = max(1, (int) ceil($total / $perPage));
+                $items = array_slice($ranked, ($page - 1) * $perPage, $perPage);
+                return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => $items, 'total' => $total, 'error' => null, 'suggestions' => $total === 0 ? $this->suggest($q) : [], 'page' => $page, 'pages' => $pages, 'has_more' => $page < $pages];
             } catch (Throwable $e) {
-                return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => [], 'total' => 0, 'error' => UserError::message($e, '搜索暂不可用'), 'suggestions' => []];
+                return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => [], 'total' => 0, 'error' => UserError::message($e, '搜索暂不可用'), 'suggestions' => [], 'page' => 1, 'pages' => 1, 'has_more' => false];
             }
         }
         $items = [];
@@ -76,7 +81,7 @@ final class UniversalSearchService
             }
         }
         $items = $this->rank($items, $q);
-        return ['scope' => 'all', 'label' => '全站', 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => $errors !== [] ? implode('；', array_unique($errors)) : null, 'suggestions' => $items === [] ? $this->suggest($q) : []];
+        return ['scope' => 'all', 'label' => '全站', 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => $errors !== [] ? implode('；', array_unique($errors)) : null, 'suggestions' => $items === [] ? $this->suggest($q) : [], 'page' => 1, 'pages' => 1, 'has_more' => false];
     }
 
     /** @return array<int,string> */
