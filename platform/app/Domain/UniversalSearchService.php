@@ -55,15 +55,15 @@ final class UniversalSearchService
         $scope = array_key_exists($scope, self::scopes()) ? $scope : 'all';
         $limit = max(1, min(50, $limit));
         if ($q === '') {
-            return ['scope' => $scope, 'label' => $scope === 'all' ? '全站' : (self::scopes()[$scope]['label'] ?? $scope), 'query' => $q, 'items' => [], 'total' => 0, 'error' => null];
+            return ['scope' => $scope, 'label' => $scope === 'all' ? '全站' : (self::scopes()[$scope]['label'] ?? $scope), 'query' => $q, 'items' => [], 'total' => 0, 'error' => null, 'suggestions' => []];
         }
         if ($scope !== 'all') {
             $label = (string) (self::scopes()[$scope]['label'] ?? $scope);
             try {
                 $items = $this->rank($this->scopeItems($scope, $q, $viewer, $limit), $q);
-                return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => null];
+                return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => null, 'suggestions' => $items === [] ? $this->suggest($q) : []];
             } catch (Throwable $e) {
-                return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => [], 'total' => 0, 'error' => UserError::message($e, '搜索暂不可用')];
+                return ['scope' => $scope, 'label' => $label, 'query' => $q, 'items' => [], 'total' => 0, 'error' => UserError::message($e, '搜索暂不可用'), 'suggestions' => []];
             }
         }
         $items = [];
@@ -76,7 +76,13 @@ final class UniversalSearchService
             }
         }
         $items = $this->rank($items, $q);
-        return ['scope' => 'all', 'label' => '全站', 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => $errors !== [] ? implode('；', array_unique($errors)) : null];
+        return ['scope' => 'all', 'label' => '全站', 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => $errors !== [] ? implode('；', array_unique($errors)) : null, 'suggestions' => $items === [] ? $this->suggest($q) : []];
+    }
+
+    /** @return array<int,string> */
+    private function suggest(string $q): array
+    {
+        try { return (new PdoSearchRepository($this->pdo))->suggest($q, 5); } catch (Throwable) { return []; }
     }
 
     /**

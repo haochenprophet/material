@@ -99,6 +99,8 @@ us_check('项目搜索仅管理员', ($project['total'] ?? 0) === 1 && ($service
 $all = $service->search('连接器', 'all', $buyer, 10);
 us_check('全站合并多来源', ($all['total'] ?? 0) >= 4 && ($all['scope'] ?? '') === 'all');
 us_check('空关键词不查询', ($service->search('', 'all', $buyer, 10)['total'] ?? -1) === 0);
+$noResult = $service->search('不存在的料号XYZ', 'all', $buyer, 10);
+us_check('零结果返回建议字段', ($noResult['total'] ?? -1) === 0 && array_key_exists('suggestions', $noResult) && is_array($noResult['suggestions']));
 $order = $service->search('连接器', 'orders', $buyer, 10);
 us_check('订单仅本人/管理员可见', ($order['total'] ?? 0) === 1 && ($service->search('连接器', 'orders', $other, 10)['total'] ?? 0) === 0);
 us_check('合同/发票/结算仅管理员', ($service->search('连接器', 'contracts', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'contracts', $buyer, 10)['total'] ?? 0) === 0 && ($service->search('连接器', 'invoices', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'settlements', $admin, 10)['total'] ?? 0) === 1);

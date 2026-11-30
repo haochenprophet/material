@@ -125,10 +125,12 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 
 同分保持 provider 原顺序；单 scope 与全站聚合均使用同一排序。
 
+零结果时返回 `suggestions`（来自物料搜索建议），页面展示“试试”关键词。
+
 ## 6. 测试
 
 ```text
-tests/universal-search.php    30 PASS
+tests/universal-search.php    31 PASS
 ```
 
 覆盖：
@@ -157,7 +159,8 @@ tests/universal-search.php    30 PASS
 - 保证金管理员；
 - 买家/卖家管理员；
 - 商家/店铺公开；
-- 搜索结果按标题相关度排序。
+- 搜索结果按标题相关度排序；
+- 零结果返回建议字段。
 
 ## 6.1 搜索演示数据
 

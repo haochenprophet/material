@@ -47,6 +47,14 @@ if ($universal !== null && $q !== '') {
     echo '<div class="section-head"><h2>' . CuiHtml::e((string) ($universal['label'] ?? '全站')) . '结果</h2><span>' . count($items) . ' 条</span></div>';
     if ($items === []) {
         echo CuiEmpty::render('没有找到匹配结果', '尝试更短的料号/编号，或切换到其它搜索范围。');
+        $suggestions = array_values((array) ($universal['suggestions'] ?? []));
+        if ($suggestions !== []) {
+            echo '<div class="search-suggestions"><b>试试：</b>';
+            foreach ($suggestions as $suggestion) {
+                echo '<a class="search-suggestion" href="' . Cui::url('/search/all?' . http_build_query(['q' => (string) $suggestion, 'scope' => $scope])) . '">' . CuiHtml::e((string) $suggestion) . '</a>';
+            }
+            echo '</div>';
+        }
     } else {
         echo '<div class="universal-results">';
         foreach ($items as $item) {
