@@ -80,6 +80,12 @@ app/Api.php                             /api/v1/search/all
 /buyer/payments scope=payments
 /finance/reconciliation scope=reconciliation
 /demands/finance scope=deposits
+/messages              scope=messages
+/buyer/after-sales     scope=aftersales
+/admin/kyc             scope=kyc
+/admin/commission      scope=commission
+/admin/service-charges scope=charges
+/admin/api-tokens      scope=tokens
 ```
 
 组件：

@@ -6,6 +6,7 @@ $ok = Cui::flash('api_result');
 $err = Cui::flash('api_error');
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => 'API Token']]);
 echo CuiPageHeader::render(['title' => 'API Token / 限流', 'subtitle' => 'scope、每分钟额度、吊销；明文仅创建时显示一次。']);
+echo CuiSectionSearch::render('tokens', '', '搜索客户端名称 / scope');
 if ($plain !== null) { echo '<div class="alert alert-ok"><b>新 token（只显示一次）：</b><code>' . CuiHtml::e($plain) . '</code></div>'; }
 if ($ok !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($ok) . '</div>'; }
 if ($err !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($err) . '</div>'; }

@@ -27,6 +27,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '问题反馈', 'href' => '/issues/new?source_channel=order&source_ref_type=after_sales&title=' . rawurlencode('售后问题')]), CuiButton::render(['label' => '支付', 'icon' => 'list', 'href' => '/buyer/payments']),
     ],
 ]);
+echo CuiSectionSearch::render('aftersales', '', '搜索售后单号 / 主题');
 
 if ($notice !== null && $notice !== '') {
     echo '<div class="alert" data-after-sales-notice role="status">' . CuiHtml::e($notice) . '</div>';

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T00:41:53+08:00",
+    "generated_at": "2026-12-01T00:48:55+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6164,7 +6164,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T00:36:20+08:00"
+            "mtime": "2026-12-01T00:42:36+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7242,9 +7242,9 @@
             "mtime": "2026-11-26T17:21:07+08:00"
         },
         "docs/SEARCH-SYSTEM.md": {
-            "size": 4267,
-            "sha256": "4dde01e350413011fbbe2da5aa98c56a3f7e04486fe085ae2b0ac2be5f19975d",
-            "mtime": "2026-12-01T00:39:55+08:00"
+            "size": 4491,
+            "sha256": "622212a36ec90d0a8a708953b0593713fba0fe14dfd44cddbe9c35e1f1700c2b",
+            "mtime": "2026-12-01T00:46:29+08:00"
         },
         "docs/SECRETS-ENCRYPTION.md": {
             "size": 637,
@@ -10097,9 +10097,9 @@
             "mtime": "2026-11-29T20:38:36+08:00"
         },
         "views/pages/admin-api-tokens.php": {
-            "size": 3847,
-            "sha256": "fddf3e2b824b22088ba8f8ea3c407d58cba65783042914cd154ddd64d372b98b",
-            "mtime": "2026-11-30T01:15:06+08:00"
+            "size": 3925,
+            "sha256": "f9d19958d24a5352b86d592cfc2ae322d143eb78d9c06f8f9555479687254395",
+            "mtime": "2026-12-01T00:46:17+08:00"
         },
         "views/pages/admin-categories.php": {
             "size": 2166,
@@ -10112,9 +10112,9 @@
             "mtime": "2026-11-30T01:24:15+08:00"
         },
         "views/pages/admin-commission.php": {
-            "size": 6235,
-            "sha256": "0ae2c6394796b3c87102c9b4bfe6a22d0eb72f3c124d772a27ddf112e66838e1",
-            "mtime": "2026-11-30T02:01:19+08:00"
+            "size": 6324,
+            "sha256": "0e7539c34405459afc1393cc4c31ca94c9300afa3c08a99cc6e1ae59862d2560",
+            "mtime": "2026-12-01T00:46:17+08:00"
         },
         "views/pages/admin-credits.php": {
             "size": 6559,
@@ -10132,9 +10132,9 @@
             "mtime": "2026-11-26T15:51:53+08:00"
         },
         "views/pages/admin-kyc.php": {
-            "size": 2282,
-            "sha256": "e54d50cbd3d110aeb8733a2b1bf695436e6cf2959a672d706014600a400a1304",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 2367,
+            "sha256": "8d1bd9831ccb52e93db29127daddcea4985a29c2980c5473329d0aafbeb484de",
+            "mtime": "2026-12-01T00:46:17+08:00"
         },
         "views/pages/admin-legacy-alternatives.php": {
             "size": 1611,
@@ -10192,9 +10192,9 @@
             "mtime": "2026-11-26T18:46:11+08:00"
         },
         "views/pages/admin-service-charges.php": {
-            "size": 4515,
-            "sha256": "dc1d567e447304ffb50ea838f1132c390331cc018fdf366437bc4a57bf25f7c8",
-            "mtime": "2026-11-30T02:24:48+08:00"
+            "size": 4604,
+            "sha256": "2ee6c1d569358ca9cc9f4041aa5eb9cfa4ec466f058a7f80f5d0a8e4e648751d",
+            "mtime": "2026-12-01T00:46:17+08:00"
         },
         "views/pages/admin.php": {
             "size": 5148,
@@ -10212,9 +10212,9 @@
             "mtime": "2026-11-29T21:00:35+08:00"
         },
         "views/pages/buyer-after-sales.php": {
-            "size": 14831,
-            "sha256": "084091abbdfef81db66ec71bef8c7738dd452cc502ce0c237962096b03664a5a",
-            "mtime": "2026-11-27T16:59:52+08:00"
+            "size": 14911,
+            "sha256": "5fb4e20c49625e15112f1b6a7fc2947901854fd7891c00935774cf85d59a2a8e",
+            "mtime": "2026-12-01T00:46:17+08:00"
         },
         "views/pages/buyer-comparisons.php": {
             "size": 12157,
@@ -10457,9 +10457,9 @@
             "mtime": "2026-11-29T23:01:27+08:00"
         },
         "views/pages/messages.php": {
-            "size": 10438,
-            "sha256": "dd8af29bc50aafc6db4861afd2574b2ed0fbaa3faf050c057cb8abd64b1a6154",
-            "mtime": "2026-11-29T21:13:21+08:00"
+            "size": 10507,
+            "sha256": "fc0256b4a28ee9a2523c6a496dae54a1581db6f728105aca03dae3921f33fb5b",
+            "mtime": "2026-12-01T00:46:17+08:00"
         },
         "views/pages/ops-capacity.php": {
             "size": 3758,

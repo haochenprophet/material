@@ -19,6 +19,7 @@ if (Database::configured()) {
 }
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => '服务收入']]);
 echo CuiPageHeader::render(['title' => '质检 / 履约服务收入', 'subtitle' => '独立服务账单：QC、履约、仓储、物流。只记收入/成本，不修改订单金额。', 'actions' => [CuiButton::render(['label' => '盈利驾驶舱', 'href' => '/admin/profitability']), CuiButton::render(['label' => '财务总览', 'href' => '/finance'])]]);
+echo CuiSectionSearch::render('charges', '', '搜索服务单号 / 订单号 / 类型');
 if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }
 if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
 if ($err !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($err) . '</div>'; }

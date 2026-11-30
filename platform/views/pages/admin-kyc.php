@@ -5,6 +5,7 @@ $ok = Cui::flash('kyc_result');
 $err = Cui::flash('kyc_error');
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => '商家认证']]);
 echo CuiPageHeader::render(['title' => '商家认证 / KYC', 'subtitle' => '审核资质、保证金与协议；不删除商家资料。']);
+echo CuiSectionSearch::render('kyc', '', '搜索商家名称 / 执照号 / 税号');
 if ($ok !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($ok) . '</div>'; }
 if ($err !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($err) . '</div>'; }
 if ($rows === []) {

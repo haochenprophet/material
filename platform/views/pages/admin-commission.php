@@ -25,6 +25,7 @@ if (Database::configured()) {
 }
 echo CuiBreadcrumb::render([['label' => '运营后台', 'href' => '/admin/orders'], ['label' => '佣金规则']]);
 echo CuiPageHeader::render(['title' => '结算 / 佣金规则', 'subtitle' => '版本化规则、类目/卖家类型/生效日期；最低/最高佣金。']);
+echo CuiSectionSearch::render('commission', '', '搜索佣金规则 / 类目 / 备注');
 if ($ok !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($ok) . '</div>'; }
 if ($err !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($err) . '</div>'; }
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $demandCommission['count'] . '</b><span>需求结算单</span><em>已复核/已放款</em></div><div class="kpi"><b>¥' . number_format($demandCommission['commission'], 2) . '</b><span>平台佣金</span><em>需求结算</em></div><div class="kpi"><b>¥' . number_format($demandCommission['net'], 2) . '</b><span>供应商净额</span><em>需求结算</em></div></div>';
