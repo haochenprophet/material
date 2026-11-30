@@ -44,6 +44,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '我发布的', 'icon' => 'list', 'href' => '/demands?tab=mine']),
         CuiButton::render(['label' => '通知' . ((int) ($model['unread_notifications'] ?? 0) > 0 ? ' (' . (int) $model['unread_notifications'] . ')' : ''), 'icon' => 'alert', 'href' => '/demands/notifications']),
         CuiButton::render(['label' => '财务视图', 'icon' => 'card', 'href' => '/demands/finance']),
+        CuiButton::render(['label' => '导入指南', 'icon' => 'file', 'href' => '/demands/import/guide']),
         !empty($model['can_review']) ? CuiButton::render(['label' => '经营驾驶舱', 'icon' => 'list', 'href' => '/demands/dashboard']) : '',
     ],
 ]);
