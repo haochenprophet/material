@@ -324,7 +324,9 @@ final class DemandCenterAction
                     $result = $importer->import($csv, $viewer, $filename);
                     unset($_SESSION['demand_import_preview']);
                     Cui::flash('demand_import_result', json_encode($result, JSON_UNESCAPED_UNICODE));
-                    Cui::flash('demand_notice', '批量导入完成：新增 ' . $result['created'] . ' 条，重复 ' . $result['duplicates'] . ' 条，合并 ' . (int) ($result['merged'] ?? 0) . ' 行，失败 ' . $result['failed'] . ' 条');
+                    Cui::flash('demand_notice', !empty($result['idempotent'])
+                        ? '检测到重复需求文档，已复用批次 #' . (int) ($result['batch_id'] ?? 0) . '，未重复创建需求'
+                        : '批量导入完成：新增 ' . $result['created'] . ' 条，重复 ' . $result['duplicates'] . ' 条，合并 ' . (int) ($result['merged'] ?? 0) . ' 行，失败 ' . $result['failed'] . ' 条');
                     $redirect = '/demands?tab=mine#import';
                 }
             } elseif ($path === '/demands/import/batch/lines/preview') {

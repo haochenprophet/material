@@ -109,6 +109,33 @@ final class DemandImportService
     public function import(string $csv, array $viewer, string $filename = ''): array
     {
         $parsed = $this->parse($csv);
+        $sourceHash = hash('sha256', $csv);
+        $ownerId = (int) ($viewer['id'] ?? 0);
+        if ($parsed['groups'] !== []) {
+            try {
+                $dup = $this->pdo->prepare('SELECT * FROM sc_demand_import_batch WHERE owner_id=? AND source_hash=? ORDER BY id DESC LIMIT 1');
+                $dup->execute([$ownerId, $sourceHash]);
+                $existing = $dup->fetch(PDO::FETCH_ASSOC);
+                if (is_array($existing)) {
+                    $rfqs = [];
+                    try {
+                        $items = $this->pdo->prepare('SELECT rfq_no FROM sc_demand_import_item WHERE batch_id=? ORDER BY id ASC');
+                        $items->execute([(int) $existing['id']]);
+                        foreach ($items->fetchAll(PDO::FETCH_ASSOC) ?: [] as $item) { $rfqs[] = (string) $item['rfq_no']; }
+                    } catch (Throwable) {}
+                    $errors = json_decode((string) ($existing['errors_json'] ?? '[]'), true);
+                    return [
+                        'created' => 0, 'duplicates' => 0, 'failed' => (int) ($existing['groups_failed'] ?? 0),
+                        'errors' => is_array($errors) ? $errors : [], 'rfqs' => $rfqs,
+                        'groups' => (int) ($existing['groups_created'] ?? 0) + (int) ($existing['groups_duplicate'] ?? 0) + (int) ($existing['groups_failed'] ?? 0),
+                        'rows' => (int) ($existing['total_rows'] ?? 0), 'merged' => 0,
+                        'batch_id' => (int) $existing['id'], 'idempotent' => true,
+                    ];
+                }
+            } catch (Throwable) {
+                // 审计表未就绪时继续导入，不阻断主流程。
+            }
+        }
         $created = 0; $duplicates = 0; $failed = 0; $errors = $parsed['errors']; $rfqs = []; $items = [];
         foreach ($parsed['groups'] as $group) {
             try {
@@ -124,15 +151,15 @@ final class DemandImportService
         }
         $batchId = 0;
         try {
-            $this->pdo->prepare('INSERT INTO sc_demand_import_batch (owner_id,filename,total_rows,groups_created,groups_duplicate,groups_failed,errors_json,created_at) VALUES (?,?,?,?,?,?,?,?)')
-                ->execute([(int) ($viewer['id'] ?? 0), mb_substr($filename, 0, 160), (int) $parsed['rows'], $created, $duplicates, $failed, json_encode($errors, JSON_UNESCAPED_UNICODE), date('Y-m-d H:i:s')]);
+            $this->pdo->prepare('INSERT INTO sc_demand_import_batch (owner_id,filename,source_hash,total_rows,groups_created,groups_duplicate,groups_failed,errors_json,created_at) VALUES (?,?,?,?,?,?,?,?,?)')
+                ->execute([$ownerId, mb_substr($filename, 0, 160), $sourceHash, (int) $parsed['rows'], $created, $duplicates, $failed, json_encode($errors, JSON_UNESCAPED_UNICODE), date('Y-m-d H:i:s')]);
             $batchId = (int) $this->pdo->lastInsertId();
             $ins = $this->pdo->prepare('INSERT INTO sc_demand_import_item (batch_id,rfq_no,title,status,created_at) VALUES (?,?,?,?,?)');
             foreach ($items as $item) {
                 try { $ins->execute([$batchId, $item['rfq_no'], mb_substr($item['title'], 0, 160), $item['status'], date('Y-m-d H:i:s')]); } catch (Throwable) { /* 单条审计失败不阻断 */ }
             }
         } catch (Throwable) { /* 审计表未就绪不阻断导入 */ }
-        return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows'], 'merged' => (int) ($parsed['merged'] ?? 0), 'batch_id' => $batchId];
+        return ['created' => $created, 'duplicates' => $duplicates, 'failed' => $failed, 'errors' => $errors, 'rfqs' => $rfqs, 'groups' => count($parsed['groups']), 'rows' => (int) $parsed['rows'], 'merged' => (int) ($parsed['merged'] ?? 0), 'batch_id' => $batchId, 'idempotent' => false];
     }
 
     /**
