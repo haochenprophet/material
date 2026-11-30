@@ -329,6 +329,12 @@ $overCsv = "需求标题,料号,数量,目标单价\n";
 for ($i = 1; $i <= 2001; $i++) { $overCsv .= '超限需求,PART-' . $i . ',10,1.0' . "\n"; }
 $over = $importer->parse($overCsv);
 dc_check('超过 2000 行拒绝解析', ($over['groups'] ?? null) === [] && str_contains((string) ($over['errors'][0] ?? ''), '2000'));
+$maxCsv = "需求标题,料号,数量,目标单价\n";
+for ($i = 1; $i <= 2000; $i++) { $maxCsv .= '上限需求,PART-MAX-' . $i . ',1,1.0' . "\n"; }
+$maxStart = microtime(true);
+$maxParsed = $importer->parse($maxCsv);
+$maxElapsed = microtime(true) - $maxStart;
+dc_check('2000 行边界解析', ($maxParsed['rows'] ?? 0) === 2000 && count($maxParsed['groups'][0]['lines'] ?? []) === 2000 && $maxElapsed < 10.0);
 $noSpecCsv = "需求标题,料号,数量,目标单价\n无规格文档,PART-NOSPEC,5,2.0";
 $noSpecImport = $importer->import($noSpecCsv, $viewer, 'nospec.csv');
 $noSpecProfile = $pdo->query("SELECT spec_json FROM sc_demand_profile WHERE rfq_no='" . (string) ($noSpecImport['rfqs'][0] ?? '') . "'")->fetch(PDO::FETCH_ASSOC);
