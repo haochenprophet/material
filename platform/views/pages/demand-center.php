@@ -216,9 +216,10 @@ if (!empty($model['can_publish'])) {
         || trim((string) ($tplData['note'] ?? '')) !== '';
     $renderLine = static function (int $index, array $line) use ($e): string {
         $field = static function (string $label, string $name, string $value, string $placeholder, string $type = 'text', string $extra = '') use ($e): string {
+            $ariaLabel = rtrim(str_replace('*', '', $label));
             return '<label class="publish-line-field"><span>' . $e($label) . '</span>'
                 . '<input class="input" type="' . $type . '" name="' . $name . '[]" value="' . $e($value) . '"'
-                . ' placeholder="' . $e($placeholder) . '"' . $extra . '></label>';
+                . ' placeholder="' . $e($placeholder) . '" aria-label="' . $e($ariaLabel) . '"' . $extra . '></label>';
         };
         return '<div class="publish-line" data-line="' . ($index + 1) . '" role="group" aria-label="物料行 ' . ($index + 1) . '">'
             . $field('料号 *', 'material_part', (string) ($line['material_part'] ?? ''), '如 TE-170364-1')
@@ -260,8 +261,8 @@ if (!empty($model['can_publish'])) {
         . '</div></div>';
     echo '<div class="publish-block"><div class="publish-block-head"><h3>需求内容</h3><span>描述越具体，报价越准确</span></div>'
         . '<div class="publish-grid">'
-        . '<label class="publish-field publish-field-full"><span>技术规格与核心要素 *</span><textarea class="input" name="spec" rows="3" required placeholder="型号 / 封装 / 参数 / 工作温度 / 镀层 / 认证等；关联规格书时请填写文件 key">' . $e((string) ($tplData['spec'] ?? '')) . '</textarea></label>'
-        . '<label class="publish-field publish-field-full"><span>品质与交付要求 *</span><textarea class="input" name="quality_requirements" rows="2" required placeholder="原厂/授权、COC、批次追溯、AQL、包装、交期、质保">' . $e((string) ($tplData['quality_requirements'] ?? '')) . '</textarea></label>'
+        . '<label class="publish-field"><span>技术规格与核心要素 *</span><textarea class="input" name="spec" rows="3" required placeholder="型号 / 封装 / 参数 / 工作温度 / 镀层 / 认证等；关联规格书时请填写文件 key">' . $e((string) ($tplData['spec'] ?? '')) . '</textarea></label>'
+        . '<label class="publish-field"><span>品质与交付要求 *</span><textarea class="input" name="quality_requirements" rows="3" required placeholder="原厂/授权、COC、批次追溯、AQL、包装、交期、质保">' . $e((string) ($tplData['quality_requirements'] ?? '')) . '</textarea></label>'
         . '</div></div>';
     echo '<div class="publish-block"><div class="publish-block-head"><h3>物料明细</h3><span>第 1 行必填，第 2 / 3 行可选</span></div>'
         . '<div class="publish-lines">'
@@ -415,7 +416,10 @@ foreach (($model['tabs'] ?? []) as $item) {
 }
 echo '</nav>';
 
-$summary = $model['summary'] ?? ['count' => 0, 'estimated_total' => 0, 'package_total' => 0, 'avg_estimated' => 0];
+$summary = array_merge(
+    ['count' => 0, 'estimated_total' => 0, 'package_total' => 0, 'avg_estimated' => 0],
+    is_array($model['summary'] ?? null) ? $model['summary'] : []
+);
 echo '<div class="demand-amount-summary"><b>当前视图 ' . (int) $summary['count'] . ' 条需求</b>'
     . '<span>物料目标合计 <strong>' . Cui::money((float) $summary['estimated_total']) . '</strong></span>'
     . '<span>打包价合计 <strong>' . Cui::money((float) $summary['package_total']) . '</strong></span>'

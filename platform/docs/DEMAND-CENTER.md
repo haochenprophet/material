@@ -95,7 +95,7 @@ views/pages/demand-center.php                 需求广场 + 发布表单 + 详�
 public/assets/css/app-extra.css                demand-* 样式
 database/094_demand_center.sql                 additive migration
 tests/demand-center.php                        repo/service 133 项
-tests/demand-center-ui.php                     页面渲染 34 项
+tests/demand-center-ui.php                     页面渲染 39 项
 ```
 
 路由：
@@ -126,15 +126,17 @@ POST /demands/close                 发布方/平台关闭
 ```text
 面包屑：首页 / 需求中心
 标题 + 发布需求 / 我的 RFQ
+发布卡片（首屏）：标题、品类、截止日、规格、品质、物料行（第 1 行必填，第 2/3 行折叠）、更多设置（打包价/币种/规格书/说明）
+AI / 文档解析：默认折叠，可一键展开；草稿存在时自动展开
 KPI：公开需求 / 我发布的 / 待审核 / 累计报价
 Tabs：需求广场 / 我发布的 / 平台审核（admin）
-发布表单：标题、类别、截止日、打包价、币种、规格书 key、规格、品质、最多 3 行物料、补充说明
 需求列表：Trace 风格卡片（编号/发布方/类别/截止/报价/信用/摘要）
 详情：元信息、规格、品质、需求行、供应商报价、承接列表、Trace 时间线
 动作：关闭需求（发布方）、平台审核（admin）、承接/报价（供应商）
 ```
 
 无内联脚本，全部表单在无 JS 情况下可用；CSS 与现有 `service-panel`/`kpis`/`CuiTable` 体系一致。
+`#demand-publish`、`#demand-ai` 等锚点带 `scroll-margin-top`，不会落到吸顶导航下方。
 
 ### 8.2 500+ 行详情分页
 
