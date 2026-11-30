@@ -107,7 +107,7 @@ echo 'Batch22 交易风控 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 // ---------------------------------------------------------------- 页面（admin，无数据库演示）
 $html = rk_render('/admin/risk-control');
-rk_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+rk_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 rk_check('页面单一 h1', substr_count($html, '<h1') === 1);
 rk_check('页面标题', str_contains($html, '交易风控'));
 rk_check('KPI 五项', substr_count($html, 'data-kpi="') === 5);

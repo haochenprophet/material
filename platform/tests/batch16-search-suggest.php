@@ -110,7 +110,7 @@ ss_check('API 空列表标记', SearchSuggestionPageData::apiPayload($terms, '',
 
 // ---------------------------------------------------------------- 页面渲染（演示词表）
 $html = ss_render('/search/suggest', ['q' => '电阻']);
-ss_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+ss_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 ss_check('页面单一 h1', substr_count($html, '<h1') === 1);
 ss_check('页面标题', str_contains($html, '搜索建议'));
 ss_check('combobox 语义', str_contains($html, 'role="combobox"') && str_contains($html, 'aria-autocomplete="list"') && str_contains($html, 'aria-controls="suggest-listbox"'));

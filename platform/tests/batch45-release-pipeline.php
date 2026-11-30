@@ -76,7 +76,7 @@ echo 'Batch45 发布流水线 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 // ---------------------------------------------------------------- 页面（无数据库，演示数据）
 $html = rp_render('/admin/release-pipeline');
-rp_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+rp_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 rp_check('页面单一 h1', substr_count($html, '<h1') === 1 && str_contains($html, '发布流水线'));
 rp_check('10 个语义区块齐备', substr_count($html, 'data-release-section="') === 10);
 rp_check('区块 aria-labelledby 接线', str_contains($html, 'aria-labelledby="release-overview-heading"') && str_contains($html, 'aria-labelledby="release-runs-heading"'));

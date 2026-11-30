@@ -133,7 +133,7 @@ sc_check('规则 5 条', count(SearchCachePageData::rules()) === 5);
 
 // ---------------------------------------------------------------- 页面（真实文件缓存目录）
 $html = sc_render('/admin/search-cache');
-sc_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+sc_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 sc_check('页面单一 h1', substr_count($html, '<h1') === 1);
 sc_check('页面标题', str_contains($html, '搜索缓存'));
 sc_check('页面数据源 file_cache', str_contains($html, '<code>file_cache</code>') || str_contains($html, 'file_cache'));

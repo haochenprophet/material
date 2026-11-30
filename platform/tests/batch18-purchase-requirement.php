@@ -104,7 +104,7 @@ echo 'Batch18 采购需求 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 // ---------------------------------------------------------------- 页面（无数据库演示）
 $html = pr_render('/buyer/requirements');
-pr_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+pr_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 pr_check('页面单一 h1', substr_count($html, '<h1') === 1);
 pr_check('页面标题', str_contains($html, '采购需求'));
 pr_check('KPI 四项', substr_count($html, 'data-kpi="') === 4);

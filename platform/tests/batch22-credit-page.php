@@ -86,7 +86,7 @@ echo 'Batch22 信用与账期页面 tests · v' . APP_VERSION . PHP_EOL . PHP_EO
 
 // ---------------------------------------------------------------- 页面（财务账号，无数据库演示）
 $html = cp2_render('/finance/credit');
-cp2_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+cp2_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 cp2_check('页面单一 h1', substr_count($html, '<h1') === 1);
 cp2_check('页面标题', str_contains($html, '信用与账期'));
 cp2_check('KPI 五项', substr_count($html, 'data-kpi="') === 5);

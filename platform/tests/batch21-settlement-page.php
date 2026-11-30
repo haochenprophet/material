@@ -86,7 +86,7 @@ echo 'Batch21 结算分账页面 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 // ---------------------------------------------------------------- 页面（财务账号，无数据库演示）
 $html = sp_render('/finance/settlements');
-sp_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+sp_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 sp_check('页面单一 h1', substr_count($html, '<h1') === 1);
 sp_check('页面标题', str_contains($html, '结算分账'));
 sp_check('KPI 五项', substr_count($html, 'data-kpi="') === 5);

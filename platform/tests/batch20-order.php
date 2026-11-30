@@ -87,7 +87,7 @@ echo 'Batch20 订单 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 // ---------------------------------------------------------------- 页面（无数据库演示）
 $html = bo_render('/buyer/orders');
-bo_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+bo_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 bo_check('页面单一 h1', substr_count($html, '<h1') === 1);
 bo_check('页面标题', str_contains($html, '订单'));
 bo_check('KPI 五项', substr_count($html, 'data-kpi="') === 5);

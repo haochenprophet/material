@@ -192,7 +192,7 @@ putenv('API_REQUIRE_TOKEN=0');
 
 // ------------------------------------------------------------ 页面渲染（真实 SQLite）
 $html = ed_render('/enterprises');
-ed_check('页面 200/完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+ed_check('页面 200/完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 ed_check('页面单一 h1', substr_count($html, '<h1') === 1);
 ed_check('页面语义结构', str_contains($html, 'aria-labelledby="enterprise-directory"') && str_contains($html, 'data-directory') && str_contains($html, 'data-directory-results'));
 ed_check('页面结果区 aria-busy', str_contains($html, 'aria-busy="false"'));

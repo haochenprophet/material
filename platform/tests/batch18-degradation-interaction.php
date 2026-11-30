@@ -98,7 +98,7 @@ dg_check('策略规则 5 条', count(DegradationRefreshPolicy::rules()) === 5);
 
 // ---------------------------------------------------------------- 页面：自动刷新控件与无障碍
 $html = dg_render('/admin/search-degradation');
-dg_check('页面 200 且单一 h1', str_contains($html, '<html lang="zh-CN">') && substr_count($html, '<h1') === 1);
+dg_check('页面 200 且单一 h1', str_contains($html, '<html lang="zh-CN"') && substr_count($html, '<h1') === 1);
 dg_check('自动刷新控件容器', str_contains($html, 'data-degradation-autorefresh'));
 dg_check('退避参数写入 data 属性', str_contains($html, 'data-degradation-backoff="15,30,60,120,300"') && str_contains($html, 'data-degradation-max-attempts="6"'));
 dg_check('延迟上下限 data 属性', str_contains($html, 'data-degradation-min-delay="10"') && str_contains($html, 'data-degradation-max-delay="300"'));

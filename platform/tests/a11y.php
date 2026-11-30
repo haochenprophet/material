@@ -35,7 +35,7 @@ function render(string $path, bool $authenticated = false): string
 
 echo '格物致知 a11y tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 $home = render('/');
-check('html lang', str_contains($home, '<html lang="zh-CN">'));
+check('html lang', str_contains($home, '<html lang="zh-CN"'));
 check('viewport', str_contains($home, 'name="viewport"'));
 check('skip link', str_contains($home, 'skip-link'));
 check('单一 h1', substr_count($home, '<h1') === 1);

@@ -60,7 +60,7 @@ echo 'Batch17 降级与兜底 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 // ---------------------------------------------------------------- 页面（无数据库）
 $html = sd_render('/admin/search-degradation');
-sd_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+sd_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 sd_check('页面单一 h1', substr_count($html, '<h1') === 1);
 sd_check('页面标题', str_contains($html, '降级与兜底'));
 sd_check('模式横幅与 health 矩阵', str_contains($html, 'data-degradation-banner') && substr_count($html, 'data-health="') === 4);

@@ -115,7 +115,7 @@ echo 'Batch18 RFQ 与报价 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 
 // ---------------------------------------------------------------- 页面（无数据库演示）
 $html = rq_render('/buyer/rfqs');
-rq_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN">') && str_contains($html, '</html>'));
+rq_check('页面 200 且完整 HTML', str_contains($html, '<html lang="zh-CN"') && str_contains($html, '</html>'));
 rq_check('页面单一 h1', substr_count($html, '<h1') === 1);
 rq_check('页面标题', str_contains($html, 'RFQ 与报价'));
 rq_check('KPI 四项', substr_count($html, 'data-kpi="') === 4);
