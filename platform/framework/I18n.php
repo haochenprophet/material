@@ -40,6 +40,8 @@ final class I18n
     private static array $phraseFiles = [];
     /** @var array<string,string>|null 当前语言合并后的短语表 */
     private static ?array $phraseDict = null;
+    /** @var array<string,string>|null 动态模板规则 */
+    private static ?array $patternRules = null;
     private static ?string $cleanUrl = null;
 
     // ---------------------------------------------------------------- 配置
@@ -521,6 +523,30 @@ final class I18n
         return self::$phraseDict = $own + $fallback;
     }
 
+    /**
+     * 当前语言的动态文案规则（有序正则），用于"共 12 条""3 个工作日"这类
+     * 数字插值。文件不存在时返回空数组，短语层退化为纯静态替换。
+     *
+     * @return array<string,string>
+     */
+    public static function patternRules(): array
+    {
+        if (self::$patternRules !== null) {
+            return self::$patternRules;
+        }
+        $locale = self::locale();
+        $file = self::ROOT . '/phrases/patterns.' . $locale . '.php';
+        if (!is_file($file)) {
+            $file = self::ROOT . '/phrases/patterns.' . (string) self::config()['fallback'] . '.php';
+        }
+        $data = is_file($file) ? include $file : [];
+        if (!is_array($data)) {
+            $data = [];
+        }
+        /** @var array<string,string> $data */
+        return self::$patternRules = $data;
+    }
+
     // ---------------------------------------------------------------- 格式
 
     public static function number(float|int $value, int $decimals = 0): string
@@ -560,6 +586,7 @@ final class I18n
         self::$files = [];
         self::$phraseFiles = [];
         self::$phraseDict = null;
+        self::$patternRules = null;
         self::$cleanUrl = null;
         if ($locale === null) {
             self::$booted = false;

@@ -71,18 +71,37 @@ final class PhraseTranslator
         }
         // 没有"含中文的标签"时，直接整体替换（最常见的路径）
         if (preg_match('~<[a-z][^>]*[\x{4e00}-\x{9fff}][^>]*>~iu', $seg) !== 1) {
-            return strtr($seg, $dict);
+            return strtr(self::applyPatterns($seg), $dict);
         }
         $parts = preg_split('~(<[a-z][^>]*>)~iu', $seg, -1, PREG_SPLIT_DELIM_CAPTURE);
         if ($parts === false) {
-            return strtr($seg, $dict);
+            return strtr(self::applyPatterns($seg), $dict);
         }
         foreach ($parts as $i => $part) {
             $parts[$i] = ($i % 2 === 1)
                 ? self::translateTag($part, $dict)
-                : strtr($part, $dict);
+                : strtr(self::applyPatterns($part), $dict);
         }
         return implode('', $parts);
+    }
+
+    /**
+     * 动态模板：只处理"数字 + 中文量词"的短片段。
+     *
+     * 先用一条合并正则快速排除 95% 的文本节点，命中后才执行有序规则，
+     * 避免在 100 KB 的整页缓冲上做 20 多次全量 preg_replace。
+     */
+    private static function applyPatterns(string $text): string
+    {
+        if (preg_match('/\d+\s*(?:条|件|单|个|家|人|次|天|小时|分钟|个月|页|秒|折)/u', $text) !== 1) {
+            return $text;
+        }
+        $rules = I18n::patternRules();
+        if ($rules === []) {
+            return $text;
+        }
+        $out = preg_replace(array_keys($rules), array_values($rules), $text);
+        return $out ?? $text;
     }
 
     /**
@@ -98,7 +117,7 @@ final class PhraseTranslator
                 if (preg_match('/[\x{4e00}-\x{9fff}]/u', $m[2]) !== 1) {
                     return $m[0];
                 }
-                return $m[1] . '="' . strtr($m[2], $dict) . '"';
+                return $m[1] . '="' . strtr(self::applyPatterns($m[2]), $dict) . '"';
             },
             $tag
         );

@@ -216,10 +216,10 @@ if ($csv !== null) {
         fwrite(STDERR, "cannot write {$csv}\n");
         exit(1);
     }
-    fputcsv($fh, ['phrase', 'occurrences', 'files', 'en-US']);
+    fputcsv($fh, ['phrase', 'occurrences', 'files', 'en-US'], ',', '"', '');
     $en = I18n::loadPhrases('en-US');
     foreach ($clean as $p => $n) {
-        fputcsv($fh, [$p, $n, implode(' | ', $where[$p] ?? []), $en[$p] ?? '']);
+        fputcsv($fh, [$p, $n, implode(' | ', $where[$p] ?? []), $en[$p] ?? ''], ',', '"', '');
     }
     fclose($fh);
     echo "worksheet: {$csv}\n";
