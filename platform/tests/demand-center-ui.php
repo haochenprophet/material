@@ -52,6 +52,12 @@ require PLATFORM_PATH . '/views/pages/demand-center.php';
 $html4 = (string) ob_get_clean();
 unset($_GET['line_page']);
 dcu_check('500+ 行需求详情分页', str_contains($html4, '物料行 101–150 / 150') && str_contains($html4, '上一页') && str_contains($html4, 'BULK-150'));
+$_SESSION['demand_import_preview'] = ['rows' => 1, 'merged' => 0, 'errors' => ['表头必须包含“需求标题/标题”和“料号/material_part”，或使用列映射'], 'headers' => ['名称A', '编码B', '数量C'], 'mapping' => [], 'groups' => []];
+ob_start();
+require PLATFORM_PATH . '/views/pages/demand-center.php';
+$html5 = (string) ob_get_clean();
+unset($_SESSION['demand_import_preview']);
+dcu_check('未知表头列映射表单', str_contains($html5, '未自动识别表头') && str_contains($html5, 'mapping[title]') && str_contains($html5, 'mapping[material_part]') && str_contains($html5, '应用列映射并预览'));
 $model = [
     'notifications' => [['id' => 1, 'title' => '需求审核通过', 'message' => '已公开到需求广场', 'link' => '/demands?rfq_no=RFQ-DEMO-0001', 'status' => 'unread', 'notice_type' => 'review_approved', 'created_at' => date('Y-m-d H:i:s')]],
     'unread' => 1,

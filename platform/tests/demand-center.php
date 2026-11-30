@@ -293,6 +293,9 @@ $nonStandardCsv = "采购单号;物料编码;物料名称;厂商;封装形式;�
 $parsedNonStandard = $importer->parse($nonStandardCsv);
 $nonStdLine = $parsedNonStandard['groups'][0]['lines'][0] ?? [];
 dc_check('非标准表头/分号分隔兼容', ($parsedNonStandard['rows'] ?? 0) === 1 && ($nonStdLine['material_part'] ?? '') === 'PART-ALT' && ($nonStdLine['brand'] ?? '') === 'TE' && (float) ($nonStdLine['quantity'] ?? 0) === 8.0 && ($nonStdLine['need_date'] ?? '') === '2026-12-25');
+$mappedCsv = "A,B,C,D\n映射需求,MAP-1,12,3.4";
+$parsedMapped = $importer->parse($mappedCsv, ['title' => 0, 'material_part' => 1, 'quantity' => 2, 'target_price' => 3]);
+dc_check('未知表头手工列映射', count($parsedMapped['groups']) === 1 && ($parsedMapped['groups'][0]['title'] ?? '') === '映射需求' && ($parsedMapped['groups'][0]['lines'][0]['material_part'] ?? '') === 'MAP-1' && (float) ($parsedMapped['groups'][0]['lines'][0]['quantity'] ?? 0) === 12.0);
 $docxPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'demand-doc-' . bin2hex(random_bytes(4)) . '.docx';
 $docx = new ZipArchive();
 $docx->open($docxPath, ZipArchive::CREATE);

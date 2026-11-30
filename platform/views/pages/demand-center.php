@@ -147,10 +147,29 @@ if ($importPreview !== null) {    echo '<div class="service-panel demand-import-
         if (count($previewErrors) > 20) { echo '<br>……另有 ' . (count($previewErrors) - 20) . ' 条错误，请修正文件后重新上传。'; }
         echo '</div>';
     }
-    echo '<form method="post" action="' . Cui::url('/demands/import') . '" class="demand-inline-form">' . Cui::csrfField()
-        . '<input type="hidden" name="preview_token" value="1">'
-        . CuiButton::render(['label' => '确认导入', 'variant' => 'primary', 'type' => 'submit'])
-        . '<a class="link" href="/demands?tab=mine">取消</a></form></div>';
+    $previewGroups = (array) ($importPreview['groups'] ?? []);
+    $previewHeaders = array_values((array) ($importPreview['headers'] ?? []));
+    if ($previewGroups === [] && $previewHeaders !== []) {
+        $mappingFields = ['title' => '需求标题 *', 'material_part' => '料号 *', 'quantity' => '数量 *', 'target_price' => '目标单价', 'need_date' => '到货日期', 'brand' => '品牌', 'package_type' => '封装', 'params_text' => '参数', 'unit' => '单位', 'spec' => '技术规格', 'quality' => '品质要求', 'note' => '备注'];
+        $currentMapping = (array) ($importPreview['mapping'] ?? []);
+        echo '<div class="alert alert-warn"><b>未自动识别表头。</b>请把下列字段映射到文档列；带 * 为必填，确认后才写库。</div>';
+        echo '<form method="post" action="' . Cui::url('/demands/import/mapping') . '" class="demand-form">' . Cui::csrfField();
+        foreach ($mappingFields as $field => $label) {
+            echo '<label class="filter-group"><span>' . $e($label) . '</span><select class="input" name="mapping[' . $e($field) . ']"><option value="">不导入</option>';
+            foreach ($previewHeaders as $idx => $headerText) {
+                $selected = isset($currentMapping[$field]) && (int) $currentMapping[$field] === $idx ? ' selected' : '';
+                echo '<option value="' . $idx . '"' . $selected . '>' . $e(($idx + 1) . '. ' . $headerText) . '</option>';
+            }
+            echo '</select></label>';
+        }
+        echo '<div class="form-actions">' . CuiButton::render(['label' => '应用列映射并预览', 'variant' => 'primary', 'type' => 'submit']) . '<a class="link" href="/demands?tab=mine">取消</a></div></form>';
+    } else {
+        echo '<form method="post" action="' . Cui::url('/demands/import') . '" class="demand-inline-form">' . Cui::csrfField()
+            . '<input type="hidden" name="preview_token" value="1">'
+            . CuiButton::render(['label' => '确认导入', 'variant' => 'primary', 'type' => 'submit'])
+            . '<a class="link" href="/demands?tab=mine">取消</a></form>';
+    }
+    echo '</div>';
 }
 if (($model['reminders'] ?? []) !== []) {
     echo '<div class="alert alert-warn" role="status"><b>即将截止：</b>';

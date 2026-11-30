@@ -33,9 +33,10 @@ final class DemandImportService
     }
 
     /**
-     * @return array{groups:array<int,array<string,mixed>>,errors:array<int,string>,rows:int,merged:int}
+     * @param array<string,int> $mapping 可选列映射：字段 => 列下标
+     * @return array{groups:array<int,array<string,mixed>>,errors:array<int,string>,rows:int,merged:int,headers:array<int,string>}
      */
-    public function parse(string $csv): array
+    public function parse(string $csv, array $mapping = []): array
     {
         $csv = preg_replace('/^\xEF\xBB\xBF/', '', $csv) ?? $csv;
         $lines = preg_split('/\r\n|\r|\n/', $csv) ?: [];
@@ -47,13 +48,13 @@ final class DemandImportService
             if ($cells === false) { continue; }
             $rows[] = array_map(static fn ($v): string => trim((string) $v), $cells);
         }
-        if ($rows === []) { return ['groups' => [], 'errors' => ['CSV 为空'], 'rows' => 0, 'merged' => 0]; }
+        if ($rows === []) { return ['groups' => [], 'errors' => ['CSV 为空'], 'rows' => 0, 'merged' => 0, 'headers' => []]; }
         $header = array_shift($rows);
-        $map = $this->mapHeader($header);
+        $map = $mapping !== [] ? $this->normalizeMapping($mapping, count($header)) : $this->mapHeader($header);
         if (!isset($map['title'], $map['material_part'])) {
-            return ['groups' => [], 'errors' => ['表头必须包含“需求标题/标题”和“料号/material_part”'], 'rows' => 0, 'merged' => 0];
+            return ['groups' => [], 'errors' => ['表头必须包含“需求标题/标题”和“料号/material_part”，或使用列映射'], 'rows' => count($rows), 'merged' => 0, 'headers' => array_values(array_map('strval', $header))];
         }
-        if (count($rows) > self::MAX_ROWS) { return ['groups' => [], 'errors' => ['单次最多导入 ' . self::MAX_ROWS . ' 行'], 'rows' => count($rows), 'merged' => 0]; }
+        if (count($rows) > self::MAX_ROWS) { return ['groups' => [], 'errors' => ['单次最多导入 ' . self::MAX_ROWS . ' 行'], 'rows' => count($rows), 'merged' => 0, 'headers' => array_values(array_map('strval', $header))]; }
         $groups = []; $errors = []; $merged = 0;
         foreach ($rows as $index => $cells) {
             $lineNo = $index + 2;
@@ -102,14 +103,38 @@ final class DemandImportService
         foreach ($groups as &$group) { unset($group['merge_map']); }
         unset($group);
         ksort($groups);
-        return ['groups' => array_values($groups), 'errors' => $errors, 'rows' => count($rows), 'merged' => $merged];
+        return ['groups' => array_values($groups), 'errors' => $errors, 'rows' => count($rows), 'merged' => $merged, 'headers' => array_values(array_map('strval', $header))];
+    }
+
+    /** @return array<int,string> */
+    public function headers(string $csv): array
+    {
+        $lines = preg_split('/\r\n|\r|\n/', preg_replace('/^\xEF\xBB\xBF/', '', $csv) ?? $csv) ?: [];
+        foreach ($lines as $line) {
+            if (trim($line) === '') { continue; }
+            $cells = str_getcsv($line, $this->detectDelimiter($lines), '"', '\\');
+            return array_values(array_map(static fn ($v): string => trim((string) $v), is_array($cells) ? $cells : []));
+        }
+        return [];
+    }
+
+    /** @param array<string,int> $mapping @return array<string,int> */
+    private function normalizeMapping(array $mapping, int $columnCount): array
+    {
+        $out = [];
+        foreach ($mapping as $field => $index) {
+            if (!array_key_exists($field, self::HEADER_ALIASES)) { continue; }
+            $index = (int) $index;
+            if ($index >= 0 && $index < $columnCount) { $out[(string) $field] = $index; }
+        }
+        return $out;
     }
 
     /** @param array<string,mixed> $viewer @return array<string,mixed> */
-    public function import(string $csv, array $viewer, string $filename = ''): array
+    public function import(string $csv, array $viewer, string $filename = '', array $mapping = []): array
     {
-        $parsed = $this->parse($csv);
-        $sourceHash = hash('sha256', $csv);
+        $parsed = $this->parse($csv, $mapping);
+        $sourceHash = hash('sha256', $csv . '|' . json_encode($mapping));
         $ownerId = (int) ($viewer['id'] ?? 0);
         if ($parsed['groups'] !== []) {
             try {
