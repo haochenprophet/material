@@ -44,6 +44,49 @@ final class UniversalSearchService
         ];
     }
 
+    /** @return array<string,mixed> 搜索覆盖矩阵（供运营诊断）。 */
+    public static function coverage(): array
+    {
+        $sections = [
+            'materials' => ['/search', '/shops', '/category/*', '/p/*'],
+            'demands' => ['/demands', '/demands/finance'],
+            'suppliers' => ['/suppliers'],
+            'enterprises' => ['/enterprises', '/enterprises/*'],
+            'projects' => ['/projects', '/projects/*'],
+            'files' => ['/files'],
+            'issues' => ['/issues', '/issues/*'],
+            'orders' => ['/buyer/orders', '/orders/*'],
+            'contracts' => ['/buyer/contracts'],
+            'invoices' => ['/finance/invoices'],
+            'settlements' => ['/finance/settlements'],
+            'inventory' => ['/inventory'],
+            'quality' => ['/quality/analytics'],
+            'notifications' => ['/demands/notifications'],
+            'tokens' => ['/admin/api-tokens'],
+            'aftersales' => ['/buyer/after-sales'],
+            'messages' => ['/messages'],
+            'commission' => ['/admin/commission'],
+            'charges' => ['/admin/service-charges'],
+            'kyc' => ['/admin/kyc'],
+            'audit' => ['/admin/risk-control'],
+            'legacy' => ['/category/*/parts'],
+            'payments' => ['/buyer/payments'],
+            'refunds' => ['/finance'],
+            'deposits' => ['/demands/finance'],
+            'reconciliation' => ['/finance/reconciliation'],
+            'buyers' => ['/customers'],
+            'sellers' => ['/seller'],
+            'merchants' => ['/merchant'],
+            'stores' => ['/shops'],
+        ];
+        $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation'];
+        $rows = [];
+        foreach (self::scopes() as $key => $meta) {
+            $rows[] = ['scope' => $key, 'label' => $meta['label'], 'sections' => $sections[$key] ?? [], 'permission' => in_array($key, $restricted, true) ? '受限' : '公开/本人'];
+        }
+        return ['scope_count' => count($rows), 'sections_count' => count($sections), 'rows' => $rows, 'uncovered_menu_hints' => ['/admin', '/analytics', '/service', '/developers', '/help', '/account', '/seller/workbench']];
+    }
+
     public function __construct(private readonly PDO $pdo)
     {
     }

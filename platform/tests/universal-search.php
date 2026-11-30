@@ -79,6 +79,8 @@ $other = ['id' => 8, 'name' => '其它买家', 'role' => 'buyer'];
 $admin = ['id' => 1, 'name' => '平台运营', 'role' => 'admin'];
 echo '全站搜索 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 us_check('搜索范围注册', count(UniversalSearchService::scopes()) >= 7 && isset(UniversalSearchService::scopes()['materials'], UniversalSearchService::scopes()['demands'], UniversalSearchService::scopes()['issues']));
+$coverage = UniversalSearchService::coverage();
+us_check('搜索覆盖矩阵', ($coverage['scope_count'] ?? 0) === count(UniversalSearchService::scopes()) && count((array) ($coverage['rows'] ?? [])) === 30 && is_array($coverage['uncovered_menu_hints'] ?? null));
 $demand = $service->search('连接器', 'demands', $buyer, 10);
 us_check('需求搜索公开+本人可见', ($demand['total'] ?? 0) === 1 && str_contains((string) ($demand['items'][0]['title'] ?? ''), '年度采购'));
 $otherDemand = $service->search('连接器', 'demands', $other, 10);

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T01:14:20+08:00",
+    "generated_at": "2026-12-01T01:20:09+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1902,9 +1902,9 @@
             "mtime": "2026-11-26T19:45:56+08:00"
         },
         "app/Domain/UniversalSearchService.php": {
-            "size": 38363,
-            "sha256": "e86d3102b2ace37fdeed0270035cdcd18a7c1ca22405f183f3a9d04bd4f67e39",
-            "mtime": "2026-12-01T01:12:53+08:00"
+            "size": 40691,
+            "sha256": "3f070a709088746a2eff4249751a19a5962343c8f7dc75cb0adae614459da994",
+            "mtime": "2026-12-01T01:18:18+08:00"
         },
         "app/Domain/ViewportBudget.php": {
             "size": 2457,
@@ -2407,9 +2407,9 @@
             "mtime": "2026-11-29T04:04:31+08:00"
         },
         "app/Router.php": {
-            "size": 315061,
-            "sha256": "7cfe08a8259b34c4e0dfacd7e446446dc53592d7a5e76fed7dfdf0790a87f7be",
-            "mtime": "2026-12-01T00:17:41+08:00"
+            "size": 315259,
+            "sha256": "17276ae4fff3d8789a411e0fbff5ba78d7fc4b900f282d9aa09c8a8bf006ff65",
+            "mtime": "2026-12-01T01:18:24+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -6169,7 +6169,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T01:09:34+08:00"
+            "mtime": "2026-12-01T01:14:57+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7247,9 +7247,9 @@
             "mtime": "2026-11-26T17:21:07+08:00"
         },
         "docs/SEARCH-SYSTEM.md": {
-            "size": 5986,
-            "sha256": "b99d9ecb2a0f264d03d1ad1400ac90fc0721474208ad3b545a62781c2b3402c6",
-            "mtime": "2026-12-01T01:12:58+08:00"
+            "size": 6314,
+            "sha256": "323a348e717ec232f6eb2e97eb643f33f6d7c0b88dbf45e8aa0d6a666c3cd4fc",
+            "mtime": "2026-12-01T01:18:44+08:00"
         },
         "docs/SECRETS-ENCRYPTION.md": {
             "size": 637,
@@ -9917,9 +9917,9 @@
             "mtime": "2026-11-27T10:34:54+08:00"
         },
         "tests/universal-search.php": {
-            "size": 18625,
-            "sha256": "c74377a56f9e4c5bed2b2d6dcaad3f8395aca244078b60d7fefdaca88be3e6df",
-            "mtime": "2026-12-01T01:12:44+08:00"
+            "size": 18888,
+            "sha256": "a811e9524ecbe26ee60352b8466e105e0237340d911680e977787fbc05b0a2ec",
+            "mtime": "2026-12-01T01:18:29+08:00"
         },
         "tests/upload-security.php": {
             "size": 2182,
@@ -10525,6 +10525,11 @@
             "size": 5196,
             "sha256": "37157e8970a4f457a60ce1f8f1ff8b14365abffee458adacd33071ba7bdeacc3",
             "mtime": "2026-12-01T01:12:40+08:00"
+        },
+        "views/pages/search-coverage.php": {
+            "size": 1842,
+            "sha256": "8cf17fc83d2482c05fd95af64589e38c8f4db1de29344a95deba7c3a567775e4",
+            "mtime": "2026-12-01T01:18:24+08:00"
         },
         "views/pages/search-suggest.php": {
             "size": 6101,

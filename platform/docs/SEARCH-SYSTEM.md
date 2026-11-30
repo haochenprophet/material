@@ -139,7 +139,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    32 PASS
+tests/universal-search.php    33 PASS
 ```
 
 覆盖：
@@ -170,7 +170,8 @@ tests/universal-search.php    32 PASS
 - 商家/店铺公开；
 - 搜索结果按标题相关度排序；
 - 搜索结果分页；
-- 零结果返回建议字段。
+- 零结果返回建议字段；
+- 搜索覆盖矩阵。
 
 ## 6.1 搜索演示数据
 
@@ -200,6 +201,23 @@ sellers 搜索“搜索测试” → 3 条
 merchants 搜索“搜索测试” → 3 条
 stores 搜索“搜索测试” → 3 条
 ```
+
+## 6.2 覆盖矩阵
+
+运营入口：
+
+```text
+/admin/search-coverage
+```
+
+展示：
+
+- 30 个 scope；
+- 对应页面；
+- 权限（公开/受限）；
+- 已接入状态；
+- 下一批待补菜单：
+  `/admin`、`/analytics`、`/service`、`/developers`、`/help`、`/account`、`/seller/workbench`。
 
 ## 7. 后续路线
 

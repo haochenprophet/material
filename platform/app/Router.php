@@ -70,6 +70,7 @@ final class CuiRouter
             '/admin/legacy-alternatives' => ['view' => 'admin-legacy-alternatives', 'permission' => 'admin.view', 'layout' => ['title' => '旧库替代反馈', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/categories' => ['view' => 'admin-categories', 'permission' => 'admin.view', 'layout' => ['title' => '品类管理', 'active' => 'admin-categories', 'variant' => 'admin']],
             '/admin/api-tokens' => ['view' => 'admin-api-tokens', 'permission' => 'admin.view', 'layout' => ['title' => 'API Token', 'active' => 'admin-api-tokens', 'variant' => 'admin']],
+            '/admin/search-coverage' => ['view' => 'search-coverage', 'permission' => 'admin.view', 'layout' => ['title' => '搜索覆盖矩阵', 'active' => 'admin-search', 'variant' => 'admin']],
             '/admin/search-analytics' => ['view' => 'admin-search-analytics', 'permission' => 'admin.view', 'layout' => ['title' => '搜索埋点看板', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/search-degradation' => ['view' => 'admin-search-degradation', 'permission' => 'admin.view', 'layout' => ['title' => '降级与兜底', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/search-cache' => ['view' => 'admin-search-cache', 'permission' => 'admin.view', 'layout' => ['title' => '搜索缓存', 'active' => 'admin', 'variant' => 'admin']],
