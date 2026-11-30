@@ -4,6 +4,7 @@ declare(strict_types=1);
 $q = trim((string) ($_GET['q'] ?? ''));
 $scope = (string) ($_GET['scope'] ?? 'all');
 $page = max(1, (int) ($_GET['page'] ?? 1));
+$statusFilter = mb_substr(trim((string) ($_GET['status'] ?? '')), 0, 40);
 $scopes = UniversalSearchService::scopes();
 $universal = null;
 $notice = '';
@@ -11,7 +12,7 @@ if (Database::configured()) {
     try {
         $started = microtime(true);
         $limit = $scope === 'all' ? 40 : 20;
-        $universal = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit, $page);
+        $universal = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit, $page, ['status' => $statusFilter]);
         $scope = (string) ($universal['scope'] ?? $scope);
         $page = (int) ($universal['page'] ?? $page);
         (new UniversalSearchEventLogger(Database::pdo()))->log($q, $scope, (int) ($universal['total'] ?? 0), Auth::user(), (microtime(true) - $started) * 1000);
@@ -31,13 +32,16 @@ if ($notice !== '') { echo '<div class="alert alert-error">' . CuiHtml::e($notic
 echo '<form class="filter-bar" action="' . Cui::url('/search/all') . '" method="get">';
 echo '<input type="search" class="input" name="q" value="' . CuiHtml::e($q) . '" placeholder="料号 / 需求编号 / 供应商 / 企业 / 项目 / 文件 / 问题" aria-label="全站搜索">';
 echo '<input type="hidden" name="scope" value="' . CuiHtml::e($scope) . '">';
+if ($scope !== 'all') {
+    echo '<input class="input" name="status" value="' . CuiHtml::e($statusFilter) . '" placeholder="状态筛选（可选，如 active / paid）" aria-label="状态筛选">';
+}
 echo CuiButton::render(['label' => '搜索', 'variant' => 'primary', 'type' => 'submit']);
 echo '</form>';
 
 echo '<nav class="search-scope-tabs" aria-label="搜索范围">';
 $tabs = ['all' => '全部'] + array_map(static fn (array $meta): string => (string) $meta['label'], $scopes);
 foreach ($tabs as $key => $label) {
-    echo '<a class="search-scope-tab' . ($scope === $key ? ' is-active' : '') . '" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $key], static fn ($v): bool => $v !== ''))) . '">' . CuiHtml::e($label) . '</a>';
+    echo '<a class="search-scope-tab' . ($scope === $key ? ' is-active' : '') . '" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $key, 'status' => $statusFilter], static fn ($v): bool => $v !== ''))) . '">' . CuiHtml::e($label) . '</a>';
 }
 echo '</nav>';
 
@@ -55,7 +59,7 @@ if ($universal !== null && $q !== '') {
         if ($suggestions !== []) {
             echo '<div class="search-suggestions"><b>试试：</b>';
             foreach ($suggestions as $suggestion) {
-                echo '<a class="search-suggestion" href="' . Cui::url('/search/all?' . http_build_query(['q' => (string) $suggestion, 'scope' => $scope])) . '">' . CuiHtml::e((string) $suggestion) . '</a>';
+                echo '<a class="search-suggestion" href="' . Cui::url('/search/all?' . http_build_query(['q' => (string) $suggestion, 'scope' => $scope, 'status' => $statusFilter])) . '">' . CuiHtml::e((string) $suggestion) . '</a>';
             }
             echo '</div>';
         }
@@ -89,11 +93,11 @@ if ($universal !== null && $q !== '') {
     if ($pages > 1) {
         echo '<nav class="search-pager" aria-label="搜索结果分页">';
         if ($page > 1) {
-            echo '<a class="link" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $scope, 'page' => $page - 1], static fn ($v): bool => $v !== ''))) . '">上一页</a>';
+            echo '<a class="link" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $scope, 'status' => $statusFilter, 'page' => $page - 1], static fn ($v): bool => $v !== ''))) . '">上一页</a>';
         }
         echo '<span>第 ' . $page . ' / ' . $pages . ' 页 · 共 ' . (int) ($universal['total'] ?? 0) . ' 条</span>';
         if (!empty($universal['has_more'])) {
-            echo '<a class="link" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $scope, 'page' => $page + 1], static fn ($v): bool => $v !== ''))) . '">下一页</a>';
+            echo '<a class="link" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $scope, 'status' => $statusFilter, 'page' => $page + 1], static fn ($v): bool => $v !== ''))) . '">下一页</a>';
         }
         echo '</nav>';
     }

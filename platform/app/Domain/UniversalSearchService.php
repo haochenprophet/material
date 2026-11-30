@@ -110,9 +110,10 @@ final class UniversalSearchService
     }
 
     /** @return array{scope:string,label:string,query:string,items:array<int,array<string,mixed>>,total:int,error:?string} */
-    public function search(string $q, string $scope = 'all', ?array $viewer = null, int $limit = 20, int $page = 1): array
+    public function search(string $q, string $scope = 'all', ?array $viewer = null, int $limit = 20, int $page = 1, array $filters = []): array
     {
         $q = SearchQueryNormalizer::normalize($q);
+        $statusFilter = mb_strtolower(trim((string) ($filters['status'] ?? '')));
         $scope = array_key_exists($scope, self::scopes()) ? $scope : 'all';
         $perPage = max(1, min(50, $limit));
         $page = max(1, $page);
@@ -126,6 +127,9 @@ final class UniversalSearchService
                 $ranked = $this->rank($this->scopeItems($scope, $q, $viewer, $fetchLimit), $q);
                 if ($ranked === [] && count($this->queryTokens($q)) > 1) {
                     $ranked = $this->rank($this->tokenFallback($scope, $q, $viewer, $fetchLimit), $q);
+                }
+                if ($statusFilter !== '') {
+                    $ranked = array_values(array_filter($ranked, static fn (array $item): bool => mb_strtolower(trim((string) ($item['badge'] ?? ''))) === $statusFilter));
                 }
                 $total = count($ranked);
                 $pages = max(1, (int) ceil($total / $perPage));

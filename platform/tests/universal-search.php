@@ -99,6 +99,9 @@ us_check('查询全角/空白归一化', ($normalized['query'] ?? '') === 'CONNE
 $tokenSearch = $service->search('连接器 优选', 'stores', $buyer, 10);
 $tokenTitles = array_map(static fn (array $item): string => (string) ($item['title'] ?? ''), (array) ($tokenSearch['items'] ?? []));
 us_check('整串零结果按词召回', ($tokenSearch['total'] ?? 0) >= 1 && in_array('连接器优选', $tokenTitles, true));
+$activeStores = $service->search('连接器', 'stores', $buyer, 10, 1, ['status' => 'active']);
+$closedStores = $service->search('连接器', 'stores', $buyer, 10, 1, ['status' => 'closed']);
+us_check('状态筛选', ($activeStores['total'] ?? 0) === 2 && ($closedStores['total'] ?? -1) === 0);
 $demand = $service->search('连接器', 'demands', $buyer, 10);
 us_check('需求搜索公开+本人可见', ($demand['total'] ?? 0) === 1 && str_contains((string) ($demand['items'][0]['title'] ?? ''), '年度采购'));
 $otherDemand = $service->search('连接器', 'demands', $other, 10);

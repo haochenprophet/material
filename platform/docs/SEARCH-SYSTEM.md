@@ -150,8 +150,8 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 单 scope 结果支持 `page` + `limit`：
 
 ```text
-/search/all?q=连接器&scope=stores&page=2
-/api/v1/search/all?q=连接器&scope=orders&page=2&limit=20
+/search/all?q=连接器&scope=stores&page=2&status=active
+/api/v1/search/all?q=连接器&scope=orders&page=2&limit=20&status=paid
 ```
 
 返回 `page / pages / has_more / total`。
@@ -159,7 +159,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    46 PASS
+tests/universal-search.php    47 PASS
 ```
 
 覆盖：
@@ -201,6 +201,7 @@ tests/universal-search.php    46 PASS
 - 全站模式按 scope 分组展示；
 - 查询归一化（全角转半角、压缩空白、去首尾标点）；
 - 整串零结果时按空格分词召回并去重；
+- 单 scope 状态筛选（`status=`，匹配结果 badge）；
 - 结果点击反馈与 CTR。
 
 ## 6.1 搜索演示数据
