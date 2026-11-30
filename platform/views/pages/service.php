@@ -10,6 +10,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '上传 BOM', 'icon' => 'upload', 'href' => '/bom', 'attrs' => ['class' => 'btn-bom']]),
     ],
 ]);
+echo CuiSectionSearch::render('help', '', '搜索帮助主题 / 功能 / 流程');
 
 echo '<section class="service-hero">';
 echo '<div><span class="pill">SERVICE FIRST</span><h2>把复杂留给我们，把确定交给你</h2><p>需求提交 → 物料匹配 → 人工复核 → 履约交付 → 售后追溯；每个环节都有明确责任人与时效。</p></div>';

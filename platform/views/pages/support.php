@@ -8,6 +8,7 @@ if(Database::configured()&&$uid>0){try{$repo=new PdoServiceTicketRepository(Data
 $notice=Cui::flash('sv_notice');$error=Cui::flash('sv_error');
 echo CuiBreadcrumb::render([['label'=>'首页','href'=>'/'],['label'=>'客户服务']]);
 echo CuiPageHeader::render(['title'=>'客户服务平台','subtitle'=>'买家、卖家、商家、企业统一工单；分类、优先级、SLA、回复与解决闭环。','actions'=>[CuiButton::render(['label'=>'问题中心','href'=>'/issues']),CuiButton::render(['label'=>'买家中心','href'=>'/account']),CuiButton::render(['label'=>'消息中心','href'=>'/messages'])]]);
+echo CuiSectionSearch::render('help', '', '搜索帮助主题 / 工单流程');
 if($notice!==null)echo '<div class="alert alert-ok">'.CuiHtml::e($notice).'</div>';if($error!==null)echo '<div class="alert alert-error">'.CuiHtml::e($error).'</div>';
 echo '<div class="kpis"><div class="kpi"><b>'.(int)$summary['total'].'</b><span>工单总数</span><em>累计</em></div><div class="kpi"><b>'.(int)$summary['open'].'</b><span>处理中</span><em>open</em></div><div class="kpi"><b>'.(int)$summary['overdue'].'</b><span>SLA 超时</span><em>due</em></div><div class="kpi"><b>'.(int)$summary['resolved'].'</b><span>已解决</span><em>resolved</em></div></div>';
 if(!Auth::check()){echo '<section class="service-panel"><p class="hint">请先登录后提交服务工单。<a href="'.Cui::url('/login?next=/support').'">去登录</a></p></section>';return;}

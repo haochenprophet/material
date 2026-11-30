@@ -11,6 +11,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '组件库', 'icon' => 'card', 'href' => '/ui', 'attrs' => ['class' => 'btn-bom']]),
     ],
 ]);
+echo CuiSectionSearch::render('help', '', '搜索 API / Webhook / 错误码 / 沙箱');
 
 echo '<section class="dev-hero"><div><span class="pill">DEVELOPER RESOURCES</span><h2>一套数据，多种接入方式</h2><p>REST API、CSV 导出与页面直达；品类、料号、参数与演示报价同源。</p></div>';
 echo '<div class="dev-metrics"><div><b>21</b><small>品类</small></div><div><b>25,267</b><small>旧库料号</small></div><div><b>v1</b><small>API 版本</small></div></div></section>';

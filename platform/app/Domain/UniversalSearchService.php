@@ -44,6 +44,7 @@ final class UniversalSearchService
             'categories' => ['label' => '品类', 'icon' => 'box'],
             'customers' => ['label' => '客户', 'icon' => 'user'],
             'notification_queue' => ['label' => '通知队列', 'icon' => 'alert'],
+            'help' => ['label' => '帮助', 'icon' => 'file'],
         ];
     }
 
@@ -84,13 +85,14 @@ final class UniversalSearchService
             'categories' => ['/category/*'],
             'customers' => ['/customers'],
             'notification_queue' => ['/admin/notifications'],
+            'help' => ['/service', '/support', '/developers'],
         ];
         $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation'];
         $rows = [];
         foreach (self::scopes() as $key => $meta) {
             $rows[] = ['scope' => $key, 'label' => $meta['label'], 'sections' => $sections[$key] ?? [], 'permission' => in_array($key, $restricted, true) ? '受限' : '公开/本人'];
         }
-        return ['scope_count' => count($rows), 'sections_count' => count($sections), 'rows' => $rows, 'uncovered_menu_hints' => ['/admin', '/analytics', '/service', '/developers', '/help', '/account', '/seller/workbench']];
+        return ['scope_count' => count($rows), 'sections_count' => count($sections), 'rows' => $rows, 'uncovered_menu_hints' => ['/admin', '/analytics', '/account', '/seller/workbench']];
     }
 
     public function __construct(private readonly PDO $pdo)
@@ -205,6 +207,7 @@ final class UniversalSearchService
             'categories' => $this->categories($q, $limit),
             'customers' => $this->customers($q, $viewer, $limit),
             'notification_queue' => $this->notificationQueue($q, $viewer, $limit),
+            'help' => $this->help($q, $limit),
             default => [],
         };
     }
@@ -697,6 +700,39 @@ final class UniversalSearchService
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
             $out[] = $this->item('notification_queue', (string) ($row['id'] ?? ''), (string) ($row['subject'] ?? ''), (string) ($row['channel'] ?? '') . ' · ' . (string) ($row['recipient'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/admin/notifications', (string) ($row['status'] ?? ''));
+        }
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function help(string $q, int $limit): array
+    {
+        $topics = [
+            ['title' => 'BOM 批量配单', 'url' => '/bom', 'keywords' => 'BOM 上传 配单 缺料 替代 齐套率 报价'],
+            ['title' => '需求发布与审核', 'url' => '/demands', 'keywords' => '需求 发布 RFQ 审核 报价 承接 文档上传 批量导入 草稿'],
+            ['title' => '询价与报价', 'url' => '/buyer/rfqs', 'keywords' => 'RFQ 询价 报价 比价 授标 拆单'],
+            ['title' => '订单与合同', 'url' => '/buyer/orders', 'keywords' => '订单 合同 签署 状态 履约'],
+            ['title' => '支付与退款', 'url' => '/buyer/payments', 'keywords' => '支付 支付宝 微信 银联 退款 回调 对账'],
+            ['title' => '发票与结算', 'url' => '/finance/invoices', 'keywords' => '发票 税务 结算 放款 账期 佣金 服务费'],
+            ['title' => '供应商准入', 'url' => '/suppliers', 'keywords' => '供应商 资质 认证 绩效 交期 账期'],
+            ['title' => '企业采购与项目', 'url' => '/enterprise', 'keywords' => '企业 采购 项目 NPI 供应链'],
+            ['title' => '商家入驻与 KYC', 'url' => '/merchant', 'keywords' => '商家 入驻 KYC 认证 执照 店铺'],
+            ['title' => '文件管理', 'url' => '/files', 'keywords' => '文件 上传 下载 规格书 版本 SHA256'],
+            ['title' => '问题中心', 'url' => '/issues', 'keywords' => '问题 工单 SLA 分诊 售后 客诉'],
+            ['title' => '消息中心', 'url' => '/messages', 'keywords' => '消息 会话 未读 联系人'],
+            ['title' => 'API 与技术资源', 'url' => '/developers', 'keywords' => 'API Token Webhook 错误码 沙箱 OpenAPI'],
+            ['title' => '旧库料号', 'url' => '/category/resistor/parts', 'keywords' => '旧库 料号 停产 EOL 替代 生命周期'],
+            ['title' => '库存与质检', 'url' => '/inventory', 'keywords' => '库存 批次 质检 AQL 虚焊 质量'],
+            ['title' => '搜索与全站检索', 'url' => '/search/all', 'keywords' => '搜索 全站 检索 物料 需求 订单'],
+        ];
+        $needle = mb_strtolower(trim($q));
+        $out = [];
+        foreach ($topics as $topic) {
+            $haystack = mb_strtolower($topic['title'] . ' ' . $topic['keywords']);
+            if (mb_strpos($haystack, $needle) !== false) {
+                $out[] = $this->item('help', $topic['url'], $topic['title'], '帮助中心 · ' . $topic['keywords'], $topic['url'], '帮助');
+            }
+            if (count($out) >= $limit) { break; }
         }
         return $out;
     }

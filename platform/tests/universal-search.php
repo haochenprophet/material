@@ -135,6 +135,8 @@ us_check('搜索结果分页', ($page1['total'] ?? 0) === 5 && ($page1['pages'] 
 us_check('品类搜索公开', ($service->search('连接器', 'categories', $buyer, 10)['total'] ?? 0) === 1);
 us_check('客户搜索仅管理员', ($service->search('连接器', 'customers', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'customers', $buyer, 10)['total'] ?? 0) === 0);
 us_check('通知队列仅管理员', ($service->search('连接器', 'notification_queue', $admin, 10)['total'] ?? 0) === 1 && ($service->search('连接器', 'notification_queue', $buyer, 10)['total'] ?? 0) === 0);
+$help = $service->search('发票', 'help', $buyer, 10);
+us_check('帮助中心静态搜索', ($help['total'] ?? 0) >= 1 && str_contains((string) ($help['items'][0]['url'] ?? ''), '/finance/invoices'));
 $headerHtml = CuiHeader::render('', 'home');
 us_check('主菜单已移除搜索物料入口', preg_match('/<a[^>]+class="app-menu-item[^"]*"[^>]+href="\/search"/', $headerHtml) !== 1 && str_contains($headerHtml, '/search/all'));
 $bottomItems = CuiBottomNav::items('buyer');
