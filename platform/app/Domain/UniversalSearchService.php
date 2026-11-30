@@ -124,6 +124,9 @@ final class UniversalSearchService
             try {
                 $fetchLimit = 500;
                 $ranked = $this->rank($this->scopeItems($scope, $q, $viewer, $fetchLimit), $q);
+                if ($ranked === [] && count($this->queryTokens($q)) > 1) {
+                    $ranked = $this->rank($this->tokenFallback($scope, $q, $viewer, $fetchLimit), $q);
+                }
                 $total = count($ranked);
                 $pages = max(1, (int) ceil($total / $perPage));
                 $items = array_slice($ranked, ($page - 1) * $perPage, $perPage);
@@ -142,7 +145,44 @@ final class UniversalSearchService
             }
         }
         $items = $this->rank($items, $q);
+        if ($items === [] && count($this->queryTokens($q)) > 1) {
+            $items = [];
+            foreach (array_keys(self::scopes()) as $key) {
+                try {
+                    foreach ($this->tokenFallback($key, $q, $viewer, 5) as $item) { $items[] = $item; }
+                } catch (Throwable) {}
+            }
+            $items = $this->rank($items, $q);
+        }
         return ['scope' => 'all', 'label' => '全站', 'query' => $q, 'items' => $items, 'total' => count($items), 'error' => $errors !== [] ? implode('；', array_unique($errors)) : null, 'suggestions' => $items === [] ? $this->suggest($q) : [], 'page' => 1, 'pages' => 1, 'has_more' => false];
+    }
+
+    /** @return array<int,string> */
+    private function queryTokens(string $q): array
+    {
+        $parts = preg_split('/\s+/u', trim($q)) ?: [];
+        $out = [];
+        foreach ($parts as $part) {
+            $part = trim((string) $part);
+            if (mb_strlen($part) >= 2) { $out[] = $part; }
+        }
+        return count($out) > 1 ? $out : [];
+    }
+
+    /** 整串零结果时按词召回并去重；权限仍由各 provider 自己执行。 @return array<int,array<string,mixed>> */
+    private function tokenFallback(string $scope, string $q, ?array $viewer, int $limit): array
+    {
+        $out = [];
+        $seen = [];
+        foreach ($this->queryTokens($q) as $token) {
+            foreach ($this->scopeItems($scope, $token, $viewer, $limit) as $item) {
+                $key = (string) ($item['scope'] ?? '') . '|' . (string) ($item['id'] ?? '');
+                if (isset($seen[$key])) { continue; }
+                $seen[$key] = true;
+                $out[] = $item;
+            }
+        }
+        return $out;
     }
 
     /** @return array<int,string> */

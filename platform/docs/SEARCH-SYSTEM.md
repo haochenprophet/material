@@ -159,7 +159,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    45 PASS
+tests/universal-search.php    46 PASS
 ```
 
 覆盖：
@@ -200,6 +200,7 @@ tests/universal-search.php    45 PASS
 - 结果关键词高亮（先转义再高亮，防 XSS）；
 - 全站模式按 scope 分组展示；
 - 查询归一化（全角转半角、压缩空白、去首尾标点）；
+- 整串零结果时按空格分词召回并去重；
 - 结果点击反馈与 CTR。
 
 ## 6.1 搜索演示数据
