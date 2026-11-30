@@ -288,6 +288,16 @@ $parsedStandard = $importer->parse($standardCsv);
 $standardImport = $importer->import($standardCsv, $viewer, 'standard.csv');
 $standardLine = $pdo->query("SELECT brand,package_type,params_text FROM sc_rfq_line WHERE rfq_no='" . (string) ($standardImport['rfqs'][0] ?? '') . "' LIMIT 1")->fetch(PDO::FETCH_ASSOC);
 dc_check('需求行品牌/封装/参数标准化', ($parsedStandard['groups'][0]['lines'][0]['brand'] ?? '') === 'TE' && ($standardLine['brand'] ?? '') === 'TE' && ($standardLine['package_type'] ?? '') === '0603' && ($standardLine['params_text'] ?? '') === '10K/1%');
+$bulkCsv = "需求标题,料号,数量,目标单价,技术规格,品质要求,交期\n";
+for ($i = 1; $i <= 500; $i++) { $bulkCsv .= '批量500需求,PART-' . $i . ',10,1.0,规格' . $i . ',品质,2026-12-31' . "\n"; }
+$bulkStart = microtime(true);
+$bulk = $importer->parse($bulkCsv);
+$bulkElapsed = microtime(true) - $bulkStart;
+dc_check('500+ 行解析与合并', ($bulk['rows'] ?? 0) === 500 && count($bulk['groups'] ?? []) === 1 && count($bulk['groups'][0]['lines'] ?? []) === 500 && $bulkElapsed < 5.0);
+$overCsv = "需求标题,料号,数量,目标单价\n";
+for ($i = 1; $i <= 2001; $i++) { $overCsv .= '超限需求,PART-' . $i . ',10,1.0' . "\n"; }
+$over = $importer->parse($overCsv);
+dc_check('超过 2000 行拒绝解析', ($over['groups'] ?? null) === [] && str_contains((string) ($over['errors'][0] ?? ''), '2000'));
 $noSpecCsv = "需求标题,料号,数量,目标单价\n无规格文档,PART-NOSPEC,5,2.0";
 $noSpecImport = $importer->import($noSpecCsv, $viewer, 'nospec.csv');
 $noSpecProfile = $pdo->query("SELECT spec_json FROM sc_demand_profile WHERE rfq_no='" . (string) ($noSpecImport['rfqs'][0] ?? '') . "'")->fetch(PDO::FETCH_ASSOC);
