@@ -206,6 +206,17 @@ php platform/bin/demand-import-worker.php --limit=10
 
 数据只读，按当前用户过滤；不修改批次。
 
+全平台视图：
+
+```text
+/admin/demand-import
+```
+
+- 全平台近 30 天批次/行数/成功/重复/失败/失败率；
+- 任务队列水位；
+- 高频错误 Top 10；
+- 最近 30 个任务（只读）。
+
 ## 6. 测试
 
 ```text
