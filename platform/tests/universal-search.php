@@ -94,6 +94,11 @@ echo '全站搜索 tests · v' . APP_VERSION . PHP_EOL . PHP_EOL;
 us_check('搜索范围注册', count(UniversalSearchService::scopes()) >= 7 && isset(UniversalSearchService::scopes()['materials'], UniversalSearchService::scopes()['demands'], UniversalSearchService::scopes()['issues']));
 $coverage = UniversalSearchService::coverage();
 us_check('搜索覆盖矩阵', ($coverage['scope_count'] ?? 0) === count(UniversalSearchService::scopes()) && count((array) ($coverage['rows'] ?? [])) === count(UniversalSearchService::scopes()) && is_array($coverage['uncovered_menu_hints'] ?? null));
+$allScopesOk = true;
+foreach (array_keys(UniversalSearchService::scopes()) as $scopeKey) {
+    try { $service->search('连接器', $scopeKey, $admin, 2); } catch (Throwable) { $allScopesOk = false; }
+}
+us_check('全部 scope 查询不抛异常', $allScopesOk);
 $normalized = $service->search('　ＣＯＮＮＥＣＴＯＲ　', 'stores', $buyer, 10);
 us_check('查询全角/空白归一化', ($normalized['query'] ?? '') === 'CONNECTOR' && ($normalized['total'] ?? 0) >= 1);
 $tokenSearch = $service->search('连接器 优选', 'stores', $buyer, 10);

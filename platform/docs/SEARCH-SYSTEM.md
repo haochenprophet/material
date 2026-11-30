@@ -159,7 +159,7 @@ echo CuiSectionSearch::render('demands', '', '搜索需求标题 / RFQ 编号 / 
 ## 6. 测试
 
 ```text
-tests/universal-search.php    48 PASS
+tests/universal-search.php    49 PASS
 ```
 
 覆盖：
@@ -203,6 +203,7 @@ tests/universal-search.php    48 PASS
 - 整串零结果时按空格分词召回并去重；
 - 状态筛选（`status=`，匹配结果 badge）；
 - 零结果词 CSV 导出（管理员）；
+- 全部 39 个 scope 查询回归；
 - 结果点击反馈与 CTR。
 
 ## 6.1 搜索演示数据
