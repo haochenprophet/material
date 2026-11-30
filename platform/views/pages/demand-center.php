@@ -109,12 +109,33 @@ if (($model['import_batch'] ?? null) !== null) {
             . CuiButton::render(['label' => '确认物料行写库', 'variant' => 'primary', 'type' => 'submit']) . '</form>';
     }
     echo '<details class="demand-import"><summary>逐物料行编辑</summary><form method="post" action="' . Cui::url('/demands/import/batch/lines/preview') . '" class="demand-form">' . Cui::csrfField()
-        . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
-        . '<div class="table-wrap"><table class="trace-table"><thead><tr><th>需求</th><th>行</th><th>料号</th><th>名称</th><th>数量</th><th>单位</th><th>目标单价</th><th>到货日</th></tr></thead><tbody>';
+        . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">';
+    $allBatchLines = [];
     foreach ($batchModel['items'] as $item) {
-        $rfqNo = (string) $item['rfq_no'];
         $editable = in_array((string) ($item['review_status'] ?? ''), ['draft', 'pending', 'needs_changes'], true);
         foreach (($item['lines'] ?? []) as $line) {
+            $allBatchLines[] = ['rfq_no' => (string) $item['rfq_no'], 'line' => $line, 'editable' => $editable];
+        }
+    }
+    $batchLineTotal = count($allBatchLines);
+    $batchLinePageSize = 100;
+    $batchLinePage = max(1, (int) ($_GET['line_page'] ?? 1));
+    $batchLinePages = max(1, (int) ceil($batchLineTotal / $batchLinePageSize));
+    if ($batchLinePage > $batchLinePages) { $batchLinePage = $batchLinePages; }
+    $batchLineOffset = ($batchLinePage - 1) * $batchLinePageSize;
+    $batchLineSlice = array_slice($allBatchLines, $batchLineOffset, $batchLinePageSize);
+    if ($batchLineTotal > $batchLinePageSize) {
+        $batchLineUrl = static fn (int $page): string => '/demands?' . http_build_query(['tab' => $tab, 'batch_id' => (int) ($batchModel['batch']['id'] ?? 0), 'line_page' => $page]) . '#import-batch';
+        echo '<div class="demand-line-pager"><span>物料行 ' . ($batchLineOffset + 1) . '–' . min($batchLineTotal, $batchLineOffset + $batchLinePageSize) . ' / ' . $batchLineTotal . '</span>';
+        if ($batchLinePage > 1) { echo '<a class="link" href="' . Cui::url($batchLineUrl($batchLinePage - 1)) . '">上一页</a>'; }
+        if ($batchLinePage < $batchLinePages) { echo '<a class="link" href="' . Cui::url($batchLineUrl($batchLinePage + 1)) . '">下一页</a>'; }
+        echo '</div>';
+    }
+    echo '<div class="table-wrap"><table class="trace-table"><thead><tr><th>需求</th><th>行</th><th>料号</th><th>名称</th><th>数量</th><th>单位</th><th>目标单价</th><th>到货日</th></tr></thead><tbody>';
+    foreach ($batchLineSlice as $entry) {
+            $rfqNo = $entry['rfq_no'];
+            $line = $entry['line'];
+            $editable = $entry['editable'];
             $ln = (int) ($line['line_no'] ?? 0);
             $prefix = 'line_';
             echo '<tr><td>' . $e($rfqNo) . '</td><td>' . $ln . '</td>'
@@ -124,9 +145,8 @@ if (($model['import_batch'] ?? null) !== null) {
                 . '<td><input class="input" name="' . $prefix . 'unit[' . $e($rfqNo) . '][' . $ln . ']" value="' . $e($line['unit'] ?? '') . '"' . ($editable ? '' : ' disabled') . '></td>'
                 . '<td><input class="input" type="number" min="0" step="0.0001" name="' . $prefix . 'target_price[' . $e($rfqNo) . '][' . $ln . ']" value="' . $e((string) ($line['target_price'] ?? 0)) . '"' . ($editable ? '' : ' disabled') . '></td>'
                 . '<td><input class="input" type="date" name="' . $prefix . 'need_date[' . $e($rfqNo) . '][' . $ln . ']" value="' . $e($line['need_date'] ?: '') . '"' . ($editable ? '' : ' disabled') . '></td></tr>';
-        }
     }
-    echo '</tbody></table></div><div class="form-actions">' . CuiButton::render(['label' => '预览物料行修改', 'type' => 'submit']) . '</div></form></details>';
+    echo '</tbody></table></div><div class="form-actions">' . CuiButton::render(['label' => '预览当前页物料行修改', 'type' => 'submit']) . '<span class="hint">每次只提交当前 100 行；翻页修改后分别预览。</span></div></form></details>';
     echo '<div class="form-actions"><form method="post" action="' . Cui::url('/demands/import/batch/update') . '" class="demand-inline-form">' . Cui::csrfField()
         . '<input type="hidden" name="batch_id" value="' . (int) ($batchModel['batch']['id'] ?? 0) . '">'
         . '<input class="input" name="title" placeholder="统一标题（可选）"><input class="input" name="category_key" placeholder="统一品类（可选）"><input class="input" type="date" name="deadline">'

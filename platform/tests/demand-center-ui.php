@@ -74,6 +74,15 @@ require PLATFORM_PATH . '/views/pages/demand-center.php';
 $html4 = (string) ob_get_clean();
 unset($_GET['line_page']);
 dcu_check('500+ 行需求详情分页', str_contains($html4, '物料行 101–150 / 150') && str_contains($html4, '上一页') && str_contains($html4, 'BULK-150'));
+$batchLines = [];
+for ($i = 1; $i <= 150; $i++) { $batchLines[] = ['line_no' => $i, 'material_part' => 'BATCH-' . $i, 'material_name' => '批次物料', 'quantity' => 1, 'unit' => 'pcs', 'target_price' => 1, 'need_date' => '2026-12-20']; }
+$model['import_batch'] = ['batch' => ['id' => 99], 'items' => [['rfq_no' => 'RFQ-BATCH', 'title' => '批次需求', 'category_key' => '', 'review_status' => 'draft', 'rfq_status' => 'draft', 'deadline' => '', 'lines' => $batchLines]]];
+$_GET['line_page'] = 2;
+ob_start();
+require PLATFORM_PATH . '/views/pages/demand-center.php';
+$htmlBatch = (string) ob_get_clean();
+unset($_GET['line_page'], $model['import_batch']);
+dcu_check('导入批次物料行分页', str_contains($htmlBatch, '物料行 101–150 / 150') && str_contains($htmlBatch, 'BATCH-150') && str_contains($htmlBatch, '批量提交 1 条草稿审核'));
 $_SESSION['demand_import_preview'] = ['rows' => 1, 'merged' => 0, 'errors' => ['表头必须包含“需求标题/标题”和“料号/material_part”，或使用列映射'], 'headers' => ['名称A', '编码B', '数量C'], 'mapping' => [], 'groups' => []];
 ob_start();
 require PLATFORM_PATH . '/views/pages/demand-center.php';
