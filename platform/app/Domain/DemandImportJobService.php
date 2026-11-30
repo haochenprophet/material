@@ -82,4 +82,29 @@ final class DemandImportJobService
         }
         return $done;
     }
+
+    /** 失败任务重试：failed → queued，只改状态不删任务。 */
+    public function retry(int $id, int $ownerId = 0): array
+    {
+        $sql = "UPDATE sc_demand_import_job SET status='queued',error_text='',result_json='{}',finished_at=NULL,updated_at=? WHERE id=? AND status='failed'";
+        $args = [date('Y-m-d H:i:s'), $id];
+        if ($ownerId > 0) { $sql .= ' AND owner_id=?'; $args[] = $ownerId; }
+        $this->pdo->prepare($sql)->execute($args);
+        $job = $this->find($id, $ownerId);
+        if ($job === null) { throw new InvalidArgumentException('导入任务不存在'); }
+        return $job;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function recent(int $ownerId = 0, int $limit = 20): array
+    {
+        $limit = max(1, min(100, $limit));
+        $sql = 'SELECT id,owner_id,filename,status,total_rows,batch_id,error_text,created_at,finished_at FROM sc_demand_import_job';
+        $args = [];
+        if ($ownerId > 0) { $sql .= ' WHERE owner_id=?'; $args[] = $ownerId; }
+        $sql .= ' ORDER BY id DESC LIMIT ' . $limit;
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($args);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
 }

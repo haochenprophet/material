@@ -52,6 +52,7 @@ final class CuiRouter
             '/demands' => ['view' => 'demand-center', 'layout' => ['title' => '需求中心', 'active' => 'demands']],
             '/demands/notifications' => ['view' => 'demand-notifications', 'layout' => ['title' => '需求通知', 'active' => 'demands']],
             '/demands/finance' => ['view' => 'demand-finance', 'layout' => ['title' => '需求财务', 'active' => 'demands']],
+            '/demands/import/jobs' => ['view' => 'demand-import-jobs', 'layout' => ['title' => '需求导入任务', 'active' => 'demands']],
             '/demands/dashboard' => ['view' => 'demand-dashboard', 'layout' => ['title' => '需求经营驾驶舱', 'active' => 'demands']],
             '/buyer/comparisons' => ['view' => 'buyer-comparisons', 'permission' => 'quote.create', 'layout' => ['title' => '比价与选择', 'active' => 'buyer']],
             '/buyer/contracts' => ['view' => 'buyer-contracts', 'permission' => 'quote.create', 'layout' => ['title' => '合同', 'active' => 'buyer']],

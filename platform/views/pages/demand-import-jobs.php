@@ -1,0 +1,28 @@
+<?php
+declare(strict_types=1);
+$uid = (int) (Auth::id() ?? 0);
+$jobs = [];
+if (Database::configured() && $uid > 0) {
+    try {
+        $pdo = Database::pdo();
+        $jobs = (new DemandImportJobService($pdo, new DemandCenterService(new PdoDemandCenterRepository($pdo))))->recent($uid, 30);
+    } catch (Throwable) {}
+}
+echo CuiBreadcrumb::render([['label' => '需求中心', 'href' => '/demands'], ['label' => '导入任务']]);
+echo CuiPageHeader::render(['title' => '需求导入任务', 'subtitle' => '后台导入队列：queued / running / done / failed；失败可重试，不删除历史。', 'actions' => [CuiButton::render(['label' => '返回需求中心', 'icon' => 'back', 'href' => '/demands'])] 
+]);
+$labels = ['queued' => '排队中', 'running' => '处理中', 'done' => '已完成', 'failed' => '失败'];
+$rows = [];
+foreach ($jobs as $job) {
+    $id = (int) $job['id'];
+    $status = (string) $job['status'];
+    $actions = '<a class="link" href="' . Cui::url('/demands?tab=mine&job_id=' . $id . '#import-job') . '">查看</a>';
+    if ($status === 'queued' || $status === 'running') {
+        $actions .= ' <form method="post" action="' . Cui::url('/demands/import/job/run') . '" class="demand-inline-form">' . Cui::csrfField() . '<input type="hidden" name="job_id" value="' . $id . '">' . CuiButton::render(['label' => '立即处理', 'type' => 'submit']) . '</form>';
+    }
+    if ($status === 'failed') {
+        $actions .= ' <form method="post" action="' . Cui::url('/demands/import/job/retry') . '" class="demand-inline-form">' . Cui::csrfField() . '<input type="hidden" name="job_id" value="' . $id . '">' . CuiButton::render(['label' => '重试', 'type' => 'submit']) . '</form>';
+    }
+    $rows[] = [$id, CuiHtml::e((string) $job['filename']), CuiBadge::render($labels[$status] ?? $status, $status === 'done' ? 'ok' : ($status === 'failed' ? 'danger' : 'warn')), (int) $job['total_rows'], CuiHtml::e((string) ($job['created_at'] ?? '')), $actions];
+}
+echo '<section class="service-panel"><div class="section-head"><h2>最近 30 个任务</h2><span>' . count($rows) . ' 条</span></div>' . CuiTable::render(['#', '文件', '状态', '行数', '创建时间', '操作'], $rows) . '</section>';

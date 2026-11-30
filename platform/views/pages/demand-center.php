@@ -60,7 +60,7 @@ if (($model['error'] ?? '') !== '') {
 if ($importJob !== null) {
     $jobStatus = (string) ($importJob['status'] ?? 'queued');
     $jobLabels = ['queued' => '排队中', 'running' => '处理中', 'done' => '已完成', 'failed' => '失败'];
-    echo '<div class="service-panel" id="import-job"><div class="section-head"><h2>后台导入任务 #' . (int) ($importJob['id'] ?? 0) . '</h2><span>' . $e($jobLabels[$jobStatus] ?? $jobStatus) . '</span></div>';
+    echo '<div class="service-panel" id="import-job"><div class="section-head"><h2>后台导入任务 #' . (int) ($importJob['id'] ?? 0) . '</h2><span>' . $e($jobLabels[$jobStatus] ?? $jobStatus) . ' · <a class="link" href="' . Cui::url('/demands/import/jobs') . '">全部任务</a></span></div>';
     echo '<p class="hint">文件 ' . $e((string) ($importJob['filename'] ?? '')) . ' · 行数 ' . (int) ($importJob['total_rows'] ?? 0) . '</p>';
     if (in_array($jobStatus, ['queued', 'running'], true)) {
         echo '<form method="post" action="' . Cui::url('/demands/import/job/run') . '" class="demand-inline-form">' . Cui::csrfField()

@@ -112,6 +112,8 @@ php platform/bin/demand-import-worker.php --limit=10
 - Web 表单“后台导入”写入 `sc_demand_import_job`；
 - worker 按 queued 顺序领取并执行；
 - 页面可“立即处理”单任务；
+- 失败任务可“重试”，状态 failed → queued；
+- `/demands/import/jobs` 查看最近 30 个任务；
 - 任务只增不删，状态 queued/running/done/failed；
 - 写入使用 owner 身份，失败记录 error_text。
 
@@ -133,6 +135,7 @@ PDF 文本层解析
 导入批次物料行分页
 需求物料行 CSV 导出
 需求文档异步导入任务
+导入任务失败重试与列表
 未知表头手工列映射
 列映射配置保存与复用
 文档缺规格/品质自动兜底
