@@ -31,8 +31,12 @@ foreach ($jobs as $job) {
         $actions .= ' <form method="post" action="' . Cui::url('/demands/import/job/run') . '" class="demand-inline-form">' . Cui::csrfField() . '<input type="hidden" name="job_id" value="' . $id . '">' . CuiButton::render(['label' => '立即处理', 'type' => 'submit']) . '</form>';
     }
     if ($status === 'failed') {
-        $actions .= ' <form method="post" action="' . Cui::url('/demands/import/job/retry') . '" class="demand-inline-form">' . Cui::csrfField() . '<input type="hidden" name="job_id" value="' . $id . '">' . CuiButton::render(['label' => '重试', 'type' => 'submit']) . '</form>';
+        if ((int) ($job['attempts'] ?? 0) >= 3) {
+            $actions .= ' <span class="hint">重试次数已达上限</span>';
+        } else {
+            $actions .= ' <form method="post" action="' . Cui::url('/demands/import/job/retry') . '" class="demand-inline-form">' . Cui::csrfField() . '<input type="hidden" name="job_id" value="' . $id . '">' . CuiButton::render(['label' => '重试', 'type' => 'submit']) . '</form>';
+        }
     }
-    $rows[] = [$id, CuiHtml::e((string) $job['filename']), CuiBadge::render($labels[$status] ?? $status, $status === 'done' ? 'ok' : ($status === 'failed' ? 'danger' : 'warn')), (int) $job['total_rows'], CuiHtml::e((string) ($job['created_at'] ?? '')), $actions];
+    $rows[] = [$id, CuiHtml::e((string) $job['filename']), CuiBadge::render($labels[$status] ?? $status, $status === 'done' ? 'ok' : ($status === 'failed' ? 'danger' : 'warn')), (int) ($job['attempts'] ?? 0), (int) $job['total_rows'], CuiHtml::e((string) ($job['created_at'] ?? '')), $actions];
 }
-echo '<section class="service-panel"><div class="section-head"><h2>最近 30 个任务</h2><span>' . count($rows) . ' 条</span></div>' . CuiTable::render(['#', '文件', '状态', '行数', '创建时间', '操作'], $rows) . '</section>';
+echo '<section class="service-panel"><div class="section-head"><h2>最近 30 个任务</h2><span>' . count($rows) . ' 条</span></div>' . CuiTable::render(['#', '文件', '状态', '尝试', '行数', '创建时间', '操作'], $rows) . '</section>';

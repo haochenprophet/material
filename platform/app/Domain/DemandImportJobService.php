@@ -37,7 +37,7 @@ final class DemandImportJobService
     /** @return array<string,mixed> */
     public function run(int $id, int $ownerId = 0): array
     {
-        $claim = $this->pdo->prepare("UPDATE sc_demand_import_job SET status='running',started_at=?,updated_at=? WHERE id=? AND status='queued'" . ($ownerId > 0 ? ' AND owner_id=' . $ownerId : ''));
+        $claim = $this->pdo->prepare("UPDATE sc_demand_import_job SET status='running',attempts=attempts+1,started_at=?,updated_at=? WHERE id=? AND status='queued'" . ($ownerId > 0 ? ' AND owner_id=' . $ownerId : ''));
         $now = date('Y-m-d H:i:s');
         $claim->execute([$now, $now, $id]);
         if ($claim->rowCount() < 1) {
@@ -65,9 +65,23 @@ final class DemandImportJobService
                 ->execute([(int) ($result['rows'] ?? 0), (int) ($result['batch_id'] ?? 0) ?: null, json_encode($result, JSON_UNESCAPED_UNICODE), date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $id]);
             return ['status' => 'done', 'result' => $result, 'skipped' => false];
         } catch (Throwable $e) {
+            $message = UserError::message($e, '导入失败');
             $this->pdo->prepare("UPDATE sc_demand_import_job SET status='failed',error_text=?,finished_at=?,updated_at=? WHERE id=?")
-                ->execute([mb_substr(UserError::message($e, '导入失败'), 0, 500), date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $id]);
-            return ['status' => 'failed', 'error' => UserError::message($e, '导入失败'), 'skipped' => false];
+                ->execute([mb_substr($message, 0, 500), date('Y-m-d H:i:s'), date('Y-m-d H:i:s'), $id]);
+            $this->alertFailure($job, $message);
+            return ['status' => 'failed', 'error' => $message, 'skipped' => false];
+        }
+    }
+
+    /** 失败任务提醒运营；outbox 不可用时静默，不影响任务状态。 */
+    private function alertFailure(array $job, string $error): void
+    {
+        try {
+            $now = date('Y-m-d H:i:s');
+            $this->pdo->prepare("INSERT INTO sc_notification_outbox (channel,template,recipient,subject,body,payload_json,dedupe_key,status,attempts,created_at,updated_at) VALUES ('system','demand_import_job_failed','admin',?,?,?,'demand-import-failed:" . (int) ($job['id'] ?? 0) . "','queued',0,?,?)")
+                ->execute(['需求文档导入失败 #' . (int) ($job['id'] ?? 0), mb_substr($error, 0, 500), json_encode(['job_id' => (int) ($job['id'] ?? 0), 'filename' => (string) ($job['filename'] ?? '')], JSON_UNESCAPED_UNICODE), $now, $now]);
+        } catch (Throwable) {
+            // 告警失败不影响任务。
         }
     }
 
@@ -86,20 +100,24 @@ final class DemandImportJobService
     /** 失败任务重试：failed → queued，只改状态不删任务。 */
     public function retry(int $id, int $ownerId = 0): array
     {
+        $job = $this->find($id, $ownerId);
+        if ($job === null) { throw new InvalidArgumentException('导入任务不存在'); }
+        if ((string) $job['status'] !== 'failed') { throw new RuntimeException('只有失败任务可以重试'); }
+        if ((int) ($job['attempts'] ?? 0) >= 3) { throw new RuntimeException('任务重试次数已达上限 3 次，请检查文档后重新上传'); }
         $sql = "UPDATE sc_demand_import_job SET status='queued',error_text='',result_json='{}',finished_at=NULL,updated_at=? WHERE id=? AND status='failed'";
         $args = [date('Y-m-d H:i:s'), $id];
         if ($ownerId > 0) { $sql .= ' AND owner_id=?'; $args[] = $ownerId; }
         $this->pdo->prepare($sql)->execute($args);
-        $job = $this->find($id, $ownerId);
-        if ($job === null) { throw new InvalidArgumentException('导入任务不存在'); }
-        return $job;
+        $fresh = $this->find($id, $ownerId);
+        if ($fresh === null) { throw new RuntimeException('重试后读取任务失败'); }
+        return $fresh;
     }
 
     /** @return array<int,array<string,mixed>> */
     public function recent(int $ownerId = 0, int $limit = 20): array
     {
         $limit = max(1, min(100, $limit));
-        $sql = 'SELECT id,owner_id,filename,status,total_rows,batch_id,error_text,created_at,finished_at FROM sc_demand_import_job';
+        $sql = 'SELECT id,owner_id,filename,status,attempts,total_rows,batch_id,error_text,created_at,finished_at FROM sc_demand_import_job';
         $args = [];
         if ($ownerId > 0) { $sql .= ' WHERE owner_id=?'; $args[] = $ownerId; }
         $sql .= ' ORDER BY id DESC LIMIT ' . $limit;
