@@ -71,19 +71,30 @@ final class PhraseTranslator
         }
         // 没有"含中文的标签"时，直接整体替换（最常见的路径）
         if (preg_match('~<[a-z][^>]*[\x{4e00}-\x{9fff}][^>]*>~iu', $seg) !== 1) {
-            return strtr(self::applyPatterns($seg), $dict);
+            return self::applyGlue(strtr(self::applyPatterns($seg), $dict));
         }
         $parts = preg_split('~(<[a-z][^>]*>)~iu', $seg, -1, PREG_SPLIT_DELIM_CAPTURE);
         if ($parts === false) {
-            return strtr(self::applyPatterns($seg), $dict);
+            return self::applyGlue(strtr(self::applyPatterns($seg), $dict));
         }
         foreach ($parts as $i => $part) {
             $parts[$i] = ($i % 2 === 1)
                 ? self::translateTag($part, $dict)
-                : strtr(self::applyPatterns($part), $dict);
+                : self::applyGlue(strtr(self::applyPatterns($part), $dict));
         }
         return implode('', $parts);
     }
+
+    /**
+     * 中文连词粘合：短语表按最长匹配替换后，常留下 "Wi-Fi 与 NFC" 这类
+     * 单字连词。这里只在"两侧都是 ASCII 词"时替换，绝不会误伤中文词内部。
+     */
+    private const GLUE = [
+        '/(?<=[A-Za-z0-9\)\]]) ?与 ?(?=[A-Za-z0-9\(\[])/u' => ' and ',
+        '/(?<=[A-Za-z0-9\)\]]) ?及 ?(?=[A-Za-z0-9\(\[])/u' => ' and ',
+        '/(?<=[A-Za-z0-9\)\]]) ?和 ?(?=[A-Za-z0-9\(\[])/u' => ' and ',
+        '/(?<=[A-Za-z0-9\)\]]) ?或 ?(?=[A-Za-z0-9\(\[])/u' => ' or ',
+    ];
 
     /**
      * 动态模板：只处理"数字 + 中文量词"的短片段。
@@ -101,6 +112,18 @@ final class PhraseTranslator
             return $text;
         }
         $out = preg_replace(array_keys($rules), array_values($rules), $text);
+        return $out ?? $text;
+    }
+
+    /**
+     * 连词粘合 + 收尾归一（在 strtr 之后执行）。
+     */
+    private static function applyGlue(string $text): string
+    {
+        if (preg_match('/[与及和或]/u', $text) !== 1) {
+            return $text;
+        }
+        $out = preg_replace(array_keys(self::GLUE), array_values(self::GLUE), $text);
         return $out ?? $text;
     }
 
