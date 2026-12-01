@@ -36,11 +36,7 @@ final class CuiHeader
             ? ($user['name'] . ' · ' . $role . ' · ' . t('header.logout_hint'))
             : t('header.login');
         $avatarHtml = $user !== null
-            ? CuiRoleAvatar::render([
-                'role' => CuiRoleAvatar::roleForUser((string) $user['role']),
-                'size' => 'sm',
-                'title' => $avatarTitle,
-            ])
+            ? CuiUserAvatar::render($user, 'sm', $avatarTitle)
             : CuiHtml::e($initial);
 
         $html = '<header class="app-header">';

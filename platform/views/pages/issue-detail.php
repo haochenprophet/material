@@ -86,7 +86,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     ?>
     <div class="service-panel issue-w5h2-summary">
       <div class="section-head"><h2>5W2H 画像</h2><span>完整度 <?= (int) $w5h2Comp['score'] ?>% · 闭环质量 <?= (int) $w5h2['closure_quality'] ?>%</span></div>
-      <div class="issue-progress" role="img" aria-label="5W2H 完整度 <?= (int) $w5h2Comp['score'] ?>%"><span style="width:<?= max(0, min(100, (int) $w5h2Comp['score'])) ?>%"></span></div>
+      <div class="issue-progress" role="img" aria-label="<?= te('issue.w5h2_completeness', ['p' => (int) $w5h2Comp['score']]) ?>"><span style="width:<?= max(0, min(100, (int) $w5h2Comp['score'])) ?>%"></span></div>
       <?php if ($w5h2Comp['missing_labels'] !== []): ?>
         <p class="issue-gate is-missing">待补齐：<?= CuiHtml::e(implode('、', $w5h2Comp['missing_labels'])) ?></p>
       <?php elseif (!$w5h2Closure['ok']): ?>
@@ -109,7 +109,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     ?>
     <div class="service-panel issue-trace-summary">
       <div class="section-head"><h2>问题 Trace</h2><span>完成 <?= (int) $traceSummary['done'] ?>/<?= $traceActive ?> · 关键 <?= (int) $traceSummary['key'] ?> · 阻塞 <?= (int) $traceSummary['blocked'] ?><?= !empty($traceSummary['last_updated_at']) ? ' · 最近更新 ' . CuiHtml::e((string) $traceSummary['last_updated_at']) : '' ?></span></div>
-      <div class="issue-progress" role="img" aria-label="Trace 完成率 <?= $traceRate ?>%"><span style="width:<?= max(0, min(100, $traceRate)) ?>%"></span></div>
+      <div class="issue-progress" role="img" aria-label="<?= te('issue.trace_rate', ['p' => (int) $traceRate]) ?>"><span style="width:<?= max(0, min(100, $traceRate)) ?>%"></span></div>
       <?php if ($traces === []): ?>
         <p class="hint">还没有 Trace 行。用 Action / 决策 / 风险 / 证据把处理过程拆成可追踪的行。</p>
       <?php else: ?>

@@ -84,6 +84,7 @@ final class CuiRouter
             '/trace' => ['view' => 'trace', 'layout' => ['title' => '版本与回溯', 'active' => 'account']],
             '/service' => ['view' => 'service', 'layout' => ['title' => '服务与支持', 'active' => 'service']],
             '/account' => ['view' => 'account', 'permission' => 'order.view', 'layout' => ['title' => '买家中心', 'active' => 'buyer']],
+            '/account/avatar' => ['view' => 'avatar-settings', 'permission' => 'order.view', 'layout' => ['title' => '更换头像', 'active' => 'buyer']],
             '/developers' => ['view' => 'developers', 'layout' => ['title' => '技术资源', 'active' => 'developers']],
             '/enterprise' => ['view' => 'enterprise', 'layout' => ['title' => '企业采购', 'active' => 'enterprise']],
             '/merchant' => ['view' => 'merchant', 'layout' => ['title' => '商家入驻', 'active' => 'merchant']],
@@ -1580,6 +1581,7 @@ final class CuiRouter
             if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/comments')); return; }
             $entityType = strtolower(trim((string) ($_GET['entity_type'] ?? '')));
             $entityId = trim((string) ($_GET['entity_id'] ?? ''));
+            $commentPosted = true;
             try {
                 if (!Database::configured()) { throw new RuntimeException('数据库未配置'); }
                 $service = new EntityInteractionService(Database::pdo());
@@ -1603,12 +1605,12 @@ final class CuiRouter
                     $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', $media, 0, ((string) ($_POST['client_token'] ?? '')) ?: null);
                     Cui::flash('comment_notice', '评论已发布');
                 }
-            } catch (Throwable $e) { Cui::flash('comment_error', UserError::message($e, '操作失败')); }
+            } catch (Throwable $e) { $commentPosted = false; Cui::flash('comment_error', UserError::message($e, '操作失败')); }
             $rawReturn = trim((string) ($_POST['return'] ?? ''));
             $return = $rawReturn !== '' ? Cui::safeInternalPath($rawReturn) : '';
             $redirect = ($return !== '' && str_starts_with($return, '/') && !str_starts_with($return, '//'))
                 ? $return
-                : '/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId);
+                : '/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId) . ($commentPosted ? '#comment-thread' : '');
             header('Location: ' . Cui::url($redirect));
             return;
         }
@@ -2989,6 +2991,36 @@ final class CuiRouter
                 Cui::flash('bom_error', (string) $first);
             }
             header('Location: ' . Cui::url('/bom'));
+            return;
+        }
+
+        if ($path === '/account/avatar' && $method === 'POST') {
+            if (!Auth::check()) {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode('/account/avatar')));
+                return;
+            }
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                Cui::flash('avatar_error', 'CSRF 校验失败，请刷新页面重试');
+                header('Location: ' . Cui::url('/account/avatar'));
+                return;
+            }
+            try {
+                $service = new AvatarService();
+                $user = Auth::user();
+                if ($user === null) { throw new RuntimeException('请先登录'); }
+                if ((string) ($_POST['action'] ?? 'upload') === 'use_role') {
+                    $service->useRoleAvatar($user);
+                    Cui::flash('avatar_notice', '已恢复为平台身份头像');
+                } else {
+                    $service->saveUpload(is_array($_FILES['avatar'] ?? null) ? $_FILES['avatar'] : [], $user);
+                    Cui::flash('avatar_notice', '头像已更新，新的头像会立即用于顶栏和账户页');
+                }
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::flash('avatar_error', $e->getMessage());
+            }
+            header('Location: ' . Cui::url('/account/avatar'));
             return;
         }
 

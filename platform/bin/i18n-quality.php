@@ -65,7 +65,8 @@ foreach ($dict as $zh => $en) {
     if (preg_match('/[\x{4e00}-\x{9fff}]/u', $en) === 1) {
         $issues['chinese'][] = $id;
     }
-    if ($zh === $en) {
+    // 纯 ASCII 键（API Token / BOM / RFQ 等专有名词）允许与译文相同。
+    if ($zh === $en && preg_match('/[\x{4e00}-\x{9fff}]/u', $zh) === 1) {
         $issues['identity'][] = $id;
     }
     if (str_contains($en, '  ')) {
@@ -119,12 +120,16 @@ $glossary = [
 foreach ($dict as $zh => $en) {
     $zh = (string) $zh;
     $lower = mb_strtolower((string) $en);
+        // "part number / part no." 是「料号」的固定译法，不属于「物料」术语混用。
+        $scoped = preg_replace('/part\s*(?:number|no\.?|#)/u', ' ', $lower) ?? $lower;
+        // 表名/字段名（sc_inspection 等）不是术语用词，先剔除再查。
+        $scoped = preg_replace('/\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b/u', ' ', $scoped) ?? $scoped;
     foreach ($glossary as $cnTerm => $allowed) {
         if (!str_contains($zh, $cnTerm)) {
             continue;
         }
         foreach ($allowed as $idx => $variant) {
-            if ($idx === 0 || !str_contains($lower, $variant)) {
+            if ($idx === 0 || !str_contains($scoped, $variant)) {
                 continue;
             }
             $issues['glossary'][] = "{$cnTerm} 用了 '{$variant}'（首选 '{$allowed[0]}'）：{$zh} => {$en}";

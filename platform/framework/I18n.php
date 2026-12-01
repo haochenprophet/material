@@ -195,6 +195,18 @@ final class I18n
                 return $code;
             }
         }
+        // 别名：zh-Hant / zh-HK / zh-MO → zh-TW；zh-Hans / zh-SG → zh-CN。
+        // 必须在「按语言前缀匹配」之前，否则 zh-HK 会命中排在更前的 zh-CN。
+        foreach ((array) (self::config()['aliases'] ?? []) as $alias => $target) {
+            $alias = (string) $alias;
+            $target = (string) $target;
+            if ($alias === '' || !self::isSupported($target)) {
+                continue;
+            }
+            if (strcasecmp($alias, $tag) === 0 || str_starts_with(strtolower($tag), strtolower($alias) . '-')) {
+                return $target;
+            }
+        }
         $lang = strtolower((string) strtok($tag, '-'));
         if ($lang === '') {
             return '';
@@ -549,7 +561,9 @@ final class I18n
 
     /**
      * 当前语言的动态文案规则（有序正则），用于"共 12 条""3 个工作日"这类
-     * 数字插值。文件不存在时返回空数组，短语层退化为纯静态替换。
+     * 数字插值。只有存在 `phrases/patterns.<locale>.php` 才启用；
+     * 不回退英文规则——否则已翻译成日/德等语言的量词会被英文模板再次改写
+     * （例如日文「0 件」被 en 的 `\d+ 件` 规则改成 "0 items"）。
      *
      * @return array<string,string>
      */
@@ -560,9 +574,6 @@ final class I18n
         }
         $locale = self::locale();
         $file = self::ROOT . '/phrases/patterns.' . $locale . '.php';
-        if (!is_file($file)) {
-            $file = self::ROOT . '/phrases/patterns.' . (string) self::config()['fallback'] . '.php';
-        }
         $data = is_file($file) ? include $file : [];
         if (!is_array($data)) {
             $data = [];

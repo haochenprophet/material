@@ -167,11 +167,11 @@ if ($uid < 1) {
               <td><?= CuiBadge::render((string) $row['status_label'], (string) $row['state'] === 'closed' ? 'ok' : ((string) $row['status_code'] === 'triage' ? 'warn' : 'blue')) ?></td>
               <td><?= CuiBadge::render((string) $row['priority_label'], (string) $row['priority'] === 'urgent' || (string) $row['priority'] === 'high' ? 'danger' : 'warn') ?><br><small><?= CuiHtml::e((string) $row['severity_label']) ?></small></td>
               <td class="overview-cell-trace">
-                <div class="overview-trace-row"><span><?= (int) $row['trace_done'] ?>/<?= (int) $row['trace_total'] ?> · <?= (int) $row['trace_rate'] ?>%</span><span class="issue-mini-bar" role="img" aria-label="Trace 完成率 <?= (int) $row['trace_rate'] ?>%"><i style="width:<?= max(0, min(100, (int) $row['trace_rate'])) ?>%"></i></span></div>
+                <div class="overview-trace-row"><span><?= (int) $row['trace_done'] ?>/<?= (int) $row['trace_total'] ?> · <?= (int) $row['trace_rate'] ?>%</span><span class="issue-mini-bar" role="img" aria-label="<?= te('issue.trace_rate', ['p' => (int) $row['trace_rate']]) ?>"><i style="width:<?= max(0, min(100, (int) $row['trace_rate'])) ?>%"></i></span></div>
               </td>
               <td class="<?= (int) $row['trace_blocked'] > 0 ? 'overview-warn' : 'overview-muted' ?>"><?= (int) $row['trace_blocked'] ?></td>
               <td class="overview-muted"><?= (int) $row['trace_key'] ?></td>
-              <td class="overview-cell-w5h2"><span class="issue-mini-bar" role="img" aria-label="5W2H 完整度 <?= (int) ($row['w5h2_completeness'] ?? 0) ?>%"><i style="width:<?= max(0, min(100, (int) ($row['w5h2_completeness'] ?? 0))) ?>%"></i></span> <?= (int) ($row['w5h2_completeness'] ?? 0) ?>%</td>
+              <td class="overview-cell-w5h2"><span class="issue-mini-bar" role="img" aria-label="<?= te('issue.w5h2_completeness', ['p' => (int) ($row['w5h2_completeness'] ?? 0)]) ?>"><i style="width:<?= max(0, min(100, (int) ($row['w5h2_completeness'] ?? 0))) ?>%"></i></span> <?= (int) ($row['w5h2_completeness'] ?? 0) ?>%</td>
               <td><?= CuiHtml::e((string) $row['updated_at']) ?></td>
               <td class="trace-overview-actions"><a href="<?= Cui::url($traceUrl) ?>">打开追踪</a><a href="<?= Cui::url($detailUrl) ?>">详情</a></td>
             </tr>

@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T19:57:32+08:00",
+    "generated_at": "2026-12-01T20:28:17+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -921,6 +921,11 @@
             "sha256": "4ce3d84d0905a9e2cb6c22093e3ac6790d92b83f4a82da40292df6035cb6411c",
             "mtime": "2026-11-28T15:50:04+08:00"
         },
+        "app/Domain/AvatarService.php": {
+            "size": 6626,
+            "sha256": "85b83dccb76d258abab5ac421d3faa96b2790cef92e9c6577eea5ec5b6070b40",
+            "mtime": "2026-12-01T20:23:28+08:00"
+        },
         "app/Domain/BomCsvParser.php": {
             "size": 5094,
             "sha256": "f96f2f8293ec9639ac01a7a068af075be943f135c05c42a21dff55b8ca87eef0",
@@ -992,9 +997,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Domain/CuiCustomerContext.php": {
-            "size": 7208,
-            "sha256": "d8a44cb4228532adc2b0fae47062bd90d77c21c278040aef7db179d051b2c9f2",
-            "mtime": "2026-11-29T23:49:43+08:00"
+            "size": 7186,
+            "sha256": "2d956f060cc3f2ba7052d003de7057bfa25cbc0bb357dc03436196b0d16b176d",
+            "mtime": "2026-12-01T20:24:21+08:00"
         },
         "app/Domain/CursorPaginator.php": {
             "size": 3367,
@@ -2452,9 +2457,9 @@
             "mtime": "2026-11-29T04:04:31+08:00"
         },
         "app/Router.php": {
-            "size": 321787,
-            "sha256": "fcdc6910469d13c4989f8662ff91f2dab597af1158265f24471420823caa4e37",
-            "mtime": "2026-12-01T07:08:41+08:00"
+            "size": 323522,
+            "sha256": "de6872d870c0745286f65fc4fb484a6166b93fad91f98227be10822132f9934d",
+            "mtime": "2026-12-01T20:22:02+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -2991,10 +2996,35 @@
             "sha256": "4d4f3df96e00ef2e50d6d9f91729f7937022e89b9e81ef1cb85782207b189d75",
             "mtime": "2026-12-01T15:24:56+08:00"
         },
+        "bin/i18n-locale-audit.php": {
+            "size": 9265,
+            "sha256": "7227fcf60c14333feb971d03e07d3b22bdac15b482d257dac5b3ec6d89771135",
+            "mtime": "2026-12-01T17:55:51+08:00"
+        },
         "bin/i18n-quality.php": {
             "size": 6250,
             "sha256": "742277af5dfacd71bf6e6e1b21908577cbad7f830cc97be8119db3342fb8a7f9",
             "mtime": "2026-12-01T15:32:07+08:00"
+        },
+        "bin/i18n-residual.php": {
+            "size": 9028,
+            "sha256": "eeec7e29eab1c003ecdf6d3eb16a5adb40782f1b9da15a3410e9cdc57e85d60c",
+            "mtime": "2026-12-01T15:31:01+08:00"
+        },
+        "bin/i18n-translate-check.php": {
+            "size": 5961,
+            "sha256": "ce6298b87003da5e9a6a2162415bbe61ea5c65e385a2a967677cabbdf5480902",
+            "mtime": "2026-12-01T17:20:16+08:00"
+        },
+        "bin/i18n-translate-merge.php": {
+            "size": 15982,
+            "sha256": "0c8b701795d201a4b7a39617cbe886e75b7107a17b7509e4ef1848075bbcbd29",
+            "mtime": "2026-12-01T18:07:16+08:00"
+        },
+        "bin/i18n-translate-prepare.php": {
+            "size": 3765,
+            "sha256": "2fb5e0946d7ab4fe7bdffca323bef756cbf80307c2717c5dc8930d3a89eb429b",
+            "mtime": "2026-12-01T17:20:01+08:00"
         },
         "bin/import-legacy-parts.php": {
             "size": 3027,
@@ -3117,9 +3147,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 22377,
-            "sha256": "c538ed67e8eb15f4f00f489518458bf53e6cd8afd21fa29219ab159270ce04f2",
-            "mtime": "2026-12-01T19:55:01+08:00"
+            "size": 22448,
+            "sha256": "4af1bba786a5117ba1c1f2ceec6410bdeecf37dc6b098f855f2953b492a3f010",
+            "mtime": "2026-12-01T20:24:25+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -5726,6 +5756,11 @@
             "sha256": "6bc3f820b0cb6b5394f284b713e9380b05bd9570ad09ec97109e41833eccd5b2",
             "mtime": "2026-11-25T14:36:00+08:00"
         },
+        "docs/I18N-VIEWS-PLAN.md": {
+            "size": 20536,
+            "sha256": "f777f7f6beb84513f773d8d8f9318cbeb9ab5482751cb21c8c1878691621a357",
+            "mtime": "2026-12-01T15:34:18+08:00"
+        },
         "docs/IMAGE-UPLOAD.md": {
             "size": 1087,
             "sha256": "b80f5484e37099a76c71c4f043bf3f36241cbbb2f716d7251f189085d66bf06c",
@@ -5792,9 +5827,9 @@
             "mtime": "2026-11-25T23:13:24+08:00"
         },
         "docs/LOCAL-DEPLOYMENT-VERIFICATION.md": {
-            "size": 3452,
-            "sha256": "776365e1b15a64a99e0b1d64966f736682fc7adbc45fbe4629fc7796c5c19b9f",
-            "mtime": "2026-12-01T18:08:20+08:00"
+            "size": 4064,
+            "sha256": "ea6ef04954f2c53e78397471a2ce6bb2e6de519298daba34ab2787f88d4c1ee4",
+            "mtime": "2026-12-01T20:25:52+08:00"
         },
         "docs/LOGISTICS-RATING.md": {
             "size": 479,
@@ -6264,7 +6299,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T18:13:57+08:00"
+            "mtime": "2026-12-01T20:26:45+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7802,9 +7837,9 @@
             "mtime": "2026-12-01T00:16:43+08:00"
         },
         "framework/CuiHeader.php": {
-            "size": 3962,
-            "sha256": "3b3ed9d463f21795111c03f52d6b5c15c31b7dba02da86f1819e366700a313b6",
-            "mtime": "2026-12-01T19:54:36+08:00"
+            "size": 3821,
+            "sha256": "f6c1838ced58c481cc5b736be9af2925f7db4371d96bd7fb0fd4e7c5c278b0db",
+            "mtime": "2026-12-01T20:21:20+08:00"
         },
         "framework/CuiHtml.php": {
             "size": 1974,
@@ -7951,10 +7986,20 @@
             "sha256": "61c4a241253d542707ac68b42680a65d27e3a997461d1f6e16e429a06b12d240",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
+        "framework/components/CuiUserAvatar.php": {
+            "size": 1123,
+            "sha256": "ed0c219ad66b4569df0579f8c6a783780d0ae49197aaf0778dbf23eb10a1b577",
+            "mtime": "2026-12-01T20:21:10+08:00"
+        },
         "framework/components/IssueFeedbackFab.php": {
             "size": 3433,
             "sha256": "627adcae2e0a8fc8982c2e87407d671d570a2fb3a793c4ad4c14949f7218d51b",
             "mtime": "2026-12-01T15:45:01+08:00"
+        },
+        "framework/components/IssuePrefill.php": {
+            "size": 5231,
+            "sha256": "01fe940350ac20e6f5d0d4a221f0d5d1c2bb2ebb401a0a0023c05e1163ff302c",
+            "mtime": "2026-12-01T15:28:46+08:00"
         },
         "framework/i18n-helpers.php": {
             "size": 884,
@@ -7963,8 +8008,8 @@
         },
         "i18n/README.md": {
             "size": 10379,
-            "sha256": "ebc69471cddb703e21bfcfc5de78f0e79447c3866792b6f38ab3354cc0128f54",
-            "mtime": "2026-12-01T17:56:40+08:00"
+            "sha256": "5cf6ec064d4b9882391f5413f2b34936205a8e75a16cb0c96f7c6acd95b32c29",
+            "mtime": "2026-12-01T20:11:58+08:00"
         },
         "i18n/locales/ar-SA.php": {
             "size": 1277,
@@ -7977,29 +8022,69 @@
             "mtime": "2026-12-01T15:24:33+08:00"
         },
         "i18n/locales/en-US.php": {
-            "size": 7230,
-            "sha256": "58574034e0db709a21930679b127aaece99b0f5a789731a07b2eb1fa857f7602",
-            "mtime": "2026-12-01T15:29:19+08:00"
+            "size": 7314,
+            "sha256": "e45d3cfe02d473231a963b95e4df70f893b93b95dcac62575422fff18ae7fcdb",
+            "mtime": "2026-12-01T20:08:29+08:00"
         },
         "i18n/locales/es-ES.php": {
             "size": 1116,
             "sha256": "d02a1ddbd18554251318eae3e2124aceaa510892d31e5d0bc2c481bd6a8781e1",
             "mtime": "2026-12-01T09:15:19+08:00"
         },
+        "i18n/locales/extra/ar-SA.php": {
+            "size": 6764,
+            "sha256": "ee8ca0a97a92db23f93e96060c9040178d2bd865b5dd09403d79167e8b9c8bd1",
+            "mtime": "2026-12-01T20:08:29+08:00"
+        },
         "i18n/locales/extra/de-DE.php": {
-            "size": 4738,
-            "sha256": "dfaef1e8a8e75c59ab1b39c557d148f6aa72de95061195ae45a610ba4b31214e",
-            "mtime": "2026-12-01T17:30:06+08:00"
+            "size": 4831,
+            "sha256": "7ba746a3c5c4f6bdb363384cafeb789c495c7a6e438d87c477061ad38d513969",
+            "mtime": "2026-12-01T20:08:29+08:00"
+        },
+        "i18n/locales/extra/es-ES.php": {
+            "size": 6108,
+            "sha256": "bc47ea73f4c3464f412789564d9875fe6f28eab3c8871e29bc1bdbb060727534",
+            "mtime": "2026-12-01T20:08:29+08:00"
+        },
+        "i18n/locales/extra/fr-FR.php": {
+            "size": 6001,
+            "sha256": "a63b763324e7eba16b7df1455a739b70377807fcbd0d7e3049ce0aea24b5961c",
+            "mtime": "2026-12-01T20:08:29+08:00"
+        },
+        "i18n/locales/extra/hi-IN.php": {
+            "size": 8193,
+            "sha256": "20723513f302f52d9c6ab3bfb315386fc3ddb42a7a845ac42e9d91eb7fae9c11",
+            "mtime": "2026-12-01T20:08:29+08:00"
+        },
+        "i18n/locales/extra/it-IT.php": {
+            "size": 5845,
+            "sha256": "d2937eac425bd62cfab236bcde29a65ddaaf12da2188fe5dd8e1044f6505b457",
+            "mtime": "2026-12-01T20:08:29+08:00"
         },
         "i18n/locales/extra/ja-JP.php": {
-            "size": 5529,
-            "sha256": "8c1e6f98bfb0dcb14792c2111e90f26a39d37e8e8b10cbc894c4d9210de7591b",
-            "mtime": "2026-12-01T17:32:10+08:00"
+            "size": 5623,
+            "sha256": "87177b3277d1610e1adb02c5bb8e5fcfae0ebd1ac4d37c864b8ca161c83c5721",
+            "mtime": "2026-12-01T20:08:29+08:00"
         },
         "i18n/locales/extra/ko-KR.php": {
-            "size": 4713,
-            "sha256": "c5a8ac2f89f3e2acc71e61a202cdc195a86d038d21508ca703c2532ccb8d005c",
-            "mtime": "2026-12-01T17:34:21+08:00"
+            "size": 4796,
+            "sha256": "5360bdf6cbc15db296cf731a1770b958869f616c39a0d542b5f6a7dc8d1a593f",
+            "mtime": "2026-12-01T20:08:29+08:00"
+        },
+        "i18n/locales/extra/pt-BR.php": {
+            "size": 5915,
+            "sha256": "8f1eee9dd2b185c5eb52c729d448f87736369d3ee81550d6937e9a49c77b2002",
+            "mtime": "2026-12-01T20:08:29+08:00"
+        },
+        "i18n/locales/extra/ru-RU.php": {
+            "size": 7610,
+            "sha256": "3d53f84933a3b195f93c571a3f2030c340458810bab1a2b8a1671e4d2a94d37c",
+            "mtime": "2026-12-01T20:08:29+08:00"
+        },
+        "i18n/locales/extra/zh-TW.php": {
+            "size": 5882,
+            "sha256": "1607521bc4d1fae338a2fe992ae3a11de071644d899a757e6f93b6cdcedc6248",
+            "mtime": "2026-12-01T20:08:35+08:00"
         },
         "i18n/locales/fr-FR.php": {
             "size": 1130,
@@ -8037,24 +8122,79 @@
             "mtime": "2026-12-01T09:15:19+08:00"
         },
         "i18n/locales/zh-CN.php": {
-            "size": 7571,
-            "sha256": "d4d9e8dc1e4482a7fb42a6301d98e7a00245ba5637749bd10670b373db3fbf9b",
-            "mtime": "2026-12-01T15:29:19+08:00"
+            "size": 7653,
+            "sha256": "d448cf61e1688b9046e431b24ebb3791c50cf352b1f2f8dd9932b334d057b6e6",
+            "mtime": "2026-12-01T20:08:29+08:00"
+        },
+        "i18n/phrases/ar-SA.php": {
+            "size": 199645,
+            "sha256": "5ae6878530229ded6f2d7ab308f9821d746ed151613de9937c1024b07617e3df",
+            "mtime": "2026-12-01T20:23:54+08:00"
+        },
+        "i18n/phrases/de-DE.php": {
+            "size": 167619,
+            "sha256": "aa4e088a7acb342eddcd589e76d4e1fca39ed9b7d475091692f61712f8b6bd04",
+            "mtime": "2026-12-01T20:23:54+08:00"
         },
         "i18n/phrases/en-US.php": {
             "size": 80884,
             "sha256": "4a4b9c6f5570c7739031c1ef2a782d5ae13c0fa96286e55825d70b8d5022a0fb",
             "mtime": "2026-11-30T22:33:26+08:00"
         },
+        "i18n/phrases/es-ES.php": {
+            "size": 172744,
+            "sha256": "0657fbb7b0d59d68ac9846d41073e42894ce3bdd6ce0da02b4a2743e96e0cb5a",
+            "mtime": "2026-12-01T20:23:54+08:00"
+        },
         "i18n/phrases/extra/en-US.php": {
-            "size": 80312,
-            "sha256": "976797dc26b091afbc48580e172395f0ca1faff675d7b938572699f15ccade96",
-            "mtime": "2026-12-01T19:55:57+08:00"
+            "size": 82505,
+            "sha256": "4eea9476d47ba5e21216a7c6d553c94de0fe989fed27edff7b9f8f5c6b6ada17",
+            "mtime": "2026-12-01T20:23:54+08:00"
+        },
+        "i18n/phrases/fr-FR.php": {
+            "size": 174178,
+            "sha256": "d07f2884d69bde980581ff1f1df571ab85c2958e30353d4e038ee72d343f39bf",
+            "mtime": "2026-12-01T20:23:54+08:00"
+        },
+        "i18n/phrases/hi-IN.php": {
+            "size": 251749,
+            "sha256": "b869b6ca9794cbd954a78a97ec2e8655c57ba56e754931f3de04e6d045a78aaf",
+            "mtime": "2026-12-01T20:23:54+08:00"
+        },
+        "i18n/phrases/it-IT.php": {
+            "size": 170267,
+            "sha256": "cfd6b795be8f1ab24e154ea12a2efa3ddad6e40bc36a0642b9e12503f793552c",
+            "mtime": "2026-12-01T20:23:54+08:00"
+        },
+        "i18n/phrases/ja-JP.php": {
+            "size": 172748,
+            "sha256": "9966b7361fc1c9688dcf01ea8661ee3758e731ff5617d59a6a63f0c8c505ef70",
+            "mtime": "2026-12-01T20:23:54+08:00"
+        },
+        "i18n/phrases/ko-KR.php": {
+            "size": 163010,
+            "sha256": "a919bf5be63061f43e41d57743994ca3c15d4011f11c77bd4b108d75e10e93a3",
+            "mtime": "2026-12-01T20:23:54+08:00"
         },
         "i18n/phrases/patterns.en-US.php": {
             "size": 2983,
             "sha256": "086d3febacc6abc59f779aabd28099a95a9a759c430a82e17f831f5748185ee6",
             "mtime": "2026-11-30T21:45:14+08:00"
+        },
+        "i18n/phrases/pt-BR.php": {
+            "size": 169754,
+            "sha256": "d2d3b9f0edaffb0e280dcc4fcd77566e57a62ef8ef4f890f72b9fb37d0b309ae",
+            "mtime": "2026-12-01T20:23:54+08:00"
+        },
+        "i18n/phrases/ru-RU.php": {
+            "size": 226894,
+            "sha256": "25bf8398eb6cf88287722b3755114126af3d5551e7c35ecb73e3be18a0b68336",
+            "mtime": "2026-12-01T20:23:54+08:00"
+        },
+        "i18n/phrases/zh-TW.php": {
+            "size": 145106,
+            "sha256": "77200ba5823dcaee4c794d5df6db6898f76f0e1cad9ad64fae78aae91cc9e6c9",
+            "mtime": "2026-12-01T20:23:54+08:00"
         },
         "public/.htaccess": {
             "size": 138,
@@ -8062,9 +8202,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 144856,
-            "sha256": "1df08a865ef76d80f1687134789d4063617d850c25a14b9a06da568221ac1093",
-            "mtime": "2026-12-01T19:56:40+08:00"
+            "size": 147409,
+            "sha256": "6f1b5f9049cd27296fe57686795af92ced5c437a036d12a300f506bc0c630470",
+            "mtime": "2026-12-01T20:26:03+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -8082,9 +8222,9 @@
             "mtime": "2026-11-30T19:07:34+08:00"
         },
         "public/assets/css/role-avatar.css": {
-            "size": 2725,
-            "sha256": "e150095c1b07943fe06296e2dd7760a0e9a616f4a02847462aca04c8637a53ea",
-            "mtime": "2026-12-01T19:56:45+08:00"
+            "size": 5544,
+            "sha256": "91590e671d39e869b3e2195db7d0321eaa9e5e56d5e936828872c8f01181050d",
+            "mtime": "2026-12-01T20:24:22+08:00"
         },
         "public/assets/css/spec-facets.css": {
             "size": 10390,
@@ -8320,6 +8460,11 @@
             "size": 1727,
             "sha256": "3ef3f5283a32eb4cb5c49e8a71661d941a0d753e440e587640ce1893ca89a4bb",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/avatar-settings.php": {
+            "size": 3208,
+            "sha256": "786cc64bf7f3847adb40d758825717782b7c78e4b72fc2aa849526c1aa782c19",
+            "mtime": "2026-12-01T20:22:32+08:00"
         },
         "tests/avatar.php": {
             "size": 1957,
@@ -8721,6 +8866,11 @@
             "sha256": "566e5b0e24dbcc4345c5bc8bb48f1bc216c4a4e44b55efea9d46217add60f4f0",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/e2e/comment-composer-modal.js": {
+            "size": 5150,
+            "sha256": "e6dc6cc310e2c179cee296f804195680e8fb53053e9e9ae66d855337248ce8f5",
+            "mtime": "2026-12-01T20:25:28+08:00"
+        },
         "tests/e2e/date-input-i18n.js": {
             "size": 3599,
             "sha256": "f2faea673a361d523fab4c8121a08a478723e05cc21d3fa7e4587f98f9d03201",
@@ -8846,10 +8996,25 @@
             "sha256": "bbb8ddb571a24c2df900cec95e68f3986c76de473cc2c398ed7fa808468b266d",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/i18n-dynamic-copy.php": {
+            "size": 5614,
+            "sha256": "ddffb43273b6257b4432e7355147d15f8c43140ed1a2f30474609da3eafcb065",
+            "mtime": "2026-12-01T17:55:57+08:00"
+        },
+        "tests/i18n-locale-coverage.php": {
+            "size": 3419,
+            "sha256": "bbb5e16096bf3faa4fb5e69e739830f44f95a8dde6ff558121d839d1698d3a52",
+            "mtime": "2026-12-01T20:11:58+08:00"
+        },
         "tests/i18n-translation.php": {
             "size": 5920,
             "sha256": "6771bec07fb56a75ffd06c1d702603b43ff59d86d6ca3c0cf38d48bfec8ea65b",
             "mtime": "2026-12-01T17:56:33+08:00"
+        },
+        "tests/i18n-ui-residual.php": {
+            "size": 2072,
+            "sha256": "d0fda26edb248bf70affe212ac61ac3d798505f19f7ef4e6e9062a2507a7041c",
+            "mtime": "2026-12-01T15:32:13+08:00"
         },
         "tests/idempotent-consumer.php": {
             "size": 1887,
@@ -10192,9 +10357,9 @@
             "mtime": "2026-12-01T06:05:12+08:00"
         },
         "views/components/comment-composer.php": {
-            "size": 5279,
-            "sha256": "317a3a6493fa852cdec3f80ebfb7b93024924aa5bd4c88d5ffa5b4ade0515065",
-            "mtime": "2026-11-27T10:26:23+08:00"
+            "size": 5610,
+            "sha256": "515f99a8461c472a04e1297bbdfba72fb6be20bbb7f50819b904b2a39afce9f2",
+            "mtime": "2026-12-01T20:22:58+08:00"
         },
         "views/components/comment-items.php": {
             "size": 3384,
@@ -10212,9 +10377,9 @@
             "mtime": "2026-11-27T10:28:01+08:00"
         },
         "views/components/comment-script.php": {
-            "size": 9329,
-            "sha256": "678914ccca9ade23e8a965a1f02875bb402d2818a4605974b28ece32e06f2087",
-            "mtime": "2026-11-27T10:27:02+08:00"
+            "size": 11159,
+            "sha256": "fbe3f961f0d7e292bd3ec03c9e1d18f56c5b7a7cf8a85d771ee80ed1683b3cca",
+            "mtime": "2026-12-01T20:09:40+08:00"
         },
         "views/components/emoji-dialog.php": {
             "size": 3257,
@@ -10247,9 +10412,9 @@
             "mtime": "2026-11-28T21:05:56+08:00"
         },
         "views/components/reply-composer.php": {
-            "size": 4523,
-            "sha256": "2ef0b0d8677e1843eaba8d79c4cd408379dde9c88c1ffe889571ec2a4f3e3573",
-            "mtime": "2026-12-01T15:23:25+08:00"
+            "size": 4584,
+            "sha256": "52e48defb492e75e273001a79f316f952de1dea8df0fe11567669f2cf28a53a8",
+            "mtime": "2026-12-01T20:22:58+08:00"
         },
         "views/components/spec-facets.php": {
             "size": 10877,
@@ -10262,9 +10427,9 @@
             "mtime": "2026-11-25T22:21:47+08:00"
         },
         "views/pages/account.php": {
-            "size": 6047,
-            "sha256": "67150a4dbd87b7d691bec2875a25dff61e6cf7db7229be9503697aba8b98152d",
-            "mtime": "2026-12-01T19:54:54+08:00"
+            "size": 6353,
+            "sha256": "e378935710e1fdee6af0c992d9a75d8f594bbd5dbd8904bb06da59ad6516e32b",
+            "mtime": "2026-12-01T20:21:21+08:00"
         },
         "views/pages/admin-api-tokens.php": {
             "size": 3925,
@@ -10381,6 +10546,11 @@
             "sha256": "3bfb7ab5c71e6660eb0a270ea818bcccd429fe7150bfeecc160879afe1246b81",
             "mtime": "2026-12-01T02:03:20+08:00"
         },
+        "views/pages/avatar-settings.php": {
+            "size": 4080,
+            "sha256": "da8a0353d2c11708d14fbca1f4cc54f25fb8962a20a3f2edd4eb16a974e6f29f",
+            "mtime": "2026-12-01T20:23:34+08:00"
+        },
         "views/pages/bom.php": {
             "size": 4873,
             "sha256": "b38f26cb0be6febbf722c7aea3a874253455e10c06cbd18a9f2b321c444438d3",
@@ -10427,9 +10597,9 @@
             "mtime": "2026-11-28T22:36:21+08:00"
         },
         "views/pages/comments.php": {
-            "size": 3783,
-            "sha256": "f45cfc8d15861535c942e01f07113a62f1566707abb0eaa36d681de9cc881b22",
-            "mtime": "2026-11-29T04:42:26+08:00"
+            "size": 5102,
+            "sha256": "e08818fb7e53e23dcbb55bc574dbf7808880c92b3aa5cbc156ed505968475818",
+            "mtime": "2026-12-01T20:24:43+08:00"
         },
         "views/pages/customers.php": {
             "size": 5552,

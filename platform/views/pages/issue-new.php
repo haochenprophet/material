@@ -7,6 +7,12 @@ $notice = Cui::flash('issue_notice');
 $error = Cui::flash('issue_error');
 $prefillTitle = trim((string) ($_GET['title'] ?? ''));
 $prefillDescription = trim((string) ($_GET['description'] ?? ''));
+// 预填值是 input value / textarea 文本，正文翻译层不会处理（表单值不能被翻），
+// 所以按当前语言在这里还原；英文页打开中文旧链接时也不会留中文。
+$lookupTitle = $prefillTitle;
+$lookupDescription = $prefillDescription;
+$prefillTitle = IssuePrefill::localizeTitle($prefillTitle);
+$prefillDescription = IssuePrefill::localizeDescription($prefillDescription);
 $prefillType = trim((string) ($_GET['type'] ?? 'customer'));
 $prefillScope = trim((string) ($_GET['scope'] ?? $role));
 $prefillSource = trim((string) ($_GET['source_channel'] ?? 'web'));
@@ -14,8 +20,9 @@ $prefillRefId = trim((string) ($_GET['source_ref_id'] ?? ''));
 $prefillPriority = trim((string) ($_GET['priority'] ?? 'normal'));
 $prefillSeverity = trim((string) ($_GET['severity'] ?? 'S3'));
 $similar = [];
-if (Database::configured() && $prefillTitle !== '') {
-    try { $similar = (new PdoIssueRepository(Database::pdo()))->similar($prefillTitle, $prefillDescription); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
+if (Database::configured() && $lookupTitle !== '') {
+    // 查重仍用链接里的原文：演示库里的历史问题多为中文标题，翻成英文反而匹配不到。
+    try { $similar = (new PdoIssueRepository(Database::pdo()))->similar($lookupTitle, $lookupDescription); } catch (Throwable $e) { AppLog::warning(__FILE__, $e); }
 }
 $sourceOptions = ['web' => '站内提交', 'support' => '客户服务', 'comment' => '评论', 'message' => '消息', 'order' => '订单异常', 'qc' => '质检', 'bom' => 'BOM/项目', 'api' => 'API/系统'];
 $dimMeta = [
@@ -27,6 +34,7 @@ $dimMeta = [
     'how' => ['How', '如何复现 / 处理 / 验证', false],
     'how_much' => ['How much', '影响范围 / 数量 / 金额 / 工时', false],
 ];
+$dimTotal = count($dimMeta);
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => '提报问题']]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
 echo CuiPageHeader::render([
@@ -75,7 +83,7 @@ if ($uid < 1) {
         <div class="issue-form-card-head">
           <span class="issue-step-no" aria-hidden="true">2</span>
           <div><h2 id="issue-sec-5w2h">5W2H 问题画像</h2><p>至少补齐 What / Who / When 才能进入分诊；其余维度可在处理过程中补充。右侧会实时计算完整度。</p></div>
-          <em id="issueDimCount">0 / 7 维</em>
+          <em id="issueDimCount"><?= CuiHtml::e(t('issue.progress.dimensions', ['done' => 0, 'total' => $dimTotal])) ?></em>
         </div>
         <div class="issue-5w2h-grid issue-new-dims">
           <fieldset class="issue-dim is-required" data-dim="what">
@@ -166,7 +174,7 @@ if ($uid < 1) {
 
   <aside class="issue-new-side" aria-label="提报辅助信息">
     <div class="issue-side-card issue-new-progress-card">
-      <div class="issue-side-card-head"><h3>5W2H 完整度</h3><span id="issueNewProgressText">0% · 已填 0/7 维</span></div>
+      <div class="issue-side-card-head"><h3>5W2H 完整度</h3><span id="issueNewProgressText"><?= CuiHtml::e('0% · ' . t('issue.progress.summary', ['done' => 0, 'total' => $dimTotal])) ?></span></div>
       <div class="issue-progress" role="progressbar" aria-labelledby="issueNewProgressText" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="issueNewProgressBar"><span id="issueNewProgress" style="width:0%"></span></div>
       <ul class="issue-dim-checklist">
         <?php foreach ($dimMeta as $key => [$en, $cn, $required]): ?>
@@ -215,6 +223,10 @@ if ($uid < 1) {
   </aside>
 </div>
 <script nonce="<?= CuiHtml::e(Cui::cspNonce()) ?>">
+var ISSUE_FORM_I18N = <?= json_encode([
+    'summary' => t('issue.progress.summary'),
+    'dimensions' => t('issue.progress.dimensions'),
+], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
 (function () {
   var form = document.getElementById('issueNewForm');
   if (!form) { return; }
@@ -227,6 +239,9 @@ if ($uid < 1) {
     { key: 'how', fields: ['how_repro'] },
     { key: 'how_much', fields: ['how_much_scope', 'how_much_qty', 'how_much_amount', 'how_much_hours'] }
   ];
+  function fill(template, done, total) {
+    return String(template || '').replace(/\{done\}/g, String(done)).replace(/\{total\}/g, String(total));
+  }
   function value(name) {
     var el = form.querySelector('[name="' + name + '"]');
     return el ? String(el.value || '').trim() : '';
@@ -249,9 +264,9 @@ if ($uid < 1) {
     var text = document.getElementById('issueNewProgressText');
     if (bar) { bar.style.width = pct + '%'; }
     if (wrap) { wrap.setAttribute('aria-valuenow', String(pct)); }
-    if (text) { text.textContent = pct + '% · 已填 ' + done + '/' + dimensions.length + ' 维'; }
+    if (text) { text.textContent = pct + '% · ' + fill(ISSUE_FORM_I18N.summary, done, dimensions.length); }
     var count = document.getElementById('issueDimCount');
-    if (count) { count.textContent = done + ' / ' + dimensions.length + ' 维'; }
+    if (count) { count.textContent = fill(ISSUE_FORM_I18N.dimensions, done, dimensions.length); }
   }
   function counter(name, target) {
     var el = form.querySelector('[name="' + name + '"]');

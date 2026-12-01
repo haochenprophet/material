@@ -2641,19 +2641,31 @@
   });
 })();
 
-/* 本地化原生 date 输入的浏览器占位（Chrome 的 年/月/日 跟随浏览器语言，无法用 placeholder 覆盖）。 */
+/* 本地化原生 date / datetime-local / month 输入的浏览器占位。
+   Chrome 的年/月/日（以及 --:-- 时间占位）跟随浏览器 UI 语言，无法用 placeholder 覆盖，
+   所以非中文页面套一层同尺寸占位层：空值时盖住原生分段，输入或聚焦后恢复原生控件。 */
 (function () {
+  function dateHints(locale) {
+    if (locale.indexOf('ja') === 0) return { date: '年/月/日', datetime: '年/月/日 時:分', month: '年/月' };
+    if (locale.indexOf('ko') === 0) return { date: '년/월/일', datetime: '년/월/일 시:분', month: '년/월' };
+    return { date: 'YYYY-MM-DD', datetime: 'YYYY-MM-DD HH:MM', month: 'YYYY-MM' };
+  }
+  function hintFor(type, hints) {
+    if (type === 'datetime-local') return hints.datetime;
+    if (type === 'month') return hints.month;
+    return hints.date;
+  }
   function initLocalizedDates() {
     var locale = (document.documentElement.lang || 'zh-CN').toLowerCase();
     if (locale.indexOf('zh') === 0) return;
-    var hint = locale.indexOf('ja') === 0 ? '年/月/日' : (locale.indexOf('ko') === 0 ? '년/월/일' : 'YYYY-MM-DD');
-    var inputs = document.querySelectorAll('input[type="date"]');
+    var hints = dateHints(locale);
+    var inputs = document.querySelectorAll('input[type="date"], input[type="datetime-local"], input[type="month"]');
     for (var i = 0; i < inputs.length; i++) {
       var input = inputs[i];
       if (input.parentNode && input.parentNode.classList && input.parentNode.classList.contains('date-i18n')) continue;
       var wrap = document.createElement('span');
       wrap.className = 'date-i18n';
-      wrap.setAttribute('data-date-placeholder', hint);
+      wrap.setAttribute('data-date-placeholder', hintFor(input.getAttribute('type'), hints));
       input.parentNode.insertBefore(wrap, input);
       wrap.appendChild(input);
       if (input.value) wrap.classList.add('has-value');

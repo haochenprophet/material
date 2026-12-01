@@ -18,10 +18,46 @@ declare(strict_types=1);
  */
 final class PhraseTranslator
 {
+    /** @var array<string,int> 调试：仍含中文的文本节点（源侧），用于补词条 */
+    private static array $residuals = [];
+    private static bool $debugResidual = false;
     /** 源语言页面不做任何处理。 */
     public static function enabled(): bool
     {
         return I18n::locale() !== I18n::sourceLocale();
+    }
+
+    /** 打开/关闭残留调试（仅开发与门禁脚本使用，生产恒为 false）。 */
+    public static function debugResidual(bool $on = true): void
+    {
+        self::$debugResidual = $on;
+        if ($on) {
+            self::$residuals = [];
+        }
+    }
+
+    /** @return array<string,int> 翻译后仍含中文的文本节点 => 次数 */
+    public static function residuals(): array
+    {
+        return self::$residuals;
+    }
+
+    public static function resetResiduals(): void
+    {
+        self::$residuals = [];
+    }
+    /**
+     * 精确取词条：用于 URL 参数、页面标签这类受控短文案。
+     *
+     * 与 filter() 不同，这里不做子串替换——避免把业务数据翻成"半中半英"
+     * （见 i18n/README.md 的 G2 约定）；没收录时原样返回，源语言直接返回原文。
+     */
+    public static function exact(string $text): string
+    {
+        if ($text === '' || !self::enabled()) {
+            return $text;
+        }
+        return I18n::phraseDict()[$text] ?? $text;
     }
 
     /** ob_start() 回调。 */
@@ -113,7 +149,15 @@ final class PhraseTranslator
             }
         }
         // 先做完整短语替换，再对剩余的中文量词套规则；顺序不能反。
-        return self::applyGlue(self::applyPatterns(strtr($text, $dict)));
+        $out = self::applyGlue(self::applyPatterns(strtr($text, $dict)));
+        if (self::$debugResidual && preg_match('/[\x{4e00}-\x{9fff}]/u', $out) === 1) {
+            // 记录「源文本 => 译文」，用于区分「确实没翻」与「只剩品牌名」。
+            $source = trim($text);
+            if ($source !== '') {
+                self::$residuals[$source] = $out;
+            }
+        }
+        return $out;
     }
 
 

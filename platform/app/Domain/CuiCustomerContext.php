@@ -17,7 +17,7 @@ final class CuiCustomerContext
         $roleLabel = Rbac::label((string) ($user['role'] ?? ''));
         $name = (string) ($user['name'] ?? '客户');
         $html = '<section class="customer-context" aria-label="客户上下文">';
-        $html .= '<div class="cc-identity"><span class="cc-avatar">' . CuiHtml::e(Cui::initials($name)) . '</span><div><b>' . CuiHtml::e($name) . '</b><span>' . CuiHtml::e($roleLabel) . ($data['org'] !== '' ? ' · ' . CuiHtml::e($data['org']) : '') . '</span></div></div>';
+        $html .= '<div class="cc-identity">' . CuiUserAvatar::render($user, 'sm', $name) . '<div><b>' . CuiHtml::e($name) . '</b><span>' . CuiHtml::e($roleLabel) . ($data['org'] !== '' ? ' · ' . CuiHtml::e($data['org']) : '') . '</span></div></div>';
         $html .= '<div class="cc-metrics">';
         foreach ($data['metrics'] as $metric) {
             $html .= '<a class="cc-metric" href="' . CuiHtml::e(Cui::url((string) $metric['href'])) . '"><b>' . (int) $metric['value'] . '</b><span>' . CuiHtml::e((string) $metric['label']) . '</span></a>';

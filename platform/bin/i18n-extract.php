@@ -78,43 +78,53 @@ function scan_files(array $roots, array $skipFiles): array
  */
 function extract_literals(string $code, string $file): array
 {
+    // 基于 token_get_all：只认真正的 PHP 字符串字面量，避免把 HTML 属性引号
+    // 或内联脚本当成字符串（历史上会误报"含变量需改 t()"）。
     $rows = [];
-    $len = strlen($code);
-    $i = 0;
-    while ($i < $len) {
-        $ch = $code[$i];
-        if ($ch !== "'" && $ch !== '"') {
-            $i++;
-            continue;
-        }
-        $quote = $ch;
-        $j = $i + 1;
-        $buf = '';
-        $closed = false;
-        while ($j < $len) {
-            $c = $code[$j];
-            if ($c === '\\' && $j + 1 < $len) {
-                $buf .= $code[$j + 1];
-                $j += 2;
+    $buffer = '';
+    $inString = false;
+    $dynamic = false;
+    foreach (token_get_all($code) as $tok) {
+        if (is_string($tok)) {
+            if ($tok !== '"') {
                 continue;
             }
-            if ($c === $quote) {
-                $closed = true;
-                break;
+            if ($inString) {
+                if (preg_match('/[\x{4e00}-\x{9fff}]/u', $buffer) === 1) {
+                    $rows[] = ['raw' => $buffer, 'file' => $file, 'dynamic' => $dynamic];
+                }
+                $buffer = '';
+                $inString = false;
+                $dynamic = false;
+            } else {
+                $buffer = '';
+                $inString = true;
+                $dynamic = false;
             }
-            $buf .= $c;
-            $j++;
-        }
-        $i = $closed ? $j + 1 : $len;
-        if (!$closed || preg_match('/[\x{4e00}-\x{9fff}]/u', $buf) !== 1) {
             continue;
         }
-        $dynamic = ($quote === '"' && str_contains($buf, '$'));
-        $rows[] = ['raw' => $buf, 'file' => $file, 'dynamic' => $dynamic];
+        [$id, $text] = $tok;
+        if ($id === T_CONSTANT_ENCAPSED_STRING) {
+            $content = substr($text, 1, -1);
+            if (preg_match('/[\x{4e00}-\x{9fff}]/u', $content) === 1) {
+                $rows[] = ['raw' => $content, 'file' => $file, 'dynamic' => false];
+            }
+            continue;
+        }
+        if (!$inString) {
+            continue;
+        }
+        if ($id === T_ENCAPSED_AND_WHITESPACE) {
+            $buffer .= $text;
+        } elseif (in_array($id, [T_VARIABLE, T_CURLY_OPEN, T_DOLLAR_OPEN_CURLY_BRACES], true)) {
+            $dynamic = true;
+            $buffer .= 'X';
+        } elseif (in_array($id, [T_STRING, T_NUM_STRING, T_STRING_VARNAME], true)) {
+            $buffer .= $text;
+        }
     }
     return $rows;
 }
-
 /**
  * 把一段字面量切成可翻译短语：以"中文连续段"为核心，允许携带紧邻的
  * 数字/字母/百分号/常见标点（如 "BOM 配单"、"T+1 结算"、"24 小时"）。

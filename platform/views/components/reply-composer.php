@@ -19,11 +19,11 @@ $replyInitial = mb_substr((string) (Auth::user()['name'] ?? '用'), 0, 1);
     <input type="hidden" name="client_token" value="<?= bin2hex(random_bytes(16)) ?>">
     <?php if (($commentReturnUrl ?? '') !== ''): ?><input type="hidden" name="return" value="<?= CuiHtml::e((string) $commentReturnUrl) ?>"><?php endif; ?>
     <div class="comment-reply-card">
-      <div class="comment-avatar" aria-hidden="true"><?= CuiHtml::e($replyInitial) ?></div>
+      <div class="comment-avatar" aria-hidden="true"><?= CuiUserAvatar::render(Auth::user() ?? [], 'sm', (string) (Auth::user()['name'] ?? '')) ?></div>
       <div class="comment-reply-main">
         <div class="comment-reply-target">回复 <b><?= CuiHtml::e($replyAuthorLabel) ?></b><span>内容会公开显示在该评论下</span><?php if (($replyParentExcerpt ?? '') !== ''): ?><q class="comment-reply-quote"><?= CuiHtml::e((string) $replyParentExcerpt) ?><?= mb_strlen((string) $replyParentExcerpt) >= 80 ? '…' : '' ?></q><?php endif; ?></div>
         <label class="sr-only" for="reply-body-<?= $replyParentId ?>">回复内容</label>
-        <textarea id="reply-body-<?= $replyParentId ?>" class="comment-textarea comment-textarea-sm" name="body" rows="2" maxlength="2000" placeholder="回复 <?= CuiHtml::e($replyAuthorLabel) ?>…" data-comment-textarea aria-describedby="reply-help-<?= $replyParentId ?> reply-count-<?= $replyParentId ?>"></textarea>
+        <textarea id="reply-body-<?= $replyParentId ?>" class="comment-textarea comment-textarea-sm" name="body" rows="2" maxlength="2000" placeholder="<?= te('comment.reply_placeholder', ['name' => (string) $replyAuthorLabel]) ?>" data-comment-textarea aria-describedby="reply-help-<?= $replyParentId ?> reply-count-<?= $replyParentId ?>"></textarea>
         <div class="comment-help-row"><span id="reply-help-<?= $replyParentId ?>">针对这条评论回复，避免泄露联系方式；支持图片、视频、文件和链接。</span><span class="comment-count" id="reply-count-<?= $replyParentId ?>" data-comment-counter aria-live="polite">0 / 2000</span></div>
         <div class="comment-toolbar comment-reply-toolbar">
           <button type="button" class="comment-tool comment-emoji-open" data-emoji-open aria-haspopup="dialog">😊 表情</button>

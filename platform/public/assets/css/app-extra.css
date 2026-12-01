@@ -30,6 +30,11 @@
 .interaction-share .input{flex:1;min-width:180px;min-height:32px;font-size:11px}
 @media(max-width:520px){.interaction-main{gap:4px}.interaction-btn{padding:0 8px;font-size:11px}.interaction-share .input{flex-basis:100%}}
 
+/* 评论页统一内容宽度：标题、提示条、评论卡片同宽居中，视觉更整齐 */
+.comment-page{width:100%;max-width:980px;margin:0 auto}
+.comment-page>.alert{margin:0 0 16px;padding:12px 16px;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.comment-page .comment-thread,.comment-page .comment-empty{max-width:none;margin-left:0;margin-right:0}
+.comment-page .comment-thread{margin-bottom:0}
 /* comment composer v2 */
 .comment-composer,.comment-thread{max-width:980px;margin:0 auto 16px;background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
 .comment-composer-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}
@@ -97,6 +102,24 @@
 .comment-empty h2,.comment-empty h3{margin:0 0 4px;font-size:15px;color:#0f172a}
 .comment-empty p{margin:0 auto 12px;max-width:440px;color:#64748b;font-size:12px;line-height:1.65}
 .comment-more{text-align:center;margin-top:14px}
+/* 评论表单弹窗：默认只留悬浮按钮/页头按钮，把页面空间还给评论树 */
+.comment-compose-fab{position:fixed;right:18px;bottom:126px;z-index:89;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 12px 28px rgba(37,99,235,.32);transition:transform .15s ease,box-shadow .15s ease}
+.comment-compose-fab:hover,.comment-compose-fab:focus-visible{color:#fff;text-decoration:none;transform:translateY(-1px);box-shadow:0 16px 34px rgba(37,99,235,.42)}
+.comment-compose-fab span{font-size:15px}
+.comment-compose-dialog{position:fixed;width:min(720px,calc(100vw - 24px));max-height:86vh;margin:auto;padding:0;border:1px solid #dbe3ee;border-radius:20px;background:#fff;color:#0f172a;box-shadow:0 30px 90px rgba(15,23,42,.35);overflow:hidden}
+.comment-compose-dialog:not([open]){display:none}
+.comment-compose-dialog[open]{display:flex;flex-direction:column}
+.comment-compose-dialog::backdrop{background:rgba(15,23,42,.42);backdrop-filter:blur(3px)}
+.comment-compose-dialog .comment-composer{flex:1 1 auto;max-width:none;margin:0;padding:20px 22px;border:0;border-radius:0;box-shadow:none;overflow-y:auto}
+.comment-compose-dialog .comment-composer-head{padding-right:38px}
+.comment-compose-dialog .comment-composer-head h2{font-size:17px}
+.comment-composer-error{margin:0 0 12px;font-size:12px}
+.comment-compose-close{position:absolute;top:10px;right:12px;z-index:2;width:34px;height:34px;padding:0;border:0;border-radius:999px;background:#f1f5f9;color:#334155;font-size:20px;line-height:32px;cursor:pointer}
+.comment-compose-close:hover{background:#e2e8f0;color:#0f172a}
+body.comment-compose-open{overflow:hidden}
+#comment-thread{scroll-margin-top:84px}
+@media(max-width:760px){.comment-compose-fab{right:10px;bottom:118px;min-height:42px;padding:0 13px;font-size:12px}}
+@media(max-width:640px){.comment-compose-dialog{width:calc(100vw - 12px);max-height:90vh;border-radius:16px}.comment-compose-dialog .comment-composer{padding:16px 14px}}
 @media(max-width:640px){
   .comment-composer,.comment-thread{border-radius:14px;padding:16px 14px}
   .comment-composer-head,.comment-thread-head{flex-direction:column;align-items:flex-start}
@@ -1423,12 +1446,13 @@ body.emoji-open{overflow:hidden}
 .search-result-group>.section-head{margin-bottom:8px}
 .search-result-group>.section-head h2{font-size:15px}
 .date-i18n{position:relative;display:block;width:100%}
-.date-i18n input[type="date"]{width:100%;color:transparent}
-.date-i18n input[type="date"]::-webkit-datetime-edit{color:transparent}
-.date-i18n::before{content:attr(data-date-placeholder);position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:12.5px;line-height:1;pointer-events:none;z-index:1;white-space:nowrap}
+.date-i18n input[type="date"],.date-i18n input[type="datetime-local"],.date-i18n input[type="month"]{width:100%;color:transparent}
+.date-i18n input[type="date"]::-webkit-datetime-edit,.date-i18n input[type="datetime-local"]::-webkit-datetime-edit,.date-i18n input[type="month"]::-webkit-datetime-edit{color:transparent}
+.date-i18n::before{content:attr(data-date-placeholder);position:absolute;left:11px;top:50%;transform:translateY(-50%);max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis;color:#94a3b8;font-size:12px;line-height:1;pointer-events:none;z-index:1;white-space:nowrap;direction:ltr;text-align:left}
+.date-i18n:has(input[type="datetime-local"])::before{left:10px;max-width:calc(100% - 34px);font-size:11px}
 .date-i18n:focus-within::before,.date-i18n.has-value::before{display:none}
-.date-i18n:focus-within input[type="date"],.date-i18n.has-value input[type="date"]{color:var(--ink)}
-.date-i18n:focus-within input[type="date"]::-webkit-datetime-edit,.date-i18n.has-value input[type="date"]::-webkit-datetime-edit{color:var(--ink)}
+.date-i18n:focus-within input[type="date"],.date-i18n:focus-within input[type="datetime-local"],.date-i18n:focus-within input[type="month"],.date-i18n.has-value input[type="date"],.date-i18n.has-value input[type="datetime-local"],.date-i18n.has-value input[type="month"]{color:var(--ink)}
+.date-i18n:focus-within input[type="date"]::-webkit-datetime-edit,.date-i18n:focus-within input[type="datetime-local"]::-webkit-datetime-edit,.date-i18n:focus-within input[type="month"]::-webkit-datetime-edit,.date-i18n.has-value input[type="date"]::-webkit-datetime-edit,.date-i18n.has-value input[type="datetime-local"]::-webkit-datetime-edit,.date-i18n.has-value input[type="month"]::-webkit-datetime-edit{color:var(--ink)}
 .file-i18n{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
 .file-i18n input[type="file"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .file-i18n-btn{flex:0 0 auto}
@@ -1699,4 +1723,3 @@ html{scroll-padding-top:76px}
   .publish-submit .btn{width:100%}
   .ai-collapse-badge{display:none}
 }
-

@@ -109,34 +109,55 @@ php bin/i18n-coverage.php --base=http://127.0.0.1:8091 --lang=en-US --out=/tmp/r
 | 项目 | 原因 |
 | --- | --- |
 | 品牌名 `格物致知` | 品牌保留中文；英文场景由 `layout.description` 提供 Gewu Zhizhi |
-| 语言菜单里的母语名（简体中文 / 日本語 / 한국어） | 语言切换器的标准 UX 就是"用母语显示该语言" |
+| 语言菜单里的母语名（简体中文 / 繁體中文 / 日本語 / 한국어） | 语言切换器的标准 UX 就是"用母语显示该语言" |
 
 除以上两类，其余中文都应翻译；门禁会把它们全部列出来。
 
-### 当前基线（2026-12-01）
+### 当前基线（2026-12-01 · UI 残留门禁口径）
 
-- 英文正文词条 **2579 条**；`phrases/extra/en-US.php` 补译 **598 条**
-  页面真实长句、搜索范围标签、卖家工作台/问题中心/财务/文件中心等菜单页文案与表单属性；
-- 翻译顺序修正：
-  1. 完整词条优先，避免 `24 小时` 被动态规则改成 `24 hours` 后整句失配；
-  2. HTML 实体（`≤`、`—`）先还原再匹配；
-  3. 始终按标签切分文本节点，避免 `<span>` 把整句拆散；
-- 真实浏览器抽查 `/demands`、`/files`、`/support`、`/login`：英文页面仅剩
-  品牌名 `格物致知` 与语言菜单母语名，**无其它中文 UI 残留**；
-- 非英语语言：UI 词典完整度见 `i18n-quality`；正文短语按设计回退 `en-US`，
-  因此不会出现中文残留，但未翻译语种的正文会显示英文。
+- 英文正文词条 **2841 条**（`i18n/phrases` + `i18n/phrases/extra`）；UI 词典 zh/en **136 键**；
+- `php bin/i18n-residual.php`（CLI 渲染 108 条路由，无需起服务）：
+  - **UI 中文残留 = 0**（门禁退出码 0）；
+  - 业务/演示数据残留（商品名、公司名、演示文案、状态机描述）单独统计约 151 条 → 属 P3 数据库多语言，不计入 UI 门禁；
+- 动态插值文案：`bin/i18n-extract.php` 的“含变量需改 t()” **0 个文件**（已改 `te('key', ['n'=>…])`，键在 13 语种中回退英文）；
+- 词典质量：`php bin/i18n-quality.php --lang=en-US` 阻断 **0**（同值/术语/中文残留/长键短值全 0）；
+- 非英语语种：**10 个机翻语种 + 繁體中文（简→繁转换）**，正文短语各 2841 条（`i18n/phrases/<locale>.php`），
+  UI 词典各 136 键；`bin/i18n-locale-audit.php --all` 逐语种全路由验收：词条覆盖 **100%**、UI 剩余中文 **0**；
+- 机器翻译词库由 `bin/i18n-translate-*.php` 流水线生成（见 §4.1）；业务/演示数据（商品名、公司名、
+  演示任务、规格值）仍属 P3，不随语种切换。
 
-剩余需继续补的是**非英语正文翻译产能**，不是翻译层代码能力。
+### 4.1 非中文正文翻译流水线（11 语种）
 
+正文短语只有一份中文源词条（en-US 词典 2841 条）。非中文语种用同一套任务包批量翻译：
 
+```bash
+php bin/i18n-translate-prepare.php --chunk=150    # 生成任务包 → storage/i18n/translate/source/
+# 翻译引擎逐包产出 → storage/i18n/translate/out/<locale>/body-XX.jsonl 与 ui.jsonl
+php bin/i18n-translate-check.php --locale=ja-JP   # 校验行数/键集合/占位符
+php bin/i18n-translate-merge.php --all            # 合并为 i18n/phrases/<locale>.php + locales/extra/<locale>.php
+php bin/i18n-build.php                            # 重建 opcache 缓存
+php bin/i18n-locale-audit.php --all               # 逐语种全路由验收（覆盖 100% + UI 残留 0）
+```
+
+- 词典仍是「中文原文 => 译文」，缺词自动回退 en-US；
+- merge 会额外补连词（和/与/及/或）与数量单位（小时/页/折…）；
+- `patterns.<locale>.php` **只对该语种启用、不回退英文**：英文量词模板（`\d+ 件` →
+  "N items"）会把已经翻好的日/德量词再改回英文，因此非英语语种靠词典碎片拼接；
+- 日/韩/繁中与中文大量汉字同形，验收只把「简体专用字」判为残留，同形汉字属正常译文；
+- 繁體中文（zh-TW）不是机翻：由简体词条逐条转换 + 台湾用語校对，缺词同样回退 en-US；
+- 词条质量：术语按任务提示里的术语表统一；长句/营销文案仍建议人工审校。
+- 新增门禁测试（已接入 `bin/release-check.php`）：
+  - `tests/i18n-dynamic-copy.php`：禁止“双引号+变量+中文”，校验占位符与回退；
+  - `tests/i18n-ui-residual.php`：调用 `bin/i18n-residual.php`，UI 残留必须为 0。
 ## 5. 新增语言 / 新增文案
 
 **新增语言**（两步，无需改模板）：
 1. 复制 `i18n/locales/en-US.php` → `xx-XX.php` 翻译 UI 键；
 2. 在 `config/i18n.php` 的 `locales` 与 `country_locale` 登记。
 
-正文短语可选：`i18n/phrases/xx-XX.php`；缺词自动回退 `en-US`，不会出现中文残留
-（因为回退链是 en-US，不是 zh-CN）。
+正文短语：`i18n/phrases/xx-XX.php`（中文原文 => 译文）；没有时自动回退 `en-US`，
+不会出现中文残留（回退链是 en-US，不是 zh-CN）。新语种可直接复制任一现有语种文件，
+或走 §4.1 的任务包 + 合并脚本。
 
 **新增页面文案**：直接写中文即可，输出时自动被短语层翻译；如需带变量或需要
 严格语序，用 `t('key', ['n' => 12])` 并在 `locales/*.php` 补键。
@@ -151,6 +172,10 @@ php bin/i18n-coverage.php --base=http://127.0.0.1:8091 --lang=en-US --out=/tmp/r
 ## 7. 已知边界
 
 - 字符串拼接的句子（`'共 ' . $n . ' 条'`）无法被短语层匹配，需要改成 `t()`；
-  `php bin/i18n-extract.php` 会统计"含变量需改 t()"的文件数（当前 9 个）。
+  `php bin/i18n-extract.php` 会统计"含变量需改 t()"的文件数。
+- 机器翻译：术语已统一，长句/营销文案建议人工审校；`i18n-quality.php` 的「译文仍含中文」
+  只针对 en-US 有效，日/韩译文中的汉字是正常内容。
+- 业务/演示数据（商品名、公司名、演示任务、规格值）不翻译，属 P3 数据库方案；
+  `bin/i18n-locale-audit.php` 会把它们与 UI 文案分开统计。
 - 用户生成内容（商品标题、公司名、评论）不翻译，属 P3 数据库方案。
 - 邮件模板、PDF/规格书导出为 P3，可复用 `I18n::t()` 与短语表。

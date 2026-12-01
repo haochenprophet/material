@@ -36,4 +36,20 @@ return [
     'bottom.mine'    => 'Mein Bereich',
 
     'header.login' => 'Anmelden',
+
+    // ---- Issue-Trace / Kommentare (dynamisch) --------------------------
+    'comment.like_aria'           => 'Diesen Kommentar liken (aktuell {n})',
+    'comment.issue_prefix'        => 'Issue aus Kommentar: ',
+    'comment.reply_placeholder'   => 'Antwort an {name}…',
+    'emoji.insert_aria'           => '{label} einfügen',
+    'issue.trace.row'             => 'Zeile {n}',
+    'issue.trace.row_required'    => 'Zeile {n} (Pflichtfeld)',
+    'issue.trace.open_issue'      => 'Issue {no} öffnen; danach zurück zur Trace-Tabelle',
+    'issue.trace.field_key'       => 'Schlüsselelement Zeile {n}',
+    'issue.trace.new_key'         => 'Neue Trace-Zeile: Schlüsselelement',
+    'issue.w5h2_completeness'     => '5W2H-Vollständigkeit {p}%',
+    'issue.w5h2_avg'              => 'Durchschnittliche 5W2H-Vollständigkeit {p}%',
+    'issue.trace_rate'            => 'Trace-Abschlussquote {p}%',
+    'issue.select'                => 'Issue {no} auswählen',
+    'issue.trace.row_trace_ref'   => 'Nachweis oder Referenz Zeile {n}',
 ];

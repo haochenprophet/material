@@ -65,7 +65,7 @@ url=http://127.0.0.1:8095/search/all?q=TE&scope=all
 node material/platform/tests/e2e/demand-chunk-upload.js
 ```
 
-日期输入本地化 E2E：
+日期/时间输入本地化 E2E（Chrome 中文界面下打开英文页）：
 
 ```bash
 node material/platform/tests/e2e/date-input-i18n.js
@@ -74,7 +74,9 @@ node material/platform/tests/e2e/date-input-i18n.js
 结果：
 
 ```text
-DATE I18N E2E dates=4 × YYYY-MM-DD
+DATE I18N E2E dates=YYYY-MM-DD × 4
+DATE I18N E2E datetimes=YYYY-MM-DD HH:MM × 3
+DATE I18N E2E months=YYYY-MM × 3
 ```
 
 文件选择器本地化 E2E：
@@ -100,6 +102,10 @@ after="file-input-fixture.csv"
 
 证据：
 
+![问题表单时间输入英文本地化](storage/e2e/issue-date-en-fixed.png)
+
+证据：
+
 ![分片上传 E2E](storage/e2e/e2e-chunk-upload.png)
 
 覆盖：
@@ -111,6 +117,46 @@ after="file-input-fixture.csv"
 - 前端分片并调用 `/demands/import/chunk`；
 - 完成拼装、进入后台导入队列；
 - 页面显示“后台导入任务”。
+
+评论表单弹窗 E2E：
+
+```bash
+node material/platform/tests/e2e/comment-composer-modal.js
+```
+
+结果：
+
+```text
+COMMENT MODAL E2E pass=["默认不显示常驻评论表单","悬浮按钮存在","评论树与内容列同宽","页头与内容列同宽","点击悬浮按钮打开弹窗","打开后焦点进入评论框","弹窗打开时锁定页面滚动","Esc 关闭弹窗","页头按钮打开弹窗","关闭按钮关闭弹窗","关闭后恢复滚动","提交失败后弹窗自动打开","提交失败后显示错误信息"]
+```
+
+证据：
+
+![评论表单改为弹窗](storage/e2e/comment-compose-modal.png)
+
+多语种整站验收：
+
+```bash
+php platform/bin/i18n-locale-audit.php --all
+```
+
+结果（11 个非简体中文语种 × 108 条路由，含繁體中文）：
+
+```text
+ja-JP  PASS  正文缺 0 · UI 缺 0 · 路由 108 · UI 残留 0 · 业务数据残留 8
+de-DE  PASS  正文缺 0 · UI 缺 0 · 路由 108 · UI 残留 0 · 业务数据残留 249
+…（ko/fr/es/pt/ru/ar/it/hi 同样 PASS）
+```
+
+证据（同一提报表单，切换语言后整页本地化）：
+
+![日语提报表单](storage/e2e/issue-form-ja.png)
+
+![德语提报表单](storage/e2e/issue-form-de.png)
+
+![阿语提报表单](storage/e2e/issue-form-ar.png)
+
+![繁中提報表單](storage/e2e/issue-form-zh-TW.png)
 
 ## 4. OCR 实机验证
 

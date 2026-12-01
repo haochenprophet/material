@@ -125,7 +125,7 @@ $savedViews = isset($repo) ? $repo->savedViews($uid) : [];
     <div class="issue-list">
       <?php foreach ($issues as $issue): ?>
         <article class="issue-row issue-priority-<?= CuiHtml::e((string) $issue['priority']) ?>">
-          <label class="issue-bulk-check"><input type="checkbox" name="bulk_ids[]" value="<?= (int) $issue['id'] ?>" aria-label="选择问题 <?= CuiHtml::e((string) $issue['issue_no']) ?>"></label>
+          <label class="issue-bulk-check"><input type="checkbox" name="bulk_ids[]" value="<?= (int) $issue['id'] ?>" aria-label="<?= te('issue.select', ['no' => (string) $issue['issue_no']]) ?>"></label>
           <div class="issue-row-main">
             <div class="issue-row-head">
               <a class="issue-no" href="<?= Cui::url('/issues/' . (int) $issue['id']) ?>"><?= CuiHtml::e((string) $issue['issue_no']) ?></a>
@@ -140,7 +140,7 @@ $savedViews = isset($repo) ? $repo->savedViews($uid) : [];
               <span><?= CuiHtml::e((string) $issue['scope_label']) ?></span>
               <span>来源 <?= CuiHtml::e($sourceNames[(string) $issue['source_channel']] ?? (string) $issue['source_channel']) ?></span>
               <span>更新 <?= CuiHtml::e((string) $issue['updated_at']) ?></span>
-              <?php if (($issue['w5h2_completeness'] ?? null) !== null): ?><span class="issue-w5h2-chip">5W2H <?= (int) $issue['w5h2_completeness'] ?>%</span><span class="issue-mini-bar" role="img" aria-label="5W2H 完整度 <?= (int) $issue['w5h2_completeness'] ?>%"><i style="width:<?= max(0, min(100, (int) $issue['w5h2_completeness'])) ?>%"></i></span><?php endif; ?>
+              <?php if (($issue['w5h2_completeness'] ?? null) !== null): ?><span class="issue-w5h2-chip">5W2H <?= (int) $issue['w5h2_completeness'] ?>%</span><span class="issue-mini-bar" role="img" aria-label="<?= te('issue.w5h2_completeness', ['p' => (int) $issue['w5h2_completeness']]) ?>"><i style="width:<?= max(0, min(100, (int) $issue['w5h2_completeness'])) ?>%"></i></span><?php endif; ?>
               <?php if (($issue['trace_total'] ?? 0) > 0): ?><span class="issue-trace-chip">Trace <?= (int) $issue['trace_done'] ?>/<?= (int) $issue['trace_total'] ?><?= (int) $issue['trace_blocked'] > 0 ? ' · 阻塞 ' . (int) $issue['trace_blocked'] : '' ?></span><?php endif; ?>
               <?php if ($issue['assignee_user_id']): ?><span>处理人 #<?= (int) $issue['assignee_user_id'] ?></span><?php else: ?><span class="issue-unassigned">未分派</span><?php endif; ?>
             </div>

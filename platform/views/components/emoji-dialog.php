@@ -35,7 +35,7 @@ declare(strict_types=1);
         <p class="comment-emoji-category"><?= CuiHtml::e($emojiCategory['icon'] . ' ' . $emojiCategory['label']) ?></p>
         <div class="comment-emoji-grid">
           <?php foreach ($emojiCategory['items'] as $emoji): ?>
-            <button type="button" class="comment-emoji" data-emoji="<?= CuiHtml::e($emoji['emoji']) ?>" data-label="<?= CuiHtml::e($emoji['label']) ?>" data-keywords="<?= CuiHtml::e($emoji['keywords']) ?>" aria-label="插入<?= CuiHtml::e($emoji['label']) ?>"><?= CuiHtml::e($emoji['emoji']) ?></button>
+            <button type="button" class="comment-emoji" data-emoji="<?= CuiHtml::e($emoji['emoji']) ?>" data-label="<?= CuiHtml::e($emoji['label']) ?>" data-keywords="<?= CuiHtml::e($emoji['keywords']) ?>" aria-label="<?= te('emoji.insert_aria', ['label' => (string) $emoji['label']]) ?>"><?= CuiHtml::e($emoji['emoji']) ?></button>
           <?php endforeach; ?>
         </div>
       </div>

@@ -38,4 +38,20 @@ return [
     'bottom.mine'    => 'マイページ',
 
     'header.login' => 'ログイン',
+
+    // ---- 問題追跡 / コメント（動的） ----------------------------------
+    'comment.like_aria'           => 'このコメントにいいね（現在 {n} 件）',
+    'comment.issue_prefix'        => 'コメントから起票：',
+    'comment.reply_placeholder'   => '{name} に返信…',
+    'emoji.insert_aria'           => '{label}を挿入',
+    'issue.trace.row'             => '{n} 行目',
+    'issue.trace.row_required'    => '{n} 行目（必須）',
+    'issue.trace.open_issue'      => '問題 {no} の詳細を開く（戻ると追跡表に戻ります）',
+    'issue.trace.field_key'       => '重要項目 {n} 行目',
+    'issue.trace.new_key'         => '新しい追跡項目：重要項目',
+    'issue.w5h2_completeness'     => '5W2H 完成度 {p}%',
+    'issue.w5h2_avg'              => '5W2H 平均完成度 {p}%',
+    'issue.trace_rate'            => 'Trace 完了率 {p}%',
+    'issue.select'                => '問題 {no} を選択',
+    'issue.trace.row_trace_ref'   => '証拠または番号 {n} 行目',
 ];

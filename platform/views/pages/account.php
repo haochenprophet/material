@@ -13,7 +13,8 @@ echo CuiPageHeader::render([
     'title' => '买家中心',
     'subtitle' => '项目、BOM、订单与信用，一处掌握；需要人工支持时随时进入服务中台。',
     'actions' => [
-        CuiButton::render(['label' => '联系卖家', 'icon' => 'chat', 'href' => '/messages?contact=seller', 'variant' => 'primary']),
+        CuiButton::render(['label' => '更换头像', 'icon' => 'camera', 'href' => '/account/avatar', 'variant' => 'primary']),
+        CuiButton::render(['label' => '联系卖家', 'icon' => 'chat', 'href' => '/messages?contact=seller']),
         CuiButton::render(['label' => '买家服务', 'icon' => 'chat', 'href' => '/support']),
         CuiButton::render(['label' => '消息中心', 'icon' => 'chat', 'href' => '/messages']),
         CuiButton::render(['label' => '财务总览', 'icon' => 'card', 'href' => '/finance?as=buyer']),
@@ -34,8 +35,10 @@ if (Auth::check()) {
     $accountRoleKey = CuiRoleAvatar::roleForUser(Auth::role());
     $accountRoleLabel = CuiRoleAvatar::label($accountRoleKey);
     echo '<section class="account-identity">';
-    echo CuiRoleAvatar::render(['role' => $accountRoleKey, 'size' => 'lg', 'label' => $accountRoleLabel, 'title' => (string) $accountUser['name']]);
-    echo '<div class="account-identity-copy"><b>' . CuiHtml::e((string) $accountUser['name']) . '</b><span>' . CuiHtml::e($accountRoleLabel) . ' · ' . CuiHtml::e((string) ($accountUser['account'] ?? '')) . '</span><em>当前身份头像</em></div>';
+    echo '<a class="account-avatar-link" href="' . Cui::url('/account/avatar') . '" aria-label="更换头像">';
+    echo CuiUserAvatar::render($accountUser, 'lg', (string) $accountUser['name']);
+    echo '<span class="account-avatar-edit">' . Cui::icon('camera') . '</span></a>';
+    echo '<div class="account-identity-copy"><b>' . CuiHtml::e((string) $accountUser['name']) . '</b><span>' . CuiHtml::e($accountRoleLabel) . ' · ' . CuiHtml::e((string) ($accountUser['account'] ?? '')) . '</span><a class="account-avatar-change" href="' . Cui::url('/account/avatar') . '">更换头像 →</a></div>';
     echo '</section>';
 }
 echo '<div class="kpis account-kpis">';

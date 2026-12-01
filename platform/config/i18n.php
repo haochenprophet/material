@@ -25,8 +25,18 @@ return [
 
     'hreflang' => true,
 
+    /**
+     * Accept-Language / 旧链接里的语言别名 → 受支持语种。
+     * 中文按书写系统区分：zh-Hant / zh-HK / zh-MO 走繁體，zh-Hans / zh-SG 走简体。
+     */
+    'aliases' => [
+        'zh-Hant' => 'zh-TW', 'zh-TW' => 'zh-TW', 'zh-HK' => 'zh-TW', 'zh-MO' => 'zh-TW',
+        'zh-Hans' => 'zh-CN', 'zh-CN' => 'zh-CN', 'zh-SG' => 'zh-CN',
+    ],
+
     'locales' => [
         'zh-CN' => ['native' => '简体中文', 'english' => 'Chinese (Simplified)', 'dir' => 'ltr', 'currency' => 'CNY'],
+        'zh-TW' => ['native' => '繁體中文', 'english' => 'Chinese (Traditional)', 'dir' => 'ltr', 'currency' => 'TWD'],
         'en-US' => ['native' => 'English',  'english' => 'English',                'dir' => 'ltr', 'currency' => 'USD'],
         'ja-JP' => ['native' => '日本語',    'english' => 'Japanese',               'dir' => 'ltr', 'currency' => 'JPY'],
         'ko-KR' => ['native' => '한국어',    'english' => 'Korean',                 'dir' => 'ltr', 'currency' => 'KRW'],
@@ -59,7 +69,7 @@ return [
 
     /** 国家/地区（ISO alpha-2）→ 语言。 */
     'country_locale' => [
-        'CN' => 'zh-CN', 'TW' => 'zh-CN', 'HK' => 'zh-CN', 'MO' => 'zh-CN',
+        'CN' => 'zh-CN', 'TW' => 'zh-TW', 'HK' => 'zh-TW', 'MO' => 'zh-TW',
 
         'US' => 'en-US', 'GB' => 'en-US', 'AU' => 'en-US', 'CA' => 'en-US', 'NZ' => 'en-US',
         'IE' => 'en-US', 'SG' => 'en-US', 'PH' => 'en-US', 'MY' => 'en-US', 'ZA' => 'en-US',

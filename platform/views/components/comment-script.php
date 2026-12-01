@@ -43,4 +43,38 @@ declare(strict_types=1);
 
   if(dialog&&search){ search.addEventListener('input',filter); dialog.querySelectorAll('[data-emoji-tab]').forEach(function(tab){ tab.addEventListener('click',function(){ current=tab.getAttribute('data-emoji-tab')||'all'; dialog.querySelectorAll('[data-emoji-tab]').forEach(function(x){x.classList.toggle('is-active',x===tab);x.setAttribute('aria-selected',x===tab?'true':'false');}); filter(); }); }); renderRecent(); }
 })();
+/* 评论表单弹窗：默认只显示悬浮按钮/页头按钮，表单在 dialog 里；提交后服务端重定向回 #comment-thread。 */
+(function(){
+  var dialog=document.getElementById('comment-compose-dialog');
+  if(!dialog) return;
+  var lastTrigger=null;
+  function focusFirst(){
+    var t=dialog.querySelector('textarea[name=body]');
+    var target=t||dialog.querySelector('[data-comment-compose-close]');
+    if(target&&typeof target.focus==='function'){ target.focus(); }
+  }
+  function open(trigger){
+    lastTrigger=trigger||document.activeElement;
+    if(typeof dialog.showModal==='function'){
+      if(!dialog.open){ try{ dialog.showModal(); }catch(err){ dialog.setAttribute('open',''); } }
+    } else { dialog.setAttribute('open',''); }
+    document.body.classList.add('comment-compose-open');
+    setTimeout(focusFirst,40);
+  }
+  function close(){
+    if(typeof dialog.close==='function'&&dialog.open){ dialog.close(); }
+    else { dialog.removeAttribute('open'); document.body.classList.remove('comment-compose-open'); }
+    if(lastTrigger&&typeof lastTrigger.focus==='function'){ lastTrigger.focus(); }
+  }
+  document.addEventListener('click',function(e){
+    var opener=e.target.closest&&e.target.closest('[data-comment-compose-open]');
+    if(opener){ e.preventDefault(); open(opener); return; }
+    var closer=e.target.closest&&e.target.closest('[data-comment-compose-close]');
+    if(closer){ e.preventDefault(); close(); }
+  });
+  dialog.addEventListener('click',function(e){ if(e.target===dialog){ close(); } });
+  dialog.addEventListener('close',function(){ document.body.classList.remove('comment-compose-open'); });
+  dialog.addEventListener('cancel',function(){ document.body.classList.remove('comment-compose-open'); });
+  if(dialog.hasAttribute('data-comment-compose-autoopen')){ open(); }
+})();
 </script>

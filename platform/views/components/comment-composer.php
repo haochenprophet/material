@@ -11,11 +11,14 @@ $commentCountValue = (int) ($comments['count'] ?? 0);
 <section class="comment-composer" aria-labelledby="comment-composer-title">
   <div class="comment-composer-head">
     <div>
-      <h2 id="comment-composer-title">发表评论</h2>
+      <h2 id="comment-composer-title"><?= te('comment.compose') ?></h2>
       <p>围绕「<?= CuiHtml::e($commentLabel) ?>」分享使用体验、规格补充或采购问题。</p>
     </div>
     <span class="comment-object"><?= CuiHtml::e($commentTypeLabel) ?> · <b><?= CuiHtml::e($commentLabel) ?></b></span>
   </div>
+  <?php if (!empty($commentComposerError ?? null)): ?>
+    <div class="alert alert-error comment-composer-error" role="alert"><?= CuiHtml::e((string) ($commentComposerError ?? '')) ?></div>
+  <?php endif; ?>
   <?php if (!Auth::check()): ?>
     <div class="comment-login">
       <span class="comment-login-icon" aria-hidden="true">💬</span>
@@ -29,7 +32,7 @@ $commentCountValue = (int) ($comments['count'] ?? 0);
       <input type="hidden" name="client_token" value="<?= bin2hex(random_bytes(16)) ?>">
       <?php if (($commentReturnUrl ?? '') !== ''): ?><input type="hidden" name="return" value="<?= CuiHtml::e((string) $commentReturnUrl) ?>"><?php endif; ?>
       <div class="comment-composer-body">
-        <div class="comment-avatar" aria-hidden="true"><?= CuiHtml::e($commentInitial) ?></div>
+        <div class="comment-avatar" aria-hidden="true"><?= $commentUser !== null ? CuiUserAvatar::render($commentUser, 'sm', (string) ($commentUser['name'] ?? '')) : CuiHtml::e($commentInitial) ?></div>
         <div class="comment-composer-main">
           <label class="sr-only" for="comment-body">评论内容</label>
           <textarea id="comment-body" class="comment-textarea" name="body" rows="4" maxlength="2000" placeholder="说点什么…例如：交期、批次、质检或包装体验" aria-describedby="comment-help comment-count" data-comment-textarea></textarea>

@@ -36,4 +36,20 @@ return [
     'bottom.mine'    => '내 정보',
 
     'header.login' => '로그인',
+
+    // ---- 이슈 추적 / 댓글(동적) ----------------------------------------
+    'comment.like_aria'           => '이 댓글에 좋아요(현재 {n}개)',
+    'comment.issue_prefix'        => '댓글에서 이슈 생성: ',
+    'comment.reply_placeholder'   => '{name}에게 답글…',
+    'emoji.insert_aria'           => '{label} 삽입',
+    'issue.trace.row'             => '{n}번째 행',
+    'issue.trace.row_required'    => '{n}번째 행(필수)',
+    'issue.trace.open_issue'      => '{no} 문제 상세 열기(돌아오면 추적표로 복귀)',
+    'issue.trace.field_key'       => '핵심 항목 {n}번째 행',
+    'issue.trace.new_key'         => '새 추적 항목: 핵심 항목',
+    'issue.w5h2_completeness'     => '5W2H 완성도 {p}%',
+    'issue.w5h2_avg'              => '5W2H 평균 완성도 {p}%',
+    'issue.trace_rate'            => 'Trace 완료율 {p}%',
+    'issue.select'                => '{no} 문제 선택',
+    'issue.trace.row_trace_ref'   => '증거 또는 번호 {n}번째 행',
 ];

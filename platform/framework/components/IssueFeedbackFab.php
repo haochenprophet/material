@@ -11,12 +11,14 @@ final class IssueFeedbackFab
         if (preg_match('#^/(issues|login|logout|health|ui|accessibility)(?:/|$)#', $path) === 1) { return ''; }
         [$channel, $refType, $label] = self::context($path);
         $refId = mb_substr($path, 0, 80);
+        // 预填标题/描述按当前语言生成：表单里的 value / textarea 不走正文翻译层，
+        // 中文参数会原样显示在英文页面（见 IssuePrefill 说明）。
         $query = [
             'source_channel' => $channel,
             'source_ref_type' => $refType,
             'source_ref_id' => $refId,
-            'title' => '页面问题反馈：' . $label,
-            'description' => '来自页面 ' . $path . ' 的问题反馈。',
+            'title' => IssuePrefill::title($label),
+            'description' => IssuePrefill::description($path),
         ];
         $href = '/issues/new?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
         return '<a class="issue-feedback-fab" href="' . CuiHtml::e(Cui::url($href)) . '" aria-label="反馈当前页面问题" title="反馈当前页面问题"><span aria-hidden="true">⚠</span><b>问题反馈</b></a>';
@@ -55,6 +57,6 @@ final class IssueFeedbackFab
         foreach ($rules as $pattern => $meta) {
             if (preg_match($pattern, $path) === 1) { return $meta; }
         }
-        return ['web', 'page', '页面反馈'];
+        return ['web', 'page', IssuePrefill::DEFAULT_LABEL];
     }
 }
