@@ -34,6 +34,8 @@ $check('非英语正文回退英文且无中文', str_contains($ja, 'Only the ow
 $check('非英语 UI 键已本地化', I18n::t('nav.home') !== 'nav.home' && I18n::t('nav.home') !== 'Home');
 $check('日文 UI 不被中文短语表误替换', PhraseTranslator::filter('<p>需要センター</p>') === '<p>需要センター</p>');
 $check('日文导航区块整体跳过替换', PhraseTranslator::filter('<aside class="app-sidebar"><span>全課題一覧</span></aside><p>分享链接仅所有者可创建，默认 24 小时有效，可随时撤销；分享不会把「仅自己」文件变成公开文件。</p>') === '<aside class="app-sidebar"><span>全課題一覧</span></aside><p>Only the owner can create share links; they are valid for 24 hours by default and can be revoked at any time; sharing does not make "Private" files public.</p>');
+$check('搜索范围审计标签', PhraseTranslator::filter('<a>审计</a>') === '<a>Audit</a>');
+$check('搜索页副标题完整翻译', PhraseTranslator::filter('<p>一次检索物料、需求、供应商、企业、项目、文件与问题；按范围可继续精确筛选。</p>') === '<p>Search materials, demands, suppliers, enterprises, projects, files and issues in one place; use scopes to narrow down.</p>');
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
