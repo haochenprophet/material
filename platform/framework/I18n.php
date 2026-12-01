@@ -514,6 +514,11 @@ final class I18n
         if (!is_array($data)) {
             $data = [];
         }
+        $extraFile = self::ROOT . '/phrases/extra/' . $locale . '.php';
+        if (is_file($extraFile)) {
+            $extra = include $extraFile;
+            if (is_array($extra)) { $data = $extra + $data; }
+        }
         /** @var array<string,string> $data */
         return self::$phraseFiles[$locale] = $data;
     }

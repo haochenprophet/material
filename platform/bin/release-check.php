@@ -88,6 +88,7 @@ $checks = [
     'migration_runner' => PLATFORM_PATH . '/tests/migration-runner.php',
     'e2e' => PLATFORM_PATH . '/tests/e2e.php',
     'ui_system' => PLATFORM_PATH . '/tests/ui-system.php',
+    'i18n_translation' => PLATFORM_PATH . '/tests/i18n-translation.php',
     'admin_ui' => PLATFORM_PATH . '/tests/admin-ui.php',
     'supply_chain' => PLATFORM_PATH . '/tests/supply-chain.php',
     'buyer_crm' => PLATFORM_PATH . '/tests/buyer-crm.php',

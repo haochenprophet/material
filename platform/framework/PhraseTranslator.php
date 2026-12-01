@@ -69,26 +69,46 @@ final class PhraseTranslator
         if ($seg === '') {
             return '';
         }
-        // 没有"含中文的标签"时，直接整体替换（最常见的路径）
-        if (preg_match('~<[a-z][^>]*[\x{4e00}-\x{9fff}][^>]*>~iu', $seg) !== 1) {
-            return self::applyGlue(strtr(self::applyPatterns($seg), $dict));
-        }
-        $parts = preg_split('~(<[a-z][^>]*>)~iu', $seg, -1, PREG_SPLIT_DELIM_CAPTURE);
+        // 始终按标签切开，保证“整句词条”不会被 <span>/<b> 等内联标签拆散。
+        $parts = preg_split('~(<[^>]+>)~u', $seg, -1, PREG_SPLIT_DELIM_CAPTURE);
         if ($parts === false) {
-            return self::applyGlue(strtr(self::applyPatterns($seg), $dict));
+            return self::translateText($seg, $dict);
         }
         foreach ($parts as $i => $part) {
             $parts[$i] = ($i % 2 === 1)
                 ? self::translateTag($part, $dict)
-                : self::applyGlue(strtr(self::applyPatterns($part), $dict));
+                : self::translateText($part, $dict);
         }
         return implode('', $parts);
     }
 
     /**
-     * 中文连词粘合：短语表按最长匹配替换后，常留下 "Wi-Fi 与 NFC" 这类
-     * 单字连词。这里只在"两侧都是 ASCII 词"时替换，绝不会误伤中文词内部。
+     * 文本节点翻译：完整词条优先，只有没有完整命中时才运行动态量词规则。
+     *
+     * 这是为了避免 "中文原句包含 24 小时" 被规则先改成 "24 hours"，
+     * 导致整句词条永远无法命中，最后留下 "ShareLink仅All者..." 这类混合文本。
+     *
+     * @param array<string,string> $dict
      */
+    private static function translateText(string $text, array $dict): string
+    {
+        $core = trim($text);
+        if ($core !== '' && isset($dict[$core])) {
+            return self::applyGlue(str_replace($core, $dict[$core], $text));
+        }
+        // 模板会把 ≤、— 等字符输出成 HTML 实体；匹配前先还原，否则整句永远命中不了。
+        if (str_contains($text, '&')) {
+            $plain = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $plainCore = trim($plain);
+            if ($plainCore !== '' && isset($dict[$plainCore])) {
+                return self::applyGlue($dict[$plainCore]);
+            }
+        }
+        // 先做完整短语替换，再对剩余的中文量词套规则；顺序不能反。
+        return self::applyGlue(self::applyPatterns(strtr($text, $dict)));
+    }
+
+
     private const GLUE = [
         '/(?<=[A-Za-z0-9\)\]]) ?与 ?(?=[A-Za-z0-9\(\[])/u' => ' and ',
         '/(?<=[A-Za-z0-9\)\]]) ?及 ?(?=[A-Za-z0-9\(\[])/u' => ' and ',
@@ -150,7 +170,7 @@ final class PhraseTranslator
                 if (preg_match('/[\x{4e00}-\x{9fff}]/u', $m[2]) !== 1) {
                     return $m[0];
                 }
-                return $m[1] . '="' . strtr(self::applyPatterns($m[2]), $dict) . '"';
+                return $m[1] . '="' . self::translateText($m[2], $dict) . '"';
             },
             $tag
         );
