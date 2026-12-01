@@ -34,14 +34,31 @@ manifest.files=2149
 脚本：
 
 ```bash
-node material/platform/tests/e2e/demand-chunk-upload.js
+node material/platform/tests/e2e/header-search.js
 ```
 
 结果：
 
 ```text
-E2E OK
-url=http://127.0.0.1:8095/demands?tab=mine&job_id=...#import-job
+HEADER SEARCH E2E OK
+url=http://127.0.0.1:8095/search/all?q=TE&scope=all
+```
+
+覆盖：
+
+- 主菜单搜索框点击；
+- 跳转 `/search/all`；
+- 搜索页输入并回车；
+- 全站搜索执行。
+
+证据：
+
+![主菜单搜索 E2E](storage/e2e/header-search.png)
+
+分片上传 E2E：
+
+```bash
+node material/platform/tests/e2e/demand-chunk-upload.js
 ```
 
 证据：

@@ -12,6 +12,7 @@ return [
 
     'nav.home'       => 'Inicio',
     'nav.search'     => 'Compras',
+    'nav.global_search' => 'Búsqueda',
     'nav.shops'      => 'Marketplace',
     'nav.bom'        => 'BOM',
     'nav.demands'    => 'Centro de demanda',

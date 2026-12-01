@@ -21,6 +21,7 @@ return [
 
     'nav.home'           => 'Home',
     'nav.search'         => 'Sourcing',
+    'nav.global_search' => 'Search',
     'nav.shops'          => 'Marketplace',
     'nav.legacy'         => 'Legacy Part Numbers',
     'nav.bom'            => 'BOM Builder',

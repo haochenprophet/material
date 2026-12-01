@@ -12,6 +12,7 @@ return [
 
     'nav.home'       => 'الرئيسية',
     'nav.search'     => 'التوريد',
+    'nav.global_search' => 'بحث',
     'nav.shops'      => 'السوق',
     'nav.bom'        => 'منشئ BOM',
     'nav.demands'    => 'مركز الطلب',

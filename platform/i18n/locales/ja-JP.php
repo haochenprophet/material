@@ -14,6 +14,7 @@ return [
 
     'nav.home'       => 'ホーム',
     'nav.search'     => '調達',
+    'nav.global_search' => '検索',
     'nav.shops'      => 'マーケット',
     'nav.bom'        => 'BOM 構築',
     'nav.demands'    => '需要センター',

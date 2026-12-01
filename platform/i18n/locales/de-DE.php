@@ -12,6 +12,7 @@ return [
 
     'nav.home'       => 'Startseite',
     'nav.search'     => 'Beschaffung',
+    'nav.global_search' => 'Suche',
     'nav.shops'      => 'Marktplatz',
     'nav.bom'        => 'BOM-Editor',
     'nav.demands'    => 'Bedarfscenter',

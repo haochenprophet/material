@@ -12,6 +12,7 @@ return [
 
     'nav.home'       => '홈',
     'nav.search'     => '조달',
+    'nav.global_search' => '검색',
     'nav.shops'      => '마켓플레이스',
     'nav.bom'        => 'BOM 구성',
     'nav.demands'    => '수요 센터',

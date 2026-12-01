@@ -12,6 +12,7 @@ return [
 
     'nav.home'       => 'होम',
     'nav.search'     => 'सोर्सिंग',
+    'nav.global_search' => 'खोज',
     'nav.shops'      => 'मार्केटप्लेस',
     'nav.bom'        => 'BOM',
     'nav.demands'    => 'मांग केंद्र',

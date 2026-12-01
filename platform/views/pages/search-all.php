@@ -29,13 +29,14 @@ echo CuiPageHeader::render([
 ]);
 if ($notice !== '') { echo '<div class="alert alert-error">' . CuiHtml::e($notice) . '</div>'; }
 
-echo '<form class="filter-bar" action="' . Cui::url('/search/all') . '" method="get">';
-echo '<input type="search" class="input" name="q" value="' . CuiHtml::e($q) . '" placeholder="料号 / 需求编号 / 供应商 / 企业 / 项目 / 文件 / 问题" aria-label="全站搜索">';
+echo '<form class="app-search app-search-page" action="' . Cui::url('/search/all') . '" method="get" role="search">';
+echo Cui::icon('search');
+echo '<input type="search" class="input" name="q" value="' . CuiHtml::e($q) . '" placeholder="全站搜索：料号 / 需求 / 供应商 / 企业 / 项目 / 文件 / 问题" aria-label="全站搜索" autofocus>';
 echo '<input type="hidden" name="scope" value="' . CuiHtml::e($scope) . '">';
 if ($scope !== 'all') {
-    echo '<input class="input" name="status" value="' . CuiHtml::e($statusFilter) . '" placeholder="状态筛选（可选，如 active / paid）" aria-label="状态筛选">';
+    echo '<input class="input" name="status" value="' . CuiHtml::e($statusFilter) . '" placeholder="状态筛选（可选）" aria-label="状态筛选">';
 }
-echo CuiButton::render(['label' => '搜索', 'variant' => 'primary', 'type' => 'submit']);
+echo CuiButton::render(['label' => '搜索', 'variant' => 'primary', 'type' => 'submit', 'attrs' => ['class' => 'btn-sm']]);
 echo '</form>';
 
 echo '<nav class="search-scope-tabs" aria-label="搜索范围">';

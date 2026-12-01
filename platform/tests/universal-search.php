@@ -214,5 +214,7 @@ us_check('子栏目搜索框限定范围', str_contains($sectionHtml, 'name="sco
 $supplySection = CuiSectionSearch::render('supply_chain', '', '搜索项目 / 库存');
 $bomSection = CuiSectionSearch::render('bom', '', '搜索 BOM');
 us_check('问题/供应链/BOM 搜索入口', str_contains($supplySection, 'value="supply_chain"') && str_contains($bomSection, 'value="bom"') && str_contains($bomSection, '/search/all'));
+$header = CuiHeader::render();
+us_check('主菜单搜索入口导航', str_contains($header, 'app-search-entry') && str_contains($header, '/search/all'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

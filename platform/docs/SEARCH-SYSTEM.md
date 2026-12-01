@@ -7,6 +7,48 @@
 
 ## 1. 主菜单调整
 
+主菜单新增“搜索”导航：
+
+```text
+顶部导航：搜索 → /search/all
+左侧栏：  搜索 → /search/all
+```
+
+顶部搜索框改为可点击搜索入口：
+
+```text
+点击 → /search/all
+⌘K / Ctrl+K → 搜索页并聚焦输入框
+```
+
+搜索页顶部使用同一视觉的搜索框：
+
+```text
+class="app-search app-search-page"
+自动聚焦
+提交 → UniversalSearchService::search()
+```
+
+浏览器 E2E：
+
+```bash
+node material/platform/tests/e2e/header-search.js
+```
+
+证据：
+
+```text
+material/platform/storage/e2e/header-search.png
+```
+
+发布前如 i18n 缓存已存在，执行：
+
+```bash
+php platform/bin/i18n-build.php
+```
+
+以写入 `nav.global_search` 等新增 UI 键。
+
 已从以下位置移除“搜索物料 / 寻料”菜单项：
 
 - 顶部主导航 `CuiHeader`
@@ -194,7 +236,7 @@ return ['连接器' => ['connector'], 'connector' => ['连接器']];
 ## 6. 测试
 
 ```text
-tests/universal-search.php    54 PASS
+tests/universal-search.php    55 PASS
 ```
 
 覆盖：
@@ -238,6 +280,7 @@ tests/universal-search.php    54 PASS
 - 整串零结果时按空格分词召回并去重；
 - 零结果时按轻量同义词扩展召回；
 - 状态筛选（`status=`，匹配结果 badge）；
+- 主菜单搜索入口与搜索页表单；
 - 问题 5W2H/备注/参与人检索；
 - 供应链项目/库存/批次/发货检索；
 - BOM 名称/版本/项目/料号检索；

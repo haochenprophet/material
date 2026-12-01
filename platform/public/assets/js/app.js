@@ -85,6 +85,7 @@
         e.preventDefault();
         var input = document.querySelector('.app-search input');
         if (input) input.focus();
+        else window.location.href = '/search/all';
       }
     });
 

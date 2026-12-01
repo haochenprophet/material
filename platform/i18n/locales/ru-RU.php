@@ -12,6 +12,7 @@ return [
 
     'nav.home'       => 'Главная',
     'nav.search'     => 'Закупки',
+    'nav.global_search' => 'Поиск',
     'nav.shops'      => 'Маркетплейс',
     'nav.bom'        => 'BOM',
     'nav.demands'    => 'Центр потребностей',
