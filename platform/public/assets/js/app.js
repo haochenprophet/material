@@ -2640,3 +2640,27 @@
     initDemandAiPanel();
   });
 })();
+
+/* 本地化原生 date 输入的浏览器占位（Chrome 的 年/月/日 跟随浏览器语言，无法用 placeholder 覆盖）。 */
+(function () {
+  function initLocalizedDates() {
+    var locale = (document.documentElement.lang || 'zh-CN').toLowerCase();
+    if (locale.indexOf('zh') === 0) return;
+    var hint = locale.indexOf('ja') === 0 ? '年/月/日' : (locale.indexOf('ko') === 0 ? '년/월/일' : 'YYYY-MM-DD');
+    var inputs = document.querySelectorAll('input[type="date"]');
+    for (var i = 0; i < inputs.length; i++) {
+      var input = inputs[i];
+      if (input.parentNode && input.parentNode.classList && input.parentNode.classList.contains('date-i18n')) continue;
+      var wrap = document.createElement('span');
+      wrap.className = 'date-i18n';
+      wrap.setAttribute('data-date-placeholder', hint);
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      if (input.value) wrap.classList.add('has-value');
+      input.addEventListener('input', function () { this.parentNode.classList.toggle('has-value', this.value !== ''); });
+      input.addEventListener('change', function () { this.parentNode.classList.toggle('has-value', this.value !== ''); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLocalizedDates);
+  else initLocalizedDates();
+})();

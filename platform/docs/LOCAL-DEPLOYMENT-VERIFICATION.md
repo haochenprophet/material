@@ -65,6 +65,22 @@ url=http://127.0.0.1:8095/search/all?q=TE&scope=all
 node material/platform/tests/e2e/demand-chunk-upload.js
 ```
 
+日期输入本地化 E2E：
+
+```bash
+node material/platform/tests/e2e/date-input-i18n.js
+```
+
+结果：
+
+```text
+DATE I18N E2E dates=4 × YYYY-MM-DD
+```
+
+证据：
+
+![日期输入英文本地化](storage/e2e/demand-date-en-fixed.png)
+
 证据：
 
 ![分片上传 E2E](storage/e2e/e2e-chunk-upload.png)

@@ -236,4 +236,13 @@ return array (
   '对象 ' => 'Object ',
   '对象' => 'Object',
   '一次检索物料、需求、供应商、企业、项目、文件与问题；按范围可继续精确筛选。' => 'Search materials, demands, suppliers, enterprises, projects, files and issues in one place; use scopes to narrow down.',
+  '客户上下文' => 'Customer context',
+  '面包屑' => 'Breadcrumb',
+  '如：2026Q4 连接器集中采购' => 'e.g. 2026Q4 connector centralized procurement',
+  '型号 / 封装 / 参数 / 工作温度 / 镀层 / 认证等；关联规格书时请填写文件 key' => 'Model / package / parameters / operating temperature / plating / certification; when linking a datasheet, enter the file key',
+  '原厂/授权、COC、批次追溯、AQL、包装、交期、质保' => 'Original factory/authorized, COC, lot traceability, AQL, packaging, lead time, warranty',
+  '如 TE-170364-1' => 'e.g. TE-170364-1',
+  '验收地址、付款方式、包装等' => 'Acceptance address, payment method, packaging, etc.',
+  '需求标题,物料类别,技术规格,品质要求,报价截止日,打包价格,币种,料号,物料名称,数量,单位,目标单价,到货日期' => 'Demand title, material category, technical specs, quality requirements, quote deadline, package price, currency, part number, material name, quantity, unit, target price, arrival date',
+  '例：采购 TE 170364-1 连接器 5000 个，目标价 1.75 元，2026-12-15 到货；STM32F103C8T6 120 颗，目标价 9.8 元' => 'e.g. Purchase TE 170364-1 connectors, 5000 pcs at target 1.75 CNY, arrival 2026-12-15; STM32F103C8T6 120 pcs at target 9.8 CNY',
 );
