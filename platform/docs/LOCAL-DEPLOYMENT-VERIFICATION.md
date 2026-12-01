@@ -77,6 +77,23 @@ node material/platform/tests/e2e/date-input-i18n.js
 DATE I18N E2E dates=4 × YYYY-MM-DD
 ```
 
+文件选择器本地化 E2E：
+
+```bash
+node material/platform/tests/e2e/file-input-i18n.js
+```
+
+结果：
+
+```text
+FILE I18N E2E before={"button":"Choose file","name":"No file chosen"}
+after="file-input-fixture.csv"
+```
+
+证据：
+
+![文件选择器英文本地化](storage/e2e/files-en-fixed.png)
+
 证据：
 
 ![日期输入英文本地化](storage/e2e/demand-date-en-fixed.png)

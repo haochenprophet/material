@@ -2664,3 +2664,55 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLocalizedDates);
   else initLocalizedDates();
 })();
+
+/* 本地化原生 file input 的“选择文件/未选择文件”按钮；Chrome 文案跟随浏览器语言。 */
+(function () {
+  var fileLabels = {
+    'zh': ['选择文件', '未选择任何文件'],
+    'en': ['Choose file', 'No file chosen'],
+    'ja': ['ファイルを選択', '選択されていません'],
+    'ko': ['파일 선택', '선택된 파일 없음'],
+    'de': ['Datei auswählen', 'Keine Datei ausgewählt'],
+    'fr': ['Choisir un fichier', 'Aucun fichier choisi'],
+    'es': ['Elegir archivo', 'Ningún archivo elegido'],
+    'pt': ['Escolher arquivo', 'Nenhum arquivo escolhido'],
+    'ru': ['Выбрать файл', 'Файл не выбран'],
+    'ar': ['اختيار ملف', 'لم يتم اختيار ملف'],
+    'it': ['Scegli file', 'Nessun file scelto'],
+    'hi': ['फ़ाइल चुनें', 'कोई फ़ाइल नहीं चुनी']
+  };
+  function initLocalizedFiles() {
+    var lang = (document.documentElement.lang || 'zh-CN').toLowerCase().split('-')[0];
+    var labels = fileLabels[lang] || fileLabels.en;
+    var inputs = document.querySelectorAll('input[type="file"]');
+    for (var i = 0; i < inputs.length; i++) {
+      var input = inputs[i];
+      if (input.parentNode && input.parentNode.classList && input.parentNode.classList.contains('file-i18n')) continue;
+      var wrap = document.createElement('span');
+      wrap.className = 'file-i18n';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-sm file-i18n-btn';
+      button.textContent = labels[0];
+      var name = document.createElement('span');
+      name.className = 'file-i18n-name';
+      name.textContent = labels[1];
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      wrap.appendChild(button);
+      wrap.appendChild(name);
+      (function (inputEl, nameEl, buttonEl) {
+        buttonEl.addEventListener('click', function () { inputEl.click(); });
+        inputEl.addEventListener('change', function () {
+          var n = this.files ? this.files.length : 0;
+          if (!n) { nameEl.textContent = labels[1]; return; }
+          var names = [];
+          for (var k = 0; k < this.files.length && k < 3; k++) names.push(this.files[k].name);
+          nameEl.textContent = names.join(', ') + (n > 3 ? ' +' + (n - 3) : '');
+        });
+      })(input, name, button);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLocalizedFiles);
+  else initLocalizedFiles();
+})();

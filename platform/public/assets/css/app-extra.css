@@ -1429,6 +1429,10 @@ body.emoji-open{overflow:hidden}
 .date-i18n:focus-within::before,.date-i18n.has-value::before{display:none}
 .date-i18n:focus-within input[type="date"],.date-i18n.has-value input[type="date"]{color:var(--ink)}
 .date-i18n:focus-within input[type="date"]::-webkit-datetime-edit,.date-i18n.has-value input[type="date"]::-webkit-datetime-edit{color:var(--ink)}
+.file-i18n{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.file-i18n input[type="file"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.file-i18n-btn{flex:0 0 auto}
+.file-i18n-name{min-width:0;color:#6e6e73;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .app-search-entry{text-decoration:none;cursor:pointer;flex:0 1 auto!important;width:auto!important;max-width:40vw!important}
 .app-search-entry:hover{text-decoration:none;border-color:#93c5fd}
 .app-search-entry .app-search-placeholder{flex:0 1 auto;min-width:0;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
