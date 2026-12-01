@@ -155,18 +155,28 @@ body.issue-filter-open{overflow:hidden}
     var q = dialog.querySelector('input[name="q"]');
     if (q) { setTimeout(function () { q.focus(); }, 60); }
   }
+  function focusContent() {
+    var target = document.querySelector('.issue-board-section:not(.issue-hidden), .issue-list-section:not(.issue-hidden)');
+    if (target) {
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+    if (trigger) { trigger.focus(); }
+  }
   function closeDialog() {
     if (typeof dialog.close === 'function' && dialog.open) { dialog.close(); }
     else { dialog.removeAttribute('open'); }
     document.body.classList.remove('issue-filter-open');
-    if (trigger) { trigger.focus(); }
+    focusContent();
   }
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-issue-filter-open]')) { e.preventDefault(); openDialog(); return; }
     if (e.target.closest('[data-issue-filter-close]')) { e.preventDefault(); closeDialog(); }
   });
   dialog.addEventListener('click', function (e) { if (e.target === dialog) { closeDialog(); } });
-  dialog.addEventListener('close', function () { document.body.classList.remove('issue-filter-open'); if (trigger) { trigger.focus(); } });
+  dialog.addEventListener('close', function () { document.body.classList.remove('issue-filter-open'); focusContent(); });
   dialog.querySelectorAll('form[data-issue-filter-submit]').forEach(function (form) {
     form.addEventListener('submit', function () { closeDialog(); });
   });
