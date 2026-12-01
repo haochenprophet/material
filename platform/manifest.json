@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T09:27:12+08:00",
+    "generated_at": "2026-12-01T09:45:36+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -5792,9 +5792,9 @@
             "mtime": "2026-11-25T23:13:24+08:00"
         },
         "docs/LOCAL-DEPLOYMENT-VERIFICATION.md": {
-            "size": 1918,
-            "sha256": "440779355e8b23f723844fc62fc27f4a4f1fd7613969423cc094fa0e171ea0ae",
-            "mtime": "2026-12-01T09:24:13+08:00"
+            "size": 2003,
+            "sha256": "a28fb1d20b9fcce64891b10a330f74da25a6f4b5b1eb9b0b4ea527f7d44ec183",
+            "mtime": "2026-12-01T09:38:21+08:00"
         },
         "docs/LOGISTICS-RATING.md": {
             "size": 479,
@@ -6264,7 +6264,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T07:20:32+08:00"
+            "mtime": "2026-12-01T09:27:55+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7347,9 +7347,9 @@
             "mtime": "2026-11-26T17:21:07+08:00"
         },
         "docs/SEARCH-SYSTEM.md": {
-            "size": 10953,
-            "sha256": "33f2cb46cae917c5423b8c23ad60491377f90b1884e0929b24faf24adf14aa5f",
-            "mtime": "2026-12-01T09:27:10+08:00"
+            "size": 11255,
+            "sha256": "b8d82770250bfc44f3b933d48fe9cf5bcc3a5120750978b41b2e295638dc98c5",
+            "mtime": "2026-12-01T09:38:21+08:00"
         },
         "docs/SECRETS-ENCRYPTION.md": {
             "size": 637,
@@ -7802,9 +7802,9 @@
             "mtime": "2026-12-01T00:16:43+08:00"
         },
         "framework/CuiHeader.php": {
-            "size": 3667,
-            "sha256": "704dd36f495c5834383b56805aa754adfbd0b5013a3efbfdc93fa5564894a851",
-            "mtime": "2026-12-01T09:17:23+08:00"
+            "size": 3647,
+            "sha256": "ea80b576046b0c5342f901801d7def07d56d88ee667a2e332295d810c8c7a16f",
+            "mtime": "2026-12-01T09:36:50+08:00"
         },
         "framework/CuiHtml.php": {
             "size": 1974,
@@ -8052,9 +8052,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 142741,
-            "sha256": "8b9e7a01e0b3352d5b0eec82b5693615d4e947f534e95459f5227ef0a1177c16",
-            "mtime": "2026-12-01T09:16:05+08:00"
+            "size": 142896,
+            "sha256": "b1235a597520a04bffe77915ce2de002030206007f59f29e43e26ab2b70c4c38",
+            "mtime": "2026-12-01T09:36:52+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -10037,9 +10037,9 @@
             "mtime": "2026-11-27T10:34:54+08:00"
         },
         "tests/universal-search.php": {
-            "size": 29413,
-            "sha256": "b7baadb4e22f874b8c8adb4079ab5b1e8773ae41780bb5ea59091a536456aaf1",
-            "mtime": "2026-12-01T09:19:21+08:00"
+            "size": 29501,
+            "sha256": "095db1484f23921b83a294241e01c552e35638a19b9cdaa9619f09c14ce818b4",
+            "mtime": "2026-12-01T09:38:01+08:00"
         },
         "tests/upload-security.php": {
             "size": 2182,
@@ -10662,9 +10662,9 @@
             "mtime": "2026-11-26T14:47:24+08:00"
         },
         "views/pages/search-all.php": {
-            "size": 6899,
-            "sha256": "8263df86b79938744a19abb8350f944ba9b759f750660a691a1b29d09c7a5afd",
-            "mtime": "2026-12-01T09:16:05+08:00"
+            "size": 6895,
+            "sha256": "d551c0218cd0277714e2bb071ac4476fe316e7997e50c4eae76062c47ba84f6a",
+            "mtime": "2026-12-01T09:38:01+08:00"
         },
         "views/pages/search-coverage.php": {
             "size": 1945,

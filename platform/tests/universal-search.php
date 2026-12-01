@@ -215,6 +215,6 @@ $supplySection = CuiSectionSearch::render('supply_chain', '', '搜索项目 / �
 $bomSection = CuiSectionSearch::render('bom', '', '搜索 BOM');
 us_check('问题/供应链/BOM 搜索入口', str_contains($supplySection, 'value="supply_chain"') && str_contains($bomSection, 'value="bom"') && str_contains($bomSection, '/search/all'));
 $header = CuiHeader::render();
-us_check('主菜单搜索入口导航', str_contains($header, 'app-search-entry') && str_contains($header, '/search/all'));
+us_check('主菜单搜索入口导航', str_contains($header, 'app-search-entry') && str_contains($header, '/search/all') && str_contains($header, 'app-search-placeholder') && str_contains($header, '>搜索<'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

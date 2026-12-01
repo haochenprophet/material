@@ -1422,9 +1422,10 @@ body.emoji-open{overflow:hidden}
 .search-result-group{margin:18px 0}
 .search-result-group>.section-head{margin-bottom:8px}
 .search-result-group>.section-head h2{font-size:15px}
-.app-search-entry{text-decoration:none;cursor:pointer}
+.app-search-entry{text-decoration:none;cursor:pointer;flex:0 1 auto!important;width:auto!important;max-width:40vw!important}
 .app-search-entry:hover{text-decoration:none;border-color:#93c5fd}
-.app-search-placeholder{flex:1;min-width:0;color:#94a3b8;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-search-entry .app-search-placeholder{flex:0 1 auto;min-width:0;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-search-placeholder{color:#94a3b8;font-size:12.5px;white-space:nowrap}
 .app-search-page{flex:0 0 auto;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#fff}
 .app-search-page input.input{flex:1;min-height:34px;border:0;box-shadow:none;background:transparent;padding:0}
 .app-search-page input.input:focus{box-shadow:none}

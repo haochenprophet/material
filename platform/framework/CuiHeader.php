@@ -47,7 +47,7 @@ final class CuiHeader
         $html .= '</nav>';
         $html .= '<a class="app-search app-search-entry" href="' . Cui::url('/search/all') . '" role="search" aria-label="' . te('nav.global_search') . '">';
         $html .= Cui::icon('search');
-        $html .= '<span class="app-search-placeholder">全站搜索：物料 / 需求 / 供应商 / 项目</span>';
+        $html .= '<span class="app-search-placeholder">' . te('nav.global_search') . '</span>';
         $html .= '<kbd>⌘K</kbd></a>';
         $html .= '<div class="app-head-actions">';
         // 语言菜单：无 JS 的 <details> 下拉，服务端渲染，点击即切换并记住选择。

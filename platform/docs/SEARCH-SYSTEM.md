@@ -21,11 +21,23 @@
 ⌘K / Ctrl+K → 搜索页并聚焦输入框
 ```
 
+搜索框提示只保留本地化的“搜索”，宽度由内容决定：
+
+```text
+zh-CN 搜索   104px
+en-US Search 119px
+de-DE Suche  115px
+ar-SA بحث    103px
+```
+
+不再固定 280px / 300px。
+
 搜索页顶部使用同一视觉的搜索框：
 
 ```text
 class="app-search app-search-page"
 自动聚焦
+placeholder = nav.global_search（搜索）
 提交 → UniversalSearchService::search()
 ```
 
@@ -39,6 +51,7 @@ node material/platform/tests/e2e/header-search.js
 
 ```text
 material/platform/storage/e2e/header-search.png
+material/platform/storage/e2e/header-search-compact.png
 ```
 
 发布前如 i18n 缓存已存在，执行：

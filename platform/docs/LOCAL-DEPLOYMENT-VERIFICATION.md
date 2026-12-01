@@ -55,6 +55,10 @@ url=http://127.0.0.1:8095/search/all?q=TE&scope=all
 
 ![主菜单搜索 E2E](storage/e2e/header-search.png)
 
+紧凑搜索框实测：
+
+![紧凑搜索框](storage/e2e/header-search-compact.png)
+
 分片上传 E2E：
 
 ```bash
