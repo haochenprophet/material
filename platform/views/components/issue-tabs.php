@@ -35,6 +35,9 @@ foreach ($__issueTabs as $__tab) {
     }
     echo '<a class="issue-tab' . ($__on ? ' active' : '') . '" href="' . Cui::url($__tab['href']) . '"' . ($__on ? ' aria-current="page"' : '') . '>' . CuiHtml::e($__tab['label']) . '</a>';
 }
+if ($__issuePath === '/issues') {
+    echo '<button type="button" class="issue-tab issue-filter-trigger" data-issue-filter-open aria-haspopup="dialog" aria-controls="issueFilterDialog">' . Cui::icon('filter') . '<span>问题筛选</span></button>';
+}
 echo '</div>';
 echo '<a class="issue-tabs-export" href="' . Cui::url('/issues/export') . '">导出 CSV</a>';
 echo '</nav>';

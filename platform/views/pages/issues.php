@@ -77,35 +77,101 @@ foreach ($quickChips as $chip) {
 echo '</nav>';
 $savedViews = isset($repo) ? $repo->savedViews($uid) : [];
 ?>
-<section class="service-panel issue-saved-views">
-  <div class="section-head"><h2>我的筛选视图</h2><span>保存当前条件，下次一键回到同一视图</span></div>
-  <?php if ($savedViews !== []): ?>
-    <div class="issue-saved-view-list">
-      <?php foreach ($savedViews as $saved): $savedQuery = http_build_query(array_filter($saved['filters'] ?? [], static fn ($v): bool => trim((string) $v) !== '')); ?>
-        <a class="chip" href="<?= Cui::url('/issues' . ($savedQuery !== '' ? '?' . $savedQuery : '')) ?>"><?= CuiHtml::e((string) $saved['name']) ?></a>
-      <?php endforeach; ?>
-    </div>
-  <?php endif; ?>
-  <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-saved-view-form">
-    <?= Cui::csrfField() ?><input type="hidden" name="action" value="save_view">
-    <input type="hidden" name="filters_json" value="<?= CuiHtml::e((string) json_encode($filters, JSON_UNESCAPED_UNICODE)) ?>">
-    <div class="filter-group"><span>视图名称</span><input class="input" name="name" maxlength="80" required placeholder="如：我的高优超时问题"></div>
-    <div class="filter-group"><span>可见性</span><select class="input" name="visibility"><option value="private">仅自己</option><option value="shared">团队可见</option></select></div>
-    <button class="btn btn-sm" type="submit">保存当前视图</button>
-  </form>
-</section>
-<section class="service-panel issue-filter-panel">
-  <div class="section-head"><h2>筛选</h2><span>列表支持角色范围过滤</span></div>
-  <form method="get" action="<?= Cui::url('/issues') ?>" class="cat-filter">
-    <div class="filter-group"><span>搜索</span><input class="input" name="q" value="<?= CuiHtml::e($filters['q']) ?>" placeholder="问题号/标题/描述"></div>
-    <div class="filter-group"><span>状态</span><select class="input" name="status"><option value="open"<?= $filters['status'] === 'open' ? ' selected' : '' ?>>未关闭</option><option value="triage"<?= $filters['status'] === 'triage' ? ' selected' : '' ?>>待分诊</option><option value="in_progress"<?= $filters['status'] === 'in_progress' ? ' selected' : '' ?>>处理中</option><option value="closed"<?= $filters['status'] === 'closed' ? ' selected' : '' ?>>已关闭</option><option value=""<?= $filters['status'] === '' ? ' selected' : '' ?>>全部</option></select></div>
-    <div class="filter-group"><span>优先级</span><select class="input" name="priority"><option value="">全部</option><?php foreach (PdoIssueRepository::PRIORITIES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['priority'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></div>
-    <div class="filter-group"><span>角色</span><select class="input" name="scope"><option value="">全部</option><?php foreach (PdoIssueRepository::SCOPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['scope'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></div>
-    <div class="filter-group"><span>类型</span><select class="input" name="type"><option value="">全部</option><?php foreach (PdoIssueRepository::TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['type'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></div>
-    <label class="check-line"><input type="checkbox" name="overdue" value="1"<?= $filters['overdue'] === '1' ? ' checked' : '' ?>> 只看 SLA 超时</label>
-    <div class="filter-actions"><?= CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) ?><a class="btn" href="<?= Cui::url('/issues') ?>">重置</a></div>
-  </form>
-</section>
+<style>
+.issue-filter-trigger{display:inline-flex;align-items:center;gap:5px;border:1px solid #cfe5ff;background:#f0f7ff;color:#0066cc;cursor:pointer}
+.issue-filter-trigger .ic{width:13px;height:13px}
+.issue-filter-trigger:hover{background:#e8f2ff;border-color:#93c5fd}
+.issue-filter-dialog{position:fixed;inset:0;margin:auto;width:min(940px,calc(100vw - 24px));max-height:88vh;padding:0;border:1px solid #dbe3ee;border-radius:20px;background:#fff;color:#0f172a;box-shadow:0 30px 90px rgba(15,23,42,.35);overflow:hidden}
+.issue-filter-dialog:not([open]){display:none}
+.issue-filter-dialog[open]{display:flex;flex-direction:column}
+.issue-filter-dialog::backdrop{background:rgba(15,23,42,.42);backdrop-filter:blur(3px)}
+.issue-filter-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 14px;border-bottom:1px solid #e5e5ea;background:linear-gradient(120deg,#fff,#f8fbff)}
+.issue-filter-dialog-head h2{margin:2px 0 3px;font-size:20px;letter-spacing:-.3px}
+.issue-filter-dialog-head p{margin:0;color:#6e6e73;font-size:11.5px}
+.issue-filter-kicker{font-size:9.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#0066cc}
+.issue-filter-close{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:34px;height:34px;padding:0;border:1px solid #dbe3ee;border-radius:50%;background:#fff;color:#475569;cursor:pointer}
+.issue-filter-close:hover{background:#f1f5f9;color:#0f172a}
+.issue-filter-close .ic{width:16px;height:16px}
+.issue-filter-dialog-body{flex:1 1 auto;min-height:0;overflow-y:auto;background:#fbfdff}
+.issue-filter-dialog .service-panel{border:0;border-radius:0;box-shadow:none;margin:0;padding:17px 20px;background:transparent}
+.issue-filter-dialog .issue-saved-views{border-bottom:1px solid #e5e5ea}
+.issue-filter-dialog .section-head h2{font-size:15px}
+.issue-filter-dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid #e5e5ea;background:#fff;flex-wrap:wrap}
+.issue-filter-dialog-foot span{color:#6e6e73;font-size:11px}
+.issue-filter-dialog-foot .btn{min-width:88px}
+body.issue-filter-open{overflow:hidden}
+@media(max-width:640px){.issue-filter-dialog{width:calc(100vw - 12px);max-height:92vh;border-radius:16px}.issue-filter-dialog-head,.issue-filter-dialog .service-panel,.issue-filter-dialog-foot{padding-left:14px;padding-right:14px}.issue-filter-dialog .filter-group{min-width:0}.issue-filter-dialog .issue-saved-view-form{display:grid;grid-template-columns:1fr 1fr}.issue-filter-dialog .issue-saved-view-form .filter-group{min-width:0}.issue-filter-dialog .cat-filter{display:grid;grid-template-columns:1fr 1fr;gap:8px}.issue-filter-dialog .cat-filter .filter-group{min-width:0}.issue-filter-dialog .cat-filter .filter-actions{grid-column:1/-1}.issue-filter-dialog .cat-filter .filter-actions .btn{flex:1}}
+</style>
+<dialog class="issue-filter-dialog" id="issueFilterDialog" aria-labelledby="issueFilterTitle">
+  <div class="issue-filter-dialog-head">
+    <div><span class="issue-filter-kicker">问题中心</span><h2 id="issueFilterTitle">问题筛选</h2><p>保存视图与组合条件；执行筛选或保存视图后自动关闭。</p></div>
+    <button type="button" class="issue-filter-close" data-issue-filter-close aria-label="关闭问题筛选"><?= Cui::icon('close') ?></button>
+  </div>
+  <div class="issue-filter-dialog-body">
+    <section class="service-panel issue-saved-views">
+      <div class="section-head"><h2>我的筛选视图</h2><span>保存当前条件，下次一键回到同一视图</span></div>
+      <?php if ($savedViews !== []): ?>
+        <div class="issue-saved-view-list">
+          <?php foreach ($savedViews as $saved): $savedQuery = http_build_query(array_filter($saved['filters'] ?? [], static fn ($v): bool => trim((string) $v) !== '')); ?>
+            <a class="chip" href="<?= Cui::url('/issues' . ($savedQuery !== '' ? '?' . $savedQuery : '')) ?>"><?= CuiHtml::e((string) $saved['name']) ?></a>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
+      <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-saved-view-form" data-issue-filter-submit>
+        <?= Cui::csrfField() ?><input type="hidden" name="action" value="save_view">
+        <input type="hidden" name="filters_json" value="<?= CuiHtml::e((string) json_encode($filters, JSON_UNESCAPED_UNICODE)) ?>">
+        <div class="filter-group"><span>视图名称</span><input class="input" name="name" maxlength="80" required placeholder="如：我的高优超时问题"></div>
+        <div class="filter-group"><span>可见性</span><select class="input" name="visibility"><option value="private">仅自己</option><option value="shared">团队可见</option></select></div>
+        <button class="btn btn-sm" type="submit">保存当前视图</button>
+      </form>
+    </section>
+    <section class="service-panel issue-filter-panel">
+      <div class="section-head"><h2>筛选</h2><span>列表支持角色范围过滤</span></div>
+      <form method="get" action="<?= Cui::url('/issues') ?>" class="cat-filter" data-issue-filter-submit>
+        <div class="filter-group"><span>搜索</span><input class="input" name="q" value="<?= CuiHtml::e($filters['q']) ?>" placeholder="问题号/标题/描述"></div>
+        <div class="filter-group"><span>状态</span><select class="input" name="status"><option value="open"<?= $filters['status'] === 'open' ? ' selected' : '' ?>>未关闭</option><option value="triage"<?= $filters['status'] === 'triage' ? ' selected' : '' ?>>待分诊</option><option value="in_progress"<?= $filters['status'] === 'in_progress' ? ' selected' : '' ?>>处理中</option><option value="closed"<?= $filters['status'] === 'closed' ? ' selected' : '' ?>>已关闭</option><option value=""<?= $filters['status'] === '' ? ' selected' : '' ?>>全部</option></select></div>
+        <div class="filter-group"><span>优先级</span><select class="input" name="priority"><option value="">全部</option><?php foreach (PdoIssueRepository::PRIORITIES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['priority'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></div>
+        <div class="filter-group"><span>角色</span><select class="input" name="scope"><option value="">全部</option><?php foreach (PdoIssueRepository::SCOPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['scope'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></div>
+        <div class="filter-group"><span>类型</span><select class="input" name="type"><option value="">全部</option><?php foreach (PdoIssueRepository::TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $filters['type'] === $k ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></div>
+        <label class="check-line"><input type="checkbox" name="overdue" value="1"<?= $filters['overdue'] === '1' ? ' checked' : '' ?>> 只看 SLA 超时</label>
+        <div class="filter-actions"><?= CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) ?><a class="btn" href="<?= Cui::url('/issues') ?>">重置</a></div>
+      </form>
+    </section>
+  </div>
+  <div class="issue-filter-dialog-foot">
+    <span>筛选或保存后自动关闭，可按 Esc 或点击遮罩关闭。</span>
+    <button type="button" class="btn" data-issue-filter-close>取消</button>
+  </div>
+</dialog>
+<script nonce="<?= CuiHtml::e(Cui::cspNonce()) ?>">
+(function () {
+  var dialog = document.getElementById('issueFilterDialog');
+  if (!dialog) { return; }
+  var trigger = document.querySelector('[data-issue-filter-open]');
+  function openDialog() {
+    if (typeof dialog.showModal === 'function') { dialog.showModal(); }
+    else { dialog.setAttribute('open', 'open'); }
+    document.body.classList.add('issue-filter-open');
+    var q = dialog.querySelector('input[name="q"]');
+    if (q) { setTimeout(function () { q.focus(); }, 60); }
+  }
+  function closeDialog() {
+    if (typeof dialog.close === 'function' && dialog.open) { dialog.close(); }
+    else { dialog.removeAttribute('open'); }
+    document.body.classList.remove('issue-filter-open');
+    if (trigger) { trigger.focus(); }
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-issue-filter-open]')) { e.preventDefault(); openDialog(); return; }
+    if (e.target.closest('[data-issue-filter-close]')) { e.preventDefault(); closeDialog(); }
+  });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) { closeDialog(); } });
+  dialog.addEventListener('close', function () { document.body.classList.remove('issue-filter-open'); if (trigger) { trigger.focus(); } });
+  dialog.querySelectorAll('form[data-issue-filter-submit]').forEach(function (form) {
+    form.addEventListener('submit', function () { closeDialog(); });
+  });
+})();
+</script>
 
   <div class="issue-view-toggle"><a class="btn btn-sm" href="<?= Cui::url('/issues?view=list') ?>">列表</a><a class="btn btn-sm" href="<?= Cui::url('/issues?view=board') ?>">看板</a></div>
 <section class="service-panel issue-list-section<?= $view === 'board' ? ' issue-hidden' : '' ?>">

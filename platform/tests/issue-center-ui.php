@@ -41,6 +41,11 @@ ui_check('列表页含快捷筛选与进度条', str_contains($list, 'issue-quic
 ui_check('问题中心内嵌提报表单已移除', !str_contains($list, 'issue-intake') && !str_contains($list, 'id="new-issue"') && !str_contains($list, 'name="client_token"') && str_contains($list, '/issues/new'));
 ui_check('KPI 卡片动态筛选', str_contains($list, 'issueKpiDynamic') && str_contains($list, 'issueKpis') && str_contains($list, 'is-loading') && str_contains($list, 'pushState'));
 ui_check('问题中心批量处理与筛选视图', str_contains($list, 'bulk_ids') && str_contains($list, 'save_view') && str_contains($list, '我的筛选视图'));
+ui_check('问题筛选合并为弹窗菜单', str_contains($list, 'issueFilterDialog') && str_contains($list, 'data-issue-filter-open') && str_contains($list, 'issue-filter-dialog-foot') && str_contains($list, 'data-issue-filter-close') && str_contains($list, '取消') && str_contains($list, 'issue-filter-close'));
+ui_check('问题筛选弹窗含保存视图与筛选表单', str_contains($list, 'issue-saved-views') && str_contains($list, 'issue-filter-panel') && str_contains($list, 'data-issue-filter-submit'));
+ui_check('问题筛选执行后关闭并恢复焦点', str_contains($list, 'showModal') && str_contains($list, 'dialog.close') && str_contains($list, 'data-issue-filter-submit') && str_contains($list, 'trigger.focus'));
+$issueTabs = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-tabs.php');
+ui_check('问题中心菜单含问题筛选触发器', str_contains($issueTabs, 'data-issue-filter-open') && str_contains($issueTabs, '问题筛选') && str_contains($issueTabs, 'aria-haspopup="dialog"'));
 $track = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
 ui_check('追踪页闭环后只读', str_contains($track, 'is-readonly') && str_contains($track, '只读留档'));
 

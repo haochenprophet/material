@@ -636,7 +636,7 @@ return array (
   '发送' => '送信',
   '发送任何真实' => '実データを送信',
   '发错货' => '誤出荷',
-  '取消' => 'キャンセル',
+  '取消' => 'Cancel',
   '受影响客户、订单、批次、项目或产线' => '影響を受けた顧客、注文、ロット、プロジェクト、生産ライン',
   '受理' => '受付',
   '受益人' => '受益者',
@@ -2880,4 +2880,8 @@ return array (
   '自动圆形裁切' => 'Automatic circular crop',
   '可随时恢复身份头像' => 'Restore identity avatar anytime',
   '当前身份：' => 'Current identity:',
+  '问题筛选' => 'Issue filters',
+  '保存视图与组合条件；执行筛选或保存视图后自动关闭。' => 'Save a view and combine conditions; the dialog closes automatically after filtering or saving.',
+  '关闭问题筛选' => 'Close issue filters',
+  '筛选或保存后自动关闭，可按 Esc 或点击遮罩关闭。' => 'Closes automatically after filtering or saving; press Esc or click the backdrop to close.',
 );

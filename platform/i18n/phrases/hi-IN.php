@@ -636,7 +636,7 @@ return array (
   '发送' => 'भेजें',
   '发送任何真实' => 'कोई वास्तविक भेजें ',
   '发错货' => 'गलत आइटम भेजा',
-  '取消' => 'रद्द करें',
+  '取消' => 'Cancel',
   '受影响客户、订单、批次、项目或产线' => 'प्रभावित ग्राहक, ऑर्डर, बैच, परियोजना या उत्पादन लाइन',
   '受理' => 'स्वीकार करें',
   '受益人' => 'लाभार्थी',
@@ -2880,4 +2880,8 @@ return array (
   '自动圆形裁切' => 'Automatic circular crop',
   '可随时恢复身份头像' => 'Restore identity avatar anytime',
   '当前身份：' => 'Current identity:',
+  '问题筛选' => 'Issue filters',
+  '保存视图与组合条件；执行筛选或保存视图后自动关闭。' => 'Save a view and combine conditions; the dialog closes automatically after filtering or saving.',
+  '关闭问题筛选' => 'Close issue filters',
+  '筛选或保存后自动关闭，可按 Esc 或点击遮罩关闭。' => 'Closes automatically after filtering or saving; press Esc or click the backdrop to close.',
 );
