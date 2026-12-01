@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T11:00:55+08:00",
+    "generated_at": "2026-12-01T11:12:27+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6264,7 +6264,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T09:49:13+08:00"
+            "mtime": "2026-12-01T11:01:54+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7847,9 +7847,9 @@
             "mtime": "2026-12-01T10:03:33+08:00"
         },
         "framework/PhraseTranslator.php": {
-            "size": 7395,
-            "sha256": "9d8497f380b0ed79e22a5ea73fd0f2f1e5be926704e0d8a3c6c074766f5d2dab",
-            "mtime": "2026-12-01T10:10:15+08:00"
+            "size": 8070,
+            "sha256": "9824329bb163b9bcc8f6387200ff7e54474421c6484c5aba4ca38c16f0c78ccc",
+            "mtime": "2026-12-01T11:09:56+08:00"
         },
         "framework/SafeIo.php": {
             "size": 2354,
@@ -8822,9 +8822,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/i18n-translation.php": {
-            "size": 2532,
-            "sha256": "35073f9965a5f64f2de603c3cb71df8cf2214cfe0058294b2394d9f0c0f3eab0",
-            "mtime": "2026-12-01T10:55:33+08:00"
+            "size": 3187,
+            "sha256": "80da9874fe645b13a4cc84fd350136293be4aa894b0bfb7cb4f83a4ab2e1f838",
+            "mtime": "2026-12-01T11:09:21+08:00"
         },
         "tests/idempotent-consumer.php": {
             "size": 1887,

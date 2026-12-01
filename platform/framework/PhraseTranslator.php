@@ -44,6 +44,10 @@ final class PhraseTranslator
 
         // 受保护区块：脚本、样式、预格式、代码、注释
         $re = '~<(script|style|pre|code)\b[^>]*>.*?</\1>|<!--.*?-->~is';
+        // 日/韩 UI 里大量汉字写法与中文相同；只保护侧栏/顶栏，正文与面包屑仍走英文回退。
+        if (in_array(I18n::locale(), ['ja-JP', 'ko-KR'], true)) {
+            $re = '~<(script|style|pre|code)\b[^>]*>.*?</\1>|<aside[^>]*class="[^"]*app-sidebar[^"]*"[^>]*>.*?</aside>|<header[^>]*class="[^"]*app-header[^"]*"[^>]*>.*?</header>|<nav[^>]*class="[^"]*bottom-nav[^"]*"[^>]*>.*?</nav>|<!--.*?-->~is';
+        }
         if (preg_match_all($re, $html, $m, PREG_OFFSET_CAPTURE) === false || $m[0] === []) {
             return self::translateSegment($html, $dict);
         }
@@ -92,6 +96,10 @@ final class PhraseTranslator
      */
     private static function translateText(string $text, array $dict): string
     {
+        // 日语假名 / 韩语谚文已经是目标语言，不能再拿中文短语表做子串替换。
+        if (preg_match('/[\x{3040}-\x{30ff}\x{ac00}-\x{d7af}]/u', $text) === 1) {
+            return $text;
+        }
         $core = trim($text);
         if ($core !== '' && isset($dict[$core])) {
             return self::applyGlue(str_replace($core, $dict[$core], $text));
