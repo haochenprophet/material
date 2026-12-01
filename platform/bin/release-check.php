@@ -89,6 +89,7 @@ $checks = [
     'e2e' => PLATFORM_PATH . '/tests/e2e.php',
     'ui_system' => PLATFORM_PATH . '/tests/ui-system.php',
     'i18n_translation' => PLATFORM_PATH . '/tests/i18n-translation.php',
+    'php_syntax' => PLATFORM_PATH . '/tests/php-syntax.php',
     'admin_ui' => PLATFORM_PATH . '/tests/admin-ui.php',
     'supply_chain' => PLATFORM_PATH . '/tests/supply-chain.php',
     'buyer_crm' => PLATFORM_PATH . '/tests/buyer-crm.php',

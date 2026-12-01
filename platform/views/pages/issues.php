@@ -94,7 +94,6 @@ $savedViews = isset($repo) ? $repo->savedViews($uid) : [];
     <button class="btn btn-sm" type="submit">保存当前视图</button>
   </form>
 </section>
-?>
 <section class="service-panel issue-filter-panel">
   <div class="section-head"><h2>筛选</h2><span>列表支持角色范围过滤</span></div>
   <form method="get" action="<?= Cui::url('/issues') ?>" class="cat-filter">
