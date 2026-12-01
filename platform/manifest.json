@@ -3,7 +3,7 @@
     "version": "3.44.0",
     "release": "git-ai-test-v3.44.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-01T14:11:40+08:00",
+    "generated_at": "2026-12-01T14:36:04+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6264,7 +6264,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-01T11:37:04+08:00"
+            "mtime": "2026-12-01T14:12:12+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7957,9 +7957,9 @@
             "mtime": "2026-11-30T19:06:18+08:00"
         },
         "i18n/README.md": {
-            "size": 7798,
-            "sha256": "f25f3ed9f3df0a535047a97b656aafa6f577fe56087df9b6da73c02757755039",
-            "mtime": "2026-12-01T14:09:44+08:00"
+            "size": 7835,
+            "sha256": "da454c7dfdae54730c4840fbac40bb937901fe92528ec56b15f678e54342ed02",
+            "mtime": "2026-12-01T14:33:51+08:00"
         },
         "i18n/locales/ar-SA.php": {
             "size": 1277,
@@ -8042,9 +8042,9 @@
             "mtime": "2026-11-30T22:33:26+08:00"
         },
         "i18n/phrases/extra/en-US.php": {
-            "size": 24080,
-            "sha256": "ac6c842d0d25545f578b25c0083b8aa5b4ea7d2334566151a3c5eecb432d5d9a",
-            "mtime": "2026-12-01T14:09:18+08:00"
+            "size": 58990,
+            "sha256": "1424bdb17ec641fc45dcb5a3ff0e4557cf590bed0003826a5f473f7b7e724fc6",
+            "mtime": "2026-12-01T14:33:50+08:00"
         },
         "i18n/phrases/patterns.en-US.php": {
             "size": 2983,
@@ -8827,9 +8827,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/i18n-translation.php": {
-            "size": 3607,
-            "sha256": "11c369edeb0c18127a192f79c7c76a5631f92d0d06c305f5a6749d59d9344171",
-            "mtime": "2026-12-01T11:31:36+08:00"
+            "size": 3964,
+            "sha256": "52be17a454258a447e22ca9f19842236c90a64b6cc22b98b3fd8fbc6e8a49cfe",
+            "mtime": "2026-12-01T14:33:51+08:00"
         },
         "tests/idempotent-consumer.php": {
             "size": 1887,
