@@ -29,6 +29,15 @@ if (Auth::check()) {
     require PLATFORM_PATH . '/views/components/interaction-bar.php';
 }
 
+if (Auth::check()) {
+    $accountUser = Auth::user();
+    $accountRoleKey = CuiRoleAvatar::roleForUser(Auth::role());
+    $accountRoleLabel = CuiRoleAvatar::label($accountRoleKey);
+    echo '<section class="account-identity">';
+    echo CuiRoleAvatar::render(['role' => $accountRoleKey, 'size' => 'lg', 'label' => $accountRoleLabel, 'title' => (string) $accountUser['name']]);
+    echo '<div class="account-identity-copy"><b>' . CuiHtml::e((string) $accountUser['name']) . '</b><span>' . CuiHtml::e($accountRoleLabel) . ' · ' . CuiHtml::e((string) ($accountUser['account'] ?? '')) . '</span><em>当前身份头像</em></div>';
+    echo '</section>';
+}
 echo '<div class="kpis account-kpis">';
 if (is_array($buyerOverview)) {
     echo CuiKpi::render((string) $buyerOverview['pending_demands'], '待完善需求', '审核前需补齐信息');

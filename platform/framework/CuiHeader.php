@@ -35,6 +35,13 @@ final class CuiHeader
         $avatarTitle = $user !== null
             ? ($user['name'] . ' · ' . $role . ' · ' . t('header.logout_hint'))
             : t('header.login');
+        $avatarHtml = $user !== null
+            ? CuiRoleAvatar::render([
+                'role' => CuiRoleAvatar::roleForUser((string) $user['role']),
+                'size' => 'sm',
+                'title' => $avatarTitle,
+            ])
+            : CuiHtml::e($initial);
 
         $html = '<header class="app-header">';
         $html .= '<button type="button" class="icon-btn only-mobile" data-action="toggle-sidebar" aria-label="' . te('layout.menu_open') . '" aria-expanded="false">' . Cui::icon('menu') . '</button>';
@@ -52,7 +59,7 @@ final class CuiHeader
         $html .= '<div class="app-head-actions">';
         // 语言菜单：无 JS 的 <details> 下拉，服务端渲染，点击即切换并记住选择。
         $html .= I18n::switcher();
-        $html .= '<a class="avatar" href="' . Cui::url($avatarHref) . '" aria-label="' . CuiHtml::e($avatarTitle) . '" title="' . CuiHtml::e($avatarTitle) . '">' . CuiHtml::e($initial) . '</a>';
+        $html .= '<a class="avatar' . ($user !== null ? ' avatar--role' : '') . '" href="' . Cui::url($avatarHref) . '" aria-label="' . CuiHtml::e($avatarTitle) . '" title="' . CuiHtml::e($avatarTitle) . '">' . $avatarHtml . '</a>';
         $html .= '</div></header>';
         return $html;
     }

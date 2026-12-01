@@ -60,6 +60,7 @@ final class CuiLayout
         echo '<title>' . CuiHtml::e($title) . ' · ' . CuiHtml::e(APP_NAME) . '</title>';
         echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/app.css')) . '">';
         echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/app-extra.css')) . '">';
+        echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/role-avatar.css')) . '">';
         echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/spec-facets.css')) . '">';
         echo '<link rel="stylesheet" href="' . CuiHtml::e(Cui::asset('css/i18n.css')) . '">';
         echo '<link rel="manifest" href="' . CuiHtml::e(Cui::url('/manifest.webmanifest')) . '">';

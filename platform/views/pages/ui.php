@@ -11,6 +11,25 @@ $interactionReturn = '/ui';
 require PLATFORM_PATH . '/views/components/interaction-bar.php';
 
 echo '<div class="ui-section">';
+$avatarRoles = [
+    'buyer' => ['买家', 'Buyer'],
+    'seller' => ['卖家', 'Seller'],
+    'merchant' => ['商家', 'Merchant'],
+    'enterprise' => ['企业', 'Enterprise'],
+    'registered' => ['注册用户', 'Registered'],
+    'individual' => ['个人', 'Individual'],
+    'legal' => ['法人', 'Legal person'],
+];
+$currentAvatarRole = Auth::check() ? CuiRoleAvatar::roleForUser(Auth::role()) : '';
+$avatarCells = '';
+foreach ($avatarRoles as $avatarRole => [$avatarLabel, $avatarEn]) {
+    $avatarCells .= '<div class="role-avatar-cell' . ($currentAvatarRole === $avatarRole ? ' is-active' : '') . '">'
+        . CuiRoleAvatar::render(['role' => $avatarRole, 'size' => 'lg', 'label' => $avatarLabel])
+        . '<b>' . CuiHtml::e($avatarLabel) . '</b><small>' . CuiHtml::e($avatarEn) . '</small></div>';
+}
+echo CuiCard::render(CuiCard::header('身份头像 / Role avatars', '圆形裁切 · 渐变身份环 · 右下角校验点') .
+    '<div class="role-avatar-grid">' . $avatarCells . '</div>' .
+    '<p class="hint">买家、卖家、商家、企业、注册用户、个人、法人各有一套专属渐变与主体图形；顶栏、账户页与身份选择器复用同一组件。</p>');
 echo CuiCard::render(CuiCard::header('按钮 Button', '主/次/幽灵/危险/小/块级') .
     '<div class="row wrap">' . CuiButton::render(['label' => '主按钮', 'variant' => 'primary']) . CuiButton::render(['label' => '次按钮']) . CuiButton::render(['label' => '幽灵', 'variant' => 'ghost']) . CuiButton::render(['label' => '危险', 'variant' => 'danger']) . CuiButton::render(['label' => '小按钮', 'size' => 'sm']) . CuiButton::render(['label' => '带图标', 'icon' => 'upload']) . '</div>');
 echo CuiCard::render(CuiCard::header('徽章 / 标签 / 状态', '') . '<div class="row wrap">' . CuiBadge::render('A 级质检', 'ok') . CuiBadge::render('待审核', 'warn') . CuiBadge::render('缺料', 'fail') . CuiBadge::render('寄售', 'blue') . CuiBadge::render('普通', '') . '</div>');
