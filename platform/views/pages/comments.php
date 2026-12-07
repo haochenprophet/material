@@ -2,7 +2,8 @@
 declare(strict_types=1);
 $entityType = strtolower(trim((string) ($_GET['entity_type'] ?? 'material')));
 $entityId = trim((string) ($_GET['entity_id'] ?? ''));
-$after = (int) ($_GET['after'] ?? 0);
+$q = trim((string) ($_GET['q'] ?? ''));
+$q = mb_substr($q, 0, 80);
 $before = (int) ($_GET['before'] ?? 0);
 $comments = ['items' => [], 'next' => 0, 'count' => 0, 'total' => 0, 'has_more' => false];
 $uid = Auth::check() ? (int) (Auth::user()['id'] ?? 0) : 0;
@@ -23,11 +24,12 @@ $backHref = $backMap[$entityType] ?? '/search';
 $composeInline = array_key_exists('compose', $_GET);
 $composeHref = Cui::url('/comments?entity_type=' . rawurlencode((string) $entityType) . '&entity_id=' . rawurlencode((string) $entityId) . '&compose=1#comment-thread');
 $composeLabel = te('comment.compose');
+$threadUrl = '/comments?entity_type=' . rawurlencode((string) $entityType) . '&entity_id=' . rawurlencode((string) $entityId);
+$searchClearHref = Cui::url($threadUrl . '#comment-thread');
 echo '<div class="comment-page">';
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '评论社区']]);
 echo CuiPageHeader::render([
     'title' => '评论社区',
-    'subtitle' => '围绕「' . ($entityLabel !== '' ? $entityLabel : EntityInteractionService::typeLabel($entityType)) . '」的文字、图片、视频、文件、表情与超链接讨论；支持无限层级回复、点赞与分页。',
     'actions' => [
         '<a class="btn btn-primary" href="' . CuiHtml::e($composeHref) . '" data-comment-compose-open aria-haspopup="dialog">' . $composeLabel . '</a>',
         CuiButton::render(['label' => '返回', 'href' => $backHref]),
@@ -40,7 +42,39 @@ if ($entityId === '' || $invalid !== '') {
     echo '</div>';
     return;
 }
+$stats = ['total' => 0, 'roots' => 0, 'replies' => 0, 'users' => 0, 'likes' => 0, 'latest' => ''];
+$search = ['items' => [], 'count' => 0];
+if ($service !== null) {
+    try {
+        $stats = $service->commentStats($entityType, $entityId);
+        if ($q !== '') {
+            $search = $service->searchComments($entityType, $entityId, $q, 50, $uid);
+        }
+    } catch (Throwable $e) {
+        if ($commentComposerError === null) { $commentComposerError = UserError::message($e, '评论统计失败'); }
+    }
+}
 $commentEntityLabel = $entityLabel;
+?>
+<section class="comment-tools" aria-label="<?= te('comment.stats') ?>">
+  <form class="comment-search" method="get" action="<?= CuiHtml::e(Cui::url('/comments')) ?>" role="search">
+    <input type="hidden" name="entity_type" value="<?= CuiHtml::e($entityType) ?>">
+    <input type="hidden" name="entity_id" value="<?= CuiHtml::e($entityId) ?>">
+    <div class="comment-search-box">
+      <label class="sr-only" for="comment-search-q"><?= te('comment.search_placeholder') ?></label>
+      <input id="comment-search-q" class="input comment-search-input" type="search" name="q" value="<?= CuiHtml::e($q) ?>" placeholder="<?= te('comment.search_placeholder') ?>" maxlength="80" autocomplete="off">
+      <button class="btn btn-primary comment-search-submit" type="submit"><?= te('comment.search') ?></button>
+      <?php if ($q !== ''): ?><a class="btn comment-search-clear" href="<?= CuiHtml::e($searchClearHref) ?>"><?= te('comment.search_clear') ?></a><?php endif; ?>
+    </div>
+  </form>
+  <div class="comment-stats">
+    <span class="comment-stat"><b><?= (int) $stats['total'] ?></b><span><?= te('comment.stats_total') ?></span></span>
+    <span class="comment-stat"><b><?= (int) $stats['replies'] ?></b><span><?= te('comment.stats_replies') ?></span></span>
+    <span class="comment-stat"><b><?= (int) $stats['users'] ?></b><span><?= te('comment.stats_users') ?></span></span>
+    <span class="comment-stat"><b><?= (int) $stats['likes'] ?></b><span><?= te('comment.stats_likes') ?></span></span>
+  </div>
+</section>
+<?php
 if ($composeInline) {
     // 无 JS 兜底：/comments?...&compose=1 直接渲染表单，提交后重定向回评论树。
     require PLATFORM_PATH . '/views/components/comment-composer.php';
@@ -52,10 +86,43 @@ if ($composeInline) {
     require PLATFORM_PATH . '/views/components/comment-composer.php';
     echo '</dialog>';
 }
-?>
+if ($q !== '') {
+    ?>
+<section class="comment-thread comment-search-panel" id="comment-thread" aria-labelledby="comment-search-title">
+  <div class="comment-thread-head">
+    <div><h2 id="comment-search-title"><?= te('comment.search_results') ?></h2><p><?= te('comment.search_match', ['n' => (int) $search['count']]) ?> · 「<?= CuiHtml::e($q) ?>」</p></div>
+  </div>
+  <?php if ($search['items'] === []): ?>
+    <div class="comment-empty comment-empty-soft"><div class="comment-empty-icon" aria-hidden="true">⌕</div><h3><?= te('comment.search_empty') ?></h3></div>
+  <?php else: ?>
+    <div class="comment-search-list">
+      <?php foreach ($search['items'] as $hit): $hitParentId = (int) ($hit['parent_id'] ?? 0); $hitTarget = $hitParentId > 0 ? $hitParentId : (int) $hit['id']; ?>
+        <article class="comment-search-hit">
+          <div class="comment-avatar" aria-hidden="true">用</div>
+          <div class="comment-search-hit-main">
+            <div class="comment-item-head">
+              <b>用户 #<?= (int) $hit['user_id'] ?></b>
+              <time datetime="<?= CuiHtml::e((string) $hit['created_at']) ?>"><?= CuiHtml::e((string) $hit['created_at']) ?></time>
+              <?php if ($hitParentId > 0): ?><span class="comment-badge">回复</span><?php endif; ?>
+              <?php if ((int) ($hit['like_count'] ?? 0) > 0): ?><span class="comment-badge">有用 <?= (int) $hit['like_count'] ?></span><?php endif; ?>
+            </div>
+            <div class="comment-body"><?= CommentText::html((string) $hit['body']) ?></div>
+            <?php if ($hitParentId > 0 && ($hit['parent_body'] ?? null) !== null): ?>
+              <p class="comment-search-context">回复 用户 #<?= (int) ($hit['parent_user_id'] ?? 0) ?>：<?= CuiHtml::e(mb_substr(trim((string) $hit['parent_body']), 0, 90)) ?></p>
+            <?php endif; ?>
+            <a class="comment-search-link" href="<?= CuiHtml::e(Cui::url($threadUrl . '#comment-' . $hitTarget)) ?>"><?= te('comment.view_context') ?></a>
+          </div>
+        </article>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+</section>
+    <?php
+} else {
+    ?>
 <section class="comment-thread" id="comment-thread" aria-labelledby="comment-thread-title">
   <div class="comment-thread-head">
-    <div><h2 id="comment-thread-title">全部评论</h2><p><?= (int) $comments['total'] ?> 条评论 · 最新优先 · 按时间排序</p></div>
+    <div><h2 id="comment-thread-title">全部评论</h2><p><?= (int) $stats['total'] ?> 条评论 · 最新优先 · 按时间排序</p></div>
     <span class="comment-thread-object"><?= CuiHtml::e(EntityInteractionService::typeLabel($entityType)) ?> · <?= CuiHtml::e($entityLabel) ?></span>
   </div>
   <?php if ($comments['items'] === []): ?>
@@ -65,8 +132,10 @@ if ($composeInline) {
       <?php require PLATFORM_PATH . '/views/components/comment-items.php'; ?>
     </div>
   <?php endif; ?>
-  <?php if ((int) $comments['next'] > 0): ?><div class="comment-more"><a class="btn" data-load-older data-before="<?= (int) $comments['next'] ?>" href="<?= CuiHtml::e(Cui::url('/comments?entity_type=' . rawurlencode($entityType) . '&entity_id=' . rawurlencode($entityId) . '&before=' . (int) $comments['next'])) ?>">加载更早的评论</a></div><?php endif; ?>
+  <?php if ((int) $comments['next'] > 0): ?><div class="comment-more"><a class="btn" data-load-older data-before="<?= (int) $comments['next'] ?>" href="<?= CuiHtml::e(Cui::url($threadUrl . '&before=' . (int) $comments['next'])) ?>">加载更早的评论</a></div><?php endif; ?>
 </section>
-</div>
-<?php require PLATFORM_PATH . '/views/components/emoji-dialog.php'; ?>
-<?php require PLATFORM_PATH . '/views/components/comment-script.php'; ?>
+    <?php
+}
+echo '</div>';
+require PLATFORM_PATH . '/views/components/emoji-dialog.php';
+require PLATFORM_PATH . '/views/components/comment-script.php';

@@ -6,6 +6,9 @@ $modules = [
     'payment-reconciliation' => '支付对账',
     'shipment-tracker' => '物流轨迹',
     'project-task-board' => '项目/任务',
+    'rnd-domain' => '研发管理',
+    'rnd-program-domain' => '研发程序域',
+    'laptop-npi-domain' => '全球笔记本 NPI',
     'pricing-engine' => '价格',
     'warehouse-allocator' => '仓库分配',
     'credit-terms-engine' => '信用/账期',
@@ -47,8 +50,7 @@ foreach ($modules as $file => $label) {
     if (!is_file($test)) { echo 'SKIP  ' . $label . '（未交付）' . PHP_EOL; continue; }
     $ran++;
     $cmd = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($test) . ' 2>&1';
-    $out = [    'db-php-consistency' => 'PHP与DB结构一致性',
-];
+    $out = [];
     $code = 0;
     exec($cmd, $out, $code);
     $last = '';

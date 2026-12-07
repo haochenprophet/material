@@ -5,6 +5,21 @@ $q = trim((string) ($_GET['q'] ?? ''));
 $scope = (string) ($_GET['scope'] ?? 'all');
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $statusFilter = mb_substr(trim((string) ($_GET['status'] ?? '')), 0, 40);
+// 返回入口：优先回到来源页（Referer 只取站内路径，避免开放重定向），没有来源时回首页。
+$backHref = '/';
+$referer = trim((string) ($_SERVER['HTTP_REFERER'] ?? ''));
+if ($referer !== '') {
+    $ref = parse_url($referer);
+    $selfHost = preg_replace('/:\d+$/', '', strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''))) ?? '';
+    if (is_array($ref)
+        && in_array(strtolower((string) ($ref['scheme'] ?? '')), ['http', 'https'], true)
+        && strtolower((string) ($ref['host'] ?? '')) === $selfHost) {
+        $refPath = (string) ($ref['path'] ?? '/');
+        $refQuery = isset($ref['query']) ? '?' . $ref['query'] : '';
+        $candidate = Cui::safeInternalPath($refPath . $refQuery, '/');
+        if ($candidate !== '/') { $backHref = $candidate; }
+    }
+}
 $scopes = UniversalSearchService::scopes();
 $universal = null;
 $notice = '';
@@ -51,11 +66,16 @@ if ($q === '') {
 } elseif ($universal !== null && ($universal['error'] ?? '') !== '') {
     echo '<div class="alert alert-warn">' . CuiHtml::e((string) $universal['error']) . '</div>';
 }
+if ($q !== '' && $universal === null) {
+    $backAction = '<a class="btn btn-primary" href="' . CuiHtml::e($backHref) . '">' . te('search.back') . '</a>';
+    echo CuiEmpty::render('搜索暂不可用，请稍后重试', '当前搜索服务不可用，你可以返回上一页继续浏览。', $backAction);
+}
 if ($universal !== null && $q !== '') {
     $items = (array) ($universal['items'] ?? []);
     echo '<div class="section-head"><h2>' . CuiHtml::e((string) ($universal['label'] ?? '全站')) . '结果</h2><span>' . count($items) . ' 条</span></div>';
     if ($items === []) {
-        echo CuiEmpty::render('没有找到匹配结果', '尝试更短的料号/编号，或切换到其它搜索范围。');
+        $backAction = '<a class="btn btn-primary" href="' . CuiHtml::e($backHref) . '">' . te('search.back') . '</a>';
+        echo CuiEmpty::render('没有找到匹配结果', '尝试更短的料号/编号，或切换到其它搜索范围。', $backAction);
         $suggestions = array_values((array) ($universal['suggestions'] ?? []));
         if ($suggestions !== []) {
             echo '<div class="search-suggestions"><b>试试：</b>';

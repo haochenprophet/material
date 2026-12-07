@@ -1,5 +1,48 @@
 # Changelog
 
+## 3.48.0 — 2026-12-07
+
+### 全球笔记本电脑 NPI 平台（v3.0 基础版）
+- 新增调研/需求/架构/全球适配/操作手册文档（`docs/LAPTOP-NPI-*.md`），覆盖 Lenovo/ASUS/Dell/HP/Apple/Intel/AMD/IBM 公开流程与行业标准。
+- 新增 `LaptopNpiTemplates`：10 公司画像、5 生命周期模型、阶段/7 工作流/67 检查项/任务模板/合规矩阵/平台认证。
+- 新增 `LaptopNpiEngine`：生命周期、阶段门（前序门/必需检查/关键风险/工作流阈值）、七工作流就绪、任务/风险/决策状态、指导、KPI、不可变事件。
+- 新增迁移 `database/130_laptop_npi.sql`（8 表，仅 CREATE TABLE IF NOT EXISTS）与 `PdoLaptopNpiRepository`（项目种入/阶段/检查/任务/风险/决策/事件）。
+- 新增页面：`/laptop-npi` 组合驾驶舱、项目列表/新建、项目工作台、就绪总览、模板中心、知识库、系统集成。
+- 新增 RBAC `npi.view/npi.manage/npi.admin` 与角色 `npi`、演示账号 `npi@demo`；顶栏「NPI 平台」+ 侧栏分组。
+- 与既有物料/BOM/项目/任务/问题/合同/文件/客服系统只读融合。
+
+## 3.47.0 — 2026-12-07
+
+### ODM Final Design Item Loop（笔记本 ODM 强化）
+- 新增 `docs/RND-NOTEBOOK-ODM.md`：基于 `material/docs/notebook/DVT-PVT-MP-Final-Design-Item.xlsx` 解析 18 条 Final Design Item，映射 16 研发职能与平台 BOM/FT/CA/文件/问题系统。
+- `RndIndustryTemplates` 新增 `FINAL_ITEMS`（laptop 18 条精确对齐源表；phone/automotive/appliance 等价模板）与类型/阶段/标签方法。
+- `RndProgramEngine` 新增 Final Item 读取、状态机、证据/豁免校验、门禁强制、摘要与度量；DVT/PVT/MP 阶段门在原有规则上追加清单阻断。
+- 新增迁移 `database/129_rnd_final_item.sql`（1 表，仅 CREATE TABLE IF NOT EXISTS）；`PdoRndProgramRepository` 创建程序时按行业种入清单并支持状态/证据更新。
+- 新页面 `/rnd/final-items` 全局清单看板；程序详情新增 ODM Final Design Item 区与更新表单；`/rnd` 驾驶舱新增清单 KPI；`/rnd/integration` 增加 ODM ↔ 平台映射。
+- 侧栏新增「设计清单」；主菜单/子导航保持研发管理入口。
+
+## 3.46.0 — 2026-12-07
+
+### Enterprise R&D Management System v2
+- 新增企业级研发程序域：4 行业（笔记本电脑/手机/汽车电子/家用电器）× 9 阶段（RFI→RFQ→KO→EVT→DVT→PVT→MVT→MP→EOL）× 16 研发职能（ID/ME/Power/EE/Layout/EC/BIOS/Driver/SA/OS/FT/PM/QA/DQA/CA/SRD）。
+- 新增 `RndIndustryTemplates`（行业/阶段/职能/交付物模板）、`RndProgramEngine`（门禁/签核/推进/健康度/度量）、`RndProgramPageData`、`PdoRndProgramRepository`、`RndIntegrationService`。
+- 新增迁移 `database/128_rnd_enterprise.sql`：6 张 `sc_rnd_program*` 表（仅 CREATE TABLE IF NOT EXISTS，无删除）。
+- 新增页面：`/rnd/programs`、`/rnd/programs/{id}`、`/rnd/disciplines`、`/rnd/integration`；`/rnd` 升级为 v2 驾驶舱（行业组合、阶段漏斗、门禁队列、职能负载）。
+- 主菜单新增「研发管理」入口；侧栏研发分组扩展为 10 项；导航支持当前子页高亮。
+- 与现有商业模型/分布式物料系统只读融合：物料、BOM、物料需求、合同、项目、任务、问题计数与深链。
+- 新增测试：`tests/rnd-program-domain.php`、`tests/rnd-program-repository.php`、`tests/rnd-program-pages.php`、`tests/rnd-v2-integration.php`。
+- 文档：`RND-ENTERPRISE-SYSTEM.md`、`RND-INDUSTRY-LIFECYCLE.md`、`RND-DISCIPLINE-MATRIX.md`。
+
+## 3.45.0 — 2026-12-07
+
+### R&D Management System v1
+- 新增研发管理域：`RndDeliveryEngine`（纯数组领域引擎）、`RndDemoData`、`RndPageData`、`PdoRndRepository`。
+- 新增迁移 `database/127_rnd_management.sql`：`sc_rnd_project / requirement / defect / iteration / release / gate_review / event` 7 张表（仅 CREATE TABLE IF NOT EXISTS，无删除）。
+- 新增页面：`/rnd` 研发驾驶舱、`/rnd/projects`、`/rnd/projects/{id}`、`/rnd/requirements`、`/rnd/defects`、`/rnd/iterations`、`/rnd/releases`、`/rnd/metrics`。
+- 新增角色 `rd`（研发）与演示账号 `rd@demo`，权限 `rnd.view` / `rnd.manage`；`/rnd` 写入要求登录 + CSRF + `rnd.manage`。
+- 新增测试：`tests/rnd-domain.php`、`tests/rnd-repository.php`、`tests/rnd-pages.php`。
+- 导航：后台侧栏新增「研发管理」分组；`/rnd` 标记为 noindex。
+
 ## 3.44.0 — 2026-11-26
 
 ### Scale Batch #14 Seller Order Read Model

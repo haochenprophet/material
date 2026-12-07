@@ -118,7 +118,7 @@ after="file-input-fixture.csv"
 - 完成拼装、进入后台导入队列；
 - 页面显示“后台导入任务”。
 
-评论表单弹窗 E2E：
+评论表单弹窗 + 搜索/统计 E2E：
 
 ```bash
 node material/platform/tests/e2e/comment-composer-modal.js
@@ -127,12 +127,16 @@ node material/platform/tests/e2e/comment-composer-modal.js
 结果：
 
 ```text
-COMMENT MODAL E2E pass=["默认不显示常驻评论表单","悬浮按钮存在","评论树与内容列同宽","页头与内容列同宽","点击悬浮按钮打开弹窗","打开后焦点进入评论框","弹窗打开时锁定页面滚动","Esc 关闭弹窗","页头按钮打开弹窗","关闭按钮关闭弹窗","关闭后恢复滚动","提交失败后弹窗自动打开","提交失败后显示错误信息"]
+COMMENT MODAL E2E pass=["默认不显示常驻评论表单","悬浮按钮存在","评论树与内容列同宽","页头与内容列同宽","点击悬浮按钮打开弹窗","打开后焦点进入评论框","弹窗打开时锁定页面滚动","Esc 关闭弹窗","页头按钮打开弹窗","关闭按钮关闭弹窗","关闭后恢复滚动","提交失败后弹窗自动打开","提交失败后显示错误信息","搜索显示结果面板","搜索结果有命中项","搜索可清除","清除搜索回到全部评论"]
 ```
 
 证据：
 
 ![评论表单改为弹窗](storage/e2e/comment-compose-modal.png)
+
+![评论搜索与统计](storage/e2e/comment-search-default.png)
+
+![评论搜索结果](storage/e2e/comment-search-results.png)
 
 多语种整站验收：
 

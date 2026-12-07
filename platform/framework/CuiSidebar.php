@@ -116,6 +116,32 @@ final class CuiSidebar
             ['title' => 'side.group.other', 'items' => $other],
         ];
 
+        if ($variant === 'admin') {
+            $rnd = [
+                ['label' => 'side.rnd', 'href' => '/rnd', 'icon' => 'check', 'key' => 'rnd'],
+                ['label' => 'side.rnd_programs', 'href' => '/rnd/programs', 'icon' => 'file', 'key' => 'rnd-programs'],
+                ['label' => 'side.rnd_projects', 'href' => '/rnd/projects', 'icon' => 'list', 'key' => 'rnd-projects'],
+                ['label' => 'side.rnd_requirements', 'href' => '/rnd/requirements', 'icon' => 'list', 'key' => 'rnd-requirements'],
+                ['label' => 'side.rnd_disciplines', 'href' => '/rnd/disciplines', 'icon' => 'scan', 'key' => 'rnd-disciplines'],
+                ['label' => 'side.rnd_defects', 'href' => '/rnd/defects', 'icon' => 'alert', 'key' => 'rnd-defects'],
+                ['label' => 'side.rnd_iterations', 'href' => '/rnd/iterations', 'icon' => 'scan', 'key' => 'rnd-iterations'],
+                ['label' => 'side.rnd_releases', 'href' => '/rnd/releases', 'icon' => 'upload', 'key' => 'rnd-releases'],
+                ['label' => 'side.rnd_integration', 'href' => '/rnd/integration', 'icon' => 'settings', 'key' => 'rnd-integration'],
+                ['label' => 'side.rnd_final_items', 'href' => '/rnd/final-items', 'icon' => 'check', 'key' => 'rnd-final-items'],
+                ['label' => 'side.rnd_metrics', 'href' => '/rnd/metrics', 'icon' => 'scan', 'key' => 'rnd-metrics'],
+            ];
+            array_splice($groups, 2, 0, [['title' => 'side.group.rnd', 'items' => $rnd]]);
+            $npi = [
+                ['label' => 'side.laptop_npi', 'href' => '/laptop-npi', 'icon' => 'chip', 'key' => 'laptop-npi'],
+                ['label' => 'side.laptop_npi_programs', 'href' => '/laptop-npi/programs', 'icon' => 'list', 'key' => 'laptop-npi-programs'],
+                ['label' => 'side.laptop_npi_readiness', 'href' => '/laptop-npi/readiness', 'icon' => 'scan', 'key' => 'laptop-npi-readiness'],
+                ['label' => 'side.laptop_npi_templates', 'href' => '/laptop-npi/templates', 'icon' => 'file', 'key' => 'laptop-npi-templates'],
+                ['label' => 'side.laptop_npi_knowledge', 'href' => '/laptop-npi/knowledge', 'icon' => 'search', 'key' => 'laptop-npi-knowledge'],
+                ['label' => 'side.laptop_npi_integration', 'href' => '/laptop-npi/integration', 'icon' => 'settings', 'key' => 'laptop-npi-integration'],
+            ];
+            array_splice($groups, 3, 0, [['title' => 'side.group.laptop_npi', 'items' => $npi]]);
+        }
+
         // 数据层直接产出可直接展示的文案：groups()/items() 的调用方（测试、
         // 前端复用、站点地图）拿到的都是当前语言的可读字符串，而不是键名。
         foreach ($groups as $gi => $group) {

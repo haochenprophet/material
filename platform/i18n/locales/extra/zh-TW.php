@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** 繁體中文 — 增量補詞（由 bin/i18n-translate-merge.php 生成）。 */
+/** i18n — 增量補詞。 */
 return array (
   'aria.account' => '帳戶',
   'aria.language' => '切換語言',
@@ -139,4 +139,42 @@ return array (
   'side.ui' => 'UI 元件庫',
   'comment.compose' => '發表評論',
   'comment.compose_close' => '關閉',
+  'comment.search_placeholder' => '搜尋評論內容、使用者或關鍵字',
+  'comment.search' => '搜尋',
+  'comment.search_clear' => '清除',
+  'comment.stats' => '評論統計',
+  'comment.stats_total' => '評論總數',
+  'comment.stats_replies' => '回覆數',
+  'comment.stats_users' => '參與使用者',
+  'comment.stats_likes' => '按讚數',
+  'comment.search_results' => '搜尋結果',
+  'comment.search_empty' => '找不到相關評論',
+  'comment.search_match' => '符合 {n} 則',
+  'comment.view_context' => '查看原討論',
+  'search.back' => '返回上一頁',
+
+    // ---- 研发管理 ----------------------------------------------------
+    'side.group.rnd' => '研發管理',
+    'side.rnd' => '研發駕駛艙',
+    'side.rnd_projects' => '研發專案',
+    'side.rnd_requirements' => '需求池',
+    'side.rnd_defects' => '缺陷管理',
+    'side.rnd_iterations' => '迭代管理',
+    'side.rnd_releases' => '發布管理',
+    'side.rnd_metrics' => '研發度量',
+
+    // ---- 研发管理 v2 ----
+    'nav.rnd' => '研發管理',
+    'side.rnd_programs' => '研發程序',
+    'side.rnd_disciplines' => '職能矩陣',
+    'side.rnd_integration' => '系統整合',
+    'side.rnd_final_items' => '設計清單',
+    'nav.laptop_npi' => 'NPI 平台',
+    'side.group.laptop_npi' => 'NPI 平台',
+    'side.laptop_npi' => '組合駕駛艙',
+    'side.laptop_npi_programs' => 'NPI 專案',
+    'side.laptop_npi_readiness' => '就緒總覽',
+    'side.laptop_npi_templates' => '模板中心',
+    'side.laptop_npi_knowledge' => '知識庫',
+    'side.laptop_npi_integration' => '系統整合',
 );

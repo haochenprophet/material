@@ -14,6 +14,8 @@ final class CuiHeader
         ['label' => 'nav.bom', 'href' => '/bom', 'key' => 'bom'],
         ['label' => 'nav.demands', 'href' => '/demands', 'key' => 'demands'],
         ['label' => 'nav.projects', 'href' => '/projects', 'key' => 'projects'],
+        ['label' => 'nav.rnd', 'href' => '/rnd', 'key' => 'rnd'],
+        ['label' => 'nav.laptop_npi', 'href' => '/laptop-npi', 'key' => 'laptop-npi'],
         ['label' => 'nav.supply', 'href' => '/supply-chain', 'key' => 'supply'],
         ['label' => 'nav.buyer', 'href' => '/account', 'key' => 'buyer'],
         ['label' => 'nav.seller', 'href' => '/seller', 'key' => 'seller'],
@@ -44,7 +46,9 @@ final class CuiHeader
         $html .= '<a class="app-logo" href="' . Cui::url('/') . '">' . CuiHtml::e(APP_NAME) . '</a>';
         $html .= '<nav class="app-menu" aria-label="' . te('aria.main_nav') . '">';
         foreach (self::MENU as $item) {
-            $isActive = $active === $item['key'] || ($item['key'] === 'search' && in_array($active, ['category', 'legacy'], true));
+            $isActive = $active === $item['key']
+                || ($item['key'] === 'rnd' && str_starts_with($active, 'rnd'))
+                || ($item['key'] === 'search' && in_array($active, ['category', 'legacy'], true));
             $html .= '<a class="app-menu-item' . ($isActive ? ' active' : '') . '" href="' . Cui::url($item['href']) . '"' . ($isActive ? ' aria-current="page"' : '') . '>' . te($item['label']) . '</a>';
         }
         $html .= '</nav>';

@@ -113,6 +113,26 @@
 | REQ-REG-001 | 全链路回归 | `tests/regression.php` | — | — | 18 条 PASS | DONE（本机） |
 | REQ-CLOSE-002 | 队列 Q01–Q16 收口 | `TASK-QUEUE.md` | `CLOSURE-REPORT.md` | — | 无 PENDING | DONE |
 | REQ-CAT-001 | 13 品类页/500 任务 | `/category/{slug}` | `PdoCategoryCatalogRepository` | `014_category_catalog.sql` | `tests/category-pages.php` 15 + 392/500 | DONE（基础） |
+| REQ-RND-001 | 研发项目管理/阶段门 | `/rnd`、`/rnd/projects`、`/rnd/projects/{id}` | `RndDeliveryEngine` | `127_rnd_management.sql` | `tests/rnd-domain.php` + `tests/rnd-pages.php` | DONE（v1） |
+| REQ-RND-002 | 需求池与状态机 | `/rnd/requirements` | `RndDeliveryEngine` | `sc_rnd_requirement` | `rnd-domain` 迁移/非法迁移用例 | DONE（v1） |
+| REQ-RND-003 | 缺陷闭环与发布就绪 | `/rnd/defects`、`/rnd/releases` | `RndDeliveryEngine` | `sc_rnd_defect` / `sc_rnd_release` | `rnd-domain` readiness 用例 | DONE（v1） |
+| REQ-RND-004 | 迭代与研发度量 | `/rnd/iterations`、`/rnd/metrics` | `RndDeliveryEngine` | `sc_rnd_iteration` | `rnd-domain` metrics 用例 | DONE（v1） |
+| REQ-RND-005 | 研发数据持久化 | 全部 `/rnd/*` 写操作 | `PdoRndRepository` | `127_rnd_management.sql` | `tests/rnd-repository.php`（SQLite） | DONE（本机） |
+| REQ-RND-006 | 四行业全生命周期程序域 | `/rnd/programs`、`/rnd/programs/{id}` | `RndProgramEngine` | `128_rnd_enterprise.sql` | `tests/rnd-program-domain.php` 143 PASS | DONE（v2） |
+| REQ-RND-007 | 16 研发职能矩阵 | `/rnd/disciplines` | `RndProgramEngine` / `RndIndustryTemplates` | `sc_rnd_program_discipline` | `rnd-program-domain` 矩阵/覆盖率用例 | DONE（v2） |
+| REQ-RND-008 | 阶段门签核与推进 | `/rnd/programs/{id}` 门禁面板 | `RndProgramEngine::gateReadiness` | `sc_rnd_program_review` | `rnd-program-domain` 签核/推进用例 | DONE（v2） |
+| REQ-RND-009 | 商业模型/物料系统融合 | `/rnd/integration`、程序详情融合面板 | `RndIntegrationService` | 只读既有 8 表 | `tests/rnd-v2-integration.php` | DONE（v2） |
+| REQ-RND-010 | 主菜单企业级研发入口 | 顶部「研发管理」 | `CuiHeader`/`CuiSidebar` | — | `rnd-program-pages` 菜单断言 | DONE（v2） |
+| REQ-RND-011 | 笔记本 ODM Final Design Item | `/rnd/final-items`、程序详情 | `RndProgramEngine` | `129_rnd_final_item.sql` | `rnd-program-domain/repository` + 页面测试 | DONE（v2.1） |
+| REQ-RND-012 | ODM 清单与 BOM/FT/CA/文件融合 | `/rnd/integration`、程序详情融合面板 | `RndIntegrationService` / evidence_ref | 只读既有表 | `rnd-v2-integration` + 文档映射 | DONE（v2.1） |
+| REQ-NPI-001 | 全球多公司画像适配 | `/laptop-npi/templates` | `LaptopNpiTemplates::PROFILES` | `sc_laptop_npi_template` | `laptop-npi-domain/pages` | DONE（v3.0） |
+| REQ-NPI-002 | 全生命周期阶段门 | `/laptop-npi/programs/{id}` | `LaptopNpiEngine::gateReadiness` | `sc_laptop_npi_stage/check` | `laptop-npi-domain/repository` | DONE（v3.0） |
+| REQ-NPI-003 | 七工作流就绪 | `/laptop-npi/readiness` | `LaptopNpiEngine::workstreamReadiness` | `sc_laptop_npi_check/task/risk` | `laptop-npi-pages` | DONE（v3.0） |
+| REQ-NPI-004 | 任务/风险/决策系统 | 项目工作台 | 引擎状态机 | `sc_laptop_npi_task/risk/decision` | `laptop-npi-domain/repository` | DONE（v3.0） |
+| REQ-NPI-005 | 全球合规矩阵 | 模板中心/项目 | `COMPLIANCE`/`PLATFORM_CERTS` | 只读模板 | `laptop-npi-pages` | DONE（v3.0） |
+| REQ-NPI-006 | 研发/供应链/制造/商务/服务融合 | `/laptop-npi/integration` | 只读聚合 | 既有业务表 | `laptop-npi-integration` | DONE（v3.0） |
+| REQ-NPI-007 | 指导能力/SOP | 知识库/工作台指导 | `guidance()` + playbook | — | `laptop-npi-page` | DONE（v3.0） |
+| REQ-NPI-008 | 全球适配/多语言/权限 | 全模块 | RBAC npi.* | i18n/locale | verify/i18n | DONE（v3.0） |
 
 ## 验证命令
 

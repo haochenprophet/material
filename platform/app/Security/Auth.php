@@ -16,6 +16,9 @@ final class Auth
         'seller@demo' => ['name' => '华强北-01', 'role' => 'seller'],
         'qc@demo' => ['name' => '王质检', 'role' => 'qc'],
         'finance@demo' => ['name' => '陈财务', 'role' => 'finance'],
+        'rd@demo' => ['name' => '周研发', 'role' => 'rd'],
+        'npi@demo' => ['name' => '林 NPI', 'role' => 'npi'],
+        'dbadmin@demo' => ['name' => '数据库管理员', 'role' => 'admin'],
         'admin@demo' => ['name' => '平台运营', 'role' => 'admin'],
     ];
 

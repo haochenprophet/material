@@ -94,6 +94,35 @@ const target = '/comments?entity_type=bom&entity_id=demo-bom';
     check('提交失败后弹窗自动打开', failed.open === true);
     check('提交失败后显示错误信息', failed.error === true);
 
+    // 评论搜索：用页面第一条评论的片段做关键词，验证结果面板与清除。
+    await page.goto(base + target, { waitUntil: 'domcontentloaded' });
+    await new Promise((r) => setTimeout(r, 250));
+    const firstText = await page.evaluate(() => {
+      const el = document.querySelector('.comment-body');
+      return el ? el.textContent.trim() : '';
+    });
+    const keyword = firstText !== '' ? Array.from(firstText).slice(0, 2).join('') : '2';
+    await page.type('#comment-search-q', keyword);
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+      page.click('.comment-search-submit'),
+    ]);
+    await new Promise((r) => setTimeout(r, 300));
+    const searchState = await page.evaluate(() => ({
+      panel: !!document.querySelector('.comment-search-panel'),
+      hits: document.querySelectorAll('.comment-search-hit').length,
+      clear: !!document.querySelector('.comment-search-clear'),
+    }));
+    check('搜索显示结果面板', searchState.panel === true);
+    check('搜索结果有命中项', searchState.hits > 0);
+    check('搜索可清除', searchState.clear === true);
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+      page.click('.comment-search-clear'),
+    ]);
+    await new Promise((r) => setTimeout(r, 250));
+    check('清除搜索回到全部评论', await page.evaluate(() => !document.querySelector('.comment-search-panel') && !!document.querySelector('.comment-thread:not(.comment-search-panel)')));
+
     console.log('COMMENT MODAL E2E pass=' + JSON.stringify(pass));
     if (fail.length) {
       console.log('COMMENT MODAL E2E fail=' + JSON.stringify(fail));

@@ -4,6 +4,9 @@
 
 ## 1. 演示数据
 
+> 注：`dbadmin@demo` 同时已加入演示内存账号（`AUTH_SOURCE=demo`，角色 admin，名称「数据库管理员」），
+> 因此 8091/8095 等 demo 会话无需 seed 即可登录；本节描述的是 `AUTH_SOURCE=db` 的数据库账号。
+
 ```powershell
 $env:DB_USER='patent'; $env:DB_PASS='patent'; $env:DB_NAME='mats_platform_next2'
 php platform/bin/seed-auth.php

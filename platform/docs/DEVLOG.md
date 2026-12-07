@@ -919,6 +919,62 @@
 - 边界：价格为演示参考；真机/a11y/Lighthouse/API/后台/压测仍 PENDING。
 - 回滚点：`git-ai-test-v0.58.2`。
 
+## CHG-20261207-071 · 研发管理系统 v1
+
+- 时间：2026-12-07 11:20
+- 目标：新增研发管理纵向切片：项目/需求/缺陷/迭代/发布/阶段门/度量。
+- 代码：
+  - `app/Data/RndDeliveryEngine.php`（纯数组不可变引擎）
+  - `app/Data/RndDemoData.php`、`app/Data/RndPageData.php`
+  - `app/Repository/PdoRndRepository.php`
+  - `views/pages/rnd*.php`、`views/components/rnd-tabs.php`
+  - `database/127_rnd_management.sql`（7 表，仅 CREATE TABLE IF NOT EXISTS）
+- 权限/导航：新增 `rd` 角色与 `rd@demo`；`rnd.view` / `rnd.manage`；后台侧栏新增研发管理分组。
+- 测试：`tests/rnd-domain.php`、`tests/rnd-repository.php`、`tests/rnd-pages.php`。
+- 验证：`php material/platform/bin/verify.php`；`php material/platform/bin/release-check.php`；`i18n-residual` 0 残留。
+- 边界：无代码仓库/CI 集成；无工时会签；无数据归档删除（删除仍需人工确认）。
+- 回滚点：`git-ai-test-v3.45.0`。
+
+## CHG-20261207-072 · 企业级研发管理系统 v2
+
+- 时间：2026-12-07 12:20
+- 目标：研发管理升级为行业化全生命周期 + 16 职能矩阵，并融合商业模型/物料系统。
+- 代码：
+  - `app/Data/RndIndustryTemplates.php`（4 行业 × 9 阶段 × 16 职能 × 交付物模板）
+  - `app/Data/RndProgramEngine.php`、`RndProgramPageData.php`、`RndIntegrationService.php`
+  - `app/Repository/PdoRndProgramRepository.php`
+  - `views/pages/rnd-programs.php`、`rnd-program-detail.php`、`rnd-disciplines.php`、`rnd-integration.php`，升级 `rnd.php`
+  - `database/128_rnd_enterprise.sql`（6 表，仅 CREATE TABLE IF NOT EXISTS）
+- 集成：主菜单新增「研发管理」；侧栏研发分组 10 项；程序 ↔ `sc_project`，只读聚合物料/BOM/需求/合同/任务/问题。
+- 权限：GET `rnd.view`；POST 登录 + CSRF + `rnd.manage`。
+- 测试：`rnd-program-domain`、`rnd-program-repository`、`rnd-program-pages`、`rnd-v2-integration`；v1 全量回归。
+- 验证：`verify.php` 0 FAIL；`release-check.php` 无新增失败；`i18n-residual` UI 残留 0。
+- 边界：migration 128 未在 MySQL 执行；真实库写入/集成计数需落库后验证。
+- 回滚点：`git-ai-test-v3.46.0`。
+
+## CHG-20261207-073 · ODM Final Design Item 闭环（v2.1）
+
+- 时间：2026-12-07 15:05
+- 来源：`material/docs/notebook/DVT-PVT-MP-Final-Design-Item.xlsx`（18 条 DVT/PVT/MP Final Item）。
+- 学习/契约：`docs/RND-NOTEBOOK-ODM.md`（ODM 阶段退出清单 → 16 职能/门禁/平台融合）。
+- 代码：`RndIndustryTemplates` FINAL_ITEMS；`RndProgramEngine` Final Item 状态机/门禁/度量；`PdoRndProgramRepository` 种入与更新；迁移 `129_rnd_final_item.sql`。
+- 页面：`/rnd/final-items`；程序详情清单区与状态/证据表单；驾驶舱 KPI；集成页映射。
+- 测试：program-domain/repository 扩展；页面/集成测试；v1/v2 全量回归。
+- 验证：verify 0 FAIL；release-check 无新增失败；i18n UI 残留 0。
+- 边界：迁移 129 未在 MySQL 执行（仅建表）；清单证据需业务补录。
+
+## CHG-20261207-074 · 全球笔记本 NPI 平台（v3.0）
+
+- 时间：2026-12-07 21:30
+- 调研：8 家公司公开流程 + 行业标准 → `docs/LAPTOP-NPI-INDUSTRY-RESEARCH.md`。
+- 需求/架构：`LAPTOP-NPI-REQUIREMENTS.md`、`LAPTOP-NPI-ARCHITECTURE.md`、`LAPTOP-NPI-GLOBAL-ADAPTATION.md`、`LAPTOP-NPI-PLAYBOOKS.md`。
+- 模板：`LaptopNpiTemplates`（10 画像/5 生命周期/阶段/7 工作流/67 检查/任务/合规/平台认证）。
+- 领域/数据：`LaptopNpiEngine`、`PdoLaptopNpiRepository`、`database/130_laptop_npi.sql`（8 表，仅建表）。
+- 页面：组合驾驶舱、项目列表/工作台、就绪总览、模板中心、知识库、系统集成；顶栏/侧栏新增 NPI 平台。
+- 权限：npi.view/manage/admin、角色 npi、演示账号 npi@demo。
+- 测试：domain/repository/pages/integration（QA 独立矩阵）。
+- 边界：迁移 130 未执行 MySQL；PLM/ERP/MES/QMS/CRM 以只读集成+深链为主，API 预留。
+
 ## 待办（按优先级）
 
 1. 运行 snapshot/verify，修复失败项。

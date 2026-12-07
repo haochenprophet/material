@@ -1,6 +1,6 @@
 # 认证与权限（RBAC）
 
-> 首版是**演示会话**：5 个内存账号 + bcrypt 哈希；没有用户表、没有限流、没有 MFA。
+> 首版是**演示会话**：8 个内存账号 + bcrypt 哈希；没有用户表、没有限流、没有 MFA。
 > 生产必须替换，不得直接上线。
 
 ## 1. 演示账号
@@ -11,25 +11,33 @@
 | seller@demo | demo123 | 卖家 | 华强北-01 |
 | qc@demo | demo123 | 质检 | 王质检 |
 | finance@demo | demo123 | 财务 | 陈财务 |
+| rd@demo | demo123 | 研发 | 周研发 |
+| npi@demo | demo123 | NPI 管理 | 林 NPI |
+| dbadmin@demo | demo123 | 管理员（数据库管理员视角） | 数据库管理员 |
 | admin@demo | demo123 | 管理员 | 平台运营 |
 
 密码哈希在 `app/Security/Auth.php`，仅用于本地演示。
 
 ## 2. 权限矩阵
 
-| 权限 | buyer | seller | qc | finance | admin |
-|---|---|---|---|---|---|
-| catalog.view | ✓ | ✓ | ✓ |  | ✓ |
-| bom.upload | ✓ | ✓ |  |  | ✓ |
-| quote.create | ✓ |  |  |  | ✓ |
-| listing.create |  | ✓ |  |  | ✓ |
-| listing.view |  | ✓ |  |  | ✓ |
-| qc.report |  |  | ✓ |  | ✓ |
-| order.view | ✓ | ✓ | ✓ | ✓ | ✓ |
-| settlement.view |  | ✓ |  | ✓ | ✓ |
-| settlement.approve |  |  |  | ✓ | ✓ |
-| admin.view |  |  |  |  | ✓ |
-| trace.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 权限 | buyer | seller | qc | finance | rd | npi | admin |
+|---|---|---|---|---|---|---|---|
+| catalog.view | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |
+| bom.upload | ✓ | ✓ |  |  |  |  | ✓ |
+| quote.create | ✓ |  |  |  |  |  | ✓ |
+| listing.create |  | ✓ |  |  |  |  | ✓ |
+| listing.view |  | ✓ |  |  |  |  | ✓ |
+| qc.report |  |  | ✓ |  |  |  | ✓ |
+| order.view | ✓ | ✓ | ✓ | ✓ |  |  | ✓ |
+| settlement.view |  | ✓ |  | ✓ |  |  | ✓ |
+| settlement.approve |  |  |  | ✓ |  |  | ✓ |
+| admin.view |  |  |  |  |  |  | ✓ |
+| trace.view | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| rnd.view |  |  |  |  | ✓ | ✓ | ✓ |
+| rnd.manage |  |  |  |  | ✓ |  | ✓ |
+| npi.view |  |  |  |  | ✓ | ✓ | ✓ |
+| npi.manage |  |  |  |  |  | ✓ | ✓ |
+| npi.admin |  |  |  |  |  |  | ✓ |
 
 ## 3. 路由保护
 
@@ -42,6 +50,9 @@
 | `/qc/{id}` | qc.report | 302 | 403 |
 | `/ops/pick/{id}` | qc.report | 302 | 403 |
 | `/admin/orders` | admin.view | 302 | 403 |
+| `/rnd`、`/rnd/projects`、`/rnd/projects/{id}`、`/rnd/requirements`、`/rnd/defects`、`/rnd/iterations`、`/rnd/releases`、`/rnd/metrics` | rnd.view | 302 | 403 |
+| `/laptop-npi`、`/laptop-npi/programs`、`/laptop-npi/programs/{id}`、`/laptop-npi/templates`、`/laptop-npi/readiness`、`/laptop-npi/knowledge`、`/laptop-npi/integration` | npi.view | 302 | 403 |
+| `/rnd/*` 全部 POST（立项/需求/缺陷/迭代/发布/迁移） | rnd.manage | 302 | 403 / 演示模式提示 |
 
 公开：`/`、`/search`、`/p/{id}`、`/bom`、`/bom/{id}`、`/ui`、`/trace`、`/login`、`/health`、`/api/v1/*`。
 

@@ -194,6 +194,22 @@ final class EntityInteractionService
         return (new PdoCommentRepository($this->pdo))->listThread($type, $id, $beforeId, $limit, $userId);
     }
 
+    /** @return array{total:int,roots:int,replies:int,users:int,likes:int,latest:string} */
+    public function commentStats(string $type, string $id): array
+    {
+        [$type, $id] = $this->normalize($type, $id);
+        if (!$this->exists($type, $id)) { throw new RuntimeException('互动对象不存在'); }
+        return (new PdoCommentRepository($this->pdo))->stats($type, $id);
+    }
+
+    /** @return array{items:array<int,array<string,mixed>>,count:int} */
+    public function searchComments(string $type, string $id, string $q, int $limit = 50, int $userId = 0): array
+    {
+        [$type, $id] = $this->normalize($type, $id);
+        if (!$this->exists($type, $id)) { throw new RuntimeException('互动对象不存在'); }
+        return (new PdoCommentRepository($this->pdo))->search($type, $id, $q, $limit, $userId);
+    }
+
     public function addComment(string $type, string $id, int $userId, string $body, string $contentType = 'text', array $media = [], int $parentId = 0, ?string $clientToken = null): int
     {
         [$type, $id] = $this->normalize($type, $id);

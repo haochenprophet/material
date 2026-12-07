@@ -120,6 +120,26 @@ final class CuiRouter
             '/admin/issues' => ['view' => 'issues', 'permission' => 'issue.view', 'layout' => ['title' => '问题中心', 'active' => 'issues', 'variant' => 'admin']],
             '/files' => ['view' => 'files', 'layout' => ['title' => '文件管理', 'active' => 'account']],
             '/tasks' => ['view' => 'tasks', 'permission' => 'order.view', 'layout' => ['title' => '任务计划', 'active' => 'projects']],
+            '/rnd' => ['view' => 'rnd', 'permission' => 'rnd.view', 'layout' => ['title' => '研发管理', 'active' => 'rnd', 'variant' => 'admin']],
+            '/rnd/programs' => ['view' => 'rnd-programs', 'permission' => 'rnd.view', 'layout' => ['title' => '研发程序', 'active' => 'rnd-programs', 'variant' => 'admin']],
+            '/rnd/programs/{id}' => ['view' => 'rnd-program-detail', 'permission' => 'rnd.view', 'layout' => ['title' => '研发程序详情', 'active' => 'rnd-programs', 'variant' => 'admin']],
+            '/rnd/projects' => ['view' => 'rnd-projects', 'permission' => 'rnd.view', 'layout' => ['title' => '研发项目', 'active' => 'rnd-projects', 'variant' => 'admin']],
+            '/rnd/projects/{id}' => ['view' => 'rnd-project-detail', 'permission' => 'rnd.view', 'layout' => ['title' => '研发项目详情', 'active' => 'rnd-projects', 'variant' => 'admin']],
+            '/rnd/requirements' => ['view' => 'rnd-requirements', 'permission' => 'rnd.view', 'layout' => ['title' => '需求池', 'active' => 'rnd-requirements', 'variant' => 'admin']],
+            '/rnd/defects' => ['view' => 'rnd-defects', 'permission' => 'rnd.view', 'layout' => ['title' => '缺陷管理', 'active' => 'rnd-defects', 'variant' => 'admin']],
+            '/rnd/iterations' => ['view' => 'rnd-iterations', 'permission' => 'rnd.view', 'layout' => ['title' => '迭代管理', 'active' => 'rnd-iterations', 'variant' => 'admin']],
+            '/rnd/releases' => ['view' => 'rnd-releases', 'permission' => 'rnd.view', 'layout' => ['title' => '发布管理', 'active' => 'rnd-releases', 'variant' => 'admin']],
+            '/rnd/metrics' => ['view' => 'rnd-metrics', 'permission' => 'rnd.view', 'layout' => ['title' => '研发度量', 'active' => 'rnd-metrics', 'variant' => 'admin']],
+            '/rnd/disciplines' => ['view' => 'rnd-disciplines', 'permission' => 'rnd.view', 'layout' => ['title' => '职能矩阵', 'active' => 'rnd-disciplines', 'variant' => 'admin']],
+            '/rnd/integration' => ['view' => 'rnd-integration', 'permission' => 'rnd.view', 'layout' => ['title' => '系统集成', 'active' => 'rnd-integration', 'variant' => 'admin']],
+            '/rnd/final-items' => ['view' => 'rnd-final-items', 'permission' => 'rnd.view', 'layout' => ['title' => 'ODM Final Items', 'active' => 'rnd-final-items', 'variant' => 'admin']],
+            '/laptop-npi' => ['view' => 'laptop-npi', 'permission' => 'npi.view', 'layout' => ['title' => '全球笔记本 NPI', 'active' => 'laptop-npi', 'variant' => 'admin']],
+            '/laptop-npi/programs' => ['view' => 'laptop-npi-programs', 'permission' => 'npi.view', 'layout' => ['title' => 'NPI 项目', 'active' => 'laptop-npi-programs', 'variant' => 'admin']],
+            '/laptop-npi/programs/{id}' => ['view' => 'laptop-npi-program-detail', 'permission' => 'npi.view', 'layout' => ['title' => 'NPI 项目工作台', 'active' => 'laptop-npi-programs', 'variant' => 'admin']],
+            '/laptop-npi/templates' => ['view' => 'laptop-npi-templates', 'permission' => 'npi.view', 'layout' => ['title' => 'NPI 模板中心', 'active' => 'laptop-npi-templates', 'variant' => 'admin']],
+            '/laptop-npi/readiness' => ['view' => 'laptop-npi-readiness', 'permission' => 'npi.view', 'layout' => ['title' => 'NPI 就绪总览', 'active' => 'laptop-npi-readiness', 'variant' => 'admin']],
+            '/laptop-npi/knowledge' => ['view' => 'laptop-npi-knowledge', 'permission' => 'npi.view', 'layout' => ['title' => 'NPI 知识库', 'active' => 'laptop-npi-knowledge', 'variant' => 'admin']],
+            '/laptop-npi/integration' => ['view' => 'laptop-npi-integration', 'permission' => 'npi.view', 'layout' => ['title' => 'NPI 系统集成', 'active' => 'laptop-npi-integration', 'variant' => 'admin']],
             '/accessibility' => ['view' => 'accessibility', 'layout' => ['title' => '无障碍声明', 'active' => 'service']],
             '/messages' => ['view' => 'messages', 'layout' => ['title' => '消息中心', 'active' => 'account']],
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
@@ -1240,6 +1260,416 @@ final class CuiRouter
             return;
         }
 
+        // ---- 全球笔记本 NPI 平台写入（/laptop-npi/*）：登录 + CSRF + npi.manage ----
+        if (str_starts_with($path, '/laptop-npi/') && $method === 'POST') {
+            if (!Auth::check()) {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode($path)));
+                return;
+            }
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                http_response_code(403);
+                return;
+            }
+            if (!Auth::can('npi.manage')) {
+                Cui::flash('npi_error', '当前账号没有 NPI 平台写入权限');
+                header('Location: ' . Cui::url('/laptop-npi'));
+                return;
+            }
+            $redirect = Cui::safeInternalPath((string) ($_POST['return'] ?? '/laptop-npi'), '/laptop-npi');
+            if (!str_starts_with($redirect, '/laptop-npi')) {
+                $redirect = '/laptop-npi';
+            }
+            try {
+                if (!Database::configured()) {
+                    throw new RuntimeException('NPI 数据写入需要配置数据库（当前为演示模式）');
+                }
+                $repo = new PdoLaptopNpiRepository(Database::pdo());
+                switch ($path) {
+                    case '/laptop-npi/programs':
+                        $markets = $_POST['markets'] ?? [];
+                        $markets = is_array($markets) ? implode(',', array_map('strval', $markets)) : (string) $markets;
+                        $budget = (int) round((float) ($_POST['budget'] ?? 0) * 100);
+                        $programId = $repo->createProgram([
+                            'base_profile' => (string) ($_POST['base_profile'] ?? 'generic-global'),
+                            'template_code' => (string) ($_POST['base_profile'] ?? 'generic-global'),
+                            'lifecycle_model' => (string) ($_POST['lifecycle_model'] ?? ''),
+                            'name' => (string) ($_POST['name'] ?? ''),
+                            'product_line' => (string) ($_POST['product_line'] ?? ''),
+                            'product_type' => (string) ($_POST['product_type'] ?? ''),
+                            'customer' => (string) ($_POST['customer'] ?? ''),
+                            'markets' => $markets,
+                            'pm_owner' => (string) ($_POST['pm_owner'] ?? ''),
+                            'start_date' => (string) ($_POST['start_date'] ?? ''),
+                            'target_launch' => (string) ($_POST['target_launch'] ?? ''),
+                            'budget_cents' => $budget,
+                            'currency' => (string) ($_POST['currency'] ?? 'CNY'),
+                            'demand_qty' => (int) ($_POST['demand_qty'] ?? 0),
+                            'project_id' => (int) ($_POST['project_id'] ?? 0),
+                        ]);
+                        $redirect = '/laptop-npi/programs/' . $programId;
+                        Cui::flash('npi_notice', 'NPI 项目已创建并生成阶段/检查项/任务');
+                        break;
+                    case '/laptop-npi/stage/submit':
+                        $repo->submitStage(
+                            (int) ($_POST['program_id'] ?? 0),
+                            (string) ($_POST['stage'] ?? ''),
+                            (string) (Auth::user()['name'] ?? '系统')
+                        );
+                        Cui::flash('npi_notice', '阶段已提交门禁评审');
+                        break;
+                    case '/laptop-npi/stage/decide':
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        $stageCode = (string) ($_POST['stage'] ?? '');
+                        $decision = (string) ($_POST['decision'] ?? '');
+                        $reviewer = (string) ($_POST['reviewer'] ?? (Auth::user()['name'] ?? '评审组'));
+                        $note = (string) ($_POST['note'] ?? '');
+                        $evidence = (string) ($_POST['evidence'] ?? '');
+                        $context = LaptopNpiPageData::engine();
+                        if (($context['source'] ?? '') !== 'database') {
+                            throw new RuntimeException('NPI 数据不可用，无法校验门禁');
+                        }
+                        $context['engine']->withGateDecision((string) $programId, $stageCode, $decision, $reviewer, $note, $evidence);
+                        $repo->decideStage($programId, $stageCode, $decision, $reviewer, $note, $evidence);
+                        Cui::flash('npi_notice', '阶段门决策已记录');
+                        break;
+                    case '/laptop-npi/check':
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        $checkId = (int) ($_POST['check_id'] ?? 0);
+                        $status = (string) ($_POST['status'] ?? '');
+                        $owner = (string) ($_POST['owner'] ?? '');
+                        $evidence = (string) ($_POST['evidence'] ?? '');
+                        $note = (string) ($_POST['note'] ?? '');
+                        $context = LaptopNpiPageData::engine();
+                        if (($context['source'] ?? '') !== 'database') {
+                            throw new RuntimeException('NPI 数据不可用，无法校验检查项');
+                        }
+                        $context['engine']->withCheckStatus((string) $programId, (string) $checkId, $status, $owner, $evidence, $note);
+                        $repo->updateCheck($programId, $checkId, $status, $owner, $evidence, $note);
+                        Cui::flash('npi_notice', '检查项已更新');
+                        break;
+                    case '/laptop-npi/task':
+                        $action = (string) ($_POST['action'] ?? 'update');
+                        if ($action === 'create') {
+                            $repo->createTask((int) ($_POST['program_id'] ?? 0), [
+                                'stage_code' => (string) ($_POST['stage'] ?? ''),
+                                'workstream' => (string) ($_POST['workstream'] ?? ''),
+                                'title' => (string) ($_POST['title'] ?? ''),
+                                'owner_role' => (string) ($_POST['owner_role'] ?? ''),
+                                'owner' => (string) ($_POST['owner'] ?? ''),
+                                'priority' => (string) ($_POST['priority'] ?? 'normal'),
+                                'due_date' => (string) ($_POST['due_date'] ?? ''),
+                            ]);
+                        } else {
+                            $repo->updateTask(
+                                (int) ($_POST['program_id'] ?? 0),
+                                (int) ($_POST['task_id'] ?? 0),
+                                (string) ($_POST['status'] ?? ''),
+                                (string) ($_POST['owner'] ?? ''),
+                                (string) ($_POST['note'] ?? '')
+                            );
+                        }
+                        Cui::flash('npi_notice', '任务已更新');
+                        break;
+                    case '/laptop-npi/risk':
+                        $action = (string) ($_POST['action'] ?? 'update');
+                        if ($action === 'create') {
+                            $repo->createRisk((int) ($_POST['program_id'] ?? 0), [
+                                'stage_code' => (string) ($_POST['stage'] ?? ''),
+                                'workstream' => (string) ($_POST['workstream'] ?? ''),
+                                'kind' => (string) ($_POST['kind'] ?? 'risk'),
+                                'title' => (string) ($_POST['title'] ?? ''),
+                                'description' => (string) ($_POST['description'] ?? ''),
+                                'probability' => (int) ($_POST['probability'] ?? 3),
+                                'impact' => (int) ($_POST['impact'] ?? 3),
+                                'owner' => (string) ($_POST['owner'] ?? ''),
+                                'mitigation' => (string) ($_POST['mitigation'] ?? ''),
+                                'due_date' => (string) ($_POST['due_date'] ?? ''),
+                            ]);
+                        } else {
+                            $repo->updateRisk(
+                                (int) ($_POST['program_id'] ?? 0),
+                                (int) ($_POST['risk_id'] ?? 0),
+                                (string) ($_POST['status'] ?? ''),
+                                (string) ($_POST['mitigation'] ?? ''),
+                                (string) ($_POST['owner'] ?? '')
+                            );
+                        }
+                        Cui::flash('npi_notice', '风险/问题已更新');
+                        break;
+                    case '/laptop-npi/templates/copy':
+                        if (!Auth::can('npi.admin')) {
+                            throw new RuntimeException('复制公司模板需要 npi.admin 权限');
+                        }
+                        if (!method_exists($repo, 'copyTemplate')) {
+                            throw new RuntimeException('当前仓储版本不支持模板复制');
+                        }
+                        $repo->copyTemplate(
+                            (string) ($_POST['base_profile'] ?? 'generic-global'),
+                            (string) ($_POST['name'] ?? '自定义 NPI 模板')
+                        );
+                        $redirect = '/laptop-npi/templates';
+                        Cui::flash('npi_notice', '模板已复制（可在项目创建时选择）');
+                        break;
+                    default:
+                        throw new RuntimeException('未知 NPI 操作');
+                }
+            } catch (Throwable $e) {
+                Cui::flash('npi_error', UserError::message($e, 'NPI 操作失败'));
+            }
+            header('Location: ' . Cui::url($redirect));
+            return;
+        }
+
+        // ---- 研发管理系统写入（/rnd/*）：登录 + CSRF + rnd.manage ----
+        if (str_starts_with($path, '/rnd/') && $method === 'POST') {
+            if (!Auth::check()) {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode($path)));
+                return;
+            }
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                http_response_code(403);
+                return;
+            }
+            if (!Auth::can('rnd.manage')) {
+                Cui::flash('rnd_error', '当前账号没有研发管理写入权限');
+                header('Location: ' . Cui::url('/rnd'));
+                return;
+            }
+            $redirect = Cui::safeInternalPath((string) ($_POST['return'] ?? '/rnd'), '/rnd');
+            if (!str_starts_with($redirect, '/rnd')) {
+                $redirect = '/rnd';
+            }
+            $dateOrNull = static function (string $value): ?string {
+                $value = trim($value);
+                return $value === '' ? null : $value;
+            };
+            try {
+                if (!Database::configured()) {
+                    throw new RuntimeException('研发数据写入需要配置数据库（当前为演示模式）');
+                }
+                $repo = new PdoRndRepository(Database::pdo());
+                $uid = (int) (Auth::id() ?? 0);
+                switch ($path) {
+                    case '/rnd/projects':
+                        $repo->createProject([
+                            'name' => (string) ($_POST['name'] ?? ''),
+                            'project_type' => (string) ($_POST['project_type'] ?? 'npi'),
+                            'stage' => (string) ($_POST['stage'] ?? 'concept'),
+                            'status' => 'active',
+                            'owner' => (string) ($_POST['owner'] ?? ''),
+                            'start_date' => $dateOrNull((string) ($_POST['start_date'] ?? '')),
+                            'target_date' => $dateOrNull((string) ($_POST['target_date'] ?? '')),
+                            'budget_cents' => (int) round(max(0.0, (float) ($_POST['budget_cents'] ?? 0)) * 100),
+                            'spent_cents' => 0,
+                        ]);
+                        Cui::flash('rnd_notice', '研发项目已创建');
+                        break;
+                    case '/rnd/requirements':
+                        $repo->createRequirement([
+                            'project_id' => (int) ($_POST['project_id'] ?? 0),
+                            'title' => (string) ($_POST['title'] ?? ''),
+                            'description' => (string) ($_POST['description'] ?? ''),
+                            'priority' => (string) ($_POST['priority'] ?? 'p2'),
+                            'status' => 'draft',
+                            'owner' => (string) ($_POST['owner'] ?? ''),
+                            'acceptance_criteria' => (string) ($_POST['acceptance_criteria'] ?? ''),
+                            'estimate_points' => (float) ($_POST['estimate_points'] ?? 0),
+                            'iteration_id' => null,
+                            'release_id' => null,
+                            'due_date' => $dateOrNull((string) ($_POST['due_date'] ?? '')),
+                        ]);
+                        Cui::flash('rnd_notice', '需求已创建');
+                        break;
+                    case '/rnd/requirements/transition':
+                        $repo->transitionRequirement((int) ($_POST['id'] ?? 0), (string) ($_POST['to'] ?? ''), $uid);
+                        Cui::flash('rnd_notice', '需求状态已更新');
+                        break;
+                    case '/rnd/defects':
+                        $repo->createDefect([
+                            'project_id' => (int) ($_POST['project_id'] ?? 0),
+                            'requirement_id' => null,
+                            'title' => (string) ($_POST['title'] ?? ''),
+                            'description' => (string) ($_POST['description'] ?? ''),
+                            'severity' => (string) ($_POST['severity'] ?? 'major'),
+                            'status' => 'open',
+                            'owner' => (string) ($_POST['owner'] ?? ''),
+                            'found_in_release' => (string) ($_POST['found_in_release'] ?? ''),
+                            'root_cause' => '',
+                        ]);
+                        Cui::flash('rnd_notice', '缺陷已创建');
+                        break;
+                    case '/rnd/defects/transition':
+                        $repo->transitionDefect((int) ($_POST['id'] ?? 0), (string) ($_POST['to'] ?? ''), $uid);
+                        Cui::flash('rnd_notice', '缺陷状态已更新');
+                        break;
+                    case '/rnd/iterations':
+                        $repo->createIteration([
+                            'project_id' => (int) ($_POST['project_id'] ?? 0),
+                            'name' => (string) ($_POST['name'] ?? ''),
+                            'goal' => (string) ($_POST['goal'] ?? ''),
+                            'status' => 'planned',
+                            'capacity_points' => (float) ($_POST['capacity_points'] ?? 0),
+                            'planned_points' => (float) ($_POST['planned_points'] ?? 0),
+                            'start_date' => $dateOrNull((string) ($_POST['start_date'] ?? '')),
+                            'end_date' => $dateOrNull((string) ($_POST['end_date'] ?? '')),
+                        ]);
+                        Cui::flash('rnd_notice', '迭代已创建');
+                        break;
+                    case '/rnd/iterations/transition':
+                        $repo->transitionIteration((int) ($_POST['id'] ?? 0), (string) ($_POST['to'] ?? ''));
+                        Cui::flash('rnd_notice', '迭代状态已更新');
+                        break;
+                    case '/rnd/releases':
+                        $repo->createRelease([
+                            'project_id' => (int) ($_POST['project_id'] ?? 0),
+                            'version' => (string) ($_POST['version'] ?? ''),
+                            'name' => (string) ($_POST['name'] ?? ''),
+                            'status' => 'draft',
+                            'gate' => (string) ($_POST['gate'] ?? 'validation'),
+                            'planned_date' => $dateOrNull((string) ($_POST['planned_date'] ?? '')),
+                            'notes' => (string) ($_POST['notes'] ?? ''),
+                        ]);
+                        Cui::flash('rnd_notice', '发布已创建');
+                        break;
+                    case '/rnd/releases/transition':
+                        $repo->transitionRelease((int) ($_POST['id'] ?? 0), (string) ($_POST['to'] ?? ''));
+                        Cui::flash('rnd_notice', '发布状态已更新');
+                        break;
+                    // ---- 企业级研发程序域（v2） ----
+                    case '/rnd/programs':
+                        $programRepo = new PdoRndProgramRepository(Database::pdo());
+                        $programId = $programRepo->createProgram([
+                            'name' => (string) ($_POST['name'] ?? ''),
+                            'industry' => (string) ($_POST['industry'] ?? ''),
+                            'product_type' => (string) ($_POST['product_type'] ?? ''),
+                            'customer' => (string) ($_POST['customer'] ?? ''),
+                            'pm_owner' => (string) ($_POST['pm_owner'] ?? ''),
+                            'status' => 'active',
+                            'current_phase' => 'rfi',
+                            'start_date' => $dateOrNull((string) ($_POST['start_date'] ?? '')),
+                            'target_date' => $dateOrNull((string) ($_POST['target_date'] ?? '')),
+                            'budget_cents' => (int) round(max(0.0, (float) ($_POST['budget_cents'] ?? 0)) * 100),
+                            'spent_cents' => 0,
+                            'project_id' => (int) ($_POST['project_id'] ?? 0) > 0 ? (int) $_POST['project_id'] : null,
+                            'description' => (string) ($_POST['description'] ?? ''),
+                        ]);
+                        $redirect = '/rnd/programs/' . $programId;
+                        Cui::flash('rnd_notice', '研发程序已创建');
+                        break;
+                    case '/rnd/programs/submit':
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        (new PdoRndProgramRepository(Database::pdo()))->submitPhase(
+                            $programId,
+                            (string) ($_POST['phase'] ?? ''),
+                            (string) (Auth::user()['name'] ?? '系统')
+                        );
+                        $redirect = '/rnd/programs/' . $programId;
+                        Cui::flash('rnd_notice', '阶段门已提交评审');
+                        break;
+                    case '/rnd/programs/decide':
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        $decidePhase = (string) ($_POST['phase'] ?? '');
+                        $decideDecision = (string) ($_POST['decision'] ?? '');
+                        $decideSignoffs = [
+                            'qa' => !empty($_POST['signoff_qa']),
+                            'dqa' => !empty($_POST['signoff_dqa']),
+                            'ca' => !empty($_POST['signoff_ca']),
+                        ];
+                        if ($decideDecision === 'approved') {
+                            $gateContext = RndProgramPageData::engine();
+                            if (($gateContext['source'] ?? '') !== 'database') {
+                                throw new RuntimeException('程序数据不可用，无法校验阶段门就绪度');
+                            }
+                            $gateCheck = $gateContext['engine']->gateReadiness(
+                                (string) $programId,
+                                $decidePhase,
+                                $decideSignoffs
+                            );
+                            if (($gateCheck['ready'] ?? false) !== true) {
+                                $reasons = array_slice((array) ($gateCheck['blockers'] ?? []), 0, 5);
+                                throw new RuntimeException('阶段门未就绪，禁止批准：' . implode('；', $reasons));
+                            }
+                        }
+                        (new PdoRndProgramRepository(Database::pdo()))->decideGate(
+                            $programId,
+                            $decidePhase,
+                            $decideDecision,
+                            $decideSignoffs,
+                            (string) ($_POST['reviewer'] ?? (Auth::user()['name'] ?? '评审组')),
+                            (string) ($_POST['note'] ?? '')
+                        );
+                        $redirect = '/rnd/programs/' . $programId;
+                        Cui::flash('rnd_notice', '阶段门评审已记录');
+                        break;
+                    case '/rnd/programs/deliverable':
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        (new PdoRndProgramRepository(Database::pdo()))->updateDeliverable(
+                            $programId,
+                            (int) ($_POST['deliverable_id'] ?? 0),
+                            (string) ($_POST['status'] ?? ''),
+                            (string) ($_POST['owner'] ?? ''),
+                            (string) ($_POST['note'] ?? '')
+                        );
+                        $redirect = '/rnd/programs/' . $programId;
+                        Cui::flash('rnd_notice', '交付物状态已更新');
+                        break;
+                    case '/rnd/programs/discipline':
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        (new PdoRndProgramRepository(Database::pdo()))->updateDiscipline(
+                            $programId,
+                            (string) ($_POST['phase'] ?? ''),
+                            (string) ($_POST['discipline'] ?? ''),
+                            (string) ($_POST['status'] ?? ''),
+                            (string) ($_POST['owner'] ?? '')
+                        );
+                        $redirect = '/rnd/programs/' . $programId;
+                        Cui::flash('rnd_notice', '职能状态已更新');
+                        break;
+                    case '/rnd/programs/final-item':
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        $finalItemId = (int) ($_POST['item_id'] ?? 0);
+                        $finalItemStatus = (string) ($_POST['status'] ?? '');
+                        $finalItemOwner = (string) ($_POST['owner'] ?? '');
+                        $finalItemEvidence = (string) ($_POST['evidence'] ?? '');
+                        $finalItemNote = (string) ($_POST['note'] ?? '');
+                        // 状态机与证据/豁免校验由领域引擎统一裁决（HTTP 写路径不得绕过）。
+                        $finalItemContext = RndProgramPageData::engine();
+                        if (($finalItemContext['source'] ?? '') !== 'database') {
+                            throw new RuntimeException('程序数据不可用，无法校验 Final Item 状态迁移');
+                        }
+                        $finalItemContext['engine']->withFinalItemStatus(
+                            (string) $programId,
+                            (string) $finalItemId,
+                            $finalItemStatus,
+                            $finalItemOwner,
+                            $finalItemEvidence,
+                            $finalItemNote
+                        );
+                        (new PdoRndProgramRepository(Database::pdo()))->updateFinalItem(
+                            $programId,
+                            $finalItemId,
+                            $finalItemStatus,
+                            $finalItemOwner,
+                            $finalItemEvidence,
+                            $finalItemNote
+                        );
+                        if (!str_starts_with($redirect, '/rnd/final-items')) {
+                            $redirect = '/rnd/programs/' . $programId;
+                        }
+                        Cui::flash('rnd_notice', 'Final Design Item 状态已更新');
+                        break;
+                    default:
+                        throw new RuntimeException('未知研发管理操作');
+                }
+            } catch (Throwable $e) {
+                Cui::flash('rnd_error', UserError::message($e, '操作失败'));
+            }
+            header('Location: ' . Cui::url($redirect));
+            return;
+        }
+
         if ($path === '/files' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
@@ -1599,7 +2029,6 @@ final class CuiRouter
                 } elseif ($action === 'reply') {
                     $media = self::commentPostMedia();
                     $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', $media, (int) ($_POST['parent_id'] ?? 0), ((string) ($_POST['client_token'] ?? '')) ?: null);
-                    Cui::flash('comment_notice', '回复已发布');
                 } else {
                     $media = self::commentPostMedia();
                     $service->addComment($entityType, $entityId, $uid, (string) ($_POST['body'] ?? ''), 'text', $media, 0, ((string) ($_POST['client_token'] ?? '')) ?: null);

@@ -12,6 +12,8 @@ final class Rbac
         'seller' => ['catalog.view', 'listing.create', 'listing.view', 'order.view', 'settlement.view', 'bom.upload', 'trace.view', 'issue.view', 'issue.create'],
         'qc' => ['catalog.view', 'qc.report', 'order.view', 'trace.view', 'issue.view', 'issue.create'],
         'finance' => ['order.view', 'settlement.view', 'settlement.approve', 'trace.view', 'issue.view'],
+        'rd' => ['rnd.view', 'rnd.manage', 'npi.view', 'catalog.view', 'trace.view', 'issue.view', 'issue.create'],
+        'npi' => ['npi.view', 'npi.manage', 'rnd.view', 'catalog.view', 'trace.view', 'issue.view', 'issue.create'],
         'admin' => ['*'],
     ];
 
@@ -21,6 +23,8 @@ final class Rbac
         'seller' => '卖家',
         'qc' => '质检',
         'finance' => '财务',
+        'rd' => '研发',
+        'npi' => 'NPI 管理',
         'admin' => '管理员',
     ];
 

@@ -115,20 +115,20 @@ php bin/i18n-coverage.php --base=http://127.0.0.1:8091 --lang=en-US --out=/tmp/r
 
 ### 当前基线（2026-12-01 · UI 残留门禁口径）
 
-- 英文正文词条 **2841 条**（`i18n/phrases` + `i18n/phrases/extra`）；UI 词典 zh/en **136 键**；
+- 英文正文词条 **2862 条**（`i18n/phrases` + `i18n/phrases/extra`）；UI 词典 zh/en **149 键**；
 - `php bin/i18n-residual.php`（CLI 渲染 108 条路由，无需起服务）：
   - **UI 中文残留 = 0**（门禁退出码 0）；
   - 业务/演示数据残留（商品名、公司名、演示文案、状态机描述）单独统计约 151 条 → 属 P3 数据库多语言，不计入 UI 门禁；
 - 动态插值文案：`bin/i18n-extract.php` 的“含变量需改 t()” **0 个文件**（已改 `te('key', ['n'=>…])`，键在 13 语种中回退英文）；
 - 词典质量：`php bin/i18n-quality.php --lang=en-US` 阻断 **0**（同值/术语/中文残留/长键短值全 0）；
-- 非英语语种：**10 个机翻语种 + 繁體中文（简→繁转换）**，正文短语各 2841 条（`i18n/phrases/<locale>.php`），
-  UI 词典各 136 键；`bin/i18n-locale-audit.php --all` 逐语种全路由验收：词条覆盖 **100%**、UI 剩余中文 **0**；
+- 非英语语种：**10 个机翻语种 + 繁體中文（简→繁转换）**，正文短语各 2862 条（`i18n/phrases/<locale>.php`），
+  UI 词典各 149 键；`bin/i18n-locale-audit.php --all` 逐语种全路由验收：词条覆盖 **100%**、UI 剩余中文 **0**；
 - 机器翻译词库由 `bin/i18n-translate-*.php` 流水线生成（见 §4.1）；业务/演示数据（商品名、公司名、
   演示任务、规格值）仍属 P3，不随语种切换。
 
 ### 4.1 非中文正文翻译流水线（11 语种）
 
-正文短语只有一份中文源词条（en-US 词典 2841 条）。非中文语种用同一套任务包批量翻译：
+正文短语只有一份中文源词条（en-US 词典 2862 条）。非中文语种用同一套任务包批量翻译：
 
 ```bash
 php bin/i18n-translate-prepare.php --chunk=150    # 生成任务包 → storage/i18n/translate/source/

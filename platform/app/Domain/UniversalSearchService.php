@@ -52,6 +52,7 @@ final class UniversalSearchService
             'analytics' => ['label' => '运营数据', 'icon' => 'chart'],
             'supply_chain' => ['label' => '供应链', 'icon' => 'box'],
             'bom' => ['label' => 'BOM', 'icon' => 'file'],
+            'rnd' => ['label' => '研发', 'icon' => 'chip'],
         ];
     }
 
@@ -100,8 +101,9 @@ final class UniversalSearchService
             'analytics' => ['/analytics'],
             'supply_chain' => ['/supply-chain', '/inventory'],
             'bom' => ['/bom', '/bom/*'],
+            'rnd' => ['/rnd', '/rnd/*'],
         ];
-        $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation'];
+        $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation', 'rnd'];
         $rows = [];
         foreach (self::scopes() as $key => $meta) {
             $rows[] = ['scope' => $key, 'label' => $meta['label'], 'sections' => $sections[$key] ?? [], 'permission' => in_array($key, $restricted, true) ? '受限' : '公开/本人'];
@@ -335,6 +337,7 @@ final class UniversalSearchService
             'analytics' => $this->analytics($q, $viewer, $limit),
             'supply_chain' => $this->supplyChain($q, $viewer, $limit),
             'bom' => $this->bom($q, $viewer, $limit),
+            'rnd' => $this->rnd($q, $viewer, $limit),
             default => [],
         };
     }
@@ -534,6 +537,91 @@ final class UniversalSearchService
             $out[] = $this->item('bom', (string) ($row['id'] ?? ''), (string) ($row['name'] ?? ''), implode(' · ', $subtitle), '/bom/' . (int) ($row['id'] ?? 0), (string) ($row['status'] ?? ''));
         }
         return $out;
+    }
+
+    /**
+     * 研发 × 物料融合检索：研发程序/项目/需求/缺陷/发布/ODM 清单 +
+     * 物料主数据 + BOM。表不存在时逐项降级，不影响其它数据源。
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    private function rnd(string $q, ?array $viewer, int $limit): array
+    {
+        $role = (string) ($viewer['role'] ?? '');
+        if (!Rbac::can($role, 'rnd.view') && $role !== 'admin') {
+            return [];
+        }
+        $like = $this->like($q);
+        $per = max(4, min(12, $limit));
+        $out = [];
+        $rows = static function (callable $query): array {
+            try {
+                return (array) $query();
+            } catch (Throwable) {
+                return [];
+            }
+        };
+        $fetch = function (string $sql, array $params) use ($rows): array {
+            return $rows(function () use ($sql, $params): array {
+                $stmt = $this->pdo->prepare($sql);
+                $stmt->execute($params);
+                return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+            });
+        };
+
+        foreach ($fetch("SELECT id,program_no,name,industry,current_phase,customer,status,project_id
+                          FROM sc_rnd_program
+                          WHERE (program_no LIKE ? OR name LIKE ? OR customer LIKE ? OR pm_owner LIKE ? OR description LIKE ?)
+                          ORDER BY id DESC LIMIT " . $per, [$like, $like, $like, $like, $like]) as $row) {
+            $out[] = $this->item('rnd', 'program:' . (int) $row['id'], (string) ($row['name'] ?? ''), '研发程序 · ' . (string) ($row['program_no'] ?? '') . ' · ' . (string) ($row['industry'] ?? '') . ' · ' . (string) ($row['current_phase'] ?? ''), '/rnd/programs/' . (int) $row['id'], (string) ($row['status'] ?? ''), ['kind' => 'program']);
+        }
+        foreach ($fetch("SELECT id,project_no,name,project_type,stage,owner,status
+                          FROM sc_rnd_project
+                          WHERE (project_no LIKE ? OR name LIKE ? OR owner LIKE ? OR project_type LIKE ?)
+                          ORDER BY id DESC LIMIT " . $per, [$like, $like, $like, $like]) as $row) {
+            $out[] = $this->item('rnd', 'project:' . (int) $row['id'], (string) ($row['name'] ?? ''), '研发项目 · ' . (string) ($row['project_no'] ?? '') . ' · ' . (string) ($row['stage'] ?? '') . ' · ' . (string) ($row['owner'] ?? ''), '/rnd/projects/' . (int) $row['id'], (string) ($row['status'] ?? ''), ['kind' => 'project']);
+        }
+        foreach ($fetch("SELECT id,req_no,title,description,priority,status,owner,project_id
+                          FROM sc_rnd_requirement
+                          WHERE (req_no LIKE ? OR title LIKE ? OR description LIKE ? OR owner LIKE ?)
+                          ORDER BY id DESC LIMIT " . $per, [$like, $like, $like, $like]) as $row) {
+            $out[] = $this->item('rnd', 'requirement:' . (int) $row['id'], (string) ($row['title'] ?? ''), '研发需求 · ' . (string) ($row['req_no'] ?? '') . ' · ' . (string) ($row['priority'] ?? '') . ' · ' . (string) ($row['owner'] ?? ''), '/rnd/requirements?q=' . rawurlencode((string) ($row['req_no'] ?? '')), (string) ($row['status'] ?? ''), ['kind' => 'requirement']);
+        }
+        foreach ($fetch("SELECT id,defect_no,title,description,severity,status,owner,project_id
+                          FROM sc_rnd_defect
+                          WHERE (defect_no LIKE ? OR title LIKE ? OR description LIKE ? OR owner LIKE ?)
+                          ORDER BY id DESC LIMIT " . $per, [$like, $like, $like, $like]) as $row) {
+            $out[] = $this->item('rnd', 'defect:' . (int) $row['id'], (string) ($row['title'] ?? ''), '研发缺陷 · ' . (string) ($row['defect_no'] ?? '') . ' · ' . (string) ($row['severity'] ?? '') . ' · ' . (string) ($row['owner'] ?? ''), '/rnd/defects?q=' . rawurlencode((string) ($row['defect_no'] ?? '')), (string) ($row['status'] ?? ''), ['kind' => 'defect']);
+        }
+        foreach ($fetch("SELECT id,release_no,version,name,status,gate
+                          FROM sc_rnd_release
+                          WHERE (release_no LIKE ? OR version LIKE ? OR name LIKE ? OR gate LIKE ?)
+                          ORDER BY id DESC LIMIT " . $per, [$like, $like, $like, $like]) as $row) {
+            $out[] = $this->item('rnd', 'release:' . (int) $row['id'], (string) ($row['name'] ?? $row['version'] ?? ''), '研发发布 · ' . (string) ($row['release_no'] ?? '') . ' · v' . (string) ($row['version'] ?? '') . ' · ' . (string) ($row['gate'] ?? ''), '/rnd/releases?q=' . rawurlencode((string) ($row['release_no'] ?? '')), (string) ($row['status'] ?? ''), ['kind' => 'release']);
+        }
+        foreach ($fetch("SELECT id,program_id,stage,item_no,name,owner_discipline,status,owner
+                          FROM sc_rnd_final_item
+                          WHERE (name LIKE ? OR owner_discipline LIKE ? OR owner LIKE ? OR note LIKE ?)
+                          ORDER BY id DESC LIMIT " . $per, [$like, $like, $like, $like]) as $row) {
+            $out[] = $this->item('rnd', 'final:' . (int) $row['id'], (string) ($row['name'] ?? ''), 'ODM Final Item · ' . (string) ($row['stage'] ?? '') . ' · #' . (int) ($row['item_no'] ?? 0) . ' · ' . (string) ($row['owner_discipline'] ?? ''), '/rnd/final-items?q=' . rawurlencode((string) ($row['name'] ?? '')), (string) ($row['status'] ?? ''), ['kind' => 'final_item']);
+        }
+
+        // 物料主数据：研发选型可以直接在统一搜索里命中。
+        foreach ($fetch("SELECT id,part_no,name,brand,category,status
+                          FROM sc_material
+                          WHERE (part_no LIKE ? OR name LIKE ? OR brand LIKE ? OR category LIKE ? OR specs LIKE ?)
+                          ORDER BY id DESC LIMIT " . $per, [$like, $like, $like, $like, $like]) as $row) {
+            $part = (string) ($row['part_no'] ?? '');
+            $out[] = $this->item('rnd', 'material:' . (int) $row['id'], (string) ($row['name'] ?? $part), '研发物料 · ' . $part . ' · ' . (string) ($row['brand'] ?? '') . ' · ' . (string) ($row['category'] ?? ''), '/search?q=' . rawurlencode($part !== '' ? $part : (string) ($row['name'] ?? '')), (string) ($row['status'] ?? ''), ['kind' => 'material']);
+        }
+        // BOM：用程序/项目关联的 BOM 版本承载硬件结构基线。
+        foreach ($fetch("SELECT b.id,b.name,b.version,b.status,b.project_id,p.name AS project_name
+                          FROM bom b LEFT JOIN project p ON p.id=b.project_id
+                          WHERE (b.name LIKE ? OR b.version LIKE ? OR b.status LIKE ? OR p.name LIKE ?)
+                          ORDER BY b.id DESC LIMIT " . $per, [$like, $like, $like, $like]) as $row) {
+            $out[] = $this->item('rnd', 'bom:' . (int) $row['id'], (string) ($row['name'] ?? ''), '研发 BOM · ' . (string) ($row['project_name'] ?? '') . ' · v' . (string) ($row['version'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/bom/' . (int) $row['id'], (string) ($row['status'] ?? ''), ['kind' => 'bom']);
+        }
+        return array_slice($out, 0, $limit);
     }
 
     /** @return array<int,array<string,mixed>> */

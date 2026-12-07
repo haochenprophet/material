@@ -141,7 +141,15 @@ foreach (['/issues/new','/issues/board','/issues/overview','/issues/report','/is
 check('盈利驾驶舱无正 tabindex', preg_match('/tabindex="[1-9]/', $profitability) === 0);
 $comments = render('/comments?entity_type=material&entity_id=p1');
 check('评论页 h1', substr_count($comments, '<h1') === 1);
-check('评论多媒体入口', str_contains($comments, '文字、图片、视频、文件、表情与超链接'));
+$_SESSION['auth_user'] = ['id' => 1, 'account' => 'admin', 'name' => '管理员', 'role' => 'admin'];
+ob_start();
+$entityType = 'material';
+$entityId = 'p1';
+$commentEntityLabel = 'Demo';
+$comments = ['count' => 0];
+require PLATFORM_PATH . '/views/components/comment-composer.php';
+$composer = (string) ob_get_clean();
+check('评论多媒体入口', str_contains($composer, 'name="attachments[]"') && str_contains($composer, 'data-emoji-open'));
 $files = render('/files');
 check('文件管理页 h1', substr_count($files, '<h1') === 1);
 check('文件管理登录提示', str_contains($files, '文件管理') && str_contains($files, '请先登录'));

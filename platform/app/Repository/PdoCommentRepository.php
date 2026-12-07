@@ -245,4 +245,66 @@ final class PdoCommentRepository
         $stmt->execute([$entityType, $entityId]);
         return (int) $stmt->fetchColumn();
     }
+
+    /**
+     * 评论统计：总数 / 主评论 / 回复 / 参与用户 / 点赞 / 最新时间。
+     *
+     * @return array{total:int,roots:int,replies:int,users:int,likes:int,latest:string}
+     */
+    public function stats(string $entityType, string $entityId): array
+    {
+        $stmt = $this->pdo->prepare("SELECT COUNT(*) AS total, COALESCE(SUM(parent_id=0),0) AS roots, COALESCE(SUM(parent_id>0),0) AS replies, COUNT(DISTINCT user_id) AS users, COALESCE(SUM(like_count),0) AS likes, MAX(created_at) AS latest FROM sc_comment WHERE entity_type=? AND entity_id=? AND status='visible'");
+        $stmt->execute([$entityType, $entityId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+        return [
+            'total' => (int) ($row['total'] ?? 0),
+            'roots' => (int) ($row['roots'] ?? 0),
+            'replies' => (int) ($row['replies'] ?? 0),
+            'users' => (int) ($row['users'] ?? 0),
+            'likes' => (int) ($row['likes'] ?? 0),
+            'latest' => (string) ($row['latest'] ?? ''),
+        ];
+    }
+
+    /**
+     * 评论搜索：正文 LIKE + 数字关键词按用户 ID 精确匹配；回复带父评论摘要，便于定位上下文。
+     *
+     * @return array{items:array<int,array<string,mixed>>,count:int}
+     */
+    public function search(string $entityType, string $entityId, string $q, int $limit = 50, int $userId = 0): array
+    {
+        $q = trim($q);
+        if ($q === '') { return ['items' => [], 'count' => 0]; }
+        $limit = max(1, min(100, $limit));
+        $keyword = trim(str_replace(['%', '_', '\\'], '', $q));
+        if ($keyword === '') { return ['items' => [], 'count' => 0]; }
+        $where = "(c.entity_type=? AND c.entity_id=? AND c.status='visible') AND (c.body LIKE ?";
+        $whereArgs = [$entityType, $entityId, '%' . $keyword . '%'];
+        if (preg_match('/^\d{1,18}$/', $q) === 1) {
+            $where .= ' OR c.user_id=?';
+            $whereArgs[] = (int) $q;
+        }
+        $where .= ')';
+
+        $countStmt = $this->pdo->prepare('SELECT COUNT(*) FROM sc_comment c WHERE ' . $where);
+        $countStmt->execute($whereArgs);
+        $total = (int) $countStmt->fetchColumn();
+
+        $sql = "SELECT c.*, (lk.id IS NOT NULL) AS liked, p.body AS parent_body, p.user_id AS parent_user_id
+                FROM sc_comment c
+                LEFT JOIN sc_comment_like lk ON lk.comment_id=c.id AND lk.user_id=?
+                LEFT JOIN sc_comment p ON p.id=c.parent_id AND p.status='visible'
+                WHERE {$where}
+                ORDER BY c.id DESC LIMIT {$limit}";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(array_merge([$userId], $whereArgs));
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        foreach ($rows as &$r) {
+            $r['media'] = $r['media_json'] !== null ? (json_decode((string) $r['media_json'], true) ?: []) : [];
+            unset($r['media_json']);
+            $r['liked'] = (int) $r['liked'] > 0;
+        }
+        unset($r);
+        return ['items' => $rows, 'count' => $total];
+    }
 }

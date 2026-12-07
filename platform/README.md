@@ -23,6 +23,9 @@ php -d upload_max_filesize=50M -d post_max_size=60M -d max_file_uploads=20 -S 12
 | `seller@demo` | 卖家 |
 | `qc@demo` | 质检 |
 | `finance@demo` | 财务 |
+| `rd@demo` | 研发 |
+| `npi@demo` | NPI 管理 |
+| `dbadmin@demo` | 数据库管理员（等价 admin） |
 | `admin@demo` | 管理员 |
 
 未登录访问订单/卖家/质检/后台会 302 到登录；无权限返回 403。权限矩阵见 [`docs/RBAC.md`](docs/RBAC.md)。

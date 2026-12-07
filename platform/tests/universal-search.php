@@ -50,6 +50,13 @@ $pdo->exec("CREATE TABLE shipment (id INTEGER PRIMARY KEY AUTOINCREMENT, shipmen
 $pdo->exec("CREATE TABLE bom (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER, name TEXT, version TEXT, status TEXT, created_by INTEGER)");
 $pdo->exec("CREATE TABLE project (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)");
 $pdo->exec("CREATE TABLE bom_line (id INTEGER PRIMARY KEY AUTOINCREMENT, bom_id INTEGER, part_number TEXT, component_name TEXT, brand_text TEXT, note TEXT)");
+$pdo->exec("CREATE TABLE sc_material (id INTEGER PRIMARY KEY AUTOINCREMENT, part_no TEXT, name TEXT, category TEXT, brand TEXT, unit TEXT, specs TEXT, lifecycle TEXT, moq REAL, reference_price REAL, image_path TEXT, status TEXT)");
+$pdo->exec("CREATE TABLE sc_rnd_program (id INTEGER PRIMARY KEY AUTOINCREMENT, program_no TEXT, name TEXT, industry TEXT, current_phase TEXT, customer TEXT, status TEXT, project_id INTEGER, description TEXT, pm_owner TEXT)");
+$pdo->exec("CREATE TABLE sc_rnd_project (id INTEGER PRIMARY KEY AUTOINCREMENT, project_no TEXT, name TEXT, project_type TEXT, stage TEXT, owner TEXT, status TEXT)");
+$pdo->exec("CREATE TABLE sc_rnd_requirement (id INTEGER PRIMARY KEY AUTOINCREMENT, req_no TEXT, title TEXT, description TEXT, priority TEXT, status TEXT, owner TEXT, project_id INTEGER)");
+$pdo->exec("CREATE TABLE sc_rnd_defect (id INTEGER PRIMARY KEY AUTOINCREMENT, defect_no TEXT, title TEXT, description TEXT, severity TEXT, status TEXT, owner TEXT, project_id INTEGER)");
+$pdo->exec("CREATE TABLE sc_rnd_release (id INTEGER PRIMARY KEY AUTOINCREMENT, release_no TEXT, version TEXT, name TEXT, status TEXT, gate TEXT)");
+$pdo->exec("CREATE TABLE sc_rnd_final_item (id INTEGER PRIMARY KEY AUTOINCREMENT, program_id INTEGER, stage TEXT, item_no INTEGER, name TEXT, owner_discipline TEXT, status TEXT, owner TEXT, note TEXT)");
 $pdo->exec("INSERT INTO sc_rfq (rfq_no,requirement_no,title,status,deadline,buyer_id) VALUES ('RFQ-A','REQ-A','连接器年度采购','open','2026-12-31',7),('RFQ-B','REQ-B','连接器保密需求','draft','2026-12-31',8)");
 $pdo->exec("INSERT INTO sc_demand_profile (rfq_no,buyer_id,buyer_name,review_status) VALUES ('RFQ-A',7,'采购张工','approved'),('RFQ-B',8,'其它买家','pending')");
 $pdo->exec("INSERT INTO sc_supplier (code,name,supplier_type,status,rating,lead_days,email,phone,note) VALUES ('S1','华强北连接器','manufacturer','active',4.8,3,'s1@example.com','13800000001','连接器')");
@@ -72,6 +79,13 @@ $pdo->exec("INSERT INTO shipment (shipment_no,order_id,type,carrier,tracking_no,
 $pdo->exec("INSERT INTO bom (project_id,name,version,status,created_by) VALUES (1,'BOM CONNECTOR','v1','active',7)");
 $pdo->exec("INSERT INTO project (name) VALUES ('连接器项目')");
 $pdo->exec("INSERT INTO bom_line (bom_id,part_number,component_name,brand_text,note) VALUES (1,'CONNECTOR-1','CONNECTOR part','TE','CONNECTOR line')");
+$pdo->exec("INSERT INTO sc_material (part_no,name,category,brand,unit,specs,status) VALUES ('CONNECTOR-RND','RND CONNECTOR material','connector','TE','pcs','spec','active')");
+$pdo->exec("INSERT INTO sc_rnd_program (program_no,name,industry,current_phase,customer,status,project_id,description,pm_owner) VALUES ('RDP-1','RND CONNECTOR PROGRAM','electronics','evt','Customer','active',1,'connector program','Owner')");
+$pdo->exec("INSERT INTO sc_rnd_project (project_no,name,project_type,stage,owner,status) VALUES ('RDPROJ-1','RND CONNECTOR project','npi','development','Owner','active')");
+$pdo->exec("INSERT INTO sc_rnd_requirement (req_no,title,description,priority,status,owner,project_id) VALUES ('RDREQ-1','CONNECTOR requirement','connector requirement','p1','approved','Owner',1)");
+$pdo->exec("INSERT INTO sc_rnd_defect (defect_no,title,description,severity,status,owner,project_id) VALUES ('RDDEF-1','CONNECTOR defect','connector defect','major','open','Owner',1)");
+$pdo->exec("INSERT INTO sc_rnd_release (release_no,version,name,status,gate) VALUES ('RDREL-1','v1','CONNECTOR release','draft','evt')");
+$pdo->exec("INSERT INTO sc_rnd_final_item (program_id,stage,item_no,name,owner_discipline,status,owner,note) VALUES (1,'evt',1,'CONNECTOR final item','ee','not_started','Owner','connector')");
 $pdo->exec("INSERT INTO sc_material_quality_issue (rule_code,severity,detail,status) VALUES ('QC-1','high','连接器虚焊','open')");
 $pdo->exec("INSERT INTO sc_demand_notification (user_id,rfq_no,notice_type,title,message,status) VALUES (7,'RFQ-A','submitted','需求提交','连接器需求已提交','unread')");
 $pdo->exec("INSERT INTO sc_buyer_profile (enterprise_id,procurement_categories,procurement_note) VALUES (1,'连接器/电阻','搜索测试买家')");
@@ -151,6 +165,10 @@ $supplyTitles = array_map(static fn (array $item): string => (string) ($item['ti
 us_check('供应链项目/库存/批次/发货搜索', ($supply['total'] ?? 0) >= 3 && in_array('CONNECTOR-INV', $supplyTitles, true) && in_array('SHIP-CONNECTOR', $supplyTitles, true) && ($service->search('CONNECTOR', 'supply_chain', $buyer, 10)['total'] ?? -1) === 0);
 $bom = $service->search('CONNECTOR', 'bom', $buyer, 10);
 us_check('BOM 料号/项目搜索', ($bom['total'] ?? 0) === 1 && str_contains((string) ($bom['items'][0]['title'] ?? ''), 'BOM CONNECTOR') && ($service->search('CONNECTOR', 'bom', $other, 10)['total'] ?? -1) === 0);
+$rnd = $service->search('CONNECTOR', 'rnd', $admin, 30);
+$rndTitles = array_map(static fn (array $item): string => (string) ($item['title'] ?? ''), (array) ($rnd['items'] ?? []));
+us_check('研发×物料融合搜索', ($rnd['total'] ?? 0) >= 4 && in_array('RND CONNECTOR PROGRAM', $rndTitles, true) && in_array('RND CONNECTOR material', $rndTitles, true) && in_array('BOM CONNECTOR', $rndTitles, true));
+us_check('研发搜索权限', ($service->search('CONNECTOR', 'rnd', $buyer, 10)['total'] ?? -1) === 0);
 $project = $service->search('国产化', 'projects', $admin, 10);
 us_check('项目搜索仅管理员', ($project['total'] ?? 0) === 1 && ($service->search('国产化', 'projects', $buyer, 10)['total'] ?? 0) === 0);
 $all = $service->search('连接器', 'all', $buyer, 10);
