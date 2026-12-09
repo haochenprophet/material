@@ -41,6 +41,8 @@ echo '<style>
 .home-fold[open] .home-fold-open{display:none}
 .home-fold[open] .home-fold-shut{display:inline}
 .home-fold[open]>.cat-hub-grid{margin-top:4px}
+.cat-hub-spec-wrap{position:relative;margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,113,227,.12)}
+.cat-hub-spec-wrap .cat-hub-head{margin-bottom:10px}
 @media(max-width:980px){.supply-ad-stats{flex:1 1 100%;justify-content:flex-start;order:3}.supply-ad-actions{margin-left:auto}}
 @media(max-width:620px){.supply-ad{padding:13px}.supply-ad-inner{gap:10px}.supply-ad-title{font-size:16px}.supply-ad-stats{gap:5px}.supply-ad-stat{min-width:0;flex:1;padding:6px 5px}.supply-ad-stat strong{font-size:16px}.supply-ad-stat span{font-size:8.5px;white-space:normal}.supply-ad-actions{width:100%;margin:2px 0 0;flex:0 0 auto}.supply-ad-actions .supply-ad-cta{flex:0 0 auto;margin:0}}
 </style>';
@@ -77,22 +79,9 @@ foreach ($categories as $key => $c) {
 echo '</div>';
 echo '<div class="cat-hub-foot"><span><b>' . count($categories) . '</b> 个品类</span><span><b>' . number_format($categoryTotal) . '</b> 条旧库样本</span><span>价格为演示参考 · 支持 BOM 配单</span></div>';
 echo '</details>';
-echo '</section>';
 
-if (Auth::check() && (string) (Auth::user()['role'] ?? '') === 'buyer' && Database::configured()) {
-    $homeOverview = null;
-    try { $homeOverview = (new BuyerAccountOverviewService(Database::pdo()))->overview((int) Auth::id()); } catch (Throwable) {}
-    if (is_array($homeOverview)) {
-        echo '<section class="home-next" aria-labelledby="home-next-title"><div class="home-next-main"><span class="cat-kicker">YOUR NEXT STEP</span><h2 id="home-next-title">继续你的采购</h2><p>';
-        echo '待完善需求 <b>' . (int) $homeOverview['pending_demands'] . '</b> · 待处理报价 <b>' . (int) $homeOverview['pending_quotes'] . '</b> · 进行中订单 <b>' . (int) $homeOverview['active_orders'] . '</b> · 待支付 <b>' . (int) $homeOverview['pending_payments'] . '</b>';
-        echo '</p>';
-        if (($homeOverview['latest_demand']['title'] ?? '') !== '') { echo '<div class="home-next-latest">最近需求：<a href="/demands?tab=mine&rfq_no=' . rawurlencode((string) $homeOverview['latest_demand']['rfq_no']) . '">' . CuiHtml::e((string) $homeOverview['latest_demand']['title']) . '</a><span>' . CuiHtml::e((string) ($homeOverview['latest_demand']['status'] ?? '')) . '</span></div>'; }
-        echo '</div><div class="home-next-actions"><a class="btn btn-primary" href="' . Cui::url((string) $homeOverview['next']['href']) . '">' . CuiHtml::e((string) $homeOverview['next']['label']) . ' →</a><a class="btn" href="' . Cui::url('/search') . '">继续找料</a></div></section>';
-    }
-}
-
-/* 按规格找料：每类取旧库样本中最高频的规格特征，点一下直达已筛选品类页 */
-echo '<details class="spec-quick home-fold" id="spec-fold"><summary class="spec-quick-head home-fold-summary"><div><h2 id="spec-quick-head">按规格找料</h2><p>24 个大类的高频规格特征，点击直接进入已筛选结果，省去逐层点选<span class="home-fold-state"><span class="home-fold-open">展开</span><span class="home-fold-shut">收起</span><i aria-hidden="true"></i></span></p></div></summary>';
+echo '<div class="cat-hub-spec-wrap">';
+echo '<details class="home-fold" id="spec-fold"><summary class="cat-hub-head home-fold-summary"><div><span class="cat-kicker">规格寻料 · SPEC HUB</span><h2 id="spec-quick-head">按规格找料</h2><p>24 个大类的高频规格特征，点击直接进入已筛选结果，省去逐层点选<span class="home-fold-state"><span class="home-fold-open">展开</span><span class="home-fold-shut">收起</span><i aria-hidden="true"></i></span></p></div></summary>';
 echo '<div class="spec-quick-grid">';
 foreach ($categories as $key => $c) {
     $visual = MaterialCategory::visual((string) $key);
@@ -119,6 +108,22 @@ foreach ($categories as $key => $c) {
     echo '</div></article>';
 }
 echo '</div></details>';
+echo '</div>';
+echo '</section>';
+
+if (Auth::check() && (string) (Auth::user()['role'] ?? '') === 'buyer' && Database::configured()) {
+    $homeOverview = null;
+    try { $homeOverview = (new BuyerAccountOverviewService(Database::pdo()))->overview((int) Auth::id()); } catch (Throwable) {}
+    if (is_array($homeOverview)) {
+        echo '<section class="home-next" aria-labelledby="home-next-title"><div class="home-next-main"><span class="cat-kicker">YOUR NEXT STEP</span><h2 id="home-next-title">继续你的采购</h2><p>';
+        echo '待完善需求 <b>' . (int) $homeOverview['pending_demands'] . '</b> · 待处理报价 <b>' . (int) $homeOverview['pending_quotes'] . '</b> · 进行中订单 <b>' . (int) $homeOverview['active_orders'] . '</b> · 待支付 <b>' . (int) $homeOverview['pending_payments'] . '</b>';
+        echo '</p>';
+        if (($homeOverview['latest_demand']['title'] ?? '') !== '') { echo '<div class="home-next-latest">最近需求：<a href="/demands?tab=mine&rfq_no=' . rawurlencode((string) $homeOverview['latest_demand']['rfq_no']) . '">' . CuiHtml::e((string) $homeOverview['latest_demand']['title']) . '</a><span>' . CuiHtml::e((string) ($homeOverview['latest_demand']['status'] ?? '')) . '</span></div>'; }
+        echo '</div><div class="home-next-actions"><a class="btn btn-primary" href="' . Cui::url((string) $homeOverview['next']['href']) . '">' . CuiHtml::e((string) $homeOverview['next']['label']) . ' →</a><a class="btn" href="' . Cui::url('/search') . '">继续找料</a></div></section>';
+    }
+}
+
+/* 按规格找料已并入品类域，位于品类折叠下方 */
 
 echo '<section class="role-portals" aria-labelledby="role-heading">';
 echo '<div class="role-head"><div><span class="cat-kicker">TRADE ROLES</span><h2 id="role-heading">让每一种角色都更快成交</h2><p>买家、卖家、企业、商家共用一套物料数据、报价与履约基础设施。</p></div><a class="link" href="' . Cui::url('/shops') . '">进入物料商城 →</a></div>';
