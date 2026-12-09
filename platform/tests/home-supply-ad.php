@@ -18,7 +18,9 @@ $check('广告条包含三组价值指标', str_contains($home, '120+') && str_c
 $check('广告条提供商家入驻与用户注册入口', str_contains($home, "Cui::url('/merchant')") && str_contains($home, "Cui::url('/register')") && str_contains($home, '商家入驻') && str_contains($home, '用户注册'));
 $check('注册按钮与入驻按钮同款并排在下方', str_contains($home, 'supply-ad-actions') && str_contains($home, 'flex-direction:column') && !str_contains($home, 'supply-ad-cta-secondary') && strpos($home, "Cui::url('/register')") > strpos($home, "Cui::url('/merchant')"));
 $check('注册与入驻按钮箭头一致', str_contains($home, '用户注册 →') && str_contains($home, '商家入驻 →'));
-$check('广告条位于搜索框后、品类头前', strpos($home, "echo '<section class=\"supply-ad\"") > strpos($home, "echo '<form class=\"cat-hub-search") && strpos($home, "echo '<section class=\"supply-ad\"") < strpos($home, "echo '<div class=\"cat-hub-head\""));
+$check('品类与规格默认折叠', preg_match('/<details class="home-fold" id="category-fold"(?![^>]*\bopen\b)/', $home) === 1 && preg_match('/<details class="spec-quick home-fold" id="spec-fold"(?![^>]*\bopen\b)/', $home) === 1 && str_contains($home, 'home-fold-state') && str_contains($home, 'home-fold-summary'));
+$check('品类与规格均可展开收起', str_contains($home, 'id="category-fold"') && str_contains($home, 'id="spec-fold"') && str_contains($home, '展开') && str_contains($home, '收起'));
+$check('广告条位于搜索框后、品类头前', strpos($home, "echo '<section class=\"supply-ad\"") > strpos($home, "echo '<form class=\"cat-hub-search") && strpos($home, "echo '<section class=\"supply-ad\"") < strpos($home, "echo '<details class=\"home-fold\" id=\"category-fold\""));
 $check('广告条声明买卖双向', str_contains($home, '买家可卖、卖家可买'));
 $check('原底部统计卡保留', str_contains($home, "'class' => 'trust-card'") && str_contains($home, 'grid3'));
 

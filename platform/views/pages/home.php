@@ -30,6 +30,17 @@ echo '<style>
 .supply-ad-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 118px}
 .supply-ad-cta{width:100%;background:#fff;border-color:#fff;color:#1e3a8a;box-shadow:0 5px 16px rgba(0,0,0,.12);justify-content:center}
 .supply-ad-cta:hover{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+.home-fold{display:block}
+.home-fold>.home-fold-summary{list-style:none;cursor:pointer;user-select:none}
+.home-fold>.home-fold-summary::-webkit-details-marker{display:none}
+.home-fold>.home-fold-summary:hover .home-fold-state{background:#dbeafe}
+.home-fold-state{display:inline-flex;align-items:center;gap:5px;margin-left:5px;padding:2px 7px;border:1px solid #dbeafe;border-radius:999px;background:#eff6ff;color:#1e40af;font-size:9px;font-weight:800;white-space:nowrap;vertical-align:middle}
+.home-fold-state i{width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.home-fold[open] .home-fold-state i{transform:rotate(-135deg)}
+.home-fold-shut{display:none}
+.home-fold[open] .home-fold-open{display:none}
+.home-fold[open] .home-fold-shut{display:inline}
+.home-fold[open]>.cat-hub-grid{margin-top:4px}
 @media(max-width:980px){.supply-ad-stats{flex:1 1 100%;justify-content:flex-start;order:3}.supply-ad-actions{margin-left:auto}}
 @media(max-width:620px){.supply-ad{padding:13px}.supply-ad-inner{gap:10px}.supply-ad-title{font-size:16px}.supply-ad-stats{gap:5px}.supply-ad-stat{min-width:0;flex:1;padding:6px 5px}.supply-ad-stat strong{font-size:16px}.supply-ad-stat span{font-size:8.5px;white-space:normal}.supply-ad-actions{width:100%;margin:2px 0 0;flex:0 0 auto}.supply-ad-actions .supply-ad-cta{flex:0 0 auto;margin:0}}
 </style>';
@@ -47,7 +58,7 @@ echo '<div class="supply-ad-copy"><span class="supply-ad-kicker">源头工厂 ·
 echo '<div class="supply-ad-stats"><div class="supply-ad-stat"><strong>120+</strong><span>源头工厂/机构</span></div><div class="supply-ad-stat"><strong>1,200+</strong><span>活跃买家</span></div><div class="supply-ad-stat"><strong>100%</strong><span>货值 ≥5,000 元批次全检</span></div></div>';
 echo '<div class="supply-ad-actions"><a class="btn supply-ad-cta" href="' . Cui::url('/merchant') . '">商家入驻 →</a><a class="btn supply-ad-cta" href="' . Cui::url('/register') . '">用户注册 →</a></div>';
 echo '</div></section>';
-echo '<div class="cat-hub-head"><div><span class="cat-kicker">品类寻料 · CATEGORY HUB</span><h2>按品类快速找料</h2><p>24 个物料大类，覆盖 25,270 条旧库样本；按商家、价格、交期、参数快速缩小范围。</p></div><a class="link" href="' . Cui::url('/search') . '">全站搜索 →</a></div>';
+echo '<details class="home-fold" id="category-fold"><summary class="cat-hub-head home-fold-summary"><div><span class="cat-kicker">品类寻料 · CATEGORY HUB</span><h2>按品类快速找料</h2><p>24 个物料大类，覆盖 25,270 条旧库样本；按商家、价格、交期、参数快速缩小范围。<span class="home-fold-state"><span class="home-fold-open">展开</span><span class="home-fold-shut">收起</span><i aria-hidden="true"></i></span></p></div><a class="link" href="' . Cui::url('/search') . '">全站搜索 →</a></summary>';
 echo '<div class="cat-hub-grid">';
 foreach ($categories as $key => $c) {
     $visual = MaterialCategory::visual((string) $key);
@@ -65,6 +76,7 @@ foreach ($categories as $key => $c) {
 }
 echo '</div>';
 echo '<div class="cat-hub-foot"><span><b>' . count($categories) . '</b> 个品类</span><span><b>' . number_format($categoryTotal) . '</b> 条旧库样本</span><span>价格为演示参考 · 支持 BOM 配单</span></div>';
+echo '</details>';
 echo '</section>';
 
 if (Auth::check() && (string) (Auth::user()['role'] ?? '') === 'buyer' && Database::configured()) {
@@ -80,8 +92,7 @@ if (Auth::check() && (string) (Auth::user()['role'] ?? '') === 'buyer' && Databa
 }
 
 /* 按规格找料：每类取旧库样本中最高频的规格特征，点一下直达已筛选品类页 */
-echo '<section class="spec-quick" aria-labelledby="spec-quick-head">';
-echo '<div class="spec-quick-head"><h2 id="spec-quick-head">按规格找料</h2><p>24 个大类的高频规格特征，点击直接进入已筛选结果，省去逐层点选</p></div>';
+echo '<details class="spec-quick home-fold" id="spec-fold"><summary class="spec-quick-head home-fold-summary"><div><h2 id="spec-quick-head">按规格找料</h2><p>24 个大类的高频规格特征，点击直接进入已筛选结果，省去逐层点选<span class="home-fold-state"><span class="home-fold-open">展开</span><span class="home-fold-shut">收起</span><i aria-hidden="true"></i></span></p></div></summary>';
 echo '<div class="spec-quick-grid">';
 foreach ($categories as $key => $c) {
     $visual = MaterialCategory::visual((string) $key);
@@ -107,7 +118,7 @@ foreach ($categories as $key => $c) {
     }
     echo '</div></article>';
 }
-echo '</div></section>';
+echo '</div></details>';
 
 echo '<section class="role-portals" aria-labelledby="role-heading">';
 echo '<div class="role-head"><div><span class="cat-kicker">TRADE ROLES</span><h2 id="role-heading">让每一种角色都更快成交</h2><p>买家、卖家、企业、商家共用一套物料数据、报价与履约基础设施。</p></div><a class="link" href="' . Cui::url('/shops') . '">进入物料商城 →</a></div>';
