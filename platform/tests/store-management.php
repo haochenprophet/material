@@ -27,6 +27,8 @@ $check('店铺成员与店铺级访问', str_contains($router, '/seller/store/st
 $check('店铺履约页与物流聚合', str_contains($router, '/seller/store/fulfillment') && str_contains((string) file_get_contents($root . '/views/pages/store-fulfillment.php'), 'shipment_no') && str_contains($service, 'fulfillmentSummary') && str_contains($service, 'public function shipments'));
 $followSql = (string) preg_replace('/^--.*$/m', '', (string) file_get_contents($root . '/database/143_store_follow.sql'));
 $check('店铺关注与软状态切换', str_contains($router, '/follow') && str_contains($service, 'toggleFollow') && str_contains($shop, '/follow') && str_contains($followSql, 'status') && preg_match('/\bDELETE\b/i', $followSql) !== 1);
+$afterSalesSql = (string) preg_replace('/^--.*$/m', '', (string) file_get_contents($root . '/database/079_after_sales_case.sql'));
+$check('店铺售后工单聚合', str_contains($router, '/seller/store/after-sales') && str_contains($service, 'afterSalesSummary') && str_contains($service, 'public function afterSales') && str_contains((string) file_get_contents($root . '/views/pages/store-after-sales.php'), 'afterSales') && str_contains($afterSalesSql, 'CREATE TABLE IF NOT EXISTS sc_after_sales_case'));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));

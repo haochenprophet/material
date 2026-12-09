@@ -299,6 +299,66 @@ final class StoreManagementService
         return $this->followState($storeId, $userId);
     }
 
+    /** @return array<string,mixed> 店铺售后汇总。 */
+    public function afterSalesSummary(int $storeId): array
+    {
+        $out = ['total' => 0, 'open' => 0, 'refunded' => 0, 'amount' => 0.0, 'by_status' => []];
+        $code = $this->sellerCode($storeId);
+        if ($code === '') { return $out; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT status,COUNT(*) AS c,COALESCE(SUM(amount),0) AS amount FROM sc_after_sales_case WHERE seller_code=? GROUP BY status');
+            $stmt->execute([$code]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) {
+                $status = (string) ($r['status'] ?? 'unknown');
+                $count = (int) ($r['c'] ?? 0);
+                $out['by_status'][$status] = $count;
+                $out['total'] += $count;
+                $out['amount'] += (float) ($r['amount'] ?? 0);
+                if (in_array($status, ['pending', 'reviewing', 'approved'], true)) { $out['open'] += $count; }
+                if ($status === 'refunded') { $out['refunded'] += $count; }
+            }
+        } catch (Throwable) {}
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> 店铺售后工单。 */
+    public function afterSales(int $storeId, string $status = '', int $limit = 50): array
+    {
+        $code = $this->sellerCode($storeId);
+        if ($code === '') { return []; }
+        $allowed = ['pending', 'reviewing', 'approved', 'rejected', 'refunded', 'closed', 'cancelled'];
+        try {
+            $limit = max(1, min(100, $limit));
+            if (in_array($status, $allowed, true)) {
+                $stmt = $this->pdo->prepare('SELECT case_no,order_no,type,reason,status,priority,amount,refund_amount,currency,created_at FROM sc_after_sales_case WHERE seller_code=? AND status=? ORDER BY id DESC LIMIT ' . $limit);
+                $stmt->execute([$code, $status]);
+            } else {
+                $stmt = $this->pdo->prepare('SELECT case_no,order_no,type,reason,status,priority,amount,refund_amount,currency,created_at FROM sc_after_sales_case WHERE seller_code=? ORDER BY id DESC LIMIT ' . $limit);
+                $stmt->execute([$code]);
+            }
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** @return string 店铺 seller_code，用于售后/供应商维度。 */
+    private function sellerCode(int $storeId): string
+    {
+        if ($storeId < 1) { return ''; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT merchant_code FROM merchant_profile WHERE store_id=? LIMIT 1');
+            $stmt->execute([$storeId]);
+            $code = trim((string) ($stmt->fetchColumn() ?: ''));
+            if ($code !== '') { return $code; }
+            $stmt = $this->pdo->prepare('SELECT code FROM sc_supplier WHERE store_id=? LIMIT 1');
+            $stmt->execute([$storeId]);
+            return trim((string) ($stmt->fetchColumn() ?: ''));
+        } catch (Throwable) {
+            return '';
+        }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
