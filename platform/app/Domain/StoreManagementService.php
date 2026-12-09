@@ -80,6 +80,53 @@ final class StoreManagementService
         }
     }
 
+    /** @return array<string,mixed> 店铺订单汇总。 */
+    public function orderSummary(int $storeId): array
+    {
+        $out = ['total' => 0, 'gmv' => 0.0, 'paid' => 0.0, 'by_status' => []];
+        if ($storeId < 1) { return $out; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT org_id FROM store WHERE id=? LIMIT 1');
+            $stmt->execute([$storeId]);
+            $orgId = (int) ($stmt->fetchColumn() ?: 0);
+            if ($orgId < 1) { return $out; }
+            $stmt = $this->pdo->prepare('SELECT status,COUNT(*) AS c,COALESCE(SUM(total),0) AS amount,COALESCE(SUM(paid_amount),0) AS paid FROM sales_order WHERE seller_org_id=? GROUP BY status');
+            $stmt->execute([$orgId]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) {
+                $status = (string) ($r['status'] ?? 'unknown');
+                $out['by_status'][$status] = (int) ($r['c'] ?? 0);
+                $out['total'] += (int) ($r['c'] ?? 0);
+                $out['gmv'] += (float) ($r['amount'] ?? 0);
+                $out['paid'] += (float) ($r['paid'] ?? 0);
+            }
+        } catch (Throwable) {}
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> 店铺订单，可按状态筛选。 */
+    public function orders(int $storeId, string $status = '', int $limit = 50): array
+    {
+        if ($storeId < 1) { return []; }
+        $allowed = ['pending_payment', 'paid', 'confirmed', 'shipped', 'received', 'completed', 'cancelled', 'refunded'];
+        try {
+            $stmt = $this->pdo->prepare('SELECT org_id FROM store WHERE id=? LIMIT 1');
+            $stmt->execute([$storeId]);
+            $orgId = (int) ($stmt->fetchColumn() ?: 0);
+            if ($orgId < 1) { return []; }
+            $limit = max(1, min(100, $limit));
+            if (in_array($status, $allowed, true)) {
+                $stmt = $this->pdo->prepare('SELECT order_no,status,total,paid_amount,currency,created_at,completed_at FROM sales_order WHERE seller_org_id=? AND status=? ORDER BY id DESC LIMIT ' . $limit);
+                $stmt->execute([$orgId, $status]);
+            } else {
+                $stmt = $this->pdo->prepare('SELECT order_no,status,total,paid_amount,currency,created_at,completed_at FROM sales_order WHERE seller_org_id=? ORDER BY id DESC LIMIT ' . $limit);
+                $stmt->execute([$orgId]);
+            }
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
