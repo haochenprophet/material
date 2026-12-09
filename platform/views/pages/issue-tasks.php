@@ -16,6 +16,8 @@ $filters = [
     'person' => trim((string) ($_GET['person'] ?? '')),
     'status' => trim((string) ($_GET['status'] ?? '')),
     'due' => trim((string) ($_GET['due'] ?? '')),
+    'state' => trim((string) ($_GET['state'] ?? '')),
+    'assigned' => trim((string) ($_GET['assigned'] ?? '')),
 ];
 $data = [
     'items' => [], 'summary' => ['total' => 0, 'open' => 0, 'overdue' => 0, 'unassigned' => 0, 'people' => 0, 'roles' => 0, 'functions' => 0],
@@ -78,6 +80,13 @@ echo '<style>
 .task-center .cat-filter .input{min-height:34px;width:100%;box-sizing:border-box}
 .task-center .cat-filter .filter-actions{display:flex;align-items:center;gap:6px;align-self:end;white-space:nowrap;padding-bottom:1px}
 .task-center .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.task-center .kpi-link{display:block;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+.task-center .kpi-link:hover{border-color:#93c5fd;box-shadow:0 5px 16px rgba(15,23,42,.07);transform:translateY(-1px);text-decoration:none}
+.task-center .kpi-link.is-active{border-color:#0071e3;background:#f0f7ff;box-shadow:0 0 0 1px #0071e3 inset}
+.task-center .kpi-link:focus-visible{outline:3px solid rgba(0,113,227,.35);outline-offset:2px}
+.task-center .kpi-link .kpi-hint{display:block;font-size:9.5px;color:#94a3b8;margin-top:2px}
+.task-center .kpi-link.is-active .kpi-hint{color:#0066cc}
+#task-groups{scroll-margin-top:88px}
 .task-center .task-center-demo{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:10px;padding:9px 12px;font-size:11.5px}
 .task-center-searchbar{width:100%;padding:0}
 .task-center-searchbar .section-search{width:100%;max-width:none;box-sizing:border-box;margin:0;background:#fff;border:1px solid #e5e5ea;border-radius:10px;padding:7px 9px;box-shadow:0 1px 2px rgba(15,23,42,.025)}
@@ -119,6 +128,8 @@ foreach ((array) $data['sources'] as $source => $count) {
 echo '</div></div>';
 
 echo '<form method="get" action="' . Cui::url($taskCenterBase) . '" class="cat-filter">';
+if ($filters['state'] !== '') { echo '<input type="hidden" name="state" value="' . CuiHtml::e($filters['state']) . '">'; }
+if ($filters['assigned'] !== '') { echo '<input type="hidden" name="assigned" value="' . CuiHtml::e($filters['assigned']) . '">'; }
 echo '<div class="filter-group"><label for="task-center-q">搜索</label><input id="task-center-q" class="input" name="q" value="' . CuiHtml::e($filters['q']) . '" placeholder="任务 / 项目 / 人员 / 职能"></div>';
 echo '<div class="filter-group"><label for="task-center-source">来源</label><select id="task-center-source" class="input" name="source"><option value="">全部来源</option>';
 foreach ((array) $data['sources'] as $source => $count) { echo '<option value="' . CuiHtml::e((string) $source) . '"' . ($filters['source'] === (string) $source ? ' selected' : '') . '>' . CuiHtml::e((string) $source) . ' (' . (int) $count . ')</option>'; }
@@ -135,12 +146,35 @@ echo '</select></div>';
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) . '<a class="btn" href="' . Cui::url($taskCenterBase) . '">重置</a></div>';
 echo '</form>';
 
+$taskCenterFiltersActive = $filters['q'] === '' && $filters['source'] === '' && $filters['role'] === '' && $filters['function'] === '' && $filters['person'] === '' && $filters['status'] === '' && $filters['due'] === '' && $filters['state'] === '' && $filters['assigned'] === '';
+$kpiHref = static function (array $extra) use ($taskCenterBase, $filters): string {
+    $params = [];
+    foreach (['q', 'source', 'role', 'function', 'person'] as $key) {
+        if (($filters[$key] ?? '') !== '') { $params[$key] = $filters[$key]; }
+    }
+    foreach ($extra as $key => $value) {
+        if ($value === '') { unset($params[$key]); } else { $params[$key] = $value; }
+    }
+    return $taskCenterBase . ($params === [] ? '' : '?' . http_build_query($params));
+};
+$kpiCard = static function (string $value, string $label, string $trend, string $href, bool $active, string $hint = ''): string {
+    return '<a class="kpi kpi-link' . ($active ? ' is-active' : '') . '" href="' . Cui::url($href) . '"' . ($active ? ' aria-current="page"' : '') . '>'
+        . '<b>' . CuiHtml::e($value) . '</b><span>' . CuiHtml::e($label) . '</span>'
+        . ($trend !== '' ? '<em>' . CuiHtml::e($trend) . '</em>' : '')
+        . ($hint !== '' ? '<small class="kpi-hint">' . CuiHtml::e($hint) . '</small>' : '')
+        . '</a>';
+};
+$groupsParams = [];
+foreach (['q', 'source', 'role', 'function', 'person'] as $key) {
+    if (($filters[$key] ?? '') !== '') { $groupsParams[$key] = $filters[$key]; }
+}
+$groupsHref = $taskCenterBase . ($groupsParams === [] ? '' : '?' . http_build_query($groupsParams)) . '#task-groups';
 echo '<div class="kpis">';
-echo CuiKpi::render((string) $summary['total'], '任务总数', '全站事务');
-echo CuiKpi::render((string) $summary['open'], '未完成', '待办 / 进行 / 验收');
-echo CuiKpi::render((string) $summary['overdue'], '已逾期', '需要优先处理');
-echo CuiKpi::render((string) $summary['people'], '涉及人员', '负责人 / 处理人');
-echo CuiKpi::render((string) $summary['roles'] . ' / ' . $summary['functions'], '角色 / 职能', '整合维度');
+echo $kpiCard((string) $summary['total'], '任务总数', '全站事务', $taskCenterBase, $taskCenterFiltersActive, '点击查看全部');
+echo $kpiCard((string) $summary['open'], '未完成', '待办 / 进行 / 验收', $kpiHref(['state' => 'open']), $filters['state'] === 'open', '点击筛选未完成');
+echo $kpiCard((string) $summary['overdue'], '已逾期', '需要优先处理', $kpiHref(['due' => 'overdue']), $filters['due'] === 'overdue', '点击筛选逾期');
+echo $kpiCard((string) $summary['people'], '涉及人员', '负责人 / 处理人', $kpiHref(['assigned' => '1']), $filters['assigned'] === '1', '点击筛选已指派');
+echo $kpiCard((string) $summary['roles'] . ' / ' . $summary['functions'], '角色 / 职能', '整合维度', $groupsHref, false, '点击查看归类');
 echo '</div>';
 
 $renderBucket = static function (array $rows, string $label, string $filterKey) use ($taskCenterBase): string {
@@ -152,7 +186,7 @@ $renderBucket = static function (array $rows, string $label, string $filterKey) 
     }
     return $html . '</tbody></table>';
 };
-echo '<div class="task-center-grid">';
+echo '<div class="task-center-grid" id="task-groups">';
 echo '<section class="task-center-card"><h2>按角色</h2><p>买家 / 卖家 / 商家 / 企业 / 研发 / 平台</p>' . $renderBucket((array) $data['by_role'], '角色', 'role') . '</section>';
 echo '<section class="task-center-card"><h2>按职能</h2><p>EE / ME / 采购 / 质量 / 财务 / 项目管理</p>' . $renderBucket((array) $data['by_function'], '职能', 'function') . '</section>';
 echo '<section class="task-center-card"><h2>按人员</h2><p>每个人的任务负载与逾期情况</p>' . $renderBucket((array) $data['by_person'], '人员', 'person') . '</section>';

@@ -614,15 +614,20 @@ final class TaskCenterService
         $person = trim((string) ($filters['person'] ?? ''));
         $status = trim((string) ($filters['status'] ?? ''));
         $due = trim((string) ($filters['due'] ?? ''));
+        $state = trim((string) ($filters['state'] ?? ''));
+        $assigned = trim((string) ($filters['assigned'] ?? ''));
         $today = date('Y-m-d');
         $week = date('Y-m-d', strtotime('+7 days'));
         $open = static fn (array $item): bool => in_array(strtolower((string) ($item['status'] ?? '')), self::OPEN, true);
-        return array_values(array_filter($items, static function (array $item) use ($q, $source, $role, $function, $person, $status, $due, $today, $week, $open): bool {
+        return array_values(array_filter($items, static function (array $item) use ($q, $source, $role, $function, $person, $status, $due, $state, $assigned, $today, $week, $open): bool {
             if ($source !== '' && (string) ($item['source'] ?? '') !== $source) { return false; }
             if ($role !== '' && (string) ($item['role'] ?? '') !== $role) { return false; }
             if ($function !== '' && (string) ($item['function'] ?? '') !== $function) { return false; }
             if ($person !== '' && (string) ($item['person'] ?? '') !== $person) { return false; }
             if ($status !== '' && (string) ($item['status'] ?? '') !== $status) { return false; }
+            if ($state === 'open' && !$open($item)) { return false; }
+            if ($state === 'overdue' && !($open($item) && (string) ($item['due'] ?? '') !== '' && (string) $item['due'] < $today)) { return false; }
+            if ($assigned === '1' && trim((string) ($item['person'] ?? '')) === '') { return false; }
             if ($due === 'overdue') { return $open($item) && (string) ($item['due'] ?? '') !== '' && (string) $item['due'] < $today; }
             if ($due === 'today') { return (string) ($item['due'] ?? '') === $today; }
             if ($due === 'week') { return (string) ($item['due'] ?? '') !== '' && (string) $item['due'] <= $week; }

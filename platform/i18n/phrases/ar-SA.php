@@ -3614,4 +3614,9 @@ return array (
   '返回详情' => 'Back to details',
   '任务修改' => 'Task changes',
   '编辑任务' => 'Edit task',
+  '点击查看全部' => 'View all',
+  '点击筛选未完成' => 'Show open tasks',
+  '点击筛选逾期' => 'Show overdue tasks',
+  '点击筛选已指派' => 'Show assigned tasks',
+  '点击查看归类' => 'View grouping',
 );

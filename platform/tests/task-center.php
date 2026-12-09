@@ -57,6 +57,10 @@ $onlyRnd = $service->collect(['role' => 'rd']);
 $check('角色筛选', $onlyRnd['summary']['total'] >= 4 && $onlyRnd['summary']['total'] < $data['summary']['total']);
 $onlyOverdue = $service->collect(['due' => 'overdue']);
 $check('逾期筛选', $onlyOverdue['summary']['total'] >= 1 && $onlyOverdue['summary']['total'] < $data['summary']['total']);
+$onlyOpen = $service->collect(['state' => 'open']);
+$check('KPI 未完成筛选', $onlyOpen['summary']['total'] >= 1 && $onlyOpen['summary']['open'] === $onlyOpen['summary']['total']);
+$onlyAssigned = $service->collect(['assigned' => '1']);
+$check('KPI 已指派筛选', $onlyAssigned['summary']['total'] >= 1 && $onlyAssigned['summary']['unassigned'] === 0);
 $buyerView = (new TaskCenterService($pdo, ['id' => 1, 'role' => 'buyer']))->collect();
 $check('非管理员只看自己角色/本人', $buyerView['summary']['total'] < $data['summary']['total'] && $buyerView['summary']['total'] >= 1);
 
@@ -101,6 +105,7 @@ $searchbarPos = strpos($page, "echo '<div class=\"task-center-searchbar\">");
 $demoNoticePos = strpos($page, "echo '<div class=\"task-center-demo\">");
 $check('任务中心搜索条简化并位于演示提示上方', str_contains($page, 'task-center-searchbar') && str_contains($page, "CuiSectionSearch::render('tasks'") && !str_contains($page, '任务搜索引擎') && $searchbarPos !== false && $demoNoticePos !== false && $searchbarPos < $demoNoticePos);
 $check('任务中心搜索条与提示条同宽、布局对齐', !str_contains($page, 'max-width:820px') && str_contains($page, '.task-center-searchbar .section-search{width:100%') && str_contains($page, '.task-center .kpis{grid-template-columns:repeat(5'));
+$check('KPI 卡片可点击筛选任务', str_contains($page, 'kpi-link') && str_contains($page, "state' => 'open") && str_contains($page, "due' => 'overdue") && str_contains($page, "assigned' => '1") && str_contains($page, 'id="task-groups"') && str_contains($page, 'aria-current="page"'));
 $check('任务中心逾期状态高亮', str_contains($page, 'task-center-status-overdue') && str_contains($page, 'task-overdue') && str_contains($page, "item['overdue']"));
 $detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-detail.php');
 $editPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-edit.php');
