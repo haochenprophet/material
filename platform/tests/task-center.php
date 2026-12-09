@@ -100,15 +100,14 @@ $check('任务中心页面存在聚合与筛选', str_contains($page, 'TaskCente
 $check('任务中心接入搜索引擎', str_contains($page, '任务搜索引擎') && str_contains($page, "CuiSectionSearch::render('tasks'"));
 $check('任务中心逾期状态高亮', str_contains($page, 'task-center-status-overdue') && str_contains($page, 'task-overdue') && str_contains($page, "item['overdue']"));
 $detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-detail.php');
-$check('任务详情页支持编辑与 Trace', str_contains($detail, 'name="action" value="update"') && str_contains($detail, 'name="action" value="add_trace"') && str_contains($detail, '<video controls') && str_contains($detail, 'type="file" name="media[]"'));
+$editPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-edit.php');
+$check('任务详情页保留 Trace 与编辑入口', str_contains($detail, 'name="action" value="add_trace"') && str_contains($detail, '<video controls') && str_contains($detail, 'type="file" name="media[]"') && str_contains($detail, '/task-center/task/edit?'));
+$check('任务详情页已移除两条编辑横条', !str_contains($detail, 'id="taskEdit"') && !str_contains($detail, 'id="taskInfo"') && !str_contains($detail, 'name="action" value="update"'));
+$check('编辑任务独立页包含全部字段与返回/关闭', str_contains($editPage, 'name="action" value="update"') && str_contains($editPage, 'name="page" value="edit"') && str_contains($editPage, 'name="role"') && str_contains($editPage, 'name="function"') && str_contains($editPage, 'name="project"') && str_contains($editPage, 'name="where"') && str_contains($editPage, '保存并返回') && str_contains($editPage, '保存并关闭'));
 $check('Trace 成功不弹提示、失败保留错误提示', !str_contains($router, 'Trace 已添加') && str_contains($router, "task_error") && str_contains($router, '任务操作失败'));
 $traceTitlePos = strpos($detail, '任务 Trace');
 $addTracePos = strpos($detail, '＋ 添加 Trace');
-$check('添加 Trace 按钮移动到任务 Trace 标题后', $traceTitlePos !== false && $addTracePos !== false && $addTracePos > $traceTitlePos && str_contains($detail, 'id="traceComposer"') && str_contains($detail, 'id="taskEdit"') && str_contains($detail, '快速编辑'));
-$editPos = strpos($detail, 'id="taskEdit"');
-$infoPos = strpos($detail, 'id="taskInfo"');
-$tracePanelPos = strpos($detail, 'class="task-trace-panel"');
-$check('快速编辑/任务信息为 Trace 上方横条', $editPos !== false && $infoPos !== false && $tracePanelPos !== false && $editPos < $infoPos && $infoPos < $tracePanelPos && str_contains($detail, 'name="role"') && str_contains($detail, 'name="function"') && str_contains($detail, 'name="project"') && str_contains($detail, 'name="where"'));
+$check('添加 Trace 按钮移动到任务 Trace 标题后', $traceTitlePos !== false && $addTracePos !== false && $addTracePos > $traceTitlePos && str_contains($detail, 'id="traceComposer"'));
 $searchPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/search-all.php');
 $sectionSearch = CuiSectionSearch::render('tasks', '李工', '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', '/task-center');
 $check('搜索页保留任务中心返回入口', str_contains($searchPage, '返回任务中心') && str_contains($searchPage, '$returnPath') && str_contains($searchPage, 'name="return"'));
@@ -133,7 +132,7 @@ $check('演示模式任务搜索可检索人员', str_contains($demoSearchHtml, 
 
 // 任务明细可点击进入详情，详情页可返回并保留筛选。
 $check('任务明细标题可进入详情', str_contains($page, 'task-title-link') && str_contains($page, '/task-center/task?') && str_contains($page, 'task-row-clickable'));
-$check('任务详情路由已注册', str_contains($router, "'/task-center/task'"));
+$check('任务详情/编辑路由已注册', str_contains($router, "'/task-center/task'") && str_contains($router, "'/task-center/task/edit'"));
 $_SERVER['REQUEST_URI'] = '/task-center/task?id=demo%3A1&return=%2Fissues%2Ftasks%3Fq%3D%25E6%259D%258E%25E9%2587%2587%25E8%25B4%25AD';
 $_GET = [];
 parse_str('id=demo:1&return=/issues/tasks?q=%E6%9D%8E%E9%87%87%E8%B4%AD', $_GET);

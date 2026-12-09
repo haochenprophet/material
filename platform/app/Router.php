@@ -115,6 +115,7 @@ final class CuiRouter
             '/issues/report' => ['view' => 'issue-report', 'permission' => 'issue.view', 'layout' => ['title' => '问题报告', 'active' => 'issues']],
             '/issues/tasks' => ['view' => 'issue-tasks', 'permission' => 'issue.view', 'layout' => ['title' => '任务中心', 'active' => 'tasks']],
             '/task-center' => ['view' => 'issue-tasks', 'permission' => 'issue.view', 'layout' => ['title' => '任务中心', 'active' => 'tasks']],
+            '/task-center/task/edit' => ['view' => 'task-center-edit', 'permission' => 'issue.view', 'layout' => ['title' => '编辑任务', 'active' => 'tasks']],
             '/task-center/task' => ['view' => 'task-center-detail', 'permission' => 'issue.view', 'layout' => ['title' => '任务详情', 'active' => 'tasks']],
             '/issues/csat' => ['view' => 'issue-csat', 'layout' => ['title' => '满意度评价', 'active' => '', 'layout' => 'auth']],
             '/issues/{id}/track' => ['view' => 'issue-track', 'permission' => 'issue.view', 'layout' => ['title' => '追踪与闭环', 'active' => 'issues']],
@@ -1300,6 +1301,9 @@ final class CuiRouter
             $taskReturn = Cui::safeInternalPath((string) ($_POST['return'] ?? '/task-center'), '/task-center');
             if (!str_starts_with($taskReturn, '/task-center') && !str_starts_with($taskReturn, '/issues/tasks')) { $taskReturn = '/task-center'; }
             $taskUrl = '/task-center/task?' . http_build_query(['id' => $taskKey, 'return' => $taskReturn]);
+            $editUrl = '/task-center/task/edit?' . http_build_query(['id' => $taskKey, 'return' => $taskReturn]);
+            $isEditPage = (string) ($_POST['page'] ?? '') === 'edit';
+            $redirect = $taskUrl;
             try {
                 if (!Database::configured()) { throw new RuntimeException('任务编辑需要配置数据库（当前为演示模式）'); }
                 $user = Auth::user() ?? [];
@@ -1316,6 +1320,9 @@ final class CuiRouter
                     }
                     $service->updateTask($taskKey, $taskChanges, $uid, $actor);
                     Cui::flash('task_notice', '任务已更新，并写入 Trace 时间线');
+                    if ($isEditPage && (string) ($_POST['after'] ?? '') === 'close') {
+                        $redirect = $taskReturn;
+                    }
                 } elseif ($action === 'add_trace') {
                     $files = self::commentFiles('media');
                     if (count($files) > 9) { throw new InvalidArgumentException('单次最多上传 9 个附件'); }
@@ -1331,8 +1338,9 @@ final class CuiRouter
                 }
             } catch (Throwable $e) {
                 Cui::flash('task_error', UserError::message($e, '任务操作失败'));
+                if ($isEditPage) { $redirect = $editUrl; }
             }
-            header('Location: ' . Cui::url($taskUrl));
+            header('Location: ' . Cui::url($redirect));
             return;
         }
 

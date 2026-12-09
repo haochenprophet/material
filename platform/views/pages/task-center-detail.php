@@ -10,6 +10,7 @@ $taskId = trim((string) ($_GET['id'] ?? ''));
 $returnPath = trim((string) ($_GET['return'] ?? ''));
 $backHref = $returnPath !== '' ? Cui::safeInternalPath($returnPath, '/task-center') : '/task-center';
 $centerHref = str_starts_with($backHref, '/issues/tasks') ? '/issues/tasks' : '/task-center';
+$editHref = '/task-center/task/edit?' . http_build_query(['id' => $taskId, 'return' => $backHref]);
 $notice = Cui::flash('task_notice');
 $error = Cui::flash('task_error');
 
@@ -162,7 +163,7 @@ echo CuiPageHeader::render([
     'subtitle' => trim(implode(' · ', array_unique(array_values(array_filter([$source, $roleLabels[$role] ?? $role, $function, $person], static fn (string $v): bool => $v !== ''))))),
     'actions' => [
         CuiButton::render(['label' => '返回任务中心', 'icon' => 'back', 'href' => $backHref]),
-        CuiButton::render(['label' => '快速编辑', 'icon' => 'settings', 'href' => '#taskEdit']),
+        CuiButton::render(['label' => '编辑任务', 'icon' => 'settings', 'href' => $editHref]),
         $sourceUrl !== '' ? CuiButton::render(['label' => '打开来源页面', 'icon' => 'chevron', 'href' => $sourceUrl]) : '',
     ],
 ]);
@@ -189,44 +190,7 @@ foreach (['来源' => $source, '角色' => $roleLabels[$role] ?? $role, '职能'
 }
 echo '</div><div class="task-progress-row"><span>进展</span><div class="bar" role="progressbar" aria-label="任务进展" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . $progress . '"><i style="width:' . $progress . '%"></i></div><b>' . $progress . '%</b></div></section>';
 
-// ---- 两条横向操作栏 ----
-echo '<div class="task-bars">';
-
-echo '<section class="task-bar" id="taskEdit" aria-label="快速编辑"><div class="task-bar-head"><h2>快速编辑</h2><p class="hint">状态、等级、进展、截止变更会自动写入 Trace</p></div>';
-echo '<form class="task-bar-form" method="post" action="' . Cui::url('/task-center/task') . '">';
-echo Cui::csrfField();
-echo '<input type="hidden" name="action" value="update"><input type="hidden" name="id" value="' . CuiHtml::e($taskId) . '"><input type="hidden" name="return" value="' . CuiHtml::e($backHref) . '">';
-echo '<label class="is-title">任务标题<input class="input" name="title" maxlength="300" required value="' . CuiHtml::e($title) . '"></label>';
-echo '<label>状态<select class="input" name="status">';
-foreach ($statusLabels as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($key === $statusKey ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
-if (!isset($statusLabels[$statusKey])) { echo '<option value="' . CuiHtml::e($statusKey) . '" selected>' . CuiHtml::e($status) . '</option>'; }
-echo '</select></label>';
-echo '<label>等级<select class="input" name="priority">';
-foreach ($priorityLabels as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($key === $priorityKey ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
-if (!isset($priorityLabels[$priorityKey])) { echo '<option value="' . CuiHtml::e($priorityKey) . '" selected>' . CuiHtml::e($priorityKey) . '</option>'; }
-echo '</select></label>';
-echo '<label>进展 %<input class="input" type="number" name="progress" min="0" max="100" step="1" value="' . $progress . '"></label>';
-echo '<label>截止日期<input class="input" type="date" name="due_date" value="' . CuiHtml::e($due) . '"></label>';
-echo '<button class="btn btn-primary btn-sm task-bar-submit" type="submit">保存</button>';
-echo '</form></section>';
-
-echo '<section class="task-bar" id="taskInfo" aria-label="任务信息"><div class="task-bar-head"><h2>任务信息</h2><div class="task-bar-meta"><span>任务编号 <code>' . CuiHtml::e((string) ($task['id'] ?? '')) . '</code></span><span>来源 <b>' . CuiHtml::e($source) . '</b></span><span>变更自动写入 Trace</span></div></div>';
-echo '<form class="task-bar-form" method="post" action="' . Cui::url('/task-center/task') . '">';
-echo Cui::csrfField();
-echo '<input type="hidden" name="action" value="update"><input type="hidden" name="id" value="' . CuiHtml::e($taskId) . '"><input type="hidden" name="return" value="' . CuiHtml::e($backHref) . '">';
-echo '<label>角色<select class="input" name="role">';
-foreach ($roleLabels as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($key === $role ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
-if (!isset($roleLabels[$role])) { echo '<option value="' . CuiHtml::e($role) . '" selected>' . CuiHtml::e($role) . '</option>'; }
-echo '</select></label>';
-echo '<label>职能<input class="input" name="function" maxlength="120" value="' . CuiHtml::e($function) . '"></label>';
-echo '<label>归属<input class="input" name="owner" maxlength="160" value="' . CuiHtml::e($person) . '" placeholder="负责人 / 处理人"></label>';
-echo '<label class="is-project">项目<input class="input" name="project" maxlength="300" value="' . CuiHtml::e($project) . '"></label>';
-echo '<label>场景<input class="input" name="where" maxlength="300" value="' . CuiHtml::e($where) . '"></label>';
-echo '<button class="btn btn-sm task-bar-submit" type="submit">保存信息</button>';
-echo '</form></section>';
-echo '</div>';
-
-// ---- 全宽 Trace 工作区 ----
+// ---- 全宽 Trace 工作区（编辑入口独立到 /task-center/task/edit） ----
 echo '<section class="task-trace-panel" aria-label="任务 Trace"><div class="task-trace-head"><div><h2>任务 Trace</h2><p>按时间线记录进展、决策、阻塞和证据；任务信息变更会自动追加在这里。</p></div><div class="task-trace-actions"><span class="task-count">' . count($traces) . ' 条</span><a class="btn btn-primary btn-sm" href="#traceComposer" data-trace-open aria-controls="traceComposer" aria-expanded="false">＋ 添加 Trace</a></div></div>';
 if ($traces === []) {
     echo '<div class="task-trace-empty">还没有进展记录。点击右上角“添加 Trace”，记录第一条进展。</div>';
