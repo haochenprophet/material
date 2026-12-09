@@ -71,6 +71,7 @@ echo CuiPageHeader::render([
     'subtitle' => '把店铺当成可经营的资产：资料、公告、服务承诺、精选物料和经营数据一处管理。',
     'actions' => [
         CuiButton::render(['label' => '预览店铺', 'icon' => 'box', 'href' => $store !== null ? '/shop/' . rawurlencode((string) $store['slug']) : '/shops']),
+        CuiButton::render(['label' => '下载', 'icon' => 'file', 'href' => '/seller/store/report.csv']),
         CuiButton::render(['label' => '店铺订单', 'icon' => 'list', 'href' => '/seller/store/orders']),
         CuiButton::render(['label' => '店铺履约', 'icon' => 'box', 'href' => '/seller/store/fulfillment']),
         CuiButton::render(['label' => '店铺售后', 'icon' => 'alert', 'href' => '/seller/store/after-sales']),

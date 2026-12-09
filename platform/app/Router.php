@@ -476,6 +476,52 @@ final class CuiRouter
             return;
         }
 
+        // ---- 店铺经营报表 CSV（只读，按当前店铺上下文） ----
+        if ($path === '/seller/store/report.csv' && $method === 'GET') {
+            if (!Auth::can('listing.view')) { http_response_code(403); return; }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null || !Database::configured()) { http_response_code(403); return; }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                $store = $service->find($storeId);
+                if ($store === null) { http_response_code(404); return; }
+                header('Content-Type: text/csv; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="store-report-' . $storeId . '-' . date('Ymd') . '.csv"');
+                header('Cache-Control: no-store');
+                echo "\xEF\xBB\xBF";
+                $out = fopen('php://output', 'w');
+                $write = static function (array $row) use ($out): void { fputcsv($out, $row, ',', '"', ''); };
+                $write(['店铺经营报表', (string) $store['name'], '店铺ID', $storeId, '生成时间', date('Y-m-d H:i:s')]);
+                $write([]);
+                $write(['指标', '数值']);
+                $dash = $service->dashboard($storeId);
+                $orders = $service->orderSummary($storeId);
+                $after = $service->afterSalesSummary($storeId);
+                $fulfill = $service->fulfillmentSummary($storeId);
+                $write(['在售物料', $dash['listed']]);
+                $write(['待审核物料', $dash['pending']]);
+                $write(['订单总数', $orders['total']]);
+                $write(['订单金额', number_format((float) $orders['gmv'], 2, '.', '')]);
+                $write(['已付金额', number_format((float) $orders['paid'], 2, '.', '')]);
+                $write(['售后工单', $after['total']]);
+                $write(['售后处理中', $after['open']]);
+                $write(['物流单', $fulfill['shipments']]);
+                $write(['在途物流', $fulfill['in_transit']]);
+                $write([]);
+                $write(['日期', '订单数', '订单金额']);
+                foreach ($service->orderTrend($storeId, 14) as $day) {
+                    $write([$day['date'], $day['count'], number_format((float) $day['amount'], 2, '.', '')]);
+                }
+                fclose($out);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(500);
+                echo '报表生成失败';
+                return;
+            }
+        }
+
         // ---- 需求发布中心：只读 CSV 导出（GET，不走 POST CSRF） ----
         if ($method === 'GET' && in_array($path, ['/demands/lines-export', '/demands/import/errors', '/demands/import/errors/preview'], true)) {
             DemandCenterAction::handle($path, 'GET');
