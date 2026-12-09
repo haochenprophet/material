@@ -182,6 +182,47 @@ final class CuiRouter
             $path = '/';
         }
 
+        // ---- 店铺只读概况 API（必须在通用 API 分发之前） ----
+        if ($path === '/api/v1/store/overview' && $method === 'GET') {
+            if (!Auth::can('listing.view')) { Cui::json(['ok' => false, 'error' => 'forbidden'], 403); return; }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null || !Database::configured()) { Cui::json(['ok' => false, 'error' => 'store_not_bound'], 403); return; }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                $store = $service->find($storeId);
+                if ($store === null) { Cui::json(['ok' => false, 'error' => 'store_not_found'], 404); return; }
+                Cui::json([
+                    'ok' => true,
+                    'generated_at' => date('c'),
+                    'store' => [
+                        'id' => (int) $store['id'],
+                        'name' => (string) $store['name'],
+                        'slug' => (string) $store['slug'],
+                        'status' => (string) $store['status'],
+                        'grade' => (string) ($store['grade'] ?? 'NA'),
+                        'score' => (int) ($store['score'] ?? 0),
+                        'review_count' => (int) ($store['review_count'] ?? 0),
+                        'response_hours' => (int) ($store['response_hours'] ?? 24),
+                        'min_order_qty' => (int) ($store['min_order_qty'] ?? 1),
+                        'service_tags' => $service->serviceTags($store),
+                    ],
+                    'dashboard' => $service->dashboard($storeId),
+                    'orders' => $service->orderSummary($storeId),
+                    'after_sales' => $service->afterSalesSummary($storeId),
+                    'fulfillment' => $service->fulfillmentSummary($storeId),
+                    'trend' => $service->orderTrend($storeId, 14),
+                    'promotions' => $service->promotions($storeId, true, 10),
+                    'announcements' => $service->announcements($storeId, 5),
+                    'featured' => $service->featured($storeId, 8),
+                ]);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::json(['ok' => false, 'error' => 'internal_error'], 500);
+                return;
+            }
+        }
+
         if (str_starts_with($path, '/api/v1/')) {
             Api::dispatch($method, $path);
             return;
@@ -475,6 +516,8 @@ final class CuiRouter
             }
             return;
         }
+
+        // ---- 店铺只读概况 API 在 API 分发前处理，见上方 ----
 
         // ---- 店铺经营报表 CSV（只读，按当前店铺上下文） ----
         if ($path === '/seller/store/report.csv' && $method === 'GET') {
