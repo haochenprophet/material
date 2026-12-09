@@ -45,6 +45,7 @@ $checks = [
     'security' => PLATFORM_PATH . '/tests/security.php',
     'credit' => PLATFORM_PATH . '/tests/credit.php',
     'storefront' => PLATFORM_PATH . '/tests/storefront.php',
+    'store_management' => PLATFORM_PATH . '/tests/store-management.php',
     'comment_tree' => PLATFORM_PATH . '/tests/comment-tree.php',
     'comment_tree_review' => PLATFORM_PATH . '/tests/comment-tree-review.php',
     'comment_rich' => PLATFORM_PATH . '/tests/comment-rich.php',
