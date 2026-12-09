@@ -34,7 +34,9 @@ GET /api/v1/store/overview
     "vacation_mode": 0,
     "vacation_note": "",
     "vacation_until": "",
-    "low_stock_threshold": 10
+    "low_stock_threshold": 10,
+    "service_hours": "周一至周五 9:00-18:00",
+    "service_phone": "13800000000"
   },
   "dashboard": {
     "listed": 99,

@@ -89,6 +89,8 @@ $serviceTags = $storeOps !== null ? $storeOps->serviceTags($store) : [];
 $badges = $storeOps !== null ? $storeOps->trustBadges($store) : [];
 $shippingPolicy = trim((string) ($store['shipping_policy'] ?? ''));
 $afterSalesPolicy = trim((string) ($store['after_sales_policy'] ?? ''));
+$serviceHours = trim((string) ($store['service_hours'] ?? ''));
+$servicePhone = trim((string) ($store['service_phone'] ?? ''));
 echo '<style>.shop-banner{height:170px;border-radius:16px;background-size:cover;background-position:center;margin-bottom:10px;border:1px solid #e5e5ea}.shop-tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.shop-tags span{font-size:10px;background:#ecfdf5;color:#047857;padding:3px 7px;border-radius:4px}.shop-announce{border-left:3px solid #f59e0b;background:#fffbeb;border-radius:8px;padding:8px 11px;margin:8px 0;font-size:11.5px;color:#92400e}</style>';
 if ($banner !== '') { echo '<div class="shop-banner" style="background-image:url(' . CuiHtml::e($banner) . ')" role="img" aria-label="' . CuiHtml::e((string) $store['name']) . ' 店铺横幅"></div>'; }
 $announcementText = '';
@@ -110,6 +112,12 @@ if ($shippingPolicy !== '' || $afterSalesPolicy !== '') {
     echo '<div class="shop-tags" style="margin:6px 0">';
     if ($shippingPolicy !== '') { echo '<span style="background:#f0fdf4;color:#166534">' . CuiHtml::e($shippingPolicy) . '</span>'; }
     if ($afterSalesPolicy !== '') { echo '<span style="background:#fef2f2;color:#991b1b">' . CuiHtml::e($afterSalesPolicy) . '</span>'; }
+    echo '</div>';
+}
+if ($serviceHours !== '' || $servicePhone !== '') {
+    echo '<div class="shop-tags" style="margin:6px 0">';
+    if ($serviceHours !== '') { echo '<span style="background:#f8fafc;color:#334155">' . CuiHtml::e($serviceHours) . '</span>'; }
+    if ($servicePhone !== '') { echo '<a class="btn btn-sm" href="tel:' . CuiHtml::e(rawurlencode($servicePhone)) . '">' . CuiHtml::e($servicePhone) . '</a>'; }
     echo '</div>';
 }
 if ((int) ($store['vacation_mode'] ?? 0) === 1) {

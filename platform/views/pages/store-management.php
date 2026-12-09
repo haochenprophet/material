@@ -143,6 +143,8 @@ $form .= '<div>' . CuiField::render(['label' => '休店模式', 'name' => 'vacat
 $form .= '<div>' . CuiField::render(['label' => '休假结束日期', 'name' => 'vacation_until', 'type' => 'date', 'value' => (string) ($store['vacation_until'] ?? '')]) . '</div>';
 $form .= '<div class="full">' . CuiField::render(['label' => '休假说明', 'name' => 'vacation_note', 'value' => (string) ($store['vacation_note'] ?? ''), 'placeholder' => '展示给买家的休假说明']) . '</div>';
 $form .= '<div>' . CuiField::render(['label' => '低库存阈值', 'name' => 'low_stock_threshold', 'type' => 'number', 'value' => (string) ($store['low_stock_threshold'] ?? 10)]) . '</div>';
+$form .= '<div>' . CuiField::render(['label' => '服务时间', 'name' => 'service_hours', 'value' => (string) ($store['service_hours'] ?? ''), 'placeholder' => '例如：周一至周五 9:00–18:00']) . '</div>';
+$form .= '<div>' . CuiField::render(['label' => '服务电话', 'name' => 'service_phone', 'value' => (string) ($store['service_phone'] ?? ''), 'placeholder' => '展示给买家的联系电话']) . '</div>';
 $form .= '<div class="full">' . CuiField::render(['label' => '服务标签', 'name' => 'service_tags', 'value' => (string) ($store['service_tags'] ?? ''), 'placeholder' => '原厂渠道、全检、支持 BOM 配单（逗号分隔）']) . '</div>';
 $form .= '<div class="full">' . CuiField::render(['label' => '店铺公告', 'name' => 'announcement', 'type' => 'textarea', 'value' => (string) ($store['announcement'] ?? ''), 'rows' => 2, 'placeholder' => '展示在店铺首页的即时公告']) . '</div>';
 $form .= '<div>' . CuiField::render(['label' => '发货政策', 'name' => 'shipping_policy', 'type' => 'textarea', 'value' => (string) ($store['shipping_policy'] ?? ''), 'rows' => 2]) . '</div>';
