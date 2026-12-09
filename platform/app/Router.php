@@ -4239,6 +4239,38 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/seller/store/staff' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || Auth::role() !== 'seller') {
+                http_response_code(403);
+                return;
+            }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null) {
+                Cui::flash('store_error', '当前账号未绑定店铺');
+                header('Location: ' . Cui::url('/seller/store'));
+                return;
+            }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                if ((int) ($_POST['staff_id'] ?? 0) > 0) {
+                    $service->setStaffStatus($storeId, (int) $_POST['staff_id'], (string) ($_POST['status'] ?? 'active'));
+                    Cui::flash('store_notice', '成员状态已更新');
+                } else {
+                    $service->addStaff($storeId, (string) ($_POST['account'] ?? ''), (string) ($_POST['role'] ?? 'operator'));
+                    Cui::flash('store_notice', '店铺成员已添加');
+                }
+                AppLog::info('store.staff.save', ['user_id' => Auth::id(), 'store_id' => $storeId]);
+            } catch (InvalidArgumentException $e) {
+                Cui::flash('store_error', $e->getMessage());
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::flash('store_error', UserError::message($e, '成员操作失败，请稍后重试'));
+            }
+            header('Location: ' . Cui::url('/seller/store'));
+            return;
+        }
+
         if ($path === '/seller/kyc' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.create')) {

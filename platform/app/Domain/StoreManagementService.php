@@ -182,6 +182,46 @@ final class StoreManagementService
         return ['sample' => '样品支持', 'bulk' => '批量优惠', 'quote' => '快速报价', 'shipping' => '发货保障'];
     }
 
+    /** @return array<int,array<string,mixed>> 店铺成员。 */
+    public function staff(int $storeId): array
+    {
+        try {
+            $stmt = $this->pdo->prepare(
+                'SELECT s.id,s.user_id,s.role,s.status,s.created_at,u.display_name,u.email,u.phone
+                 FROM sc_store_staff s JOIN `user` u ON u.id=s.user_id
+                 WHERE s.store_id=? ORDER BY FIELD(s.role,\'owner\',\'manager\',\'operator\',\'viewer\'), s.id ASC'
+            );
+            $stmt->execute([$storeId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** 按账号（邮箱/手机）添加店铺成员。 */
+    public function addStaff(int $storeId, string $account, string $role): int
+    {
+        $account = trim($account);
+        if (!in_array($role, ['manager', 'operator', 'viewer'], true)) { throw new InvalidArgumentException('成员角色不合法'); }
+        if ($account === '') { throw new InvalidArgumentException('请输入成员邮箱或手机号'); }
+        $stmt = $this->pdo->prepare('SELECT id,status FROM `user` WHERE (email=? OR phone=?) AND deleted_at IS NULL LIMIT 1');
+        $stmt->execute([$account, $account]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($user) || (string) ($user['status'] ?? '') !== 'active') { throw new InvalidArgumentException('未找到可用的平台账号'); }
+        $userId = (int) $user['id'];
+        $stmt = $this->pdo->prepare('INSERT INTO sc_store_staff (store_id,user_id,role,status) VALUES (?,?,?,\'active\') ON DUPLICATE KEY UPDATE role=VALUES(role),status=\'active\'');
+        $stmt->execute([$storeId, $userId, $role]);
+        return $userId;
+    }
+
+    public function setStaffStatus(int $storeId, int $staffId, string $status): bool
+    {
+        if (!in_array($status, ['active', 'disabled'], true)) { throw new InvalidArgumentException('成员状态不合法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_store_staff SET status=? WHERE id=? AND store_id=?');
+        $stmt->execute([$status, $staffId, $storeId]);
+        return $stmt->rowCount() > 0;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

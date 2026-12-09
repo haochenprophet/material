@@ -12,6 +12,7 @@ $listings = [];
 $recentOrders = [];
 $reviews = [];
 $promotions = [];
+$staff = [];
 $reviewRepo = null;
 $completeness = ['score' => 0, 'missing' => []];
 $serviceTags = [];
@@ -24,6 +25,7 @@ if ($store !== null && $service !== null) {
     $reviewRepo = new PdoReviewRepository(Database::pdo());
     $reviews = $reviewRepo->forStore($storeId, 8);
     $promotions = $service->promotions($storeId);
+    $staff = $service->staff($storeId);
     $completeness = $service->completeness($store);
     $serviceTags = $service->serviceTags($store);
 }
@@ -125,6 +127,18 @@ $promoForm = '<form method="post" action="' . Cui::url('/seller/store/promotion'
     . CuiButton::render(['label' => '发布采购活动', 'variant' => 'primary', 'type' => 'submit'])
     . '</form>';
 echo CuiCard::render(CuiCard::header('采购活动', count($promotions) . ' 条') . $promoHtml . $promoForm);
+
+$roleLabels = ['owner' => '店主', 'manager' => '店长', 'operator' => '运营', 'viewer' => '只读'];
+$staffHtml = '';
+foreach ($staff as $member) {
+    $staffHtml .= '<div class="store-feature-row"><div><b>' . CuiHtml::e((string) ($member['display_name'] ?? '成员')) . '</b><span> · ' . CuiHtml::e($roleLabels[(string) ($member['role'] ?? '')] ?? (string) $member['role']) . ' · ' . CuiHtml::e((string) ($member['email'] ?: $member['phone'] ?? '')) . ' · ' . CuiHtml::e((string) ($member['status'] ?? '')) . '</span></div><form method="post" action="' . Cui::url('/seller/store/staff') . '" style="display:inline">' . Cui::csrfField() . '<input type="hidden" name="staff_id" value="' . (int) $member['id'] . '"><input type="hidden" name="status" value="' . ((string) ($member['status'] ?? '') === 'active' ? 'disabled' : 'active') . '"><button class="btn btn-sm" type="submit">' . ((string) ($member['status'] ?? '') === 'active' ? '停用' : '启用') . '</button></form></div>';
+}
+if ($staffHtml === '') { $staffHtml = '<p class="hint">还没有店铺成员。添加店长/运营/只读成员，把店铺工作分给团队。</p>'; }
+$staffForm = '<form method="post" action="' . Cui::url('/seller/store/staff') . '" class="filter-bar">' . Cui::csrfField()
+    . '<input class="input" name="account" placeholder="成员邮箱或手机号" required>'
+    . '<select class="input" name="role"><option value="operator">运营</option><option value="manager">店长</option><option value="viewer">只读</option></select>'
+    . '<button class="btn btn-primary" type="submit">添加成员</button></form>';
+echo CuiCard::render(CuiCard::header('店铺成员', count($staff) . ' 人') . $staffHtml . $staffForm);
 
 // 精选
 $featuredHtml = '';
