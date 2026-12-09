@@ -3,7 +3,7 @@
     "version": "3.71.1",
     "release": "git-ai-test-v3.71.1",
     "branch": "ai-test",
-    "generated_at": "2026-12-09T21:05:36+08:00",
+    "generated_at": "2026-12-09T21:10:02+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2002,9 +2002,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Domain/StoreManagementService.php": {
-            "size": 30113,
-            "sha256": "079c9ec9a0da6d950012af0ed74f5922ad70bf46d0e596935bcf77e4cdd1564d",
-            "mtime": "2026-12-09T21:05:15+08:00"
+            "size": 31319,
+            "sha256": "5d99708d4999c7f833459528f7f74f414f56c9935407fe0613c2c7635e2a2520",
+            "mtime": "2026-12-09T21:09:42+08:00"
         },
         "app/Domain/StoreProductDirectoryService.php": {
             "size": 10099,
@@ -2617,9 +2617,9 @@
             "mtime": "2026-12-09T04:24:50+08:00"
         },
         "app/Router.php": {
-            "size": 451844,
-            "sha256": "93bb68ab7ac2a1dcaf41682c6c7fe56af3ecc8568078556248501e8cbbb2d14c",
-            "mtime": "2026-12-09T21:05:18+08:00"
+            "size": 453535,
+            "sha256": "5438486db5ccdf1162a6409fd00df6d07b3f13c3396531730f34589b33ac6987",
+            "mtime": "2026-12-09T21:09:45+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -6798,8 +6798,8 @@
         },
         "docs/RND-EXCELLENCE-ARTIFACT-DIGEST.md": {
             "size": 1484,
-            "sha256": "7caf55b0c72ea8815919d66309e9119036760d964131fedbcff4b3fd113c2c2c",
-            "mtime": "2026-12-09T21:05:34+08:00"
+            "sha256": "b8fde6061bf1fbc5ebdd1c799e8884c1dd7602ff25c9af27c399ffd4f93a3211",
+            "mtime": "2026-12-09T21:10:00+08:00"
         },
         "docs/RND-EXCELLENCE-DATA-MODEL.md": {
             "size": 6522,
@@ -6838,8 +6838,8 @@
         },
         "docs/RND-EXCELLENCE-RELEASE-READINESS.md": {
             "size": 5241,
-            "sha256": "a3adb9d0d8e1619c36177229ca2f0e752c806aac43ce8cb47ccca4babcdc78a2",
-            "mtime": "2026-12-09T21:05:34+08:00"
+            "sha256": "4a2a3a6476798dbf224824b576d91d85593a197d14c26576ab270267e5da809e",
+            "mtime": "2026-12-09T21:10:00+08:00"
         },
         "docs/RND-EXCELLENCE-TEST-MATRIX.md": {
             "size": 6232,
@@ -7064,7 +7064,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-09T21:01:42+08:00"
+            "mtime": "2026-12-09T21:06:20+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -11442,9 +11442,9 @@
             "mtime": "2026-11-28T17:44:56+08:00"
         },
         "tests/store-management.php": {
-            "size": 7361,
-            "sha256": "c9ca6b3ba60e2aec5d3b6f0d6837b2cb4b82eee51ee95f03567a5dff97cbbf22",
-            "mtime": "2026-12-09T21:05:30+08:00"
+            "size": 7653,
+            "sha256": "92ca380b22cd0dd92674d44abd96dff1476f13ff086185e0e9cb43d0a0354201",
+            "mtime": "2026-12-09T21:09:56+08:00"
         },
         "tests/storefront.php": {
             "size": 3695,
@@ -12461,10 +12461,15 @@
             "sha256": "68a44952a71e0d0a14db9c817d1c28d4213f9452097981037f2d86cdae6e23fa",
             "mtime": "2026-12-09T20:13:35+08:00"
         },
-        "views/pages/store-management.php": {
-            "size": 23019,
-            "sha256": "300d19f346fdb1f452801169ed0e540afbd0208d8e335a9e1aeee9cbf47e5f34",
+        "views/pages/store-inventory.php": {
+            "size": 3536,
+            "sha256": "68f49b55ab1e8430ddee131db28b50128d1f288fb5a072552f6d181353e78fde",
             "mtime": "2026-12-09T21:05:15+08:00"
+        },
+        "views/pages/store-management.php": {
+            "size": 23129,
+            "sha256": "8a41ab22dc5fd04081c052ccf1584432a9348de98f8b7cf1277987aaa70b0bf3",
+            "mtime": "2026-12-09T21:09:42+08:00"
         },
         "views/pages/store-orders.php": {
             "size": 3638,

@@ -34,6 +34,7 @@ $check('多店切换与授权列表', str_contains($router, '/seller/store/switc
 $check('店铺经营报表 CSV', str_contains($router, '/seller/store/report.csv') && str_contains($router, 'Content-Type: text/csv') && str_contains($router, '店铺经营报表') && str_contains($view, '/seller/store/report.csv'));
 $check('店铺概况只读 API', str_contains($router, '/api/v1/store/overview') && str_contains($router, "'service_tags' => \$service->serviceTags") && str_contains((string) file_get_contents($root . '/docs/STORE-OVERVIEW-API.md'), 'GET /api/v1/store/overview'));
 $check('店铺库存快速维护', str_contains($router, '/seller/store/inventory') && str_contains($service, 'public function inventory') && str_contains($service, 'public function updateStock') && str_contains((string) file_get_contents($root . '/views/pages/store-inventory.php'), '总库存'));
+$check('店铺物料上下架', str_contains($router, '/seller/store/listings') && str_contains($router, '/seller/store/listing-status') && str_contains($service, 'setListingVisibility') && str_contains((string) file_get_contents($root . '/views/pages/store-listings.php'), '恢复上架'));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));

@@ -420,6 +420,23 @@ final class StoreManagementService
         return $stmt->rowCount() > 0;
     }
 
+    public function setListingVisibility(int $storeId, int $listingId, string $status): bool
+    {
+        if (!in_array($status, ['listed', 'paused'], true)) { throw new InvalidArgumentException('只允许上架或暂停状态'); }
+        $stmt = $this->pdo->prepare('SELECT id,status,expires_at FROM listing WHERE id=? AND store_id=? AND deleted_at IS NULL LIMIT 1');
+        $stmt->execute([$listingId, $storeId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) { throw new InvalidArgumentException('物料不存在或不属于本店'); }
+        $current = (string) ($row['status'] ?? '');
+        if (!in_array($current, ['listed', 'paused'], true)) { throw new InvalidArgumentException('当前状态不允许上下架'); }
+        if ($status === 'listed' && !empty($row['expires_at']) && strtotime((string) $row['expires_at']) <= time()) {
+            throw new InvalidArgumentException('物料已过有效期，请重新提报');
+        }
+        $stmt = $this->pdo->prepare('UPDATE listing SET status=?,updated_at=CURRENT_TIMESTAMP(3) WHERE id=? AND store_id=?');
+        $stmt->execute([$status, $listingId, $storeId]);
+        return $stmt->rowCount() > 0;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
