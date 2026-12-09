@@ -133,7 +133,7 @@ echo CuiCard::render(CuiCard::header('店铺资料', '买家看到的店铺门�
 // 公告
 $annHtml = '';
 foreach (array_slice($announcements, 0, 5) as $a) {
-    $annHtml .= '<div class="store-feature-row"><div><b>' . CuiHtml::e((string) ($a['title'] ?? '')) . '</b><span> · ' . CuiHtml::e((string) ($a['published_at'] ?? '')) . '</span></div>' . CuiBadge::render((string) ($a['status'] ?? ''), 'ok') . '</div>';
+    $annHtml .= '<div class="store-feature-row"><div><b>' . CuiHtml::e((string) ($a['title'] ?? '')) . '</b><span> · ' . CuiHtml::e((string) ($a['published_at'] ?? '')) . '</span></div>' . CuiBadge::render((string) ($a['status'] ?? ''), 'ok') . '<form method="post" action="' . Cui::url('/seller/store/announcement/status') . '" style="display:inline">' . Cui::csrfField() . '<input type="hidden" name="announcement_id" value="' . (int) $a['id'] . '"><input type="hidden" name="status" value="' . ((string) ($a['status'] ?? '') === 'active' ? 'hidden' : 'active') . '"><button class="btn btn-sm" type="submit">' . ((string) ($a['status'] ?? '') === 'active' ? '隐藏' : '显示') . '</button></form></div>';
 }
 if ($annHtml === '') { $annHtml = '<p class="hint">暂无公告。发布一条公告，让买家知道交期、放假或新品信息。</p>'; }
 $annForm = '<form method="post" action="' . Cui::url('/seller/store/announcement') . '">' . Cui::csrfField()

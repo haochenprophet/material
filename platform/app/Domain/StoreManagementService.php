@@ -501,6 +501,14 @@ final class StoreManagementService
         return ['updated' => $updated, 'skipped' => $skipped];
     }
 
+    public function setAnnouncementStatus(int $storeId, int $announcementId, string $status): bool
+    {
+        if (!in_array($status, ['active', 'hidden'], true)) { throw new InvalidArgumentException('公告状态不合法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_store_announcement SET status=? WHERE id=? AND store_id=?');
+        $stmt->execute([$status, $announcementId, $storeId]);
+        return $stmt->rowCount() > 0;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
