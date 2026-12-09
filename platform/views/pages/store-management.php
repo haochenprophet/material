@@ -15,6 +15,7 @@ $promotions = [];
 $staff = [];
 $followState = ['count' => 0, 'following' => false];
 $trend = [];
+$reviewSummary = ['total' => 0, 'average' => 0.0, 'distribution' => [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0]];
 $merchantStores = MerchantContext::stores();
 $reviewRepo = null;
 $completeness = ['score' => 0, 'missing' => []];
@@ -31,6 +32,7 @@ if ($store !== null && $service !== null) {
     $staff = $service->staff($storeId);
     $followState = $service->followState($storeId, (int) (Auth::id() ?? 0));
     $trend = $service->orderTrend($storeId, 14);
+    $reviewSummary = $service->reviewSummary($storeId);
     $completeness = $service->completeness($store);
     $serviceTags = $service->serviceTags($store);
 }
@@ -113,6 +115,15 @@ foreach ($trend as $day) {
 }
 $trendHtml .= '</div>';
 echo CuiCard::render(CuiCard::header('近 14 天订单趋势', $trendOrders . ' 单 · ¥' . number_format($trendAmount, 2)) . $trendHtml . '<p class="small muted" style="margin:4px 0 0">按订单创建日期聚合店铺订单；无订单日期显示为 0。</p>');
+
+$reviewBars = '';
+$reviewMax = max(1, ...array_values($reviewSummary['distribution']));
+foreach ([5, 4, 3, 2, 1] as $star) {
+    $count = (int) ($reviewSummary['distribution'][$star] ?? 0);
+    $width = (int) round($count / $reviewMax * 100);
+    $reviewBars .= '<div class="store-feature-row"><span style="width:42px">' . str_repeat('★', $star) . '</span><div style="flex:1;height:6px;background:#eef2f7;border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:' . $width . '%;background:#f59e0b"></i></div><b style="width:32px;text-align:right">' . $count . '</b></div>';
+}
+echo CuiCard::render(CuiCard::header('评价分布', number_format((float) $reviewSummary['average'], 2) . ' · ' . (int) $reviewSummary['total'] . ' 条') . $reviewBars);
 
 echo '<div class="store-grid"><div class="store-stack">';
 // 资料

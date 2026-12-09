@@ -552,6 +552,27 @@ final class StoreManagementService
         }
     }
 
+    /** @return array<string,mixed> 店铺评价分布。 */
+    public function reviewSummary(int $storeId): array
+    {
+        $out = ['total' => 0, 'average' => 0.0, 'distribution' => [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0]];
+        if ($storeId < 1) { return $out; }
+        try {
+            $stmt = $this->pdo->prepare("SELECT rating,COUNT(*) AS c FROM material_review WHERE store_id=? AND status='visible' GROUP BY rating");
+            $stmt->execute([$storeId]);
+            $sum = 0;
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $rating = max(1, min(5, (int) ($row['rating'] ?? 0)));
+                $count = (int) ($row['c'] ?? 0);
+                $out['distribution'][$rating] = ($out['distribution'][$rating] ?? 0) + $count;
+                $out['total'] += $count;
+                $sum += $rating * $count;
+            }
+            $out['average'] = $out['total'] > 0 ? round($sum / $out['total'], 2) : 0.0;
+        } catch (Throwable) {}
+        return $out;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

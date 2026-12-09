@@ -44,6 +44,7 @@ $check('店铺可信标签', str_contains($service, 'public function trustBadges
 $check('店铺服务政策展示与 API', str_contains($shop, 'shippingPolicy') && str_contains($shop, 'afterSalesPolicy') && str_contains($router, "'shipping_policy' =>") && str_contains($router, "'after_sales_policy' =>"));
 $check('店铺物料分页与排序', str_contains($shop, '$totalPages') && str_contains($shop, '$pageListings') && str_contains($shop, 'price_asc'));
 $check('店铺物料分类筛选', str_contains($service, 'public function categories') && str_contains($shop, '$cat') && str_contains((string) file_get_contents($root . '/app/Repository/PdoStoreRepository.php'), 'l.category_id'));
+$check('店铺评价分布', str_contains($service, 'public function reviewSummary') && str_contains($view, '评价分布') && str_contains($view, 'reviewSummary'));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));
