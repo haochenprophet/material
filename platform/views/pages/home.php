@@ -27,10 +27,13 @@ echo '<style>
 .supply-ad-stat{min-width:104px;padding:7px 10px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.09);text-align:center}
 .supply-ad-stat strong{display:block;color:#fff;font-size:19px;line-height:1.15;letter-spacing:-.4px}
 .supply-ad-stat span{display:block;margin-top:1px;color:#bfdbfe;font-size:9.5px;white-space:nowrap}
+.supply-ad-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto;flex-wrap:wrap}
 .supply-ad-cta{flex:0 0 auto;background:#fff;border-color:#fff;color:#1e3a8a;box-shadow:0 5px 16px rgba(0,0,0,.14)}
 .supply-ad-cta:hover{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
-@media(max-width:980px){.supply-ad-stats{flex:1 1 100%;justify-content:flex-start;order:3}.supply-ad-cta{margin-left:auto}}
-@media(max-width:620px){.supply-ad{padding:13px}.supply-ad-inner{gap:10px}.supply-ad-title{font-size:16px}.supply-ad-stats{gap:5px}.supply-ad-stat{min-width:0;flex:1;padding:6px 5px}.supply-ad-stat strong{font-size:16px}.supply-ad-stat span{font-size:8.5px;white-space:normal}.supply-ad-cta{width:100%;margin:2px 0 0}}
+.supply-ad-cta-secondary{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;box-shadow:none}
+.supply-ad-cta-secondary:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.85);color:#fff}
+@media(max-width:980px){.supply-ad-stats{flex:1 1 100%;justify-content:flex-start;order:3}.supply-ad-actions{margin-left:auto}}
+@media(max-width:620px){.supply-ad{padding:13px}.supply-ad-inner{gap:10px}.supply-ad-title{font-size:16px}.supply-ad-stats{gap:5px}.supply-ad-stat{min-width:0;flex:1;padding:6px 5px}.supply-ad-stat strong{font-size:16px}.supply-ad-stat span{font-size:8.5px;white-space:normal}.supply-ad-actions{width:100%;margin:2px 0 0}.supply-ad-actions .supply-ad-cta{flex:1 1 0;margin:0}}
 </style>';
 
 echo '<section class="cat-hub" id="categories">';
@@ -42,9 +45,9 @@ echo '<input id="hub-q" type="search" name="q" placeholder="输入型号 / 品�
 echo '<button class="btn btn-primary" type="submit">搜全站</button>';
 echo '</form>';
 echo '<section class="supply-ad" aria-labelledby="supply-ad-title"><div class="supply-ad-inner">';
-echo '<div class="supply-ad-copy"><span class="supply-ad-kicker">源头工厂 · 全检保障</span><h2 class="supply-ad-title" id="supply-ad-title">把工厂能力，变成持续订单</h2><p>免费入驻，直连平台活跃买家；认证开店、报价成交、结算可追溯，让每一份供给被认真看见。</p></div>';
+echo '<div class="supply-ad-copy"><span class="supply-ad-kicker">源头工厂 · 全检保障 · 买卖双向</span><h2 class="supply-ad-title" id="supply-ad-title">把工厂能力，变成持续订单</h2><p>免费入驻，直连平台活跃买家；买家可卖、卖家可买，一个账号打通采购与供给，让每一份能力都被认真看见。</p></div>';
 echo '<div class="supply-ad-stats"><div class="supply-ad-stat"><strong>120+</strong><span>源头工厂/机构</span></div><div class="supply-ad-stat"><strong>1,200+</strong><span>活跃买家</span></div><div class="supply-ad-stat"><strong>100%</strong><span>货值 ≥5,000 元批次全检</span></div></div>';
-echo '<a class="btn supply-ad-cta" href="' . Cui::url('/merchant') . '">商家入驻 →</a>';
+echo '<div class="supply-ad-actions"><a class="btn supply-ad-cta" href="' . Cui::url('/merchant') . '">商家入驻 →</a><a class="btn supply-ad-cta supply-ad-cta-secondary" href="' . Cui::url('/register') . '">用户注册</a></div>';
 echo '</div></section>';
 echo '<div class="cat-hub-head"><div><span class="cat-kicker">品类寻料 · CATEGORY HUB</span><h2>按品类快速找料</h2><p>24 个物料大类，覆盖 25,270 条旧库样本；按商家、价格、交期、参数快速缩小范围。</p></div><a class="link" href="' . Cui::url('/search') . '">全站搜索 →</a></div>';
 echo '<div class="cat-hub-grid">';
@@ -141,3 +144,8 @@ foreach ($products as $p) {
     echo CuiProductCard::render($p);
 }
 echo '</div>';
+
+echo CuiCard::render(
+    '<div class="grid3"><div class="mini"><b>120+</b><span>源头工厂/机构</span></div><div class="mini"><b>1,200+</b><span>活跃买家</span></div><div class="mini"><b>100%</b><span>货值 ≥5,000 元批次全检</span></div></div>',
+    ['class' => 'trust-card']
+);

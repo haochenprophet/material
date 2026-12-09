@@ -56,6 +56,27 @@ final class Auth
         $hash = $user !== null ? self::DEMO_HASH : self::DUMMY_HASH;
         $verified = password_verify($password, $hash);
         if ($user === null || !$verified) {
+            // 演示模式仍允许数据库自助注册账号登录，保证注册入口不是死路。
+            if (Database::configured()) {
+                try {
+                    $dbUser = (new PdoAuthRepository(Database::pdo()))->attempt($account, $password);
+                    if ($dbUser !== null) {
+                        if (session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
+                            session_regenerate_id(true);
+                        }
+                        $_SESSION['auth_user'] = [
+                            'id' => (int) $dbUser['id'],
+                            'account' => $dbUser['account'],
+                            'name' => $dbUser['name'],
+                            'role' => $dbUser['role'],
+                        ];
+                        $throttle->clear($throttleKey);
+                        return true;
+                    }
+                } catch (Throwable) {
+                    // fall through to normal demo failure
+                }
+            }
             $throttle->fail($throttleKey);
             return false;
         }

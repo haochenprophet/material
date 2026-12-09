@@ -8,8 +8,8 @@ final class Rbac
 {
     /** @var array<string, array<int, string>> */
     private const PERMISSIONS = [
-        'buyer' => ['catalog.view', 'bom.upload', 'quote.create', 'order.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
-        'seller' => ['catalog.view', 'listing.create', 'listing.view', 'order.view', 'settlement.view', 'bom.upload', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
+        'buyer' => ['catalog.view', 'bom.upload', 'quote.create', 'listing.create', 'listing.view', 'settlement.view', 'order.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
+        'seller' => ['catalog.view', 'listing.create', 'listing.view', 'quote.create', 'order.view', 'settlement.view', 'bom.upload', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
         'qc' => ['catalog.view', 'qc.report', 'order.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
         'finance' => ['order.view', 'settlement.view', 'settlement.approve', 'trace.view', 'issue.view', 'task.view', 'rnd.finance.view'],
         'rd' => ['rnd.view', 'rnd.manage', 'rnd.member.manage', 'npi.view', 'catalog.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
@@ -37,6 +37,16 @@ final class Rbac
     public static function label(string $role): string
     {
         return self::LABELS[$role] ?? $role;
+    }
+
+    /** 买 / 卖能力不是固定角色：买家可卖、卖家可买。@return array<int,string> */
+    public static function tradeCapabilities(string $role): array
+    {
+        return match ($role) {
+            'buyer', 'seller' => ['buy', 'sell'],
+            'admin' => ['buy', 'sell', 'operate'],
+            default => ['buy'],
+        };
     }
 
     /** @return array<int, string> */

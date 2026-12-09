@@ -51,5 +51,5 @@ if ($authSource === 'db') {
 }
 echo '</div>';
 }
-echo '<p class="auth-links"><a href="' . Cui::url('/') . '">先逛逛</a> · <a href="' . Cui::url('/ui') . '">UI 组件库</a></p>';
+echo '<p class="auth-links"><a href="' . Cui::url('/') . '">先逛逛</a> · <a href="' . Cui::url('/register') . '">注册账号</a> · <a href="' . Cui::url('/ui') . '">UI 组件库</a></p>';
 echo '</div>';

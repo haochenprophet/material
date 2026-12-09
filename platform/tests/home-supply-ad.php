@@ -15,9 +15,10 @@ $check = static function (string $label, bool $ok, string $detail = '') use (&$p
 $home = (string) file_get_contents(PLATFORM_PATH . '/views/pages/home.php');
 $check('首页存在供给广告条', str_contains($home, 'class="supply-ad"') && str_contains($home, 'supply-ad-stats') && str_contains($home, 'supply-ad-cta'));
 $check('广告条包含三组价值指标', str_contains($home, '120+') && str_contains($home, '1,200+') && str_contains($home, '100%') && str_contains($home, '源头工厂/机构') && str_contains($home, '活跃买家') && str_contains($home, '批次全检'));
-$check('广告条提供商家入驻入口', str_contains($home, "Cui::url('/merchant')") && str_contains($home, '商家入驻'));
+$check('广告条提供商家入驻与用户注册入口', str_contains($home, "Cui::url('/merchant')") && str_contains($home, "Cui::url('/register')") && str_contains($home, '商家入驻') && str_contains($home, '用户注册'));
 $check('广告条位于搜索框后、品类头前', strpos($home, "echo '<section class=\"supply-ad\"") > strpos($home, "echo '<form class=\"cat-hub-search") && strpos($home, "echo '<section class=\"supply-ad\"") < strpos($home, "echo '<div class=\"cat-hub-head\""));
-$check('旧底部统计卡已移除', !str_contains($home, "'class' => 'trust-card'"));
+$check('广告条声明买卖双向', str_contains($home, '买家可卖、卖家可买'));
+$check('原底部统计卡保留', str_contains($home, "'class' => 'trust-card'") && str_contains($home, 'grid3'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

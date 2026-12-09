@@ -151,6 +151,7 @@ final class CuiRouter
             '/projects/{id}' => ['view' => 'project-detail', 'layout' => ['title' => '项目详情', 'active' => 'projects']],
             '/supply-chain' => ['view' => 'supply-chain', 'permission' => 'admin.view', 'layout' => ['title' => '供应链控制台', 'active' => 'supply']],
             '/login' => ['view' => 'login', 'layout' => ['title' => '登录', 'layout' => 'auth']],
+            '/register' => ['view' => 'register', 'layout' => ['title' => '注册账号', 'layout' => 'auth']],
             '/health' => ['json' => true],
         ];
     }
@@ -4347,8 +4348,83 @@ final class CuiRouter
             return;
         }
 
-        if ($path === '/login' && $method === 'POST') {
+        if ($path === '/register' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                Cui::flash('register_error', 'CSRF 校验失败，请刷新页面重试');
+                header('Location: ' . Cui::url('/register'));
+                return;
+            }
+            if (!Database::configured()) {
+                Cui::flash('register_error', '当前未配置数据库，注册暂不可用');
+                header('Location: ' . Cui::url('/register'));
+                return;
+            }
+            $name = trim((string) ($_POST['display_name'] ?? ''));
+            $account = trim((string) ($_POST['account'] ?? ''));
+            $password = (string) ($_POST['password'] ?? '');
+            $confirm = (string) ($_POST['password_confirm'] ?? '');
+            $next = Cui::safeInternalPath((string) ($_POST['next'] ?? '/account'), '/account');
+            if (!str_starts_with($next, '/') || str_starts_with($next, '//')) { $next = '/account'; }
+            if (mb_strlen($name) < 2 || mb_strlen($name) > 80) {
+                Cui::flash('register_error', '请填写 2-80 个字符的姓名或联系人');
+                header('Location: ' . Cui::url('/register'));
+                return;
+            }
+            $isEmail = filter_var($account, FILTER_VALIDATE_EMAIL) !== false;
+            $isPhone = preg_match('/^\+?[0-9]{6,20}$/', $account) === 1;
+            if (!$isEmail && !$isPhone) {
+                Cui::flash('register_error', '请输入有效的邮箱或手机号');
+                header('Location: ' . Cui::url('/register'));
+                return;
+            }
+            if (strlen($password) < 8 || strlen($password) > 72 || $password !== $confirm) {
+                Cui::flash('register_error', '密码至少 8 位，且两次输入必须一致');
+                header('Location: ' . Cui::url('/register'));
+                return;
+            }
+            try {
+                $pdo = Database::pdo();
+                $stmt = $pdo->prepare('SELECT id FROM `user` WHERE (email=? AND email<>"") OR (phone=? AND phone<>"") LIMIT 1');
+                $stmt->execute([$isEmail ? $account : '', $isPhone ? $account : '']);
+                if ((int) ($stmt->fetchColumn() ?: 0) > 0) {
+                    throw new InvalidArgumentException('该邮箱或手机号已注册，请直接登录');
+                }
+                $roleStmt = $pdo->prepare("SELECT id FROM role WHERE code='buyer' LIMIT 1");
+                $roleStmt->execute();
+                $roleId = (int) ($roleStmt->fetchColumn() ?: 0);
+                if ($roleId < 1) { throw new RuntimeException('买家角色未初始化，请联系平台'); }
+                $pdo->beginTransaction();
+                $now = date('Y-m-d H:i:s');
+                $uuid = RecordIdentity::v4();
+                $stmt = $pdo->prepare('INSERT INTO `user` (uuid,email,phone,password_hash,display_name,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)');
+                $stmt->execute([$uuid, $isEmail ? $account : null, $isPhone ? $account : null, password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]), $name, 'active', $now, $now]);
+                $userId = (int) $pdo->lastInsertId();
+                $orgUuid = RecordIdentity::v4();
+                $stmt = $pdo->prepare('INSERT INTO org (uuid,name,type,status,created_at,updated_at) VALUES (?,?,?,?,?,?)');
+                $stmt->execute([$orgUuid, mb_substr($name . ' 的交易组织', 0, 160), 'company', 'active', $now, $now]);
+                $orgId = (int) $pdo->lastInsertId();
+                $stmt = $pdo->prepare('INSERT INTO org_member (org_id,user_id,role_id,status,joined_at,created_at,updated_at) VALUES (?,?,?,?,?,?,?)');
+                $stmt->execute([$orgId, $userId, $roleId, 'active', $now, $now, $now]);
+                $pdo->commit();
+                if (Auth::attempt($account, $password)) {
+                    Cui::flash('register', '注册成功，欢迎开始买卖');
+                    header('Location: ' . Cui::url($next));
+                    return;
+                }
+                Cui::flash('login', '注册成功，请登录');
+                header('Location: ' . Cui::url('/login'));
+                return;
+            } catch (Throwable $e) {
+                if (isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) { $pdo->rollBack(); }
+                AppLog::warning(__FILE__, $e);
+                Cui::flash('register_error', $e instanceof InvalidArgumentException ? $e->getMessage() : '注册失败，请稍后重试或联系平台');
+                header('Location: ' . Cui::url('/register'));
+                return;
+            }
+        }
+
+        if ($path === '/login' && $method === 'POST') {            $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
                 Cui::flash('login_error', 'CSRF 校验失败，请刷新页面重试');
                 header('Location: ' . Cui::url('/login'));
