@@ -27,6 +27,7 @@ return [
     'nav.files'      => 'الملفات',
     'nav.developers' => 'الموارد التقنية',
     'nav.issues'     => 'البلاغات',
+    'nav.task_center' => 'مركز المهام',
 
     'bottom.home'    => 'الرئيسية',
     'bottom.search'  => 'التوريد',

@@ -100,6 +100,7 @@ final class CuiSidebar
         $backend[] = ['label' => 'nav.issue_overview', 'href' => '/issues/overview', 'icon' => 'list', 'key' => 'issue-overview'];
         $backend[] = ['label' => 'nav.issue_trace', 'href' => '/issues/trace', 'icon' => 'scan', 'key' => 'issue-trace'];
         $backend[] = ['label' => 'nav.issue_report', 'href' => '/issues/report', 'icon' => 'scan', 'key' => 'issue-report'];
+        $backend[] = ['label' => 'nav.task_center', 'href' => '/task-center', 'icon' => 'check', 'key' => 'tasks'];
 
         $other = [
             ['label' => 'side.other_projects', 'href' => '/bom', 'icon' => 'file', 'key' => 'other-projects'],

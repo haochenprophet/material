@@ -27,6 +27,7 @@ return [
     'nav.files'      => 'Файлы',
     'nav.developers' => 'Техресурсы',
     'nav.issues'     => 'Обращения',
+    'nav.task_center' => 'Центр задач',
 
     'bottom.home'    => 'Главная',
     'bottom.search'  => 'Закупки',

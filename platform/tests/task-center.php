@@ -59,8 +59,14 @@ $check('非管理员只看自己角色/本人', $buyerView['summary']['total'] <
 $page = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-tasks.php');
 $tabs = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-tabs.php');
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
+$header = CuiHeader::render('', 'tasks');
+$sidebar = CuiSidebar::groups('buyer');
+$sidebarLabels = [];
+foreach ($sidebar as $group) { foreach ($group['items'] as $item) { $sidebarLabels[$item['key']] = $item['label']; } }
 $check('任务中心页面存在聚合与筛选', str_contains($page, 'TaskCenterService') && str_contains($page, '按角色') && str_contains($page, '全站任务明细') && str_contains($page, '按职能') && str_contains($page, '按人员'));
-$check('问题中心菜单加入任务中心', str_contains($tabs, '任务中心') && str_contains($tabs, '/issues/tasks') && str_contains($router, "'/issues/tasks'"));
+$check('主导航问题中心后加入任务中心', str_contains($header, '任务中心') && str_contains($header, '/task-center') && strpos($header, '问题中心') < strpos($header, '任务中心'));
+$check('侧栏加入任务中心', ($sidebarLabels['tasks'] ?? '') === '任务中心');
+$check('问题中心菜单加入任务中心', str_contains($tabs, '任务中心') && str_contains($tabs, '/issues/tasks') && str_contains($router, "'/issues/tasks'") && str_contains($router, "'/task-center'"));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

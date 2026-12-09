@@ -70,7 +70,11 @@ echo '<style>
 @media(max-width:980px){.task-center-grid{grid-template-columns:1fr}.task-center-table .table-wrap{overflow:auto}}
 </style>';
 
-echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => '任务中心']]);
+$taskCenterPath = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/issues/tasks', PHP_URL_PATH) ?: '/issues/tasks');
+$taskCenterTopLevel = str_starts_with($taskCenterPath, '/task-center');
+echo $taskCenterTopLevel
+    ? CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '任务中心']])
+    : CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => '任务中心']]);
 echo CuiPageHeader::render([
     'title' => '任务中心',
     'subtitle' => '把全站任务计划、研发交付、问题处理和历史 task.sql 五 W 事务，按角色、职能、人员统一梳理；一个人、一件事、一个来源都能找到。',

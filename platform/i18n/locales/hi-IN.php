@@ -27,6 +27,7 @@ return [
     'nav.files'      => 'फ़ाइलें',
     'nav.developers' => 'तकनीकी संसाधन',
     'nav.issues'     => 'समस्याएँ',
+    'nav.task_center' => 'कार्य केंद्र',
 
     'bottom.home'    => 'होम',
     'bottom.search'  => 'सोर्सिंग',

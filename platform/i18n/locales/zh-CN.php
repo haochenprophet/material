@@ -39,6 +39,7 @@ return [
     'nav.files'          => '文件',
     'nav.developers'     => '技术资源',
     'nav.issues'         => '问题中心',
+    'nav.task_center' => '任务中心',
     'nav.issue_new'      => '提报问题',
     'nav.issue_board'    => '问题看板',
     'nav.issue_overview' => '全部问题一览',

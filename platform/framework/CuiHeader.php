@@ -26,6 +26,7 @@ final class CuiHeader
         ['label' => 'nav.files', 'href' => '/files', 'key' => 'files'],
         ['label' => 'nav.developers', 'href' => '/developers', 'key' => 'developers'],
         ['label' => 'nav.issues', 'href' => '/issues', 'key' => 'issues'],
+        ['label' => 'nav.task_center', 'href' => '/task-center', 'key' => 'tasks'],
     ];
 
     public static function render(string $query = '', string $active = ''): string

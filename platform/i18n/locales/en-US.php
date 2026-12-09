@@ -37,6 +37,7 @@ return [
     'nav.files'          => 'Files',
     'nav.developers'     => 'Tech Resources',
     'nav.issues'         => 'Issues',
+    'nav.task_center' => 'Task center',
     'nav.issue_new'      => 'Report Issue',
     'nav.issue_board'    => 'Issue Board',
     'nav.issue_overview' => 'All Issues',

@@ -27,6 +27,7 @@ return [
     'nav.files'      => 'Fichiers',
     'nav.developers' => 'Ressources techniques',
     'nav.issues'     => 'Incidents',
+    'nav.task_center' => 'Centre des tâches',
 
     'bottom.home'    => 'Accueil',
     'bottom.search'  => 'Sourcing',

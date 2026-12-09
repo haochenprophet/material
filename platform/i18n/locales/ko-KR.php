@@ -27,6 +27,7 @@ return [
     'nav.files'      => '파일',
     'nav.developers' => '기술 자료',
     'nav.issues'     => '이슈 센터',
+    'nav.task_center' => '작업 센터',
 
     'bottom.home'    => '홈',
     'bottom.search'  => '소싱',

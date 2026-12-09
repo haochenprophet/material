@@ -27,6 +27,7 @@ return [
     'nav.files'      => 'Dateien',
     'nav.developers' => 'Technik',
     'nav.issues'     => 'Issues',
+    'nav.task_center' => 'Aufgabencenter',
 
     'bottom.home'    => 'Startseite',
     'bottom.search'  => 'Beschaffung',

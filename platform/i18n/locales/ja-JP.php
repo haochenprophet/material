@@ -29,6 +29,7 @@ return [
     'nav.files'      => 'ファイル',
     'nav.developers' => '技術リソース',
     'nav.issues'     => '課題センター',
+    'nav.task_center' => 'タスクセンター',
 
     'bottom.home'    => 'ホーム',
     'bottom.search'  => '調達',
