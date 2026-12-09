@@ -115,6 +115,7 @@ final class CuiRouter
             '/issues/report' => ['view' => 'issue-report', 'permission' => 'issue.view', 'layout' => ['title' => '问题报告', 'active' => 'issues']],
             '/issues/tasks' => ['view' => 'issue-tasks', 'permission' => 'issue.view', 'layout' => ['title' => '任务中心', 'active' => 'tasks']],
             '/task-center' => ['view' => 'issue-tasks', 'permission' => 'issue.view', 'layout' => ['title' => '任务中心', 'active' => 'tasks']],
+            '/task-center/task' => ['view' => 'task-center-detail', 'permission' => 'issue.view', 'layout' => ['title' => '任务详情', 'active' => 'tasks']],
             '/issues/csat' => ['view' => 'issue-csat', 'layout' => ['title' => '满意度评价', 'active' => '', 'layout' => 'auth']],
             '/issues/{id}/track' => ['view' => 'issue-track', 'permission' => 'issue.view', 'layout' => ['title' => '追踪与闭环', 'active' => 'issues']],
             '/issues/{id}/trace' => ['view' => 'issue-trace', 'permission' => 'issue.view', 'layout' => ['title' => '问题 Trace', 'active' => 'issues']],
@@ -1290,6 +1291,54 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/task-center/task' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
+            if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=' . rawurlencode('/task-center'))); return; }
+            if (!Auth::can('issue.view')) { http_response_code(403); return; }
+            $taskKey = trim((string) ($_POST['id'] ?? ''));
+            $taskReturn = Cui::safeInternalPath((string) ($_POST['return'] ?? '/task-center'), '/task-center');
+            if (!str_starts_with($taskReturn, '/task-center') && !str_starts_with($taskReturn, '/issues/tasks')) { $taskReturn = '/task-center'; }
+            $taskUrl = '/task-center/task?' . http_build_query(['id' => $taskKey, 'return' => $taskReturn]);
+            try {
+                if (!Database::configured()) { throw new RuntimeException('任务编辑需要配置数据库（当前为演示模式）'); }
+                $user = Auth::user() ?? [];
+                $uid = (int) ($user['id'] ?? 0);
+                $actor = (string) ($user['name'] ?? $user['display_name'] ?? '');
+                $service = new TaskCenterService(Database::pdo(), $user);
+                $action = (string) ($_POST['action'] ?? '');
+                if ($action === 'update') {
+                    $service->updateTask($taskKey, [
+                        'title' => (string) ($_POST['title'] ?? ''),
+                        'status' => (string) ($_POST['status'] ?? ''),
+                        'priority' => (string) ($_POST['priority'] ?? ''),
+                        'progress' => (int) ($_POST['progress'] ?? 0),
+                        'owner' => (string) ($_POST['owner'] ?? ''),
+                        'due_date' => (string) ($_POST['due_date'] ?? ''),
+                    ], $uid, $actor);
+                    Cui::flash('task_notice', '任务已更新，并写入 Trace 时间线');
+                } elseif ($action === 'add_trace') {
+                    $files = self::commentFiles('media');
+                    if (count($files) > 9) { throw new InvalidArgumentException('单次最多上传 9 个附件'); }
+                    $total = 0;
+                    foreach ($files as $file) { $total += (int) ($file['size'] ?? 0); }
+                    if ($total > 62914560) { throw new InvalidArgumentException('单次附件总大小不得超过 60MB'); }
+                    $media = [];
+                    $storage = new CommentMediaStorage(PUBLIC_PATH . '/uploads/tasks', '/uploads/tasks');
+                    foreach ($files as $file) { $media[] = $storage->store($file); }
+                    $service->addTrace($taskKey, $uid, $actor, (string) ($_POST['body'] ?? ''), $media !== [] ? 'evidence' : 'note', $media);
+                    Cui::flash('task_notice', 'Trace 已添加');
+                } else {
+                    throw new InvalidArgumentException('未知操作');
+                }
+            } catch (Throwable $e) {
+                Cui::flash('task_error', UserError::message($e, '任务操作失败'));
+            }
+            header('Location: ' . Cui::url($taskUrl));
+            return;
+        }
+
+
         // ---- 全球笔记本 NPI 平台写入（/laptop-npi/*）：登录 + CSRF + npi.manage ----
         if (str_starts_with($path, '/laptop-npi/') && $method === 'POST') {
             if (!Auth::check()) {
@@ -1769,6 +1818,9 @@ final class CuiRouter
                         if (!Auth::can('rnd.member.manage')) {
                             throw new InvalidArgumentException('当前账号没有程序成员管理权限');
                         }
+                        if (!RndF3Signoff::signed()) {
+                            throw new InvalidArgumentException('F3 可见性决策未全部签字，成员管理暂不可用');
+                        }
                         $programId = (int) ($_POST['program_id'] ?? 0);
                         $memberUserId = (int) ($_POST['user_id'] ?? 0);
                         if ($programId < 1 || $memberUserId < 1) {
@@ -1777,6 +1829,15 @@ final class CuiRouter
                         $memberRepo = new PdoRndProgramRepository(Database::pdo());
                         if ($memberRepo->findProgram($programId) === null) {
                             throw new InvalidArgumentException('程序不存在，禁止添加成员');
+                        }
+                        if (Auth::role() !== 'admin') {
+                            $actorId = (int) (Auth::id() ?? 0);
+                            if ($actorId < 1 || !$memberRepo->memberExists($programId, $actorId)) {
+                                throw new InvalidArgumentException('仅程序成员或管理员可管理成员');
+                            }
+                        }
+                        if (!$memberRepo->userIsActive($memberUserId)) {
+                            throw new InvalidArgumentException('目标用户不存在或已停用');
                         }
                         $memberRole = (string) ($_POST['member_role'] ?? 'member');
                         if (!in_array($memberRole, ['member', 'observer'], true)) {
@@ -1800,6 +1861,46 @@ final class CuiRouter
                         }
                         $redirect = '/rnd/programs/' . $programId;
                         Cui::flash('rnd_notice', '程序成员已添加');
+                        break;
+                    case '/rnd/programs/member/revoke':
+                        if (!Auth::can('rnd.member.manage')) {
+                            throw new InvalidArgumentException('当前账号没有程序成员管理权限');
+                        }
+                        if (!RndF3Signoff::signed()) {
+                            throw new InvalidArgumentException('F3 可见性决策未全部签字，成员管理暂不可用');
+                        }
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        $memberUserId = (int) ($_POST['user_id'] ?? 0);
+                        if ($programId < 1 || $memberUserId < 1) {
+                            throw new InvalidArgumentException('程序与用户 id 必须为正整数');
+                        }
+                        $memberRepo = new PdoRndProgramRepository(Database::pdo());
+                        if ($memberRepo->findProgram($programId) === null) {
+                            throw new InvalidArgumentException('程序不存在，禁止撤销成员');
+                        }
+                        if (Auth::role() !== 'admin') {
+                            $actorId = (int) (Auth::id() ?? 0);
+                            if ($actorId < 1 || !$memberRepo->memberExists($programId, $actorId)) {
+                                throw new InvalidArgumentException('仅程序成员或管理员可管理成员');
+                            }
+                        }
+                        if (!$memberRepo->revokeMember($programId, $memberUserId)) {
+                            throw new RuntimeException('成员撤销失败：成员不存在或已撤销');
+                        }
+                        try {
+                            (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                                $programId,
+                                'member',
+                                $memberUserId,
+                                'member_revoked',
+                                (string) (Auth::user()['name'] ?? ''),
+                                ['mode' => 'soft']
+                            );
+                        } catch (Throwable $memberAuditError) {
+                            AppLog::warning(__FILE__, $memberAuditError);
+                        }
+                        $redirect = '/rnd/programs/' . $programId;
+                        Cui::flash('rnd_notice', '程序成员已撤销（软撤销，不删除行）');
                         break;
                     case '/rnd/programs/submit':                        $programId = (int) ($_POST['program_id'] ?? 0);
                         (new PdoRndProgramRepository(Database::pdo()))->submitPhase(
@@ -2369,6 +2470,13 @@ final class CuiRouter
                                 'method' => (string) ($_POST['repair_score_method'] ?? ''),
                                 'guarantee_years' => (int) ($_POST['guarantee_years'] ?? 0),
                                 'spare_part_price_index' => trim((string) ($_POST['spare_part_price_index'] ?? '')) !== '' ? (float) ($_POST['spare_part_price_index'] ?? 0) : null,
+                            ],
+                            'ai_design' => [
+                                'assisted' => !empty($_POST['ai_assisted']),
+                                'tool' => (string) ($_POST['ai_tool'] ?? ''),
+                                'reviewer' => (string) ($_POST['ai_reviewer'] ?? ''),
+                                'evidence' => (string) ($_POST['ai_evidence'] ?? ''),
+                                'iterations' => (int) ($_POST['ai_iterations'] ?? 0),
                             ],
                             'regulatory_scope' => [
                                 'status' => (string) ($_POST['regulatory_scope_status'] ?? ''),
@@ -4332,8 +4440,14 @@ final class CuiRouter
         }
 
         if ($path === '/rnd/programs/export.csv' && $method === 'GET') {
-            if (!Auth::check() || !Auth::can('rnd.view')) {
+            if (!Auth::check()) {
                 header('Location: ' . Cui::url('/login?next=/rnd/programs/export.csv'));
+                return;
+            }
+            if (!Auth::can('rnd.view')) {
+                http_response_code(403);
+                header('Content-Type: text/plain; charset=UTF-8');
+                echo 'Forbidden';
                 return;
             }
             if (!Database::configured()) {
@@ -4378,8 +4492,14 @@ final class CuiRouter
         }
 
         if ($path === '/rnd/disciplines/report' && $method === 'GET') {
-            if (!Auth::check() || !Auth::can('rnd.view')) {
+            if (!Auth::check()) {
                 header('Location: ' . Cui::url('/login?next=/rnd/disciplines/report'));
+                return;
+            }
+            if (!Auth::can('rnd.view')) {
+                http_response_code(403);
+                header('Content-Type: text/plain; charset=UTF-8');
+                echo 'Forbidden';
                 return;
             }
             if (!Auth::can('rnd.manage') || !RndVisibilityPolicy::canExportFinance(Auth::role())) {
@@ -4430,10 +4550,16 @@ final class CuiRouter
             $financeCsv = RndFunctionMatrixPageData::data(null, ['finance' => true, 'enforce_secrecy' => true, 'audit' => false]);
             $financeCsvRows = (array) ($financeCsv['finance_rows'] ?? []);
             $exportPurpose = trim((string) ($_GET['purpose'] ?? ''));
+            if ($exportPurpose === '') {
+                http_response_code(400);
+                header('Content-Type: text/plain; charset=UTF-8');
+                echo 'purpose_required';
+                return;
+            }
             $exportGuard = ExportGuard::plan([
                 'rows' => max(1, count($financeCsvRows)),
                 'columns' => ['program_id', 'budget', 'committed', 'spent', 'forecast', 'unit_cost', 'price', 'volume', 'captured_by', 'created_at'],
-                'purpose' => $exportPurpose !== '' ? $exportPurpose : 'rnd_finance_export',
+                'purpose' => $exportPurpose,
                 'role' => Auth::role(),
                 'tenant_scope' => Auth::role() === 'admin',
             ]);

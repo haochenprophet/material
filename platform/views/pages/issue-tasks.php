@@ -58,9 +58,18 @@ echo '<style>
 .task-center-sources{display:flex;gap:6px;flex-wrap:wrap}
 .task-center-sources .chip{font-size:10.5px;padding:4px 9px}
 .task-center-table .task-title{font-weight:700;color:#1d1d1f}
+.task-center-table .task-title a{color:inherit;text-decoration:none;border-bottom:1px dashed transparent}
+.task-center-table .task-title a:hover,.task-center-table .task-title a:focus-visible{color:#0066cc;border-bottom-color:currentColor;text-decoration:none}
+.task-center-table .task-open{font-weight:700;white-space:nowrap}
+.task-center-table tbody tr.task-row-clickable{cursor:pointer}
 .task-center-table .task-sub{display:block;color:#94a3b8;font-size:10px;margin-top:2px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .task-center-table .task-person{font-weight:700;color:#334155}
 .task-center-table .task-role{display:inline-block;margin-top:3px;font-size:10px;color:#64748b}
+.task-center-status-overdue{display:inline-flex;margin-left:5px;padding:1px 6px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:9.5px;font-weight:800;vertical-align:middle}
+.task-center-table .task-overdue{color:#dc2626;font-weight:800}
+.task-progress-mini{display:flex;align-items:center;gap:5px;margin-top:5px;min-width:76px;color:#94a3b8;font-size:9.5px}
+.task-progress-mini .bar{height:5px;border-radius:999px;background:#eef2f7;flex:1;overflow:hidden}
+.task-progress-mini .bar i{display:block;height:100%;border-radius:999px;background:#0071e3}
 .task-center-empty{padding:20px;text-align:center;border:1px dashed #cbd5e1;border-radius:12px;color:#6e6e73;background:#f8fafc}
 .task-center .cat-filter{flex-wrap:wrap;margin:0}
 .task-center .cat-filter .filter-group{min-width:132px}
@@ -149,20 +158,39 @@ if ($data['items'] === []) {
 } else {
     $rows = [];
     foreach (array_slice($data['items'], 0, 200) as $item) {
+        $taskDetailUrl = '/task-center/task?' . http_build_query([
+            'id' => (string) ($item['id'] ?? ''),
+            'return' => $taskCenterReturn,
+        ]);
+        $taskDetailHref = Cui::url($taskDetailUrl);
+        $overdue = !empty($item['overdue']);
+        $progress = max(0, min(100, (int) ($item['progress'] ?? 0)));
+        $statusLabelText = (string) ($item['status_label'] ?? $item['status'] ?? '');
+        $statusHtml = CuiBadge::render($statusLabelText, $overdue ? 'fail' : (str_contains($statusLabelText, '完成') || str_contains($statusLabelText, '关闭') ? 'ok' : 'warn'));
+        if ($overdue) { $statusHtml .= '<span class="task-center-status-overdue" title="已超过截止日期">逾期</span>'; }
+        $statusHtml .= '<div class="task-progress-mini" aria-label="进展 ' . $progress . '%"><span>进展</span><span class="bar"><i style="width:' . $progress . '%"></i></span><span>' . $progress . '%</span></div>';
         $rows[] = [
-            '<div class="task-title">' . CuiHtml::e((string) ($item['title'] ?? '')) . '</div><span class="task-sub">' . CuiHtml::e(mb_substr((string) ($item['what'] ?? ''), 0, 100)) . '</span>',
+            '<div class="task-title"><a class="task-title-link" href="' . CuiHtml::e($taskDetailHref) . '">' . CuiHtml::e((string) ($item['title'] ?? '')) . '</a></div><span class="task-sub">' . CuiHtml::e(mb_substr((string) ($item['what'] ?? ''), 0, 100)) . '</span>',
             CuiHtml::e((string) ($item['source_label'] ?? $item['source'] ?? '')),
             '<span class="task-role">' . CuiHtml::e((string) ($item['role_label'] ?? $item['role'] ?? '')) . '</span>',
             CuiHtml::e((string) ($item['function'] ?? '')),
             '<span class="task-person">' . CuiHtml::e((string) ($item['person'] ?? '未指派')) . '</span>',
             CuiHtml::e((string) ($item['project'] ?? '')) . ($item['where'] !== '' ? '<span class="task-sub">' . CuiHtml::e((string) $item['where']) . '</span>' : ''),
-            CuiHtml::e((string) ($item['due'] ?? '')),
-            CuiBadge::render((string) ($item['status_label'] ?? $item['status'] ?? ''), str_contains((string) ($item['status_label'] ?? ''), '完成') || str_contains((string) ($item['status_label'] ?? ''), '关闭') ? 'ok' : (str_contains((string) ($item['status_label'] ?? ''), '逾期') ? 'fail' : 'warn')),
+            '<span' . ($overdue ? ' class="task-overdue"' : '') . '>' . CuiHtml::e((string) ($item['due'] ?? '')) . '</span>',
+            $statusHtml,
             CuiBadge::render((string) ($item['priority'] ?? ''), 'blue'),
-            '<a href="' . Cui::url((string) ($item['url'] ?? '/issues/tasks')) . '">查看 →</a>',
+            '<a class="task-open" href="' . CuiHtml::e($taskDetailHref) . '">查看 →</a>',
         ];
     }
     echo CuiTable::render(['任务 / 五 W', '来源', '角色', '职能', '人员', '项目 / 场景', '截止', '状态', '优先级', '操作'], $rows);
 }
 echo '</section>';
 echo '</div>';
+// 整行可点击（标题已经是链接；这里补充鼠标/触屏的浏览体验，键盘仍走标题链接）。
+echo '<script nonce="' . CuiHtml::e(Cui::cspNonce()) . '">'
+    . 'document.querySelectorAll(".task-center-table tbody tr").forEach(function(tr){'
+    . 'var a=tr.querySelector(".task-title a");if(!a)return;'
+    . 'tr.classList.add("task-row-clickable");'
+    . 'tr.addEventListener("click",function(e){if(e.target.closest("a,button,form,input,select,textarea"))return;window.location.href=a.href;});'
+    . '});'
+    . '</script>';

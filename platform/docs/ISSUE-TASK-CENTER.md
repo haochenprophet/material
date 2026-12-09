@@ -80,7 +80,60 @@ due        overdue / today / week
 - 任务状态统一为待办、进行中、阻塞、待验收、完成、取消等；
 - 逾期排序优先，其次截止日期和优先级。
 
+## 6.1 任务详情与 Trace 协作
+
+任务明细标题进入：
+
+```text
+/task-center/task?id=<task_key>&return=<task_center_url>
+```
+
+可编辑：
+
+```text
+任务标题
+状态
+等级 / 优先级
+进展 %
+归属
+截止日期
+```
+
+修改写入 `sc_task_center_task` 覆盖层，不修改来源业务表；每次修改自动生成一条 Trace 更新记录。
+
+Trace 时间线支持：
+
+```text
+文字进展
+图片
+视频
+PDF / ZIP / DOCX / XLSX / TXT / CSV
+```
+
+附件写入：
+
+```text
+public/uploads/tasks/YYYY/MM/
+```
+
+Trace 数据表：
+
+```text
+sc_task_center_task
+sc_task_center_trace
+sc_task_center_trace_media
+```
+
+迁移：
+
+```text
+database/139_task_center_trace.sql
+```
+
+逾期任务在任务中心列表和详情页都会红色标记，列表状态列追加“逾期”徽标，详情页顶部显示逾期天数提醒。
+
 ## 7. 测试
+
 
 ```bash
 php material/platform/tests/task-center.php

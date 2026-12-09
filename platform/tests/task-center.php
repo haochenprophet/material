@@ -27,6 +27,9 @@ $pdo->exec('CREATE TABLE sc_issue (id INTEGER PRIMARY KEY AUTOINCREMENT, issue_n
 $pdo->exec('CREATE TABLE tasks (idtake INTEGER PRIMARY KEY, uuid TEXT, content TEXT, owner TEXT, sponsor TEXT, start TEXT, end TEXT, `where` TEXT, remark TEXT)');
 $pdo->exec('CREATE TABLE sequence (idsequence INTEGER, uuid TEXT, name TEXT, owner TEXT, status TEXT, priority TEXT, start TEXT, end TEXT, region TEXT)');
 $pdo->exec('CREATE TABLE schedule (idschedule INTEGER, taskid INTEGER, uuid TEXT, `when` TEXT, who TEXT, what TEXT, `where` TEXT, remark TEXT)');
+$pdo->exec('CREATE TABLE sc_task_center_task (id INTEGER PRIMARY KEY AUTOINCREMENT, task_key TEXT UNIQUE, title TEXT, status TEXT, priority TEXT, progress INTEGER, owner TEXT, due_date TEXT, updated_by INTEGER, created_at TEXT, updated_at TEXT)');
+$pdo->exec('CREATE TABLE sc_task_center_trace (id INTEGER PRIMARY KEY AUTOINCREMENT, task_key TEXT, entry_type TEXT, body TEXT, status_from TEXT, status_to TEXT, progress_from INTEGER, progress_to INTEGER, actor_user_id INTEGER, actor_name TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)');
+$pdo->exec('CREATE TABLE sc_task_center_trace_media (id INTEGER PRIMARY KEY AUTOINCREMENT, trace_id INTEGER, kind TEXT, url TEXT, original_name TEXT, mime TEXT, size_bytes INTEGER)');
 
 $pdo->exec("INSERT INTO sc_project (name) VALUES ('连接器研发项目')");
 $pdo->exec("INSERT INTO user (display_name) VALUES ('李采购'),('华强北01'),('陈工')");
@@ -56,6 +59,26 @@ $check('逾期筛选', $onlyOverdue['summary']['total'] >= 1 && $onlyOverdue['su
 $buyerView = (new TaskCenterService($pdo, ['id' => 1, 'role' => 'buyer']))->collect();
 $check('非管理员只看自己角色/本人', $buyerView['summary']['total'] < $data['summary']['total'] && $buyerView['summary']['total'] >= 1);
 
+$updated = $service->updateTask('task:1', [
+    'title' => '采购评审（已更新）',
+    'status' => 'doing',
+    'priority' => 'urgent',
+    'progress' => 55,
+    'owner' => '李采购',
+    'due_date' => '2026-12-20',
+], 1, '管理员');
+$check('任务详情可修改状态/等级/进展/归属', ($updated['title'] ?? '') === '采购评审（已更新）' && ($updated['status'] ?? '') === 'doing' && ($updated['priority'] ?? '') === 'urgent' && (int) ($updated['progress'] ?? 0) === 55 && ($updated['person'] ?? '') === '李采购' && ($updated['due'] ?? '') === '2026-12-20');
+$traceId = $service->addTrace('task:1', 1, '管理员', '已完成关键评审，等待供应商确认。', 'evidence', [
+    ['type' => 'image', 'url' => '/uploads/tasks/demo.png', 'name' => '评审截图.png', 'mime' => 'image/png', 'size' => 1024],
+    ['type' => 'video', 'url' => '/uploads/tasks/demo.mp4', 'name' => '现场视频.mp4', 'mime' => 'video/mp4', 'size' => 2048],
+]);
+$timeline = $service->traces('task:1');
+$check('任务 Trace 时间线包含更新与多媒体证据', $traceId > 0 && count($timeline) >= 2 && ($timeline[0]['body'] ?? '') !== '' && count((array) ($timeline[0]['media'] ?? [])) === 2);
+$check('Trace 多媒体类型识别', in_array('image', array_column((array) ($timeline[0]['media'] ?? []), 'kind'), true) && in_array('video', array_column((array) ($timeline[0]['media'] ?? []), 'kind'), true));
+$invalidRejected = false;
+try { $service->updateTask('task:1', ['status' => 'not-a-real-status'], 1, '管理员'); } catch (Throwable) { $invalidRejected = true; }
+$check('非法任务状态被拒绝', $invalidRejected);
+
 $page = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-tasks.php');
 $tabs = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-tabs.php');
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
@@ -65,12 +88,42 @@ $sidebarLabels = [];
 foreach ($sidebar as $group) { foreach ($group['items'] as $item) { $sidebarLabels[$item['key']] = $item['label']; } }
 $check('任务中心页面存在聚合与筛选', str_contains($page, 'TaskCenterService') && str_contains($page, '按角色') && str_contains($page, '全站任务明细') && str_contains($page, '按职能') && str_contains($page, '按人员'));
 $check('任务中心接入搜索引擎', str_contains($page, '任务搜索引擎') && str_contains($page, "CuiSectionSearch::render('tasks'"));
+$check('任务中心逾期状态高亮', str_contains($page, 'task-center-status-overdue') && str_contains($page, 'task-overdue') && str_contains($page, "item['overdue']"));
+$detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-detail.php');
+$check('任务详情页支持编辑与 Trace', str_contains($detail, 'name="action" value="update"') && str_contains($detail, 'name="action" value="add_trace"') && str_contains($detail, '<video controls') && str_contains($detail, 'type="file" name="media[]"'));
 $searchPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/search-all.php');
 $sectionSearch = CuiSectionSearch::render('tasks', '李工', '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', '/task-center');
 $check('搜索页保留任务中心返回入口', str_contains($searchPage, '返回任务中心') && str_contains($searchPage, '$returnPath') && str_contains($searchPage, 'name="return"'));
 $check('任务搜索框携带返回路径', str_contains($sectionSearch, 'name="return" value="/task-center"') && str_contains($sectionSearch, 'name="scope" value="tasks"'));
 $emptySearch = (new TaskCenterService(new PDO('sqlite::memory:'), ['id' => 1, 'role' => 'admin']))->collect(['q' => '李工']);
 $check('任务中心可搜索演示人员李工', ($emptySearch['summary']['total'] ?? 0) >= 1);
+
+// 演示模式（未配置 DB）下，任务搜索引擎应回退到演示任务，而不是整页“搜索暂不可用”。
+putenv('DB_USER');
+putenv('DB_PASS');
+putenv('DB_NAME');
+$_SERVER['REQUEST_METHOD'] = 'GET';
+$_SERVER['REQUEST_URI'] = '/search/all?scope=tasks&q=李采购';
+$_SERVER['HTTP_HOST'] = '127.0.0.1:8095';
+$_GET = [];
+parse_str('scope=tasks&q=李采购', $_GET);
+$_SESSION['auth_user'] = ['id' => 1, 'account' => 'admin', 'name' => '管理员', 'role' => 'admin'];
+ob_start();
+CuiRouter::dispatch();
+$demoSearchHtml = (string) ob_get_clean();
+$check('演示模式任务搜索可检索人员', str_contains($demoSearchHtml, '任务结果') && str_contains($demoSearchHtml, '李采购'));
+
+// 任务明细可点击进入详情，详情页可返回并保留筛选。
+$check('任务明细标题可进入详情', str_contains($page, 'task-title-link') && str_contains($page, '/task-center/task?') && str_contains($page, 'task-row-clickable'));
+$check('任务详情路由已注册', str_contains($router, "'/task-center/task'"));
+$_SERVER['REQUEST_URI'] = '/task-center/task?id=demo%3A1&return=%2Fissues%2Ftasks%3Fq%3D%25E6%259D%258E%25E9%2587%2587%25E8%25B4%25AD';
+$_GET = [];
+parse_str('id=demo:1&return=/issues/tasks?q=%E6%9D%8E%E9%87%87%E8%B4%AD', $_GET);
+ob_start();
+CuiRouter::dispatch();
+$detailHtml = (string) ob_get_clean();
+$check('任务详情页可打开演示任务', str_contains($detailHtml, '连接器年度采购需求评审') && str_contains($detailHtml, '返回任务中心') && str_contains($detailHtml, '打开来源页面'));
+$check('任务详情返回保留筛选', str_contains($detailHtml, '/issues/tasks?q=李采购'));
 $check('主导航问题中心后加入任务中心', str_contains($header, '任务中心') && str_contains($header, '/task-center') && strpos($header, '问题中心') < strpos($header, '任务中心'));
 $check('侧栏加入任务中心', ($sidebarLabels['tasks'] ?? '') === '任务中心');
 $check('问题中心菜单加入任务中心', str_contains($tabs, '任务中心') && str_contains($tabs, '/issues/tasks') && str_contains($router, "'/issues/tasks'") && str_contains($router, "'/task-center'"));

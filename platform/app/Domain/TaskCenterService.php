@@ -35,6 +35,12 @@ final class TaskCenterService
         'finish' => '完成', 'not_started' => '未开始',
     ];
 
+    public const PRIORITY_LABELS = [
+        'urgent' => '紧急', 'high' => '高', 'normal' => '普通', 'low' => '低',
+        'p0' => 'P0', 'p1' => 'P1', 'p2' => 'P2', 'p3' => 'P3',
+        'blocker' => '阻塞', 'critical' => '严重', 'major' => '重要', 'minor' => '轻微',
+    ];
+
     private const OPEN = ['todo', 'doing', 'blocked', 'review', 'open', 'triage', 'in_progress', 'waiting', 'verifying', 'draft', 'approved', 'in_dev', 'active', 'planned', 'create', 'begin', 'process', 'error', 'not_started'];
 
     public function __construct(private readonly PDO $pdo, private readonly ?array $viewer = null)
@@ -55,6 +61,7 @@ final class TaskCenterService
             $items = array_merge($items, $this->demoItems());
             $demo = true;
         }
+        $items = $this->applyOverlays($items);
         $items = $this->visibleItems($items);
         $items = $this->applyFilters($items, $filters);
 
@@ -158,6 +165,7 @@ final class TaskCenterService
                 'project' => $projectId > 0 ? ($projects[$projectId] ?? ('项目 #' . $projectId)) : '',
                 'status' => (string) ($row['status'] ?? 'todo'),
                 'priority' => (string) ($row['priority'] ?? 'normal'),
+                'progress' => (int) ($row['progress'] ?? 0),
                 'due' => (string) ($row['due_date'] ?? ''),
                 'start' => (string) ($row['start_date'] ?? ''),
                 'where' => $projectId > 0 ? ($projects[$projectId] ?? ('项目 #' . $projectId)) : '',
@@ -344,6 +352,12 @@ final class TaskCenterService
         $row['status_label'] = self::STATUS_LABELS[strtolower($status)] ?? $status;
         $row['person'] = trim((string) ($row['person'] ?? ''));
         $row['person_id'] = (int) ($row['person_id'] ?? 0);
+        $row['progress'] = max(0, min(100, (int) ($row['progress'] ?? 0)));
+        $row['overdue'] = false;
+        $dueKey = (string) ($row['due'] ?? '');
+        if ($dueKey !== '' && in_array(strtolower($status), self::OPEN, true) && $dueKey < date('Y-m-d')) {
+            $row['overdue'] = true;
+        }
         $row['function'] = trim((string) ($row['function'] ?? '')) ?: '未分类';
         $row['due'] = (string) ($row['due'] ?? '');
         $row['start'] = (string) ($row['start'] ?? '');
@@ -365,6 +379,183 @@ final class TaskCenterService
             if ($uid > 0 && (int) ($item['person_id'] ?? 0) === $uid) { return true; }
             return false;
         }));
+    }
+
+    /** 任务中心统一覆盖层：允许在不改动来源业务表的前提下编辑任务。 */
+    private function applyOverlays(array $items): array
+    {
+        $overlays = [];
+        try {
+            foreach ($this->pdo->query('SELECT task_key,title,status,priority,progress,owner,due_date FROM sc_task_center_task')?->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $overlays[(string) $row['task_key']] = $row;
+            }
+        } catch (Throwable) {
+            return $items;
+        }
+        if ($overlays === []) { return $items; }
+        foreach ($items as &$item) {
+            $key = (string) ($item['id'] ?? '');
+            if (!isset($overlays[$key])) { continue; }
+            $ov = $overlays[$key];
+            $oldTitle = (string) ($item['title'] ?? '');
+            if ($ov['title'] !== null && trim((string) $ov['title']) !== '') {
+                $item['title'] = (string) $ov['title'];
+                if ((string) ($item['what'] ?? '') === '' || (string) $item['what'] === $oldTitle) { $item['what'] = (string) $ov['title']; }
+            }
+            if ($ov['status'] !== null && trim((string) $ov['status']) !== '') { $item['status'] = (string) $ov['status']; }
+            if ($ov['priority'] !== null && trim((string) $ov['priority']) !== '') { $item['priority'] = (string) $ov['priority']; }
+            if ($ov['progress'] !== null) { $item['progress'] = max(0, min(100, (int) $ov['progress'])); }
+            if ($ov['owner'] !== null && trim((string) $ov['owner']) !== '') { $item['person'] = trim((string) $ov['owner']); }
+            if ($ov['due_date'] !== null) { $item['due'] = (string) $ov['due_date']; }
+            $item = $this->item($item);
+        }
+        unset($item);
+        return $items;
+    }
+
+    /** @return array<string,mixed>|null */
+    public function find(string $taskKey): ?array
+    {
+        foreach ((array) ($this->collect([])['items'] ?? []) as $item) {
+            if ((string) ($item['id'] ?? '') === $taskKey) { return $item; }
+        }
+        return null;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function traces(string $taskKey): array
+    {
+        if (!$this->validTaskKey($taskKey)) { return []; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT * FROM sc_task_center_trace WHERE task_key=? ORDER BY created_at DESC, id DESC LIMIT 300');
+            $stmt->execute([$taskKey]);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+            if ($rows === []) { return []; }
+            $ids = array_map(static fn (array $r): int => (int) $r['id'], $rows);
+            $placeholders = implode(',', array_fill(0, count($ids), '?'));
+            $mediaStmt = $this->pdo->prepare('SELECT * FROM sc_task_center_trace_media WHERE trace_id IN (' . $placeholders . ') ORDER BY id ASC');
+            $mediaStmt->execute($ids);
+            $media = [];
+            foreach ($mediaStmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $m) { $media[(int) $m['trace_id']][] = $m; }
+            foreach ($rows as &$row) { $row['media'] = $media[(int) $row['id']] ?? []; }
+            unset($row);
+            return $rows;
+        } catch (Throwable $e) {
+            AppLog::warning(__FILE__, $e);
+            return [];
+        }
+    }
+
+    /** @param array<string,mixed> $changes
+     *  @return array<string,mixed> */
+    public function updateTask(string $taskKey, array $changes, int $actorId = 0, string $actorName = ''): array
+    {
+        if (!$this->validTaskKey($taskKey)) { throw new InvalidArgumentException('任务编号非法'); }
+        $current = $this->find($taskKey);
+        if ($current === null) { throw new RuntimeException('任务不存在或无权访问'); }
+        $allowedStatuses = array_keys(self::STATUS_LABELS);
+        $fields = [];
+        if (array_key_exists('status', $changes)) {
+            $status = trim((string) $changes['status']);
+            if (!in_array($status, $allowedStatuses, true)) { throw new InvalidArgumentException('任务状态非法'); }
+            $fields['status'] = $status;
+        }
+        if (array_key_exists('priority', $changes)) {
+            $priority = trim((string) $changes['priority']);
+            if ($priority !== '' && preg_match('/^[A-Za-z0-9_-]{1,24}$/', $priority) !== 1) { throw new InvalidArgumentException('任务等级非法'); }
+            $fields['priority'] = $priority;
+        }
+        if (array_key_exists('progress', $changes)) {
+            $fields['progress'] = max(0, min(100, (int) $changes['progress']));
+        }
+        if (array_key_exists('owner', $changes)) {
+            $fields['owner'] = mb_substr(trim((string) $changes['owner']), 0, 160);
+        }
+        if (array_key_exists('title', $changes)) {
+            $title = mb_substr(trim((string) $changes['title']), 0, 300);
+            if ($title === '') { throw new InvalidArgumentException('任务标题不能为空'); }
+            $fields['title'] = $title;
+        }
+        if (array_key_exists('due_date', $changes)) {
+            $due = trim((string) $changes['due_date']);
+            if ($due !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $due) !== 1) { throw new InvalidArgumentException('截止日期格式非法'); }
+            $fields['due_date'] = $due !== '' ? $due : null;
+        }
+        if ($fields === []) { return $current; }
+        $old = [
+            'title' => (string) ($current['title'] ?? ''), 'status' => (string) ($current['status'] ?? ''),
+            'priority' => (string) ($current['priority'] ?? ''), 'progress' => (int) ($current['progress'] ?? 0),
+            'owner' => (string) ($current['person'] ?? ''), 'due_date' => (string) ($current['due'] ?? ''),
+        ];
+        $merged = array_merge($old, $fields);
+        try {
+            $this->pdo->beginTransaction();
+            $stmt = $this->pdo->prepare('SELECT id FROM sc_task_center_task WHERE task_key=? LIMIT 1');
+            $stmt->execute([$taskKey]);
+            $id = (int) ($stmt->fetchColumn() ?: 0);
+            if ($id > 0) {
+                $stmt = $this->pdo->prepare('UPDATE sc_task_center_task SET title=?,status=?,priority=?,progress=?,owner=?,due_date=?,updated_by=? WHERE task_key=?');
+                $stmt->execute([$merged['title'], $merged['status'], $merged['priority'], (int) $merged['progress'], $merged['owner'], $merged['due_date'] !== '' ? $merged['due_date'] : null, $actorId ?: null, $taskKey]);
+            } else {
+                $stmt = $this->pdo->prepare('INSERT INTO sc_task_center_task (task_key,title,status,priority,progress,owner,due_date,updated_by) VALUES (?,?,?,?,?,?,?,?)');
+                $stmt->execute([$taskKey, $merged['title'], $merged['status'], $merged['priority'], (int) $merged['progress'], $merged['owner'], $merged['due_date'] !== '' ? $merged['due_date'] : null, $actorId ?: null]);
+            }
+            $changesText = [];
+            if ((string) $old['status'] !== (string) $merged['status']) { $changesText[] = '状态：' . (self::STATUS_LABELS[$old['status']] ?? $old['status']) . ' → ' . (self::STATUS_LABELS[$merged['status']] ?? $merged['status']); }
+            if ((string) $old['priority'] !== (string) $merged['priority']) { $changesText[] = '等级：' . (self::PRIORITY_LABELS[$old['priority']] ?? $old['priority']) . ' → ' . (self::PRIORITY_LABELS[$merged['priority']] ?? $merged['priority']); }
+            if ((int) $old['progress'] !== (int) $merged['progress']) { $changesText[] = '进展：' . (int) $old['progress'] . '% → ' . (int) $merged['progress'] . '%'; }
+            if ((string) $old['owner'] !== (string) $merged['owner']) { $changesText[] = '归属：' . ($old['owner'] !== '' ? $old['owner'] : '未指派') . ' → ' . ($merged['owner'] !== '' ? $merged['owner'] : '未指派'); }
+            if ((string) $old['due_date'] !== (string) $merged['due_date']) { $changesText[] = '截止：' . ($old['due_date'] !== '' ? $old['due_date'] : '无') . ' → ' . ($merged['due_date'] !== '' ? $merged['due_date'] : '无'); }
+            if ((string) $old['title'] !== (string) $merged['title']) { $changesText[] = '标题已更新'; }
+            if ($changesText !== []) {
+                $this->insertTrace($taskKey, 'update', implode('；', $changesText), $old['status'], (string) $merged['status'], (int) $old['progress'], (int) $merged['progress'], $actorId, $actorName);
+            }
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+        return $this->find($taskKey) ?? $current;
+    }
+
+    /** @param array<int,array<string,mixed>> $media */
+    public function addTrace(string $taskKey, int $actorId, string $actorName, string $body, string $entryType = 'note', array $media = []): int
+    {
+        if (!$this->validTaskKey($taskKey) || $this->find($taskKey) === null) { throw new RuntimeException('任务不存在或无权访问'); }
+        $body = trim($body);
+        if ($body === '' && $media === []) { throw new InvalidArgumentException('进展内容不能为空'); }
+        if (mb_strlen($body) > 12000) { throw new InvalidArgumentException('进展内容过长'); }
+        if (!in_array($entryType, ['note', 'update', 'status', 'progress', 'assignment', 'evidence'], true)) { $entryType = 'note'; }
+        try {
+            $this->pdo->beginTransaction();
+            $traceId = $this->insertTrace($taskKey, $entryType, mb_substr($body, 0, 12000), null, null, null, null, $actorId, $actorName);
+            foreach (array_slice($media, 0, 9) as $m) {
+                if (!is_array($m)) { continue; }
+                $kind = (string) ($m['type'] ?? 'file');
+                if (!in_array($kind, ['image', 'video', 'file'], true)) { $kind = 'file'; }
+                $url = trim((string) ($m['url'] ?? ''));
+                if ($url === '') { continue; }
+                $stmt = $this->pdo->prepare('INSERT INTO sc_task_center_trace_media (trace_id,kind,url,original_name,mime,size_bytes) VALUES (?,?,?,?,?,?)');
+                $stmt->execute([$traceId, $kind, mb_substr($url, 0, 500), mb_substr((string) ($m['name'] ?? ''), 0, 255), mb_substr((string) ($m['mime'] ?? ''), 0, 120), max(0, (int) ($m['size'] ?? 0))]);
+            }
+            $this->pdo->commit();
+            return $traceId;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+    }
+
+    private function insertTrace(string $taskKey, string $entryType, string $body, ?string $statusFrom, ?string $statusTo, ?int $progressFrom, ?int $progressTo, int $actorId, string $actorName): int
+    {
+        $stmt = $this->pdo->prepare('INSERT INTO sc_task_center_trace (task_key,entry_type,body,status_from,status_to,progress_from,progress_to,actor_user_id,actor_name) VALUES (?,?,?,?,?,?,?,?,?)');
+        $stmt->execute([$taskKey, $entryType, $body, $statusFrom, $statusTo, $progressFrom, $progressTo, $actorId ?: null, mb_substr(trim($actorName), 0, 160)]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    private function validTaskKey(string $taskKey): bool
+    {
+        return preg_match('/^[A-Za-z][A-Za-z0-9_-]{0,40}:[A-Za-z0-9_.:-]{1,80}$/', $taskKey) === 1;
     }
 
     /** @param array<int,array<string,mixed>> $items @param array<string,string> $filters @return array<int,array<string,mixed>> */
