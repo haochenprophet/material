@@ -104,6 +104,7 @@ $check('任务中心页面存在聚合与筛选', str_contains($page, 'TaskCente
 $searchbarPos = strpos($page, "echo '<div class=\"task-center-searchbar\">");
 $check('任务中心搜索条紧跟页面标题且管理提示隐藏', str_contains($page, 'task-center-searchbar') && str_contains($page, "CuiSectionSearch::render('tasks'") && !str_contains($page, '任务搜索引擎') && !str_contains($page, 'task-center-demo') && !str_contains($page, 'task-center-intro') && !str_contains($page, '全站任务视图') && !str_contains($page, '演示快照') && $searchbarPos !== false);
 $check('任务中心管理说明已隐藏', !str_contains($page, '一个人、一件事、一个来源都能找到') && !str_contains($page, "'subtitle' => '把全站任务计划"));
+$check('任务中心搜索条与页面栅格对齐', !str_contains($page, 'max-width:820px') && str_contains($page, '.task-center-searchbar .section-search{width:100%') && str_contains($page, '.task-center .kpis{grid-template-columns:repeat(5'));
 $check('KPI 卡片可点击筛选任务', str_contains($page, 'kpi-link') && str_contains($page, "state' => 'open") && str_contains($page, "due' => 'overdue") && str_contains($page, "assigned' => '1") && str_contains($page, 'id="task-groups"') && str_contains($page, 'aria-current="page"'));
 $check('任务看板默认折叠且可展开/隐藏', str_contains($page, 'class="task-board"') && str_contains($page, 'id="taskBoard"') && str_contains($page, '$boardOpen') && str_contains($page, '#taskBoard') && str_contains($page, 'data-task-board-close') && str_contains($page, '任务看板'));
 $check('任务中心逾期状态高亮', str_contains($page, 'task-center-status-overdue') && str_contains($page, 'task-overdue') && str_contains($page, "item['overdue']"));
