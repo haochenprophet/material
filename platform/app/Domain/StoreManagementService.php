@@ -471,6 +471,36 @@ final class StoreManagementService
         }
     }
 
+    /** 批量暂停/恢复；逐条校验归属与有效期，返回处理结果。 */
+    public function setListingVisibilityBatch(int $storeId, array $listingIds, string $status): array
+    {
+        if (!in_array($status, ['listed', 'paused'], true)) { throw new InvalidArgumentException('只允许上架或暂停状态'); }
+        $ids = array_values(array_unique(array_filter(array_map('intval', $listingIds), static fn (int $id): bool => $id > 0)));
+        if ($ids === [] || count($ids) > 100) { throw new InvalidArgumentException('请选择 1–100 个物料'); }
+        $updated = 0;
+        $skipped = [];
+        $this->pdo->beginTransaction();
+        try {
+            $find = $this->pdo->prepare('SELECT id,status,expires_at FROM listing WHERE id=? AND store_id=? AND deleted_at IS NULL LIMIT 1');
+            $update = $this->pdo->prepare('UPDATE listing SET status=?,updated_at=CURRENT_TIMESTAMP(3) WHERE id=? AND store_id=?');
+            foreach ($ids as $id) {
+                $find->execute([$id, $storeId]);
+                $row = $find->fetch(PDO::FETCH_ASSOC);
+                if (!is_array($row)) { $skipped[] = $id; continue; }
+                $current = (string) ($row['status'] ?? '');
+                if (!in_array($current, ['listed', 'paused'], true)) { $skipped[] = $id; continue; }
+                if ($status === 'listed' && !empty($row['expires_at']) && strtotime((string) $row['expires_at']) <= time()) { $skipped[] = $id; continue; }
+                $update->execute([$status, $id, $storeId]);
+                $updated++;
+            }
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+        return ['updated' => $updated, 'skipped' => $skipped];
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

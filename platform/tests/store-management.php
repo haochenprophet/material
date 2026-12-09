@@ -37,6 +37,7 @@ $check('店铺库存快速维护', str_contains($router, '/seller/store/inventor
 $check('店铺物料上下架', str_contains($router, '/seller/store/listings') && str_contains($router, '/seller/store/listing-status') && str_contains($service, 'setListingVisibility') && str_contains((string) file_get_contents($root . '/views/pages/store-listings.php'), '恢复上架'));
 $check('店铺固定价维护', str_contains($router, '/seller/store/listing-price') && str_contains($service, 'setListingPrice') && str_contains((string) file_get_contents($root . '/views/pages/store-listings.php'), 'listing-price'));
 $check('买家关注店铺列表', str_contains($router, '/buyer/stores') && str_contains($service, 'public function followedStores') && str_contains((string) file_get_contents($root . '/views/pages/buyer-stores.php'), 'followedStores'));
+$check('店铺物料批量上下架', str_contains($router, '/seller/store/listing-batch') && str_contains($service, 'setListingVisibilityBatch') && str_contains((string) file_get_contents($root . '/views/pages/store-listings.php'), 'storeBatch'));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));

@@ -39,6 +39,7 @@ if ($items === []) {
             $action = '<form method="post" action="' . Cui::url('/seller/store/listing-status') . '" style="display:inline">' . Cui::csrfField() . '<input type="hidden" name="listing_id" value="' . (int) $item['id'] . '"><input type="hidden" name="status" value="listed"><button class="btn btn-sm" type="submit">恢复上架</button></form>';
         }
         $rows[] = [
+            '<input type="checkbox" form="storeBatch" name="listing_ids[]" value="' . (int) $item['id'] . '">',
             '<code>' . CuiHtml::e((string) ($item['part_number'] ?? '')) . '</code>',
             CuiHtml::e((string) ($item['title'] ?? '')),
             ((string) ($item['price_mode'] ?? '') === 'fixed')
@@ -49,6 +50,8 @@ if ($items === []) {
             $action,
         ];
     }
-    echo '<div class="table-wrap">' . CuiTable::render(['MPN', '物料', '价格', '库存', '状态', '操作'], $rows) . '</div>';
+    echo '<form id="storeBatch" method="post" action="' . Cui::url('/seller/store/listing-batch') . '">' . Cui::csrfField();
+    echo '<div class="filter-bar" style="margin:0 0 6px">' . CuiButton::render(['label' => '全选', 'type' => 'button', 'attrs' => ['onclick' => 'document.querySelectorAll(\'input[name="listing_ids[]"]\').forEach(c=>c.checked=true)']]) . '<select class="input" name="status"><option value="paused">暂停选中</option><option value="listed">恢复选中</option></select><button class="btn btn-primary" type="submit">批量执行</button><span class="small muted">单次最多 100 个；只处理本店已上架/已暂停物料</span></div></form>';
+    echo '<div class="table-wrap">' . CuiTable::render(['选择', 'MPN', '物料', '价格', '库存', '状态', '操作'], $rows) . '</div>';
 }
 echo '<p class="hint">暂停只改变 listing.status，不删除数据；恢复上架前会校验有效期。买家端只展示 listed 物料。</p>';

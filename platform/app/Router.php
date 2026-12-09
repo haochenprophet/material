@@ -4493,6 +4493,33 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/seller/store/listing-batch' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.view')) {
+                http_response_code(403);
+                return;
+            }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null) {
+                Cui::flash('store_error', '当前账号未绑定店铺');
+                header('Location: ' . Cui::url('/seller/store/listings'));
+                return;
+            }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                $result = $service->setListingVisibilityBatch($storeId, is_array($_POST['listing_ids'] ?? null) ? $_POST['listing_ids'] : [], (string) ($_POST['status'] ?? ''));
+                AppLog::info('store.listing.batch', ['user_id' => Auth::id(), 'store_id' => $storeId, 'updated' => $result['updated'], 'skipped' => count($result['skipped'])]);
+                Cui::flash('store_notice', '批量处理完成：成功 ' . $result['updated'] . ' 个，跳过 ' . count($result['skipped']) . ' 个');
+            } catch (InvalidArgumentException $e) {
+                Cui::flash('store_error', $e->getMessage());
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::flash('store_error', UserError::message($e, '批量操作失败，请稍后重试'));
+            }
+            header('Location: ' . Cui::url('/seller/store/listings'));
+            return;
+        }
+
         if ($path === '/seller/kyc' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.create')) {
