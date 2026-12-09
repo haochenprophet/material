@@ -16,6 +16,7 @@ $home = (string) file_get_contents(PLATFORM_PATH . '/views/pages/home.php');
 $check('首页存在供给广告条', str_contains($home, 'class="supply-ad"') && str_contains($home, 'supply-ad-stats') && str_contains($home, 'supply-ad-cta'));
 $check('广告条包含三组价值指标', str_contains($home, '120+') && str_contains($home, '1,200+') && str_contains($home, '100%') && str_contains($home, '源头工厂/机构') && str_contains($home, '活跃买家') && str_contains($home, '批次全检'));
 $check('广告条提供商家入驻与用户注册入口', str_contains($home, "Cui::url('/merchant')") && str_contains($home, "Cui::url('/register')") && str_contains($home, '商家入驻') && str_contains($home, '用户注册'));
+$check('注册按钮与入驻按钮同款并排在下方', str_contains($home, 'supply-ad-actions') && str_contains($home, 'flex-direction:column') && !str_contains($home, 'supply-ad-cta-secondary') && strpos($home, "Cui::url('/register')") > strpos($home, "Cui::url('/merchant')"));
 $check('广告条位于搜索框后、品类头前', strpos($home, "echo '<section class=\"supply-ad\"") > strpos($home, "echo '<form class=\"cat-hub-search") && strpos($home, "echo '<section class=\"supply-ad\"") < strpos($home, "echo '<div class=\"cat-hub-head\""));
 $check('广告条声明买卖双向', str_contains($home, '买家可卖、卖家可买'));
 $check('原底部统计卡保留', str_contains($home, "'class' => 'trust-card'") && str_contains($home, 'grid3'));
