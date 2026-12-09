@@ -41,7 +41,7 @@ echo CuiPageHeader::render([
     'title' => '订单 ' . $o['no'],
     'subtitle' => $o['buyer'] . ' · ' . $o['seller'] . ' · ' . $o['time'],
     'meta' => CuiBadge::render($o['status'], $o['kind']),
-    'actions' => [CuiButton::render(['label' => '问题反馈', 'icon' => 'alert', 'href' => '/issues?source_channel=order&source_ref_type=order&source_ref_id=' . rawurlencode((string) $o['no']) . '&title=' . rawurlencode('订单 ' . $o['no'] . ' 问题')]), CuiButton::render(['label' => '申请售后', 'href' => '/buyer/after-sales?order_no=' . rawurlencode((string) $o['no'])])],
+    'actions' => [CuiButton::render(['label' => '交易闭环', 'icon' => 'scan', 'href' => '/trade/closed-loop?order_no=' . rawurlencode((string) $o['no'])]), CuiButton::render(['label' => '问题反馈', 'icon' => 'alert', 'href' => '/issues?source_channel=order&source_ref_type=order&source_ref_id=' . rawurlencode((string) $o['no']) . '&title=' . rawurlencode('订单 ' . $o['no'] . ' 问题')]), CuiButton::render(['label' => '申请售后', 'href' => '/buyer/after-sales?order_no=' . rawurlencode((string) $o['no'])])],
 ]);
 if ($trace === null && Database::configured()) {
     echo '<div class="alert alert-warn" role="status">未找到真实订单 ' . CuiHtml::e((string) ($id ?? '')) . '；以下为演示订单，不代表真实交易。</div>';

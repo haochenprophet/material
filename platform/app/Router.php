@@ -27,6 +27,7 @@ final class CuiRouter
             '/shops' => ['view' => 'shops', 'layout' => ['title' => '物料商城', 'active' => 'shops']],
             '/shop/{slug}' => ['view' => 'shop', 'layout' => ['title' => '商家商城', 'active' => 'shops']],
             '/orders/{id}' => ['view' => 'order', 'permission' => 'order.view', 'layout' => ['title' => '订单详情', 'active' => 'orders']],
+            '/trade/closed-loop' => ['view' => 'trade-closed-loop', 'permission' => 'order.view', 'layout' => ['title' => '交易闭环', 'active' => 'orders']],
             '/seller' => ['view' => 'seller-workbench', 'permission' => 'listing.view', 'layout' => ['title' => '卖家工作台', 'active' => 'seller', 'variant' => 'seller']],
             '/seller/listings' => ['view' => 'seller-listings', 'permission' => 'listing.create', 'layout' => ['title' => '我的提报', 'active' => 'seller-listings', 'variant' => 'seller']],
             '/seller/orders' => ['view' => 'seller-orders', 'permission' => 'listing.view', 'layout' => ['title' => '卖家订单', 'active' => 'seller-orders', 'variant' => 'seller']],
