@@ -223,6 +223,7 @@ final class CuiRouter
                     ],
                     'dashboard' => $service->dashboard($storeId),
                     'finance' => $service->financeSummary($storeId),
+                    'kyc' => $service->kycStatus($storeId),
                     'orders' => $service->orderSummary($storeId),
                     'after_sales' => $service->afterSalesSummary($storeId),
                     'fulfillment' => $service->fulfillmentSummary($storeId),

@@ -659,6 +659,19 @@ final class StoreManagementService
         }
     }
 
+    /** @return array<string,mixed>|null 店铺 KYC 认证状态。 */
+    public function kycStatus(int $storeId): ?array
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT status,legal_name,reviewed_at,review_note FROM merchant_kyc WHERE store_id=? ORDER BY id DESC LIMIT 1');
+            $stmt->execute([$storeId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            return is_array($row) ? $row : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
     /** @return array<string,mixed> */
     public function inventoryValue(int $storeId): array
     {

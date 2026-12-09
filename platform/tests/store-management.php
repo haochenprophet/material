@@ -57,6 +57,7 @@ $check('店铺收益摘要', str_contains($service, 'public function financeSumm
 $check('店铺物料表现', str_contains($service, 'public function topMaterials') && str_contains($service, 'public function inventoryValue') && str_contains($view, '物料表现'));
 $check('买家端评价分布', str_contains($shop, 'reviewSummary') && str_contains($shop, '$summaryMax'));
 $check('店铺成员角色调整', str_contains($router, '/seller/store/staff-role') && str_contains($service, 'setStaffRole') && str_contains($view, 'staff-role'));
+$check('店铺 KYC 状态展示', str_contains($service, 'public function kycStatus') && str_contains($view, 'KYC ') && str_contains($router, "'kyc' => \$service->kycStatus"));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));

@@ -55,6 +55,11 @@ GET /api/v1/store/overview
     "net": 1128.0,
     "settle_pending": 400.0
   },
+  "kyc": {
+    "status": "verified",
+    "legal_name": "示例企业",
+    "reviewed_at": "2026-12-09 10:00:00"
+  },
   "orders": {
     "total": 3,
     "gmv": 1200.0,
