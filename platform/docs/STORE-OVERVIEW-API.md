@@ -60,6 +60,27 @@ GET /api/v1/store/overview
     "legal_name": "示例企业",
     "reviewed_at": "2026-12-09 10:00:00"
   },
+  "review_summary": {
+    "total": 12,
+    "average": 4.75,
+    "distribution": {"5": 9, "4": 2, "3": 1, "2": 0, "1": 0}
+  },
+  "inventory_value": {
+    "items": 99,
+    "units": 12000,
+    "value": 560000.0
+  },
+  "top_materials": [
+    {
+      "id": 101,
+      "part_number": "RC0402-10K",
+      "title": "0402 10K 电阻",
+      "price": 0.01,
+      "quantity": 50000,
+      "review_count": 4,
+      "avg_rating": 4.75
+    }
+  ],
   "orders": {
     "total": 3,
     "gmv": 1200.0,
