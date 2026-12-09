@@ -597,6 +597,23 @@ final class StoreManagementService
         return $out;
     }
 
+    /** @return array<int,array<string,mixed>> 店铺可见评价。 */
+    public function reviews(int $storeId, int $limit = 100): array
+    {
+        try {
+            $limit = max(1, min(200, $limit));
+            $stmt = $this->pdo->prepare(
+                "SELECT r.id,r.author_name,r.rating,r.content,r.created_at,m.part_number,m.name AS material_name
+                 FROM material_review r LEFT JOIN material m ON m.id=r.material_id
+                 WHERE r.store_id=? AND r.status='visible' ORDER BY r.id DESC LIMIT " . $limit
+            );
+            $stmt->execute([$storeId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

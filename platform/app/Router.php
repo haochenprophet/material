@@ -39,6 +39,7 @@ final class CuiRouter
             '/seller/store/inventory' => ['view' => 'store-inventory', 'permission' => 'listing.view', 'layout' => ['title' => '店铺库存', 'active' => 'seller-store', 'variant' => 'seller']],
             '/seller/store/listings' => ['view' => 'store-listings', 'permission' => 'listing.view', 'layout' => ['title' => '店铺物料', 'active' => 'seller-store', 'variant' => 'seller']],
             '/seller/store/announcement/edit' => ['view' => 'store-announcement-edit', 'permission' => 'listing.view', 'layout' => ['title' => '编辑公告', 'active' => 'seller-store', 'variant' => 'seller']],
+            '/seller/store/exports' => ['view' => 'store-exports', 'permission' => 'listing.view', 'layout' => ['title' => '数据导出', 'active' => 'seller-store', 'variant' => 'seller']],
             '/merchant/store' => ['view' => 'store-management', 'permission' => 'listing.view', 'layout' => ['title' => '店铺管理', 'active' => 'merchant-store', 'variant' => 'seller']],
             '/seller/listings' => ['view' => 'seller-listings', 'permission' => 'listing.create', 'layout' => ['title' => '我的提报', 'active' => 'seller-listings', 'variant' => 'seller']],
             '/seller/orders' => ['view' => 'seller-orders', 'permission' => 'listing.view', 'layout' => ['title' => '卖家订单', 'active' => 'seller-orders', 'variant' => 'seller']],
@@ -530,6 +531,80 @@ final class CuiRouter
         }
 
         // ---- 店铺只读概况 API 在 API 分发前处理，见上方 ----
+
+        // ---- 店铺售后 CSV（只读，当前店铺） ----
+        if ($path === '/seller/store/after-sales.csv' && $method === 'GET') {
+            if (!Auth::can('listing.view')) { http_response_code(403); return; }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null || !Database::configured()) { http_response_code(403); return; }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                if ($service->find($storeId) === null) { http_response_code(404); return; }
+                $status = trim((string) ($_GET['status'] ?? ''));
+                header('Content-Type: text/csv; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="store-after-sales-' . $storeId . '-' . date('Ymd') . '.csv"');
+                header('Cache-Control: no-store');
+                echo "\xEF\xBB\xBF";
+                $out = fopen('php://output', 'w');
+                $write = static function (array $row) use ($out): void { fputcsv($out, $row, ',', '"', ''); };
+                $write(['售后单', '订单号', '类型', '状态', '优先级', '申请金额', '已退金额', '申请原因', '创建时间']);
+                foreach ($service->afterSales($storeId, $status, 100) as $case) {
+                    $write([
+                        (string) ($case['case_no'] ?? ''),
+                        (string) ($case['order_no'] ?? ''),
+                        (string) ($case['type'] ?? ''),
+                        (string) ($case['status'] ?? ''),
+                        (string) ($case['priority'] ?? ''),
+                        number_format((float) ($case['amount'] ?? 0), 2, '.', ''),
+                        number_format((float) ($case['refund_amount'] ?? 0), 2, '.', ''),
+                        (string) ($case['reason'] ?? ''),
+                        (string) ($case['created_at'] ?? ''),
+                    ]);
+                }
+                fclose($out);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(500);
+                echo '售后导出失败';
+                return;
+            }
+        }
+
+        // ---- 店铺评价 CSV（只读，当前店铺） ----
+        if ($path === '/seller/store/reviews.csv' && $method === 'GET') {
+            if (!Auth::can('listing.view')) { http_response_code(403); return; }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null || !Database::configured()) { http_response_code(403); return; }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                if ($service->find($storeId) === null) { http_response_code(404); return; }
+                header('Content-Type: text/csv; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="store-reviews-' . $storeId . '-' . date('Ymd') . '.csv"');
+                header('Cache-Control: no-store');
+                echo "\xEF\xBB\xBF";
+                $out = fopen('php://output', 'w');
+                $write = static function (array $row) use ($out): void { fputcsv($out, $row, ',', '"', ''); };
+                $write(['评分', '买家', 'MPN', '物料', '评价内容', '时间']);
+                foreach ($service->reviews($storeId, 200) as $review) {
+                    $write([
+                        (int) ($review['rating'] ?? 0),
+                        (string) ($review['author_name'] ?? ''),
+                        (string) ($review['part_number'] ?? ''),
+                        (string) ($review['material_name'] ?? ''),
+                        (string) ($review['content'] ?? ''),
+                        (string) ($review['created_at'] ?? ''),
+                    ]);
+                }
+                fclose($out);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(500);
+                echo '评价导出失败';
+                return;
+            }
+        }
 
         // ---- 店铺订单 CSV（只读，当前店铺） ----
         if ($path === '/seller/store/orders.csv' && $method === 'GET') {
