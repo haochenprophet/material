@@ -2,7 +2,7 @@
 
 > 状态：第 43/50 轮完成；第 44–50 轮进入发布与验收。
 > 范围：`material/platform` 的店铺管理、买家店铺商城、店铺数据与测试。
-> 基线：branch `ai-test`，版本 `3.71.1`，release `git-ai-test-v3.71.1`。
+> 基线：branch `ai-test`，版本 `3.72.0`，release `git-ai-test-v3.72.0`。
 
 ## 1. 目标
 
