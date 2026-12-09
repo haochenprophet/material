@@ -17,6 +17,8 @@ $followState = ['count' => 0, 'following' => false];
 $trend = [];
 $reviewSummary = ['total' => 0, 'average' => 0.0, 'distribution' => [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0]];
 $finance = null;
+$topMaterials = [];
+$inventoryValue = ['items' => 0, 'units' => 0, 'value' => 0.0];
 $merchantStores = MerchantContext::stores();
 $reviewRepo = null;
 $completeness = ['score' => 0, 'missing' => []];
@@ -35,6 +37,8 @@ if ($store !== null && $service !== null) {
     $trend = $service->orderTrend($storeId, 14);
     $reviewSummary = $service->reviewSummary($storeId);
     $finance = $service->financeSummary($storeId);
+    $topMaterials = $service->topMaterials($storeId);
+    $inventoryValue = $service->inventoryValue($storeId);
     $completeness = $service->completeness($store);
     $serviceTags = $service->serviceTags($store);
 }
@@ -132,6 +136,13 @@ echo CuiCard::render(CuiCard::header('评价分布', number_format((float) $revi
 
 $financeHtml = '<div class="kpis" style="margin:0"><div class="kpi"><b>¥' . number_format((float) ($finance['gross'] ?? 0), 2) . '</b><span>累计成交</span></div><div class="kpi"><b>¥' . number_format((float) ($finance['commission'] ?? 0) + (float) ($finance['service_fee'] ?? 0), 2) . '</b><span>平台费用</span></div><div class="kpi"><b>¥' . number_format((float) ($finance['net'] ?? 0), 2) . '</b><span>净额</span></div><div class="kpi"><b>¥' . number_format((float) ($finance['settle_pending'] ?? 0), 2) . '</b><span>待结算</span></div></div><p style="margin-top:6px"><a class="btn btn-sm" href="' . Cui::url('/finance?as=seller') . '">财务明细 →</a></p>';
 echo CuiCard::render(CuiCard::header('店铺收益', '按店铺 org 归集') . $financeHtml);
+
+$topHtml = '<div class="kpis" style="margin:0"><div class="kpi"><b>' . (int) $inventoryValue['items'] . '</b><span>在售物料</span></div><div class="kpi"><b>' . number_format((float) $inventoryValue['units']) . '</b><span>库存数量</span></div><div class="kpi"><b>¥' . number_format((float) $inventoryValue['value'], 2) . '</b><span>库存价值</span></div></div>';
+foreach ($topMaterials as $material) {
+    $topHtml .= '<div class="store-feature-row"><div><b>' . CuiHtml::e((string) ($material['part_number'] ?? '')) . '</b><span> · ' . CuiHtml::e((string) ($material['title'] ?? '')) . ' · 库存 ' . (int) ($material['quantity'] ?? 0) . ' · ¥' . number_format((float) ($material['price'] ?? 0), 2) . ' · ★' . number_format((float) ($material['avg_rating'] ?? 0), 1) . ' (' . (int) ($material['review_count'] ?? 0) . ')</span></div><b>¥' . number_format((float) ($material['price'] ?? 0) * (int) ($material['quantity'] ?? 0), 2) . '</b></div>';
+}
+if ($topMaterials === []) { $topHtml .= '<p class="hint">暂无在售物料。</p>'; }
+echo CuiCard::render(CuiCard::header('物料表现', '按库存价值排序') . $topHtml);
 
 echo '<div class="store-grid"><div class="store-stack">';
 // 资料

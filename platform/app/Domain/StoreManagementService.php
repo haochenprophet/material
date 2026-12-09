@@ -631,6 +631,39 @@ final class StoreManagementService
         }
     }
 
+    /** @return array<int,array<string,mixed>> 店铺物料表现（库存价值/评价）。 */
+    public function topMaterials(int $storeId, int $limit = 8): array
+    {
+        try {
+            $limit = max(1, min(20, $limit));
+            $stmt = $this->pdo->prepare(
+                "SELECT l.id,l.title,l.price,l.quantity,l.grade,m.part_number,
+                    (SELECT COUNT(*) FROM material_review r WHERE r.listing_id=l.id AND r.status='visible') AS review_count,
+                    (SELECT ROUND(AVG(r.rating),2) FROM material_review r WHERE r.listing_id=l.id AND r.status='visible') AS avg_rating
+                 FROM listing l LEFT JOIN material m ON m.id=l.material_id
+                 WHERE l.store_id=? AND l.status='listed' AND l.deleted_at IS NULL
+                 ORDER BY (l.price * l.quantity) DESC LIMIT " . $limit
+            );
+            $stmt->execute([$storeId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** @return array<string,mixed> */
+    public function inventoryValue(int $storeId): array
+    {
+        try {
+            $stmt = $this->pdo->prepare("SELECT COUNT(*) AS items,COALESCE(SUM(quantity),0) AS units,COALESCE(SUM(price*quantity),0) AS value FROM listing WHERE store_id=? AND status='listed' AND deleted_at IS NULL");
+            $stmt->execute([$storeId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+            return ['items' => (int) ($row['items'] ?? 0), 'units' => (int) ($row['units'] ?? 0), 'value' => (float) ($row['value'] ?? 0)];
+        } catch (Throwable) {
+            return ['items' => 0, 'units' => 0, 'value' => 0.0];
+        }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
