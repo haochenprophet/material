@@ -174,7 +174,7 @@ us_check('研发搜索权限', ($service->search('CONNECTOR', 'rnd', $buyer, 10)
 us_check('任务搜索范围注册', isset(UniversalSearchService::scopes()['tasks']));
 $taskSearch = $service->search('CONNECTOR', 'tasks', $admin, 20);
 $taskTitles = array_map(static fn (array $item): string => (string) ($item['title'] ?? ''), (array) ($taskSearch['items'] ?? []));
-us_check('任务中心搜索引擎', ($taskSearch['total'] ?? 0) >= 1 && in_array('CONNECTOR task search', $taskTitles, true) && ($taskSearch['scope'] ?? '') === 'tasks');
+us_check('任务中心搜索引擎', ($taskSearch['total'] ?? 0) >= 1 && in_array('CONNECTOR task search', $taskTitles, true) && ($taskSearch['scope'] ?? '') === 'tasks' && str_contains((string) ($taskSearch['items'][0]['url'] ?? ''), '/task-center/task?id='));
 us_check('任务搜索权限与本人可见', ($service->search('CONNECTOR', 'tasks', $buyer, 20)['total'] ?? 0) >= 1 && ($service->search('CONNECTOR', 'tasks', null, 10)['total'] ?? -1) === 0);
 $emptySearch = new UniversalSearchService(new PDO('sqlite::memory:'));
 $demoTaskSearch = $emptySearch->search('李工', 'tasks', $admin, 20);

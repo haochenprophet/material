@@ -651,7 +651,7 @@ final class UniversalSearchService
                 (string) ($item['source_label'] ?? $item['source'] ?? ''),
                 (string) ($item['due'] ?? '') !== '' ? '截止 ' . (string) $item['due'] : '',
             ], static fn (string $part): bool => $part !== '')));
-            $out[] = $this->item('tasks', (string) ($item['id'] ?? ''), $title, $subtitle, (string) ($item['url'] ?? '/task-center'), (string) ($item['status_label'] ?? $item['status'] ?? ''), ['kind' => (string) ($item['source'] ?? 'task')]);
+            $out[] = $this->item('tasks', (string) ($item['id'] ?? ''), $title, $subtitle, '/task-center/task?' . http_build_query(['id' => (string) ($item['id'] ?? ''), 'return' => '/task-center']), (string) ($item['status_label'] ?? $item['status'] ?? ''), ['kind' => (string) ($item['source'] ?? 'task')]);
             if (count($out) >= $limit) { break; }
         }
         return $out;
