@@ -15,6 +15,7 @@ $promotions = [];
 $staff = [];
 $followState = ['count' => 0, 'following' => false];
 $trend = [];
+$merchantStores = MerchantContext::stores();
 $reviewRepo = null;
 $completeness = ['score' => 0, 'missing' => []];
 $serviceTags = [];
@@ -85,6 +86,13 @@ if ($store === null) {
 }
 
 echo '<div class="store-manage">';
+if (count($merchantStores) > 1) {
+    echo '<form method="post" action="' . Cui::url('/seller/store/switch') . '" class="filter-bar" style="margin:0">' . Cui::csrfField() . '<span class="small muted">当前店铺：' . CuiHtml::e((string) $store['name']) . '</span><select class="input" name="store_id">';
+    foreach ($merchantStores as $ms) {
+        echo '<option value="' . (int) $ms['id'] . '"' . ((int) $ms['id'] === (int) $store['id'] ? ' selected' : '') . '>' . CuiHtml::e((string) $ms['name']) . '</option>';
+    }
+    echo '</select><button class="btn btn-sm" type="submit">切换店铺</button></form>';
+}
 echo '<section class="store-health"><div class="store-health-ring" style="--pct:' . (int) $completeness['score'] . '%"><b>' . (int) $completeness['score'] . '%</b></div><div class="store-health-copy"><h2>店铺完整度 · ' . CuiHtml::e((string) $store['name']) . '</h2><p>' . ($completeness['missing'] === [] ? '资料已完整，买家可以清楚了解你的供给能力与服务承诺。' : '还缺：' . CuiHtml::e(implode('、', $completeness['missing'])) . '。补齐后更容易获得询价与成交。') . '</p><div class="store-health-tags"><span>' . CuiBadge::render((string) $store['status'], in_array((string) $store['status'], ['active'], true) ? 'ok' : 'warn') . '</span><span>信用 ' . CuiHtml::e((string) ($store['grade'] ?? 'NA')) . ' / ' . (int) ($store['score'] ?? 0) . '</span><span>关注 ' . (int) $followState['count'] . '</span><span>店铺 #' . (int) $store['id'] . '</span></div></div><a class="btn btn-sm" href="/shop/' . rawurlencode((string) $store['slug']) . '">买家视角 →</a></section>';
 
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $dash['listed'] . '</b><span>在售物料</span><em>可被搜索</em></div><div class="kpi"><b>' . (int) $dash['pending'] . '</b><span>待审核</span><em>提报中</em></div><div class="kpi"><b>' . (int) $dash['orders'] . '</b><span>累计订单</span><em>店铺维度</em></div><div class="kpi"><b>' . (int) $dash['reviews'] . '</b><span>评价</span><em>信用沉淀</em></div></div>';

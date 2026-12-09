@@ -4301,6 +4301,23 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/seller/store/switch' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::check()) {
+                http_response_code(403);
+                return;
+            }
+            $targetStoreId = (int) ($_POST['store_id'] ?? 0);
+            if (!in_array($targetStoreId, MerchantContext::accessibleStoreIds(), true)) {
+                Cui::flash('store_error', '无权切换到该店铺');
+            } else {
+                $_SESSION['active_store_id'] = $targetStoreId;
+                Cui::flash('store_notice', '已切换店铺');
+            }
+            header('Location: ' . Cui::url('/seller/store'));
+            return;
+        }
+
         if ($path === '/seller/kyc' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.create')) {
