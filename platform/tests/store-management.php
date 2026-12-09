@@ -40,6 +40,7 @@ $check('买家关注店铺列表', str_contains($router, '/buyer/stores') && str
 $check('店铺物料批量上下架', str_contains($router, '/seller/store/listing-batch') && str_contains($service, 'setListingVisibilityBatch') && str_contains((string) file_get_contents($root . '/views/pages/store-listings.php'), 'storeBatch'));
 $check('店铺商城物料搜索', str_contains($shop, "q = trim") && str_contains($shop, 'store_products') && str_contains($shop, 'mb_strpos'));
 $check('店铺公告隐藏/显示', str_contains($router, '/seller/store/announcement/status') && str_contains($service, 'setAnnouncementStatus') && str_contains($view, 'announcement/status'));
+$check('店铺可信标签', str_contains($service, 'public function trustBadges') && str_contains($shop, 'trustBadges') && str_contains($view, 'trustBadges'));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));

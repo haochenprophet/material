@@ -509,6 +509,28 @@ final class StoreManagementService
         return $stmt->rowCount() > 0;
     }
 
+    /** @return array<int,array{label:string,tone:string}> 店铺可信标签（由已有数据推导，不新增存储）。 */
+    public function trustBadges(array $store): array
+    {
+        $badges = [];
+        if (trim((string) ($store['merchant_code'] ?? '')) !== '') {
+            $badges[] = ['label' => '认证', 'tone' => 'ok'];
+        }
+        $grade = strtoupper(trim((string) ($store['grade'] ?? '')));
+        if (in_array($grade, ['AAA', 'AA', 'A'], true)) {
+            $badges[] = ['label' => $grade, 'tone' => 'ok'];
+        }
+        $hours = (int) ($store['response_hours'] ?? 0);
+        if ($hours > 0 && $hours <= 12) {
+            $badges[] = ['label' => $hours . 'h', 'tone' => ''];
+        }
+        $rating = (float) ($store['rating'] ?? $store['avg_rating'] ?? 0);
+        if ($rating >= 4.5 && (int) ($store['review_count'] ?? 0) >= 3) {
+            $badges[] = ['label' => '★' . number_format($rating, 1), 'tone' => 'ok'];
+        }
+        return $badges;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
