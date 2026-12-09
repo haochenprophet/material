@@ -129,6 +129,23 @@ if ((int) ($store['vacation_mode'] ?? 0) === 1) {
 }
 echo '<div class="credit-box"><div class="credit-grade credit-' . CuiHtml::e(strtolower($grade)) . '">' . CuiHtml::e($grade) . '</div><div><b>信用分 ' . $score . ' / 100</b><p class="small muted">由全部商品点评聚合，类似芝麻信用</p></div></div>';
 echo '</div>';
+$storeSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Store',
+    'name' => (string) $store['name'],
+    'url' => Cui::absoluteUrl('/shop/' . rawurlencode((string) ($slug ?? ''))),
+    'description' => (string) ($store['tagline'] ?: $store['description'] ?? ''),
+    'telephone' => (string) ($store['service_phone'] ?? ''),
+];
+if ($logo !== '') { $storeSchema['logo'] = Cui::absoluteUrl($logo); }
+if ((int) ($store['review_count'] ?? 0) > 0) {
+    $storeSchema['aggregateRating'] = [
+        '@type' => 'AggregateRating',
+        'ratingValue' => round((float) ($store['avg_rating'] ?? $store['rating'] ?? 0), 2),
+        'reviewCount' => (int) $store['review_count'],
+    ];
+}
+echo '<script type="application/ld+json" nonce="' . CuiHtml::e(Cui::cspNonce()) . '">' . json_encode($storeSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
 $interactionType = 'store';
 $interactionId = (string) $store['id'];
 $interactionReturn = '/shop/' . rawurlencode((string) ($slug ?? ''));

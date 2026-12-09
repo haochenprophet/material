@@ -3,7 +3,7 @@
     "version": "3.71.1",
     "release": "git-ai-test-v3.71.1",
     "branch": "ai-test",
-    "generated_at": "2026-12-09T23:36:44+08:00",
+    "generated_at": "2026-12-09T23:41:33+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -7079,7 +7079,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-09T23:31:56+08:00"
+            "mtime": "2026-12-09T23:37:30+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -11457,9 +11457,9 @@
             "mtime": "2026-11-28T17:44:56+08:00"
         },
         "tests/store-management.php": {
-            "size": 12731,
-            "sha256": "73405b70457bdc0b4fee22d35d4f2055de89bfe9e0a705b6ed538f0c97a91043",
-            "mtime": "2026-12-09T23:36:42+08:00"
+            "size": 12895,
+            "sha256": "46523dc020ce146d7739c737e4df8a0c61167f178181a6604103323004fdfa8e",
+            "mtime": "2026-12-09T23:41:31+08:00"
         },
         "tests/storefront.php": {
             "size": 3695,
@@ -12457,9 +12457,9 @@
             "mtime": "2026-11-29T04:42:26+08:00"
         },
         "views/pages/shop.php": {
-            "size": 15097,
-            "sha256": "df202d1bf72d547992431ae8b28a0b20ff1d1f676771ace9cb324b6397d19728",
-            "mtime": "2026-12-09T23:36:36+08:00"
+            "size": 15973,
+            "sha256": "dacf60006a6c3baa07a4c03da56b3cefba1079bfacc0ae1d0c47ab4e4358ac7d",
+            "mtime": "2026-12-09T23:41:25+08:00"
         },
         "views/pages/shops.php": {
             "size": 7851,
