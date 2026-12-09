@@ -11,6 +11,7 @@ $featured = [];
 $listings = [];
 $recentOrders = [];
 $reviews = [];
+$promotions = [];
 $reviewRepo = null;
 $completeness = ['score' => 0, 'missing' => []];
 $serviceTags = [];
@@ -22,6 +23,7 @@ if ($store !== null && $service !== null) {
     $recentOrders = $service->recentOrders($storeId);
     $reviewRepo = new PdoReviewRepository(Database::pdo());
     $reviews = $reviewRepo->forStore($storeId, 8);
+    $promotions = $service->promotions($storeId);
     $completeness = $service->completeness($store);
     $serviceTags = $service->serviceTags($store);
 }
@@ -105,6 +107,24 @@ $annForm = '<form method="post" action="' . Cui::url('/seller/store/announcement
     . CuiButton::render(['label' => '发布公告', 'variant' => 'primary', 'type' => 'submit'])
     . '</form>';
 echo CuiCard::render(CuiCard::header('店铺公告', '经营动态') . $annHtml . $annForm);
+
+$promoTypes = StoreManagementService::promotionTypes();
+$promoHtml = '';
+foreach ($promotions as $promo) {
+    $promoHtml .= '<div class="store-feature-row"><div><b>' . CuiHtml::e((string) ($promo['title'] ?? '')) . '</b><span> · ' . CuiHtml::e($promoTypes[(string) ($promo['type'] ?? '')] ?? '采购活动') . ' · ' . CuiHtml::e((string) ($promo['benefit'] ?? '')) . ' · ' . CuiHtml::e((string) ($promo['start_at'] ?? '长期')) . ' → ' . CuiHtml::e((string) ($promo['end_at'] ?? '长期')) . '</span></div><form method="post" action="' . Cui::url('/seller/store/promotion/pause') . '" style="display:inline">' . Cui::csrfField() . '<input type="hidden" name="promotion_id" value="' . (int) $promo['id'] . '"><button class="btn btn-sm" type="submit">' . ((string) ($promo['status'] ?? '') === 'active' ? '暂停' : '恢复') . '</button></form></div>';
+}
+if ($promoHtml === '') { $promoHtml = '<p class="hint">还没有采购活动。用样品、批量价或发货保障降低买家决策成本。</p>'; }
+$promoForm = '<form method="post" action="' . Cui::url('/seller/store/promotion') . '">' . Cui::csrfField()
+    . '<div class="store-field-grid"><div class="full">' . CuiField::render(['label' => '活动标题', 'name' => 'title', 'required' => true, 'placeholder' => '例如：100 件起批量价']) . '</div>'
+    . '<div>' . CuiField::render(['label' => '活动类型', 'name' => 'type', 'type' => 'select', 'options' => $promoTypes]) . '</div>'
+    . '<div>' . CuiField::render(['label' => '优惠/保障', 'name' => 'benefit', 'placeholder' => '例如：9 折 / 免费样品']) . '</div>'
+    . '<div class="full">' . CuiField::render(['label' => '活动说明', 'name' => 'description', 'type' => 'textarea', 'rows' => 2]) . '</div>'
+    . '<div>' . CuiField::render(['label' => '起订数量', 'name' => 'threshold_qty', 'type' => 'number', 'value' => '0']) . '</div>'
+    . '<div>' . CuiField::render(['label' => '开始时间', 'name' => 'start_at', 'type' => 'datetime-local']) . '</div>'
+    . '<div>' . CuiField::render(['label' => '结束时间', 'name' => 'end_at', 'type' => 'datetime-local']) . '</div></div>'
+    . CuiButton::render(['label' => '发布采购活动', 'variant' => 'primary', 'type' => 'submit'])
+    . '</form>';
+echo CuiCard::render(CuiCard::header('采购活动', count($promotions) . ' 条') . $promoHtml . $promoForm);
 
 // 精选
 $featuredHtml = '';

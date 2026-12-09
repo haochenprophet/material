@@ -10,6 +10,7 @@ $announcements = [];
 $featured = [];
 $featuredIds = [];
 $reviewRepo = null;
+$promotions = [];
 if (Database::configured()) {
     $repo = new PdoStoreRepository(Database::pdo());
     $store = $repo->findBySlug((string) ($slug ?? ''));
@@ -24,6 +25,7 @@ if (Database::configured()) {
             $opsStore = $storeOps->find((int) $store['id']);
             if ($opsStore !== null) { $store = array_merge($store, $opsStore); }
             $announcements = $storeOps->announcements((int) $store['id'], 3);
+            $promotions = $storeOps->promotions((int) $store['id'], true, 3);
             $featured = $storeOps->featured((int) $store['id'], 8);
             foreach ($featured as $f) { $featuredIds[(int) $f['listing_id']] = true; }
             if ($featuredIds !== []) {
@@ -52,6 +54,13 @@ if ($banner !== '') { echo '<div class="shop-banner" style="background-image:url
 $announcementText = '';
 foreach ($announcements as $a) { if ((string) ($a['status'] ?? '') === 'active') { $announcementText .= '<b>' . CuiHtml::e((string) $a['title']) . '</b>：' . CuiHtml::e((string) $a['body']) . '<br>'; } }
 if ($announcementText !== '') { echo '<div class="shop-announce">' . $announcementText . '</div>'; }
+if ($promotions !== []) {
+    echo '<div class="shop-tags" style="margin:6px 0">';
+    foreach ($promotions as $promo) {
+        echo '<span style="background:#fff7ed;color:#9a3412">' . CuiHtml::e((string) ($promo['title'] ?? '')) . ' · ' . CuiHtml::e((string) ($promo['benefit'] ?? '')) . '</span>';
+    }
+    echo '</div>';
+}
 echo '<div class="shop-hero">';
 echo '<div><div class="eyebrow-dark">商家商城 · ' . CuiHtml::e((string) ($store['merchant_code'] ?? '未认证')) . '</div><div style="display:flex;align-items:center;gap:9px">' . ($logo !== '' ? '<img src="' . CuiHtml::e($logo) . '" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:cover">' : '') . '<h1>' . CuiHtml::e((string) $store['name']) . '</h1></div><p class="muted">' . CuiHtml::e((string) ($store['tagline'] ?? '')) . ' ' . CuiHtml::e((string) ($store['profile_description'] ?? $store['description'] ?? '')) . '</p><div class="shop-tags">';
 foreach (array_slice($serviceTags, 0, 8) as $tag) { echo '<span>' . CuiHtml::e($tag) . '</span>'; }

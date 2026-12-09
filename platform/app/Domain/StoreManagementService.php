@@ -127,6 +127,61 @@ final class StoreManagementService
         }
     }
 
+    /** @return array<int,array<string,mixed>> 店铺采购活动。 */
+    public function promotions(int $storeId, bool $activeOnly = false, int $limit = 20): array
+    {
+        try {
+            $limit = max(1, min(50, $limit));
+            $where = $activeOnly
+                ? "AND status='active' AND (start_at IS NULL OR start_at<=CURRENT_TIMESTAMP) AND (end_at IS NULL OR end_at>=CURRENT_TIMESTAMP)"
+                : '';
+            $stmt = $this->pdo->prepare('SELECT id,title,type,description,benefit,threshold_qty,start_at,end_at,status,created_at FROM sc_store_promotion WHERE store_id=? ' . $where . ' ORDER BY id DESC LIMIT ' . $limit);
+            $stmt->execute([$storeId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    public function savePromotion(int $storeId, array $input, int $userId): int
+    {
+        $title = trim((string) ($input['title'] ?? ''));
+        $type = (string) ($input['type'] ?? 'bulk');
+        $description = trim((string) ($input['description'] ?? ''));
+        $benefit = trim((string) ($input['benefit'] ?? ''));
+        $threshold = max(0, min(1000000, (int) ($input['threshold_qty'] ?? 0)));
+        $start = trim((string) ($input['start_at'] ?? ''));
+        $end = trim((string) ($input['end_at'] ?? ''));
+        $allowed = ['sample', 'bulk', 'quote', 'shipping'];
+        if ($title === '' || mb_strlen($title) > 160) { throw new InvalidArgumentException('活动标题不能为空且不超过 160 字'); }
+        if (!in_array($type, $allowed, true)) { throw new InvalidArgumentException('活动类型不合法'); }
+        if (mb_strlen($description) > 500 || mb_strlen($benefit) > 160) { throw new InvalidArgumentException('活动内容超出长度限制'); }
+        foreach ([$start, $end] as $date) {
+            if ($date !== '' && strtotime($date) === false) { throw new InvalidArgumentException('活动时间格式不合法'); }
+        }
+        if ($start !== '' && $end !== '' && strtotime($end) < strtotime($start)) { throw new InvalidArgumentException('结束时间不能早于开始时间'); }
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO sc_store_promotion (store_id,title,type,description,benefit,threshold_qty,start_at,end_at,status,created_by)
+             VALUES (?,?,?,?,?,?,?,?,\'active\',?)'
+        );
+        $stmt->execute([$storeId, $title, $type, $description, $benefit, $threshold, $start !== '' ? $start : null, $end !== '' ? $end : null, $userId]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function setPromotionStatus(int $storeId, int $promotionId, string $status): bool
+    {
+        if (!in_array($status, ['active', 'paused', 'ended'], true)) { throw new InvalidArgumentException('活动状态不合法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_store_promotion SET status=? WHERE id=? AND store_id=?');
+        $stmt->execute([$status, $promotionId, $storeId]);
+        return $stmt->rowCount() > 0;
+    }
+
+    /** @return array<string,string> */
+    public static function promotionTypes(): array
+    {
+        return ['sample' => '样品支持', 'bulk' => '批量优惠', 'quote' => '快速报价', 'shipping' => '发货保障'];
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
