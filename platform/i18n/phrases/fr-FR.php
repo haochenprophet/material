@@ -343,7 +343,7 @@ return array (
   '供货' => 'Fourniture',
   '供需对照' => 'Offre et demande',
   '依赖' => 'Dépendance',
-  '保存' => 'Enregistrer',
+  '保存' => 'Save',
   '保存当前条件，下次一键回到同一视图' => 'Enregistrez les filtres actuels pour retrouver la même vue en un clic',
   '保护' => 'Protection',
   '保留原数据并播报' => 'Conserver les données et annoncer',
@@ -3603,4 +3603,8 @@ return array (
   '任务等级非法' => 'Invalid task level',
   '任务编号非法' => 'Invalid task key',
   '未知操作' => 'Unknown action',
+  '状态、等级、进展、截止变更会自动写入 Trace' => 'Status, level, progress and due-date changes are written to Trace automatically.',
+  '变更自动写入 Trace' => 'Changes are written to Trace automatically.',
+  '保存信息' => 'Save info',
+  '任务角色非法' => 'Invalid task role',
 );

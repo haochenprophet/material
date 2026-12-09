@@ -343,7 +343,7 @@ return array (
   '供货' => 'التوريد',
   '供需对照' => 'مقارنة العرض والطلب',
   '依赖' => 'الاعتماد',
-  '保存' => 'حفظ',
+  '保存' => 'Save',
   '保存当前条件，下次一键回到同一视图' => 'احفظ الشروط الحالية للعودة إلى العرض نفسه بنقرة واحدة',
   '保护' => 'الحماية',
   '保留原数据并播报' => 'الإبقاء على البيانات والإعلان',
@@ -3603,4 +3603,8 @@ return array (
   '任务等级非法' => 'Invalid task level',
   '任务编号非法' => 'Invalid task key',
   '未知操作' => 'Unknown action',
+  '状态、等级、进展、截止变更会自动写入 Trace' => 'Status, level, progress and due-date changes are written to Trace automatically.',
+  '变更自动写入 Trace' => 'Changes are written to Trace automatically.',
+  '保存信息' => 'Save info',
+  '任务角色非法' => 'Invalid task role',
 );

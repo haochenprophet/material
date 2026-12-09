@@ -1308,14 +1308,13 @@ final class CuiRouter
                 $service = new TaskCenterService(Database::pdo(), $user);
                 $action = (string) ($_POST['action'] ?? '');
                 if ($action === 'update') {
-                    $service->updateTask($taskKey, [
-                        'title' => (string) ($_POST['title'] ?? ''),
-                        'status' => (string) ($_POST['status'] ?? ''),
-                        'priority' => (string) ($_POST['priority'] ?? ''),
-                        'progress' => (int) ($_POST['progress'] ?? 0),
-                        'owner' => (string) ($_POST['owner'] ?? ''),
-                        'due_date' => (string) ($_POST['due_date'] ?? ''),
-                    ], $uid, $actor);
+                    $taskChanges = [];
+                    foreach (['title', 'status', 'priority', 'progress', 'owner', 'due_date', 'role', 'function', 'project', 'where'] as $field) {
+                        if (array_key_exists($field, $_POST)) {
+                            $taskChanges[$field] = $field === 'progress' ? (int) $_POST[$field] : (string) $_POST[$field];
+                        }
+                    }
+                    $service->updateTask($taskKey, $taskChanges, $uid, $actor);
                     Cui::flash('task_notice', '任务已更新，并写入 Trace 时间线');
                 } elseif ($action === 'add_trace') {
                     $files = self::commentFiles('media');

@@ -28,6 +28,7 @@ $pdo->exec('CREATE TABLE tasks (idtake INTEGER PRIMARY KEY, uuid TEXT, content T
 $pdo->exec('CREATE TABLE sequence (idsequence INTEGER, uuid TEXT, name TEXT, owner TEXT, status TEXT, priority TEXT, start TEXT, end TEXT, region TEXT)');
 $pdo->exec('CREATE TABLE schedule (idschedule INTEGER, taskid INTEGER, uuid TEXT, `when` TEXT, who TEXT, what TEXT, `where` TEXT, remark TEXT)');
 $pdo->exec('CREATE TABLE sc_task_center_task (id INTEGER PRIMARY KEY AUTOINCREMENT, task_key TEXT UNIQUE, title TEXT, status TEXT, priority TEXT, progress INTEGER, owner TEXT, due_date TEXT, updated_by INTEGER, created_at TEXT, updated_at TEXT)');
+$pdo->exec('CREATE TABLE sc_task_center_task_info (id INTEGER PRIMARY KEY AUTOINCREMENT, task_key TEXT UNIQUE, role TEXT, function_name TEXT, project TEXT, location TEXT, updated_by INTEGER, created_at TEXT, updated_at TEXT)');
 $pdo->exec('CREATE TABLE sc_task_center_trace (id INTEGER PRIMARY KEY AUTOINCREMENT, task_key TEXT, entry_type TEXT, body TEXT, status_from TEXT, status_to TEXT, progress_from INTEGER, progress_to INTEGER, actor_user_id INTEGER, actor_name TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)');
 $pdo->exec('CREATE TABLE sc_task_center_trace_media (id INTEGER PRIMARY KEY AUTOINCREMENT, trace_id INTEGER, kind TEXT, url TEXT, original_name TEXT, mime TEXT, size_bytes INTEGER)');
 
@@ -68,6 +69,15 @@ $updated = $service->updateTask('task:1', [
     'due_date' => '2026-12-20',
 ], 1, '管理员');
 $check('任务详情可修改状态/等级/进展/归属', ($updated['title'] ?? '') === '采购评审（已更新）' && ($updated['status'] ?? '') === 'doing' && ($updated['priority'] ?? '') === 'urgent' && (int) ($updated['progress'] ?? 0) === 55 && ($updated['person'] ?? '') === '李采购' && ($updated['due'] ?? '') === '2026-12-20');
+$infoUpdated = $service->updateTask('task:1', [
+    'role' => 'seller',
+    'function' => '供应链协同',
+    'project' => '连接器平台项目',
+    'where' => '供应商现场',
+], 1, '管理员');
+$check('任务信息角色/职能/项目/场景可变更', ($infoUpdated['role'] ?? '') === 'seller' && ($infoUpdated['function'] ?? '') === '供应链协同' && ($infoUpdated['project'] ?? '') === '连接器平台项目' && ($infoUpdated['where'] ?? '') === '供应商现场');
+$infoTrace = $service->traces('task:1');
+$check('任务信息变更无缝写入 Trace', ($infoTrace[0]['body'] ?? '') !== '' && str_contains((string) ($infoTrace[0]['body'] ?? ''), '角色') && str_contains((string) ($infoTrace[0]['body'] ?? ''), '职能') && str_contains((string) ($infoTrace[0]['body'] ?? ''), '项目'));
 $traceId = $service->addTrace('task:1', 1, '管理员', '已完成关键评审，等待供应商确认。', 'evidence', [
     ['type' => 'image', 'url' => '/uploads/tasks/demo.png', 'name' => '评审截图.png', 'mime' => 'image/png', 'size' => 1024],
     ['type' => 'video', 'url' => '/uploads/tasks/demo.mp4', 'name' => '现场视频.mp4', 'mime' => 'video/mp4', 'size' => 2048],
@@ -94,6 +104,10 @@ $check('任务详情页支持编辑与 Trace', str_contains($detail, 'name="acti
 $traceTitlePos = strpos($detail, '任务 Trace');
 $addTracePos = strpos($detail, '＋ 添加 Trace');
 $check('添加 Trace 按钮移动到任务 Trace 标题后', $traceTitlePos !== false && $addTracePos !== false && $addTracePos > $traceTitlePos && str_contains($detail, 'id="traceComposer"') && str_contains($detail, 'id="taskEdit"') && str_contains($detail, '快速编辑'));
+$editPos = strpos($detail, 'id="taskEdit"');
+$infoPos = strpos($detail, 'id="taskInfo"');
+$tracePanelPos = strpos($detail, 'class="task-trace-panel"');
+$check('快速编辑/任务信息为 Trace 上方横条', $editPos !== false && $infoPos !== false && $tracePanelPos !== false && $editPos < $infoPos && $infoPos < $tracePanelPos && str_contains($detail, 'name="role"') && str_contains($detail, 'name="function"') && str_contains($detail, 'name="project"') && str_contains($detail, 'name="where"'));
 $searchPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/search-all.php');
 $sectionSearch = CuiSectionSearch::render('tasks', '李工', '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', '/task-center');
 $check('搜索页保留任务中心返回入口', str_contains($searchPage, '返回任务中心') && str_contains($searchPage, '$returnPath') && str_contains($searchPage, 'name="return"'));

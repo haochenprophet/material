@@ -385,28 +385,44 @@ final class TaskCenterService
     private function applyOverlays(array $items): array
     {
         $overlays = [];
+        $infoOverlays = [];
         try {
             foreach ($this->pdo->query('SELECT task_key,title,status,priority,progress,owner,due_date FROM sc_task_center_task')?->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
                 $overlays[(string) $row['task_key']] = $row;
             }
         } catch (Throwable) {
-            return $items;
+            // overlay table optional
         }
-        if ($overlays === []) { return $items; }
+        try {
+            foreach ($this->pdo->query('SELECT task_key,role,function_name,project,location FROM sc_task_center_task_info')?->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $infoOverlays[(string) $row['task_key']] = $row;
+            }
+        } catch (Throwable) {
+            // task-info overlay table optional
+        }
+        if ($overlays === [] && $infoOverlays === []) { return $items; }
         foreach ($items as &$item) {
             $key = (string) ($item['id'] ?? '');
-            if (!isset($overlays[$key])) { continue; }
-            $ov = $overlays[$key];
-            $oldTitle = (string) ($item['title'] ?? '');
-            if ($ov['title'] !== null && trim((string) $ov['title']) !== '') {
-                $item['title'] = (string) $ov['title'];
-                if ((string) ($item['what'] ?? '') === '' || (string) $item['what'] === $oldTitle) { $item['what'] = (string) $ov['title']; }
+            if (isset($overlays[$key])) {
+                $ov = $overlays[$key];
+                $oldTitle = (string) ($item['title'] ?? '');
+                if ($ov['title'] !== null && trim((string) $ov['title']) !== '') {
+                    $item['title'] = (string) $ov['title'];
+                    if ((string) ($item['what'] ?? '') === '' || (string) $item['what'] === $oldTitle) { $item['what'] = (string) $ov['title']; }
+                }
+                if ($ov['status'] !== null && trim((string) $ov['status']) !== '') { $item['status'] = (string) $ov['status']; }
+                if ($ov['priority'] !== null && trim((string) $ov['priority']) !== '') { $item['priority'] = (string) $ov['priority']; }
+                if ($ov['progress'] !== null) { $item['progress'] = max(0, min(100, (int) $ov['progress'])); }
+                if ($ov['owner'] !== null && trim((string) $ov['owner']) !== '') { $item['person'] = trim((string) $ov['owner']); }
+                if ($ov['due_date'] !== null) { $item['due'] = (string) $ov['due_date']; }
             }
-            if ($ov['status'] !== null && trim((string) $ov['status']) !== '') { $item['status'] = (string) $ov['status']; }
-            if ($ov['priority'] !== null && trim((string) $ov['priority']) !== '') { $item['priority'] = (string) $ov['priority']; }
-            if ($ov['progress'] !== null) { $item['progress'] = max(0, min(100, (int) $ov['progress'])); }
-            if ($ov['owner'] !== null && trim((string) $ov['owner']) !== '') { $item['person'] = trim((string) $ov['owner']); }
-            if ($ov['due_date'] !== null) { $item['due'] = (string) $ov['due_date']; }
+            if (isset($infoOverlays[$key])) {
+                $info = $infoOverlays[$key];
+                if ($info['role'] !== null && trim((string) $info['role']) !== '') { $item['role'] = (string) $info['role']; }
+                if ($info['function_name'] !== null && trim((string) $info['function_name']) !== '') { $item['function'] = (string) $info['function_name']; }
+                if ($info['project'] !== null) { $item['project'] = (string) $info['project']; }
+                if ($info['location'] !== null) { $item['where'] = (string) $info['location']; }
+            }
             $item = $this->item($item);
         }
         unset($item);
@@ -481,11 +497,27 @@ final class TaskCenterService
             if ($due !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $due) !== 1) { throw new InvalidArgumentException('截止日期格式非法'); }
             $fields['due_date'] = $due !== '' ? $due : null;
         }
+        if (array_key_exists('role', $changes)) {
+            $role = trim((string) $changes['role']);
+            if (!isset(self::ROLE_LABELS[$role])) { throw new InvalidArgumentException('任务角色非法'); }
+            $fields['role'] = $role;
+        }
+        if (array_key_exists('function', $changes)) {
+            $fields['function'] = mb_substr(trim((string) $changes['function']), 0, 120);
+        }
+        if (array_key_exists('project', $changes)) {
+            $fields['project'] = mb_substr(trim((string) $changes['project']), 0, 300);
+        }
+        if (array_key_exists('where', $changes)) {
+            $fields['location'] = mb_substr(trim((string) $changes['where']), 0, 300);
+        }
         if ($fields === []) { return $current; }
         $old = [
             'title' => (string) ($current['title'] ?? ''), 'status' => (string) ($current['status'] ?? ''),
             'priority' => (string) ($current['priority'] ?? ''), 'progress' => (int) ($current['progress'] ?? 0),
             'owner' => (string) ($current['person'] ?? ''), 'due_date' => (string) ($current['due'] ?? ''),
+            'role' => (string) ($current['role'] ?? ''), 'function' => (string) ($current['function'] ?? ''),
+            'project' => (string) ($current['project'] ?? ''), 'location' => (string) ($current['where'] ?? ''),
         ];
         $merged = array_merge($old, $fields);
         try {
@@ -500,6 +532,16 @@ final class TaskCenterService
                 $stmt = $this->pdo->prepare('INSERT INTO sc_task_center_task (task_key,title,status,priority,progress,owner,due_date,updated_by) VALUES (?,?,?,?,?,?,?,?)');
                 $stmt->execute([$taskKey, $merged['title'], $merged['status'], $merged['priority'], (int) $merged['progress'], $merged['owner'], $merged['due_date'] !== '' ? $merged['due_date'] : null, $actorId ?: null]);
             }
+            $infoStmt = $this->pdo->prepare('SELECT id FROM sc_task_center_task_info WHERE task_key=? LIMIT 1');
+            $infoStmt->execute([$taskKey]);
+            $infoId = (int) ($infoStmt->fetchColumn() ?: 0);
+            if ($infoId > 0) {
+                $infoStmt = $this->pdo->prepare('UPDATE sc_task_center_task_info SET role=?,function_name=?,project=?,location=?,updated_by=? WHERE task_key=?');
+                $infoStmt->execute([$merged['role'], $merged['function'], $merged['project'], $merged['location'], $actorId ?: null, $taskKey]);
+            } else {
+                $infoStmt = $this->pdo->prepare('INSERT INTO sc_task_center_task_info (task_key,role,function_name,project,location,updated_by) VALUES (?,?,?,?,?,?)');
+                $infoStmt->execute([$taskKey, $merged['role'], $merged['function'], $merged['project'], $merged['location'], $actorId ?: null]);
+            }
             $changesText = [];
             if ((string) $old['status'] !== (string) $merged['status']) { $changesText[] = '状态：' . (self::STATUS_LABELS[$old['status']] ?? $old['status']) . ' → ' . (self::STATUS_LABELS[$merged['status']] ?? $merged['status']); }
             if ((string) $old['priority'] !== (string) $merged['priority']) { $changesText[] = '等级：' . (self::PRIORITY_LABELS[$old['priority']] ?? $old['priority']) . ' → ' . (self::PRIORITY_LABELS[$merged['priority']] ?? $merged['priority']); }
@@ -507,6 +549,10 @@ final class TaskCenterService
             if ((string) $old['owner'] !== (string) $merged['owner']) { $changesText[] = '归属：' . ($old['owner'] !== '' ? $old['owner'] : '未指派') . ' → ' . ($merged['owner'] !== '' ? $merged['owner'] : '未指派'); }
             if ((string) $old['due_date'] !== (string) $merged['due_date']) { $changesText[] = '截止：' . ($old['due_date'] !== '' ? $old['due_date'] : '无') . ' → ' . ($merged['due_date'] !== '' ? $merged['due_date'] : '无'); }
             if ((string) $old['title'] !== (string) $merged['title']) { $changesText[] = '标题已更新'; }
+            if ((string) $old['role'] !== (string) $merged['role']) { $changesText[] = '角色：' . (self::ROLE_LABELS[$old['role']] ?? $old['role']) . ' → ' . (self::ROLE_LABELS[$merged['role']] ?? $merged['role']); }
+            if ((string) $old['function'] !== (string) $merged['function']) { $changesText[] = '职能：' . ($old['function'] !== '' ? $old['function'] : '未分类') . ' → ' . ($merged['function'] !== '' ? $merged['function'] : '未分类'); }
+            if ((string) $old['project'] !== (string) $merged['project']) { $changesText[] = '项目：' . ($old['project'] !== '' ? $old['project'] : '无') . ' → ' . ($merged['project'] !== '' ? $merged['project'] : '无'); }
+            if ((string) $old['location'] !== (string) $merged['location']) { $changesText[] = '场景：' . ($old['location'] !== '' ? $old['location'] : '无') . ' → ' . ($merged['location'] !== '' ? $merged['location'] : '无'); }
             if ($changesText !== []) {
                 $this->insertTrace($taskKey, 'update', implode('；', $changesText), $old['status'], (string) $merged['status'], (int) $old['progress'], (int) $merged['progress'], $actorId, $actorName);
             }
