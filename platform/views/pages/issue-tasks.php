@@ -76,6 +76,10 @@ echo '<style>
 .task-center .cat-filter .filter-group:first-child{flex:1;min-width:210px}
 .task-center .cat-filter .input{min-height:34px}
 .task-center .task-center-demo{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:10px;padding:9px 12px;font-size:11.5px}
+.task-center-searchbar{padding:0}
+.task-center-searchbar .section-search{max-width:820px;margin:0 auto;background:#fff;border:1px solid #e5e5ea;border-radius:12px;padding:7px 9px;box-shadow:0 1px 2px rgba(15,23,42,.025)}
+.task-center-searchbar .section-search .input{min-height:36px}
+.task-center-searchbar .section-search .btn{min-height:36px}
 @media(max-width:980px){.task-center-grid{grid-template-columns:1fr}.task-center-table .table-wrap{overflow:auto}}
 </style>';
 
@@ -99,6 +103,7 @@ echo CuiPageHeader::render([
 ]);
 
 echo '<div class="task-center">';
+echo '<div class="task-center-searchbar">' . CuiSectionSearch::render('tasks', $filters['q'], '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', $taskCenterReturn) . '</div>';
 if (!empty($data['demo'])) {
     echo '<div class="task-center-demo">当前任务计划 / 研发 / 历史任务源较少，页面已加入角色与职能演示快照；接入真实任务、研发或问题数据后会自动替换为实时任务。</div>';
 }
@@ -108,10 +113,6 @@ foreach ((array) $data['sources'] as $source => $count) {
 }
 echo '</div></div>';
 
-echo '<section class="service-panel task-center-search"><div class="section-head"><h2>任务搜索引擎</h2><span>跨任务内容、角色、职能、人员、项目、来源、状态检索</span></div>';
-echo CuiSectionSearch::render('tasks', $filters['q'], '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', $taskCenterReturn);
-echo '<p class="hint">搜索引擎会同时检索当前任务中心的全部来源和字段；下方筛选可继续按来源、角色、职能、人员、状态和截止日期收窄。</p>';
-echo '</section>';
 echo '<form method="get" action="' . Cui::url($taskCenterBase) . '" class="cat-filter">';
 echo '<div class="filter-group"><label for="task-center-q">搜索</label><input id="task-center-q" class="input" name="q" value="' . CuiHtml::e($filters['q']) . '" placeholder="任务 / 项目 / 人员 / 职能"></div>';
 echo '<div class="filter-group"><label for="task-center-source">来源</label><select id="task-center-source" class="input" name="source"><option value="">全部来源</option>';
