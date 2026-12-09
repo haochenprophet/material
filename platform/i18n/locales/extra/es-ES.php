@@ -150,4 +150,5 @@ return [
     'side.laptop_npi_templates' => 'Plantillas',
     'side.laptop_npi_knowledge' => 'Conocimiento',
     'side.laptop_npi_integration' => 'Integración',
+    'side.rnd_excellence' => 'Excelencia de producto',
 ];

@@ -8,6 +8,7 @@ echo '总账落库 tests · v'.APP_VERSION.PHP_EOL.PHP_EOL;
 $pdo=new PDO('sqlite::memory:');$pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 $pdo->exec("CREATE TABLE ledger_voucher (id INTEGER PRIMARY KEY AUTOINCREMENT,entry_no TEXT UNIQUE,event_key TEXT UNIQUE,biz_type TEXT,biz_id TEXT,currency TEXT,status TEXT,posted_at TEXT,reversed_by TEXT)");
 $pdo->exec("CREATE TABLE ledger_entry (id INTEGER PRIMARY KEY AUTOINCREMENT,entry_no TEXT,line_no INTEGER,account_id INTEGER,debit REAL,credit REAL,currency TEXT,biz_type TEXT,biz_id TEXT)");
+$pdo->exec("CREATE TABLE sc_ledger_period (period TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'open')");
 $r=new PdoLedgerRepository($pdo);
 $x=$r->post('pay:1','payment','1',[['account_id'=>1,'debit'=>100],['account_id'=>2,'credit'=>100]]);
 lg_check('记账',isset($x['entry_no'])&&$x['duplicate']===false);

@@ -140,4 +140,5 @@ return [
     'side.laptop_npi_templates' => '템플릿',
     'side.laptop_npi_knowledge' => '지식',
     'side.laptop_npi_integration' => '시스템 통합',
+    'side.rnd_excellence' => '제품 우수성',
 ];

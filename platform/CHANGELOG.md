@@ -1,5 +1,179 @@
 # Changelog
 
+## 3.70.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 24（healthcheck JSON 输出）
+- healthcheck 支持 `--json`：`{ok,skip,pass,fail,checks[]}`（含 SKIP/异常 JSON），退出码不变，便于 CI/监控。
+- 哈希链校验失败/覆盖不全改为 FAIL；MySQL 事件链读取加 `FOR UPDATE`。
+- 发布物 VERSION/RELEASE=3.70.0。
+
+## 3.69.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 23（最终增量审计 + P2 修复）
+- 审计 GO-WITH-RISKS（无 P0/P1）；MySQL 事件链 FOR UPDATE；healthcheck 覆盖不全/异常 FAIL。
+- 就绪测试扩至 REQ-EXC-001..032；V20-R1 入风险表；V9-2/V8-1/V6-D1 关闭；VERSION/RELEASE=3.69.0。
+
+## 3.68.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 21（数据一致性健康检查）
+- healthcheck 增加数据一致性校验：评估 JSON 字段可解析、secrecy 枚举合法、事件 payload JSON 可解析、哈希列长度（空或 64）；异常 FAIL。
+- SQLite 完整数据实测 PASS 24/0；healthcheck 现覆盖表/列/索引/哈希链/JSON/secrecy/映射治理。
+- 文档/运营手册同步；发布物 VERSION/RELEASE=3.68.0。
+
+## 3.67.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 20（审计事件防篡改）
+- 事件表增加 `prev_hash/row_hash`；仓储同事务写 SHA-256 链（首条 prev=64×0，后续 prev=上条 row_hash；legacy 空哈希兼容）。
+- 新增 `PdoRndExcellenceRepository::verifyEventChain()`；healthcheck 只读校验哈希链（断裂 FAIL、legacy WARN）。
+- 升级 CLI 为旧库幂等补两列；131 仍仅 CREATE，无删除/外键。
+- 测试：repository 81（链/篡改/legacy/降级）、integration 59、domain 162、pages 78、contract 61、db-e2e 7。
+
+## 3.66.0 — 2026-12-08
+
+### 研发产品卓越层 · 发布就绪包
+- 新增 `docs/RND-EXCELLENCE-RELEASE-READINESS.md`：发布身份、关键文件 SHA-256、验证证据、DBA 上线步骤（131/132/升级/healthcheck）、回滚、风险接受、签署栏。
+- 文档登记 verify；测试与代码不变。
+- 发布物：VERSION/RELEASE=3.66.0（以冻结后 snapshot 为准）。
+
+## 3.65.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 17（健康检查索引/列）
+- healthcheck 增加关键索引校验：assessment.program_id UNIQUE、event(program_id,created_at,id)、event(action,created_at)；缺失输出 WARN 并提示核对 131/132。
+- 健康检查 docblock/运营手册同步“表/列/索引 + 重复映射与唯一索引 WARN”。
+- SQLite 实测：完整 schema PASS 17/0；缺 event 索引输出两条 WARN（不误报 FAIL）。
+- 测试基线不变（verify 1275、全测试 PASS）。
+
+## 3.64.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 16（V14-R1 治理工具）
+- 新增可选迁移 `database/132_rnd_program_project_unique.sql`：清理历史重复后为 `sc_rnd_program.project_id` 加唯一索引（文件含前置检查 SQL/人工确认要求，不自动执行）。
+- healthcheck 增加 project_id 唯一索引检查：缺失输出 WARN 并指示 132 迁移；SQLite/MySQL 双驱动实现。
+- OPERATIONS 部署步骤补“可选唯一索引”与前置检查；verify 登记 132。
+- 测试基线不变；healthcheck 无库 SKIP；唯一索引逻辑以 SQLite 实测 WARN/PASS 路径。
+
+## 3.63.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 15（增量审计 + 文档收口）
+- 增量审计：GO-WITH-RISKS，无 P0/P1；V8-1/V9-2/V11-M1/V6-D1 关闭；残余 P3 为 V6-N1（无 UNIQUE）、V14-R1（TOCTOU）、healthcheck 不校验索引、文档级边界。
+- 文档校正：SUMMARY 基线 1274/pages78/integration59；OPERATIONS 迭代15/v3.62；ACCEPTANCE 状态含 V14-R1；TEST-MATRIX P3 状态/版本；24 PI 追踪 v3.63；TRACEABILITY 计数。
+- healthcheck docblock 改为“4 表/关键列/重复 project_id WARN”，与实际检查一致。
+- 发布物：VERSION/RELEASE=3.63.0（审计报告追加后重刷 manifest）。
+
+## 3.62.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 14（project_id 防重前置）
+- R&D 程序创建（POST `/rnd/programs`）在 `project_id>0` 时先查重：已被占用则拒绝并提示治理，避免新增重复映射；空/0 不触发。
+- NPI 门禁仍对历史重复映射 fail-closed；健康检查输出重复 WARN。
+- 测试：program pages 50、excellence integration 待补防重用例后 ≥58；verify/i18n 保持 0 FAIL。
+
+## 3.61.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 13（理念实现追踪 + 升级脚本对齐）
+- 新增 `docs/JOBS-PRINCIPLES-TRACEABILITY.md`：24 条 PI 逐条映射系统字段/自动或人工判定/验证证据/边界。
+- 升级 CLI 的 SQLite event 表语义与 131 对齐（program_id NOT NULL DEFAULT 0、entity_id INTEGER、payload NOT NULL、双索引）；仅 CREATE/INDEX，不删除。
+- verify 登记理念追踪文档；i18n UI 0。
+
+## 3.60.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 12（能力化密级 + 映射治理检查）
+- 密级能力化：secret 的读写改为权限 `rnd.excellence.secret`（当前仅 admin 通配符具备），不再硬编码角色字符串；页面/详情/Router 统一走 `Auth::can()`。
+- 健康检查扩展：检测 `sc_rnd_program.project_id` 重复映射并输出 WARN（NPI 守卫会 fail-closed），无 R&D 表时跳过。
+- 运营手册/契约测试同步能力名；verify/i18n 保持 0 FAIL。
+
+## 3.59.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 11（验收清单 + NPI 映射治理）
+- 新增 `docs/JOBS-RND-ACCEPTANCE-CHECKLIST.md`：目标 1→5 逐项验收证据、发布前清单、已知边界与结论。
+- NPI 卓越守卫：`project_id` 映射到多个 R&D 程序时 **fail-closed** 拒绝批准并提示数据治理（不再静默取最新）。
+- 验收清单登记 verify；NPI 回归 38、卓越 integration 51 仍 PASS。
+
+## 3.58.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 10（部署健康检查）
+- 新增 `bin/rnd-excellence-healthcheck.php`：只读检查 4 张表、assessment.secrecy/dri_json、event 关键列；未配置数据库时 SKIP；缺失项返回 exit 1 并提示升级脚本。
+- 运营手册部署章节加入健康检查步骤；SQLite/MySQL 双驱动实测 PASS 13/0。
+- 测试：pages 76、contract 61、integration 51、repository 69、domain 162、db-e2e 7；i18n UI 0。
+
+## 3.57.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 9（密级可见性）
+- 页面级密级控制：public/internal→rnd.view，confidential→rnd.manage，secret→admin；工作台/评分卡/DRI/Claim/Demo/审计对不可见评估只显示「密级受限（级别）」，不渲染详情/分数/责任人/claim。
+- 写入侧：仅 admin 可提交 secret 评估（Router 校验），rd 提交 secret 被拒且原评估不变。
+- 修复跨页泄漏 V9-1：`/rnd/programs/{id}` 卓越面板先按 secrecy 判断，受限仅显示徽标+工作台链接，不调用 programScore。
+- 事件失败降级增加 AppLog 告警。
+- 测试：pages 76、contract 61、integration 51、repository 69、domain 162、db-e2e 7；i18n UI 0。
+
+## 3.56.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 8（发布前收口）
+- 复核并修复审计 P2/P3：升级 CLI 的 MySQL event 表与 131 完全对齐（列/类型/双索引）；评审创建事件记录真实操作人；运营手册评估节奏措辞与“同程序唯一评估”模型对齐。
+- QA：pages 67、contract 52、integration 46、repository 69；测试矩阵 v3.55→v3.56 更新。
+- 发布前最终审计：**GO-WITH-RISKS，P0/P1=0**；发布前必须 DBA 迁移/升级、冻结后重跑 verify/release-check、secret 项目人工复核。
+- 新增 `docs/JOBS-RND-SYSTEM-SUMMARY.md` 总览（架构/迭代/验证/部署/风险）。
+
+## 3.55.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 7（审计留痕 + 运营手册）
+- 迁移 131 新增第 4 表 `sc_rnd_excellence_event`；仓储五个写方法同事务追加事件（assessment_saved/focus_added/focus_archived/review_created/review_status_updated），`events()` 只读倒序，缺表降级不阻断；upsert 并发 UNIQUE 冲突重试一次。
+- `/rnd/excellence` 新增 rnd.manage 可见「操作审计」区（时间/动作/程序/操作人/摘要）。
+- 升级 CLI 同时幂等创建 event 表（旧库兼容）；NPI project_id 映射改为 id 倒序取最新。
+- 新增 `docs/RND-EXCELLENCE-OPERATIONS.md` 运营手册（权限/日常操作/24 PI 自动与人工/门禁行为/评级/部署/审计/边界）。
+- 测试：repository 69、domain 162、pages 62、contract 46、integration 40、db-e2e 7；i18n UI 0。
+
+## 3.54.0 — 2026-12-08
+
+### 研发产品卓越层 · 迭代 6（24 PI 机制化 + 部署升级）
+- 引擎：24 条 PI 各增 question/measure/auto/rule；新增 `principleCoverage()`（covered/gap/manual，明确不伪造 manual）；review_compliance 改为基于评审日历（done/planned/late），新增 reviews_total/done/planned/late。
+- 页面：24 理念速览显示度量与覆盖徽标；新增 PI 覆盖度 KPI/按程序 coverage。
+- 部署：新增 `bin/rnd-excellence-upgrade-dri.php`，为已执行旧版 131（无 dri_json）的库幂等补列（仅 ALTER ADD COLUMN）。
+- 测试：domain 162、pages 62、contract 46、repository 51、db-e2e 7；i18n UI 0。
+
+## 3.53.0 — 2026-12-07
+
+### 研发产品卓越层 · 迭代 5（DRI 深潜 + NPI 守卫）
+- 迁移 131：`sc_rnd_excellence_assessment` 增加 `dri_json`；仓储支持 `dri_scopes`（stage/checks/tasks/risks/decisions）持久化与校验。
+- 引擎：DRI 深度规则（全空 warning、部分填写 blocker、5/5 通过）；`score()`/`driMatrix()` 输出覆盖度；domain 143 PASS。
+- 页面：评估表单新增 DRI 深度 5 字段；DRI 矩阵/评分卡/详情面板显示覆盖度。
+- Router：NPI 阶段门批准通过 project_id 映射 R&D 程序，若存在卓越评估则执行 gateBlockers 守卫；R&D 守卫替换为聚合门禁。
+- 测试：repository 51、pages 52、contract 36、integration 28、db-e2e 7；i18n UI 0。
+
+## 3.52.0 — 2026-12-07
+
+### 研发产品卓越层 · 迭代 4（审计 P1 修复）
+- 引擎：等级规则修正（excellent 需 0 blocker/0 warning，strong 允许 ≤1 blocker）；新增 `gateBlockers()` 聚合未评估/WIP 超限/Ship 里程碑/评审逾期/评分阻断；评审 status（planned/done/late）进入 loadReviews/reviewCalendar。
+- 页面：DB 模式只合并持久化评估（未评估不再生成默认评估，unassessed/KPI 口径修正）；评审行新增状态维护表单（POST `/rnd/excellence/review-status`）；评分卡/详情面板显示「未评估」。
+- Router：R&D 阶段门批准 Guard 改用 `gateBlockers()`，并覆盖未评估/组合/评审/Ship 阻断（迁移 131 缺失时降级放行）。
+- 测试：domain 128、pages 52、integration 28、repository 42、contract 36、db-e2e 7；i18n UI 0。
+
+## 3.51.0 — 2026-12-07
+
+### 研发产品卓越层 · 迭代 3（评审维护 + 门禁联动）
+- `/rnd/excellence` 新增「评审日历维护」表单（program/stage/review_type/scheduled_at/attendees/note，POST `/rnd/excellence/review`），评审列表增加来源列（持久化/计划）。
+- R&D 程序详情新增「产品卓越门禁」只读面板（总分/等级/五透镜/blockers/warnings + 工作台链接）；无评估显示提示。
+- R&D 阶段门批准 Guard 增加「产品卓越门禁」：已持久化评估存在阻断时禁止批准（Router 实测 SQLite E2E 被拒且状态不变）。
+- `RndExcellencePageData` 新增 `programScore()`/`reviewFormPrograms()`/`persisted_assessments`。
+- 新增 `tests/rnd-excellence-integration.php`（28 PASS，含 SQLite 真实驱动门禁阻断）。
+- 独立 QA 扩展至 pages 52/contract 36；架构审计 GO-WITH-RISKS。
+
+## 3.50.0 — 2026-12-07
+
+### 研发产品卓越层 · 迭代 2（持久化与维护）
+- 新增迁移 `database/131_rnd_excellence.sql`（3 表：assessment/focus/review，仅 CREATE TABLE IF NOT EXISTS）。
+- 新增 `PdoRndExcellenceRepository`：评估 upsert（无 DELETE）、Kill/Defer 新增与归档（UPDATE）、评审计划/状态、summary；JSON 结构与引擎对齐。
+- `RndExcellencePageData` 接入持久化：DB 模式合并 R&D 程序 + assessment/focus/review，`persisted` 标识；缺表/异常降级不 500；新增 `programOptions()`/`assessmentFor()`。
+- `/rnd/excellence` 新增「评估维护」与「组合专注维护」表单（Vision/Team/Craft/Demo/Ship/Review/secrecy/redlines/claims + Kill/Defer），仅 `rnd.manage` 可见，CSRF + 演示写保护。
+- 新增 `tests/rnd-excellence-repository.php`（42 PASS）与 `tests/rnd-excellence-db-e2e.php`（7 PASS，SQLite 保存→重载）。
+
+## 3.49.0 — 2026-12-07
+
+### 研发产品卓越层（Jobs 理念 · 迭代 1）
+- 新增 `docs/JOBS-PRINCIPLES-RND.md`：基于公开一手资料（Stanford 演讲、1989 Inc. 访谈、Apple DRI/无委员会文化、Real Artists Ship 考证、Jony Ive 访谈、传记公开节选）萃取 24 条产品/商业理念并与来源逐条对应；声明未使用盗版全书。
+- 新增 `docs/RND-EXCELLENCE-OPTIMIZATION.md`：五透镜（Focus/Craft/Ownership/Accountability/Ship）优化方案、现状差距、六模块、Excellence KPI、1→5 迭代开发计划与验证逻辑。
+- 新增 `RndExcellenceEngine`：24 理念、五透镜评分（0-100）、DRI/Vision/Craft/Demo/Claim/WIP 阻断与 warning、组合专注、评审日历、Ship/Claim 一致性、guidance、KPI；纯数组只读。
+- 新增 `RndExcellencePageData` 与 `/rnd/excellence` 产品卓越工作台（五透镜 KPI、24 理念、组合专注、DRI 矩阵、评分卡、Demo/评审日历、Ship/Claim、保密学习、指导）。
+- 研发子导航/侧栏新增「产品卓越」入口。
+- 新增 `tests/rnd-excellence-domain.php`（108 PASS）与独立 QA（pages/contract/matrix）。
+
 ## 3.48.0 — 2026-12-07
 
 ### 全球笔记本电脑 NPI 平台（v3.0 基础版）

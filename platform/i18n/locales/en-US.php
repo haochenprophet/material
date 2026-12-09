@@ -193,4 +193,5 @@ return [
     'side.laptop_npi_templates' => 'Templates',
     'side.laptop_npi_knowledge' => 'Knowledge',
     'side.laptop_npi_integration' => 'Integration',
+    'side.rnd_excellence' => 'Product Excellence',
 ];

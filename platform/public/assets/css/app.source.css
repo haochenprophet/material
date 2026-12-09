@@ -381,6 +381,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
   .data-table:not(.static-table) td:before{content:attr(data-label);color:#64748b;font-weight:700;flex:0 0 auto}
   .data-table:not(.static-table) td:last-child{border-top:1px dashed #e2e8f0;margin-top:3px;padding-top:7px}
   .table-wrap{overflow:visible}
+  .table-wrap table{min-width:0}
   .tier-table.data-table,.tier-table.data-table thead,.tier-table.data-table tbody,.tier-table.data-table tr,.tier-table.data-table td,.tier-table.data-table th{display:revert}
   .tier-table.data-table{display:table;width:100%}
   .tier-table.data-table thead{display:table-header-group}
@@ -536,7 +537,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .price-inputs{display:flex;align-items:center;gap:4px}
 .price-inputs .input{width:68px;min-height:30px;font-size:11px;padding:4px 6px;border-radius:7px;background:#f8fafc}
 .price-inputs em{font-style:normal;color:#94a3b8;font-size:10px}
-.filter-actions{display:flex;align-items:center;gap:6px;padding-bottom:1px}
+.filter-actions{display:flex;align-items:center;gap:6px;padding-bottom:1px;flex-wrap:wrap}
 .filter-actions .btn{min-height:30px;font-size:11px;padding:4px 12px}
 .cat-reset{font-size:10px;color:#64748b;padding:5px 4px;white-space:nowrap}
 .cat-pager{display:flex;gap:5px;justify-content:center;align-items:center;margin:14px 0 2px;flex-wrap:wrap}

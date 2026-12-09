@@ -17,6 +17,7 @@ declare(strict_types=1);
  */
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
 require dirname(__DIR__) . '/app/bootstrap.php';
+require __DIR__ . '/support/router_slice.php';
 
 ob_start();
 
@@ -210,7 +211,13 @@ $expectedPosts = ['/laptop-npi/check', '/laptop-npi/programs', '/laptop-npi/risk
 sort($expectedPosts);
 lnpi_check('7 条 NPI POST 分支齐全', $postList === $expectedPosts, implode(',', $postList));
 $guardPos = strpos($router, "str_starts_with(\$path, '/laptop-npi/') && \$method === 'POST'");
-$guardBlock = $guardPos !== false ? substr($router, $guardPos, 9000) : '';
+$guardBlock = $guardPos !== false ? router_slice($router, "str_starts_with(\$path, '/laptop-npi/') && \$method === 'POST'", ["if (\$path === '/files' && \$method === 'POST')"]) : '';
+lnpi_check('router_slice 边界提取不越界',
+    $guardBlock !== '' && !str_contains($guardBlock, "if (\$path === '/files' && \$method === 'POST')")
+    && router_slice("aaa START bbb END ccc", 'START', ['END']) === 'START bbb '
+    && router_has_ordered('a X b Y c', ['X', 'Y']) === true
+    && router_has_ordered('a Y b X c', ['X', 'Y']) === false
+    && router_has_ordered('a X c', ['X', 'Y']) === false);
 lnpi_check('NPI POST 守卫含登录+CSRF+npi.manage 且模板复制需 npi.admin',
     $guardBlock !== '' && str_contains($guardBlock, 'Auth::check()')
     && str_contains($guardBlock, "hash_equals(Cui::csrf(), \$token)")

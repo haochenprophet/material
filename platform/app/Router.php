@@ -60,8 +60,8 @@ final class CuiRouter
             '/buyer/orders' => ['view' => 'buyer-orders', 'permission' => 'quote.create', 'layout' => ['title' => '订单', 'active' => 'buyer']],
             '/buyer/payments' => ['view' => 'buyer-payments', 'permission' => 'quote.create', 'layout' => ['title' => '支付', 'active' => 'buyer']],
             '/buyer/after-sales' => ['view' => 'buyer-after-sales', 'permission' => 'quote.create', 'layout' => ['title' => '售后', 'active' => 'buyer']],
-            '/finance/settlements' => ['view' => 'finance-settlements', 'permission' => 'settlement.view', 'layout' => ['title' => '结算分账', 'active' => 'account']],
-            '/finance/credit' => ['view' => 'finance-credit', 'permission' => 'settlement.view', 'layout' => ['title' => '信用与账期', 'active' => 'account']],
+            '/finance/settlements' => ['view' => 'finance-settlements', 'permission' => 'settlement.approve', 'layout' => ['title' => '结算分账', 'active' => 'account']],
+            '/finance/credit' => ['view' => 'finance-credit', 'permission' => 'settlement.approve', 'layout' => ['title' => '信用与账期', 'active' => 'account']],
             '/admin/risk-control' => ['view' => 'admin-risk-control', 'permission' => 'admin.view', 'layout' => ['title' => '交易风控', 'active' => 'admin', 'variant' => 'admin']],
             '/admin/payments' => ['view' => 'admin-payments', 'permission' => 'admin.view', 'layout' => ['title' => '沙箱支付', 'active' => 'admin-payments', 'variant' => 'admin']],
             '/admin/commission' => ['view' => 'admin-commission', 'permission' => 'admin.view', 'layout' => ['title' => '佣金规则', 'active' => 'admin-commission', 'variant' => 'admin']],
@@ -113,13 +113,14 @@ final class CuiRouter
             '/issues/overview' => ['view' => 'issue-overview', 'permission' => 'issue.view', 'layout' => ['title' => '全部问题一览', 'active' => 'issues']],
             '/issues/trace' => ['view' => 'issue-trace-global', 'permission' => 'issue.view', 'layout' => ['title' => '问题追踪', 'active' => 'issues']],
             '/issues/report' => ['view' => 'issue-report', 'permission' => 'issue.view', 'layout' => ['title' => '问题报告', 'active' => 'issues']],
+            '/issues/tasks' => ['view' => 'issue-tasks', 'permission' => 'issue.view', 'layout' => ['title' => '任务中心', 'active' => 'issues']],
             '/issues/csat' => ['view' => 'issue-csat', 'layout' => ['title' => '满意度评价', 'active' => '', 'layout' => 'auth']],
             '/issues/{id}/track' => ['view' => 'issue-track', 'permission' => 'issue.view', 'layout' => ['title' => '追踪与闭环', 'active' => 'issues']],
             '/issues/{id}/trace' => ['view' => 'issue-trace', 'permission' => 'issue.view', 'layout' => ['title' => '问题 Trace', 'active' => 'issues']],
             '/issues/{id}' => ['view' => 'issue-detail', 'permission' => 'issue.view', 'layout' => ['title' => '问题详情', 'active' => 'issues']],
             '/admin/issues' => ['view' => 'issues', 'permission' => 'issue.view', 'layout' => ['title' => '问题中心', 'active' => 'issues', 'variant' => 'admin']],
             '/files' => ['view' => 'files', 'layout' => ['title' => '文件管理', 'active' => 'account']],
-            '/tasks' => ['view' => 'tasks', 'permission' => 'order.view', 'layout' => ['title' => '任务计划', 'active' => 'projects']],
+            '/tasks' => ['view' => 'tasks', 'permission' => 'task.view', 'layout' => ['title' => '任务计划', 'active' => 'projects']],
             '/rnd' => ['view' => 'rnd', 'permission' => 'rnd.view', 'layout' => ['title' => '研发管理', 'active' => 'rnd', 'variant' => 'admin']],
             '/rnd/programs' => ['view' => 'rnd-programs', 'permission' => 'rnd.view', 'layout' => ['title' => '研发程序', 'active' => 'rnd-programs', 'variant' => 'admin']],
             '/rnd/programs/{id}' => ['view' => 'rnd-program-detail', 'permission' => 'rnd.view', 'layout' => ['title' => '研发程序详情', 'active' => 'rnd-programs', 'variant' => 'admin']],
@@ -131,8 +132,10 @@ final class CuiRouter
             '/rnd/releases' => ['view' => 'rnd-releases', 'permission' => 'rnd.view', 'layout' => ['title' => '发布管理', 'active' => 'rnd-releases', 'variant' => 'admin']],
             '/rnd/metrics' => ['view' => 'rnd-metrics', 'permission' => 'rnd.view', 'layout' => ['title' => '研发度量', 'active' => 'rnd-metrics', 'variant' => 'admin']],
             '/rnd/disciplines' => ['view' => 'rnd-disciplines', 'permission' => 'rnd.view', 'layout' => ['title' => '职能矩阵', 'active' => 'rnd-disciplines', 'variant' => 'admin']],
+            '/rnd/finance' => ['view' => 'rnd-finance', 'permission' => 'rnd.finance.view', 'layout' => ['title' => '研发财务只读', 'active' => 'rnd-finance', 'variant' => 'admin']],
             '/rnd/integration' => ['view' => 'rnd-integration', 'permission' => 'rnd.view', 'layout' => ['title' => '系统集成', 'active' => 'rnd-integration', 'variant' => 'admin']],
             '/rnd/final-items' => ['view' => 'rnd-final-items', 'permission' => 'rnd.view', 'layout' => ['title' => 'ODM Final Items', 'active' => 'rnd-final-items', 'variant' => 'admin']],
+            '/rnd/excellence' => ['view' => 'rnd-excellence', 'permission' => 'rnd.view', 'layout' => ['title' => '产品卓越', 'active' => 'rnd-excellence', 'variant' => 'admin']],
             '/laptop-npi' => ['view' => 'laptop-npi', 'permission' => 'npi.view', 'layout' => ['title' => '全球笔记本 NPI', 'active' => 'laptop-npi', 'variant' => 'admin']],
             '/laptop-npi/programs' => ['view' => 'laptop-npi-programs', 'permission' => 'npi.view', 'layout' => ['title' => 'NPI 项目', 'active' => 'laptop-npi-programs', 'variant' => 'admin']],
             '/laptop-npi/programs/{id}' => ['view' => 'laptop-npi-program-detail', 'permission' => 'npi.view', 'layout' => ['title' => 'NPI 项目工作台', 'active' => 'laptop-npi-programs', 'variant' => 'admin']],
@@ -414,13 +417,14 @@ final class CuiRouter
             if (!Auth::can('admin.view')) { http_response_code(403); echo 'Forbidden'; return; }
             try {
                 $rows = (new DemandDashboardService(Database::pdo()))->exportRows($_GET);
+                if (!self::exportGuardOrFail(['rfq_no', 'title', 'buyer_name', 'category_key', 'review_status', 'status', 'estimated_total', 'package_price', 'deadline', 'created_at'], count($rows), 'demand_dashboard')) { return; }
                 header('Content-Type: text/csv; charset=UTF-8');
                 header('Content-Disposition: attachment; filename="demand-dashboard-' . date('Ymd-His') . '.csv"');
                 $out = fopen('php://output', 'w');
                 fwrite($out, "\xEF\xBB\xBF");
                 fputcsv($out, ['需求编号', '标题', '发布方', '品类', '审核状态', '需求状态', '需求预算', '打包价', '截止日', '创建时间'], ',', '"', '\\');
                 foreach ($rows as $row) {
-                    fputcsv($out, [$row['rfq_no'] ?? '', $row['title'] ?? '', $row['buyer_name'] ?? '', $row['category_key'] ?? '', $row['review_status'] ?? '', $row['status'] ?? '', $row['estimated_total'] ?? 0, $row['package_price'] ?? 0, $row['deadline'] ?? '', $row['created_at'] ?? ''], ',', '"', '\\');
+                    fputcsv($out, CsvSafe::row([$row['rfq_no'] ?? '', $row['title'] ?? '', $row['buyer_name'] ?? '', $row['category_key'] ?? '', $row['review_status'] ?? '', $row['status'] ?? '', $row['estimated_total'] ?? 0, $row['package_price'] ?? 0, $row['deadline'] ?? '', $row['created_at'] ?? '']), ',', '"', '\\');
                 }
                 fclose($out);
             } catch (Throwable $e) {
@@ -459,9 +463,15 @@ final class CuiRouter
             return;
         }
 
+        // ---- 需求发布中心：只读 CSV 导出（GET，不走 POST CSRF） ----
+        if ($method === 'GET' && in_array($path, ['/demands/lines-export', '/demands/import/errors', '/demands/import/errors/preview'], true)) {
+            DemandCenterAction::handle($path, 'GET');
+            return;
+        }
+
         // ---- 需求发布中心：发布 / 平台审核 / 供应商承接与报价 / 关闭 ----
         if (str_starts_with($path, '/demands') && $method === 'POST') {
-            DemandCenterAction::handle($path);
+            DemandCenterAction::handle($path, 'POST');
             return;
         }
 
@@ -1245,18 +1255,37 @@ final class CuiRouter
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { http_response_code(403); return; }
             if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/tasks')); return; }
+            if (!Auth::can('task.view')) { http_response_code(403); return; }
+            $taskReturn = trim((string) ($_POST['return'] ?? '/tasks'));
+            if (!str_starts_with($taskReturn, '/tasks')) { $taskReturn = '/tasks'; }
             try {
                 $repo = new PdoTaskRepository(Database::pdo());
                 $uid = (int) (Auth::user()['id'] ?? 0);
+                $taskProjectId = max(0, (int) ($_POST['project_id'] ?? 0));
                 if ((string) ($_POST['action'] ?? '') === 'create') {
-                    $repo->create((string) ($_POST['role'] ?? 'buyer'), $uid, null, null, (string) ($_POST['title'] ?? ''), (string) ($_POST['description'] ?? ''), (string) ($_POST['priority'] ?? 'normal'), ($_POST['due_date'] ?? '') !== '' ? (string) $_POST['due_date'] : null, (float) ($_POST['estimate_hours'] ?? 0));
+                    if ($taskProjectId > 0) {
+                        $project = (new PdoSupplyChainRepository(Database::pdo()))->findProject($taskProjectId);
+                        if ($project === null) {
+                            throw new InvalidArgumentException('关联项目不存在');
+                        }
+                    }
+                    $repo->create((string) ($_POST['role'] ?? 'buyer'), $uid, null, $taskProjectId > 0 ? $taskProjectId : null, (string) ($_POST['title'] ?? ''), (string) ($_POST['description'] ?? ''), (string) ($_POST['priority'] ?? 'normal'), ($_POST['due_date'] ?? '') !== '' ? (string) $_POST['due_date'] : null, (float) ($_POST['estimate_hours'] ?? 0));
                     Cui::flash('task_notice', '任务已创建');
                 } else {
-                    $repo->update((int) ($_POST['task_id'] ?? 0), (string) ($_POST['status'] ?? 'todo'), (int) ($_POST['progress'] ?? 0), $uid, (string) ($_POST['note'] ?? ''));
+                    $taskId = (int) ($_POST['task_id'] ?? 0);
+                    $taskStatus = (string) ($_POST['status'] ?? 'todo');
+                    if ($taskStatus === 'done') {
+                        $blocking = $repo->incompleteDependencies($taskId);
+                        if ($blocking !== []) {
+                            $labels = array_map(static fn (array $row): string => '#' . $row['id'] . ' ' . $row['title'], array_slice($blocking, 0, 3));
+                            throw new InvalidArgumentException('依赖未完成，不能标记完成：' . implode('；', $labels));
+                        }
+                    }
+                    $repo->update($taskId, $taskStatus, (int) ($_POST['progress'] ?? 0), $uid, (string) ($_POST['note'] ?? ''));
                     Cui::flash('task_notice', '任务已更新');
                 }
             } catch (Throwable $e) { Cui::flash('task_error', UserError::message($e, '操作失败')); }
-            header('Location: ' . Cui::url('/tasks'));
+            header('Location: ' . Cui::url($taskReturn));
             return;
         }
 
@@ -1321,16 +1350,178 @@ final class CuiRouter
                     case '/laptop-npi/stage/decide':
                         $programId = (int) ($_POST['program_id'] ?? 0);
                         $stageCode = (string) ($_POST['stage'] ?? '');
-                        $decision = (string) ($_POST['decision'] ?? '');
-                        $reviewer = (string) ($_POST['reviewer'] ?? (Auth::user()['name'] ?? '评审组'));
+                        $decision = strtolower(trim((string) ($_POST['decision'] ?? '')));
+                        $decisionCode = LaptopNpiEngine::DECISION_ALIASES[$decision] ?? $decision;
+                        if ($decisionCode === '') {
+                            throw new InvalidArgumentException('请选择门禁决策');
+                        }
+                        $reviewer = trim((string) (Auth::user()['name'] ?? ''));
+                        if ($reviewer === '') {
+                            $reviewer = '评审组';
+                        }
+                        $reviewerUserId = (int) (Auth::id() ?? 0);
                         $note = (string) ($_POST['note'] ?? '');
                         $evidence = (string) ($_POST['evidence'] ?? '');
                         $context = LaptopNpiPageData::engine();
                         if (($context['source'] ?? '') !== 'database') {
                             throw new RuntimeException('NPI 数据不可用，无法校验门禁');
                         }
-                        $context['engine']->withGateDecision((string) $programId, $stageCode, $decision, $reviewer, $note, $evidence);
-                        $repo->decideStage($programId, $stageCode, $decision, $reviewer, $note, $evidence);
+                        $npiGateReadiness = $context['engine']->gateReadiness((string) $programId, $stageCode);
+                        $context['engine']->withGateDecision((string) $programId, $stageCode, $decisionCode, $reviewer, $note, $evidence);
+                        // Jobs 产品卓越守卫：NPI 程序通过 project_id 映射到 R&D 程序后校验卓越阻断。
+                        // 归一化后再判断，保证 UI 提交的 go 与别名 approved 走同一条守卫。
+                        if ($decisionCode === 'go') {
+                            $npiBlockedBy = '';
+                            $npiFailedHardwareKeys = [];
+                            try {
+                                if (RndGateGuard::strictEnabled()) {
+                                    $strictState = ['mapped' => false, 'mapping_duplicate' => false, 'excellence_assessed' => false, 'hardware_payload' => false, 'concept_features' => 0, 'not_evaluated' => false];
+                                    try {
+                                        $strictNpi = $repo->findProgram($programId);
+                                        $strictProjectId = (int) ($strictNpi['project_id'] ?? 0);
+                                        if ($strictProjectId > 0) {
+                                            $strictStmt = Database::pdo()->prepare('SELECT id FROM sc_rnd_program WHERE project_id=? ORDER BY id DESC LIMIT 2');
+                                            $strictStmt->execute([$strictProjectId]);
+                                            $strictIds = array_map('intval', $strictStmt->fetchAll(PDO::FETCH_COLUMN));
+                                            $strictState['mapped'] = count($strictIds) === 1;
+                                            $strictState['mapping_duplicate'] = count($strictIds) > 1;
+                                            if (count($strictIds) === 1) {
+                                                $strictRndId = $strictIds[0];
+                                                $strictRepo = new PdoRndExcellenceRepository(Database::pdo());
+                                                $strictAssessment = $strictRepo->assessment($strictRndId);
+                                                $strictState['excellence_assessed'] = $strictAssessment !== null;
+                                                $strictState['hardware_payload'] = is_array($strictAssessment['hardware'] ?? null) && $strictAssessment['hardware'] !== [];
+                                                $strictInput = (new PdoRndFunctionMatrixRepository(Database::pdo()))->engineInput($strictRndId);
+                                                $strictState['concept_features'] = count((array) ($strictInput['features'] ?? []));
+                                            }
+                                        }
+                                    } catch (Throwable $strictError) {
+                                        AppLog::warning(__FILE__, $strictError);
+                                        $strictState['not_evaluated'] = true;
+                                    }
+                                    $strictBlockers = RndGateGuard::npiBlockers($strictState);
+                                    if (($strictBlockers['ok'] ?? false) !== true) {
+                                        $npiBlockedBy = 'strict_gate';
+                                        throw new RuntimeException(RndGateGuard::message((array) ($strictBlockers['blockers'] ?? [])));
+                                    }
+                                }
+                                $npiProgram = $repo->findProgram($programId);
+                                $linkedProjectId = (int) ($npiProgram['project_id'] ?? 0);
+                                if ($linkedProjectId > 0) {
+                                    $linkStmt = Database::pdo()->prepare('SELECT id FROM sc_rnd_program WHERE project_id=? ORDER BY id DESC LIMIT 2');
+                                    $linkStmt->execute([$linkedProjectId]);
+                                    $linkedRndIds = array_map('intval', $linkStmt->fetchAll(PDO::FETCH_COLUMN));
+                                    if (count($linkedRndIds) > 1) {
+                                        $npiBlockedBy = 'duplicate_mapping';
+                                        throw new RuntimeException('NPI 项目映射到多个 R&D 程序（project_id=' . $linkedProjectId . '），请先治理唯一性，禁止批准');
+                                    }
+                                    $rndProgramId = $linkedRndIds[0] ?? 0;
+                                    if ($rndProgramId > 0) {
+                                        $excellenceRepo = new PdoRndExcellenceRepository(Database::pdo());
+                                        if ($excellenceRepo->assessment($rndProgramId) !== null) {
+                                            $excellenceContext = RndExcellencePageData::engine();
+                                            if (($excellenceContext['source'] ?? '') === 'database'
+                                                && ($excellenceContext['persisted'] ?? false) === true) {
+                                                $excellenceBlockers = $excellenceContext['engine']->gateBlockers((string) $rndProgramId);
+                                                if ($excellenceBlockers !== []) {
+                                                    $npiBlockedBy = 'excellence';
+                                                    throw new RuntimeException('产品卓越门禁未通过，禁止批准：' . implode('；', array_slice($excellenceBlockers, 0, 5)));
+                                                }
+                                                // 产品概念门禁：职能矩阵/概念特性/研发财务聚合。
+                                                try {
+                                                    $fmRepo = new PdoRndFunctionMatrixRepository(Database::pdo());
+                                                    $fmConceptBlockers = (new RndFunctionMatrixEngine($fmRepo->engineInput($rndProgramId)))->conceptGateBlockers();
+                                                    if ($fmConceptBlockers !== []) {
+                                                        $npiBlockedBy = 'concept';
+                                                        throw new RuntimeException('产品概念门禁未通过，禁止批准：' . implode('；', array_slice($fmConceptBlockers, 0, 5)));
+                                                    }
+                                                } catch (RuntimeException $e) {
+                                                    throw $e;
+                                                } catch (Throwable $e) {
+                                                    // 134 表未建/旧库：不阻断既有流程，记录告警。
+                                                    AppLog::warning(__FILE__, $e);
+                                                }
+                                                // 笔电硬件门禁：仅当已录入硬件 payload 时强制（旧库渐进）。
+                                                $hardwareAssessment = $excellenceRepo->assessment($rndProgramId);
+                                                $hardwarePayload = is_array($hardwareAssessment['hardware'] ?? null) ? $hardwareAssessment['hardware'] : [];
+                                                if ($hardwarePayload !== []) {
+                                                    $hardwareReadiness = $excellenceContext['engine']->hardwareReadiness($hardwarePayload);
+                                                    $hardwareBlockers = $hardwareReadiness['blockers'];
+                                                    if ($hardwareBlockers !== []) {
+                                                        $npiBlockedBy = 'hardware';
+                                                        $npiFailedHardwareKeys = array_values(array_map(
+                                                            static fn (array $gate): string => (string) ($gate['key'] ?? ''),
+                                                            array_filter($hardwareReadiness['gates'], static fn (array $gate): bool => ($gate['status'] ?? false) !== true)
+                                                        ));
+                                                        throw new RuntimeException('笔电硬件门禁未通过，禁止批准：' . implode('；', array_slice($hardwareBlockers, 0, 5)));
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            } catch (RuntimeException $e) {
+                                try {
+                                    (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                                        0,
+                                        'program',
+                                        $programId,
+                                        'npi_gate_blocked',
+                                        (string) (Auth::user()['name'] ?? ''),
+                                        ['npi_program_id' => $programId, 'stage' => $stageCode, 'decision' => $decisionCode, 'reason' => mb_substr($e->getMessage(), 0, 500), 'blocked_by' => $npiBlockedBy, 'hardware_failed_keys' => $npiFailedHardwareKeys]
+                                    );
+                                } catch (Throwable $auditError) {
+                                    AppLog::warning(__FILE__, $auditError);
+                                    Cui::flash('npi_warning', '门禁拦截已生效，但阻断审计写入失败，请人工补录');
+                                }
+                                throw $e;
+                            } catch (Throwable $e) {
+                                AppLog::warning(__FILE__, $e);
+                            }
+                        }
+                        $auditOk = true;
+                        $repo->decideStage($programId, $stageCode, $decisionCode, $reviewer, $note, $evidence, function (int $decisionId) use ($programId, $stageCode, $decisionCode, $reviewer, $reviewerUserId, $npiGateReadiness, &$auditOk): void {
+                            try {
+                                $gatePreview = RndGatePreview::forNpiProgram($programId);
+                            } catch (Throwable) {
+                                $gatePreview = [];
+                            }
+                            $auditOk = (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                                0,
+                                'program',
+                                $programId,
+                                'npi_gate_decision',
+                                (string) (Auth::user()['name'] ?? ''),
+                                [
+                                    'npi_program_id' => $programId,
+                                    'decision_id' => $decisionId,
+                                    'stage' => $stageCode,
+                                    'decision' => $decisionCode,
+                                    'reviewer' => $reviewer,
+                                    'reviewer_user_id' => $reviewerUserId,
+                                    'reviewer_account' => (string) (Auth::user()['account'] ?? ''),
+                                    'basis' => [
+                                        'policy_version' => 'npi-gate-v3.0',
+                                        'stage' => $stageCode,
+                                        'decision' => $decisionCode,
+                                        'gate' => [
+                                            'ready' => ($npiGateReadiness['ready'] ?? false) === true,
+                                            'score' => (int) ($npiGateReadiness['score'] ?? 0),
+                                            'blockers' => array_slice((array) ($npiGateReadiness['blockers'] ?? []), 0, 5),
+                                            'warnings' => array_slice((array) ($npiGateReadiness['warnings'] ?? []), 0, 5),
+                                        ],
+                                    ],
+                                    'rnd_program_ids' => (array) ($gatePreview['rnd_program_ids'] ?? []),
+                                    'excellence_blockers' => (int) ($gatePreview['excellence_blockers'] ?? 0),
+                                    'hardware_blockers' => (int) ($gatePreview['hardware_blockers'] ?? 0),
+                                    'concept_blockers' => (int) ($gatePreview['concept_blockers'] ?? 0),
+                                ],
+                                RndGateGuard::strictEnabled()
+                            );
+                        });
+                        if ($auditOk !== true && !RndGateGuard::strictEnabled()) {
+                            Cui::flash('npi_warning', '门禁决策已记录，但审计事件写入失败，请人工补录');
+                        }
                         Cui::flash('npi_notice', '阶段门决策已记录');
                         break;
                     case '/laptop-npi/check':
@@ -1415,6 +1606,13 @@ final class CuiRouter
                         throw new RuntimeException('未知 NPI 操作');
                 }
             } catch (Throwable $e) {
+                if ($path === '/laptop-npi/stage/decide') {
+                    Cui::flash('npi_old_input', json_encode([
+                        'note' => mb_substr((string) ($_POST['note'] ?? ''), 0, 500),
+                        'evidence' => mb_substr((string) ($_POST['evidence'] ?? ''), 0, 300),
+                        'decision' => (string) ($_POST['decision'] ?? ''),
+                    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+                }
                 Cui::flash('npi_error', UserError::message($e, 'NPI 操作失败'));
             }
             header('Location: ' . Cui::url($redirect));
@@ -1540,6 +1738,14 @@ final class CuiRouter
                     // ---- 企业级研发程序域（v2） ----
                     case '/rnd/programs':
                         $programRepo = new PdoRndProgramRepository(Database::pdo());
+                        $linkedProjectId = (int) ($_POST['project_id'] ?? 0);
+                        if ($linkedProjectId > 0) {
+                            $dupStmt = Database::pdo()->prepare('SELECT COUNT(*) FROM sc_rnd_program WHERE project_id=?');
+                            $dupStmt->execute([$linkedProjectId]);
+                            if ((int) $dupStmt->fetchColumn() > 0) {
+                                throw new InvalidArgumentException('该项目已关联研发程序，禁止重复创建（project_id=' . $linkedProjectId . '），请先治理映射');
+                            }
+                        }
                         $programId = $programRepo->createProgram([
                             'name' => (string) ($_POST['name'] ?? ''),
                             'industry' => (string) ($_POST['industry'] ?? ''),
@@ -1552,14 +1758,49 @@ final class CuiRouter
                             'target_date' => $dateOrNull((string) ($_POST['target_date'] ?? '')),
                             'budget_cents' => (int) round(max(0.0, (float) ($_POST['budget_cents'] ?? 0)) * 100),
                             'spent_cents' => 0,
-                            'project_id' => (int) ($_POST['project_id'] ?? 0) > 0 ? (int) $_POST['project_id'] : null,
+                            'project_id' => $linkedProjectId > 0 ? $linkedProjectId : null,
                             'description' => (string) ($_POST['description'] ?? ''),
                         ]);
                         $redirect = '/rnd/programs/' . $programId;
                         Cui::flash('rnd_notice', '研发程序已创建');
                         break;
-                    case '/rnd/programs/submit':
+                    case '/rnd/programs/member':
+                        if (!Auth::can('rnd.member.manage')) {
+                            throw new InvalidArgumentException('当前账号没有程序成员管理权限');
+                        }
                         $programId = (int) ($_POST['program_id'] ?? 0);
+                        $memberUserId = (int) ($_POST['user_id'] ?? 0);
+                        if ($programId < 1 || $memberUserId < 1) {
+                            throw new InvalidArgumentException('程序与用户 id 必须为正整数');
+                        }
+                        $memberRepo = new PdoRndProgramRepository(Database::pdo());
+                        if ($memberRepo->findProgram($programId) === null) {
+                            throw new InvalidArgumentException('程序不存在，禁止添加成员');
+                        }
+                        $memberRole = (string) ($_POST['member_role'] ?? 'member');
+                        if (!in_array($memberRole, ['member', 'observer'], true)) {
+                            $memberRole = 'member';
+                        }
+                        $memberAdded = $memberRepo->addMember($programId, $memberUserId, $memberRole);
+                        if (!$memberAdded) {
+                            throw new RuntimeException('成员添加失败：成员表未就绪或用户已在程序中');
+                        }
+                        try {
+                            (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                                $programId,
+                                'member',
+                                $memberUserId,
+                                'member_added',
+                                (string) (Auth::user()['name'] ?? ''),
+                                ['role' => $memberRole]
+                            );
+                        } catch (Throwable $memberAuditError) {
+                            AppLog::warning(__FILE__, $memberAuditError);
+                        }
+                        $redirect = '/rnd/programs/' . $programId;
+                        Cui::flash('rnd_notice', '程序成员已添加');
+                        break;
+                    case '/rnd/programs/submit':                        $programId = (int) ($_POST['program_id'] ?? 0);
                         (new PdoRndProgramRepository(Database::pdo()))->submitPhase(
                             $programId,
                             (string) ($_POST['phase'] ?? ''),
@@ -1567,6 +1808,15 @@ final class CuiRouter
                         );
                         $redirect = '/rnd/programs/' . $programId;
                         Cui::flash('rnd_notice', '阶段门已提交评审');
+                        break;
+                    case '/rnd/programs/signoff':
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        $signoffPhase = (string) ($_POST['phase'] ?? '');
+                        $signoffRole = (string) ($_POST['role'] ?? '');
+                        $signoffAccount = (string) (Auth::user()['account'] ?? '');
+                        (new PdoRndProgramRepository(Database::pdo()))->recordSignoff($programId, $signoffPhase, $signoffRole, $signoffAccount);
+                        $redirect = '/rnd/programs/' . $programId;
+                        Cui::flash('rnd_notice', '签核已记录');
                         break;
                     case '/rnd/programs/decide':
                         $programId = (int) ($_POST['program_id'] ?? 0);
@@ -1577,7 +1827,26 @@ final class CuiRouter
                             'dqa' => !empty($_POST['signoff_dqa']),
                             'ca' => !empty($_POST['signoff_ca']),
                         ];
+                        $decideReviewer = trim((string) (Auth::user()['name'] ?? ''));
+                        if ($decideReviewer === '') {
+                            $decideReviewer = '系统';
+                        }
+                        $decideReviewerUserId = (int) (Auth::id() ?? 0);
+                        $decideReviewerAccount = (string) (Auth::user()['account'] ?? '');
+                        $rndApprovalRepo = new PdoRndProgramRepository(Database::pdo());
+                        $persistedSignoffs = $rndApprovalRepo->signoffAccounts($programId, $decidePhase);
+                        $decideSignoffs = [
+                            'qa' => isset($persistedSignoffs['qa']),
+                            'dqa' => isset($persistedSignoffs['dqa']),
+                            'ca' => isset($persistedSignoffs['ca']),
+                        ];
+                        $gateBasis = ['policy_version' => 'rnd-gate-v2.1', 'signoff_accounts' => $persistedSignoffs, 'decider_account' => $decideReviewerAccount];
                         if ($decideDecision === 'approved') {
+                            $signoffPolicy = RndSignoffPolicy::evaluate($decidePhase, $persistedSignoffs, $decideReviewerAccount);
+                            if (($signoffPolicy['ok'] ?? false) !== true) {
+                                $issues = array_map(static fn (array $issue): string => (string) ($issue['code'] ?? '') . '(' . (string) ($issue['role'] ?? '') . ')', (array) ($signoffPolicy['issues'] ?? []));
+                                throw new RuntimeException('签核未通过：' . implode(',', array_slice($issues, 0, 5)));
+                            }
                             $gateContext = RndProgramPageData::engine();
                             if (($gateContext['source'] ?? '') !== 'database') {
                                 throw new RuntimeException('程序数据不可用，无法校验阶段门就绪度');
@@ -1591,15 +1860,79 @@ final class CuiRouter
                                 $reasons = array_slice((array) ($gateCheck['blockers'] ?? []), 0, 5);
                                 throw new RuntimeException('阶段门未就绪，禁止批准：' . implode('；', $reasons));
                             }
+                            $gateBasis += [
+                                'readiness_score' => (int) ($gateCheck['score'] ?? 0),
+                                'blockers' => count((array) ($gateCheck['blockers'] ?? [])),
+                            ];
+                            // Jobs 产品卓越门禁：有持久化评估/未评估/组合/评审/Ship 阻断时，禁止批准。
+                            try {
+                                $excellenceRepo = new PdoRndExcellenceRepository(Database::pdo());
+                                $excellenceRepo->summary(); // 确认迁移 131 已应用（表存在）
+                                $excellenceContext = RndExcellencePageData::engine();
+                                if (($excellenceContext['source'] ?? '') === 'database'
+                                    && ($excellenceContext['persisted'] ?? false) === true) {
+                                    $excellenceBlockers = $excellenceContext['engine']->gateBlockers((string) $programId);
+                                    if ($excellenceBlockers !== []) {
+                                        throw new RuntimeException('产品卓越门禁未通过，禁止批准：' . implode('；', array_slice($excellenceBlockers, 0, 6)));
+                                    }
+                                }
+                            } catch (RuntimeException $e) {
+                                throw $e;
+                            } catch (Throwable $e) {
+                                // 迁移 131 未应用时不影响既有 R&D 门禁。
+                                AppLog::warning(__FILE__, $e);
+                            }
+                        } else {
+                            try {
+                                $gateContext = RndProgramPageData::engine();
+                                if (($gateContext['source'] ?? '') === 'database') {
+                                    $gateCheck = $gateContext['engine']->gateReadiness((string) $programId, $decidePhase, $decideSignoffs);
+                                    $gateBasis['readiness'] = [
+                                        'ready' => ($gateCheck['ready'] ?? false) === true,
+                                        'score' => (int) ($gateCheck['score'] ?? 0),
+                                        'blockers' => array_slice((array) ($gateCheck['blockers'] ?? []), 0, 5),
+                                        'warnings' => array_slice((array) ($gateCheck['warnings'] ?? []), 0, 5),
+                                    ];
+                                }
+                            } catch (Throwable $e) {
+                                AppLog::warning(__FILE__, $e);
+                            }
                         }
-                        (new PdoRndProgramRepository(Database::pdo()))->decideGate(
+                        $auditOk = true;
+                        $rndApprovalRepo->decideGate(
                             $programId,
                             $decidePhase,
                             $decideDecision,
                             $decideSignoffs,
-                            (string) ($_POST['reviewer'] ?? (Auth::user()['name'] ?? '评审组')),
-                            (string) ($_POST['note'] ?? '')
+                            $decideReviewer,
+                            (string) ($_POST['note'] ?? ''),
+                            function (int $reviewId) use ($programId, $decidePhase, $decideDecision, $decideReviewer, $decideReviewerUserId, $decideReviewerAccount, $decideSignoffs, $persistedSignoffs, $gateBasis, &$auditOk): void {
+                                $auditOk = (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                                    $programId,
+                                    'program',
+                                    $programId,
+                                    'rnd_gate_decision',
+                                    $decideReviewer,
+                                    [
+                                        'program_id' => $programId,
+                                        'review_id' => $reviewId,
+                                        'phase' => $decidePhase,
+                                        'decision' => $decideDecision,
+                                        'reviewer' => $decideReviewer,
+                                        'reviewer_user_id' => $decideReviewerUserId,
+                                        'reviewer_account' => $decideReviewerAccount,
+                                        'signoffs' => $decideSignoffs,
+                                        'signoff_accounts' => $persistedSignoffs,
+                                        'decider_account' => $decideReviewerAccount,
+                                        'basis' => $gateBasis,
+                                    ],
+                                    RndGateGuard::strictEnabled()
+                                );
+                            }
                         );
+                        if ($auditOk !== true && !RndGateGuard::strictEnabled()) {
+                            Cui::flash('rnd_warning', '门禁决策已记录，但审计事件写入失败，请人工补录');
+                        }
                         $redirect = '/rnd/programs/' . $programId;
                         Cui::flash('rnd_notice', '阶段门评审已记录');
                         break;
@@ -1660,10 +1993,436 @@ final class CuiRouter
                         }
                         Cui::flash('rnd_notice', 'Final Design Item 状态已更新');
                         break;
+                    case '/rnd/excellence/assessment':
+                        $programId = (int) ($_POST['program_id'] ?? 0);
+                        if ($programId < 1) {
+                            throw new InvalidArgumentException('请选择研发程序');
+                        }
+                        // 防孤儿：评估必须挂在存在的 R&D 程序上。
+                        (new PdoRndProgramRepository(Database::pdo()))->findProgram($programId);
+                        $craft = [];
+                        foreach (['simplicity', 'design', 'integration', 'quality', 'experience'] as $craftKey) {
+                            $craft[$craftKey] = (int) ($_POST['craft_' . $craftKey] ?? 0);
+                        }
+                        $claims = [];
+                        foreach (preg_split('/\r?\n/', (string) ($_POST['claims'] ?? '')) ?: [] as $claimLine) {
+                            $claimLine = trim($claimLine);
+                            if ($claimLine === '') {
+                                continue;
+                            }
+                            $parts = array_map('trim', explode('|', $claimLine));
+                            if ($parts[0] === '') {
+                                continue;
+                            }
+                            $claims[] = [
+                                'claim' => $parts[0],
+                                'evidence' => $parts[1] ?? '',
+                                'verified' => isset($parts[2]) ? in_array(strtolower($parts[2]), ['1', 'true', 'yes', 'y', '是'], true) : false,
+                            ];
+                        }
+                        $excellenceRepo = new PdoRndExcellenceRepository(Database::pdo());
+                        $loadedProgramId = trim((string) ($_POST['loaded_program_id'] ?? ''));
+                        $sessionLoadedProgram = (string) ($_SESSION['rnd_excellence_loaded_program'] ?? '');
+                        if ($loadedProgramId !== '' && ($loadedProgramId !== (string) $programId
+                            || ($sessionLoadedProgram !== '' && $sessionLoadedProgram !== $loadedProgramId))) {
+                            throw new InvalidArgumentException('程序已切换，请重新载入评估');
+                        }
+                        $loadedVersion = (string) ($_POST['loaded_version'] ?? '');
+                        $currentVersion = RndExcellencePageData::assessmentVersion((string) $programId);
+                        if ($loadedVersion !== '' && $currentVersion !== '' && !hash_equals($currentVersion, $loadedVersion)) {
+                            throw new InvalidArgumentException('评估已被他人更新，请重新载入');
+                        }
+                        $currentAssessment = $excellenceRepo->assessment($programId);
+                        if ($currentAssessment !== null) {
+                            $currentSecrecy = strtolower((string) ($currentAssessment['secrecy'] ?? 'internal'));
+                            if ($currentSecrecy !== '' && !RndExcellencePageData::canViewSecrecy($currentSecrecy)) {
+                                throw new InvalidArgumentException('当前程序密级受限，禁止覆盖评估');
+                            }
+                        }
+                        $secrecyLevel = strtolower(trim((string) ($_POST['secrecy'] ?? 'internal')));
+                        if ($secrecyLevel === 'secret' && !Auth::can('rnd.excellence.secret')) {
+                            throw new InvalidArgumentException('仅管理员可提交绝密（secret）评估');
+                        }
+                        $excellenceRepo->saveAssessment($programId, [
+                            'vision' => [
+                                'user' => (string) ($_POST['vision_user'] ?? ''),
+                                'pain' => (string) ($_POST['vision_pain'] ?? ''),
+                                'north_star' => (string) ($_POST['vision_north_star'] ?? ''),
+                                'not_doing' => (string) ($_POST['vision_not_doing'] ?? ''),
+                                'mission' => (string) ($_POST['vision_mission'] ?? ''),
+                                'success_metric' => (string) ($_POST['vision_success_metric'] ?? ''),
+                                'dri' => (string) ($_POST['vision_dri'] ?? ''),
+                            ],
+                            'team' => [
+                                'size' => (int) ($_POST['team_size'] ?? 0),
+                                'a_players' => (int) ($_POST['team_a_players'] ?? 0),
+                                'key_roles' => array_values(array_filter(array_map('trim', explode(',', (string) ($_POST['team_key_roles'] ?? ''))), static fn (string $v): bool => $v !== '')),
+                                'committee_risk' => !empty($_POST['team_committee_risk']),
+                            ],
+                            'craft' => $craft,
+                            'demo' => [
+                                'evidence_type' => (string) ($_POST['demo_evidence_type'] ?? ''),
+                                'evidence_ref' => (string) ($_POST['demo_evidence_ref'] ?? ''),
+                            ],
+                            'ship' => [
+                                'milestone_committed' => (string) ($_POST['ship_committed'] ?? ''),
+                                'milestone_actual' => (string) ($_POST['ship_actual'] ?? ''),
+                                'delay_reason' => (string) ($_POST['ship_delay_reason'] ?? ''),
+                                'tradeoffs' => array_values(array_filter(array_map('trim', explode(',', (string) ($_POST['ship_tradeoffs'] ?? ''))), static fn (string $v): bool => $v !== '')),
+                            ],
+                            'review' => [
+                                'cadence' => (string) ($_POST['review_cadence'] ?? ''),
+                                'last_review' => (string) ($_POST['review_last'] ?? ''),
+                                'next_review' => (string) ($_POST['review_next'] ?? ''),
+                            ],
+                            'secrecy' => $secrecyLevel,
+                            'redlines' => array_values(array_filter(array_map('trim', explode(',', (string) ($_POST['redlines'] ?? ''))), static fn (string $v): bool => $v !== '')),
+                            'claims' => $claims,
+                            'dri_scopes' => [
+                                'stage' => (string) ($_POST['dri_stage'] ?? ''),
+                                'checks' => (string) ($_POST['dri_checks'] ?? ''),
+                                'tasks' => (string) ($_POST['dri_tasks'] ?? ''),
+                                'risks' => (string) ($_POST['dri_risks'] ?? ''),
+                                'decisions' => (string) ($_POST['dri_decisions'] ?? ''),
+                            ],
+                        ], (string) (Auth::user()['name'] ?? '系统'));
+                        $redirect = '/rnd/excellence?program_id=' . $programId;
+                        Cui::flash('rnd_notice', '产品卓越评估已保存（迭代2 持久化）');
+                        break;
+                    case '/rnd/excellence/focus':
+                        $focusProgramId = (int) ($_POST['program_id'] ?? 0);
+                        if ($focusProgramId > 0) {
+                            (new PdoRndProgramRepository(Database::pdo()))->findProgram($focusProgramId);
+                        }
+                        $excellenceRepo = new PdoRndExcellenceRepository(Database::pdo());
+                        $excellenceRepo->addFocusItem([
+                            'program_id' => $focusProgramId > 0 ? $focusProgramId : null,
+                            'action' => (string) ($_POST['action'] ?? 'defer'),
+                            'title' => (string) ($_POST['title'] ?? ''),
+                            'reason' => (string) ($_POST['reason'] ?? ''),
+                            'revisit_condition' => (string) ($_POST['revisit_condition'] ?? ''),
+                        ], (string) (Auth::user()['name'] ?? '系统'));
+                        $redirect = '/rnd/excellence';
+                        Cui::flash('rnd_notice', 'Kill/Defer 决策已记录');
+                        break;
+                    case '/rnd/excellence/review':
+                        $reviewProgramId = (int) ($_POST['program_id'] ?? 0);
+                        if ($reviewProgramId < 1) {
+                            throw new InvalidArgumentException('请选择研发程序');
+                        }
+                        (new PdoRndProgramRepository(Database::pdo()))->findProgram($reviewProgramId);
+                        $excellenceRepo = new PdoRndExcellenceRepository(Database::pdo());
+                        $excellenceRepo->addReview([
+                            'program_id' => $reviewProgramId,
+                            'stage_code' => (string) ($_POST['stage_code'] ?? ''),
+                            'review_type' => (string) ($_POST['review_type'] ?? 'product_review'),
+                            'scheduled_at' => (string) ($_POST['scheduled_at'] ?? ''),
+                            'attendees' => array_values(array_filter(array_map('trim', explode(',', (string) ($_POST['attendees'] ?? ''))), static fn (string $v): bool => $v !== '')),
+                            'note' => (string) ($_POST['note'] ?? ''),
+                            'actor' => (string) (Auth::user()['name'] ?? '系统'),
+                        ]);
+                        $redirect = '/rnd/excellence';
+                        Cui::flash('rnd_notice', '评审日程已创建');
+                        break;
+                    case '/rnd/excellence/review-status':
+                        $excellenceRepo = new PdoRndExcellenceRepository(Database::pdo());
+                        $excellenceRepo->updateReviewStatus(
+                            (int) ($_POST['review_id'] ?? 0),
+                            (string) ($_POST['status'] ?? ''),
+                            (string) (Auth::user()['name'] ?? '系统')
+                        );
+                        $redirect = '/rnd/excellence';
+                        Cui::flash('rnd_notice', '评审状态已更新');
+                        break;
+                    case '/rnd/disciplines/item':
+                        $fmProgramId = (int) ($_POST['program_id'] ?? 0);
+                        if ($fmProgramId < 1) {
+                            throw new InvalidArgumentException('请选择研发程序');
+                        }
+                        (new PdoRndProgramRepository(Database::pdo()))->findProgram($fmProgramId);
+                        $fmRepo = new PdoRndFunctionMatrixRepository(Database::pdo());
+                        $fmItem = $fmRepo->addItem($fmProgramId, [
+                            'function' => (string) ($_POST['function'] ?? ''),
+                            'title' => (string) ($_POST['title'] ?? ''),
+                            'status' => (string) ($_POST['status'] ?? 'planned'),
+                            'critical' => !empty($_POST['critical']),
+                            'deliverable' => (string) ($_POST['deliverable'] ?? ''),
+                            'owner' => (string) ($_POST['owner'] ?? ''),
+                            'evidence' => (string) ($_POST['evidence'] ?? ''),
+                        ]);
+                        (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                            $fmProgramId,
+                            'function_item',
+                            (int) ($fmItem['id'] ?? 0),
+                            'item_added',
+                            (string) (Auth::user()['name'] ?? ''),
+                            ['function' => $fmItem['function'] ?? '', 'title' => $fmItem['title'] ?? '', 'status' => $fmItem['status'] ?? '']
+                        );
+                        $redirect = '/rnd/disciplines';
+                        Cui::flash('rnd_notice', '职能工作事项已新增');
+                        break;
+                    case '/rnd/disciplines/item-status':
+                        $fmItemId = (int) ($_POST['item_id'] ?? 0);
+                        if ($fmItemId < 1) {
+                            throw new InvalidArgumentException('请选择工作事项');
+                        }
+                        $fmRepo = new PdoRndFunctionMatrixRepository(Database::pdo());
+                        $fmItemBefore = $fmRepo->findItem($fmItemId);
+                        if ($fmItemBefore === null) {
+                            throw new InvalidArgumentException('工作事项不存在');
+                        }
+                        $fmNewStatus = (string) ($_POST['status'] ?? '');
+                        $fmImpact = RndFunctionMatrixPageData::changeImpact(
+                            (int) ($fmItemBefore['program_id'] ?? 0),
+                            'item',
+                            $fmItemId,
+                            $fmNewStatus
+                        );
+                        $fmChanged = $fmRepo->updateItemStatus($fmItemId, $fmNewStatus);
+                        if ($fmChanged) {
+                            (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                                (int) ($fmItemBefore['program_id'] ?? 0),
+                                'function_item',
+                                $fmItemId,
+                                'item_status_changed',
+                                (string) (Auth::user()['name'] ?? ''),
+                                [
+                                    'item_id' => $fmItemId,
+                                    'from' => (string) ($fmItemBefore['status'] ?? ''),
+                                    'to' => $fmNewStatus,
+                                    'title' => (string) ($fmItemBefore['title'] ?? ''),
+                                    'function' => (string) ($fmItemBefore['function'] ?? ''),
+                                    'impact_allowed' => ($fmImpact['allowed'] ?? false) === true,
+                                    'impact_delta' => (array) ($fmImpact['delta'] ?? []),
+                                ]
+                            );
+                            Cui::flash('rnd_notice', '工作事项状态已更新');
+                        } else {
+                            Cui::flash('rnd_error', '状态未变化或更新冲突');
+                        }
+                        $redirect = '/rnd/disciplines';
+                        break;
+                    case '/rnd/disciplines/feature-status':
+                        $fmFeatureId = (int) ($_POST['feature_id'] ?? 0);
+                        if ($fmFeatureId < 1) {
+                            throw new InvalidArgumentException('请选择概念特性');
+                        }
+                        $fmRepo = new PdoRndFunctionMatrixRepository(Database::pdo());
+                        $fmFeatureBefore = $fmRepo->findFeature($fmFeatureId);
+                        if ($fmFeatureBefore === null) {
+                            throw new InvalidArgumentException('概念特性不存在');
+                        }
+                        $fmNewFeatureStatus = (string) ($_POST['status'] ?? '');
+                        $fmFeatureImpact = RndFunctionMatrixPageData::changeImpact(
+                            (int) ($fmFeatureBefore['program_id'] ?? 0),
+                            'feature',
+                            $fmFeatureId,
+                            $fmNewFeatureStatus
+                        );
+                        $fmFeatureChanged = $fmRepo->updateFeatureStatus($fmFeatureId, $fmNewFeatureStatus);
+                        if ($fmFeatureChanged) {
+                            (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                                (int) ($fmFeatureBefore['program_id'] ?? 0),
+                                'concept_feature',
+                                $fmFeatureId,
+                                'feature_status_changed',
+                                (string) (Auth::user()['name'] ?? ''),
+                                [
+                                    'feature_id' => $fmFeatureId,
+                                    'from' => (string) ($fmFeatureBefore['status'] ?? ''),
+                                    'to' => $fmNewFeatureStatus,
+                                    'name' => (string) ($fmFeatureBefore['name'] ?? ''),
+                                    'function' => (string) ($fmFeatureBefore['function'] ?? ''),
+                                    'impact_allowed' => ($fmFeatureImpact['allowed'] ?? false) === true,
+                                    'impact_delta' => (array) ($fmFeatureImpact['delta'] ?? []),
+                                ]
+                            );
+                            Cui::flash('rnd_notice', '概念特性状态已更新');
+                        } else {
+                            Cui::flash('rnd_error', '状态未变化或更新冲突');
+                        }
+                        $redirect = '/rnd/disciplines';
+                        break;
+                    case '/rnd/disciplines/feature':
+                        $fmProgramId = (int) ($_POST['program_id'] ?? 0);
+                        if ($fmProgramId < 1) {
+                            throw new InvalidArgumentException('请选择研发程序');
+                        }
+                        (new PdoRndProgramRepository(Database::pdo()))->findProgram($fmProgramId);
+                        $fmRepo = new PdoRndFunctionMatrixRepository(Database::pdo());
+                        $fmFeature = $fmRepo->addFeature($fmProgramId, [
+                            'name' => (string) ($_POST['name'] ?? ''),
+                            'function' => (string) ($_POST['function'] ?? ''),
+                            'status' => (string) ($_POST['status'] ?? 'defined'),
+                            'critical' => !empty($_POST['critical']),
+                            'evidence' => (string) ($_POST['evidence'] ?? ''),
+                        ]);
+                        (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                            $fmProgramId,
+                            'concept_feature',
+                            (int) ($fmFeature['id'] ?? 0),
+                            'feature_added',
+                            (string) (Auth::user()['name'] ?? ''),
+                            ['name' => $fmFeature['name'] ?? '', 'function' => $fmFeature['function'] ?? '', 'status' => $fmFeature['status'] ?? '']
+                        );
+                        $redirect = '/rnd/disciplines';
+                        Cui::flash('rnd_notice', '产品概念特性已新增');
+                        break;
+                    case '/rnd/disciplines/finance':
+                        $fmProgramId = (int) ($_POST['program_id'] ?? 0);
+                        if ($fmProgramId < 1) {
+                            throw new InvalidArgumentException('请选择研发程序');
+                        }
+                        (new PdoRndProgramRepository(Database::pdo()))->findProgram($fmProgramId);
+                        $fmRepo = new PdoRndFunctionMatrixRepository(Database::pdo());
+                        $fmFinance = $fmRepo->addFinanceSnapshot($fmProgramId, [
+                            'budget' => (float) ($_POST['budget'] ?? 0),
+                            'committed' => (float) ($_POST['committed'] ?? 0),
+                            'spent' => (float) ($_POST['spent'] ?? 0),
+                            'forecast' => (float) ($_POST['forecast'] ?? 0),
+                            'unit_cost' => (float) ($_POST['unit_cost'] ?? 0),
+                            'price' => (float) ($_POST['price'] ?? 0),
+                            'volume' => (int) ($_POST['volume'] ?? 0),
+                            'note' => (string) ($_POST['note'] ?? ''),
+                            'captured_by' => (string) (Auth::user()['name'] ?? ''),
+                        ]);
+                        (new PdoRndExcellenceRepository(Database::pdo()))->appendEvent(
+                            $fmProgramId,
+                            'finance_snapshot',
+                            (int) ($fmFinance['id'] ?? 0),
+                            'finance_snapshot_added',
+                            (string) (Auth::user()['name'] ?? ''),
+                            ['budget' => $fmFinance['budget'] ?? 0, 'forecast' => $fmFinance['forecast'] ?? 0]
+                        );
+                        $redirect = '/rnd/disciplines';
+                        Cui::flash('rnd_notice', '研发财务快照已保存（append-only）');
+                        break;
+                    case '/rnd/disciplines/hardware':
+                        $fmProgramId = (int) ($_POST['program_id'] ?? 0);
+                        if ($fmProgramId < 1) {
+                            throw new InvalidArgumentException('请选择研发程序');
+                        }
+                        (new PdoRndProgramRepository(Database::pdo()))->findProgram($fmProgramId);
+                        $hardwareRepo = new PdoRndExcellenceRepository(Database::pdo());
+                        $hardwareAssessment = $hardwareRepo->assessment($fmProgramId) ?? [];
+                        if ($hardwareAssessment !== []) {
+                            $existingSecrecy = strtolower((string) ($hardwareAssessment['secrecy'] ?? 'internal'));
+                            if ($existingSecrecy !== '' && !RndExcellencePageData::canViewSecrecy($existingSecrecy)) {
+                                throw new InvalidArgumentException('当前程序密级受限，禁止覆盖硬件评估');
+                            }
+                        }
+                        $tradeoff = [];
+                        $tradeoffDecision = trim((string) ($_POST['tradeoff_decision'] ?? ''));
+                        if ($tradeoffDecision !== '') {
+                            $tradeoff[] = [
+                                'decision' => $tradeoffDecision,
+                                'option_a' => (string) ($_POST['tradeoff_option_a'] ?? ''),
+                                'option_b' => (string) ($_POST['tradeoff_option_b'] ?? ''),
+                                'impact' => (string) ($_POST['tradeoff_impact'] ?? ''),
+                                'dropped' => (string) ($_POST['tradeoff_dropped'] ?? ''),
+                                'cost_delta' => (float) ($_POST['tradeoff_cost_delta'] ?? 0),
+                                'modular' => !empty($_POST['tradeoff_modular']),
+                                'thickness_delta_mm' => (float) ($_POST['tradeoff_thickness_delta_mm'] ?? 0),
+                                'weight_delta_g' => (float) ($_POST['tradeoff_weight_delta_g'] ?? 0),
+                                'connector_cycles' => (int) ($_POST['tradeoff_connector_cycles'] ?? 0),
+                            ];
+                        }
+                        $existingHardware = is_array($hardwareAssessment['hardware'] ?? null) ? $hardwareAssessment['hardware'] : [];
+                        $hardwareAssessment['hardware'] = array_replace($existingHardware, [
+                            'tradeoffs' => $tradeoff !== [] ? $tradeoff : (array) ($existingHardware['tradeoffs'] ?? []),
+                            'prototype_rounds' => (int) ($_POST['prototype_rounds'] ?? 0),
+                            'thermal' => [
+                                'validated' => !empty($_POST['thermal_validated']),
+                                'max_surface_c' => (float) ($_POST['thermal_max_surface_c'] ?? 0),
+                            ],
+                            'battery' => [
+                                'validated' => !empty($_POST['battery_validated']),
+                                'wh' => (float) ($_POST['battery_wh'] ?? 0),
+                                'hours' => (float) ($_POST['battery_hours'] ?? 0),
+                            ],
+                            'sustained_load' => [
+                                'load_minutes' => (int) ($_POST['sustained_load_minutes'] ?? 0),
+                                'max_surface_c' => (float) ($_POST['sustained_max_surface_c'] ?? 0),
+                                'battery_hours' => (float) ($_POST['sustained_battery_hours'] ?? 0),
+                                'throttled' => !empty($_POST['sustained_throttled']),
+                            ],
+                            'repair_evidence' => [
+                                'disassembly_steps' => (int) ($_POST['repair_disassembly_steps'] ?? 0),
+                                'key_parts_reachable' => !empty($_POST['repair_key_parts_reachable']),
+                                'tools' => array_values(array_filter(array_map('trim', explode(',', (string) ($_POST['repair_tools'] ?? ''))), static fn (string $v): bool => $v !== '')),
+                                'fasteners_standard' => !empty($_POST['repair_fasteners_standard']),
+                            ],
+                            'spare_parts_years' => (int) ($_POST['spare_parts_years'] ?? 0),
+                            'manual_available' => !empty($_POST['manual_available']),
+                            'key_modules_replaceable' => !empty($_POST['key_modules_replaceable']),
+                            'service_kit' => [
+                                'parts' => !empty($_POST['service_parts']),
+                                'tools' => !empty($_POST['service_tools']),
+                                'manual' => !empty($_POST['service_manual']),
+                                'diagnostics' => !empty($_POST['service_diagnostics']),
+                            ],
+                            'battery_replace_time_min' => (int) ($_POST['battery_replace_time_min'] ?? 0),
+                            'repair_evidence_meta' => [
+                                'score' => trim((string) ($_POST['repair_score'] ?? '')) !== '' ? (float) ($_POST['repair_score'] ?? 0) : null,
+                                'source' => (string) ($_POST['repair_score_source'] ?? ''),
+                                'method' => (string) ($_POST['repair_score_method'] ?? ''),
+                                'guarantee_years' => (int) ($_POST['guarantee_years'] ?? 0),
+                                'spare_part_price_index' => trim((string) ($_POST['spare_part_price_index'] ?? '')) !== '' ? (float) ($_POST['spare_part_price_index'] ?? 0) : null,
+                            ],
+                            'regulatory_scope' => [
+                                'status' => (string) ($_POST['regulatory_scope_status'] ?? ''),
+                                'note' => (string) ($_POST['regulatory_scope_note'] ?? ''),
+                            ],
+                            'new_sku' => !empty($_POST['new_sku']),
+                            'sku_deletion' => (string) ($_POST['sku_deletion'] ?? ''),
+                            'serviceability' => [
+                                'decision' => (string) ($_POST['serviceability_decision'] ?? ''),
+                                'reason' => (string) ($_POST['serviceability_reason'] ?? ''),
+                            ],
+                        ]);
+                        $batteryChoice = (string) ($_POST['battery_replaceable'] ?? '');
+                        if ($batteryChoice === 'yes' || $batteryChoice === 'no') {
+                            $hardwareAssessment['hardware']['battery_replaceable_by_user'] = $batteryChoice === 'yes';
+                        }
+                        $batteryDate = trim((string) ($_POST['battery_applies_date'] ?? ''));
+                        if ($batteryDate !== '') {
+                            $hardwareAssessment['hardware']['battery_applies_date'] = $batteryDate;
+                        }
+                        $batteryException = trim((string) ($_POST['battery_exception_note'] ?? ''));
+                        if ($batteryException !== '') {
+                            $hardwareAssessment['hardware']['battery_exception_note'] = $batteryException;
+                        }
+                        $hardwareRepo->saveAssessment($fmProgramId, $hardwareAssessment, (string) (Auth::user()['name'] ?? ''));
+                        $hardwareBlockers = (new RndExcellenceEngine([]))->hardwareGateBlockers($hardwareAssessment['hardware']);
+                        $hardwareRepo->appendEvent(
+                            $fmProgramId,
+                            'assessment',
+                            0,
+                            'hardware_saved',
+                            (string) (Auth::user()['name'] ?? ''),
+                            [
+                                'program_id' => $fmProgramId,
+                                'gates_passed' => max(0, 6 - count($hardwareBlockers)),
+                                'blockers' => count($hardwareBlockers),
+                                'has_sustained_load' => !empty($hardwareAssessment['hardware']['sustained_load']),
+                                'has_repair_evidence' => !empty($hardwareAssessment['hardware']['repair_evidence']),
+                                'modular_rows' => count(array_filter((array) ($hardwareAssessment['hardware']['tradeoffs'] ?? []), static fn (array $row): bool => !empty($row['modular']))),
+                            ]
+                        );
+                        $redirect = '/rnd/disciplines';
+                        Cui::flash('rnd_notice', $hardwareBlockers === [] ? '笔电硬件门禁已保存（6/6 通过）' : '笔电硬件数据已保存；仍有 ' . count($hardwareBlockers) . ' 项未通过');
+                        break;
                     default:
                         throw new RuntimeException('未知研发管理操作');
                 }
             } catch (Throwable $e) {
+                if ($path === '/rnd/programs/decide') {
+                    Cui::flash('rnd_old_input', json_encode([
+                        'note' => mb_substr((string) ($_POST['note'] ?? ''), 0, 200),
+                        'decision' => (string) ($_POST['decision'] ?? ''),
+                        'phase' => (string) ($_POST['phase'] ?? ''),
+                    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+                }
                 Cui::flash('rnd_error', UserError::message($e, '操作失败'));
             }
             header('Location: ' . Cui::url($redirect));
@@ -1809,7 +2568,21 @@ final class CuiRouter
                 $file = $access['file'];
                 $storage = new LocalFileStorage(FilePolicy::storageRoot());
                 $path = $storage->read((string) $file['stored_path']);
-                self::sendFileHeaders($file, $path, FilePolicy::isInlineMime((string) $file['mime_type']));
+                $inline = FilePolicy::isInlineMime((string) $file['mime_type']);
+                if (!$inline) {
+                    try {
+                        $repo->logDownload((int) ($file['id'] ?? 0), $userId, (string) ($_SERVER['REMOTE_ADDR'] ?? ''), isset($access['share_id']) ? (int) $access['share_id'] : null);
+                    } catch (Throwable $archiveError) {
+                        AppLog::warning(__FILE__, $archiveError);
+                    }
+                }
+                AppLog::info('file.raw', [
+                    'file_id' => (int) ($file['id'] ?? 0),
+                    'user_id' => $userId,
+                    'share_id' => isset($access['share_id']) ? (int) $access['share_id'] : null,
+                    'inline' => $inline,
+                ]);
+                self::sendFileHeaders($file, $path, $inline);
                 readfile($path);
             } catch (Throwable) { http_response_code(404); }
             return;
@@ -3492,12 +4265,13 @@ final class CuiRouter
             $sub = (string) ($_GET['sub'] ?? '');
             $q = (string) ($_GET['q'] ?? '');
             $rows = Database::configured() ? (new PdoLegacyPartRepository(Database::pdo()))->export($key, $sub, $q, 1000) : [];
+            if (!self::exportGuardOrFail(['part_number', 'greatwall_number', 'component_name', 'description', 'value', 'package_type', 'subcategory_key'], count($rows), 'legacy_parts')) { return; }
             header('Content-Type: text/csv; charset=UTF-8');
             header('Content-Disposition: attachment; filename="' . $key . '-legacy-parts.csv"');
             echo "\xEF\xBB\xBF";
             $out = fopen('php://output', 'w');
             fputcsv($out, ['part_number', 'greatwall_number', 'component_name', 'description', 'value', 'package_type', 'subcategory_key']);
-            foreach ($rows as $r) { fputcsv($out, [(string) $r['part_number'], (string) $r['greatwall_number'], (string) $r['component_name'], (string) $r['description'], (string) $r['value'], (string) $r['package_type'], (string) $r['subcategory_key']]); }
+            foreach ($rows as $r) { fputcsv($out, CsvSafe::row([(string) $r['part_number'], (string) $r['greatwall_number'], (string) $r['component_name'], (string) $r['description'], (string) $r['value'], (string) $r['package_type'], (string) $r['subcategory_key']])); }
             fclose($out);
             return;
         }
@@ -3524,15 +4298,170 @@ final class CuiRouter
                     AppLog::warning(__FILE__, $e);
                 }
             }
+            if (!self::exportGuardOrFail(['issue', 'w5h2', 'trace'], count($rows), 'issues')) { return; }
             header('Content-Type: text/csv; charset=UTF-8');
             header('Content-Disposition: attachment; filename="issues-' . date('Ymd-His') . '.csv"');
             echo "\xEF\xBB\xBF";
             $out = fopen('php://output', 'w');
             fputcsv($out, Issue5W2H::exportHeader());
             foreach ($rows as $row) {
-                fputcsv($out, Issue5W2H::exportRow($row['issue'], $row['w5h2'], $row['trace'] ?? []));
+                fputcsv($out, CsvSafe::row(Issue5W2H::exportRow($row['issue'], $row['w5h2'], $row['trace'] ?? [])));
             }
             fclose($out);
+            return;
+        }
+
+        if (preg_match('#^/laptop-npi/programs/(\d+)/preflight\.json$#', $path, $preflightMatch) === 1 && $method === 'GET') {
+            if (!Auth::check() || !Auth::can('npi.view')) {
+                http_response_code(401);
+                header('Content-Type: application/json; charset=UTF-8');
+                echo json_encode(['ok' => false, 'error' => 'unauthorized'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                return;
+            }
+            $preflight = RndGatePreview::forNpiProgram((int) $preflightMatch[1]);
+            $preflight['generated_at'] = date('Y-m-d H:i:s');
+            $preflight['offline_commands'] = [
+                'hardware' => 'php platform/bin/rnd-hardware-validate.php --json <payload.json>',
+                'finance' => 'php platform/bin/rnd-finance-validate.php --json <history.json>',
+            ];
+            header('Content-Type: application/json; charset=UTF-8');
+            header('Cache-Control: no-store');
+            echo json_encode(['ok' => true, 'data' => $preflight], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            return;
+        }
+
+        if ($path === '/rnd/programs/export.csv' && $method === 'GET') {
+            if (!Auth::check() || !Auth::can('rnd.view')) {
+                header('Location: ' . Cui::url('/login?next=/rnd/programs/export.csv'));
+                return;
+            }
+            if (!Database::configured()) {
+                http_response_code(503);
+                echo 'database_not_configured';
+                return;
+            }
+            try {
+                $programRows = (new PdoRndProgramRepository(Database::pdo()))->programs();
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(503);
+                echo 'programs_unavailable';
+                return;
+            }
+            if (!self::exportGuardOrFail(['program_no', 'name', 'industry', 'product_type', 'current_phase', 'status', 'pm_owner', 'target_date', 'budget_cents', 'spent_cents'], count($programRows), 'rnd_programs')) {
+                return;
+            }
+            $canBudget = Auth::role() === 'admin';
+            header('Content-Type: text/csv; charset=UTF-8');
+            header('Content-Disposition: attachment; filename="rnd-programs-' . date('Ymd-His') . '.csv"');
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['program_no', 'name', 'industry', 'product_type', 'current_phase', 'status', 'pm_owner', 'target_date', 'budget_cents', 'spent_cents', 'health_score']);
+            foreach ($programRows as $programRow) {
+                fputcsv($out, CsvSafe::row([
+                    (string) ($programRow['program_no'] ?? ''),
+                    (string) ($programRow['name'] ?? ''),
+                    (string) ($programRow['industry'] ?? ''),
+                    (string) ($programRow['product_type'] ?? ''),
+                    (string) ($programRow['current_phase'] ?? ''),
+                    (string) ($programRow['status'] ?? ''),
+                    (string) ($programRow['pm_owner'] ?? ''),
+                    (string) ($programRow['target_date'] ?? ''),
+                    $canBudget ? (int) ($programRow['budget_cents'] ?? 0) : '',
+                    $canBudget ? (int) ($programRow['spent_cents'] ?? 0) : '',
+                    (int) ($programRow['health_score'] ?? 0),
+                ]));
+            }
+            fclose($out);
+            RndExportAudit::log('csv', count($programRows), 'rnd_programs');
+            return;
+        }
+
+        if ($path === '/rnd/disciplines/report' && $method === 'GET') {
+            if (!Auth::check() || !Auth::can('rnd.view')) {
+                header('Location: ' . Cui::url('/login?next=/rnd/disciplines/report'));
+                return;
+            }
+            if (!Auth::can('rnd.manage') || !RndVisibilityPolicy::canExportFinance(Auth::role())) {
+                http_response_code(403);
+                header('Content-Type: text/plain; charset=UTF-8');
+                echo 'Forbidden';
+                return;
+            }
+            if (!self::exportGuardOrFail(['report'], 1, 'rnd_weekly_report')) { return; }
+            header('Content-Type: text/markdown; charset=UTF-8');
+            header('Content-Disposition: attachment; filename="rnd-weekly-' . date('Ymd-His') . '.md"');
+            RndExportAudit::log('md', 1, 'weekly');
+            echo RndFunctionMatrixPageData::weeklyMarkdown(['finance' => true, 'enforce_secrecy' => true, 'audit' => false]);
+            return;
+        }
+        if ($path === '/rnd/disciplines/report.json' && $method === 'GET') {
+            if (!Auth::check() || !Auth::can('rnd.view')) {
+                http_response_code(401);
+                header('Content-Type: application/json; charset=UTF-8');
+                echo json_encode(['ok' => false, 'error' => 'unauthorized'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                return;
+            }
+            if (!Auth::can('rnd.manage') || !RndVisibilityPolicy::canExportFinance(Auth::role())) {
+                http_response_code(403);
+                header('Content-Type: application/json; charset=UTF-8');
+                echo json_encode(['ok' => false, 'error' => 'forbidden'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                return;
+            }
+            if (!self::exportGuardOrFail(['report'], 1, 'rnd_weekly_report')) { return; }
+            header('Content-Type: application/json; charset=UTF-8');
+            header('Cache-Control: no-store');
+            RndExportAudit::log('json', 1, 'weekly');
+            echo json_encode(['ok' => true, 'data' => RndFunctionMatrixPageData::weeklyReport(['finance' => true, 'enforce_secrecy' => true, 'audit' => false])], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            return;
+        }
+
+        if ($path === '/rnd/finance/report.csv' && $method === 'GET') {
+            if (!Auth::check() || !Auth::can('rnd.finance.view')) {
+                if (!Auth::check()) {
+                    header('Location: ' . Cui::url('/login?next=/rnd/finance/report.csv'));
+                } else {
+                    http_response_code(403);
+                    header('Content-Type: text/plain; charset=UTF-8');
+                    echo 'Forbidden';
+                }
+                return;
+            }
+            $financeCsv = RndFunctionMatrixPageData::data(null, ['finance' => true, 'enforce_secrecy' => true, 'audit' => false]);
+            $financeCsvRows = (array) ($financeCsv['finance_rows'] ?? []);
+            $exportPurpose = trim((string) ($_GET['purpose'] ?? ''));
+            $exportGuard = ExportGuard::plan([
+                'rows' => max(1, count($financeCsvRows)),
+                'columns' => ['program_id', 'budget', 'committed', 'spent', 'forecast', 'unit_cost', 'price', 'volume', 'captured_by', 'created_at'],
+                'purpose' => $exportPurpose !== '' ? $exportPurpose : 'rnd_finance_export',
+                'role' => Auth::role(),
+                'tenant_scope' => Auth::role() === 'admin',
+            ]);
+            if ($exportGuard['allowed'] !== true) {
+                http_response_code(422);
+                header('Content-Type: application/json; charset=UTF-8');
+                echo json_encode(['ok' => false, 'error' => 'export_guard_blocked', 'reasons' => $exportGuard['reasons']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                return;
+            }
+            header('Content-Type: text/csv; charset=UTF-8');
+            header('Content-Disposition: attachment; filename="rnd-finance-' . date('Ymd-His') . '.csv"');
+            $csv = fopen('php://output', 'w');
+            fputcsv($csv, ['program_id', 'budget', 'committed', 'spent', 'forecast', 'unit_cost', 'price', 'volume', 'captured_by', 'created_at']);
+            foreach ($financeCsvRows as $financeCsvRow) {
+                fputcsv($csv, [
+                    (int) ($financeCsvRow['program_id'] ?? 0),
+                    (float) ($financeCsvRow['budget'] ?? 0),
+                    (float) ($financeCsvRow['committed'] ?? 0),
+                    (float) ($financeCsvRow['spent'] ?? 0),
+                    (float) ($financeCsvRow['forecast'] ?? 0),
+                    (float) ($financeCsvRow['unit_cost'] ?? 0),
+                    (float) ($financeCsvRow['price'] ?? 0),
+                    (int) ($financeCsvRow['volume'] ?? 0),
+                    (string) CsvSafe::cell((string) ($financeCsvRow['captured_by'] ?? '')),
+                    (string) CsvSafe::cell((string) ($financeCsvRow['created_at'] ?? '')),
+                ]);
+            }
+            fclose($csv);
+            RndExportAudit::log('csv', count($financeCsvRows), 'finance');
             return;
         }
 
@@ -5154,13 +6083,17 @@ final class CuiRouter
         }
         $isOrders = str_starts_with($path, '/buyer/orders');
         $isSummary = str_ends_with($path, 'summary.json');
+        $actorBuyerId = Auth::role() === 'buyer' ? (int) (Auth::id() ?? 0) : 0;
+        if ($actorBuyerId > 0 && !$isSummary) {
+            $_GET['buyer_id'] = $actorBuyerId;
+        }
         if (!Database::configured()) {
             if ($isOrders) {
                 $service = new TradeOrderLifecycleService();
-                $data = $isSummary ? $service->summary() : BuyerOrderPageData::demoDashboard();
+                $data = $isSummary ? $service->summary($actorBuyerId > 0 ? $actorBuyerId : null) : BuyerOrderPageData::demoDashboard();
             } else {
                 $service = new PaymentIntentService();
-                $data = $isSummary ? $service->summary() : PaymentPageData::demoDashboard();
+                $data = $isSummary ? $service->summary($actorBuyerId > 0 ? $actorBuyerId : null) : PaymentPageData::demoDashboard();
             }
             Cui::json(['ok' => true, 'data' => $data + ['source' => 'demo']]);
             return;
@@ -5169,10 +6102,10 @@ final class CuiRouter
             $pdo = Database::pdo();
             if ($isOrders) {
                 $service = new TradeOrderLifecycleService(new PdoOrderLifecycleRepository($pdo));
-                $result = $isSummary ? $service->safeSummary() : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+                $result = $isSummary ? $service->safeSummary($actorBuyerId > 0 ? $actorBuyerId : null) : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
             } else {
                 $service = new PaymentIntentService(new PdoPaymentIntentRepository($pdo));
-                $result = $isSummary ? $service->safeSummary() : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
+                $result = $isSummary ? $service->safeSummary($actorBuyerId > 0 ? $actorBuyerId : null) : $service->safeList($_GET, self::queryString($_GET, 'cursor'), self::queryInt($_GET, 'limit', 20));
             }
             if (!$result['ok']) {
                 $empty = $isOrders ? self::orderEmptyData() : self::paymentEmptyData();
@@ -5464,7 +6397,8 @@ final class CuiRouter
     private static function serviceDeskJson(string $path): void
     {
         $isAfterSales = str_starts_with($path, '/buyer/after-sales');
-        if (!Auth::can($isAfterSales ? 'quote.create' : 'settlement.view')) {
+        $isFinanceDesk = !$isAfterSales && str_starts_with($path, '/finance/settlements');
+        if (!Auth::can($isFinanceDesk ? 'settlement.approve' : ($isAfterSales ? 'quote.create' : 'settlement.view'))) {
             Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
             return;
         }
@@ -5505,13 +6439,32 @@ final class CuiRouter
     /**
      * 售后 / 结算表单动作（POST + CSRF）：全部 POST/Redirect/GET，失败写错误提示（不泄漏 SQL）。
      */
+    /** 导出合规守卫：失败返回 422 JSON，不生成文件。 */
+    private static function exportGuardOrFail(array $columns, int $rows, string $purpose): bool
+    {
+        $guard = ExportGuard::plan([
+            'rows' => max(1, $rows),
+            'columns' => $columns,
+            'purpose' => $purpose,
+            'role' => Auth::role(),
+            'tenant_scope' => Auth::role() === 'admin',
+        ]);
+        if ($guard['allowed'] === true) {
+            return true;
+        }
+        http_response_code(422);
+        header('Content-Type: application/json; charset=UTF-8');
+        echo json_encode(['ok' => false, 'error' => 'export_guard_blocked', 'reasons' => $guard['reasons']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return false;
+    }
+
     private static function serviceDeskAction(string $path): void
     {
         $accept = str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
         $isAfterSales = str_starts_with($path, '/buyer/after-sales');
         $back = $isAfterSales ? '/buyer/after-sales' : '/finance/settlements';
         $flashPrefix = $isAfterSales ? 'after_sales' : 'settlement';
-        $permission = $isAfterSales ? 'quote.create' : 'settlement.view';
+        $permission = $isAfterSales ? 'quote.create' : 'settlement.approve';
         if (!Auth::can($permission)) {
             if ($accept) {
                 Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
@@ -5788,7 +6741,7 @@ final class CuiRouter
     private static function financeRiskJson(string $path): void
     {
         $isCredit = str_starts_with($path, '/finance/credit');
-        if (!Auth::can($isCredit ? 'settlement.view' : 'admin.view')) {
+        if (!Auth::can($isCredit ? 'settlement.approve' : 'admin.view')) {
             Cui::json(['ok' => false, 'error' => ['code' => 'forbidden', 'message' => '没有权限']], 403);
             return;
         }

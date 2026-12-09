@@ -16,6 +16,14 @@ if ($rndIndustryFilter !== '' && !RndIndustryTemplates::hasIndustry($rndIndustry
 }
 $rndIndustryArg = $rndIndustryFilter === '' ? null : $rndIndustryFilter;
 $rndPrograms = $rndProgramEngine->programs($rndIndustryArg);
+$rndOverdueOnly = (string) ($_GET['overdue'] ?? '') === '1';
+if ($rndOverdueOnly) {
+    $rndToday = date('Y-m-d');
+    $rndPrograms = array_values(array_filter($rndPrograms, static function (array $program) use ($rndToday): bool {
+        $target = (string) ($program['target_date'] ?? '');
+        return $target !== '' && $target < $rndToday && (string) ($program['status'] ?? '') === 'active';
+    }));
+}
 $rndMetrics = $rndProgramEngine->metrics($rndIndustryArg);
 $rndIndustryOptions = RndIndustryTemplates::industryOptions();
 $rndPhaseLabels = RndIndustryTemplates::PHASE_LABELS;
@@ -51,6 +59,56 @@ $rndMoney = static function (int $cents): string {
     return '¥' . number_format($cents / 100, 2);
 };
 
+$rndHealthFilter = trim((string) ($_GET['health'] ?? ''));
+if (!in_array($rndHealthFilter, ['healthy', 'watch', 'risk'], true)) {
+    $rndHealthFilter = '';
+}
+if ($rndHealthFilter !== '') {
+    $rndPrograms = array_values(array_filter($rndPrograms, static function (array $program) use ($rndHealthOf, $rndHealthFilter): bool {
+        return ($rndHealthOf($program)['level'] ?? '') === $rndHealthFilter;
+    }));
+}
+$rndStatusFilter = trim((string) ($_GET['status'] ?? ''));
+if (!in_array($rndStatusFilter, ['active', 'paused', 'closed'], true)) {
+    $rndStatusFilter = '';
+}
+if ($rndStatusFilter !== '') {
+    $rndPrograms = array_values(array_filter($rndPrograms, static function (array $program) use ($rndStatusFilter): bool {
+        return (string) ($program['status'] ?? '') === $rndStatusFilter;
+    }));
+}
+$rndFilteredView = $rndOverdueOnly || $rndHealthFilter !== '' || $rndStatusFilter !== '';
+if ($rndFilteredView) {
+    $rndFilteredActive = 0;
+    $rndFilteredReady = 0;
+    $rndFilteredHealth = 0;
+    foreach ($rndPrograms as $rndFilteredProgram) {
+        if ((string) ($rndFilteredProgram['status'] ?? '') === 'active') {
+            $rndFilteredActive++;
+        }
+        try {
+            if (($rndProgramEngine->gateReadiness((string) ($rndFilteredProgram['id'] ?? ''), (string) ($rndFilteredProgram['current_phase'] ?? 'rfi'))['ready'] ?? false) === true) {
+                $rndFilteredReady++;
+            }
+        } catch (Throwable) {
+        }
+        $rndFilteredHealth += ($rndHealthOf($rndFilteredProgram)['score'] ?? 0);
+    }
+    $rndMetrics['programs'] = count($rndPrograms);
+    $rndMetrics['active'] = $rndFilteredActive;
+    $rndMetrics['gate_ready'] = $rndFilteredReady;
+    $rndMetrics['avg_health'] = $rndPrograms === [] ? 0 : (int) round($rndFilteredHealth / count($rndPrograms));
+}
+$rndProgramCount = (int) ($rndMetrics['programs'] ?? count($rndPrograms));
+$rndOverduePrograms = 0;
+$rndOverdueToday = date('Y-m-d');
+foreach ($rndPrograms as $rndProgramForOverdue) {
+    $rndTargetForOverdue = (string) ($rndProgramForOverdue['target_date'] ?? '');
+    if ((string) ($rndProgramForOverdue['status'] ?? '') === 'active' && $rndTargetForOverdue !== '' && $rndTargetForOverdue < $rndOverdueToday) {
+        $rndOverduePrograms++;
+    }
+}
+
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '研发管理'], ['label' => '研发程序']]);
 require PLATFORM_PATH . '/views/components/rnd-program-tabs.php';
 echo CuiPageHeader::render([
@@ -61,6 +119,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '系统集成', 'icon' => 'box', 'href' => '/rnd/integration']),
     ],
 ]);
+echo '<form method="get" action="' . Cui::url('/rnd/programs/export.csv') . '" class="cat-filter"><div class="filter-group"><label for="rnd-programs-export-purpose">Export purpose</label><input class="input" id="rnd-programs-export-purpose" name="purpose" maxlength="120" required placeholder="e.g. portfolio review"></div><div class="filter-actions">' . CuiButton::render(['label' => 'Programs CSV', 'type' => 'submit']) . '</div></form>';
 if ($rndNotice !== null) {
     echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($rndNotice) . '</div>';
 }
@@ -72,21 +131,40 @@ require PLATFORM_PATH . '/views/components/rnd-demo-banner.php';
 // ---- 程序组合 KPI ----
 $rndAvgHealth = (int) round((float) ($rndMetrics['avg_health'] ?? 0));
 echo '<div class="kpis">';
-echo CuiKpi::render((string) (int) ($rndMetrics['programs'] ?? count($rndPrograms)), '程序总数', $rndIndustryFilter === '' ? '全部行业' : RndIndustryTemplates::industryLabel($rndIndustryFilter));
+echo CuiKpi::render((string) $rndProgramCount, '程序总数', $rndFilteredView ? 'filtered view' : ($rndIndustryFilter === '' ? '全部行业' : RndIndustryTemplates::industryLabel($rndIndustryFilter)));
+if ($rndFilteredView) { echo '<p class="hint">Filtered view: ' . count($rndPrograms) . ' programs; KPI cards reflect the filtered view.</p>'; }
 echo CuiKpi::render((string) (int) ($rndMetrics['active'] ?? 0), '活跃程序', 'active');
 echo CuiKpi::render((string) (int) ($rndMetrics['gate_ready'] ?? 0), '门禁就绪', '可批准');
 echo CuiKpi::render((string) $rndAvgHealth, '平均健康分', '0-100');
+echo CuiKpi::render((string) $rndOverduePrograms, 'Overdue', 'active past target');
 echo '</div>';
 
 // ---- 行业筛选 ----
-echo '<section class="service-panel"><div class="section-head"><h3>行业筛选</h3><span>' . count($rndPrograms) . ' 个程序 · 行业模板：笔记本 / 手机 / 汽车电子 / 家电</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h2>行业筛选</h2><span>' . count($rndPrograms) . ' 个程序 · 行业模板：笔记本 / 手机 / 汽车电子 / 家电</span></div>';
 echo '<form method="get" action="' . Cui::url('/rnd/programs') . '" class="cat-filter">';
-echo '<div class="filter-group"><span>行业</span><select class="input" name="industry"><option value="">全部行业</option>';
+echo '<input type="hidden" name="overdue" value="' . ($rndOverdueOnly ? '1' : '') . '">';
+echo '<input type="hidden" name="health" value="' . CuiHtml::e($rndHealthFilter) . '">';
+echo '<input type="hidden" name="status" value="' . CuiHtml::e($rndStatusFilter) . '">';
+echo '<div class="filter-group"><label for="rnd-industry-filter">行业</label><select class="input" name="industry" id="rnd-industry-filter" aria-label="Industry filter"><option value="">全部行业</option>';
 foreach ($rndIndustryOptions as $rndIndustryCode => $rndIndustryLabel) {
     echo '<option value="' . CuiHtml::e($rndIndustryCode) . '"' . ($rndIndustryFilter === $rndIndustryCode ? ' selected' : '') . '>' . CuiHtml::e($rndIndustryLabel) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) . '<a class="btn" href="' . Cui::url('/rnd/programs') . '">重置</a></div>';
+echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) . '<a class="btn" href="' . Cui::url('/rnd/programs') . '">重置</a>';
+$rndFilterUrl = static function (array $overrides = []) use ($rndIndustryFilter, $rndOverdueOnly, $rndHealthFilter, $rndStatusFilter): string {
+    $query = ['industry' => $rndIndustryFilter, 'overdue' => $rndOverdueOnly ? '1' : '', 'health' => $rndHealthFilter, 'status' => $rndStatusFilter];
+    foreach ($overrides as $key => $value) {
+        $query[$key] = $value;
+    }
+    $query = array_filter($query, static fn ($value): bool => $value !== '' && $value !== null);
+    return '/rnd/programs?' . http_build_query($query);
+};
+echo '<a class="btn' . ($rndOverdueOnly ? ' btn-primary' : '') . '" href="' . Cui::url($rndFilterUrl(['overdue' => '1'])) . '">Overdue programs</a>';
+echo '<a class="btn' . ($rndHealthFilter === 'risk' ? ' btn-primary' : '') . '" href="' . Cui::url($rndFilterUrl(['health' => 'risk'])) . '">At risk</a>';
+foreach (['active' => 'Active', 'paused' => 'Paused', 'closed' => 'Closed'] as $rndStatusCode => $rndStatusLabel) {
+    echo '<a class="btn' . ($rndStatusFilter === $rndStatusCode ? ' btn-primary' : '') . '" href="' . Cui::url($rndFilterUrl(['status' => $rndStatusCode])) . '">' . $rndStatusLabel . '</a>';
+}
+echo '</div>';
 echo '</form></section>';
 
 // ---- 程序列表 ----
@@ -108,6 +186,7 @@ foreach ($rndPrograms as $rndProgramRow) {
     $rndBudget = (int) ($rndProgram['budget_cents'] ?? 0);
     $rndSpent = (int) ($rndProgram['spent_cents'] ?? 0);
     $rndBudgetPct = $rndBudget > 0 ? (int) round($rndSpent / $rndBudget * 100) : 0;
+    $rndCanViewBudget = Auth::check() && Auth::role() === 'admin';
     $rndRows[] = [
         '<a href="' . Cui::url('/rnd/programs/' . rawurlencode($rndProgramId)) . '"><b>' . CuiHtml::e((string) ($rndProgram['program_no'] ?? $rndProgramId)) . '</b></a>',
         CuiHtml::e((string) ($rndProgram['name'] ?? '')),
@@ -119,10 +198,10 @@ foreach ($rndPrograms as $rndProgramRow) {
         CuiHtml::e((string) (($rndProgram['target_date'] ?? '') !== '' ? $rndProgram['target_date'] : '—')),
         CuiBadge::render($rndGateReady ? '就绪' : '阻断', $rndGateReady ? 'ok' : 'warn') . ' <span class="tiny">' . CuiHtml::e((string) $rndGateScore . ' 分') . '</span>',
         CuiBadge::render($rndStatusLabels[$rndProgramStatus] ?? $rndProgramStatus, $rndStatusKinds[$rndProgramStatus] ?? ''),
-        CuiHtml::e($rndMoney($rndSpent) . ' / ' . $rndMoney($rndBudget) . ' · ' . $rndBudgetPct . '%'),
+        CuiHtml::e($rndCanViewBudget ? ($rndMoney($rndSpent) . ' / ' . $rndMoney($rndBudget) . ' · ' . $rndBudgetPct . '%') : '—'),
     ];
 }
-echo '<section class="service-panel"><div class="section-head"><h3>程序列表</h3><span>' . count($rndPrograms) . ' 个程序 · 当前阶段门禁就绪度实时计算</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h2>程序列表</h2><span>' . count($rndPrograms) . ' 个程序 · 当前阶段门禁就绪度实时计算</span></div>';
 echo CuiTable::render(
     ['程序编号', '名称', '行业', '产品形态', '当前阶段', '健康', 'PM', '目标日期', '门禁就绪', '状态', '预算使用'],
     $rndRows,
@@ -136,12 +215,12 @@ if (!Auth::check()) {
 }
 echo '<form method="post" action="' . Cui::url('/rnd/programs') . '" class="cat-filter">' . Cui::csrfField();
 echo '<input type="hidden" name="return" value="' . CuiHtml::e('/rnd/programs') . '">';
-echo '<div class="filter-group"><span>行业</span><select class="input" name="industry" required>';
+echo '<div class="filter-group"><label for="rnd-new-industry">行业</label><select class="input" name="industry" id="rnd-new-industry" required>';
 foreach ($rndIndustryOptions as $rndIndustryCode => $rndIndustryLabel) {
     echo '<option value="' . CuiHtml::e($rndIndustryCode) . '">' . CuiHtml::e($rndIndustryLabel) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>产品形态</span><select class="input" name="product_type" required>';
+echo '<div class="filter-group"><label for="rnd-new-product-type">产品形态</label><select class="input" name="product_type" id="rnd-new-product-type" required>';
 foreach (RndIndustryTemplates::PRODUCT_TYPES as $rndTypeIndustry => $rndProductTypes) {
     echo '<optgroup label="' . CuiHtml::e(RndIndustryTemplates::industryLabel($rndTypeIndustry)) . '">';
     foreach ($rndProductTypes as $rndProductType) {
@@ -150,13 +229,13 @@ foreach (RndIndustryTemplates::PRODUCT_TYPES as $rndTypeIndustry => $rndProductT
     echo '</optgroup>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>程序名称</span><input class="input" name="name" maxlength="160" required placeholder="如：擎云 X2 旗舰超极本"></div>';
-echo '<div class="filter-group"><span>客户</span><input class="input" name="customer" maxlength="120" placeholder="如：云端办公集团"></div>';
-echo '<div class="filter-group"><span>项目经理（PM）</span><input class="input" name="pm_owner" maxlength="80" required placeholder="如：陈工"></div>';
-echo '<div class="filter-group"><span>开始日期</span><input class="input" name="start_date" type="date"></div>';
-echo '<div class="filter-group"><span>目标日期</span><input class="input" name="target_date" type="date"></div>';
-echo '<div class="filter-group"><span>预算（元）</span><input class="input" name="budget_cents" type="number" min="0" step="0.01" value="0"></div>';
-echo '<div class="filter-group"><span>关联项目 ID</span><input class="input" name="project_id" type="number" min="0" step="1" placeholder="可选，关联 sc_project"></div>';
+echo '<div class="filter-group"><label for="rnd-new-name">程序名称</label><input class="input" id="rnd-new-name" name="name" maxlength="160" required placeholder="如：擎云 X2 旗舰超极本"></div>';
+echo '<div class="filter-group"><label for="rnd-new-customer">客户</label><input class="input" id="rnd-new-customer" name="customer" maxlength="120" placeholder="如：云端办公集团"></div>';
+echo '<div class="filter-group"><label for="rnd-new-pm">项目经理（PM）</label><input class="input" id="rnd-new-pm" name="pm_owner" maxlength="80" required placeholder="如：陈工"></div>';
+echo '<div class="filter-group"><label for="rnd-new-start">开始日期</label><input class="input" id="rnd-new-start" name="start_date" type="date"></div>';
+echo '<div class="filter-group"><label for="rnd-new-target">目标日期</label><input class="input" id="rnd-new-target" name="target_date" type="date"></div>';
+echo '<div class="filter-group"><label for="rnd-new-budget">预算（元）</label><input class="input" id="rnd-new-budget" name="budget_cents" type="number" min="0" step="0.01" value="0"></div>';
+echo '<div class="filter-group"><label for="rnd-new-project">关联项目 ID</label><input class="input" id="rnd-new-project" name="project_id" type="number" min="0" step="1" placeholder="可选，关联 sc_project"></div>';
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '创建程序', 'variant' => 'primary', 'type' => 'submit']) . '</div>';
 echo '</form>';
 echo '<p class="hint">预算按「元」填写，入库时换算为分；创建后自动种入 9 阶段、阶段参与职能与全部交付物（含 required 标记），当前阶段从 RFI 开始。</p>';

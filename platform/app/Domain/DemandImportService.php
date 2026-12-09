@@ -75,7 +75,7 @@ final class DemandImportService
         $stream = fopen('php://temp', 'r+');
         if ($stream === false) { throw new RuntimeException('合并缓冲区创建失败'); }
         fputcsv($stream, $header, ',', '"', '');
-        foreach ($rows as $row) { fputcsv($stream, $row, ',', '"', ''); }
+        foreach ($rows as $row) { fputcsv($stream, CsvSafe::row($row), ',', '"', ''); }
         rewind($stream);
         $merged = (string) stream_get_contents($stream);
         fclose($stream);

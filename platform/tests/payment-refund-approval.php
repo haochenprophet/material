@@ -12,6 +12,7 @@ $pdo->exec("CREATE TABLE sales_order (id INTEGER PRIMARY KEY,refund_amount REAL 
 $pdo->exec("CREATE TABLE payment_split (id INTEGER PRIMARY KEY AUTOINCREMENT,payment_id INTEGER,account_type TEXT,amount REAL,status TEXT,reversed_amount REAL DEFAULT 0)");
 $pdo->exec("CREATE TABLE ledger_voucher (id INTEGER PRIMARY KEY AUTOINCREMENT,entry_no TEXT UNIQUE,event_key TEXT UNIQUE,biz_type TEXT,biz_id TEXT,currency TEXT,status TEXT,posted_at TEXT,reversed_by TEXT)");
 $pdo->exec("CREATE TABLE ledger_entry (id INTEGER PRIMARY KEY AUTOINCREMENT,entry_no TEXT,line_no INTEGER,account_id INTEGER,debit REAL,credit REAL,currency TEXT,biz_type TEXT,biz_id TEXT)");
+$pdo->exec("CREATE TABLE sc_ledger_period (period TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'open')");
 $pdo->exec("INSERT INTO payment (id,payment_no,order_id,amount,status) VALUES (1,'PAY-1',1,100,'succeeded')");
 $pdo->exec("INSERT INTO sales_order (id) VALUES (1)");
 $pdo->exec("INSERT INTO payment_split (payment_id,account_type,amount,status) VALUES (1,'seller',90,'succeeded')");

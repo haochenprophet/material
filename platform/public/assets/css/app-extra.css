@@ -1740,3 +1740,6 @@ html{scroll-padding-top:76px}
   .publish-submit .btn{width:100%}
   .ai-collapse-badge{display:none}
 }
+.table-wrap.rnd-matrix-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
+table.rnd-matrix{min-width:760px}
+@media(max-width:760px){.table-wrap.rnd-matrix-wrap{overflow:auto}table.rnd-matrix{display:table;width:100%}table.rnd-matrix thead{display:table-header-group}table.rnd-matrix tr{display:table-row}table.rnd-matrix th,table.rnd-matrix td{display:table-cell}table.rnd-matrix td::before{content:none}}

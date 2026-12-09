@@ -41,7 +41,7 @@ final class UniversalSearchEventLogger
         fwrite($fp, "\xEF\xBB\xBF");
         fputcsv($fp, ['关键词', 'scope', '次数', '类型'], ',', '"', '');
         foreach ((array) $summary['zero_queries'] as $row) {
-            fputcsv($fp, [(string) ($row['query_text'] ?? ''), (string) ($row['scope'] ?? ''), (int) ($row['hits'] ?? 0), 'zero_result'], ',', '"', '');
+            fputcsv($fp, CsvSafe::row([(string) ($row['query_text'] ?? ''), (string) ($row['scope'] ?? ''), (int) ($row['hits'] ?? 0), 'zero_result']), ',', '"', '');
         }
         rewind($fp);
         $csv = (string) stream_get_contents($fp);

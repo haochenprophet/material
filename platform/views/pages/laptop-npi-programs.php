@@ -33,6 +33,12 @@ if (!in_array($npiStatusFilter, ['', 'active', 'paused', 'closed'], true)) {
     $npiStatusFilter = '';
 }
 $npiSearch = trim((string) ($_GET['q'] ?? ''));
+$npiStageFilter = trim((string) ($_GET['stage'] ?? ''));
+if ($npiStageFilter !== '' && !isset(LaptopNpiTemplates::STAGES[$npiStageFilter])) {
+    $npiStageFilter = '';
+}
+$npiOverdueFilter = (string) ($_GET['overdue'] ?? '') === '1';
+$npiOverdueToday = date('Y-m-d');
 $npiFiltered = [];
 foreach ($npiPrograms as $npiProgramRow) {
     if ($npiProfileFilter !== '' && (string) ($npiProgramRow['base_profile'] ?? '') !== $npiProfileFilter) {
@@ -40,6 +46,15 @@ foreach ($npiPrograms as $npiProgramRow) {
     }
     if ($npiStatusFilter !== '' && (string) ($npiProgramRow['status'] ?? '') !== $npiStatusFilter) {
         continue;
+    }
+    if ($npiStageFilter !== '' && (string) ($npiProgramRow['current_stage'] ?? '') !== $npiStageFilter) {
+        continue;
+    }
+    if ($npiOverdueFilter) {
+        $npiLaunch = (string) ($npiProgramRow['target_launch'] ?? '');
+        if ((string) ($npiProgramRow['status'] ?? '') !== 'active' || $npiLaunch === '' || $npiLaunch >= $npiOverdueToday) {
+            continue;
+        }
     }
     if ($npiSearch !== '') {
         $npiHaystack = (string) ($npiProgramRow['program_no'] ?? '') . ' ' . (string) ($npiProgramRow['name'] ?? '') . ' ' . (string) ($npiProgramRow['customer'] ?? '');
@@ -50,8 +65,11 @@ foreach ($npiPrograms as $npiProgramRow) {
     $npiFiltered[] = $npiProgramRow;
 }
 
-$npiProfileLabel = static fn (string $code): string => (string) (LaptopNpiTemplates::PROFILES[$code]['label'] ?? $code);
-$npiStageLabel = static fn (string $code): string => LaptopNpiTemplates::stageLabel($code);
+$npiFilterActive = $npiProfileFilter !== '' || $npiStatusFilter !== '' || $npiStageFilter !== '' || $npiSearch !== '';
+if ($npiFilterActive) {
+    echo '<p class="hint">Showing ' . count($npiFiltered) . ' of ' . count($npiPrograms) . ' programs.</p>';
+}
+$npiProfileLabel = static fn (string $code): string => (string) (LaptopNpiTemplates::PROFILES[$code]['label'] ?? $code);$npiStageLabel = static fn (string $code): string => LaptopNpiTemplates::stageLabel($code);
 $npiLifecycleLabel = static fn (string $code): string => (string) (LaptopNpiTemplates::LIFECYCLE_MODELS[$code]['label'] ?? $code);
 $npiMoney = static function (int $cents, string $currency = 'CNY'): string {
     $symbol = ['CNY' => '¥', 'USD' => '$', 'EUR' => '€'][strtoupper($currency)] ?? ($currency . ' ');
@@ -66,6 +84,7 @@ $npiRows = [];
 $npiGateReadyCount = 0;
 $npiOverdueTotal = 0;
 $npiHighRiskTotal = 0;
+$npiOverdueLaunchCount = 0;
 foreach ($npiFiltered as $npiProgramRow) {
     $npiProgramId = (string) ($npiProgramRow['id'] ?? '');
     $npiCurrentStage = (string) ($npiProgramRow['current_stage'] ?? '');
@@ -95,6 +114,10 @@ foreach ($npiFiltered as $npiProgramRow) {
     $npiHighRiskTotal += $npiHighRisk;
     $npiProfileCode = (string) ($npiProgramRow['base_profile'] ?? '');
     $npiProgramStatus = (string) ($npiProgramRow['status'] ?? 'active');
+    $npiLaunchForKpi = (string) ($npiProgramRow['target_launch'] ?? '');
+    if ($npiProgramStatus === 'active' && $npiLaunchForKpi !== '' && $npiLaunchForKpi < $npiToday) {
+        $npiOverdueLaunchCount++;
+    }
     $npiRows[] = [
         '<a href="' . Cui::url('/laptop-npi/programs/' . rawurlencode($npiProgramId)) . '"><b>' . CuiHtml::e((string) ($npiProgramRow['program_no'] ?? $npiProgramId)) . '</b></a>',
         CuiHtml::e((string) ($npiProgramRow['name'] ?? '')),
@@ -135,28 +158,36 @@ echo CuiKpi::render((string) count($npiFiltered), 'NPI 项目', $npiProfileFilte
 echo CuiKpi::render((string) $npiGateReadyCount, '门禁就绪', '当前阶段可放行');
 echo CuiKpi::render((string) $npiOverdueTotal, '逾期任务', '跨项目汇总');
 echo CuiKpi::render((string) $npiHighRiskTotal, '高风险', '严重/高 未关闭');
+echo CuiKpi::render((string) $npiOverdueLaunchCount, 'Overdue launches', 'target_launch past');
 echo '</div>';
 
 // ---- 筛选/搜索 ----
-echo '<section class="service-panel"><div class="section-head"><h3>筛选与搜索</h3><span>' . count($npiFiltered) . ' / ' . count($npiPrograms) . ' 个项目</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h2>筛选与搜索</h2><span>' . count($npiFiltered) . ' / ' . count($npiPrograms) . ' 个项目</span></div>';
 echo '<form method="get" action="' . Cui::url('/laptop-npi/programs') . '" class="cat-filter">';
-echo '<div class="filter-group"><span>公司画像</span><select class="input" name="profile"><option value="">全部画像</option>';
+echo '<div class="filter-group"><label for="npi-profile-filter">公司画像</label><select class="input" name="profile" id="npi-profile-filter"><option value="">全部画像</option>';
 foreach ($npiProfileRows as $npiProfileRow) {
     $npiProfileCode = (string) ($npiProfileRow['code'] ?? '');
     echo '<option value="' . CuiHtml::e($npiProfileCode) . '"' . ($npiProfileFilter === $npiProfileCode ? ' selected' : '') . '>' . CuiHtml::e((string) ($npiProfileRow['label'] ?? $npiProfileCode)) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>状态</span><select class="input" name="status"><option value="">全部状态</option>';
+echo '<div class="filter-group"><label for="npi-status-filter">状态</label><select class="input" name="status" id="npi-status-filter"><option value="">全部状态</option>';
 foreach ($npiStatusLabels as $npiStatusValue => $npiStatusText) {
     echo '<option value="' . CuiHtml::e($npiStatusValue) . '"' . ($npiStatusFilter === $npiStatusValue ? ' selected' : '') . '>' . CuiHtml::e($npiStatusText) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>搜索</span><input class="input" name="q" value="' . CuiHtml::e($npiSearch) . '" placeholder="项目编号 / 名称 / 客户"></div>';
-echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) . '<a class="btn" href="' . Cui::url('/laptop-npi/programs') . '">重置</a></div>';
+echo '<div class="filter-group"><label for="npi-search-filter">搜索</label><input class="input" id="npi-search-filter" name="q" value="' . CuiHtml::e($npiSearch) . '" placeholder="项目编号 / 名称 / 客户"></div>';
+echo '<div class="filter-group"><label for="npi-stage-filter">Stage</label><select class="input" name="stage" id="npi-stage-filter" aria-label="NPI stage filter"><option value="">All stages</option>';
+foreach (LaptopNpiTemplates::STAGES as $npiStageCode => $npiStageMeta) {
+    echo '<option value="' . CuiHtml::e($npiStageCode) . '"' . ($npiStageFilter === $npiStageCode ? ' selected' : '') . '>' . CuiHtml::e((string) ($npiStageMeta['en'] ?? $npiStageCode)) . '</option>';
+}
+echo '</select></div>';
+echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) . '<a class="btn" href="' . Cui::url('/laptop-npi/programs') . '">重置</a>';
+$npiOverdueQuery = http_build_query(array_filter(['profile' => $npiProfileFilter, 'status' => $npiStatusFilter, 'stage' => $npiStageFilter, 'q' => $npiSearch, 'overdue' => '1'], static fn (string $value): bool => $value !== ''));
+echo '<a class="btn' . ($npiOverdueFilter ? ' btn-primary' : '') . '" href="' . Cui::url('/laptop-npi/programs?' . $npiOverdueQuery) . '">Overdue launches</a></div>';
 echo '</form></section>';
 
 // ---- 项目列表 ----
-echo '<section class="service-panel"><div class="section-head"><h3>NPI 项目列表</h3><span>当前阶段门禁与逾期任务实时汇总</span></div>';
+echo '<section class="service-panel"><div class="section-head"><h2>NPI 项目列表</h2><span>当前阶段门禁与逾期任务实时汇总</span></div>';
 echo CuiTable::render(
     ['项目编号', '名称', '画像', '产品线 / 类型', '生命周期', '当前阶段', '门禁就绪', 'PM', '目标上市', '预算', '逾期任务', '状态'],
     $npiRows,
@@ -174,36 +205,36 @@ if (!Auth::check()) {
 }
 echo '<form method="post" action="' . Cui::url('/laptop-npi/programs') . '" class="cat-filter">' . Cui::csrfField();
 echo '<input type="hidden" name="return" value="' . CuiHtml::e('/laptop-npi/programs') . '">';
-echo '<div class="filter-group"><span>项目名称</span><input class="input" name="name" maxlength="160" required placeholder="如：ThinkBook X1 全球 NPI"></div>';
-echo '<div class="filter-group"><span>公司画像</span><select class="input" name="base_profile" required>';
+echo '<label class="filter-group"><span>项目名称</span><input class="input" name="name" maxlength="160" required placeholder="如：ThinkBook X1 全球 NPI"></label>';
+echo '<div class="filter-group"><span>公司画像</span><select class="input" name="base_profile" required aria-label="公司画像">';
 foreach ($npiProfileRows as $npiProfileRow) {
     $npiProfileCode = (string) ($npiProfileRow['code'] ?? '');
     echo '<option value="' . CuiHtml::e($npiProfileCode) . '">' . CuiHtml::e((string) ($npiProfileRow['label'] ?? $npiProfileCode)) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>产品线</span><select class="input" name="product_line">';
+echo '<div class="filter-group"><span>产品线</span><select class="input" name="product_line" aria-label="产品线">';
 foreach ($npiProductLines as $npiProductLine) {
     echo '<option value="' . CuiHtml::e($npiProductLine) . '">' . CuiHtml::e($npiProductLine) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>产品类型</span><select class="input" name="product_type">';
+echo '<div class="filter-group"><span>产品类型</span><select class="input" name="product_type" aria-label="产品类型">';
 foreach ($npiProductTypes as $npiProductTypeValue => $npiProductTypeLabel) {
     echo '<option value="' . CuiHtml::e($npiProductTypeValue) . '">' . CuiHtml::e($npiProductTypeLabel) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>客户</span><input class="input" name="customer" maxlength="160" placeholder="客户/渠道名称"></div>';
-echo '<div class="filter-group"><span>生命周期模型</span><select class="input" name="lifecycle_model">';
+echo '<label class="filter-group"><span>客户</span><input class="input" name="customer" maxlength="160" placeholder="客户/渠道名称"></label>';
+echo '<div class="filter-group"><span>生命周期模型</span><select class="input" name="lifecycle_model" aria-label="生命周期模型">';
 foreach (LaptopNpiTemplates::lifecycleOptions() as $npiLifecycleCode => $npiLifecycleName) {
     echo '<option value="' . CuiHtml::e($npiLifecycleCode) . '">' . CuiHtml::e($npiLifecycleName) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>项目经理（PM）</span><input class="input" name="pm_owner" maxlength="80" required placeholder="如：陈工"></div>';
-echo '<div class="filter-group"><span>开始日期</span><input class="input" name="start_date" type="date"></div>';
-echo '<div class="filter-group"><span>目标上市日期</span><input class="input" name="target_launch" type="date"></div>';
-echo '<div class="filter-group"><span>预算（元）</span><input class="input" name="budget" type="number" min="0" step="0.01" value="0"></div>';
-echo '<div class="filter-group"><span>币种</span><select class="input" name="currency"><option value="CNY">CNY</option><option value="USD">USD</option><option value="EUR">EUR</option></select></div>';
-echo '<div class="filter-group"><span>需求量（台）</span><input class="input" name="demand_qty" type="number" min="0" step="1" value="0"></div>';
-echo '<div class="filter-group"><span>关联项目 ID（sc_project）</span><input class="input" name="project_id" type="number" min="0" step="1" placeholder="可选"></div>';
+echo '<label class="filter-group"><span>项目经理（PM）</span><input class="input" name="pm_owner" maxlength="80" required placeholder="如：陈工"></label>';
+echo '<label class="filter-group"><span>开始日期</span><input class="input" name="start_date" type="date"></label>';
+echo '<label class="filter-group"><span>目标上市日期</span><input class="input" name="target_launch" type="date"></label>';
+echo '<label class="filter-group"><span>预算（元）</span><input class="input" name="budget" type="number" min="0" step="0.01" value="0"></label>';
+echo '<label class="filter-group"><span>币种</span><select class="input" name="currency"><option value="CNY">CNY</option><option value="USD">USD</option><option value="EUR">EUR</option></select></label>';
+echo '<label class="filter-group"><span>需求量（台）</span><input class="input" name="demand_qty" type="number" min="0" step="1" value="0"></label>';
+echo '<label class="filter-group"><span>关联项目 ID（sc_project）</span><input class="input" name="project_id" type="number" min="0" step="1" placeholder="可选"></label>';
 echo '<div class="filter-group"><span>目标市场（多选）</span>';
 foreach ($npiMarkets as $npiMarketCode => $npiMarketLabel) {
     echo '<label class="check-line"><input type="checkbox" name="markets[]" value="' . CuiHtml::e($npiMarketCode) . '"' . (in_array($npiMarketCode, $npiDefaultMarkets, true) ? ' checked' : '') . '> ' . CuiHtml::e($npiMarketLabel) . '</label>';

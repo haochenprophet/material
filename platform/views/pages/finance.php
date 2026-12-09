@@ -27,6 +27,9 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '数据快照', 'href' => '/analytics', 'icon' => 'chart']),
     ],
 ]);
+if (Auth::can('rnd.finance.view')) {
+    echo '<p class="hint"><a href="' . Cui::url('/rnd/finance') . '">R&D finance (read-only)</a></p>';
+}
 if (!Auth::check()) {
     echo '<div class="alert alert-warn">请先登录，财务数据按当前账号/企业统计。<a href="' . Cui::url('/login?next=/finance') . '">去登录</a></div>';
 }

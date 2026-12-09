@@ -43,7 +43,7 @@ final class ExportGuard
         if ($blocked !== []) {
             $reasons[] = 'blocked_columns:' . implode(',', $blocked);
         }
-        $roleRank = ['viewer' => 0, 'buyer' => 1, 'seller' => 1, 'admin' => 2, 'owner' => 2];
+        $roleRank = ['viewer' => 0, 'buyer' => 1, 'seller' => 1, 'finance' => 2, 'rd' => 2, 'admin' => 2, 'owner' => 2];
         if (($roleRank[$role] ?? 0) < 1 && $rows > 1000) {
             $reasons[] = 'role_cannot_export_bulk';
         }

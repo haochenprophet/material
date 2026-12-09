@@ -243,10 +243,8 @@ foreach ($industryGroups as $industryCode => $industryGroup) {
         if (isset($phaseCounts[$progRow['current_phase']])) {
             $phaseCounts[$progRow['current_phase']]++;
         }
-        if ($progRow['health_score'] > 0) {
-            $healthSum += $progRow['health_score'];
-            $healthCount++;
-        }
+        $healthSum += $progRow['health_score'];
+        $healthCount++;
     }
     $distribution = [];
     foreach (RndIndustryTemplates::PHASES as $phaseCode) {
@@ -637,3 +635,4 @@ echo '<a class="account-card" href="' . Cui::url('/rnd/disciplines') . '"><span>
 echo '<a class="account-card" href="' . Cui::url('/rnd/integration') . '"><span>' . Cui::icon('box') . '</span><b>系统集成</b><small>物料 / BOM / 需求 / 任务 / 问题融合</small><i>→</i></a>';
 echo '<a class="account-card" href="' . Cui::url('/rnd/requirements') . '"><span>' . Cui::icon('list') . '</span><b>需求池（v1）</b><small>' . (int) ($rndMetrics['requirements'] ?? 0) . ' 条需求 · 缺陷 ' . (int) ($rndMetrics['open_defects'] ?? 0) . ' 条未关闭</small><i>→</i></a>';
 echo '</div>';
+require PLATFORM_PATH . '/views/components/rnd-portfolio-pulse.php';

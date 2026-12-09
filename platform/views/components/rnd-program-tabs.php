@@ -19,6 +19,9 @@ $__rndProgramActive = static function () use ($__rndProgramPath): string {
     if (str_starts_with($__rndProgramPath, '/rnd/final-items')) {
         return 'final-items';
     }
+    if (str_starts_with($__rndProgramPath, '/rnd/excellence')) {
+        return 'excellence';
+    }
     if (str_starts_with($__rndProgramPath, '/rnd/disciplines')) {
         return 'disciplines';
     }
@@ -32,6 +35,7 @@ $__rndProgramTabs = [
     ['key' => 'dashboard', 'label' => '驾驶舱', 'href' => '/rnd'],
     ['key' => 'programs', 'label' => '研发程序', 'href' => '/rnd/programs'],
     ['key' => 'final-items', 'label' => 'Final Items', 'href' => '/rnd/final-items'],
+    ['key' => 'excellence', 'label' => '产品卓越', 'href' => '/rnd/excellence'],
     ['key' => 'disciplines', 'label' => '职能矩阵', 'href' => '/rnd/disciplines'],
     ['key' => 'integration', 'label' => '系统集成', 'href' => '/rnd/integration'],
 ];

@@ -1,0 +1,156 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * 问题中心 · 任务中心。
+ *
+ * 将全站任务计划、研发交付、问题处理、历史 task.sql 五 W 事务，
+ * 按角色 / 职能 / 人员统一盘点；管理员看全站，其他用户看自己角色与本人。
+ */
+$viewer = Auth::user();
+$filters = [
+    'q' => trim((string) ($_GET['q'] ?? '')),
+    'source' => trim((string) ($_GET['source'] ?? '')),
+    'role' => trim((string) ($_GET['role'] ?? '')),
+    'function' => trim((string) ($_GET['function'] ?? '')),
+    'person' => trim((string) ($_GET['person'] ?? '')),
+    'status' => trim((string) ($_GET['status'] ?? '')),
+    'due' => trim((string) ($_GET['due'] ?? '')),
+];
+$data = [
+    'items' => [], 'summary' => ['total' => 0, 'open' => 0, 'overdue' => 0, 'unassigned' => 0, 'people' => 0, 'roles' => 0, 'functions' => 0],
+    'by_role' => [], 'by_function' => [], 'by_person' => [], 'sources' => [], 'demo' => false,
+];
+if (Database::configured()) {
+    try {
+        $data = (new TaskCenterService(Database::pdo(), $viewer))->collect($filters);
+    } catch (Throwable $e) {
+        AppLog::warning(__FILE__, $e);
+    }
+} else {
+    try {
+        $data = (new TaskCenterService(new PDO('sqlite::memory:'), $viewer))->collect($filters);
+    } catch (Throwable) {
+        // keep empty state
+    }
+}
+$summary = $data['summary'];
+$isAdmin = (string) (Auth::role()) === 'admin';
+$roleOptions = TaskCenterService::ROLE_LABELS;
+$statusOptions = TaskCenterService::STATUS_LABELS;
+
+echo '<style>
+.task-center{display:flex;flex-direction:column;gap:13px}
+.task-center-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid #e5e5ea;border-radius:16px;background:linear-gradient(120deg,#fff,#f7fbff)}
+.task-center-intro b{display:block;font-size:14px;color:#1d1d1f}
+.task-center-intro p{margin:4px 0 0;color:#6e6e73;font-size:11.5px;line-height:1.65}
+.task-center-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.task-center-card{background:#fff;border:1px solid #e5e5ea;border-radius:15px;padding:14px;min-width:0}
+.task-center-card h2{margin:0 0 3px;font-size:15px}
+.task-center-card p{margin:0 0 10px;color:#6e6e73;font-size:11px}
+.task-center-card table{width:100%;border-collapse:collapse;font-size:11.5px}
+.task-center-card th,.task-center-card td{padding:7px 5px;border-top:1px solid #f0f2f5;text-align:left;vertical-align:middle}
+.task-center-card th{color:#6e6e73;font-size:10px;text-transform:uppercase;letter-spacing:.04em;border-top:0}
+.task-center-card td b{color:#1d1d1f}
+.task-center-card td .muted{color:#94a3b8;font-size:10px}
+.task-center-card tr:hover td{background:#f8fbff}
+.task-center-card a{color:#0066cc;font-weight:700}
+.task-center-sources{display:flex;gap:6px;flex-wrap:wrap}
+.task-center-sources .chip{font-size:10.5px;padding:4px 9px}
+.task-center-table .task-title{font-weight:700;color:#1d1d1f}
+.task-center-table .task-sub{display:block;color:#94a3b8;font-size:10px;margin-top:2px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task-center-table .task-person{font-weight:700;color:#334155}
+.task-center-table .task-role{display:inline-block;margin-top:3px;font-size:10px;color:#64748b}
+.task-center-empty{padding:20px;text-align:center;border:1px dashed #cbd5e1;border-radius:12px;color:#6e6e73;background:#f8fafc}
+.task-center .cat-filter{flex-wrap:wrap;margin:0}
+.task-center .cat-filter .filter-group{min-width:132px}
+.task-center .cat-filter .filter-group:first-child{flex:1;min-width:210px}
+.task-center .cat-filter .input{min-height:34px}
+.task-center .task-center-demo{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:10px;padding:9px 12px;font-size:11.5px}
+@media(max-width:980px){.task-center-grid{grid-template-columns:1fr}.task-center-table .table-wrap{overflow:auto}}
+</style>';
+
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => '任务中心']]);
+echo CuiPageHeader::render([
+    'title' => '任务中心',
+    'subtitle' => '把全站任务计划、研发交付、问题处理和历史 task.sql 五 W 事务，按角色、职能、人员统一梳理；一个人、一件事、一个来源都能找到。',
+    'actions' => [
+        CuiButton::render(['label' => '任务计划', 'icon' => 'list', 'href' => '/tasks']),
+        CuiButton::render(['label' => '研发集成', 'icon' => 'settings', 'href' => '/rnd/integration']),
+        CuiButton::render(['label' => '问题中心', 'icon' => 'alert', 'href' => '/issues']),
+    ],
+]);
+
+echo '<div class="task-center">';
+if (!empty($data['demo'])) {
+    echo '<div class="task-center-demo">当前任务计划 / 研发 / 历史任务源较少，页面已加入角色与职能演示快照；接入真实任务、研发或问题数据后会自动替换为实时任务。</div>';
+}
+echo '<div class="task-center-intro"><div><b>' . ($isAdmin ? '全站任务视图' : '我的任务视图') . '</b><p>' . ($isAdmin ? '管理员视角汇聚所有角色、职能和人员；可使用来源、角色、职能、人员、截止筛选聚焦。' : '仅展示与当前角色或本人相关的任务；管理员可查看全站。') . '</p></div><div class="task-center-sources">';
+foreach ((array) $data['sources'] as $source => $count) {
+    echo '<a class="chip" href="' . Cui::url('/issues/tasks?' . http_build_query(['source' => $source])) . '">' . CuiHtml::e((string) $source) . ' · ' . (int) $count . '</a>';
+}
+echo '</div></div>';
+
+echo '<form method="get" action="' . Cui::url('/issues/tasks') . '" class="cat-filter">';
+echo '<div class="filter-group"><label for="task-center-q">搜索</label><input id="task-center-q" class="input" name="q" value="' . CuiHtml::e($filters['q']) . '" placeholder="任务 / 项目 / 人员 / 职能"></div>';
+echo '<div class="filter-group"><label for="task-center-source">来源</label><select id="task-center-source" class="input" name="source"><option value="">全部来源</option>';
+foreach ((array) $data['sources'] as $source => $count) { echo '<option value="' . CuiHtml::e((string) $source) . '"' . ($filters['source'] === (string) $source ? ' selected' : '') . '>' . CuiHtml::e((string) $source) . ' (' . (int) $count . ')</option>'; }
+echo '</select></div>';
+echo '<div class="filter-group"><label for="task-center-role">角色</label><select id="task-center-role" class="input" name="role"><option value="">全部角色</option>';
+foreach ($roleOptions as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($filters['role'] === $key ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
+echo '</select></div>';
+echo '<div class="filter-group"><label for="task-center-function">职能</label><input id="task-center-function" class="input" name="function" value="' . CuiHtml::e($filters['function']) . '" placeholder="如 EE / 采购 / 财务"></div>';
+echo '<div class="filter-group"><label for="task-center-person">人员</label><input id="task-center-person" class="input" name="person" value="' . CuiHtml::e($filters['person']) . '" placeholder="负责人"></div>';
+echo '<div class="filter-group"><label for="task-center-due">截止</label><select id="task-center-due" class="input" name="due"><option value="">全部</option><option value="overdue"' . ($filters['due'] === 'overdue' ? ' selected' : '') . '>已逾期</option><option value="today"' . ($filters['due'] === 'today' ? ' selected' : '') . '>今天到期</option><option value="week"' . ($filters['due'] === 'week' ? ' selected' : '') . '>未来 7 天</option></select></div>';
+echo '<div class="filter-group"><label for="task-center-status">状态</label><select id="task-center-status" class="input" name="status"><option value="">全部状态</option>';
+foreach ($statusOptions as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($filters['status'] === $key ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
+echo '</select></div>';
+echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) . '<a class="btn" href="' . Cui::url('/issues/tasks') . '">重置</a></div>';
+echo '</form>';
+
+echo '<div class="kpis">';
+echo CuiKpi::render((string) $summary['total'], '任务总数', '全站事务');
+echo CuiKpi::render((string) $summary['open'], '未完成', '待办 / 进行 / 验收');
+echo CuiKpi::render((string) $summary['overdue'], '已逾期', '需要优先处理');
+echo CuiKpi::render((string) $summary['people'], '涉及人员', '负责人 / 处理人');
+echo CuiKpi::render((string) $summary['roles'] . ' / ' . $summary['functions'], '角色 / 职能', '整合维度');
+echo '</div>';
+
+$renderBucket = static function (array $rows, string $label, string $filterKey): string {
+    if ($rows === []) { return '<p class="muted">暂无数据。</p>'; }
+    $html = '<table><thead><tr><th>' . CuiHtml::e($label) . '</th><th>任务</th><th>未完成</th><th>逾期</th><th>人员</th></tr></thead><tbody>';
+    foreach (array_slice($rows, 0, 30, true) as $key => $row) {
+        $href = '/issues/tasks?' . http_build_query([$filterKey => (string) $key]);
+        $html .= '<tr><td><a href="' . Cui::url($href) . '"><b>' . CuiHtml::e((string) $key) . '</b></a><span class="muted"> ' . CuiHtml::e((string) ($row['roles_count'] ?? '')) . '</span></td><td>' . (int) $row['total'] . '</td><td>' . (int) $row['open'] . '</td><td>' . (int) $row['overdue'] . '</td><td>' . (int) ($row['people_count'] ?? 0) . '</td></tr>';
+    }
+    return $html . '</tbody></table>';
+};
+echo '<div class="task-center-grid">';
+echo '<section class="task-center-card"><h2>按角色</h2><p>买家 / 卖家 / 商家 / 企业 / 研发 / 平台</p>' . $renderBucket((array) $data['by_role'], '角色', 'role') . '</section>';
+echo '<section class="task-center-card"><h2>按职能</h2><p>EE / ME / 采购 / 质量 / 财务 / 项目管理</p>' . $renderBucket((array) $data['by_function'], '职能', 'function') . '</section>';
+echo '<section class="task-center-card"><h2>按人员</h2><p>每个人的任务负载与逾期情况</p>' . $renderBucket((array) $data['by_person'], '人员', 'person') . '</section>';
+echo '</div>';
+
+echo '<section class="service-panel task-center-table"><div class="section-head"><h2>全站任务明细</h2><span>' . count($data['items']) . ' 条 · 按逾期 / 截止 / 优先级排序</span></div>';
+if ($data['items'] === []) {
+    echo '<div class="task-center-empty">当前筛选下没有任务。可清空筛选，或接入任务计划 / 研发 / 问题数据。</div>';
+} else {
+    $rows = [];
+    foreach (array_slice($data['items'], 0, 200) as $item) {
+        $rows[] = [
+            '<div class="task-title">' . CuiHtml::e((string) ($item['title'] ?? '')) . '</div><span class="task-sub">' . CuiHtml::e(mb_substr((string) ($item['what'] ?? ''), 0, 100)) . '</span>',
+            CuiHtml::e((string) ($item['source_label'] ?? $item['source'] ?? '')),
+            '<span class="task-role">' . CuiHtml::e((string) ($item['role_label'] ?? $item['role'] ?? '')) . '</span>',
+            CuiHtml::e((string) ($item['function'] ?? '')),
+            '<span class="task-person">' . CuiHtml::e((string) ($item['person'] ?? '未指派')) . '</span>',
+            CuiHtml::e((string) ($item['project'] ?? '')) . ($item['where'] !== '' ? '<span class="task-sub">' . CuiHtml::e((string) $item['where']) . '</span>' : ''),
+            CuiHtml::e((string) ($item['due'] ?? '')),
+            CuiBadge::render((string) ($item['status_label'] ?? $item['status'] ?? ''), str_contains((string) ($item['status_label'] ?? ''), '完成') || str_contains((string) ($item['status_label'] ?? ''), '关闭') ? 'ok' : (str_contains((string) ($item['status_label'] ?? ''), '逾期') ? 'fail' : 'warn')),
+            CuiBadge::render((string) ($item['priority'] ?? ''), 'blue'),
+            '<a href="' . Cui::url((string) ($item['url'] ?? '/issues/tasks')) . '">查看 →</a>',
+        ];
+    }
+    echo CuiTable::render(['任务 / 五 W', '来源', '角色', '职能', '人员', '项目 / 场景', '截止', '状态', '优先级', '操作'], $rows);
+}
+echo '</section>';
+echo '</div>';

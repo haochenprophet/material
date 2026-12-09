@@ -52,7 +52,7 @@ final class DemandOcrTableParser
         $fp = fopen('php://temp', 'r+');
         if ($fp === false) { return null; }
         fputcsv($fp, ['需求标题', '料号', '物料名称', '数量', '单位', '目标单价', '到货日期', '备注'], ',', '"', '');
-        foreach ($rows as $row) { fputcsv($fp, $row, ',', '"', ''); }
+        foreach ($rows as $row) { fputcsv($fp, CsvSafe::row($row), ',', '"', ''); }
         rewind($fp);
         $csv = (string) stream_get_contents($fp);
         fclose($fp);

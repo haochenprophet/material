@@ -1,0 +1,6 @@
+{
+  "history": [
+    {"budget": 1200, "committed": 900, "spent": 600, "forecast": 1100, "unit_cost": 610, "price": 1000, "volume": 1000, "note": "latest"},
+    {"budget": 1000, "committed": 800, "spent": 500, "forecast": 900, "unit_cost": 600, "price": 1000, "volume": 1000, "note": "previous"}
+  ]
+}

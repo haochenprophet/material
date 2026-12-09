@@ -20,7 +20,7 @@
   }
 
   ready(function () {
-    document.querySelectorAll('form.filter-bar, form.drop-form').forEach(function (form) {
+    document.querySelectorAll('form.filter-bar, form.drop-form, form.cat-filter').forEach(function (form) {
       form.addEventListener('submit', function () {
         var btn = form.querySelector('button[type="submit"]');
         if (!btn) return;
@@ -2725,6 +2725,23 @@
       })(input, name, button);
     }
   }
+  function initConfirmActions() {
+    document.addEventListener('submit', function (event) {
+      var form = event.target;
+      if (!form || !form.getAttribute || !form.getAttribute('data-confirm')) return;
+      if (!window.confirm(form.getAttribute('data-confirm'))) event.preventDefault();
+    }, true);
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      var el = target && target.closest ? target.closest('[data-confirm]') : null;
+      if (!el || el.tagName === 'FORM') return;
+      if (el.tagName === 'BUTTON' || el.tagName === 'A') {
+        if (!window.confirm(el.getAttribute('data-confirm'))) event.preventDefault();
+      }
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initConfirmActions);
+  else initConfirmActions();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLocalizedFiles);
   else initLocalizedFiles();
 })();

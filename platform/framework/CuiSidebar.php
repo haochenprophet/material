@@ -128,6 +128,7 @@ final class CuiSidebar
                 ['label' => 'side.rnd_releases', 'href' => '/rnd/releases', 'icon' => 'upload', 'key' => 'rnd-releases'],
                 ['label' => 'side.rnd_integration', 'href' => '/rnd/integration', 'icon' => 'settings', 'key' => 'rnd-integration'],
                 ['label' => 'side.rnd_final_items', 'href' => '/rnd/final-items', 'icon' => 'check', 'key' => 'rnd-final-items'],
+                ['label' => 'side.rnd_excellence', 'href' => '/rnd/excellence', 'icon' => 'scan', 'key' => 'rnd-excellence'],
                 ['label' => 'side.rnd_metrics', 'href' => '/rnd/metrics', 'icon' => 'scan', 'key' => 'rnd-metrics'],
             ];
             array_splice($groups, 2, 0, [['title' => 'side.group.rnd', 'items' => $rnd]]);

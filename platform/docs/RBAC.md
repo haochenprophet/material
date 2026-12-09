@@ -29,6 +29,7 @@
 | listing.view |  | ✓ |  |  |  |  | ✓ |
 | qc.report |  |  | ✓ |  |  |  | ✓ |
 | order.view | ✓ | ✓ | ✓ | ✓ |  |  | ✓ |
+| task.view | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | settlement.view |  | ✓ |  | ✓ |  |  | ✓ |
 | settlement.approve |  |  |  | ✓ |  |  | ✓ |
 | admin.view |  |  |  |  |  |  | ✓ |
@@ -44,6 +45,7 @@
 | 路由 | 权限 | 未登录 | 无权限 |
 |---|---|---|---|
 | `/orders/{id}` | order.view | 302 → `/login?next=` | 403 |
+| `/tasks` | task.view | 302 → `/login?next=/tasks` | 403 |
 | `/seller` | listing.view | 302 | 403 |
 | `/seller/listings/new` | listing.create | 302 | 403 |
 | `/seller/settlements` | settlement.view | 302 | 403 |

@@ -344,10 +344,16 @@ final class PdoPaymentIntentRepository
      *
      * @return array{total:int,by_status:array<string,int>,by_channel:array<string,int>,amount_total:float,captured_amount:float,refunded_amount:float,open_amount:float}
      */
-    public function summary(): array
+    public function summary(?int $buyerId = null): array
     {
-        $stmt = $this->pdo->query('SELECT status,channel,COUNT(*) AS cnt,COALESCE(SUM(amount),0) AS amount,'
-            . 'COALESCE(SUM(refunded_amount),0) AS refunded FROM ' . self::TABLE . ' GROUP BY status,channel');
+        $sql = 'SELECT status,channel,COUNT(*) AS cnt,COALESCE(SUM(amount),0) AS amount,'
+            . 'COALESCE(SUM(refunded_amount),0) AS refunded FROM ' . self::TABLE;
+        if ($buyerId !== null && $buyerId > 0) {
+            $stmt = $this->pdo->prepare($sql . ' WHERE buyer_id=? GROUP BY status,channel');
+            $stmt->execute([$buyerId]);
+        } else {
+            $stmt = $this->pdo->query($sql . ' GROUP BY status,channel');
+        }
         $byStatus = array_fill_keys(PaymentIntentService::STATUSES, 0);
         $byChannel = array_fill_keys(self::CHANNELS, 0);
         $total = 0;

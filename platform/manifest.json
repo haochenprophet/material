@@ -1,9 +1,9 @@
 {
     "app": "格物致知 MaterialGrid",
-    "version": "3.48.0",
-    "release": "git-ai-test-v3.48.0",
+    "version": "3.70.0",
+    "release": "git-ai-test-v3.70.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-07T22:12:42+08:00",
+    "generated_at": "2026-12-09T10:28:22+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -22,9 +22,9 @@
             "mtime": "2026-11-26T14:09:50+08:00"
         },
         "CHANGELOG.md": {
-            "size": 74882,
-            "sha256": "356aaea1412a3d6a0a6f971bfa921f39136cb15cf3c00b824ebdfbe5c6207d85",
-            "mtime": "2026-12-07T21:15:32+08:00"
+            "size": 88712,
+            "sha256": "2d72f20d29a30ff9daf135171dc45b55bb07d01ebc96d77b4b297b49a89ac23c",
+            "mtime": "2026-12-08T02:31:10+08:00"
         },
         "README.md": {
             "size": 3315,
@@ -33,8 +33,8 @@
         },
         "VERSION": {
             "size": 7,
-            "sha256": "45cfa99814e74690d677173ae67cf6638e588c24b46743e93884639443ee9558",
-            "mtime": "2026-12-07T21:15:32+08:00"
+            "sha256": "796d23ff763796dec86ee9f07bb989eb24b9131a382ac44919c7f29a3b6ee8b0",
+            "mtime": "2026-12-08T02:30:58+08:00"
         },
         "api/openapi.json": {
             "size": 259568,
@@ -50,6 +50,11 @@
             "size": 269,
             "sha256": "8693bf2f9a90c41591705c0aa1d5a25311f04ff1e0cca28f9fa47568547fbc89",
             "mtime": "2026-11-26T22:13:50+08:00"
+        },
+        "app/CsvSafe.php": {
+            "size": 792,
+            "sha256": "fd352e998c7daa9ab08a44824786cec7f12b32e61dca82eb16e2557b2d0d9e6f",
+            "mtime": "2026-12-09T04:00:06+08:00"
         },
         "app/Data/AccessControl.php": {
             "size": 2373,
@@ -441,6 +446,11 @@
             "sha256": "00181bb2e57b9be9aacef411b1069b5c30bc875754a99f4fd623a221ba2621e4",
             "mtime": "2026-11-26T15:51:53+08:00"
         },
+        "app/Data/NpiDecisionPolicy.php": {
+            "size": 1530,
+            "sha256": "1ff4158d636443c3fe85344adb653acb9b7370c40e3e2a0a6029d6204e74d34c",
+            "mtime": "2026-12-08T20:21:44+08:00"
+        },
         "app/Data/OpenSearchClient.php": {
             "size": 4820,
             "sha256": "386fa500dc6718f7a4bde73facee51b4a80fe36d8b1e153be9e3e136d300ae70",
@@ -656,6 +666,11 @@
             "sha256": "d06a921613506e741caf2b651b2fb99174b72d207bf50ce8d5aa6ea90dd4f02f",
             "mtime": "2026-11-26T18:43:55+08:00"
         },
+        "app/Data/RndClaimVerification.php": {
+            "size": 2521,
+            "sha256": "5cec7b67db3b901f14cb89c5fbf256699ad7f7f27267f6fd8e6a285607fec0b7",
+            "mtime": "2026-12-08T23:33:10+08:00"
+        },
         "app/Data/RndDeliveryEngine.php": {
             "size": 68800,
             "sha256": "6598549ff7fdaae0b6f94f5b5dff1b427fdae5f47de783ff7126a23df25614dc",
@@ -666,10 +681,40 @@
             "sha256": "0e9ce5aa91c037bc7d52b32eae974d52e9463739205c9a96efefdf02cead4431",
             "mtime": "2026-12-07T11:25:02+08:00"
         },
+        "app/Data/RndExcellenceEngine.php": {
+            "size": 98665,
+            "sha256": "041099ae6b8ce32d842f2f92dccd37f8f83cc4506bbb55624defb05be5d51a79",
+            "mtime": "2026-12-09T06:33:46+08:00"
+        },
+        "app/Data/RndExcellencePageData.php": {
+            "size": 40725,
+            "sha256": "fe7bbb6a5c7f1cbb60319e58535b554e10cc1dc89463fbfd1eae28380e39f8cd",
+            "mtime": "2026-12-08T18:39:50+08:00"
+        },
+        "app/Data/RndFunctionMatrixEngine.php": {
+            "size": 20207,
+            "sha256": "741bac61a3be6db33cbff04421c892107dca49694f36e43e6dc583533665a30a",
+            "mtime": "2026-12-08T13:22:31+08:00"
+        },
+        "app/Data/RndFunctionMatrixPageData.php": {
+            "size": 49130,
+            "sha256": "5a61b7c10a55603a5b1cad5d6453cc2b3eae37f569172ff7df52c7c27d46ce9f",
+            "mtime": "2026-12-09T09:49:45+08:00"
+        },
+        "app/Data/RndGateGuard.php": {
+            "size": 2559,
+            "sha256": "5c28a9cf0dd7892a8c4a8fe1c4bb286d11ce55abab62962a263f5cace80c0887",
+            "mtime": "2026-12-08T20:37:51+08:00"
+        },
+        "app/Data/RndGatePreview.php": {
+            "size": 15592,
+            "sha256": "288df41f45a4a1e712154e8d92c6f9c75a27f84a1f4aef3523580a6325486215",
+            "mtime": "2026-12-08T18:04:34+08:00"
+        },
         "app/Data/RndIndustryTemplates.php": {
-            "size": 40161,
-            "sha256": "1101d0cf963f6f17d7f454e84e03ab67c7197b63aacfe80fc57007f39786bf1f",
-            "mtime": "2026-12-07T14:55:12+08:00"
+            "size": 40369,
+            "sha256": "17d90b7910f20a14f307d9c311c0344b2e96a9b95c5a51f53d67a8566d81708d",
+            "mtime": "2026-12-08T18:53:59+08:00"
         },
         "app/Data/RndIntegrationService.php": {
             "size": 6495,
@@ -687,9 +732,14 @@
             "mtime": "2026-12-07T15:14:16+08:00"
         },
         "app/Data/RndProgramPageData.php": {
-            "size": 38179,
-            "sha256": "c049af3bcf492b309ea669c8f9671096651eb484efcdbc778e0da4a574e29d1b",
-            "mtime": "2026-12-07T15:15:38+08:00"
+            "size": 39055,
+            "sha256": "365af849d13bbeaed95c39f782f552ec7e3e07dd99e78e037fe48c2929f6866f",
+            "mtime": "2026-12-09T05:22:11+08:00"
+        },
+        "app/Data/RndSignoffPolicy.php": {
+            "size": 3564,
+            "sha256": "98eb0062977b0e2a55f387607af0cca22370e7d447bcfc220d6874b1900bd193",
+            "mtime": "2026-12-08T20:05:42+08:00"
         },
         "app/Data/RollbackDrillApi.php": {
             "size": 9503,
@@ -1132,9 +1182,9 @@
             "mtime": "2026-11-29T23:39:47+08:00"
         },
         "app/Domain/DemandCenterAction.php": {
-            "size": 52706,
-            "sha256": "e49e9bc68e5a4850e90451bed9e140db4a2bbb148b09b62b6adc43c6e761f394",
-            "mtime": "2026-12-01T04:26:29+08:00"
+            "size": 53019,
+            "sha256": "295a4d8420026e3cbf4698100c6afb4abd78db34b33753e95dbd5ef0395ebfac",
+            "mtime": "2026-12-09T04:31:20+08:00"
         },
         "app/Domain/DemandCenterService.php": {
             "size": 29925,
@@ -1177,9 +1227,9 @@
             "mtime": "2026-11-29T10:54:48+08:00"
         },
         "app/Domain/DemandDocumentReader.php": {
-            "size": 11617,
-            "sha256": "c8159edff21b1dc26df4595ffbf23934ddc4ef1aa53b2fa3f354824ec0acfe24",
-            "mtime": "2026-12-01T03:51:30+08:00"
+            "size": 11631,
+            "sha256": "414126a82ec0f25b698bdd566814f41f06f365f6b00a94b901172e062aeaf16d",
+            "mtime": "2026-12-09T04:05:37+08:00"
         },
         "app/Domain/DemandFinanceMatchService.php": {
             "size": 4565,
@@ -1202,9 +1252,9 @@
             "mtime": "2026-12-01T02:43:53+08:00"
         },
         "app/Domain/DemandImportErrorExportService.php": {
-            "size": 781,
-            "sha256": "29706af142c07b2b6317b43067850c3b564fbc2673a608b7d7e891c1ba242ed6",
-            "mtime": "2026-11-30T11:55:09+08:00"
+            "size": 795,
+            "sha256": "fe146d5ef6c72d74ce08116982329dedf2b5997f0568410ffa33a86edb7b1ed1",
+            "mtime": "2026-12-09T04:05:37+08:00"
         },
         "app/Domain/DemandImportJobService.php": {
             "size": 11415,
@@ -1217,9 +1267,9 @@
             "mtime": "2026-11-30T11:39:20+08:00"
         },
         "app/Domain/DemandImportService.php": {
-            "size": 33044,
-            "sha256": "481ad3b81973b8d7fd011bd499c99a871a22e4f9e5457005977688b54d725403",
-            "mtime": "2026-12-01T04:41:59+08:00"
+            "size": 33058,
+            "sha256": "662d88d0a6a22361eb49537254d2fae5cccf113a1bcc76998ace532c00823b62",
+            "mtime": "2026-12-09T04:05:37+08:00"
         },
         "app/Domain/DemandInvoiceAutomationService.php": {
             "size": 2931,
@@ -1232,9 +1282,9 @@
             "mtime": "2026-11-29T16:26:28+08:00"
         },
         "app/Domain/DemandLineExportService.php": {
-            "size": 1431,
-            "sha256": "e6f4f91dec93136ee1d4e3a1ab0eeb3541bec31d53bf6c8d35706616e4b5b6c4",
-            "mtime": "2026-11-30T23:40:02+08:00"
+            "size": 1445,
+            "sha256": "da1f99b1069ea8f980fad9698923e9ecf39428842292a42f4a4d55b1d136a2f4",
+            "mtime": "2026-12-09T04:05:37+08:00"
         },
         "app/Domain/DemandMatchingExperimentService.php": {
             "size": 7664,
@@ -1247,9 +1297,9 @@
             "mtime": "2026-12-01T06:03:10+08:00"
         },
         "app/Domain/DemandOcrTableParser.php": {
-            "size": 3525,
-            "sha256": "0a47d2cd4b7e06d4c6bd34b0578d5f6494f75d130a7a41b09ddc5f9233707c54",
-            "mtime": "2026-12-01T06:05:22+08:00"
+            "size": 3539,
+            "sha256": "c218158464a367e879f1ca98f69a59e72c3a9b65f72eef6fd587af24e2470539",
+            "mtime": "2026-12-09T04:05:37+08:00"
         },
         "app/Domain/DemandPaymentAllocationService.php": {
             "size": 2749,
@@ -1302,9 +1352,9 @@
             "mtime": "2026-11-29T21:12:51+08:00"
         },
         "app/Domain/ExportGuard.php": {
-            "size": 2933,
-            "sha256": "1b16e1a2a3255d3b8701dc432a4c62331df71ea32551c1abe860cd4409c90c23",
-            "mtime": "2026-11-26T15:13:48+08:00"
+            "size": 2960,
+            "sha256": "116bea51e87eb8fc3d42ca766e2f4b47c8212622ef9a35a997fed46e04091f08",
+            "mtime": "2026-12-09T04:51:45+08:00"
         },
         "app/Domain/FacetAggregator.php": {
             "size": 3428,
@@ -1657,9 +1707,9 @@
             "mtime": "2026-11-29T22:15:23+08:00"
         },
         "app/Domain/PaymentIntentService.php": {
-            "size": 28648,
-            "sha256": "23d0b94e6ca6f3e9f209bbcfd93f8883fe8aee604e1a7788fe4652b28abae2ed",
-            "mtime": "2026-11-29T20:20:48+08:00"
+            "size": 28704,
+            "sha256": "2aba12723aaef3e7938a695844484ad2bcdc80f0d604fe24d7940d16981ca554",
+            "mtime": "2026-12-09T04:41:35+08:00"
         },
         "app/Domain/PaymentLiveReadinessService.php": {
             "size": 1441,
@@ -1981,10 +2031,15 @@
             "sha256": "5490ff1890171132395f83a32a43dfeba96ba1c7a8a8e3c26299ff104ca4cc96",
             "mtime": "2026-11-25T19:08:42+08:00"
         },
+        "app/Domain/TaskCenterService.php": {
+            "size": 27450,
+            "sha256": "8c47ed765cdc2566d08ddc741073199b388ce6858e0757ddefd901cce4caee43",
+            "mtime": "2026-12-09T10:27:51+08:00"
+        },
         "app/Domain/TradeOrderLifecycleService.php": {
-            "size": 26052,
-            "sha256": "a2fb75bfa8f4bd86572bad19800cbca65566b4ef04c5af82dfde59ff4fa06a6f",
-            "mtime": "2026-11-26T19:13:52+08:00"
+            "size": 26108,
+            "sha256": "fb708cec9c2a62e57444b885a83fb2db63800981fb5287013079c3ae94938296",
+            "mtime": "2026-12-09T04:41:35+08:00"
         },
         "app/Domain/TradeQuoteService.php": {
             "size": 1653,
@@ -1997,9 +2052,9 @@
             "mtime": "2026-11-26T19:45:56+08:00"
         },
         "app/Domain/UniversalSearchEventLogger.php": {
-            "size": 4910,
-            "sha256": "dd195ada364dda208a9adea781b78c580d77bd29a2a66c05b16e7fb3d834d707",
-            "mtime": "2026-12-01T04:03:23+08:00"
+            "size": 4924,
+            "sha256": "6ab6997cdc25977bdc059d03de10bd33749d4a77ad2ad5306a6d03237dcef7f4",
+            "mtime": "2026-12-09T04:05:37+08:00"
         },
         "app/Domain/UniversalSearchService.php": {
             "size": 70031,
@@ -2032,9 +2087,9 @@
             "mtime": "2026-11-30T10:40:48+08:00"
         },
         "app/Infra/Database.php": {
-            "size": 1033,
-            "sha256": "1559e51678a542b1cb65e1da33429448770deb045f5d3812cd3db5ce5909ba84",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 1524,
+            "sha256": "6e96793ab7c2a1d0ba915f62c4dee38ac64c67ffe341888c4bcf1f67ed1bcd99",
+            "mtime": "2026-12-09T00:51:14+08:00"
         },
         "app/Infra/UserError.php": {
             "size": 550,
@@ -2237,9 +2292,9 @@
             "mtime": "2026-11-29T05:10:59+08:00"
         },
         "app/Repository/PdoLaptopNpiRepository.php": {
-            "size": 50646,
-            "sha256": "0a62dddaa81b2316f62691dc8f2df63e06c357ba4c38b4fb33c4b3cd4685648c",
-            "mtime": "2026-12-07T21:19:17+08:00"
+            "size": 50973,
+            "sha256": "e1f24017b55a2e95910e657e1c39fe73ddd88ecd60ccd62015137f9332e35cbc",
+            "mtime": "2026-12-08T21:03:30+08:00"
         },
         "app/Repository/PdoLeadRepository.php": {
             "size": 3629,
@@ -2317,9 +2372,9 @@
             "mtime": "2026-11-29T02:12:13+08:00"
         },
         "app/Repository/PdoOrderLifecycleRepository.php": {
-            "size": 27593,
-            "sha256": "a5e64767c556d6946c335383db0e71fbf605c4eca567c9aab629b47ee3864dcd",
-            "mtime": "2026-11-29T02:12:13+08:00"
+            "size": 27839,
+            "sha256": "216be4b633724dc7436a9f61b25245d75b8dd232912709870faa083d6631369e",
+            "mtime": "2026-12-09T04:41:35+08:00"
         },
         "app/Repository/PdoOrderRepository.php": {
             "size": 3680,
@@ -2342,9 +2397,9 @@
             "mtime": "2026-11-26T09:57:16+08:00"
         },
         "app/Repository/PdoPaymentIntentRepository.php": {
-            "size": 27547,
-            "sha256": "ce90b37d3634a611ca814b5f22f025a25b8b73206380e87959c3ea611378c3b0",
-            "mtime": "2026-11-29T20:20:48+08:00"
+            "size": 27801,
+            "sha256": "722f95056d0fa0e02695c714dbdf1c735e1871a3e138e83c5dd6240fb6efd41e",
+            "mtime": "2026-12-09T04:41:35+08:00"
         },
         "app/Repository/PdoPaymentSettlementRepository.php": {
             "size": 7126,
@@ -2396,10 +2451,20 @@
             "sha256": "c14211ef2090710c16aec29cb29b27392cb48f7136f06bdeb36609277805883d",
             "mtime": "2026-11-30T10:40:27+08:00"
         },
+        "app/Repository/PdoRndExcellenceRepository.php": {
+            "size": 48656,
+            "sha256": "75455fb9b536c379eeef8a5bb61d1583dd05d2918963f9fc3d5206fb15e881c5",
+            "mtime": "2026-12-09T00:46:25+08:00"
+        },
+        "app/Repository/PdoRndFunctionMatrixRepository.php": {
+            "size": 20503,
+            "sha256": "c359b62580ca1bdecce0c08a7a844bc321b33f34c25ba45b7f92ebaceb777298",
+            "mtime": "2026-12-08T13:00:18+08:00"
+        },
         "app/Repository/PdoRndProgramRepository.php": {
-            "size": 48024,
-            "sha256": "c81d13cd3f26a06283f90d774ea02f7f2e933d4e860e207f9c362992d08e3dc1",
-            "mtime": "2026-12-07T15:16:38+08:00"
+            "size": 55410,
+            "sha256": "ff3a023c21699dfbded4613b98f31460df7d58b94e766739139ec1a4419de08d",
+            "mtime": "2026-12-09T05:22:11+08:00"
         },
         "app/Repository/PdoRndRepository.php": {
             "size": 32211,
@@ -2502,9 +2567,9 @@
             "mtime": "2026-11-25T21:53:59+08:00"
         },
         "app/Repository/PdoTaskRepository.php": {
-            "size": 5669,
-            "sha256": "1573be28bcb43c75fff69ccbe859053b254b7a098a263890a2a6d4070b2bbf0a",
-            "mtime": "2026-11-29T05:04:15+08:00"
+            "size": 8887,
+            "sha256": "fc203b2f947942ae2a6509a5e4ce8e830c176b094faa764b954f85ae51c4ab11",
+            "mtime": "2026-12-08T23:57:42+08:00"
         },
         "app/Repository/PdoTradeRiskRepository.php": {
             "size": 24456,
@@ -2521,10 +2586,20 @@
             "sha256": "0044c183bfa69db17f5c99de8c2026ece671abafc74fb7831cb5f5c63a422f0d",
             "mtime": "2026-11-29T04:04:31+08:00"
         },
+        "app/RndExportAudit.php": {
+            "size": 850,
+            "sha256": "2163c56d8d94b157c2091d4211e54c55aaf105e1617f26e5597fbaa19f1c77ef",
+            "mtime": "2026-12-09T04:14:57+08:00"
+        },
+        "app/RndVisibilityPolicy.php": {
+            "size": 1087,
+            "sha256": "6ba7c38f5dc0cf3539d8dfc0e2c92626f77f8f16eee032452e3d9f352003b0fd",
+            "mtime": "2026-12-09T04:24:50+08:00"
+        },
         "app/Router.php": {
-            "size": 352317,
-            "sha256": "171cc2118d93d4a038dc472b0522f912365a08ad97225cecd39fcb8d55a72e61",
-            "mtime": "2026-12-07T21:34:33+08:00"
+            "size": 419506,
+            "sha256": "80e12a9d33f35ab5c94ec76dd8efa6145fdd97083dddcc1089e47a2b081da9f0",
+            "mtime": "2026-12-09T10:25:46+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -2562,9 +2637,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Security/Rbac.php": {
-            "size": 1882,
-            "sha256": "cdc79cb66867e8e9007730184ca9c3aec3d69310ccad59197892fcac69c570d4",
-            "mtime": "2026-12-07T21:15:07+08:00"
+            "size": 2001,
+            "sha256": "e8fdf421c07af2232624a6ebffce552c9420f346562632ae6a7df95d9fe48c46",
+            "mtime": "2026-12-09T06:09:48+08:00"
         },
         "app/Storage/BomPersistenceService.php": {
             "size": 2316,
@@ -2607,9 +2682,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/bootstrap.php": {
-            "size": 5669,
-            "sha256": "21cb59ea848e02fb5e0fd9b0aee48ad6811afec048b3ab886b77b2486769e528",
-            "mtime": "2026-11-30T21:34:16+08:00"
+            "size": 5827,
+            "sha256": "b140578cf00bc823c23c6583fa5f9bbe1c0b3b39033cec7d244bbd7d2dad2fa5",
+            "mtime": "2026-12-09T00:52:08+08:00"
         },
         "bin/add-domain-backlog.php": {
             "size": 2313,
@@ -2885,6 +2960,11 @@
             "size": 9462,
             "sha256": "6acef4713096f326ae71f1e44fbd807cf618b431cfd315982d88c8db667a3195",
             "mtime": "2026-11-25T19:57:50+08:00"
+        },
+        "bin/db-pending-report.php": {
+            "size": 2370,
+            "sha256": "cae5f737162ed1e0c56547b3a1c40bc7efeaed15149cc5f48845ba877fcd6c41",
+            "mtime": "2026-12-09T02:22:57+08:00"
         },
         "bin/db-php-consistency.php": {
             "size": 10687,
@@ -3217,9 +3297,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 23674,
-            "sha256": "0416ef1a678d17ccc84335b351a20e53a14d5e1c9dd9412d03507a68ef9a5575",
-            "mtime": "2026-12-07T21:35:11+08:00"
+            "size": 28810,
+            "sha256": "2bfd52b6a4fff018b861f4b2e4577dfed1488af5405c226426491f3ea34c559f",
+            "mtime": "2026-12-09T10:27:35+08:00"
         },
         "bin/release-expired-reservations.php": {
             "size": 1846,
@@ -3236,15 +3316,80 @@
             "sha256": "9c62fef7fa63426afb3432fc014e7e0364065d847b496b9f7051055f7f75110e",
             "mtime": "2026-11-26T22:17:09+08:00"
         },
+        "bin/rnd-event-head-init.php": {
+            "size": 3678,
+            "sha256": "7101ba923ae9ab994742d24d085b67ec6d670e41003eb27d89891766a8a7ad38",
+            "mtime": "2026-12-09T00:52:09+08:00"
+        },
+        "bin/rnd-excellence-healthcheck.php": {
+            "size": 19481,
+            "sha256": "56c0f14bd43e7036865c69acb84db2f562ac689bb0ecd455bf2494e75c8cfc20",
+            "mtime": "2026-12-09T00:52:09+08:00"
+        },
+        "bin/rnd-excellence-upgrade-dri.php": {
+            "size": 5734,
+            "sha256": "d72bc35a49a0dfdb8f32eda778ceae46f8de6d1b0fba781e57a630a72293aecf",
+            "mtime": "2026-12-08T17:34:59+08:00"
+        },
+        "bin/rnd-f3-status.php": {
+            "size": 1763,
+            "sha256": "8b556ecf2a1d23fca6c0afe21cd2584369db5618cd4c9edf4f07effbaa9506f0",
+            "mtime": "2026-12-09T10:10:33+08:00"
+        },
+        "bin/rnd-finance-validate.php": {
+            "size": 3607,
+            "sha256": "43c384017b888c284c98a909bc031fca83c029ea1391a130fcb7a05529f10227",
+            "mtime": "2026-12-08T15:28:13+08:00"
+        },
+        "bin/rnd-function-matrix-upgrade.php": {
+            "size": 4871,
+            "sha256": "0b5ebeaa2cd13c88b429768f051a1dad8b286e24a316b74b59e23cb1b444d302",
+            "mtime": "2026-12-08T09:39:33+08:00"
+        },
+        "bin/rnd-gate-strict-scan.php": {
+            "size": 3627,
+            "sha256": "0d17d8ba1633037061c950f61af7a89bd263ebe568cbed3ea6c0d9217d30de70",
+            "mtime": "2026-12-09T00:52:09+08:00"
+        },
+        "bin/rnd-hardware-validate.php": {
+            "size": 2193,
+            "sha256": "7621ada3a28d4ded2c1af22bb2c6ac2ed1d5747bcb2e8a76fb0d550f3f934158",
+            "mtime": "2026-12-08T15:22:17+08:00"
+        },
+        "bin/rnd-migration-safety.php": {
+            "size": 2026,
+            "sha256": "32f5bf68a2ce925c158e8bea8f36f3330fdb0f87f0c8fce17db1a729850eb06a",
+            "mtime": "2026-12-09T05:36:59+08:00"
+        },
+        "bin/rnd-mysql-window-report.php": {
+            "size": 1585,
+            "sha256": "87b14ca009e37694d791eeae4145a58963183a938290007b722841b203372c53",
+            "mtime": "2026-12-09T09:58:16+08:00"
+        },
+        "bin/rnd-preflight.php": {
+            "size": 5757,
+            "sha256": "1ab37bf7117f7f35fabf0eb123899c928b174e59058f56610fc8683de7f3c218",
+            "mtime": "2026-12-08T17:35:26+08:00"
+        },
+        "bin/rnd-strict-preflight.php": {
+            "size": 4456,
+            "sha256": "b79bc4df82eba1896495cfe23ad4cbbcab6207fc1435ec34e121417969a4314a",
+            "mtime": "2026-12-09T00:52:09+08:00"
+        },
+        "bin/rnd-unique-preflight.php": {
+            "size": 1690,
+            "sha256": "74dd72ede2c7b8f808cd6fddaab9e572c493741cd3b346692dc32c1057ef2ef2",
+            "mtime": "2026-12-09T05:41:43+08:00"
+        },
         "bin/rollback-plan.php": {
             "size": 1961,
             "sha256": "b70ccb381b2511b66b442cb2e25a26c69cd2cd3459c41cb7773aad8324fcc122",
             "mtime": "2026-11-25T22:25:07+08:00"
         },
         "bin/run-domain-tests.php": {
-            "size": 3385,
-            "sha256": "8f7d73f44051d8bd53b28044a2a79238fd9a54d5755535bfa7a3d7dd1dc98a96",
-            "mtime": "2026-12-07T21:35:13+08:00"
+            "size": 3438,
+            "sha256": "70730fbc2349bcb8cfb7728515c755d06abf1ce51a39c3946de29f05b5c44d22",
+            "mtime": "2026-12-07T22:38:19+08:00"
         },
         "bin/run-feature-tests.php": {
             "size": 1211,
@@ -3371,6 +3516,11 @@
             "sha256": "a7909de3c73b740a889b2c7f8f5283c09e50d855b5c5e960d935e530dd8de2dc",
             "mtime": "2026-11-26T21:05:55+08:00"
         },
+        "bin/test-strict-scan.php": {
+            "size": 2333,
+            "sha256": "48d25b45157442ab3ff8f2a363d528aabebe1e359aefa5be8682986591b5dc1a",
+            "mtime": "2026-12-09T01:34:31+08:00"
+        },
         "bin/tier-report.php": {
             "size": 307,
             "sha256": "9ef90cac998220317ac7d03664f21ad7c62ca02278649d09b9551045b38d56ad",
@@ -3392,9 +3542,9 @@
             "mtime": "2026-11-25T15:08:48+08:00"
         },
         "bin/verify.php": {
-            "size": 50189,
-            "sha256": "bfd954fcfd2d33c3a82e72ccf6ac5377a8e4bfd3fa939e9b5476faa3691892c5",
-            "mtime": "2026-12-07T21:35:13+08:00"
+            "size": 54058,
+            "sha256": "6c520dd0cd3902b14af5ab987160e7cb22354d57527b059ee44a64a333c119a9",
+            "mtime": "2026-12-09T10:28:04+08:00"
         },
         "bin/wave-execute.php": {
             "size": 3470,
@@ -4140,6 +4290,36 @@
             "size": 7431,
             "sha256": "bfde1b079037b30faf95421ac0f426586de63efef4c7088a91214155dc9278e0",
             "mtime": "2026-12-07T21:15:48+08:00"
+        },
+        "database/131_rnd_excellence.sql": {
+            "size": 3223,
+            "sha256": "e79b9c4bdca4d09081c8f1bb9f89a5d95097472b0597bb94d5b3527bd49454df",
+            "mtime": "2026-12-08T02:05:27+08:00"
+        },
+        "database/132_rnd_program_project_unique.sql": {
+            "size": 1011,
+            "sha256": "c26245f4c807727fa91b103614e6aabb7258cc18bd03da1955db43065fc56e15",
+            "mtime": "2026-12-08T01:45:32+08:00"
+        },
+        "database/134_rnd_function_matrix.sql": {
+            "size": 2428,
+            "sha256": "0f183b1e5eb976e2f47c26a40fa2af0469f6982712ec789cd7f009ee3e659e64",
+            "mtime": "2026-12-08T09:34:09+08:00"
+        },
+        "database/135_rnd_excellence_hardware.sql": {
+            "size": 305,
+            "sha256": "15167d2ef904a08c28ee40fb77422d25f39ab4536ac88011708c48f97bdfe0ce",
+            "mtime": "2026-12-08T17:34:59+08:00"
+        },
+        "database/137_rnd_excellence_event_head.sql": {
+            "size": 537,
+            "sha256": "fb9940a19749919d37f19582f72cce07b4203a4f4cff6166dd5fdf2689b9663a",
+            "mtime": "2026-12-08T21:42:27+08:00"
+        },
+        "database/138_rnd_program_member.sql": {
+            "size": 586,
+            "sha256": "eeee387c1b80ecf07700e054d5cdb5151c7fbb7138fa536e8e44190ef76a598f",
+            "mtime": "2026-12-09T05:16:48+08:00"
         },
         "database/README.md": {
             "size": 371,
@@ -5427,9 +5607,9 @@
             "mtime": "2026-11-25T19:16:20+08:00"
         },
         "docs/DEVLOG.md": {
-            "size": 40684,
-            "sha256": "2a20aa738d76e200bfd3f863d953af99f0c74c0dfabacaa9fff8e014f232d1d9",
-            "mtime": "2026-12-07T21:15:47+08:00"
+            "size": 49500,
+            "sha256": "1bef7c50ba4c7c6fbf37df0b392d9168db67527cf85f41713ee73f6232007e02",
+            "mtime": "2026-12-08T02:30:58+08:00"
         },
         "docs/DISTRIBUTED-MATERIAL-ARCHITECTURE.md": {
             "size": 2246,
@@ -5901,6 +6081,36 @@
             "sha256": "48d08e0c9088fcc81b63eefda4d8ce77914ef16269a78fffe1171c6081d763d8",
             "mtime": "2026-11-27T14:46:34+08:00"
         },
+        "docs/ISSUE-TASK-CENTER.md": {
+            "size": 3176,
+            "sha256": "508bd5b57156c30911d9d9b313d2ceb706defbecaf88e42b6ccba65ef85c00de",
+            "mtime": "2026-12-09T10:27:35+08:00"
+        },
+        "docs/JOBS-LAPTOP-RND-RESEARCH.md": {
+            "size": 25811,
+            "sha256": "db798c2fd8f4f66e59cc317dac605e274c2b9f3d5cefe89397983a7f7d46c433",
+            "mtime": "2026-12-09T06:28:56+08:00"
+        },
+        "docs/JOBS-PRINCIPLES-RND.md": {
+            "size": 12356,
+            "sha256": "2fdc3ec703b810af796d9dac38570734e6f42134b4441497f58a9e5720e23473",
+            "mtime": "2026-12-07T22:31:35+08:00"
+        },
+        "docs/JOBS-PRINCIPLES-TRACEABILITY.md": {
+            "size": 5151,
+            "sha256": "21db2a74b6f7e3daa734cc2713fb56b3fbc4202f97fe940bbf04a5b2725a2af8",
+            "mtime": "2026-12-08T02:30:58+08:00"
+        },
+        "docs/JOBS-RND-ACCEPTANCE-CHECKLIST.md": {
+            "size": 5135,
+            "sha256": "85495c5fb5fe83b0fbbdbd05c9b209bbc4c8acfd8fa275bec6ef639c9fa7d249",
+            "mtime": "2026-12-08T10:59:54+08:00"
+        },
+        "docs/JOBS-RND-SYSTEM-SUMMARY.md": {
+            "size": 7592,
+            "sha256": "21e80f93472867c1cc8684b6ed3ff9ceb10895e4b25a2f844641d7bcc46a45b1",
+            "mtime": "2026-12-08T02:30:58+08:00"
+        },
         "docs/KEY-ROTATION.md": {
             "size": 452,
             "sha256": "14250aa394c595af50c88867eaeef2cb29a484bb8da3c1ed73f4ed1634507d5e",
@@ -5925,6 +6135,11 @@
             "size": 4210,
             "sha256": "3a54df10b7aba285fc80c68fbacd476e0c112f970bf2251b5d014a72cd805400",
             "mtime": "2026-12-07T21:15:28+08:00"
+        },
+        "docs/LAPTOP-NPI-HARDWARE-GATE.md": {
+            "size": 5959,
+            "sha256": "223968427c427cbdc4889a33d8e9cb53996d9558a58ffa2d66deffbaaed69682",
+            "mtime": "2026-12-08T16:40:21+08:00"
         },
         "docs/LAPTOP-NPI-INDUSTRY-RESEARCH.md": {
             "size": 14329,
@@ -6302,9 +6517,9 @@
             "mtime": "2026-11-25T21:48:56+08:00"
         },
         "docs/RBAC.md": {
-            "size": 3275,
-            "sha256": "4b953d15e532ebefabe7501f248d3925fdd60a55eb7ac407986ba5de48ba9e50",
-            "mtime": "2026-12-07T21:15:38+08:00"
+            "size": 3393,
+            "sha256": "106531d070d83c99dbdec53be13a3288954437ed5aaadc9b22ebe06ebe4c8732",
+            "mtime": "2026-12-08T19:22:52+08:00"
         },
         "docs/REALTIME-40K-ARCHITECTURE.md": {
             "size": 2068,
@@ -6406,10 +6621,45 @@
             "sha256": "47edc3485e346a5caab59447bbfed766425b13b6b087ca82a8d82b7669b3d8b9",
             "mtime": "2026-11-25T10:50:22+08:00"
         },
+        "docs/RND-100-ROUND-REVIEW.md": {
+            "size": 3515,
+            "sha256": "13349c3c5795da80d9abb21d2b087d8b82a689c28b64a7bcfecc0d6c44594ab0",
+            "mtime": "2026-12-08T20:31:57+08:00"
+        },
+        "docs/RND-180-ROUND-REVIEW.md": {
+            "size": 2996,
+            "sha256": "a2726a9ef7f6a4981a5d3d41237bedcf5ee4863b775e3a839d315f5a8e32bda6",
+            "mtime": "2026-12-09T04:10:26+08:00"
+        },
+        "docs/RND-200-ROUND-REVIEW.md": {
+            "size": 3476,
+            "sha256": "9b66299c80af7a4da777a7d3eb7a84de0386204c493311f4b24f56966f5bbdca",
+            "mtime": "2026-12-09T09:54:12+08:00"
+        },
+        "docs/RND-AGENT-AUDIT-81.md": {
+            "size": 2898,
+            "sha256": "efe668f57c7c7870693ab643283a34fde7b99f1ca3ba6bf9e06007fd81bb16ea",
+            "mtime": "2026-12-08T17:44:30+08:00"
+        },
         "docs/RND-ARCHITECTURE-REVIEW.md": {
             "size": 13747,
             "sha256": "18f23ff670c44191fe9896abd18fbca4a79bbeb7d64a101eaf80b7bb74367c64",
             "mtime": "2026-12-07T11:32:23+08:00"
+        },
+        "docs/RND-AUDIT-ATOMICITY-DESIGN.md": {
+            "size": 2095,
+            "sha256": "021d102e9c4d9ed6458e78288e2dbd6ba4bca72b4e5d68710964f65c3084769e",
+            "mtime": "2026-12-08T21:28:17+08:00"
+        },
+        "docs/RND-AUDIT-CONCURRENCY-PLAN.md": {
+            "size": 2599,
+            "sha256": "a07ccf31bf35224db08085c60cd7e3aa29db4a7d71e055e3ef59424dda1b471d",
+            "mtime": "2026-12-08T21:42:43+08:00"
+        },
+        "docs/RND-CLAIM-VERIFICATION.md": {
+            "size": 1884,
+            "sha256": "7a01fbe67ee559ff0cbaf6cbc829ed3dfc6dba2e0ffe73f34443dfc5c95314a7",
+            "mtime": "2026-12-08T23:38:30+08:00"
         },
         "docs/RND-DATA-MODEL-ODM.md": {
             "size": 5931,
@@ -6431,6 +6681,111 @@
             "sha256": "171e6a626325e6d154ebf9e8a7401e44c4659d5d6ee40806a1f1ef2dc9d89c38",
             "mtime": "2026-12-07T15:22:15+08:00"
         },
+        "docs/RND-ENTRYPOINT-AUDIT-70.md": {
+            "size": 1663,
+            "sha256": "c0d3a854b52df666b7d1fcf1151d3e337abe0fd819191fa7b99b24a0ff26f977",
+            "mtime": "2026-12-08T16:10:22+08:00"
+        },
+        "docs/RND-EXCELLENCE-ARCHITECTURE-REVIEW.md": {
+            "size": 39839,
+            "sha256": "ed5d9da5f904e87f06070c574b1a01375e2b927f035652315416a41ffeb38782",
+            "mtime": "2026-12-08T02:41:45+08:00"
+        },
+        "docs/RND-EXCELLENCE-ARTIFACT-DIGEST.md": {
+            "size": 1484,
+            "sha256": "627911cab8f2a4b9adb1c0cc2d3251a9ee689d5ebc23b7eff515e8d047adf89e",
+            "mtime": "2026-12-09T10:28:06+08:00"
+        },
+        "docs/RND-EXCELLENCE-DATA-MODEL.md": {
+            "size": 6522,
+            "sha256": "9347a9016a9a123a2f04f22651817fc9fc7239106b470b5ee737adce947c5d72",
+            "mtime": "2026-12-08T02:07:47+08:00"
+        },
+        "docs/RND-EXCELLENCE-FINAL-REPORT.md": {
+            "size": 4930,
+            "sha256": "91b6caa788e303dcbdfe9986ee37dd1a3d95958df62ef5494269f476683f956d",
+            "mtime": "2026-12-08T09:01:00+08:00"
+        },
+        "docs/RND-EXCELLENCE-FREEZE-EVIDENCE.md": {
+            "size": 3584,
+            "sha256": "a441126281fce81d39e0c34cc85ba85f775f3fbd53c94b9398994511e27537d3",
+            "mtime": "2026-12-08T09:00:33+08:00"
+        },
+        "docs/RND-EXCELLENCE-FREEZE-POLICY.md": {
+            "size": 2796,
+            "sha256": "2db815d59ed4168b90255f6a1c6f196165840d17b0806710b83a1e841bef71e9",
+            "mtime": "2026-12-08T03:08:26+08:00"
+        },
+        "docs/RND-EXCELLENCE-OPERATIONS.md": {
+            "size": 8422,
+            "sha256": "1ee05abe1a5b9dc7b79f39c0ccbe0a6bc41e1cf55f2cf785fb1fcfae1ecfe7f1",
+            "mtime": "2026-12-08T17:18:03+08:00"
+        },
+        "docs/RND-EXCELLENCE-OPTIMIZATION.md": {
+            "size": 12316,
+            "sha256": "709b996b8fe1f27d06b39bd1eb1e81b5791e6fc6e935497d7f1eba40689d2534",
+            "mtime": "2026-12-08T01:03:17+08:00"
+        },
+        "docs/RND-EXCELLENCE-RELEASE-NOTES.md": {
+            "size": 4108,
+            "sha256": "026bc22c61fdf0b0bf901e71ae4e9b5cac269afe5988eaf954a65bcfbc1a813f",
+            "mtime": "2026-12-08T02:46:24+08:00"
+        },
+        "docs/RND-EXCELLENCE-RELEASE-READINESS.md": {
+            "size": 5241,
+            "sha256": "17c27d7a39f86914180244574dd1b60e6ac4be26e9ca7129fc2815a93dfa5dbe",
+            "mtime": "2026-12-09T10:28:06+08:00"
+        },
+        "docs/RND-EXCELLENCE-TEST-MATRIX.md": {
+            "size": 6232,
+            "sha256": "f4481c4ce924564d0d7f78c193e26b234cd53e286f3a5fbfb90aac706ccb24ff",
+            "mtime": "2026-12-08T02:42:02+08:00"
+        },
+        "docs/RND-EXCELLENCE-USER-GUIDE.md": {
+            "size": 4120,
+            "sha256": "cb1715db7b78c18f4b43c337ba43e8ad283809e690e109ce40653e37f7907bc7",
+            "mtime": "2026-12-08T03:18:05+08:00"
+        },
+        "docs/RND-EXCELLENCE-VERIFICATION-LOG.md": {
+            "size": 26243,
+            "sha256": "550170d549856831a18ad40e336993d6c7a6cbc539af791f1c2dccb9568d7366",
+            "mtime": "2026-12-09T10:22:59+08:00"
+        },
+        "docs/RND-F3-AUTHZ-DECISIONS.md": {
+            "size": 2154,
+            "sha256": "dae3c33360753544f79a96479ba35dfd29f8ae77fd6872c3be71da3966efe2f3",
+            "mtime": "2026-12-08T22:01:42+08:00"
+        },
+        "docs/RND-F3-IMPLEMENTATION-PLAN.md": {
+            "size": 3015,
+            "sha256": "812e5383cbfd4022415c1775b18cfe29fbce2025536cf17d9d32eeb2a1408d58",
+            "mtime": "2026-12-09T10:10:41+08:00"
+        },
+        "docs/RND-FUNCTION-MATRIX-FINANCE-CONCEPT.md": {
+            "size": 8657,
+            "sha256": "f174a9ca8236d950cad2ecea1fb6750979c9e2304fd19f5a58a7593f91ab0c8a",
+            "mtime": "2026-12-08T16:34:31+08:00"
+        },
+        "docs/RND-GATE-GOVERNANCE-AUDIT-95.md": {
+            "size": 3608,
+            "sha256": "2395c4ad5c0d56e8f450e64c7382fdd824bd38498b30130ff2a97e06b00ae84c",
+            "mtime": "2026-12-08T20:43:26+08:00"
+        },
+        "docs/RND-GATE-STRICT-MODE.md": {
+            "size": 3264,
+            "sha256": "3307bfb05c1776e5c4d044f1e5331e7ccc1f956a07f93cceabee8e36b2fd9365",
+            "mtime": "2026-12-08T21:57:03+08:00"
+        },
+        "docs/RND-GOVERNANCE-WEEKLY-SOP.md": {
+            "size": 4174,
+            "sha256": "d7c22b2ca41923b8b00dc7733bb211b6d2b4d698c3767e24a80581d20252d3f1",
+            "mtime": "2026-12-08T17:27:53+08:00"
+        },
+        "docs/RND-HEALTH-SCORE-CONTRACT.md": {
+            "size": 1760,
+            "sha256": "7ba5b8528b214f0f195616c0001c829f764e57d20b8acdee6bec57198e3b2e84",
+            "mtime": "2026-12-08T19:14:06+08:00"
+        },
         "docs/RND-INDUSTRY-LIFECYCLE.md": {
             "size": 18705,
             "sha256": "4124dbb4852a5f4044a46c6629def372789b3c6c786d551c307b9c86ba833b4a",
@@ -6441,15 +6796,85 @@
             "sha256": "66c15149c30655ace1e0dfee6b5dda2fed53c935aa2fceb06269c95c867e3d89",
             "mtime": "2026-12-07T11:28:46+08:00"
         },
+        "docs/RND-MANIFEST-AUDIT-58.md": {
+            "size": 1415,
+            "sha256": "8e71178ebfd53bfda83907b59e6e9abb3b7db3c787272f0a3ed1157582df7429",
+            "mtime": "2026-12-08T14:59:04+08:00"
+        },
+        "docs/RND-MATRIX-AUTHZ-PLAN.md": {
+            "size": 3057,
+            "sha256": "f9ed5686060dad59f89306013e0f034486078c6222e6aaeff6e8f09075043f78",
+            "mtime": "2026-12-08T13:11:56+08:00"
+        },
+        "docs/RND-MYSQL-MIGRATION-BATCH-PLAN.md": {
+            "size": 2123,
+            "sha256": "fa7b3cd139fd51e7b1d734ad0a5456a86db02645d459aa65ac9ffc73e0595f38",
+            "mtime": "2026-12-09T06:19:22+08:00"
+        },
+        "docs/RND-MYSQL-RELEASE-CHECKLIST.md": {
+            "size": 4802,
+            "sha256": "ea918c08387a4d0732088d7ae7aedc2b97bd0c4ad8db1e4d28103a034c7a6cad",
+            "mtime": "2026-12-09T02:18:20+08:00"
+        },
         "docs/RND-NOTEBOOK-ODM.md": {
             "size": 8377,
             "sha256": "e9aeb6f6a55cb96845fa1bbc9b68b7a5a08982cda9b78aa9573635b10bccc7ef",
             "mtime": "2026-12-07T15:26:08+08:00"
         },
+        "docs/RND-PROGRAM-ROADMAP.md": {
+            "size": 3861,
+            "sha256": "569d22f5c42d0b80d4b9a6cfcdeca4ed64c0c3581aa1cb3f1f4d780f77481f0d",
+            "mtime": "2026-12-08T18:49:39+08:00"
+        },
+        "docs/RND-PROJECT-MANAGEMENT-AUDIT-87.md": {
+            "size": 4556,
+            "sha256": "87126c26153aa626e812c5f942f88eab0a45546fd8ed231686de739aa6dcb4ec",
+            "mtime": "2026-12-08T19:32:47+08:00"
+        },
+        "docs/RND-RELEASE-READINESS-REVIEW-70.md": {
+            "size": 2365,
+            "sha256": "eb06a0c7cf4f7a608bfa61c14412e2f8b1404421ab3fb72b051a70932ea75807",
+            "mtime": "2026-12-08T16:16:14+08:00"
+        },
+        "docs/RND-RELEASE-READINESS-REVIEW.md": {
+            "size": 2346,
+            "sha256": "837fd02bdaaa09ad9dd290f48731e9ebb1f71fe4e7bf0a16a00affe9a2721005",
+            "mtime": "2026-12-08T13:17:13+08:00"
+        },
+        "docs/RND-REQUIREMENT-AUDIT-50.md": {
+            "size": 1703,
+            "sha256": "6cfed4ffe79603af9e998e320b8c37a8ff25da5bfb5e905cd7a48997dc738377",
+            "mtime": "2026-12-08T14:04:57+08:00"
+        },
+        "docs/RND-SIGNOFF-DECISIONS.md": {
+            "size": 2526,
+            "sha256": "e8dd19a5ada44ee5a4f7bf3562be2ea6b5dcaf06b2cb6c3df71c35e58a83fa42",
+            "mtime": "2026-12-08T20:10:31+08:00"
+        },
+        "docs/RND-STRICT-DEPLOYMENT.md": {
+            "size": 1492,
+            "sha256": "cd2d239ed533e60fb37efb3acc6fd5183931f2a171094a90af27104f94464df5",
+            "mtime": "2026-12-08T21:56:57+08:00"
+        },
+        "docs/RND-TECH-DEBT-AUDIT.md": {
+            "size": 2769,
+            "sha256": "3b909cf668b33a34438317911de4cd7fb36d4b8e9112ff5b5481426bf5f4bde5",
+            "mtime": "2026-12-08T16:57:36+08:00"
+        },
         "docs/RND-TEST-MATRIX.md": {
             "size": 29538,
             "sha256": "8fdc191efe55eae9f6f8edc5a3129b9880c07916d9ad0ddd462d92b7eb6df358",
             "mtime": "2026-12-07T15:26:08+08:00"
+        },
+        "docs/RND-TEST-SILENT-FAILURE-AUDIT.md": {
+            "size": 4752,
+            "sha256": "bf9bcc78cc81ef7e9fed8c8d7cffab10db8afc6e786884be96c81dd4ceff09cb",
+            "mtime": "2026-12-09T10:02:26+08:00"
+        },
+        "docs/RND-UI-PROCESS-OPTIMIZATION-82.md": {
+            "size": 6333,
+            "sha256": "6a29fddf526fe3d1d4a19af4c93b726e71061970aba4ad0a3d78a8bc73261412",
+            "mtime": "2026-12-08T18:35:33+08:00"
         },
         "docs/RND-V2-ARCHITECTURE-REVIEW.md": {
             "size": 18538,
@@ -6484,7 +6909,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-07T21:40:38+08:00"
+            "mtime": "2026-12-09T10:24:08+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -7732,9 +8157,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/TRACEABILITY.md": {
-            "size": 17927,
-            "sha256": "df45551ab5015b053f5b7ab64006674c5dcded282c8a805414e312b7e77bf934",
-            "mtime": "2026-12-07T21:15:47+08:00"
+            "size": 66208,
+            "sha256": "96abb4c93af2eab3f89c5a7b133f29477a7f128d8935cea2a63db283571ade67",
+            "mtime": "2026-12-09T10:23:23+08:00"
         },
         "docs/TRADE.md": {
             "size": 1781,
@@ -8006,6 +8431,16 @@
             "sha256": "af7a82dac89fec6cfed2a9dddcea326488cf51dc8b598d80faec4268613a364b",
             "mtime": "2026-11-26T14:09:50+08:00"
         },
+        "docs/fixtures/finance-history.example.json": {
+            "size": 301,
+            "sha256": "86ba4df07e169932b0f63183dfac637aa6c8f26cb1d67a930fb4c5de9810443c",
+            "mtime": "2026-12-08T15:34:04+08:00"
+        },
+        "docs/fixtures/hardware-payload.example.json": {
+            "size": 2149,
+            "sha256": "f4a491982fec7fd0bb22b8e9148b5b52312b1b0adbdcbe92e9603a604aa34fcb",
+            "mtime": "2026-12-08T15:58:37+08:00"
+        },
         "framework/AppLog.php": {
             "size": 2157,
             "sha256": "866b8562b30fb48e157ea993f266597a2eaa454e6170c7c492a690f46356e69d",
@@ -8047,9 +8482,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "framework/CuiSidebar.php": {
-            "size": 14081,
-            "sha256": "cb47daf6e8b26922d5035a377286032bda02fd00bbefdb76debdc669a0d3a5fe",
-            "mtime": "2026-12-07T21:14:28+08:00"
+            "size": 14207,
+            "sha256": "c5fbf389e8d8d8576acb44b813b676b45977e4ed8c20137a6e376baca407416a",
+            "mtime": "2026-12-07T22:32:18+08:00"
         },
         "framework/CuiTheme.php": {
             "size": 974,
@@ -8103,8 +8538,8 @@
         },
         "framework/components/CuiEmpty.php": {
             "size": 496,
-            "sha256": "1e59cc03913d44bd047a788bda09faabc18fb17a901ed87239cf08f7466d658f",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "sha256": "b962f9a803117ac19692e56ddea2f2f9382f3760ba503d8405de09fca69f9d24",
+            "mtime": "2026-12-09T05:01:47+08:00"
         },
         "framework/components/CuiField.php": {
             "size": 2743,
@@ -8162,9 +8597,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "framework/components/CuiTable.php": {
-            "size": 1938,
-            "sha256": "610df9ee70db1586562a5855cf93ee5a8922bdb9397d7246355a277431ad90b9",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 2050,
+            "sha256": "9f6844f5d841799ca2d3896bab758a7dbe947c8293439b46721b865d4e9a1fb4",
+            "mtime": "2026-12-08T23:07:05+08:00"
         },
         "framework/components/CuiUploader.php": {
             "size": 1711,
@@ -8207,9 +8642,9 @@
             "mtime": "2026-12-01T15:24:33+08:00"
         },
         "i18n/locales/en-US.php": {
-            "size": 8925,
-            "sha256": "e9f54538855a13fb2e11b75115610a47bc893347d386d6bc5dfe3e5ddb082e1f",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 8976,
+            "sha256": "e4a8c1dafa0961b67c9f76fd8a92981b2c89a06c65d66504f6259562f6779857",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/es-ES.php": {
             "size": 1116,
@@ -8217,59 +8652,59 @@
             "mtime": "2026-12-01T09:15:19+08:00"
         },
         "i18n/locales/extra/ar-SA.php": {
-            "size": 8836,
-            "sha256": "64c1ff4020c0f6de9f30efa5100cbec67e9801cfb85313d33452858b87a3cf6e",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 8892,
+            "sha256": "221ce476a07c2805e2167e89a52fbe636a781756cd884c5ae276bacad22d4d51",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/de-DE.php": {
-            "size": 6517,
-            "sha256": "74a93ac7316d768e5505184a3a67c59aac8a0cc596fdc42e08261a4bcf52f66e",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 6566,
+            "sha256": "83a9ff4c1275363cda19da23fd6869a4110a53dcedc47bbc720fc630ea26c23d",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/es-ES.php": {
-            "size": 7867,
-            "sha256": "358c588676cc1ecb9f4580be25b35b4e88663695ea1e8d176633593d7a40f86a",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 7922,
+            "sha256": "1e4d2f35de5cc372615f34984499a0f421cbe5bb2d885f6c435144aae37023f6",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/fr-FR.php": {
-            "size": 7779,
-            "sha256": "932b76c19d56a00f30615993768d1e7e41ad1a45a77b16a65b9bd11ed9240e78",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 7830,
+            "sha256": "309940554efc74178e32638c606066be23240813fb01233799e211903bb050ee",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/hi-IN.php": {
-            "size": 10806,
-            "sha256": "23f7e58e8531b3193a762a3cad58057247f07672c931c5d03a0a216bb90f450c",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 10888,
+            "sha256": "1e14d53ae60aa211d87e60819019d069dcc309512d83666c88a40cab6fd19eb9",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/it-IT.php": {
-            "size": 7554,
-            "sha256": "8c5a8e44913a74fda0ed434c01101b212a066be5cc5deffcc08c9e9fbd6b6b63",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 7606,
+            "sha256": "bdca6de8476202b83bdac2e07547689e06d78b163628106971b3111e6f3d708c",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/ja-JP.php": {
-            "size": 7535,
-            "sha256": "8f6ec2679a2744712282b6990f2f9ec64d7c7aaea5f7f98299796ab19b6b4049",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 7592,
+            "sha256": "09ce0d5cc7b52aa2bb7caffbc3f0e65a9778e36e3cde22711f7de735f95b0c94",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/ko-KR.php": {
-            "size": 6565,
-            "sha256": "e2cfdace7e3de380cc583e8971f07411fc5c100bbe03ddea296f8371b8a4b669",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 6614,
+            "sha256": "97c8683c3dcba879530c87393effa131c73cf16a28870b4641a1a20eeda4b5a8",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/pt-BR.php": {
-            "size": 7679,
-            "sha256": "b2b33fa7813ab0325dbab4e33042dbf2f2d9c30f691f8525e423d062f2fa4f98",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 7734,
+            "sha256": "9ff5fe8a90eb15c4bb1efc8efdba90e6f7c868c5706753ffc368c8c68ca0665b",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/ru-RU.php": {
-            "size": 9770,
-            "sha256": "3635510818ef503981b087a80ee24e10ee733f2293c67c9641b8c40f4f9c3a90",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 9846,
+            "sha256": "1fbd6101630576bed441dc27acefa92295363f1b130e58e99448e5238b1fb177",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/extra/zh-TW.php": {
-            "size": 7458,
-            "sha256": "9dcb73e42a5986e058dc560709c14136acdcfe2b1afdf65d4285428808644aa2",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 7503,
+            "sha256": "034a7f2cfe88532d6ca77dad3bba21412ae1da3bd4aa8d6c32614267a89ae7ec",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/locales/fr-FR.php": {
             "size": 1130,
@@ -8307,19 +8742,19 @@
             "mtime": "2026-12-01T09:15:19+08:00"
         },
         "i18n/locales/zh-CN.php": {
-            "size": 9305,
-            "sha256": "3d5bc7ca4fc01bd980031e44fb0d600c7d7685a5dd2644e18cb3ae19beec0c04",
-            "mtime": "2026-12-07T21:15:08+08:00"
+            "size": 9350,
+            "sha256": "0c0c45d7b2fd8de01e2fe524a6ed5cce83cd3015a8dba74d084b54ab2c3fb7a7",
+            "mtime": "2026-12-07T22:32:24+08:00"
         },
         "i18n/phrases/ar-SA.php": {
-            "size": 245144,
-            "sha256": "b8e41dd15a33a30c39cf165858cc3d76e6a3c3f144d6f8cc8fb2e6b1fa001f69",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 257048,
+            "sha256": "38ce83677cd678ae38d41b4d0a51455f45649e4d2d78b40ddd3a40dfc9913043",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/de-DE.php": {
-            "size": 213119,
-            "sha256": "8d31950404e61d352a691606a8e152abedf27dc216d0a9a586529bcbba7b3490",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 225266,
+            "sha256": "c4254e92c28897e7dbd0eb4da98db00141f2a4aaec245e9c1343a862ad266b53",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/en-US.php": {
             "size": 80884,
@@ -8327,39 +8762,39 @@
             "mtime": "2026-11-30T22:33:26+08:00"
         },
         "i18n/phrases/es-ES.php": {
-            "size": 218245,
-            "sha256": "e34d1136644895bfe360692e69af4b555016054786cca742f0ee950bcd591d45",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 230379,
+            "sha256": "e7ca0564e7fd2a9221d013b90a15bd0348d7f31b8bc365785a4701b3a8293d61",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/extra/en-US.php": {
-            "size": 128032,
-            "sha256": "c5d7668fc5af7c68e8ba9f8e439e6e31dcfe3affd80a9be7f7ef66c28f7d77c5",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 140978,
+            "sha256": "d8193530d056ec034f582d962127fccb8e8c2224406799459e697ec72c6f4352",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/fr-FR.php": {
-            "size": 219680,
-            "sha256": "ee575aacb18b5d64e22bf3f75ab4022b671717582088bfbbad2e4915004e69da",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 231817,
+            "sha256": "95799ec4e1f8277bf6d23d70cac8685c5ba3c94e40cb8638f041904e5c644968",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/hi-IN.php": {
-            "size": 297233,
-            "sha256": "054a1c9a9bae2d41299b11a31c3330beccc034d30a00662dd2a8008fbd019ba8",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 308877,
+            "sha256": "512908efdd90210872cfcbdc0309543ab3fe86bf904f3eca45b2e3adf5b0248b",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/it-IT.php": {
-            "size": 215769,
-            "sha256": "fe7e97b9ffaa526d7f54c690cf787cf9b12829674250c6d831e514862d383209",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 227909,
+            "sha256": "4fc04f4d7f400dd2b8992b03494ad884b5fb3f52250c3a13d88218b9e28d4fd7",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/ja-JP.php": {
-            "size": 218242,
-            "sha256": "53b2e72415eb17439f372ead3623cfe2fc01a0df54777d77558d5b5820658003",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 230348,
+            "sha256": "ab5bf8d3afa4d69b4bf691cb9be8e1ac7b6a195c66dec0c7eaa63263fe36b549",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/ko-KR.php": {
-            "size": 208513,
-            "sha256": "4e0a02a336c6acc4ccee64003b833fe0042aa19ab76421bbde29f0d877ae24e5",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 220694,
+            "sha256": "c2742102b6394d1718d5d2ebd431ea0bed6b3e970c63bf31d1a6ed3d998616c5",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/patterns.en-US.php": {
             "size": 2983,
@@ -8367,19 +8802,19 @@
             "mtime": "2026-11-30T21:45:14+08:00"
         },
         "i18n/phrases/pt-BR.php": {
-            "size": 215255,
-            "sha256": "c8c09f4d261d1fa4af749a5cbb7772f9c5cf8dbdb9189ba04e583cda85b58a2c",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 227385,
+            "sha256": "ca16dabc434ce6fe4702d6679a29cc0441b36b2c35804a9f2dcca8131d599f5e",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/ru-RU.php": {
-            "size": 272391,
-            "sha256": "11a5febc3b444aeb611ed1a0ae931cd9f7fe3f7244ffc5caeab634a885ebe276",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 284225,
+            "sha256": "7ac7dd31e4aea7a8aad0d53fe0fd1871792c710eb8a20f9aa42758d40a215e85",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "i18n/phrases/zh-TW.php": {
-            "size": 190609,
-            "sha256": "9b4f3afa6cf214061654a1fe5128d26bd35d7f0fafdb9e6d92a6b55cfb8a8c21",
-            "mtime": "2026-12-07T22:11:44+08:00"
+            "size": 202841,
+            "sha256": "13b07745c43ccf4fc0705eea0993217adaaac62b572218d44fd82c521d16ba84",
+            "mtime": "2026-12-09T10:28:00+08:00"
         },
         "public/.htaccess": {
             "size": 138,
@@ -8387,34 +8822,34 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 149253,
-            "sha256": "910f44e0508c40813d88de962db8caa155742f4299d799ec8e577dbd37e6d09f",
-            "mtime": "2026-12-01T20:46:43+08:00"
+            "size": 149661,
+            "sha256": "de4180ae4ece0da5a160fc72ccb26c16a858d41b248cd647454f9b31dbfb6fd8",
+            "mtime": "2026-12-09T09:52:53+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
             "sha256": "f7e8848a6f5a6bfc84480a3eca16fa62103667a2c2da5207a46480945830686b",
-            "mtime": "2026-11-27T10:33:53+08:00"
+            "mtime": "2026-12-09T09:52:53+08:00"
         },
         "public/assets/css/app.source.css": {
-            "size": 67664,
-            "sha256": "51e4bde2c7eafb76f743bc160fa01409e269b9e34a67baa7d49f31592e0b7cf2",
-            "mtime": "2026-11-27T10:33:36+08:00"
+            "size": 67712,
+            "sha256": "46d157ebc8a219411cf61e84122ddb958bb7dab71504163e6b526157e914e5de",
+            "mtime": "2026-12-09T04:36:06+08:00"
         },
         "public/assets/css/i18n.css": {
             "size": 3172,
             "sha256": "c700099fe3a56ef180bfcffde4bbe300ead25ec70d345267a130303aa63ffe51",
-            "mtime": "2026-11-30T19:07:34+08:00"
+            "mtime": "2026-12-09T09:52:53+08:00"
         },
         "public/assets/css/role-avatar.css": {
             "size": 5544,
             "sha256": "91590e671d39e869b3e2195db7d0321eaa9e5e56d5e936828872c8f01181050d",
-            "mtime": "2026-12-01T20:24:22+08:00"
+            "mtime": "2026-12-09T09:52:53+08:00"
         },
         "public/assets/css/spec-facets.css": {
             "size": 10390,
             "sha256": "df693ac8a01bfceb675ff6dd2faecacdc1eba15e86940be6b727e39429606917",
-            "mtime": "2026-11-28T22:36:41+08:00"
+            "mtime": "2026-12-09T09:52:53+08:00"
         },
         "public/assets/img/app-icon.svg": {
             "size": 296,
@@ -8467,14 +8902,14 @@
             "mtime": "2026-11-26T11:15:16+08:00"
         },
         "public/assets/js/app.js": {
-            "size": 109663,
-            "sha256": "8782071410870118c2d6de0ca4774372c1bdc6b0964a1d74b01b438a08faa0a6",
-            "mtime": "2026-12-01T17:02:01+08:00"
+            "size": 110519,
+            "sha256": "f173625b8df1c9e790547d1f591f2dc07b50295f02e3384da791c4dfdb0ccc90",
+            "mtime": "2026-12-09T09:52:53+08:00"
         },
         "public/assets/js/commerce.js": {
             "size": 849,
             "sha256": "c206fe92c8d29ba332101a690e7d5b4406a32a1f34092dc70a1a7eef4b241385",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "mtime": "2026-12-09T09:52:53+08:00"
         },
         "public/assets/js/demand-chunk-upload.js": {
             "size": 3195,
@@ -8492,9 +8927,9 @@
             "mtime": "2026-11-25T22:20:26+08:00"
         },
         "public/assets/js/trade.js": {
-            "size": 48051,
-            "sha256": "218a09fe2e203c93154e82ff692e1868a12cfd0b4f6a27f50871240c7aa75063",
-            "mtime": "2026-11-26T19:45:41+08:00"
+            "size": 48135,
+            "sha256": "abca221abd971c1b9b15a50c40562b0fb651b7b691dd3584603ebccb46358d19",
+            "mtime": "2026-12-09T09:52:53+08:00"
         },
         "public/index.php": {
             "size": 105,
@@ -8732,9 +9167,9 @@
             "mtime": "2026-11-30T19:10:52+08:00"
         },
         "tests/batch18-price-comparison.php": {
-            "size": 18241,
-            "sha256": "bfce3e877432e5fedda740c9667bb810c67115e9a917d49e2c5d2074bea973c5",
-            "mtime": "2026-11-26T18:51:26+08:00"
+            "size": 18497,
+            "sha256": "c67a887668717fa965581ec08963cba02dce874833e72afa0f706c34a8736086",
+            "mtime": "2026-12-09T01:06:37+08:00"
         },
         "tests/batch18-purchase-requirement.php": {
             "size": 28135,
@@ -8742,9 +9177,9 @@
             "mtime": "2026-11-30T19:10:52+08:00"
         },
         "tests/batch18-rfq-quote.php": {
-            "size": 33287,
-            "sha256": "13009b541e364b281c6c562bc8a8c6713fc495dba2f6eb176b565ee68b1ae738",
-            "mtime": "2026-11-30T19:10:52+08:00"
+            "size": 33543,
+            "sha256": "d1dbb963f55a16f6f8dcc6fb90d43bd8a57fff87b1123223b044c8da4c6aa957",
+            "mtime": "2026-12-09T01:06:37+08:00"
         },
         "tests/batch19-contract.php": {
             "size": 29297,
@@ -8976,6 +9411,11 @@
             "sha256": "875704e80ecb4f33d3eaf737a889224b63e1192238e3ae774051b0b424a9bc84",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/csv-safe.php": {
+            "size": 2087,
+            "sha256": "26191c16040a1efc6fe77b3dbffe0989389469dd42c8efd289a83f2e6db578ce",
+            "mtime": "2026-12-09T04:05:44+08:00"
+        },
         "tests/data-consistency.php": {
             "size": 3199,
             "sha256": "fa5c362df6f9d4a26e49f6294b035df5fa330c7e4352dfe56d8c35679386c82c",
@@ -9015,6 +9455,11 @@
             "size": 3542,
             "sha256": "e705ff2a8b7affb38bc50d72182929c841a9732e643eabbc64468fcb3890b1d6",
             "mtime": "2026-11-29T10:17:54+08:00"
+        },
+        "tests/db-pending-report.php": {
+            "size": 1120,
+            "sha256": "27bdd1f6e9c1b90f9a8ac38b742ff77bc4effea523f340971c0010d17a6b1e94",
+            "mtime": "2026-12-09T02:22:57+08:00"
         },
         "tests/db-php-consistency.php": {
             "size": 3718,
@@ -9137,19 +9582,29 @@
             "mtime": "2026-11-29T01:39:17+08:00"
         },
         "tests/file-preview-browser.mjs": {
-            "size": 15066,
-            "sha256": "d1654bd97e90bdc253416691988735ee48028b6e3715a29a51634795219df4fb",
-            "mtime": "2026-11-28T21:21:16+08:00"
+            "size": 15577,
+            "sha256": "56ad81f2201909b84be601427075951645cedd8f121226551c31ae8d0655b99e",
+            "mtime": "2026-12-09T01:47:32+08:00"
         },
         "tests/file-preview-browser.php": {
             "size": 11588,
             "sha256": "155a7af9a9c34d77c7bfb06daa5dcb182a7eff2bccf49049346b2ea0de595158",
             "mtime": "2026-11-28T21:21:13+08:00"
         },
+        "tests/file-raw-audit.php": {
+            "size": 1137,
+            "sha256": "fb1126052d484a4aac90ae90209251d9ef378c3c20da097935f2bd498505b9af",
+            "mtime": "2026-12-09T04:31:10+08:00"
+        },
         "tests/file-upload-wiring.php": {
             "size": 1029,
             "sha256": "4ff47ac64404826b2724a79762512d9c366cdbf96fae124f77f1e51b56da2177",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/finance-object-authz.php": {
+            "size": 1987,
+            "sha256": "471c3442dd5c0ac06fc2f539432f821fdb4213848a06f113d20b76e268229351",
+            "mtime": "2026-12-09T04:41:48+08:00"
         },
         "tests/finance-statements-page.php": {
             "size": 1064,
@@ -9287,19 +9742,19 @@
             "mtime": "2026-12-07T21:34:59+08:00"
         },
         "tests/laptop-npi-integration.php": {
-            "size": 20178,
-            "sha256": "05353ad848441eeea77fa25ad1a6d1c81acb1837267e3e988a2780446ab9ceb4",
-            "mtime": "2026-12-07T21:28:44+08:00"
+            "size": 20746,
+            "sha256": "26ea41f3fff97d9919f6e70f9f0a90dc784cc6b7edbc9d4ce5c81b15f5eb7c0a",
+            "mtime": "2026-12-08T14:52:55+08:00"
         },
         "tests/laptop-npi-pages.php": {
-            "size": 26795,
-            "sha256": "ceaf8998bf220ba9dadd1be66d94d823095ac1e877d10ed87a24555cf1ca97ad",
-            "mtime": "2026-12-07T21:29:14+08:00"
+            "size": 30186,
+            "sha256": "cfbef852cf2a7ff5742ffd15a58beab36aeba91ac9de21a58a8bf3f826a729bc",
+            "mtime": "2026-12-09T06:00:30+08:00"
         },
         "tests/laptop-npi-repository.php": {
-            "size": 35940,
-            "sha256": "0808ddf209af372405f3e36718f90842a55718398cebc9b69f11d3f061be8131",
-            "mtime": "2026-12-07T21:20:01+08:00"
+            "size": 39540,
+            "sha256": "1a498593474520ba4460a0b5f965b2790247efbf8b4fc21433726a4fa10bce80",
+            "mtime": "2026-12-08T21:23:30+08:00"
         },
         "tests/lead-model.php": {
             "size": 2466,
@@ -9307,9 +9762,9 @@
             "mtime": "2026-11-29T03:52:02+08:00"
         },
         "tests/ledger-posting.php": {
-            "size": 2316,
-            "sha256": "eabf300a3ad7ffbb17d0c00df8463a365b8c0a0a5996e06f58166defd5b114ab",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 2423,
+            "sha256": "9f0d68accbae860002913ba76b7698b5e098f654333731ee1afb9ddf4792483f",
+            "mtime": "2026-12-09T01:06:22+08:00"
         },
         "tests/legacy-parts.php": {
             "size": 2407,
@@ -9416,6 +9871,11 @@
             "sha256": "6f8e968686a2d64811788296e84f651396cf97e5393684964145e615ef8e46a5",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/npi-decision-policy.php": {
+            "size": 1921,
+            "sha256": "3487e9e53b1f708208ce54142ef16e03cd5d72bb5db27e0c0b83b483a33e538f",
+            "mtime": "2026-12-08T20:21:44+08:00"
+        },
         "tests/offsite-backup.php": {
             "size": 1266,
             "sha256": "4880dfef8c62085e70bb9fec77972e00c5e57c192bc337a326cf56cf5d512111",
@@ -9512,9 +9972,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/payment-refund-approval.php": {
-            "size": 3451,
-            "sha256": "293e405d8c13e552d8b25eeddd7922fa6c887b98c672eda67ddc048000fcb140",
-            "mtime": "2026-11-26T10:34:05+08:00"
+            "size": 3558,
+            "sha256": "8dd7c7c12a89e45dfdfa4a6801e76ca4b1940040c694d0bd11a281a593dbdfbc",
+            "mtime": "2026-12-09T01:06:22+08:00"
         },
         "tests/payment-sandbox.php": {
             "size": 2762,
@@ -9641,6 +10101,11 @@
             "sha256": "d5872b0b04803568f461ba0c71f018440e3a067aaefd1769d6e70038b3611566",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/release-manifest-audit.php": {
+            "size": 2863,
+            "sha256": "1acd1d7d5849fa5f2fdbe1fe4642bc7a23f03c9c101bd36427eae6b2daea9d69",
+            "mtime": "2026-12-08T14:58:55+08:00"
+        },
         "tests/reputation-live.php": {
             "size": 3484,
             "sha256": "724da1f02e033950118aaf8fc9442705a6905ff34abda0a73795da3618224764",
@@ -9686,10 +10151,105 @@
             "sha256": "6ed688673478cacecb5eca3bea179ef41d29a2c0fd2db8f2056db16564289080",
             "mtime": "2026-11-28T18:44:26+08:00"
         },
+        "tests/rnd-authz-plan.php": {
+            "size": 1977,
+            "sha256": "88b0a73aeaf3d8d1ed2b669109f2361ade0e44173740b7bb29e7fec89aff5476",
+            "mtime": "2026-12-09T03:09:52+08:00"
+        },
+        "tests/rnd-claim-verification.php": {
+            "size": 2762,
+            "sha256": "06d0657c8404876ce588ddbd387aacb4f70378d9670320c9051e69c75ffe0d34",
+            "mtime": "2026-12-08T23:33:10+08:00"
+        },
+        "tests/rnd-cli-robustness.php": {
+            "size": 1793,
+            "sha256": "53bbfdbb81ffbd25dc324e1d7399025a8ad79614fa0dbadfb2c176289ff68881",
+            "mtime": "2026-12-09T00:46:37+08:00"
+        },
         "tests/rnd-domain.php": {
             "size": 29849,
             "sha256": "39970e15babfce501879e9ab694c85845b1f16f47bc079cbdbe11fa8e864edf2",
             "mtime": "2026-12-07T11:27:05+08:00"
+        },
+        "tests/rnd-event-chain-head-mysql.php": {
+            "size": 2684,
+            "sha256": "4cd3a85d5cee2c03399e95aa7f975976801df3671bde7120f23f3935c90e3fb7",
+            "mtime": "2026-12-08T21:56:57+08:00"
+        },
+        "tests/rnd-event-chain-head.php": {
+            "size": 5635,
+            "sha256": "db7e4413e0aea8c2774b4695c3d1169ad73ce22192a8ccf67b90e789ebdddbcf",
+            "mtime": "2026-12-09T00:46:37+08:00"
+        },
+        "tests/rnd-event-head-init.php": {
+            "size": 3627,
+            "sha256": "7990779c5cedd91950d73057df43a2d13b802225380218f6c8daba87c8a9c3ba",
+            "mtime": "2026-12-08T23:01:59+08:00"
+        },
+        "tests/rnd-excellence-artifact-digest.php": {
+            "size": 1542,
+            "sha256": "482ecc4c06174c46f47fd9ea6d16119de23bb989e3eb9d31abfd07cedb68bbcc",
+            "mtime": "2026-12-08T03:03:51+08:00"
+        },
+        "tests/rnd-excellence-contract.php": {
+            "size": 35263,
+            "sha256": "86ee02dc7ed8a41c8029bb2a73fab2cfde5b21fdce4bc203f4812bbac8f10bc3",
+            "mtime": "2026-12-08T01:20:25+08:00"
+        },
+        "tests/rnd-excellence-db-e2e.php": {
+            "size": 5886,
+            "sha256": "581730cbc0b0b84fb73bcd1219ef1bd2c23fae6bbc508918cf48c0410ed4eeba",
+            "mtime": "2026-12-08T10:25:35+08:00"
+        },
+        "tests/rnd-excellence-domain.php": {
+            "size": 58339,
+            "sha256": "83e458dba53fd6a298c9d8736691869fc9f1febc7a6187028f84b671de9e8e60",
+            "mtime": "2026-12-07T23:54:28+08:00"
+        },
+        "tests/rnd-excellence-hardware.php": {
+            "size": 11377,
+            "sha256": "0952b498156c6c50fff9901045a8e92a18cc3765331ccd76c11576c40a53b9f9",
+            "mtime": "2026-12-09T06:34:02+08:00"
+        },
+        "tests/rnd-excellence-healthcheck-e2e.php": {
+            "size": 3156,
+            "sha256": "a6a20e673e736664e340d18b1ee1cfdd0dbc2cade3d615ca02def5be7c7d7a85",
+            "mtime": "2026-12-09T00:22:19+08:00"
+        },
+        "tests/rnd-excellence-healthcheck-json.php": {
+            "size": 1889,
+            "sha256": "45960bdab24f248140103f8be7ad9e618b6f684bb3f4ffb970ca0fbb9653b9d5",
+            "mtime": "2026-12-08T02:35:31+08:00"
+        },
+        "tests/rnd-excellence-integration.php": {
+            "size": 53670,
+            "sha256": "bfb333410121fe79f46cbeb167e9fc03054e608415437e88450027462dc63554",
+            "mtime": "2026-12-08T21:18:49+08:00"
+        },
+        "tests/rnd-excellence-pages.php": {
+            "size": 66947,
+            "sha256": "e742f62a163ac39abf203b19a7b3ea00385399def3feb3129db34b1e4e0d33d1",
+            "mtime": "2026-12-09T10:23:23+08:00"
+        },
+        "tests/rnd-excellence-release-readiness.php": {
+            "size": 4034,
+            "sha256": "afcd9ea2a5a6208c838b008026ad88f1fb8f111ca94f5da4e6ffd892e1b75d46",
+            "mtime": "2026-12-08T02:26:14+08:00"
+        },
+        "tests/rnd-excellence-repository.php": {
+            "size": 37669,
+            "sha256": "e3eb600dafed5708c5ad7001179da3852bf40373fe2e752b573f5395a58da0ca",
+            "mtime": "2026-12-08T17:41:05+08:00"
+        },
+        "tests/rnd-export-audit.php": {
+            "size": 2625,
+            "sha256": "74bc1014b29e601617adc20edaf36a26a52f459bade32d177ca88c53578127e5",
+            "mtime": "2026-12-09T05:07:03+08:00"
+        },
+        "tests/rnd-f3-status.php": {
+            "size": 1424,
+            "sha256": "c36177e710c8c3207fefe95de4bb01732cc8cf9578203e7099a66360c60ae1d1",
+            "mtime": "2026-12-09T10:10:33+08:00"
         },
         "tests/rnd-final-items-db-e2e.php": {
             "size": 6729,
@@ -9702,14 +10262,119 @@
             "mtime": "2026-12-07T15:17:38+08:00"
         },
         "tests/rnd-final-items-pages.php": {
-            "size": 22811,
-            "sha256": "85198439a67af2fc4d17afe91eafe80f65f8f0617383a171d0cfaede34d932ed",
-            "mtime": "2026-12-07T15:17:31+08:00"
+            "size": 22847,
+            "sha256": "898afde37d808fd02d2183374181379805449e82027e64845f03b4f1bed15b93",
+            "mtime": "2026-12-09T06:05:20+08:00"
+        },
+        "tests/rnd-finance-page.php": {
+            "size": 3263,
+            "sha256": "f0d05f112cf27b2657b453a955eafa4a18b119896f7692dce23378e1f7cd7313",
+            "mtime": "2026-12-09T10:14:50+08:00"
+        },
+        "tests/rnd-finance-validate.php": {
+            "size": 1509,
+            "sha256": "e01e16e8df2d027c0112b27672b7faa0ac39aba0b1d1fedc636ad5e44f4be232",
+            "mtime": "2026-12-08T15:28:21+08:00"
+        },
+        "tests/rnd-function-matrix-pages.php": {
+            "size": 22743,
+            "sha256": "4632553f401ac1300eccc70e3aa8d4efcb6dab99c97f1e24d52ca8901fd50226",
+            "mtime": "2026-12-09T10:06:32+08:00"
+        },
+        "tests/rnd-function-matrix-repository.php": {
+            "size": 8036,
+            "sha256": "fa5aecd0e4e21920c237cc106a459d1f8183982e3f1857cbec1679ebaff20d12",
+            "mtime": "2026-12-08T12:23:03+08:00"
+        },
+        "tests/rnd-function-matrix-upgrade.php": {
+            "size": 2700,
+            "sha256": "21f71e3d20aec1f16a8d24fc1d1a57419dcd34735f8fb2c8ebf5a0ed3e63cf20",
+            "mtime": "2026-12-08T17:34:59+08:00"
+        },
+        "tests/rnd-function-matrix.php": {
+            "size": 8953,
+            "sha256": "0053870cb3f8713a3afbbf83109d9837bebd28bcb63b83752cb7f1ca3d002d1c",
+            "mtime": "2026-12-08T13:22:59+08:00"
+        },
+        "tests/rnd-gate-guard.php": {
+            "size": 2872,
+            "sha256": "c89d524b3eb120bcc9b8ef74cb8629d40e2326900bad8aa80789275c3bcecf11",
+            "mtime": "2026-12-08T20:38:09+08:00"
+        },
+        "tests/rnd-gate-preview-unit.php": {
+            "size": 4069,
+            "sha256": "93080c007ae45c5e57d5e633e04aa6de238a2212aa8623d64396f1866232a596",
+            "mtime": "2026-12-08T17:35:26+08:00"
+        },
+        "tests/rnd-gate-preview.php": {
+            "size": 9641,
+            "sha256": "e590376c521084905f21f7ecf19ad245aea9c26ed207f7323c4dd166ff981f3a",
+            "mtime": "2026-12-08T18:04:41+08:00"
+        },
+        "tests/rnd-gate-strict-scan-e2e.php": {
+            "size": 2729,
+            "sha256": "d959bca8ca5d4ce7847f836958818302e4ef784b1c082d89f8217f0b36dda70b",
+            "mtime": "2026-12-09T00:11:47+08:00"
+        },
+        "tests/rnd-gate-strict-scan.php": {
+            "size": 1343,
+            "sha256": "d7080908b7ba49a4e4176a003ffc791d02d16ee60b545e51e000d7fef3ad9c26",
+            "mtime": "2026-12-08T21:52:13+08:00"
+        },
+        "tests/rnd-hardware-validate.php": {
+            "size": 1512,
+            "sha256": "d7103393674814373a8f51ecfc404fbd4e631ad43a4a3ac4d4951a8ed1891031",
+            "mtime": "2026-12-08T15:22:32+08:00"
+        },
+        "tests/rnd-heading-a11y.php": {
+            "size": 1529,
+            "sha256": "25a78743529893220c0f26714fd621ca5b3f7a76cc1b5e22851236e87ceb7fee",
+            "mtime": "2026-12-09T05:01:59+08:00"
+        },
+        "tests/rnd-label-a11y.php": {
+            "size": 2129,
+            "sha256": "f4c925859b3f94ca7eef80cec1f82775893f2f9823345f68bb1828451a50ff66",
+            "mtime": "2026-12-09T05:32:22+08:00"
+        },
+        "tests/rnd-matrix-authz.php": {
+            "size": 1702,
+            "sha256": "f8e656936a5a09a94298d838ad0b85183609e1c071a7d697d867c1acee09e4f9",
+            "mtime": "2026-12-09T04:24:57+08:00"
+        },
+        "tests/rnd-migration-safety.php": {
+            "size": 1273,
+            "sha256": "6a435f17e1d74a193eafb9d7936f851cbb379de36e672cd9df8679a3d05b55fb",
+            "mtime": "2026-12-09T05:37:05+08:00"
+        },
+        "tests/rnd-mysql-window-report.php": {
+            "size": 1306,
+            "sha256": "752c188575bac3768af8910f835ea5fac9576fbec5f426c642486ca8563647c2",
+            "mtime": "2026-12-09T09:58:16+08:00"
+        },
+        "tests/rnd-pagedata-db.php": {
+            "size": 11236,
+            "sha256": "3ec9ebb0b117551384a0678dd0750370e9fb7e1c8e81ef13585daa1e734ae913",
+            "mtime": "2026-12-08T16:28:29+08:00"
+        },
+        "tests/rnd-pagedata-unit.php": {
+            "size": 5281,
+            "sha256": "64c66402dbe434b43b240ca26e76a55ec7626e7c85200422deac8ee58f3d2161",
+            "mtime": "2026-12-08T17:35:37+08:00"
         },
         "tests/rnd-pages.php": {
             "size": 5357,
             "sha256": "77eb04b7ad7b5fe157171a4c361f03e3d39cbaa78d66528d913800440e9fac85",
             "mtime": "2026-12-07T11:28:40+08:00"
+        },
+        "tests/rnd-preflight.php": {
+            "size": 2330,
+            "sha256": "ee0cf9c2fa8b57f5c4bd133d8e2851c541edbfde95a46fc78f1eec4e4f236049",
+            "mtime": "2026-12-08T17:35:37+08:00"
+        },
+        "tests/rnd-program-access.php": {
+            "size": 3570,
+            "sha256": "d50e1c0372e9eb1610a906c4e12ed8ac9fd80ce8c12bbc6a485985cd839d285e",
+            "mtime": "2026-12-09T06:24:05+08:00"
         },
         "tests/rnd-program-domain.php": {
             "size": 87214,
@@ -9717,24 +10382,84 @@
             "mtime": "2026-12-07T15:15:52+08:00"
         },
         "tests/rnd-program-pages.php": {
-            "size": 19041,
-            "sha256": "861c6c925d805880d4011ca9ccd88cf681218ad345a135e7b03b8b7a57ba2a87",
-            "mtime": "2026-12-07T22:12:07+08:00"
+            "size": 23133,
+            "sha256": "6355e77a1a9e9d54e95337e28373b64626d78b10f0987fc61dedf343c477c8cb",
+            "mtime": "2026-12-09T06:00:17+08:00"
         },
         "tests/rnd-program-repository.php": {
-            "size": 35417,
-            "sha256": "865f094f7719119b7c62e8fc0e391f0b8bd7971ec459ae5cbc9e9137d81e107d",
-            "mtime": "2026-12-07T14:59:20+08:00"
+            "size": 41751,
+            "sha256": "5dfa80124890a299fad09da7dce890e126ae26a1a42c4d2ac7c9b1927745b47f",
+            "mtime": "2026-12-08T21:28:11+08:00"
+        },
+        "tests/rnd-program-schedule-e2e.php": {
+            "size": 8133,
+            "sha256": "8d5411b776874233612398737d5a298140371732c4b66705f6875622b448af7a",
+            "mtime": "2026-12-08T19:14:00+08:00"
+        },
+        "tests/rnd-programs-export.php": {
+            "size": 1685,
+            "sha256": "ec33bd8223dab7255db5f99e8204b2abff94219b44cafd3a4e3584d115c5baf0",
+            "mtime": "2026-12-09T10:23:22+08:00"
         },
         "tests/rnd-repository.php": {
             "size": 17532,
             "sha256": "82091c669594ef1c78146c0cc0b89a65061c23111a93ed67330526b45107540e",
             "mtime": "2026-12-07T11:27:27+08:00"
         },
+        "tests/rnd-requirement-audit.php": {
+            "size": 2481,
+            "sha256": "1300cf29a7003560a4b9ee4c76729027420a92f1f1733362fd9c01fa3e78d780",
+            "mtime": "2026-12-09T10:23:23+08:00"
+        },
+        "tests/rnd-signoff-e2e.php": {
+            "size": 5460,
+            "sha256": "a7b00f0874482114186da01669b3243bfee7d74db21300296bf162a09527177b",
+            "mtime": "2026-12-08T20:16:51+08:00"
+        },
+        "tests/rnd-signoff-policy.php": {
+            "size": 2563,
+            "sha256": "2281834472747755dcf8268af716e5a3981689554c8fa702e6fa7dd7b24e81db",
+            "mtime": "2026-12-08T20:05:50+08:00"
+        },
+        "tests/rnd-strict-preflight-e2e.php": {
+            "size": 3266,
+            "sha256": "6d51fb5708ffb8e0e1fc3d9f54b11d40cc1f54b5059880356e03b9b7caf4e698",
+            "mtime": "2026-12-09T00:07:01+08:00"
+        },
+        "tests/rnd-strict-preflight.php": {
+            "size": 1577,
+            "sha256": "b85ab04cc5c49eedbeff3f42d2e28b51810760e74a6d29df49c85d5cc5ace83e",
+            "mtime": "2026-12-08T22:01:42+08:00"
+        },
+        "tests/rnd-ui-mobile.php": {
+            "size": 1207,
+            "sha256": "5358f59779499eb0462598ca6f364ea8a4997737330b3a48c720e10927f1abd0",
+            "mtime": "2026-12-09T04:36:06+08:00"
+        },
+        "tests/rnd-unique-preflight.php": {
+            "size": 2017,
+            "sha256": "3465f30e24e8e238b0c8a39e4a480594ece35a5de75efc9b71e08c2a32d8a0e7",
+            "mtime": "2026-12-09T05:41:43+08:00"
+        },
         "tests/rnd-v2-integration.php": {
             "size": 11723,
             "sha256": "ed40a4d5174d3af41fba7493eafc9667f10dfceda0ed1622b3056c9a9a921904",
             "mtime": "2026-12-07T12:18:58+08:00"
+        },
+        "tests/rnd-validator-fixtures.php": {
+            "size": 2551,
+            "sha256": "eb2a1e2e0b47110ae83e5906cb428034720a0b8e202f47b837672bc1717e9fad",
+            "mtime": "2026-12-08T15:58:44+08:00"
+        },
+        "tests/rnd-visibility-policy.php": {
+            "size": 1854,
+            "sha256": "ade18b8d7be0ac2432da3c95c9ab144cb66f7867e2d95774d8b92b25eee525bf",
+            "mtime": "2026-12-09T04:24:50+08:00"
+        },
+        "tests/rnd-weekly-report-contract.php": {
+            "size": 4603,
+            "sha256": "9b02c30590dd08746933086324b8ff4b2d18d31a2a7e7f67dbec2b804b70020d",
+            "mtime": "2026-12-09T09:49:54+08:00"
         },
         "tests/rollback-plan.php": {
             "size": 1288,
@@ -10471,10 +11196,30 @@
             "sha256": "49779a0966ec6e574367093e830a840aaf7f70631a0aca46532501d5cb00b6bd",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/support/router_slice.php": {
+            "size": 1434,
+            "sha256": "28f6245456170d489ddcc58667bc885f81b0f12330639a6a798ffa4f79f56966",
+            "mtime": "2026-12-08T14:52:55+08:00"
+        },
+        "tests/task-center.php": {
+            "size": 7327,
+            "sha256": "73f45ad018104baa3005a658aba82dbbef57f9a17c34576a1e13752560dcdfa1",
+            "mtime": "2026-12-09T10:27:35+08:00"
+        },
         "tests/task-management.php": {
-            "size": 3589,
-            "sha256": "8c2118276913e23dc8bc7da0d7ebe92b354de58536764b5c5c7c4e3d192d9474",
-            "mtime": "2026-11-29T03:58:15+08:00"
+            "size": 5063,
+            "sha256": "d854b0ec44ce4f4ff16d484b6039bdb4fb1d9dfc0801afb03240eb8b877a6d25",
+            "mtime": "2026-12-08T23:57:46+08:00"
+        },
+        "tests/task-post-e2e.php": {
+            "size": 5739,
+            "sha256": "259ad3ab7409a85e3a61e03f8fbaff8c65cd70eefe1d3ef01542d4c9c3810927",
+            "mtime": "2026-12-08T19:37:18+08:00"
+        },
+        "tests/task-project-wiring.php": {
+            "size": 4403,
+            "sha256": "3553aaa701b8951043af425de61e1b51b20d08041750de3f547e7906c0b27d17",
+            "mtime": "2026-12-09T02:57:18+08:00"
         },
         "tests/tenant-guard.php": {
             "size": 1684,
@@ -10485,6 +11230,16 @@
             "size": 1709,
             "sha256": "b2e31f834483cdb19737adaf7a0a17e095749293ae713a5ee60d38612963e47b",
             "mtime": "2026-11-26T10:34:05+08:00"
+        },
+        "tests/test-silent-failure-regression.php": {
+            "size": 1194,
+            "sha256": "d5ee78f6947b44616542d212698f37a7d6bcf39ec36c084e38e7cb683095da83",
+            "mtime": "2026-12-09T01:06:44+08:00"
+        },
+        "tests/test-strict-scan.php": {
+            "size": 1084,
+            "sha256": "aff0ea4fc1e288c528c567b912a86e195c8f984cdcdd36e6364b3a2b8315c5e3",
+            "mtime": "2026-12-09T01:11:30+08:00"
         },
         "tests/throttle.php": {
             "size": 1570,
@@ -10662,9 +11417,9 @@
             "mtime": "2026-11-27T15:21:21+08:00"
         },
         "views/components/issue-tabs.php": {
-            "size": 2606,
-            "sha256": "a40c8a23bf516a95e25827ff80d3477c47086454e8a7ac5f78e0ea0a3a904121",
-            "mtime": "2026-12-01T21:01:35+08:00"
+            "size": 2749,
+            "sha256": "b610b4a2abe5fa2088c68578d8c0f4608fe6c6643155d7a48789dd6e211dc92d",
+            "mtime": "2026-12-09T10:25:46+08:00"
         },
         "views/components/issue-trace-table.php": {
             "size": 30183,
@@ -10681,6 +11436,16 @@
             "sha256": "d0f85a7ae5c0b22b8b6f220e6fb2f56abc6dda97cce26b1c5114a4cb64f8c31a",
             "mtime": "2026-11-28T21:05:56+08:00"
         },
+        "views/components/npi-rnd-gate-preview.php": {
+            "size": 6312,
+            "sha256": "87e84730ba524918b72679be7bfca258f6d5a82aace04bd1804f7749eed27bf6",
+            "mtime": "2026-12-08T17:57:17+08:00"
+        },
+        "views/components/npi-stage-evidence-focus.php": {
+            "size": 3048,
+            "sha256": "25bfc204a46d49715758d82f3e47761aaaec375f515c677526da513fd6aaa149",
+            "mtime": "2026-12-08T16:04:34+08:00"
+        },
         "views/components/reply-composer.php": {
             "size": 4584,
             "sha256": "52e48defb492e75e273001a79f316f952de1dea8df0fe11567669f2cf28a53a8",
@@ -10691,10 +11456,20 @@
             "sha256": "608e38541c8ccb4a12fd2e2d6d8b96407e13437b9c8c0fdeb646efcd35b82e85",
             "mtime": "2026-12-07T11:27:54+08:00"
         },
+        "views/components/rnd-function-matrix-panel.php": {
+            "size": 39416,
+            "sha256": "efa53be9fb61993ce4dda0389c5a6a448b870d388d11b0a41511088eb5a844f7",
+            "mtime": "2026-12-09T10:06:24+08:00"
+        },
+        "views/components/rnd-portfolio-pulse.php": {
+            "size": 3134,
+            "sha256": "a4490e68f368b949a40c43ca51d563acb00ef6d8985947b7eb305c1a8cea18a6",
+            "mtime": "2026-12-08T12:06:20+08:00"
+        },
         "views/components/rnd-program-tabs.php": {
-            "size": 2551,
-            "sha256": "e6821cbfc64736991675929473546fa5ae30a2875a43c9738324e4349ec09c1d",
-            "mtime": "2026-12-07T14:57:09+08:00"
+            "size": 2736,
+            "sha256": "4fe7b45d23c6810e34ee08f71d6b6ccedad2c04c684ed4a4c2ab9d4fa8400799",
+            "mtime": "2026-12-07T22:37:47+08:00"
         },
         "views/components/rnd-tabs.php": {
             "size": 2321,
@@ -11007,9 +11782,9 @@
             "mtime": "2026-11-28T15:42:33+08:00"
         },
         "views/pages/finance.php": {
-            "size": 6775,
-            "sha256": "230412215f2490e2320855762fc7adc5a5aa9a6b25d2ba861d77069d3f6f4b8c",
-            "mtime": "2026-11-26T20:40:10+08:00"
+            "size": 6917,
+            "sha256": "9a9b6789015059f85fcbcf7b66942c985a1141ed9217aa30540c1f7c7a2fb7b0",
+            "mtime": "2026-12-09T03:25:05+08:00"
         },
         "views/pages/home.php": {
             "size": 8971,
@@ -11051,6 +11826,11 @@
             "sha256": "d4d23d3c6175ed22bd35226c199aa28f25efc3ec0ebf1590f502ce9a07c2498e",
             "mtime": "2026-12-01T15:23:25+08:00"
         },
+        "views/pages/issue-tasks.php": {
+            "size": 12238,
+            "sha256": "35f00985dc522d76480c6548909b39f32f2b8c68b01de6a3745b20841e46dfa8",
+            "mtime": "2026-12-09T10:27:51+08:00"
+        },
         "views/pages/issue-trace-global.php": {
             "size": 7222,
             "sha256": "5e3005341aa92b83a22ddbbc07240766d9e47722bdf0ab8fb0fe294dc31191bb",
@@ -11082,19 +11862,19 @@
             "mtime": "2026-12-07T21:20:24+08:00"
         },
         "views/pages/laptop-npi-program-detail.php": {
-            "size": 42325,
-            "sha256": "8db14be258eb25fbd04a49feefc13343fece2f71c00d3574db71bfa3c224e67c",
-            "mtime": "2026-12-07T21:21:18+08:00"
+            "size": 45602,
+            "sha256": "f162d68c4e73b306f3c9d22c0ce43f136d7944f3213e18a954bfb16db2f8f686",
+            "mtime": "2026-12-09T06:00:17+08:00"
         },
         "views/pages/laptop-npi-programs.php": {
-            "size": 13860,
-            "sha256": "3c357dba68f2906b211ba0b240ad8b4b337fb8917ee0e966208ca10adc8865d4",
-            "mtime": "2026-12-07T21:17:01+08:00"
+            "size": 16295,
+            "sha256": "6f45cd643641e7fae25fd8de77ed91587f831c564bfe8a153b3d44871ce6e75b",
+            "mtime": "2026-12-09T05:11:51+08:00"
         },
         "views/pages/laptop-npi-readiness.php": {
-            "size": 20639,
-            "sha256": "77e274f508d74f7e3a15df947cfa0f31936aaefca0ea7e9af7ac5e6e9fa02fe8",
-            "mtime": "2026-12-07T21:34:26+08:00"
+            "size": 20647,
+            "sha256": "b000641e824b2981f125c0d2718e359b7a8f18b7c509292397ed02ef5b55e6e7",
+            "mtime": "2026-12-09T05:32:11+08:00"
         },
         "views/pages/laptop-npi-templates.php": {
             "size": 13551,
@@ -11192,14 +11972,24 @@
             "mtime": "2026-12-07T11:28:18+08:00"
         },
         "views/pages/rnd-disciplines.php": {
-            "size": 10991,
-            "sha256": "bebacc496f34b8a5697d771c41b1164d5e9274857ccef6861cd779e16279b48e",
-            "mtime": "2026-12-07T12:12:13+08:00"
+            "size": 11066,
+            "sha256": "d2dc886970b2252386c6a2295aa5ded4a58267e498fbb442a0358dab89985530",
+            "mtime": "2026-12-08T09:56:51+08:00"
+        },
+        "views/pages/rnd-excellence.php": {
+            "size": 81902,
+            "sha256": "683d170c2b76f074ea900ba2071e92800aad56cc2bbd29e00e3812c75d0a783f",
+            "mtime": "2026-12-08T18:34:56+08:00"
         },
         "views/pages/rnd-final-items.php": {
             "size": 12544,
             "sha256": "7802d415dc35fc9490eac8c044819422d2894b1608811fd311899e6bfd711926",
             "mtime": "2026-12-07T15:15:44+08:00"
+        },
+        "views/pages/rnd-finance.php": {
+            "size": 4383,
+            "sha256": "38486aed443498b3b67a82f9306b4c6bc24839c02788f28433d2338408e19bd4",
+            "mtime": "2026-12-09T10:14:41+08:00"
         },
         "views/pages/rnd-integration.php": {
             "size": 16118,
@@ -11217,14 +12007,14 @@
             "mtime": "2026-12-07T11:28:18+08:00"
         },
         "views/pages/rnd-program-detail.php": {
-            "size": 39857,
-            "sha256": "04222270b44cb2034d92950f5e61a6823144f9df83bf36d14f8724d66b4f89cf",
-            "mtime": "2026-12-07T15:01:05+08:00"
+            "size": 53164,
+            "sha256": "054aeae944ea816ae8395305f6c7e86e342c0137fe65466c9d6b7b2a2c1df14a",
+            "mtime": "2026-12-09T06:09:52+08:00"
         },
         "views/pages/rnd-programs.php": {
-            "size": 11011,
-            "sha256": "dffc10ab6e1115c5ba1cca2699e5c668442dca876e2334ee71c6fdfc1c954876",
-            "mtime": "2026-12-07T12:30:47+08:00"
+            "size": 16361,
+            "sha256": "1851647efaccbdfdb316b775446e6622a6cd505f7738c63ec391eb6062034194",
+            "mtime": "2026-12-09T10:23:12+08:00"
         },
         "views/pages/rnd-project-detail.php": {
             "size": 20348,
@@ -11247,9 +12037,9 @@
             "mtime": "2026-12-07T11:28:18+08:00"
         },
         "views/pages/rnd.php": {
-            "size": 35373,
-            "sha256": "e6ed00001cfb7420c28965b47d243caf606ef4cddff47c5198955f909d0db3cb",
-            "mtime": "2026-12-07T15:14:33+08:00"
+            "size": 35380,
+            "sha256": "6649aeacebacac3e9451b495c81bd1177954bde6cef5346375e2e23ea8017547",
+            "mtime": "2026-12-08T19:14:00+08:00"
         },
         "views/pages/scale.php": {
             "size": 6708,
@@ -11347,9 +12137,9 @@
             "mtime": "2026-12-01T01:29:54+08:00"
         },
         "views/pages/tasks.php": {
-            "size": 4350,
-            "sha256": "3ac27a4a189f74c7a1678de3b95a301662a4230886502dfd9fc5c96c93e62823",
-            "mtime": "2026-11-26T20:40:10+08:00"
+            "size": 10367,
+            "sha256": "43c484ad9a203749d4758abbca622dedc366f15d23a4c2809eedda3ee4fd03d6",
+            "mtime": "2026-12-09T02:57:11+08:00"
         },
         "views/pages/trace.php": {
             "size": 2790,

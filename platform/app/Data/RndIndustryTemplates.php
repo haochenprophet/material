@@ -33,6 +33,8 @@ final class RndIndustryTemplates
 
     /** @var list<string> 九个研发阶段（顺序即门禁顺序） */
     public const PHASES = ['rfi', 'rfq', 'ko', 'evt', 'dvt', 'pvt', 'mvt', 'mp', 'eol'];
+    /** 9 阶段计划基线偏移（天，末值=总工期）；用于新建程序按模板权重分摊计划日期。 */
+    public const PHASE_PLAN_OFFSETS = [0, 18, 40, 70, 105, 145, 185, 230, 300, 420];
 
     /** @var array<string,string> */
     public const PHASE_LABELS = [

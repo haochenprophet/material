@@ -201,7 +201,7 @@ final class DemandDocumentReader
     {
         $stream = fopen('php://temp', 'r+');
         if ($stream === false) { throw new RuntimeException('临时缓冲区创建失败'); }
-        foreach ($rows as $row) { fputcsv($stream, $row, ',', '"', ''); }
+        foreach ($rows as $row) { fputcsv($stream, CsvSafe::row($row), ',', '"', ''); }
         rewind($stream);
         $csv = (string) stream_get_contents($stream);
         fclose($stream);

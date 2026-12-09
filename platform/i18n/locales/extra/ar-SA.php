@@ -150,4 +150,5 @@ return [
     'side.laptop_npi_templates' => 'القوالب',
     'side.laptop_npi_knowledge' => 'المعرفة',
     'side.laptop_npi_integration' => 'التكامل',
+    'side.rnd_excellence' => 'تميّز المنتج',
 ];

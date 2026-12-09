@@ -12,7 +12,7 @@ final class DemandImportErrorExportService
         fwrite($stream, "\xEF\xBB\xBF");
         fputcsv($stream, ['序号', '错误内容'], ',', '"', '');
         foreach (array_values($errors) as $index => $error) {
-            fputcsv($stream, [$index + 1, (string) $error], ',', '"', '');
+            fputcsv($stream, CsvSafe::row([$index + 1, (string) $error]), ',', '"', '');
         }
         rewind($stream);
         $csv = (string) stream_get_contents($stream);

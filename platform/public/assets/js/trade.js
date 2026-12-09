@@ -4,7 +4,13 @@
   'use strict';
   var ui = window.CuiTradeUi;
   if (!ui) return;
-  var ready = ui.ready, isTyping = ui.isTyping, cursorOf = ui.cursorOf, cell = ui.cell, codeCell = ui.codeCell, linkCell = ui.linkCell;
+  var ready = (ui && typeof ui.ready === 'function') ? ui.ready : function (fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn);
+    } else {
+      fn();
+    }
+  };
   var initStatusTabs = ui.initStatusTabs, initCreateShortcut = ui.initCreateShortcut, initAsyncForms = ui.initAsyncForms;
 
   function initBuyerComparisons() {

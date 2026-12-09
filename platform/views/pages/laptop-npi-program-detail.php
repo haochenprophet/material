@@ -54,8 +54,15 @@ if ($npiProgram === null) {
 
 $npiNotice = Cui::flash('npi_notice');
 $npiError = Cui::flash('npi_error');
+$npiWarning = Cui::flash('npi_warning');
+$npiOldInput = Cui::flash('npi_old_input');
+$npiOldInput = is_string($npiOldInput) ? json_decode($npiOldInput, true) : null;
+if (!is_array($npiOldInput)) {
+    $npiOldInput = [];
+}
 
 if (!is_array($npiProgram) || $npiProgram === []) {
+    http_response_code(404);
     echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => 'NPI 平台', 'href' => '/laptop-npi'], ['label' => 'NPI 项目', 'href' => '/laptop-npi/programs'], ['label' => '项目不存在']]);
     require PLATFORM_PATH . '/views/components/laptop-npi-tabs.php';
     if ($npiNotice !== null) {
@@ -65,6 +72,7 @@ if (!is_array($npiProgram) || $npiProgram === []) {
         echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($npiError) . '</div>';
     }
     require PLATFORM_PATH . '/views/components/rnd-demo-banner.php';
+    echo '<h1>NPI 项目不存在</h1>';
     echo CuiEmpty::render(
         'NPI 项目不存在',
         '请从 NPI 项目列表进入，或确认项目编号是否正确。',
@@ -82,6 +90,7 @@ $npiCall = static function (callable $callback, mixed $fallback = []) {
 };
 
 $npiProgramId = (string) ($npiProgram['id'] ?? '');
+$npiCanManage = Auth::can('npi.manage');
 $npiProgramNo = (string) ($npiProgram['program_no'] ?? $npiProgramId);
 $npiProgramName = (string) ($npiProgram['name'] ?? 'NPI 项目');
 $npiProfileCode = (string) ($npiProgram['base_profile'] ?? 'generic-global');
@@ -91,6 +100,11 @@ $npiProgramStatus = (string) ($npiProgram['status'] ?? 'active');
 $npiPmOwner = (string) ($npiProgram['pm_owner'] ?? '');
 $npiStartDate = (string) ($npiProgram['start_date'] ?? '');
 $npiTargetLaunch = (string) ($npiProgram['target_launch'] ?? '');
+$npiOverdueLaunchDays = 0;
+if ((string) ($npiProgram['status'] ?? 'active') === 'active' && $npiTargetLaunch !== ''
+    && strtotime($npiTargetLaunch) !== false && strtotime($npiTargetLaunch) < strtotime(date('Y-m-d'))) {
+    $npiOverdueLaunchDays = (int) floor((strtotime(date('Y-m-d')) - strtotime($npiTargetLaunch)) / 86400);
+}
 $npiBudget = (int) ($npiProgram['budget_cents'] ?? 0);
 $npiCurrency = (string) ($npiProgram['currency'] ?? 'CNY');
 $npiDemandQty = (int) ($npiProgram['demand_qty'] ?? 0);
@@ -139,7 +153,12 @@ $npiStages = (array) $npiCall(static fn (): array => $npiEngine->stages($npiProg
 if ($npiStages === []) {
     // 兜底：按生命周期模板补出阶段（引擎不可用时也能渲染结构）。
     $npiSeq = 0;
-    foreach (LaptopNpiTemplates::lifecycle($npiLifecycleCode)['stages'] as $npiStageCode) {
+    try {
+        $npiLifecycleStages = (array) (LaptopNpiTemplates::lifecycle($npiLifecycleCode)['stages'] ?? []);
+    } catch (Throwable) {
+        $npiLifecycleStages = (array) (LaptopNpiTemplates::lifecycle('global_npi')['stages'] ?? []);
+    }
+    foreach ($npiLifecycleStages as $npiStageCode) {
         $npiSeq++;
         $npiStages[] = [
             'id' => $npiSeq,
@@ -295,6 +314,12 @@ if ($npiNotice !== null) {
 if ($npiError !== null) {
     echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($npiError) . '</div>';
 }
+if ($npiWarning !== null) {
+    echo '<div class="alert alert-warn" role="status">' . CuiHtml::e($npiWarning) . '</div>';
+}
+if ($npiOverdueLaunchDays > 0) {
+    echo '<div class="alert alert-warn" role="status">Target launch overdue by ' . $npiOverdueLaunchDays . ' days.</div>';
+}
 require PLATFORM_PATH . '/views/components/rnd-demo-banner.php';
 
 // ---- 项目 KPI ----
@@ -388,11 +413,12 @@ if ($npiCurrentChecks === []) {
     }
 }
 
+if ($npiCanManage) {
 // 检查项状态/证据更新表单（POST /laptop-npi/check）
 echo '<form method="post" action="' . Cui::url('/laptop-npi/check') . '" class="cat-filter">' . Cui::csrfField();
 echo '<input type="hidden" name="program_id" value="' . CuiHtml::e($npiProgramId) . '">';
 echo '<input type="hidden" name="return" value="' . CuiHtml::e('/laptop-npi/programs/' . $npiProgramId) . '">';
-echo '<div class="filter-group"><span>检查项</span><select class="input" name="check_id" required>';
+echo '<div class="filter-group"><span>检查项</span><select class="input" name="check_id" required aria-label="检查项">';
 foreach (LaptopNpiTemplates::WORKSTREAMS as $npiWsCode => $npiWs) {
     $npiGroupChecks = $npiChecksByWorkstream[$npiWsCode] ?? [];
     if ($npiGroupChecks === []) {
@@ -407,36 +433,48 @@ foreach (LaptopNpiTemplates::WORKSTREAMS as $npiWsCode => $npiWs) {
     echo '</optgroup>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>状态</span><select class="input" name="status">';
+echo '<div class="filter-group"><span>状态</span><select class="input" name="status" aria-label="状态">';
 foreach ($npiCheckStatusOptions as $npiStatusCode => $npiStatusText) {
     echo '<option value="' . CuiHtml::e($npiStatusCode) . '">' . CuiHtml::e($npiStatusText) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>负责人</span><input class="input" name="owner" maxlength="80" placeholder="可选"></div>';
-echo '<div class="filter-group"><span>证据</span><input class="input" name="evidence" maxlength="300" placeholder="文件/版本/证书/测试报告"></div>';
-echo '<div class="filter-group"><span>备注</span><input class="input" name="note" maxlength="500" placeholder="waived 时必填"></div>';
+echo '<label class="filter-group"><span>负责人</span><input class="input" name="owner" maxlength="80" placeholder="可选"></label>';
+echo '<label class="filter-group"><span>证据</span><input class="input" name="evidence" maxlength="300" aria-label="NPI evidence" placeholder="文件/版本/证书/测试报告"></label>';
+echo '<label class="filter-group"><span>备注</span><input class="input" name="note" maxlength="500" aria-label="NPI decision note" placeholder="waived 时必填"></label>';
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '更新检查项', 'variant' => 'primary', 'type' => 'submit']) . '</div>';
 echo '</form>';
+}
 echo '<p class="hint">verified 必须填写证据；waived 必须填写备注（后端校验）。</p>';
 
 // 门禁提交与决策表单（POST /laptop-npi/stage/submit、/laptop-npi/stage/decide）
+if ($npiCanManage) {
 echo '<form method="post" action="' . Cui::url('/laptop-npi/stage/submit') . '" class="cat-filter">' . Cui::csrfField();
 echo '<input type="hidden" name="program_id" value="' . CuiHtml::e($npiProgramId) . '">';
 echo '<input type="hidden" name="stage" value="' . CuiHtml::e($npiCurrentStage) . '">';
 echo '<input type="hidden" name="return" value="' . CuiHtml::e('/laptop-npi/programs/' . $npiProgramId) . '">';
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '提交门禁评审', 'variant' => 'primary', 'type' => 'submit']) . '</div>';
 echo '</form>';
-echo '<form method="post" action="' . Cui::url('/laptop-npi/stage/decide') . '" class="cat-filter">' . Cui::csrfField();
+echo '<form method="post" action="' . Cui::url('/laptop-npi/stage/decide') . '" class="cat-filter" data-confirm="Confirm NPI gate decision?">' . Cui::csrfField();
 echo '<input type="hidden" name="program_id" value="' . CuiHtml::e($npiProgramId) . '">';
 echo '<input type="hidden" name="stage" value="' . CuiHtml::e($npiCurrentStage) . '">';
 echo '<input type="hidden" name="return" value="' . CuiHtml::e('/laptop-npi/programs/' . $npiProgramId) . '">';
-echo '<div class="filter-group"><span>决策</span><select class="input" name="decision"><option value="go">GO（通过）</option><option value="hold">HOLD（挂起）</option><option value="kill">KILL（终止）</option><option value="recycle">RECYCLE（返工重提）</option></select></div>';
-echo '<div class="filter-group"><span>评审人</span><input class="input" name="reviewer" maxlength="80" required value="' . CuiHtml::e('NPI 门禁评审会') . '"></div>';
-echo '<div class="filter-group"><span>决策说明</span><input class="input" name="note" maxlength="500" placeholder="决策依据/条件"></div>';
-echo '<div class="filter-group"><span>证据</span><input class="input" name="evidence" maxlength="300" placeholder="评审记录/证据引用"></div>';
+echo '<div class="filter-group"><span>决策</span><select class="input" name="decision" required aria-label="NPI decision">';
+foreach (['' => 'Select decision', 'go' => 'GO（通过）', 'hold' => 'HOLD（挂起）', 'kill' => 'KILL（终止）', 'recycle' => 'RECYCLE（返工重提）'] as $npiDecisionCode => $npiDecisionLabel) {
+    echo '<option value="' . CuiHtml::e($npiDecisionCode) . '"' . (($npiOldInput['decision'] ?? '') === $npiDecisionCode ? ' selected' : '') . '>' . CuiHtml::e($npiDecisionLabel) . '</option>';
+}
+echo '</select></div>';
+echo '<label class="filter-group"><span>评审人</span><input class="input" name="reviewer" maxlength="80" required aria-label="NPI reviewer" value="' . CuiHtml::e('NPI 门禁评审会') . '"></label>';
+echo '<label class="filter-group"><span>决策说明</span><input class="input" name="note" maxlength="500" aria-label="NPI decision note" placeholder="决策依据/条件" value="' . CuiHtml::e((string) ($npiOldInput['note'] ?? '')) . '"></label>';
+echo '<label class="filter-group"><span>证据</span><input class="input" name="evidence" maxlength="300" aria-label="NPI evidence" placeholder="评审记录/证据引用" value="' . CuiHtml::e((string) ($npiOldInput['evidence'] ?? '')) . '"></label>';
+if (($npiOldInput['decision'] ?? '') !== '') {
+    echo '<p class="hint">Previous NPI decision was not applied: ' . CuiHtml::e((string) $npiOldInput['decision']) . ' (inputs kept).</p>';
+}
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '记录门禁决策', 'variant' => 'primary', 'type' => 'submit']) . '</div>';
 echo '</form>';
-echo '<p class="hint">GO 需门禁就绪（后端校验），HOLD/KILL/RECYCLE 记录驳回并保持当前阶段；决策不可删除，可追加。</p>';
+echo '<p class="hint">GO requires gate readiness; HOLD pauses the program; KILL cancels it; RECYCLE keeps it active for rework. Decisions are append-only.</p>';
+} else {
+    echo '<p class="hint">Read-only role: gate submit/decision forms are hidden.</p>';
+}
 echo '</section>';
 
 // ---- 七工作流就绪 ----
@@ -473,24 +511,25 @@ foreach ($npiTasks as $npiTaskRow) {
     ];
 }
 echo CuiTable::render(['任务', '阶段', '工作流', '负责人', '优先级', '状态', '截止'], $npiTaskRows, ['empty' => '暂无任务。']) . '</section>';
+if ($npiCanManage) {
 echo '<form method="post" action="' . Cui::url('/laptop-npi/task') . '" class="cat-filter">' . Cui::csrfField();
 echo '<input type="hidden" name="action" value="update">';
 echo '<input type="hidden" name="program_id" value="' . CuiHtml::e($npiProgramId) . '">';
 echo '<input type="hidden" name="return" value="' . CuiHtml::e('/laptop-npi/programs/' . $npiProgramId) . '">';
-echo '<div class="filter-group"><span>任务</span><select class="input" name="task_id" required>';
+echo '<div class="filter-group"><span>任务</span><select class="input" name="task_id" required aria-label="任务">';
 foreach ($npiTasks as $npiTaskRow) {
     echo '<option value="' . CuiHtml::e((string) ($npiTaskRow['id'] ?? '')) . '">' . CuiHtml::e((string) ($npiTaskRow['title'] ?? '')) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>状态</span><select class="input" name="status">';
+echo '<div class="filter-group"><span>状态</span><select class="input" name="status" aria-label="状态">';
 foreach ($npiTaskStatusOptions as $npiTaskCode => $npiTaskText) {
     echo '<option value="' . CuiHtml::e($npiTaskCode) . '">' . CuiHtml::e($npiTaskText) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="filter-group"><span>负责人</span><input class="input" name="owner" maxlength="80" placeholder="可选"></div>';
-echo '<div class="filter-group"><span>备注</span><input class="input" name="note" maxlength="500" placeholder="完成说明/阻塞原因"></div>';
+echo '<label class="filter-group"><span>负责人</span><input class="input" name="owner" maxlength="80" placeholder="可选"></label>';
+echo '<label class="filter-group"><span>备注</span><input class="input" name="note" maxlength="500" aria-label="NPI decision note" placeholder="完成说明/阻塞原因"></label>';
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '更新任务', 'variant' => 'primary', 'type' => 'submit']) . '</div>';
-echo '</form></section>';
+echo '</form>'; } echo '</section>';
 
 // ---- 风险与决策 ----
 echo '<section class="service-panel"><div class="section-head"><h3>风险 / 问题 / 变更</h3><span>' . count($npiRisks) . ' 条 · 未关闭 ' . $npiOpenRisks . '</span></div>';
@@ -510,20 +549,22 @@ foreach ($npiRisks as $npiRiskRow) {
 }
 echo CuiTable::render(['标题', '阶段', '工作流', '类型', '严重级', '状态', '负责人', '缓解措施'], $npiRiskRows, ['empty' => '暂无风险登记。']) . '</section>';
 if ($npiRisks !== []) {
+if ($npiCanManage) {
     echo '<form method="post" action="' . Cui::url('/laptop-npi/risk') . '" class="cat-filter">' . Cui::csrfField();
     echo '<input type="hidden" name="action" value="update">';
     echo '<input type="hidden" name="program_id" value="' . CuiHtml::e($npiProgramId) . '">';
     echo '<input type="hidden" name="return" value="' . CuiHtml::e('/laptop-npi/programs/' . $npiProgramId) . '">';
-    echo '<div class="filter-group"><span>风险</span><select class="input" name="risk_id" required>';
+    echo '<div class="filter-group"><span>风险</span><select class="input" name="risk_id" required aria-label="风险">';
     foreach ($npiRisks as $npiRiskRow) {
         echo '<option value="' . CuiHtml::e((string) ($npiRiskRow['id'] ?? '')) . '">' . CuiHtml::e((string) ($npiRiskRow['title'] ?? '')) . '</option>';
     }
     echo '</select></div>';
-    echo '<div class="filter-group"><span>状态</span><select class="input" name="status"><option value="open">未关闭</option><option value="mitigating">缓解中</option><option value="closed">已关闭</option></select></div>';
-    echo '<div class="filter-group"><span>缓解措施</span><input class="input" name="mitigation" maxlength="300" placeholder="缓解计划/结论"></div>';
-    echo '<div class="filter-group"><span>负责人</span><input class="input" name="owner" maxlength="80" placeholder="可选"></div>';
+    echo '<label class="filter-group"><span>状态</span><select class="input" name="status"><option value="open">未关闭</option><option value="mitigating">缓解中</option><option value="closed">已关闭</option></select></label>';
+    echo '<label class="filter-group"><span>缓解措施</span><input class="input" name="mitigation" maxlength="300" placeholder="缓解计划/结论"></label>';
+    echo '<label class="filter-group"><span>负责人</span><input class="input" name="owner" maxlength="80" placeholder="可选"></label>';
     echo '<div class="filter-actions">' . CuiButton::render(['label' => '更新风险', 'variant' => 'primary', 'type' => 'submit']) . '</div>';
     echo '</form>';
+}
 }
 
 echo '<section class="service-panel"><div class="section-head"><h3>决策日志</h3><span>' . count($npiDecisions) . ' 条 · 不可删除，可追加</span></div>';
@@ -609,6 +650,9 @@ echo '</section>';
 
 // ---- 系统融合（只读）----
 echo '<section class="service-panel"><div class="section-head"><h3>与既有系统融合</h3><span>只读计数与深链 · 不写入既有业务表</span></div>';
+if ($npiProjectId > 0) {
+    echo '<p class="hint"><a href="' . Cui::url('/tasks?project_id=' . $npiProjectId) . '">Project tasks</a></p>';
+}
 echo '<div class="account-grid">';
 $npiIntegrationCards = [
     ['label' => '物料主数据', 'href' => '/materials', 'icon' => 'chip', 'count' => (int) ($npiIntegration['materials'] ?? 0), 'unit' => '条'],
@@ -644,3 +688,5 @@ if ($npiEvents === []) {
     }
 }
 echo '</section>';
+require PLATFORM_PATH . '/views/components/npi-rnd-gate-preview.php';
+require PLATFORM_PATH . '/views/components/npi-stage-evidence-focus.php';

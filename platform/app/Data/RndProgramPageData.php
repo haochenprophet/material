@@ -33,6 +33,32 @@ final class RndProgramPageData
      *   final_item_summary: array<string, mixed>
      * }
      */
+    /** @return array<string,string> role => 最新签核账号（只读；演示/无库返回空） */
+    public static function signoffAccounts(int $programId, string $phase): array
+    {
+        if ($programId < 1 || !Database::configured()) {
+            return [];
+        }
+        try {
+            return (new PdoRndProgramRepository(Database::pdo()))->signoffAccounts($programId, $phase);
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** @return list<array{user_id:int,member_role:string,created_at:string}> */
+    public static function members(int $programId): array
+    {
+        if ($programId < 1 || !Database::configured()) {
+            return [];
+        }
+        try {
+            return (new PdoRndProgramRepository(Database::pdo()))->members($programId);
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
     public static function engine(): array
     {
         $integration = self::integrationOverview();

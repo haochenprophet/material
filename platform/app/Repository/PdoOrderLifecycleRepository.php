@@ -338,9 +338,15 @@ final class PdoOrderLifecycleRepository
      *
      * @return array{total:int,by_status:array<string,int>,amount_total:float,paid_amount:float,open_amount:float}
      */
-    public function summary(): array
+    public function summary(?int $buyerId = null): array
     {
-        $stmt = $this->pdo->query('SELECT status,COUNT(*) AS cnt,COALESCE(SUM(amount),0) AS amount FROM ' . self::TABLE . ' GROUP BY status');
+        $sql = 'SELECT status,COUNT(*) AS cnt,COALESCE(SUM(amount),0) AS amount FROM ' . self::TABLE;
+        if ($buyerId !== null && $buyerId > 0) {
+            $stmt = $this->pdo->prepare($sql . ' WHERE buyer_id=? GROUP BY status');
+            $stmt->execute([$buyerId]);
+        } else {
+            $stmt = $this->pdo->query($sql . ' GROUP BY status');
+        }
         $byStatus = array_fill_keys(TradeOrderLifecycleService::STATUSES, 0);
         $total = 0;
         $amountTotal = 0.0;

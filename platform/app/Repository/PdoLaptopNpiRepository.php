@@ -414,11 +414,11 @@ final class PdoLaptopNpiRepository
         });
     }
 
-    public function decideStage(int $programId, string $stage, string $decision, string $reviewer, string $note = '', string $evidence = ''): void
+    public function decideStage(int $programId, string $stage, string $decision, string $reviewer, string $note = '', string $evidence = '', ?callable $afterDecision = null): void
     {
         $program = $this->fetchProgram($programId);
-        if ((string) ($program['status'] ?? 'active') === 'closed') {
-            throw new InvalidArgumentException('NPI 项目已关闭，不能进行门禁决策');
+        if (in_array((string) ($program['status'] ?? 'active'), ['closed', 'cancelled'], true)) {
+            throw new InvalidArgumentException('NPI 项目已关闭或取消，不能进行门禁决策');
         }
         $stage = $this->requireStage($stage);
         $rawDecision = strtolower(trim($decision));
@@ -426,6 +426,8 @@ final class PdoLaptopNpiRepository
             throw new InvalidArgumentException('门禁决策非法：' . $decision);
         }
         $decisionCode = self::DECISION_ALIASES[$rawDecision];
+        $outcome = NpiDecisionPolicy::resolve($decisionCode);
+        $approved = $outcome['advance'];
         $stageRow = $this->fetchStageRow($programId, $stage);
         if ((string) ($stageRow['status'] ?? '') !== 'gate_review') {
             throw new InvalidArgumentException('阶段不在门禁评审中，无法决策：' . $stage);
@@ -438,21 +440,21 @@ final class PdoLaptopNpiRepository
         $evidence = mb_substr(trim($evidence), 0, 300);
         $now = $this->now();
         $today = date('Y-m-d');
-        $this->transaction(function () use ($programId, $stage, $decisionCode, $reviewer, $note, $evidence, $now, $today, $program, $stageRow): void {
+        $this->transaction(function () use ($programId, $stage, $decisionCode, $outcome, $reviewer, $note, $evidence, $now, $today, $program, $stageRow, $afterDecision): void {
             // 1) 决策日志（追加不可改）
             $insert = $this->pdo->prepare('INSERT INTO sc_laptop_npi_decision (program_id,stage_code,decision,rationale,reviewer,evidence,decided_at,created_at) VALUES (?,?,?,?,?,?,?,?)');
             $insert->execute([$programId, $stage, $decisionCode, $note, $reviewer, $evidence, $now, $now]);
             $decisionId = (int) $this->pdo->lastInsertId();
 
             // 2) 阶段状态
-            $approved = $decisionCode === 'go';
+            $approved = (bool) $outcome['advance'];
             $actualEnd = $approved ? ((string) ($stageRow['actual_end'] ?? '') !== '' ? (string) $stageRow['actual_end'] : $today) : ($stageRow['actual_end'] ?? null);
             $stageStmt = $this->pdo->prepare('UPDATE sc_laptop_npi_stage SET status=?,gate_decision=?,gate_reviewer=?,gate_note=?,decided_at=?,actual_end=?,updated_at=? WHERE id=? AND program_id=?');
-            $stageStmt->execute([$approved ? 'approved' : 'rejected', $decisionCode, $reviewer, $note, $now, $actualEnd, $now, (int) $stageRow['id'], $programId]);
+            $stageStmt->execute([(string) $outcome['stage_status'], $decisionCode, $reviewer, $note, $now, $actualEnd, $now, (int) $stageRow['id'], $programId]);
 
-            // 3) 程序推进
+            // 3) 程序推进/状态
             $current = (string) ($program['current_stage'] ?? $stage);
-            $programStatus = (string) ($program['status'] ?? 'active');
+            $programStatus = $approved ? 'active' : (string) $outcome['program_status'];
             $newCurrent = $current;
             if ($approved) {
                 $next = $this->nextUnapprovedStage($programId, (int) $stageRow['seq']);
@@ -470,6 +472,9 @@ final class PdoLaptopNpiRepository
 
             // 4) 事件
             $this->event($programId, 'decision', $decisionId, $decisionCode, '阶段「' . LaptopNpiTemplates::stageLabel($stage) . '」门禁决策：' . self::DECISION_LABELS[$decisionCode] . ($note !== '' ? '；依据：' . $note : ''), $reviewer);
+            if ($afterDecision !== null) {
+                $afterDecision($decisionId);
+            }
         });
     }
 

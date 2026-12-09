@@ -37,4 +37,16 @@ final class Database
         self::$pdo = new PDO($cfg['dsn'], $cfg['user'], $cfg['pass'], $cfg['options']);
         return self::$pdo;
     }
+
+    /** 只读 CLI 用：SQLite 文件不存在时拒绝连接，避免静默创建空库。 */
+    public static function assertSqliteFileExists(): void
+    {
+        $dsn = self::dsn();
+        if (str_starts_with($dsn, 'sqlite:') && $dsn !== 'sqlite::memory:') {
+            $path = substr($dsn, strlen('sqlite:'));
+            if ($path !== '' && !is_file($path)) {
+                throw new RuntimeException('SQLite 数据库文件不存在：' . $path);
+            }
+        }
+    }
 }

@@ -74,7 +74,15 @@ function watchPage(page) {
   page.setDefaultTimeout(20000);
   page.setDefaultNavigationTimeout(25000);
   page.on('console', (msg) => { if (msg.type() === 'error') { consoleErrors.push(msg.text()); } });
-  page.on('pageerror', (err) => { pageErrors.push(String((err && err.message) || err)); });
+  page.on('pageerror', (err) => { pageErrors.push(page.url() + ' :: ' + String((err && (err.stack || err.message)) || err)); });
+  page.target().createCDPSession().then((client) => {
+    client.send('Runtime.enable').catch(() => {});
+    client.on('Runtime.exceptionThrown', (event) => {
+      const details = event.exceptionDetails || {};
+      const text = details.exception && details.exception.description ? details.exception.description : details.text;
+      pageErrors.push((details.url || '?') + ':' + (details.lineNumber || 0) + ' ' + String(text || 'exception'));
+    });
+  }).catch(() => {});
 }
 
 /** 主流程关闭：DOM click（真实事件路径），未回到列表时兜底重试一次并记录诊断。 */

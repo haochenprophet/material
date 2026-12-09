@@ -13,6 +13,7 @@ $__issueIs = static function (string $key) use ($__issuePath): bool {
         'overview' => str_ends_with($__issuePath, '/issues/overview'),
         'trace' => str_ends_with($__issuePath, '/issues/trace') || (bool) preg_match('#/issues/\d+/trace$#', $__issuePath),
         'report' => str_ends_with($__issuePath, '/issues/report'),
+        'tasks' => str_ends_with($__issuePath, '/issues/tasks'),
         'detail' => (bool) preg_match('#/issues/\d+$#', $__issuePath),
         'track' => (bool) preg_match('#/issues/\d+/track$#', $__issuePath),
         default => str_ends_with($__issuePath, '/issues') || str_ends_with($__issuePath, '/admin/issues'),
@@ -25,6 +26,7 @@ $__issueTabs = [
     ['key' => 'overview', 'label' => '全部问题一览', 'href' => '/issues/overview'],
     ['key' => 'trace', 'label' => '问题追踪', 'href' => '/issues/trace'],
     ['key' => 'report', 'label' => '问题报告', 'href' => '/issues/report'],
+    ['key' => 'tasks', 'label' => '任务中心', 'href' => '/issues/tasks'],
 ];
 echo '<nav class="issue-tabs" aria-label="问题中心导航">';
 echo '<div class="issue-tabs-main">';

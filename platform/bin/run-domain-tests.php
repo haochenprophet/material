@@ -9,6 +9,7 @@ $modules = [
     'rnd-domain' => '研发管理',
     'rnd-program-domain' => '研发程序域',
     'laptop-npi-domain' => '全球笔记本 NPI',
+    'rnd-excellence-domain' => '研发产品卓越',
     'pricing-engine' => '价格',
     'warehouse-allocator' => '仓库分配',
     'credit-terms-engine' => '信用/账期',

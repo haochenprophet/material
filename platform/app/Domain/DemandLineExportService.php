@@ -12,7 +12,7 @@ final class DemandLineExportService
         fwrite($stream, "\xEF\xBB\xBF");
         fputcsv($stream, ['行号', '料号', '名称', '品牌', '封装', '参数', '数量', '单位', '目标单价', '到货日期', '备注'], ',', '"', '');
         foreach (array_values($lines) as $line) {
-            fputcsv($stream, [
+            fputcsv($stream, CsvSafe::row([
                 (int) ($line['line_no'] ?? 0),
                 (string) ($line['material_part'] ?? ''),
                 (string) ($line['material_name'] ?? ''),
@@ -24,7 +24,7 @@ final class DemandLineExportService
                 (float) ($line['target_price'] ?? 0),
                 (string) ($line['need_date'] ?? ''),
                 (string) ($line['note'] ?? ''),
-            ], ',', '"', '');
+            ]), ',', '"', '');
         }
         rewind($stream);
         $csv = (string) stream_get_contents($stream);

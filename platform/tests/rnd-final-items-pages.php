@@ -265,12 +265,12 @@ v21p_check('门禁阻断列表含 Final Item 项（评分扣减生效）',
 // 5 个写表单 + CSRF
 preg_match_all('~action="(/rnd/programs/[^"]+)"~', $detail['html'], $actions);
 $actionList = $actions[1] ?? [];
-$expectedActions = ['/rnd/programs/submit', '/rnd/programs/decide', '/rnd/programs/discipline', '/rnd/programs/deliverable', '/rnd/programs/final-item'];
+$expectedActions = ['/rnd/programs/submit', '/rnd/programs/decide', '/rnd/programs/discipline', '/rnd/programs/deliverable', '/rnd/programs/final-item', '/rnd/programs/member'];
 sort($actionList);
 sort($expectedActions);
-v21p_check('程序详情共 5 个写表单（submit/decide/discipline/deliverable/final-item）',
+v21p_check('程序详情共 6 个写表单（submit/decide/discipline/deliverable/final-item/member）',
     $actionList === $expectedActions, implode(',', $actionList));
-v21p_check('程序详情 5 个写表单均带 CSRF', substr_count($detail['html'], 'name="_csrf"') === 5,
+v21p_check('程序详情 6 个写表单均带 CSRF', substr_count($detail['html'], 'name="_csrf"') === 6,
     'csrf=' . substr_count($detail['html'], 'name="_csrf"'));
 $finalForm = '';
 if (preg_match('~<form[^>]*action="/rnd/programs/final-item".*?</form>~s', $detail['html'], $fm) === 1) {
@@ -303,8 +303,8 @@ v21p_check('非 DVT/PVT/MP 当前阶段仍展示清单区但不展示清单门�
 
 // ---------------------------------------------------------------- 未知程序空态
 $unknown = v21p_render('/rnd/programs/9999');
-v21p_check('未知程序渲染空态且不渲染 ODM 清单区',
-    $unknown['code'] === 200 && str_contains($unknown['html'], '程序不存在')
+v21p_check('未知程序渲染 404 空态且不渲染 ODM 清单区',
+    $unknown['code'] === 404 && str_contains($unknown['html'], '程序不存在')
     && $unknown['fatal'] === '' && !str_contains($unknown['html'], '<h3>ODM Final Design Item</h3>'));
 
 // ---------------------------------------------------------------- 驾驶舱 / 集成页

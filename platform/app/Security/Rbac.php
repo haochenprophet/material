@@ -8,12 +8,12 @@ final class Rbac
 {
     /** @var array<string, array<int, string>> */
     private const PERMISSIONS = [
-        'buyer' => ['catalog.view', 'bom.upload', 'quote.create', 'order.view', 'trace.view', 'issue.view', 'issue.create'],
-        'seller' => ['catalog.view', 'listing.create', 'listing.view', 'order.view', 'settlement.view', 'bom.upload', 'trace.view', 'issue.view', 'issue.create'],
-        'qc' => ['catalog.view', 'qc.report', 'order.view', 'trace.view', 'issue.view', 'issue.create'],
-        'finance' => ['order.view', 'settlement.view', 'settlement.approve', 'trace.view', 'issue.view'],
-        'rd' => ['rnd.view', 'rnd.manage', 'npi.view', 'catalog.view', 'trace.view', 'issue.view', 'issue.create'],
-        'npi' => ['npi.view', 'npi.manage', 'rnd.view', 'catalog.view', 'trace.view', 'issue.view', 'issue.create'],
+        'buyer' => ['catalog.view', 'bom.upload', 'quote.create', 'order.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
+        'seller' => ['catalog.view', 'listing.create', 'listing.view', 'order.view', 'settlement.view', 'bom.upload', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
+        'qc' => ['catalog.view', 'qc.report', 'order.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
+        'finance' => ['order.view', 'settlement.view', 'settlement.approve', 'trace.view', 'issue.view', 'task.view', 'rnd.finance.view'],
+        'rd' => ['rnd.view', 'rnd.manage', 'rnd.member.manage', 'npi.view', 'catalog.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
+        'npi' => ['npi.view', 'npi.manage', 'rnd.view', 'catalog.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
         'admin' => ['*'],
     ];
 

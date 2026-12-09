@@ -1,0 +1,89 @@
+# 问题中心 · 任务中心
+
+> 入口：`/issues/tasks`
+> 目标：把全站与任务相关的所有事务，按角色、职能、人员统一梳理。
+
+## 1. 数据来源
+
+| 来源 | 表 | 字段映射 |
+|---|---|---|
+| 平台任务计划 | `sc_task` | title/description → what；owner_user_id → who；role → role；due_date → when；project_id → where |
+| 研发 Final Item | `sc_rnd_final_item` | name → what；owner → who；owner_discipline → function；due_date → when |
+| 研发需求 | `sc_rnd_requirement` | title/description → what；owner → who；status/priority → state |
+| 研发缺陷 | `sc_rnd_defect` | title/description → what；owner → who；severity/status |
+| 研发交付物 | `sc_rnd_deliverable` | name → what；owner → who；discipline → function |
+| 问题中心 | `sc_issue` | issue_no/title → what；assignee/reporter → who；sla_due_at → when；source_ref → where |
+| task.sql `tasks` | `tasks` | content → what；owner/sponsor → who；start/end → when |
+| task.sql `sequence` | `sequence` | name → what；owner → who；start/end → when；depend/manpower |
+| task.sql `schedule` | `schedule` | what → what；who → who；when → when；where → where |
+
+## 2. task.sql 接入
+
+支持两种方式：
+
+### 2.1 同库读取
+
+把 `database/task.sql` 的目标表放到平台数据库同一连接可访问的位置，任务中心会自动读取。
+
+### 2.2 独立 `task` 库
+
+通过环境变量指向独立库，避免与平台业务表混用：
+
+```text
+TASK_DB_DSN=mysql:host=127.0.0.1;port=3306;dbname=task;charset=utf8mb4
+TASK_DB_USER=...
+TASK_DB_PASS=...
+```
+
+只读查询，不执行 `DELETE / TRUNCATE / DROP`，不修改 task.sql 表。
+
+## 3. 角色 / 职能 / 人员
+
+任务统一规范：
+
+```text
+role      买家 / 卖家 / 商家 / 企业 / 研发 / 平台 / 质量 / 财务 / ...
+function  采购 / EE / ME / 质量 / 财务 / 项目管理 / 问题处理 / ...
+person    负责人、处理人、提交人
+```
+
+页面提供三组聚合：
+
+- 按角色：每个角色的任务总数、未完成、逾期、涉及人数；
+- 按职能：EE、ME、采购、质量、财务、项目管理等职能负载；
+- 按人员：每个人的任务数、未完成、逾期，点击进入个人筛选。
+
+## 4. 权限
+
+```text
+路由权限：issue.view
+管理员：全站任务
+其他用户：自己角色 + 本人相关任务（按 person_id / role 匹配）
+```
+
+## 5. 筛选
+
+```text
+q          任务 / 项目 / 人员 / 职能关键词
+source     来源
+role       角色
+function   职能
+person     人员
+status     状态
+due        overdue / today / week
+```
+
+## 6. 兜底
+
+- 单个任务源表缺失时只跳过该源，不影响其它来源；
+- 所有来源为空时显示演示快照，并在页面标记“演示数据”；
+- 任务状态统一为待办、进行中、阻塞、待验收、完成、取消等；
+- 逾期排序优先，其次截止日期和优先级。
+
+## 7. 测试
+
+```bash
+php material/platform/tests/task-center.php
+```
+
+覆盖：多来源聚合、按角色、按职能、按人员、逾期、来源统计、筛选、非管理员可见性、页面入口。

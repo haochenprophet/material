@@ -351,8 +351,9 @@ $latest = $repo->events($g)[0] ?? [];
 lnr_check('HOLD 决策追加日志', count($decisions) === 1 && ($decisions[0]['decision'] ?? '') === 'hold'
     && ($decisions[0]['rationale'] ?? '') === '市场数据不足' && ($decisions[0]['reviewer'] ?? '') === '评审组'
     && ($decisions[0]['evidence'] ?? '') === 'MKT-2026-01' && !empty($decisions[0]['decided_at']));
-lnr_check('HOLD 后阶段 rejected 且项目不推进', ($strategyRow['status'] ?? '') === 'rejected'
-    && ($strategyRow['gate_decision'] ?? '') === 'hold' && ($program['current_stage'] ?? '') === 'strategy');
+lnr_check('HOLD 后阶段 rejected 且项目暂停不推进', ($strategyRow['status'] ?? '') === 'rejected'
+    && ($strategyRow['gate_decision'] ?? '') === 'hold' && ($program['current_stage'] ?? '') === 'strategy'
+    && ($program['status'] ?? '') === 'paused');
 lnr_check('决策事件写入', ($latest['entity_type'] ?? '') === 'decision' && ($latest['action'] ?? '') === 'hold'
     && str_contains((string) ($latest['message'] ?? ''), 'HOLD 暂缓'));
 lnr_check('未重新提交不可再次决策', lnr_throws(static fn () => $repo->decideStage($g, 'strategy', 'go', '王工', '', ''), InvalidArgumentException::class));
@@ -486,7 +487,7 @@ lnr_check('决策日志按倒序返回且不覆盖', count($repo->decisions($g))
 // ---------- summary 终态 ----------
 $summary = $repo->summary();
 $summaryByProfile = $summary['by_profile'];
-lnr_check('summary 项目与画像分布', $summary['programs'] === 5 && $summary['active'] === 4 && $summary['closed'] === 1
+lnr_check('summary 项目与画像分布', $summary['programs'] === 5 && $summary['active'] === 3 && $summary['paused'] === 1 && $summary['closed'] === 1
     && $summary['by_profile']['generic-global'] === 1 && $summary['by_profile']['odm'] === 1
     && $summary['by_profile']['ibm'] === 1 && $summary['by_profile']['apple'] === 1
     && $summary['by_profile']['intel'] === 1 && $summary['by_profile']['lenovo'] === 0);
@@ -550,6 +551,59 @@ $repoSrc = (string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoLaptop
 lnr_check('仓储无删除方法/无删除语句', preg_match('/function\s+del' . 'ete/i', $repoSrc) !== 1
     && preg_match($forbiddenPattern, $repoSrc) !== 1
     && !str_contains($repoSrc, '->query(') && str_contains($repoSrc, '->prepare('));
+
+// ---------- 决策事务回调：审计失败回滚 / 成功回调收到 decision_id ----------
+$txNpi = $repo->createProgram([
+    'base_profile' => 'generic-global', 'template_code' => 'generic-global', 'lifecycle_model' => 'global_npi',
+    'name' => '决策事务回调 E2E', 'product_line' => 'X', 'product_type' => 'notebook', 'customer' => 'E2E',
+    'markets' => 'US', 'pm_owner' => '陈工', 'start_date' => '2026-12-01', 'target_launch' => '2027-06-30',
+]);
+$txStage = (string) ($repo->stages($txNpi)[0]['stage_code'] ?? '');
+$repo->submitStage($txNpi, $txStage, 'QA');
+$rollbackThrown = false;
+try {
+    $repo->decideStage($txNpi, $txStage, 'go', '评审组', 'E2E', 'evidence', static function (int $decisionId): void {
+        throw new RuntimeException('audit failed');
+    });
+} catch (RuntimeException) {
+    $rollbackThrown = true;
+}
+$txStageAfter = lnr_find($repo->stages($txNpi), 'stage_code', $txStage);
+$txDecisionCount = (int) $pdo->query('SELECT COUNT(*) FROM sc_laptop_npi_decision WHERE program_id=' . $txNpi)->fetchColumn();
+lnr_check('决策回调异常整事务回滚', $rollbackThrown && $txDecisionCount === 0
+    && ($txStageAfter['status'] ?? '') === 'gate_review' && (string) ($txStageAfter['gate_decision'] ?? '') === '');
+$capturedDecisionId = 0;
+$repo->decideStage($txNpi, $txStage, 'go', '评审组', 'E2E', 'evidence', static function (int $decisionId) use (&$capturedDecisionId): void {
+    $capturedDecisionId = $decisionId;
+});
+$txDecisionCountAfter = (int) $pdo->query('SELECT COUNT(*) FROM sc_laptop_npi_decision WHERE program_id=' . $txNpi)->fetchColumn();
+lnr_check('成功回调收到 decision_id 且决策落库', $capturedDecisionId > 0 && $txDecisionCountAfter === 1
+    && (lnr_find($repo->stages($txNpi), 'stage_code', $txStage)['status'] ?? '') === 'approved');
+
+// ---------- strict 审计表缺失：决策整事务回滚（G4） ----------
+$missingAuditPdo = new PDO('sqlite::memory:');
+$missingAuditPdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+lnr_schema($missingAuditPdo);
+$missingAuditRepo = new PdoLaptopNpiRepository($missingAuditPdo);
+$missingProgram = $missingAuditRepo->createProgram([
+    'base_profile' => 'generic-global', 'template_code' => 'generic-global', 'lifecycle_model' => 'global_npi',
+    'name' => '严格审计缺表 E2E', 'product_line' => 'X', 'product_type' => 'notebook', 'customer' => 'E2E',
+    'markets' => 'US', 'pm_owner' => '陈工', 'start_date' => '2026-12-01', 'target_launch' => '2027-06-30',
+]);
+$missingStage = (string) ($missingAuditRepo->stages($missingProgram)[0]['stage_code'] ?? '');
+$missingAuditRepo->submitStage($missingProgram, $missingStage, 'QA');
+$missingAuditThrown = false;
+try {
+    $missingAuditRepo->decideStage($missingProgram, $missingStage, 'go', '评审组', 'E2E', 'evidence', static function () use ($missingAuditPdo): void {
+        (new PdoRndExcellenceRepository($missingAuditPdo))->appendEvent(0, 'program', 0, 'npi_gate_decision', 'QA', ['decision' => 'go'], true);
+    });
+} catch (RuntimeException) {
+    $missingAuditThrown = true;
+}
+$missingDecisionCount = (int) $missingAuditPdo->query('SELECT COUNT(*) FROM sc_laptop_npi_decision WHERE program_id=' . $missingProgram)->fetchColumn();
+$missingStageAfter = lnr_find($missingAuditRepo->stages($missingProgram), 'stage_code', $missingStage);
+lnr_check('strict 审计表缺失 → 决策回滚且阶段不变', $missingAuditThrown && $missingDecisionCount === 0
+    && ($missingStageAfter['status'] ?? '') === 'gate_review');
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

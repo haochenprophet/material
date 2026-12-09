@@ -315,14 +315,14 @@ final class TradeOrderLifecycleService
     }
 
     /** @return array<string,mixed> */
-    public function summary(): array
+    public function summary(?int $buyerId = null): array
     {
         if ($this->repository === null) {
             $demo = $this->demoList([], null, 20);
             return ['summary' => $demo['summary'], 'kpis' => $demo['kpis'], 'source' => 'demo', 'generated_at' => date('c')];
         }
         try {
-            $summary = $this->repository->summary();
+            $summary = $this->repository->summary($buyerId);
         } catch (Throwable) {
             throw ProcurementException::unavailable('订单汇总不可用');
         }
@@ -330,10 +330,10 @@ final class TradeOrderLifecycleService
     }
 
     /** @return array{ok:bool,data:?array<string,mixed>,error:?array<string,mixed>} */
-    public function safeSummary(): array
+    public function safeSummary(?int $buyerId = null): array
     {
         try {
-            return self::success($this->summary());
+            return self::success($this->summary($buyerId));
         } catch (ProcurementException $e) {
             return self::failure($e);
         } catch (Throwable) {

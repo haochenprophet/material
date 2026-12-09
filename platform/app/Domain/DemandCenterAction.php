@@ -6,8 +6,9 @@ declare(strict_types=1);
  */
 final class DemandCenterAction
 {
-    public static function handle(string $path): void
+    public static function handle(string $path, string $method = 'POST'): void
     {
+        $method = strtoupper($method);
         if (!Database::configured()) {
             Cui::flash('demand_error', '数据库未配置，需求中心暂不可写');
             header('Location: ' . Cui::url('/demands'));
@@ -19,10 +20,12 @@ final class DemandCenterAction
             header('Location: ' . Cui::url('/login'));
             return;
         }
-        $token = $_POST['_csrf'] ?? '';
-        if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
-            http_response_code(403);
-            return;
+        if ($method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                http_response_code(403);
+                return;
+            }
         }
         $service = new DemandCenterService(new PdoDemandCenterRepository(Database::pdo()));
         $redirect = '/demands?tab=square';
@@ -390,6 +393,7 @@ final class DemandCenterAction
                 header('Content-Disposition: attachment; filename="demand-lines-' . preg_replace('/[^A-Za-z0-9_-]/', '', $rfqNo) . '.csv"');
                 header('Content-Length: ' . strlen($csv));
                 echo $csv;
+                RndExportAudit::log('csv', count((array) ($detail['lines'] ?? [])), 'demand_lines');
                 return;
             } elseif ($path === '/demands/import/errors' || $path === '/demands/import/errors/preview') {
                 $errors = [];
@@ -413,6 +417,7 @@ final class DemandCenterAction
                 header('Content-Disposition: attachment; filename="' . $filename . '"');
                 header('Content-Length: ' . strlen($csv));
                 echo $csv;
+                RndExportAudit::log('csv', count($errors), 'demand_import_errors');
                 return;
             } elseif ($path === '/demands/import/mapping/save' || $path === '/demands/import/mapping/apply') {
                 $preview = $_SESSION['demand_import_preview'] ?? null;

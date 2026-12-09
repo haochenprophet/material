@@ -1,0 +1,54 @@
+{
+    "tradeoffs":  [
+                      {
+                          "decision":  "battery-sealed",
+                          "option_a":  "replaceable battery",
+                          "option_b":  "sealed battery",
+                          "cost_delta":  -8.5,
+                          "impact":  "thickness -0.4mm; service access reviewed",
+                          "dropped":  "replaceable battery",
+                          "modular":  false
+                      }
+                  ],
+    "prototype_rounds":  3,
+    "thermal":  {
+                    "validated":  true,
+                    "max_surface_c":  43.0
+                },
+    "battery":  {
+                    "validated":  true,
+                    "wh":  70,
+                    "hours":  12
+                },
+    "new_sku":  false,
+    "sku_deletion":  "",
+    "serviceability":  {
+                           "decision":  "sealed",
+                           "reason":  "integrated design, keyboard/battery service path defined"
+                       },
+    "sustained_load":  {
+                           "load_minutes":  45,
+                           "max_surface_c":  43,
+                           "battery_hours":  6,
+                           "throttled":  false
+                       },
+    "repair_evidence":  {
+                            "disassembly_steps":  8,
+                            "key_parts_reachable":  true,
+                            "tools":  [
+                                          "PH0",
+                                          "spudger"
+                                      ],
+                            "fasteners_standard":  true
+                        },
+    "spare_parts_years":  7,
+    "manual_available":  true,
+    "key_modules_replaceable":  true,
+    "regulatory_scope":  {
+                             "status":  "not_applicable",
+                             "note":  "scope confirmed with legal; laptop category"
+                         },
+    "battery_replaceable_by_user":  true,
+    "battery_applies_date":  "2027-02-18",
+    "battery_exception_note":  ""
+}

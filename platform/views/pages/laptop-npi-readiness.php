@@ -360,18 +360,18 @@ echo '</div>';
 echo '<section class="service-panel">';
 echo '<div class="section-head"><h2>筛选范围</h2><span>当前：' . CuiHtml::e($scopeLabel) . ' · ' . count($selectedPrograms) . ' 个项目</span></div>';
 echo '<form method="get" action="' . Cui::url('/laptop-npi/readiness') . '" class="cat-filter">';
-echo '<div class="filter-group"><span>项目</span><select class="input" name="program"><option value="">全部项目</option>';
+echo '<label class="filter-group"><span>项目</span><select class="input" name="program"><option value="">全部项目</option>';
 foreach ($programs as $program) {
     echo '<option value="' . CuiHtml::e($program['id']) . '"' . ($programFilter === $program['id'] ? ' selected' : '') . '>'
         . CuiHtml::e($program['program_no'] . ' · ' . $program['name']) . '</option>';
 }
-echo '</select></div>';
-echo '<div class="filter-group"><span>公司画像</span><select class="input" name="profile"><option value="">全部画像</option>';
+echo '</select></label>';
+echo '<label class="filter-group"><span>公司画像</span><select class="input" name="profile"><option value="">全部画像</option>';
 foreach ($profileOptions as $profileCode => $profileLabel) {
     echo '<option value="' . CuiHtml::e($profileCode) . '"' . ($profileFilter === $profileCode ? ' selected' : '') . '>'
         . CuiHtml::e($profileLabel) . '</option>';
 }
-echo '</select></div>';
+echo '</select></label>';
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit'])
     . '<a class="btn" href="' . Cui::url('/laptop-npi/readiness') . '">重置</a></div>';
 echo '</form>';

@@ -150,4 +150,5 @@ return [
     'side.laptop_npi_templates' => 'Шаблоны',
     'side.laptop_npi_knowledge' => 'Знания',
     'side.laptop_npi_integration' => 'Интеграция',
+    'side.rnd_excellence' => 'Превосходство продукта',
 ];

@@ -64,6 +64,58 @@ final class PdoRndProgramRepository
     {
     }
 
+    /**
+     * 当前用户可见的 R&D 程序 id 集合（成员表未建/无 DB 时返回空，调用方 fail-closed）。
+     * @return list<int>
+     */
+    public function memberProgramIdsForUser(int $userId): array
+    {
+        if ($userId < 1) {
+            return [];
+        }
+        try {
+            $stmt = $this->pdo->prepare('SELECT program_id FROM sc_rnd_program_member WHERE user_id=? ORDER BY program_id ASC');
+            $stmt->execute([$userId]);
+            return array_values(array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN) ?: []));
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    public function addMember(int $programId, int $userId, string $role = 'member'): bool
+    {
+        if ($programId < 1 || $userId < 1) {
+            return false;
+        }
+        $role = mb_substr(trim($role) !== '' ? trim($role) : 'member', 0, 32);
+        try {
+            $stmt = $this->pdo->prepare('INSERT INTO sc_rnd_program_member (program_id,user_id,member_role,created_at) VALUES (?,?,?,?)');
+            $stmt->execute([$programId, $userId, $role, date('Y-m-d H:i:s')]);
+            return true;
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    /** @return list<array{user_id:int,member_role:string,created_at:string}> */
+    public function members(int $programId): array
+    {
+        if ($programId < 1) {
+            return [];
+        }
+        try {
+            $stmt = $this->pdo->prepare('SELECT user_id,member_role,created_at FROM sc_rnd_program_member WHERE program_id=? ORDER BY user_id ASC');
+            $stmt->execute([$programId]);
+            $out = [];
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $out[] = ['user_id' => (int) ($row['user_id'] ?? 0), 'member_role' => (string) ($row['member_role'] ?? 'member'), 'created_at' => (string) ($row['created_at'] ?? '')];
+            }
+            return $out;
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
     // ------------------------------------------------------------------
     // 程序创建（事务：程序 + 9 阶段 + 阶段×职能 + 交付物 + 评审 + 事件）
     // ------------------------------------------------------------------
@@ -107,7 +159,7 @@ final class PdoRndProgramRepository
                 'rfi', 0, $startDate, $targetDate, $budget, $spent, $projectId, $description, $now, $now,
             ]);
             $programId = (int) $this->pdo->lastInsertId();
-            $this->seedProgram($programId, $industry, $now);
+            $this->seedProgram($programId, $industry, $now, $startDate, $targetDate);
             $this->event($programId, 'program', $programId, 'created', '程序已创建：' . $name . '（' . RndIndustryTemplates::industryLabel($industry) . '）', $pmOwner !== '' ? $pmOwner : '系统');
             return $programId;
         });
@@ -475,7 +527,71 @@ final class PdoRndProgramRepository
     /**
      * @param array<string,mixed> $signoffs 允许键：qa / dqa / ca（bool 或 0/1/'0'/'1'）
      */
-    public function decideGate(int $programId, string $phase, string $decision, array $signoffs, string $reviewer, string $note = ''): void
+    public function recordSignoff(int $programId, string $phase, string $role, string $actor): void
+    {
+        $program = $this->fetchProgram($programId);
+        $phase = strtolower(trim($phase));
+        if (!RndIndustryTemplates::hasPhase($phase)) {
+            throw new InvalidArgumentException('阶段非法：' . $phase);
+        }
+        $role = strtolower(trim($role));
+        $required = (array) (RndProgramEngine::SIGN_OFF_REQUIREMENTS[$phase] ?? []);
+        if (!in_array($role, $required, true)) {
+            throw new InvalidArgumentException('该阶段不需要此角色签核');
+        }
+        $actor = trim($actor);
+        if ($actor === '') {
+            throw new InvalidArgumentException('签核账号不能为空');
+        }
+        $phaseRow = $this->fetchPhaseRow($programId, $phase);
+        if ((string) ($phaseRow['status'] ?? '') !== 'gate_review') {
+            throw new InvalidArgumentException('阶段不在门禁评审中，无法签核');
+        }
+        $flagColumn = match ($role) {
+            'qa' => 'qa_signoff',
+            'dqa' => 'dqa_signoff',
+            'ca' => 'ca_signoff',
+            default => throw new InvalidArgumentException('签核角色非法'),
+        };
+        $this->transaction(function () use ($programId, $phase, $role, $actor, $flagColumn): void {
+            $find = $this->pdo->prepare('SELECT id FROM sc_rnd_program_review WHERE program_id=? AND phase=? LIMIT 1');
+            $find->execute([$programId, $phase]);
+            $reviewId = (int) ($find->fetchColumn() ?: 0);
+            if ($reviewId < 1) {
+                throw new RuntimeException('门禁评审行不存在');
+            }
+            $update = $this->pdo->prepare('UPDATE sc_rnd_program_review SET ' . $flagColumn . '=1 WHERE id=?');
+            $update->execute([$reviewId]);
+            $this->event($programId, 'signoff', $reviewId, 'signoff_' . $role, '签核 ' . strtoupper($role) . '：' . $phase, $actor);
+        });
+    }
+
+    /** @return array<string, string> role => 最新签核账号 */
+    public function signoffAccounts(int $programId, string $phase): array
+    {
+        $phase = strtolower(trim($phase));
+        if (!RndIndustryTemplates::hasPhase($phase)) {
+            return [];
+        }
+        $find = $this->pdo->prepare('SELECT id FROM sc_rnd_program_review WHERE program_id=? AND phase=? LIMIT 1');
+        $find->execute([$programId, $phase]);
+        $reviewId = (int) ($find->fetchColumn() ?: 0);
+        if ($reviewId < 1) {
+            return [];
+        }
+        $stmt = $this->pdo->prepare("SELECT action,actor FROM sc_rnd_program_event WHERE program_id=? AND entity_type='signoff' AND entity_id=? AND action IN ('signoff_qa','signoff_dqa','signoff_ca') ORDER BY id DESC");
+        $stmt->execute([$programId, $reviewId]);
+        $out = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $role = strtolower(substr((string) $row['action'], strlen('signoff_')));
+            if (!isset($out[$role]) && trim((string) $row['actor']) !== '') {
+                $out[$role] = (string) $row['actor'];
+            }
+        }
+        return $out;
+    }
+
+    public function decideGate(int $programId, string $phase, string $decision, array $signoffs, string $reviewer, string $note = '', ?callable $afterDecision = null): void
     {
         $program = $this->fetchProgram($programId);
         if ((string) ($program['status'] ?? 'active') === 'closed') {
@@ -503,7 +619,7 @@ final class PdoRndProgramRepository
         $actor = $reviewer !== '' ? $reviewer : '系统';
         $industry = (string) ($program['industry'] ?? '');
 
-        $this->transaction(function () use ($programId, $phase, $decision, $signoffQa, $signoffDqa, $signoffCa, $reviewer, $note, $now, $today, $actor, $industry, $program, $phaseRow): void {
+        $this->transaction(function () use ($programId, $phase, $decision, $signoffQa, $signoffDqa, $signoffCa, $reviewer, $note, $now, $today, $actor, $industry, $program, $phaseRow, $afterDecision): void {
             // 1) 门禁评审
             $find = $this->pdo->prepare('SELECT id FROM sc_rnd_program_review WHERE program_id=? AND phase=? LIMIT 1');
             $find->execute([$programId, $phase]);
@@ -561,6 +677,9 @@ final class PdoRndProgramRepository
                 $message .= '；结论：' . $note;
             }
             $this->event($programId, 'phase', (int) $phaseRow['id'], $decision, $message, $actor);
+            if ($afterDecision !== null) {
+                $afterDecision($reviewId);
+            }
         });
     }
 
@@ -665,9 +784,41 @@ final class PdoRndProgramRepository
         return ['programs' => count($programs), 'items' => $count, 'skipped' => $skipped];
     }
 
-    private function seedProgram(int $programId, string $industry, string $now): void
+    private function seedProgram(int $programId, string $industry, string $now, ?string $startDate = null, ?string $targetDate = null): void
     {
         $template = RndIndustryTemplates::template($industry);
+        $phaseCount = max(1, count($template['phases']));
+        $startTs = strtotime($startDate ?? date('Y-m-d')) ?: time();
+        $targetTs = strtotime($targetDate ?? date('Y-m-d', strtotime('+180 days', $startTs))) ?: $startTs;
+        if ($targetTs < $startTs) {
+            $targetTs = $startTs;
+        }
+        $spanDays = max(0, (int) floor(($targetTs - $startTs) / 86400));
+        $phaseCount = max(1, count($template['phases']));
+        $boundaries = [];
+        $offsets = RndIndustryTemplates::PHASE_PLAN_OFFSETS;
+        $totalOffset = (int) ($offsets[count($offsets) - 1] ?? 420);
+        for ($i = 0; $i <= $phaseCount; $i++) {
+            if ($phaseCount === 9 && isset($offsets[$i]) && $totalOffset > 0) {
+                $boundaries[$i] = (int) round($spanDays * $offsets[$i] / $totalOffset);
+            } else {
+                $boundaries[$i] = (int) round($spanDays * $i / $phaseCount);
+            }
+        }
+        $boundaries[$phaseCount] = $spanDays;
+        $phaseDates = [];
+        foreach (array_keys($template['phases']) as $index) {
+            $phaseStartTs = $startTs + $boundaries[$index] * 86400;
+            $phaseEndTs = $index === $phaseCount - 1
+                ? $targetTs
+                : $startTs + ($boundaries[$index + 1] * 86400) - 86400;
+            if ($phaseEndTs < $phaseStartTs) {
+                $phaseEndTs = $phaseStartTs;
+            }
+            $phase = (string) $template['phases'][$index]['phase'];
+            $phaseDates[$phase] = ['start' => date('Y-m-d', $phaseStartTs), 'end' => date('Y-m-d', $phaseEndTs)];
+        }
+        $finalPhaseEnd = date('Y-m-d', $targetTs);
 
         $phaseStmt = $this->pdo->prepare('INSERT INTO sc_rnd_program_phase (program_id,phase,seq,status,planned_start,planned_end,actual_start,actual_end,gate_decision,gate_reviewer,gate_note,decided_at,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
         $disciplineStmt = $this->pdo->prepare('INSERT INTO sc_rnd_program_discipline (program_id,phase,discipline,status,owner,progress,note,updated_at) VALUES (?,?,?,?,?,?,?,?)');
@@ -677,9 +828,11 @@ final class PdoRndProgramRepository
 
         foreach ($template['phases'] as $index => $meta) {
             $phase = (string) $meta['phase'];
+            $phaseStart = $phaseDates[$phase]['start'] ?? date('Y-m-d', $startTs);
+            $phaseEnd = $phaseDates[$phase]['end'] ?? $finalPhaseEnd;
             $phaseStmt->execute([
                 $programId, $phase, $index + 1, $index === 0 ? 'in_progress' : 'not_started',
-                null, null, $index === 0 ? date('Y-m-d') : null, null,
+                $phaseStart, $phaseEnd, $index === 0 ? date('Y-m-d') : null, null,
                 '', '', '', null, $now, $now,
             ]);
             foreach ($meta['disciplines'] as $discipline) {
@@ -688,20 +841,22 @@ final class PdoRndProgramRepository
             $reviewStmt->execute([$programId, $phase, 'pending', '', 0, 0, 0, '', null, $now]);
         }
         foreach ($template['deliverables'] as $phase => $items) {
+            $dueDate = $phaseDates[(string) $phase]['end'] ?? $finalPhaseEnd;
             foreach ($items as $item) {
                 $deliverableStmt->execute([
                     $programId, (string) $phase, (string) $item['discipline'], (string) $item['name'],
-                    (string) $item['type'], !empty($item['required']) ? 1 : 0, 'draft', '', null, 'v1', '', '', $now, $now,
+                    (string) $item['type'], !empty($item['required']) ? 1 : 0, 'draft', '', $dueDate, 'v1', '', '', $now, $now,
                 ]);
             }
         }
         foreach (RndIndustryTemplates::finalItemsFor($industry) as $item) {
             $itemType = (string) ($item['type'] ?? 'design');
+            $itemStage = (string) ($item['stage'] ?? '');
             $finalItemStmt->execute([
-                $programId, (string) ($item['stage'] ?? ''), (int) ($item['no'] ?? 0), (string) ($item['name'] ?? ''),
+                $programId, $itemStage, (int) ($item['no'] ?? 0), (string) ($item['name'] ?? ''),
                 $itemType, (string) ($item['owner_discipline'] ?? ''), (string) ($item['artifact'] ?? ''),
                 (string) ($item['goal'] ?? ''), !empty($item['is_block_gate']) ? 1 : 0, 'not_started', '', '',
-                self::EVIDENCE_TYPE_BY_ITEM_TYPE[$itemType] ?? '', null, null, '', $now, $now,
+                self::EVIDENCE_TYPE_BY_ITEM_TYPE[$itemType] ?? '', $phaseDates[$itemStage]['end'] ?? $finalPhaseEnd, null, '', $now, $now,
             ]);
         }
     }

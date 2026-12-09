@@ -207,6 +207,13 @@ $phases = $repo->phases($p1);
 rpr_check('种入 9 条阶段并按 seq 排序', count($phases) === 9 && array_column($phases, 'phase') === RndIndustryTemplates::PHASES);
 rpr_check('首阶段 in_progress、其余 not_started', ($phases[0]['status'] ?? '') === 'in_progress'
     && count(array_filter($phases, static fn (array $row): bool => $row['phase'] !== 'rfi' && $row['status'] !== 'not_started')) === 0);
+rpr_check('阶段计划日期覆盖起止且单调', ($phases[0]['planned_start'] ?? '') === '2026-10-01'
+    && ($phases[8]['planned_end'] ?? '') === '2027-06-30'
+    && count(array_filter($phases, static fn (array $row): bool => ($row['planned_start'] ?? '') === '' || ($row['planned_end'] ?? '') === '')) === 0
+    && ($phases[1]['planned_start'] ?? '') >= ($phases[0]['planned_end'] ?? ''));
+$planSpanDays = (int) round((strtotime('2027-06-30') - strtotime('2026-10-01')) / 86400);
+$expectedRfqStart = date('Y-m-d', strtotime('2026-10-01 +' . (int) round($planSpanDays * 18 / 420) . ' days'));
+rpr_check('阶段计划按模板权重分摊', ($phases[1]['planned_start'] ?? '') === $expectedRfqStart);
 $disciplines = $repo->disciplines($p1);
 rpr_check('种入 87 条阶段×职能', count($disciplines) === 87);
 $koDisciplines = $repo->disciplines($p1, 'ko');
@@ -216,6 +223,10 @@ $deliverables = $repo->deliverables($p1);
 rpr_check('种入笔记本电脑交付物 79 条', count($deliverables) === 79);
 rpr_check('required 交付物 59 条', count(array_filter($deliverables, static fn (array $r): bool => (int) $r['is_required'] === 1)) === 59);
 rpr_check('交付物默认 draft / v1', count(array_filter($deliverables, static fn (array $r): bool => $r['status'] === 'draft' && $r['version'] === 'v1')) === 79);
+rpr_check('交付物截止日期已生成', count(array_filter($deliverables, static fn (array $r): bool => ($r['due_date'] ?? '') !== '')) === 79);
+$dvtDeliverable = rpr_find($deliverables, 'phase', 'dvt');
+$dvtPhase = rpr_find($phases, 'phase', 'dvt');
+rpr_check('交付物截止=所属阶段结束', ($dvtDeliverable['due_date'] ?? '') !== '' && ($dvtDeliverable['due_date'] ?? '') === ($dvtPhase['planned_end'] ?? ''));
 rpr_check('交付物按阶段/职能筛选', count($repo->deliverables($p1, 'dvt')) === 17 && count($repo->deliverables($p1, 'dvt', 'ee')) === 2);
 $template = RndIndustryTemplates::template('laptop');
 $templateOk = true;
@@ -240,6 +251,7 @@ rpr_check('创建事件 1 条（中文消息）', count($initialEvents) === 1 &&
 // ---------- ODM Final Design Item：种入 ----------
 $finalItems = $repo->finalItems($p1);
 rpr_check('种入笔记本电脑 Final Item 18 条', count($finalItems) === 18);
+rpr_check('Final Item 截止日期已生成', count(array_filter($finalItems, static fn (array $r): bool => ($r['due_date'] ?? '') !== '')) === 18);
 $finalStageCounts = ['dvt' => 0, 'pvt' => 0, 'mp' => 0];
 $finalNoList = [];
 $finalOwnerMap = [];
@@ -255,6 +267,17 @@ foreach ($finalItems as $row) {
 }
 sort($finalNoList);
 rpr_check('Final Item 阶段分布 DVT4 / PVT8 / MP6', $finalStageCounts === ['dvt' => 4, 'pvt' => 8, 'mp' => 6]);
+$fromRepo = new ReflectionMethod(RndProgramPageData::class, 'fromRepository');
+$fromRepo->setAccessible(true);
+$plannedSnapshot = $fromRepo->invoke(null, $repo, $repo->programs());
+$lateEngine = new RndProgramEngine($plannedSnapshot, '2027-06-30 10:00:00');
+$lateMetrics = $lateEngine->metrics();
+$lateHealth = $lateEngine->programHealth((string) $p1);
+rpr_check('计划接线后延期指标非 0', ($lateMetrics['delayed'] ?? 0) > 0 && ($lateHealth['score'] ?? 100) < 100);
+$freshEngine = new RndProgramEngine($plannedSnapshot, '2026-10-01 10:00:00');
+$freshMetrics = $freshEngine->metrics();
+$freshHealth = $freshEngine->programHealth((string) $p1);
+rpr_check('项目开始时延期/健康度负控', ($freshMetrics['delayed'] ?? -1) === 0 && ($freshHealth['score'] ?? 0) === 100);
 rpr_check('Final Item NO. 1-18 连续唯一', $finalNoList === range(1, 18));
 rpr_check('Final Item 职能映射抽样', $finalOwnerMap[1] === 'me' && $finalOwnerMap[2] === 'power' && $finalOwnerMap[3] === 'ee'
     && $finalOwnerMap[4] === 'layout' && $finalOwnerMap[9] === 'bios' && $finalOwnerMap[10] === 'driver'
@@ -279,6 +302,8 @@ rpr_check('findFinalItem 读取与不存在返回 null', $finalFirstId > 0
 
 // ---------- 第二个程序：行业缺省 / 列表 / 筛选 / summary ----------
 $p2 = $repo->createProgram(['name' => '汽车电子域控', 'industry' => 'automotive']);
+$p2Phases = $repo->phases($p2);
+rpr_check('缺省日期程序仍生成计划日期', count(array_filter($p2Phases, static fn (array $r): bool => ($r['planned_start'] ?? '') !== '' && ($r['planned_end'] ?? '') !== '')) === count($p2Phases));
 rpr_check('产品形态缺省取行业首项', ($repo->findProgram($p2)['product_type'] ?? '') === 'adas_controller');
 $autoDeliverables = $repo->deliverables($p2);
 rpr_check('汽车电子交付物 80 条 / required 61 条', count($autoDeliverables) === 80
@@ -506,6 +531,57 @@ rpr_check('createProgram Final Item 种入失败整体回滚', $finalRollbackThr
     && rpr_table_count($txFinalPdo, 'sc_rnd_final_item') === 0
     && rpr_table_count($txFinalPdo, 'sc_rnd_deliverable') === 0
     && rpr_table_count($txFinalPdo, 'sc_rnd_program_phase') === 0);
+
+// ---------- 独立签核记录（G2） ----------
+$pdo->prepare("UPDATE sc_rnd_program_phase SET status='gate_review' WHERE program_id=? AND phase='ko'")->execute([$p1]);
+$repo->recordSignoff($p1, 'ko', 'dqa', 'dqa_lead');
+$signoffAccounts = $repo->signoffAccounts($p1, 'ko');
+$dqaFlag = (int) $pdo->query("SELECT dqa_signoff FROM sc_rnd_program_review WHERE program_id={$p1} AND phase='ko'")->fetchColumn();
+rpr_check('签核落库并返回账号', ($signoffAccounts['dqa'] ?? '') === 'dqa_lead' && $dqaFlag === 1);
+$repo->recordSignoff($p1, 'ko', 'dqa', 'dqa_lead_2');
+rpr_check('同角色取最新签核账号', ($repo->signoffAccounts($p1, 'ko')['dqa'] ?? '') === 'dqa_lead_2');
+rpr_check('该阶段不需要的角色拒绝', rpr_throws(static fn () => $repo->recordSignoff($p1, 'ko', 'qa', 'qa_x'), InvalidArgumentException::class));
+$pdo->prepare("UPDATE sc_rnd_program_phase SET status='in_progress' WHERE program_id=? AND phase='ko'")->execute([$p1]);
+rpr_check('非 gate_review 阶段拒绝签核', rpr_throws(static fn () => $repo->recordSignoff($p1, 'ko', 'dqa', 'x'), InvalidArgumentException::class));
+
+// ---------- R&D 决策事务回调（G4） ----------
+$pdo->prepare("UPDATE sc_rnd_program_phase SET status='gate_review' WHERE program_id=? AND phase='ko'")->execute([$p1]);
+$rndRollbackThrown = false;
+try {
+    $repo->decideGate($p1, 'ko', 'rejected', ['qa' => false, 'dqa' => true, 'ca' => false], '评审组', 'E2E', static function (int $reviewId): void {
+        throw new RuntimeException('audit failed');
+    });
+} catch (RuntimeException) {
+    $rndRollbackThrown = true;
+}
+$rndReviewStatus = (string) $pdo->query("SELECT status FROM sc_rnd_program_review WHERE program_id={$p1} AND phase='ko'")->fetchColumn();
+$rndPhaseStatus = (string) $pdo->query("SELECT status FROM sc_rnd_program_phase WHERE program_id={$p1} AND phase='ko'")->fetchColumn();
+rpr_check('R&D 决策回调异常整事务回滚', $rndRollbackThrown && $rndReviewStatus !== 'rejected' && $rndPhaseStatus === 'gate_review');
+$rndCapturedReviewId = 0;
+$repo->decideGate($p1, 'ko', 'rejected', ['qa' => false, 'dqa' => true, 'ca' => false], '评审组', 'E2E', static function (int $reviewId) use (&$rndCapturedReviewId): void {
+    $rndCapturedReviewId = $reviewId;
+});
+rpr_check('R&D 成功回调收到 review_id 且决策落库', $rndCapturedReviewId > 0
+    && (string) $pdo->query("SELECT status FROM sc_rnd_program_review WHERE program_id={$p1} AND phase='ko'")->fetchColumn() === 'rejected');
+
+// ---------- strict 审计表缺失：R&D 决策整事务回滚 ----------
+$rndMissingPdo = new PDO('sqlite::memory:');
+$rndMissingPdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+rpr_create_schema($rndMissingPdo);
+$rndMissingRepo = new PdoRndProgramRepository($rndMissingPdo);
+$rndMissingProgram = $rndMissingRepo->createProgram(['name' => '严格审计缺表 R&D', 'industry' => 'laptop']);
+$rndMissingPdo->prepare("UPDATE sc_rnd_program_phase SET status='gate_review' WHERE program_id=? AND phase='ko'")->execute([$rndMissingProgram]);
+$rndMissingThrown = false;
+try {
+    $rndMissingRepo->decideGate($rndMissingProgram, 'ko', 'rejected', ['qa' => false, 'dqa' => true, 'ca' => false], '评审组', 'E2E', static function () use ($rndMissingPdo, $rndMissingProgram): void {
+        (new PdoRndExcellenceRepository($rndMissingPdo))->appendEvent($rndMissingProgram, 'program', $rndMissingProgram, 'rnd_gate_decision', 'QA', ['decision' => 'rejected'], true);
+    });
+} catch (RuntimeException) {
+    $rndMissingThrown = true;
+}
+$rndMissingReview = (string) $rndMissingPdo->query("SELECT status FROM sc_rnd_program_review WHERE program_id={$rndMissingProgram} AND phase='ko'")->fetchColumn();
+$rndMissingPhase = (string) $rndMissingPdo->query("SELECT status FROM sc_rnd_program_phase WHERE program_id={$rndMissingProgram} AND phase='ko'")->fetchColumn();
+rpr_check('strict 审计表缺失 → R&D 决策回滚且阶段不变', $rndMissingThrown && $rndMissingReview !== 'rejected' && $rndMissingPhase === 'gate_review');
 
 // ---------- 集成服务：只读聚合 ----------
 rpr_seed_integration($pdo);

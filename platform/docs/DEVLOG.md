@@ -975,6 +975,161 @@
 - 测试：domain/repository/pages/integration（QA 独立矩阵）。
 - 边界：迁移 130 未执行 MySQL；PLM/ERP/MES/QMS/CRM 以只读集成+深链为主，API 预留。
 
+## CHG-20261207-075 · 研发产品卓越层（Jobs 理念）
+
+- 时间：2026-12-07 22:40
+- 依据：`docs/JOBS-PRINCIPLES-RND.md`（24 条理念，公开一手资料；完整版电子书未入工作区，未使用盗版全文）。
+- 方案：`docs/RND-EXCELLENCE-OPTIMIZATION.md`（五透镜/六模块/KPI/1→5 迭代）。
+- 代码：`RndExcellenceEngine`、`RndExcellencePageData`、`views/pages/rnd-excellence.php`；路由 `/rnd/excellence`；子导航/侧栏入口。
+- 测试：`tests/rnd-excellence-domain.php` 108 PASS；独立 QA pages/contract/matrix。
+- 边界：迭代 1 为只读评估 + 演示数据；持久化表（迁移 131）/编辑/门禁联动在迭代 2。
+
+## CHG-20261207-076 · 研发产品卓越层迭代2（持久化）
+
+- 时间：2026-12-07 23:05
+- 迁移：`database/131_rnd_excellence.sql`（3 表，仅建表、无删除）。
+- 代码：`PdoRndExcellenceRepository`、`RndExcellencePageData` 持久化合并、`/rnd/excellence` 评估/组合专注编辑表单、Router 两个 POST 分支。
+- 测试：repository 42 PASS；SQLite E2E 7 PASS（upsert/focus 归档/PageData 重载）；既有 excellence 108/36/36 回归。
+- 边界：131 未执行 MySQL；评审日历写入口留待迭代3；表单仅 rnd.manage。
+
+## CHG-20261207-077 · 研发产品卓越层迭代3（评审与门禁联动）
+
+- 时间：2026-12-07 23:20
+- 页面：/rnd/excellence 评审维护；rnd-program-detail 卓越门禁面板。
+- 门禁：R&D 阶段门批准 guard 增加卓越阻断（持久化评估存在 blockers 时拒绝）；SQLite E2E 验证。
+- 测试：excellence integration 28、pages 52、contract 36、domain 108、repo 42、db-e2e 7；审计报告 RND-EXCELLENCE-ARCHITECTURE-REVIEW.md。
+- 遗留 P1（迭代4）：未评估默认评分口径、评审 status 映射、WIP/Ship 未纳入评分、DRI 深度、NPI 门禁联动。
+
+## CHG-20261207-078 · 研发产品卓越层迭代4（审计 P1 修复）
+
+- 时间：2026-12-07 23:30
+- 引擎：等级规则（0 blocker/0 warning 才 excellent）；gateBlockers 聚合 unassessed/WIP/Ship/评审逾期/评分阻断；评审 status planned/done/late。
+- 页面：未评估口径一致（不再默认评估）；评审状态维护表单；详情面板未评估提示。
+- Router：R&D decide 使用 gateBlockers；review-status 写入口。
+- 测试：domain 128、pages 52、integration 28、repo 42、contract 36、db-e2e 7；i18n UI 0。
+- 遗留（迭代5）：DRI 下沉检查项/任务/风险/决策、NPI 卓越守卫、孤儿校验/审计事件/密级、审计复核。
+
+## CHG-20261207-079 · 研发产品卓越层迭代5（DRI 深潜 + NPI 守卫）
+
+- 时间：2026-12-07 23:40
+- 数据：131 增加 dri_json；仓储 dri_scopes 持久化/校验。
+- 引擎：DRI 深度 5 范围规则、覆盖度、gateBlockers 自动聚合；domain 143。
+- 页面：评估表单 DRI 5 字段、矩阵/评分卡/详情覆盖展示。
+- 门禁：NPI decide 按 project_id 映射 R&D 卓越评估并阻断；R&D 守卫复用聚合。
+- 测试：repo 51/pages 52/contract 36/integration 28/db-e2e 7；i18n UI 0。
+
+## CHG-20261208-080 · 研发产品卓越层迭代6（PI 机制化 + 升级）
+
+- 时间：2026-12-08 00:20
+- 引擎：24 PI question/measure/auto/rule；principleCoverage covered/gap/manual；评审 KPI 基于日历。
+- 页面：PI 度量/覆盖徽标/覆盖率 KPI。
+- 部署：`bin/rnd-excellence-upgrade-dri.php` 旧库补列（幂等 ADD COLUMN，不删除）。
+- 测试：domain 162/pages 62/contract 46/repo 51/db-e2e 7；i18n UI 0。
+
+## CHG-20261208-081 · 研发产品卓越层迭代7（审计留痕 + 运营手册）
+
+- 时间：2026-12-08 00:45
+- 数据：131 第 4 表 event；仓储同事务事件 + events() 只读；缺表降级；upsert 并发重试。
+- 页面：操作审计区（rnd.manage）。
+- 运营：RND-EXCELLENCE-OPERATIONS.md；升级 CLI 建 event 表；NPI 映射 ORDER BY id DESC。
+- 测试：repo 69/pages 62/integration 40；i18n UI 0。
+
+## CHG-20261208-082 · 研发产品卓越层迭代8（发布前收口）
+
+- 时间：2026-12-08 00:50
+- 修复：CLI event 表与 131 schema 对齐；评审事件 actor 真实用户；运营手册评估节奏。
+- QA：pages 67/contract 52/integration 46/repo 69；i18n UI 0。
+- 审计：最终 GO-WITH-RISKS，P0/P1=0；发布前 DBA/冻结复跑/secret 人工复核。
+- 交付：JOBS-RND-SYSTEM-SUMMARY.md 总览；VERSION 3.56.0。
+
+## CHG-20261208-083 · 研发产品卓越层迭代9（密级可见性）
+
+- 时间：2026-12-08 01:05
+- PageData：secrecyClearance/canViewSecrecy/secrecyLabel/redactAssessment/assessmentSecrecy/canViewProgramAssessment。
+- 页面：工作台/评分卡/DRI/Claim/Demo 密级脱敏；R&D 详情卓越面板 V9-1 修复。
+- Router：secret 评估仅 admin 写入；仓储事件失败 AppLog 告警。
+- 测试：pages 76/contract 61/integration 51；i18n UI 0；V9-1 关闭。
+
+## CHG-20261208-084 · 研发产品卓越层迭代10（健康检查）
+
+- 时间：2026-12-08 01:12
+- 新增 `bin/rnd-excellence-healthcheck.php`：4 表/dri_json/secrecy/event 列只读检查；SQLite 实测 13/0；未配置 DB SKIP。
+- 运营手册部署步骤补健康检查；verify 登记脚本。
+- 测试基线不变（pages 76/contract 61/integration 51）。
+
+## CHG-20261208-085 · 研发产品卓越层迭代11（验收清单 + NPI 映射治理）
+
+- 时间：2026-12-08 01:16
+- 新增 JOBS-RND-ACCEPTANCE-CHECKLIST.md（目标 1→5 证据索引/发布清单/边界）。
+- NPI 守卫：同 project_id 多 R&D 程序 fail-closed（提示治理），不再静默取最新。
+- verify 登记验收清单；测试待 QA 补重复映射用例。
+
+## CHG-20261208-086 · 研发产品卓越层迭代12（能力化密级 + 映射治理）
+
+- 时间：2026-12-08 01:24
+- 密级 secret 读写改为能力 `rnd.excellence.secret`（仅 admin 通配符具备），PageData/Router 统一 Auth::can。
+- healthcheck 增加 project_id 重复映射 WARN（NPI 守卫 fail-closed 的前置治理提示）。
+- 契约测试同步能力名；页面/详情角色矩阵不变。
+
+## CHG-20261208-087 · 研发产品卓越层迭代13（理念实现追踪）
+
+- 时间：2026-12-08 01:27
+- 新增 JOBS-PRINCIPLES-TRACEABILITY.md：24 PI → 字段/规则/测试/边界逐条追踪。
+- 升级 CLI SQLite event 表与 131 语义对齐（NOT NULL/DEFAULT/INTEGER/双索引）。
+- 文档登记 verify；测试基线不变。
+
+## CHG-20261208-088 · 研发产品卓越层迭代14（project_id 防重）
+
+- 时间：2026-12-08 01:33
+- Router 创建 R&D 程序时对 project_id 查重，已占用则拒绝（阻止新增重复映射）；空/0 正常。
+- NPI 历史重复仍 fail-closed；healthcheck 输出 WARN。
+- 待 QA 补创建防重 SQLite 用例。
+
+## CHG-20261208-089 · 研发产品卓越层迭代15（增量审计收口）
+
+- 时间：2026-12-08 01:40
+- 审计：GO-WITH-RISKS（无 P0/P1）；V8-1/V9-2/V11-M1/V6-D1 关闭；残余 V6-N1/V14-R1/healthcheck 索引/文档为 P3。
+- 修正 QA 矩阵 P3 状态、SUMMARY 基线、OPERATIONS/ACCEPTANCE/24 PI 追踪版本与计数。
+- 发布物 3.63.0；重刷 manifest 后复跑 verify/release-check。
+
+## CHG-20261208-090 · 研发产品卓越层迭代16（V14-R1 治理工具）
+
+- 时间：2026-12-08 01:47
+- 新增 132 可选唯一索引迁移（前置检查+人工确认，不自动执行）。
+- healthcheck 增加 project_id 唯一索引 WARN/PASS（SQLite/MySQL）。
+- OPERATIONS 部署步骤补可选唯一索引；verify 登记 132；测试基线不变。
+
+## CHG-20261208-091 · 研发产品卓越层迭代17（健康检查索引）
+
+- 时间：2026-12-08 01:53
+- healthcheck 增加 assessment/event 关键索引 PASS/WARN（SQLite/MySQL）。
+- 实测完整 schema 17/0、缺索引 WARN 不误报；文档同步。
+- 发布物 3.65.0。
+
+## CHG-20261208-092 · 研发产品卓越层（发布就绪包）
+
+- 时间：2026-12-08 01:57
+- 新增 RND-EXCELLENCE-RELEASE-READINESS.md：发布身份/SHA/验证/DBA步骤/回滚/风险/签署。
+- verify 登记；版本 3.66.0；代码与测试不变。
+
+## CHG-20261208-093 · 研发产品卓越层迭代20（事件防篡改）
+
+- 时间：2026-12-08 02:08
+- event 表 prev_hash/row_hash；仓储 SHA-256 链 + verifyEventChain；healthcheck 链校验。
+- CLI 旧库幂等补列；legacy 空哈希跳过；篡改/断链 FAIL。
+- 测试 repo 81；发布物 3.67.0。
+
+## CHG-20261208-094 · 研发产品卓越层迭代21（数据一致性检查）
+
+- 时间：2026-12-08 02:18
+- healthcheck 增加评估 JSON/secrecy/事件 payload/哈希长度一致性校验。
+- SQLite 实测 PASS 24/0；发布物 3.68.0。
+
+## CHG-20261208-095 · 研发产品卓越层迭代24（healthcheck JSON）
+
+- 时间：2026-12-08 02:35
+- healthcheck 支持 --json；链校验异常/覆盖不全 FAIL；MySQL FOR UPDATE；发布物 3.70.0。
+
 ## 待办（按优先级）
 
 1. 运行 snapshot/verify，修复失败项。

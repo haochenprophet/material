@@ -120,6 +120,11 @@ set_exception_handler(static function (Throwable $e): void {
         $e->getTraceAsString()
     ), FILE_APPEND);
 
+    if (PHP_SAPI === 'cli' && getenv('DSH_CLI_STRICT_EXIT') === '1') {
+        fwrite(STDERR, 'ERROR ' . $e->getMessage() . PHP_EOL);
+        exit(1);
+    }
+
     if (APP_DEBUG) {
         http_response_code(500);
         header('Content-Type: text/html; charset=UTF-8');

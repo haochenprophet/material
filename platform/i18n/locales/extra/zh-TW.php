@@ -177,4 +177,5 @@ return array (
     'side.laptop_npi_templates' => '模板中心',
     'side.laptop_npi_knowledge' => '知識庫',
     'side.laptop_npi_integration' => '系統整合',
+    'side.rnd_excellence' => '產品卓越',
 );

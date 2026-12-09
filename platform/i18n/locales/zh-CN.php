@@ -198,4 +198,5 @@ return [
     'side.laptop_npi_templates' => '模板中心',
     'side.laptop_npi_knowledge' => '知识库',
     'side.laptop_npi_integration' => '系统集成',
+    'side.rnd_excellence' => '产品卓越',
 ];

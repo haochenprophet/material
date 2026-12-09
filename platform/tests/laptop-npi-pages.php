@@ -256,11 +256,11 @@ lnp_check('无风险项目工作台渲染正常（风险表单按条件隐藏，
     'csrf=' . substr_count($noRisk['html'], 'name="_csrf"'));
 
 $unknown = lnp_render('/laptop-npi/programs/9999');
-lnp_check('未知项目渲染空态且不渲染 stepper',
-    $unknown['code'] === 200 && str_contains($unknown['html'], 'NPI 项目不存在')
+lnp_check('未知项目渲染 404 空态且不渲染 stepper',
+    $unknown['code'] === 404 && str_contains($unknown['html'], 'NPI 项目不存在')
     && $unknown['fatal'] === '' && substr_count($unknown['html'], 'class="service-step') === 0);
 $nonNumeric = lnp_render('/laptop-npi/programs/not-a-number');
-lnp_check('非数字项目 ID 安全空态且无致命错误', $nonNumeric['code'] === 200
+lnp_check('非数字项目 ID 安全 404 空态且无致命错误', $nonNumeric['code'] === 404
     && str_contains($nonNumeric['html'], 'NPI 项目不存在') && $nonNumeric['fatal'] === '');
 
 // ---------------------------------------------------------------- 模板中心
@@ -410,7 +410,47 @@ foreach ($pageSources as $file) {
     if (str_contains($src, 'new PdoLaptopNpiRepository')) { $staticBad[] = $file . '(直接仓储)'; }
 }
 lnp_check('7 页面静态约束（tabs/转义/无裸输出/无直接仓储）', $staticBad === [], implode(',', $staticBad));
+$npiDetailSrc = (string) file_get_contents(PLATFORM_PATH . '/views/pages/laptop-npi-program-detail.php');
+lnp_check('只读角色隐藏 NPI 决策表单', str_contains($npiDetailSrc, "\$npiCanManage = Auth::can('npi.manage')")
+    && str_contains($npiDetailSrc, 'if ($npiCanManage) {')
+    && str_contains($npiDetailSrc, 'Read-only role: gate submit/decision forms are hidden.'));
 
+Auth::logout();
+Auth::attempt('rd@demo', 'demo123');
+$npiReadonlyDetail = lnp_render('/laptop-npi/programs/2');
+lnp_check('rd 只读角色 NPI 详情无写表单/CSRF', $npiReadonlyDetail['fatal'] === ''
+    && substr_count($npiReadonlyDetail['html'], 'name="_csrf"') === 0
+    && !str_contains($npiReadonlyDetail['html'], 'action="/laptop-npi/check"')
+    && !str_contains($npiReadonlyDetail['html'], 'action="/laptop-npi/task"'));
+
+$npiConfirmSrc = (string) file_get_contents(PLATFORM_PATH . '/views/pages/laptop-npi-program-detail.php');
+lnp_check('NPI 决策表单 CSP 安全二次确认/默认空', str_contains($npiConfirmSrc, 'data-confirm="Confirm NPI gate decision?"')
+    && str_contains($npiConfirmSrc, 'Select decision') && !str_contains($npiConfirmSrc, 'onsubmit="return confirm('));
+$npiAppJs = (string) file_get_contents(PLATFORM_PATH . '/public/assets/js/app.js');
+lnp_check('前端委托 confirm 处理器存在', str_contains($npiAppJs, "addEventListener('submit'") && str_contains($npiAppJs, '[data-confirm]'));
+
+$npiDetailSrc = (string) file_get_contents(PLATFORM_PATH . '/views/pages/laptop-npi-program-detail.php');
+lnp_check('NPI 决策失败保留说明/证据/选择', str_contains($npiDetailSrc, 'npi_old_input')
+    && str_contains($npiDetailSrc, "\$npiOldInput['note']") && str_contains($npiDetailSrc, 'was not applied'));
+lnp_check('NPI 决策表单有 aria-label', str_contains($npiDetailSrc, 'aria-label="NPI decision"')
+    && str_contains($npiDetailSrc, 'aria-label="NPI evidence"'));
+$npiProgramsSrc = (string) file_get_contents(PLATFORM_PATH . '/views/pages/laptop-npi-programs.php');
+lnp_check('NPI 列表阶段筛选', str_contains($npiProgramsSrc, '$npiStageFilter')
+    && str_contains($npiProgramsSrc, 'aria-label="NPI stage filter"') && str_contains($npiProgramsSrc, 'LaptopNpiTemplates::STAGES'));
+lnp_check('NPI 筛选计数提示', str_contains($npiProgramsSrc, '$npiFilterActive')
+    && str_contains($npiProgramsSrc, 'Showing '));
+lnp_check('NPI 详情生命周期异常兜底', str_contains($npiDetailSrc, "LaptopNpiTemplates::lifecycle('global_npi')")
+    && str_contains($npiDetailSrc, 'catch (Throwable)'));
+lnp_check('NPI 详情目标上市逾期提示', str_contains($npiDetailSrc, '$npiOverdueLaunchDays')
+    && str_contains($npiDetailSrc, 'Target launch overdue by '));
+lnp_check('NPI 列表逾期上市筛选', str_contains($npiProgramsSrc, '$npiOverdueFilter')
+    && str_contains($npiProgramsSrc, 'Overdue launches') && str_contains($npiProgramsSrc, '$npiOverdueToday'));
+lnp_check('NPI 列表逾期上市 KPI', str_contains($npiProgramsSrc, '$npiOverdueLaunchCount')
+    && str_contains($npiProgramsSrc, "'Overdue launches', 'target_launch past'"));
+lnp_check('NPI 列表筛选标签关联', str_contains($npiProgramsSrc, 'for="npi-profile-filter"')
+    && str_contains($npiProgramsSrc, 'id="npi-profile-filter"')
+    && str_contains($npiProgramsSrc, 'for="npi-stage-filter"')
+    && str_contains($npiProgramsSrc, 'id="npi-stage-filter"'));
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 ob_end_flush();
 exit($fail === 0 ? 0 : 1);

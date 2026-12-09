@@ -205,3 +205,4 @@ if ($disciplineFilter === '') {
     echo '<div class="filter-actions"><a class="btn" href="' . Cui::url('/rnd/disciplines') . '">清除职能筛选</a></div>';
 }
 echo '</section>';
+require PLATFORM_PATH . '/views/components/rnd-function-matrix-panel.php';

@@ -179,17 +179,17 @@ v2p_check('系统融合面板含 6 个既有系统深链', str_contains($detail[
     })($detail['html']));
 v2p_check('程序时间线区块存在', str_contains($detail['html'], '程序时间线'));
 $detailCsrf = substr_count($detail['html'], 'name="_csrf"');
-v2p_check('程序详情 5 个写操作表单均带 CSRF', $detailCsrf === 5, 'csrf=' . $detailCsrf);
+v2p_check('程序详情 6 个写操作表单均带 CSRF', $detailCsrf === 6, 'csrf=' . $detailCsrf);
 $navDetail = v2p_nav_state($detail['html'], 'issue-tabs rnd-program-tabs');
 v2p_check('程序详情子导航当前页=研发程序', $navDetail['active'] === 1 && $navDetail['current'] === 1
     && str_ends_with($navDetail['href'], '/rnd/programs'));
 
 // ---------------------------------------------------------------- 未知程序空态
 $unknown = v2p_render('/rnd/programs/9999');
-v2p_check('未知程序渲染空态且无致命错误', $unknown['code'] === 200 && str_contains($unknown['html'], '程序不存在')
+v2p_check('未知程序渲染 404 空态且无致命错误', $unknown['code'] === 404 && str_contains($unknown['html'], '程序不存在')
     && $unknown['fatal'] === '' && !str_contains($unknown['html'], '16×9 研发职能矩阵'));
 $nonNumeric = v2p_render('/rnd/programs/not-a-number');
-v2p_check('非数字程序 ID 渲染空态且无致命错误', $nonNumeric['code'] === 200
+v2p_check('非数字程序 ID 渲染 404 空态且无致命错误', $nonNumeric['code'] === 404
     && str_contains($nonNumeric['html'], '程序不存在') && $nonNumeric['fatal'] === '');
 v2p_check('未知程序仍保留程序子导航（研发程序高亮）', (static function (string $h): bool {
     $nav = v2p_nav_state($h, 'issue-tabs rnd-program-tabs');
@@ -297,6 +297,55 @@ Auth::logout();
 Auth::attempt('buyer@demo', 'demo123');
 v2p_render('/rnd/programs', 'POST', ['_csrf' => Cui::csrf(), 'name' => 'QA', 'industry' => 'laptop']);
 v2p_check('buyer 带 CSRF 写入被权限拒绝', (string) Cui::flash('rnd_error') === '当前账号没有研发管理写入权限');
+
+Auth::logout();
+Auth::attempt('npi@demo', 'demo123');
+$npiReadonlyDetail = v2p_render('/rnd/programs/1');
+v2p_check('npi 只读角色详情页无写表单/CSRF', $npiReadonlyDetail['fatal'] === ''
+    && substr_count($npiReadonlyDetail['html'], 'name="_csrf"') === 0
+    && !str_contains($npiReadonlyDetail['html'], 'action="/rnd/programs/submit"')
+    && !str_contains($npiReadonlyDetail['html'], 'action="/rnd/programs/decide"'));
+
+$rndDetailSrc = (string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-program-detail.php');
+v2p_check('程序成员区块含添加表单/own 说明', str_contains($rndDetailSrc, '/rnd/programs/member')
+    && str_contains($rndDetailSrc, 'Program members') && str_contains($rndDetailSrc, 'own-scope finance/data stays fail-closed'));
+v2p_check('程序详情展示签核账号状态', str_contains($rndDetailSrc, 'signoffAccounts')
+    && str_contains($rndDetailSrc, 'RndSignoffPolicy::evaluate')
+    && str_contains($rndDetailSrc, 'Signoff status'));
+v2p_check('程序详情逾期提示', str_contains($rndDetailSrc, '$rndOverdueDays')
+    && str_contains($rndDetailSrc, 'Overdue by ') && str_contains($rndDetailSrc, '/rnd/programs?overdue=1'));
+$rndMatrixCss = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app-extra.css');
+v2p_check('移动端职能矩阵横向滚动', str_contains($rndDetailSrc, 'rnd-matrix-wrap')
+    && str_contains($rndDetailSrc, 'rnd-matrix') && str_contains($rndMatrixCss, '.rnd-matrix-wrap'));
+v2p_check('决策失败保留评审意见', str_contains($rndDetailSrc, 'rnd_old_input')
+    && str_contains($rndDetailSrc, "\$rndOldInput['note']") && str_contains($rndDetailSrc, 'was not applied'));
+v2p_check('R&D 表单有 aria-label', str_contains($rndDetailSrc, 'aria-label="Decision note"')
+    && str_contains($rndDetailSrc, 'aria-label="Signoff role"') && str_contains($rndDetailSrc, 'aria-label="Reviewer"'));
+$rndProgramsSrc = (string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-programs.php');
+v2p_check('程序列表逾期 KPI', str_contains($rndProgramsSrc, '$rndOverduePrograms')
+    && str_contains($rndProgramsSrc, "'Overdue', 'active past target'"));
+v2p_check('程序创建表单标签关联', str_contains($rndProgramsSrc, 'for="rnd-new-industry"')
+    && str_contains($rndProgramsSrc, 'id="rnd-new-industry"')
+    && str_contains($rndProgramsSrc, 'for="rnd-new-budget"')
+    && !str_contains($rndProgramsSrc, '<span>行业</span>'));
+v2p_check('程序预算字段 fail-closed 掩码', str_contains($rndProgramsSrc, '$rndCanViewBudget')
+    && str_contains($rndDetailSrc, '$rndCanViewBudget')
+    && str_contains($rndProgramsSrc, ": '—')") && str_contains($rndDetailSrc, ": '—']"));
+v2p_check('程序行业筛选 label 关联控件', str_contains($rndProgramsSrc, 'for="rnd-industry-filter"')
+    && str_contains($rndProgramsSrc, 'id="rnd-industry-filter"'));
+v2p_check('程序列表逾期/健康筛选入口', str_contains($rndProgramsSrc, 'Overdue programs')
+    && str_contains($rndProgramsSrc, '$rndOverdueOnly') && str_contains($rndProgramsSrc, '$rndToday')
+    && str_contains($rndProgramsSrc, '$rndFilterUrl') && str_contains($rndProgramsSrc, '$rndHealthFilter')
+    && str_contains($rndProgramsSrc, '$rndProgramCount'));
+v2p_check('程序状态筛选入口', str_contains($rndProgramsSrc, '$rndStatusFilter')
+    && str_contains($rndProgramsSrc, 'Active') && str_contains($rndProgramsSrc, "'paused' => 'Paused'"));
+v2p_check('程序筛选链接/表单保持组合条件', str_contains($rndProgramsSrc, '$rndFilterUrl')
+    && str_contains($rndProgramsSrc, 'name="overdue" value=')
+    && str_contains($rndProgramsSrc, 'name="health" value=')
+    && str_contains($rndProgramsSrc, 'name="status" value='));
+$rndConfirmSrc = (string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-program-detail.php');
+v2p_check('R&D 批准/驳回 CSP 安全确认', str_contains($rndConfirmSrc, "data-confirm' => 'Confirm R&D gate approval?'")
+    && str_contains($rndConfirmSrc, "data-confirm' => 'Confirm R&D gate rejection?'") && !str_contains($rndConfirmSrc, 'onclick'));
 
 // ---------------------------------------------------------------- 汇总
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
