@@ -18,7 +18,7 @@ final class StoreManagementService
                         mp.description AS profile_description, mc.score, mc.grade, mc.review_count, mc.avg_rating,
                         ss.banner, ss.tagline, ss.announcement, ss.service_tags, ss.shipping_policy,
                         ss.after_sales_policy, ss.min_order_qty, ss.response_hours, ss.vacation_mode,
-                        ss.vacation_note, ss.vacation_until
+                        ss.vacation_note, ss.vacation_until, ss.low_stock_threshold
                  FROM store s
                  LEFT JOIN merchant_profile mp ON mp.store_id = s.id
                  LEFT JOIN merchant_credit mc ON mc.store_id = s.id
@@ -636,6 +636,7 @@ final class StoreManagementService
         $vacationMode = isset($input['vacation_mode']) && (string) $input['vacation_mode'] === '1' ? 1 : 0;
         $vacationNote = trim((string) ($input['vacation_note'] ?? ''));
         $vacationUntil = trim((string) ($input['vacation_until'] ?? ''));
+        $lowStockThreshold = max(0, min(100000, (int) ($input['low_stock_threshold'] ?? 10)));
         if (mb_strlen($description) > 2000 || mb_strlen($announcement) > 500 || mb_strlen($tagline) > 160) { throw new InvalidArgumentException('店铺资料超出长度限制'); }
         if (mb_strlen($vacationNote) > 200) { throw new InvalidArgumentException('休假说明不超过 200 字'); }
         if ($vacationUntil !== '' && strtotime($vacationUntil) === false) { throw new InvalidArgumentException('休假结束日期格式不合法'); }
@@ -655,14 +656,14 @@ final class StoreManagementService
                 $stmt->execute([$storeId, 'M' . $storeId, $description, $banner !== '' ? $banner : null]);
             }
             $stmt = $this->pdo->prepare(
-                'INSERT INTO sc_store_setting (store_id,banner,tagline,announcement,service_tags,shipping_policy,after_sales_policy,min_order_qty,response_hours,vacation_mode,vacation_note,vacation_until,updated_by)
-                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+                'INSERT INTO sc_store_setting (store_id,banner,tagline,announcement,service_tags,shipping_policy,after_sales_policy,min_order_qty,response_hours,vacation_mode,vacation_note,vacation_until,low_stock_threshold,updated_by)
+                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                  ON DUPLICATE KEY UPDATE banner=VALUES(banner),tagline=VALUES(tagline),announcement=VALUES(announcement),
                    service_tags=VALUES(service_tags),shipping_policy=VALUES(shipping_policy),after_sales_policy=VALUES(after_sales_policy),
                    min_order_qty=VALUES(min_order_qty),response_hours=VALUES(response_hours),vacation_mode=VALUES(vacation_mode),
-                   vacation_note=VALUES(vacation_note),vacation_until=VALUES(vacation_until),updated_by=VALUES(updated_by)'
+                   vacation_note=VALUES(vacation_note),vacation_until=VALUES(vacation_until),low_stock_threshold=VALUES(low_stock_threshold),updated_by=VALUES(updated_by)'
             );
-            $stmt->execute([$storeId, $banner, $tagline, $announcement, $serviceTags, $shipping, $afterSales, $minOrder, $responseHours, $vacationMode, $vacationNote, $vacationUntil !== '' ? $vacationUntil : null, $userId]);
+            $stmt->execute([$storeId, $banner, $tagline, $announcement, $serviceTags, $shipping, $afterSales, $minOrder, $responseHours, $vacationMode, $vacationNote, $vacationUntil !== '' ? $vacationUntil : null, $lowStockThreshold, $userId]);
             $this->pdo->commit();
             return ['ok' => true, 'message' => '店铺资料已保存'];
         } catch (Throwable $e) {

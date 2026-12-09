@@ -215,6 +215,7 @@ final class CuiRouter
                         'vacation_mode' => (int) ($store['vacation_mode'] ?? 0),
                         'vacation_note' => (string) ($store['vacation_note'] ?? ''),
                         'vacation_until' => (string) ($store['vacation_until'] ?? ''),
+                        'low_stock_threshold' => (int) ($store['low_stock_threshold'] ?? 10),
                     ],
                     'dashboard' => $service->dashboard($storeId),
                     'orders' => $service->orderSummary($storeId),

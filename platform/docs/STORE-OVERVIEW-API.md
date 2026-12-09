@@ -33,7 +33,8 @@ GET /api/v1/store/overview
     "announcement": "春节交期安排",
     "vacation_mode": 0,
     "vacation_note": "",
-    "vacation_until": ""
+    "vacation_until": "",
+    "low_stock_threshold": 10
   },
   "dashboard": {
     "listed": 99,
