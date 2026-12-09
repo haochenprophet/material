@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 /** हिन्दी — 增量补词（bin/i18n-translate-merge.php 生成）。 */
 return [
+  'scale.plan.marked' => 'Marked. Current completion',
     'aria.account' => 'खाता',
     'aria.main_nav' => 'मुख्य नेविगेशन',
     'aria.search' => 'सामग्री खोजें',

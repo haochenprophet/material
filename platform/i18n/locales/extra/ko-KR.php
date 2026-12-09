@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 /** 한국어 增量补词（补齐侧栏 / 无障碍 / 底部导航） */
 return [
+  'scale.plan.marked' => 'Marked. Current completion',
     'layout.description' => '분산 자재 관리·거래 플랫폼',
     'layout.accessibility' => '접근성',
     'layout.menu_open' => '메뉴 열기',

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 /** Русский — 增量补词（bin/i18n-translate-merge.php 生成）。 */
 return [
+  'scale.plan.marked' => 'Marked. Current completion',
     'aria.account' => 'Аккаунт',
     'aria.main_nav' => 'Основная навигация',
     'aria.search' => 'Поиск материалов',

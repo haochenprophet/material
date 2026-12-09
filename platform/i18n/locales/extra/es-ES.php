@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 /** Español — 增量补词（bin/i18n-translate-merge.php 生成）。 */
 return [
+  'scale.plan.marked' => 'Marked. Current completion',
     'aria.account' => 'Cuenta',
     'aria.main_nav' => 'Navegación principal',
     'aria.search' => 'Buscar materiales',

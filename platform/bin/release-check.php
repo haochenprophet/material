@@ -107,6 +107,7 @@ $checks = [
     'i18n_dynamic_copy' => PLATFORM_PATH . '/tests/i18n-dynamic-copy.php',
     'i18n_ui_residual' => PLATFORM_PATH . '/tests/i18n-ui-residual.php',
     'i18n_locale_coverage' => PLATFORM_PATH . '/tests/i18n-locale-coverage.php',
+    'i18n_independence' => PLATFORM_PATH . '/tests/i18n-independence.php',
     'php_syntax' => PLATFORM_PATH . '/tests/php-syntax.php',
     'admin_ui' => PLATFORM_PATH . '/tests/admin-ui.php',
     'supply_chain' => PLATFORM_PATH . '/tests/supply-chain.php',

@@ -177,4 +177,5 @@ return array (
   'nav.task_center' => '任務中心',
   'layout.sidebar_hide' => '隱藏側邊欄',
   'layout.sidebar_show' => '顯示側邊欄',
+  'scale.plan.marked' => '標記。當前完成度',
 );

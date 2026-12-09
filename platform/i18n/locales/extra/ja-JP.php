@@ -6,6 +6,7 @@ declare(strict_types=1);
  * 补齐侧边栏 / 无障碍 / 底部导航等缺失键，消除"日文导航 + 英文侧栏"的混排。
  */
 return [
+  'scale.plan.marked' => 'Marked. Current completion',
     'layout.description'   => '分散型部材管理・取引プラットフォーム',
     'layout.accessibility' => 'アクセシビリティ',
     'layout.menu_open'     => 'メニューを開く',

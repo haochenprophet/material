@@ -1,6 +1,6 @@
 # Jobs 卓越工作台 QA 矩阵与独立验收报告（迭代 1/3/6/7–20）
 
-> 执行：test-architect（独立 QA，未改业务/共享代码）· 运行窗口 2026-12-07 22:38–2026-12-08 02:09 · PHP 8.4.3 · platform v3.71.0（RELEASE=git-ai-test-v3.71.0，迭代26）
+> 执行：test-architect（独立 QA，未改业务/共享代码）· 运行窗口 2026-12-07 22:38–2026-12-08 02:09 · PHP 8.4.3 · platform v3.71.1（RELEASE=git-ai-test-v3.71.1，迭代26）
 > 契约：`docs/JOBS-PRINCIPLES-RND.md`、`RND-EXCELLENCE-OPTIMIZATION/DATA-MODEL/OPERATIONS.md`、`docs/JOBS-RND-ACCEPTANCE-CHECKLIST.md`、`docs/TRACEABILITY.md`
 > 结论：**GO（迭代26，V9-1 已关闭）**。审计事件 SHA-256 哈希链独立验证通过（valid/首条创世/链式 prev/篡改定位 broken_id/恢复/缺表降级）；其余既有页面、密级、门禁、防重回归全 PASS；i18n UI 0；剩余均为 P3 风险记录。
 

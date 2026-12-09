@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 /** Deutsch — Ergänzung (Sidebar / Barrierefreiheit / untere Navigation) */
 return [
+  'scale.plan.marked' => 'Marked. Current completion',
     'layout.description' => 'Verteilte Materialverwaltung und Handelsplattform',
     'layout.accessibility' => 'Barrierefreiheit',
     'layout.menu_open' => 'Menü öffnen',

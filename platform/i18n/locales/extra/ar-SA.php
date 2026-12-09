@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 /** العربية — 增量补词（bin/i18n-translate-merge.php 生成）。 */
 return [
+  'scale.plan.marked' => 'Marked. Current completion',
     'aria.account' => 'الحساب',
     'aria.main_nav' => 'التنقل الرئيسي',
     'aria.search' => 'البحث عن المواد',

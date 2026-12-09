@@ -8,6 +8,7 @@ declare(strict_types=1);
  * missing here, because every other locale falls back to this file.
  */
 return [
+    'scale.plan.marked' => 'Marked. Current completion',
     'layout.skip'          => 'Skip to main content',
     'layout.description'   => 'Gewu Zhizhi · distributed material management and trading platform',
     'layout.accessibility' => 'Accessibility',

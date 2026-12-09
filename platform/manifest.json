@@ -1,9 +1,9 @@
 {
     "app": "格物致知 MaterialGrid",
-    "version": "3.71.0",
-    "release": "git-ai-test-v3.71.0",
+    "version": "3.71.1",
+    "release": "git-ai-test-v3.71.1",
     "branch": "ai-test",
-    "generated_at": "2026-12-09T18:05:28+08:00",
+    "generated_at": "2026-12-09T19:09:38+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -32,9 +32,9 @@
             "mtime": "2026-12-07T21:15:32+08:00"
         },
         "VERSION": {
-            "size": 7,
-            "sha256": "3da810c747f762bbaedf20750deaa158a64cc3d1a4dd7b4844cd958e781383e5",
-            "mtime": "2026-12-09T17:42:48+08:00"
+            "size": 8,
+            "sha256": "361dc8f2aed5c3c15441ccede77ab1d57df6c4465f6ec6f4c0758956794289e4",
+            "mtime": "2026-12-09T19:03:47+08:00"
         },
         "api/openapi.json": {
             "size": 259568,
@@ -3317,9 +3317,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 29794,
-            "sha256": "dc089f6091f25955539b7cc881baa70a051368873dd94023cc0b14f998a0feb5",
-            "mtime": "2026-12-09T15:26:09+08:00"
+            "size": 29869,
+            "sha256": "505a6c205747ee6c1f6c1c5171ddd7c76938ee2230bdb9a86bcef3e7bddc72e1",
+            "mtime": "2026-12-09T19:03:23+08:00"
         },
         "bin/release-evidence.php": {
             "size": 2123,
@@ -6076,6 +6076,11 @@
             "sha256": "6bc3f820b0cb6b5394f284b713e9380b05bd9570ad09ec97109e41833eccd5b2",
             "mtime": "2026-11-25T14:36:00+08:00"
         },
+        "docs/I18N-INDEPENDENCE.md": {
+            "size": 2886,
+            "sha256": "36e06553b5b66be78264fd8d2ec241e80c2a832cc9598f2fac15bf5a1eec73ee",
+            "mtime": "2026-12-09T19:03:23+08:00"
+        },
         "docs/I18N-VIEWS-PLAN.md": {
             "size": 20536,
             "sha256": "f777f7f6beb84513f773d8d8f9318cbeb9ab5482751cb21c8c1878691621a357",
@@ -6148,18 +6153,18 @@
         },
         "docs/JOBS-PRINCIPLES-TRACEABILITY.md": {
             "size": 5151,
-            "sha256": "9a6a77c1ba3bed7f5766c2e9f8421fffab4b2c9cd98787a9e0ff21d91e12a80e",
-            "mtime": "2026-12-09T17:59:59+08:00"
+            "sha256": "bd6e2e8292eb0377685cf846405fcf6ca0f8ecf8262859428f2f125f78c2ff7c",
+            "mtime": "2026-12-09T19:03:47+08:00"
         },
         "docs/JOBS-RND-ACCEPTANCE-CHECKLIST.md": {
             "size": 5135,
-            "sha256": "f2e799a300320bdd16e7d390544900c4b78e451d13d9bd96296cc47e11de1380",
-            "mtime": "2026-12-09T17:59:59+08:00"
+            "sha256": "ff36538d469a9581aeee40b6c32b1ecdb7a23d0c1d93603e871137e900472edf",
+            "mtime": "2026-12-09T19:03:47+08:00"
         },
         "docs/JOBS-RND-SYSTEM-SUMMARY.md": {
             "size": 7592,
-            "sha256": "f594eb74fdf33d6e510ccdb4d08176afba9c617197b1a3bc2d6b019f3c04ad5e",
-            "mtime": "2026-12-09T17:59:59+08:00"
+            "sha256": "8336e3957ad9e02602fe14990eb1c65d31287413389a0825b014333e1cbde224",
+            "mtime": "2026-12-09T19:03:47+08:00"
         },
         "docs/KEY-ROTATION.md": {
             "size": 452,
@@ -6773,8 +6778,8 @@
         },
         "docs/RND-EXCELLENCE-ARTIFACT-DIGEST.md": {
             "size": 1484,
-            "sha256": "0f32ed8670c8cc45b02b7fe8a7edd9d9f7cff45d35834d8daa640653ca967d1f",
-            "mtime": "2026-12-09T18:01:20+08:00"
+            "sha256": "721040422907b9971738fc791ddeeacfc52006a7093949a6355d02adff86e811",
+            "mtime": "2026-12-09T19:03:47+08:00"
         },
         "docs/RND-EXCELLENCE-DATA-MODEL.md": {
             "size": 6522,
@@ -6798,8 +6803,8 @@
         },
         "docs/RND-EXCELLENCE-OPERATIONS.md": {
             "size": 8422,
-            "sha256": "1095f05055a3b48adddf7042a4baf04abf8f9e5386b7571516198de2a7bc9d4d",
-            "mtime": "2026-12-09T17:59:59+08:00"
+            "sha256": "a6192dff0ef4aeb42a8569dad40baee966c5abdf2a86ba7d4c03332e5a901910",
+            "mtime": "2026-12-09T19:03:47+08:00"
         },
         "docs/RND-EXCELLENCE-OPTIMIZATION.md": {
             "size": 12316,
@@ -6813,13 +6818,13 @@
         },
         "docs/RND-EXCELLENCE-RELEASE-READINESS.md": {
             "size": 5241,
-            "sha256": "4b5ba11c69e949e60e3ea86b222324f7116d0ce80ccbfdd82791a0b4c654614d",
-            "mtime": "2026-12-09T17:59:59+08:00"
+            "sha256": "a00ac1fa251aacf9549499395de8267325a09293d2ce70f1cf22ca35bd228f0b",
+            "mtime": "2026-12-09T19:03:47+08:00"
         },
         "docs/RND-EXCELLENCE-TEST-MATRIX.md": {
             "size": 6232,
-            "sha256": "c1aba87dd588113ba346603daf6fd7eb577a9acfbdc0f66b7d8c3711ae65a4cd",
-            "mtime": "2026-12-09T17:59:59+08:00"
+            "sha256": "b3627299e839015811eaa51cda3a1c55d1a2edd2cd2f84873a014799eb20075a",
+            "mtime": "2026-12-09T19:03:47+08:00"
         },
         "docs/RND-EXCELLENCE-USER-GUIDE.md": {
             "size": 4120,
@@ -7039,7 +7044,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-09T18:02:22+08:00"
+            "mtime": "2026-12-09T19:09:28+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8064,12 +8069,12 @@
         "docs/SCALE-TASK-QUEUE-10000.md": {
             "size": 2831100,
             "sha256": "34e756347f1ce31705253edbb14fb02221f44b6b6403ddde3f2af3e7b8e4fbcb",
-            "mtime": "2026-11-26T20:00:06+08:00"
+            "mtime": "2026-12-09T18:55:56+08:00"
         },
         "docs/SCALE-WAVE-QUEUE.md": {
             "size": 2304,
             "sha256": "920df9197423bef411fccc4d0b6450945875d809ba36064d8ae84f02247ce5c0",
-            "mtime": "2026-11-26T16:02:04+08:00"
+            "mtime": "2026-12-09T18:55:56+08:00"
         },
         "docs/SEARCH-ANALYTICS.md": {
             "size": 4172,
@@ -8084,7 +8089,7 @@
         "docs/SEARCH-CODE-TASKS-200.md": {
             "size": 44415,
             "sha256": "ec8875c2d80a20dee727ea8ff67ecc839aae610d91861cd439751b609e25f529",
-            "mtime": "2026-11-26T20:19:47+08:00"
+            "mtime": "2026-12-09T19:08:00+08:00"
         },
         "docs/SEARCH-DEGRADATION.md": {
             "size": 4591,
@@ -8827,9 +8832,9 @@
             "mtime": "2026-12-09T10:54:58+08:00"
         },
         "i18n/locales/en-US.php": {
-            "size": 9106,
-            "sha256": "4eef60ee3a23073a0967b697d8f234ea4aab511d594dab9c526354c89e90c497",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 9164,
+            "sha256": "f7496ec0101667b94434f7a7c63eb5a18dc20dcb2e06ef6955ff0acf24edb398",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/es-ES.php": {
             "size": 1161,
@@ -8837,59 +8842,59 @@
             "mtime": "2026-12-09T10:54:58+08:00"
         },
         "i18n/locales/extra/ar-SA.php": {
-            "size": 9034,
-            "sha256": "cbd73a7a291aacd6f60cbe96a062a16bd7796c141eec089bc8169365b90f3601",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 9090,
+            "sha256": "a8a451748a332a00564b738fcaf6ce8a705e05afa081934c45df6ef2bc360f6c",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/de-DE.php": {
-            "size": 6678,
-            "sha256": "3a86c362b23445fbe1ff12838bab89613882a80f8a1d39178cefbe0d4cc86921",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 6734,
+            "sha256": "d5850c6aad8f3eb996e0f92ed82731750c92a465b1dc95ac8f3de84621d698ba",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/es-ES.php": {
-            "size": 8030,
-            "sha256": "6ec31e02fb298fe5f316dc462da6cd96f6a11d6033068b05bf013d413ccece55",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 8086,
+            "sha256": "c00d26659020b03db7ccfbe70ae91b7bfe16dcd4d3496484bb3c28d8077caea2",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/fr-FR.php": {
-            "size": 7949,
-            "sha256": "3da1b9b758d27f0aae216fe0e3e446e635737a8ee4008e81368769bb14444c81",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 8005,
+            "sha256": "211ec938ede8019863108cce00a046a2afebfd2ae4ec3ae66bbb30126df2e26a",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/hi-IN.php": {
-            "size": 11034,
-            "sha256": "2375f5ffd06b0166bae8bc3153960cbad34e9dbfc72f576606e471db26659bf3",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 11090,
+            "sha256": "a0f8e9af207622f3ecc89c0c477a1b06608b6983a9267fa1f5e02de50a18dc17",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/it-IT.php": {
-            "size": 7716,
-            "sha256": "b37a1746c339729018f212b17ed7fe60d001c837514773760021ba722e669996",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 7772,
+            "sha256": "8834541ec80d5f20b37280f0b8d2fee9cd4c7ba728ff2d3ecc3d36ae79ccdb5e",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/ja-JP.php": {
-            "size": 7706,
-            "sha256": "6a1c0db249ca6798e291a0659f1f2a9502ae89c98b22927d377d1c8993b651fd",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 7762,
+            "sha256": "387882368383915dbff0760d8080f7e9e1a89a8bb8f52f48977982faa4060763",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/ko-KR.php": {
-            "size": 6724,
-            "sha256": "832913425daf61864d976ba217c3ba3a69e1af62d1bb29ef4e05c3159b0520fc",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 6780,
+            "sha256": "421c3d5b42cd2e5120fbd865dcaafffbb8cd1fd653010b154fe0818da9963210",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/pt-BR.php": {
-            "size": 7842,
-            "sha256": "5b0405074edd8dd91508f4a3d2e5b7e68563572b4c467812df03690ce43657bd",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 7898,
+            "sha256": "c6288b4bdabf0e555baa47a97dd9bda8fef8a828baff71600d496f25a11cac27",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/ru-RU.php": {
-            "size": 9996,
-            "sha256": "86d6495cb59f33fa207aa1a83d2a55be5e8a11bbae11493d6d8da84e3863fe75",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 10052,
+            "sha256": "e2e12e65ed66c9191f1e62beb2b5a5b85b79d9e1b45aabb4a0a5ec417223bfba",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "i18n/locales/extra/zh-TW.php": {
-            "size": 7477,
-            "sha256": "ad1bb4866fd6ca3d6513220f916c2796580d2a1e069a9c11537153d61d22d54d",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 7530,
+            "sha256": "a6e17bc54878b43b52429e34a9b5148ab085997817b7878ccaee9f4e586d7032",
+            "mtime": "2026-12-09T19:09:12+08:00"
         },
         "i18n/locales/fr-FR.php": {
             "size": 1177,
@@ -8927,9 +8932,14 @@
             "mtime": "2026-12-09T10:54:58+08:00"
         },
         "i18n/locales/zh-CN.php": {
-            "size": 9487,
-            "sha256": "30d82679a04a5cbff8d838a56d9000cdc353cec2e02d0ea22e53fb3fadea1924",
-            "mtime": "2026-12-09T15:45:00+08:00"
+            "size": 9543,
+            "sha256": "62c1e0b5a5648a55045287f59c2797f9c600cb6f052f65479b66a21cecda71c5",
+            "mtime": "2026-12-09T19:08:44+08:00"
+        },
+        "i18n/locales/zh-TW.php": {
+            "size": 318,
+            "sha256": "0400e77585c1511197b07ac206d19c7e5407bb3089f991148805d7da41eabad5",
+            "mtime": "2026-12-09T19:03:11+08:00"
         },
         "i18n/phrases/ar-SA.php": {
             "size": 268613,
@@ -9845,6 +9855,11 @@
             "size": 5614,
             "sha256": "ddffb43273b6257b4432e7355147d15f8c43140ed1a2f30474609da3eafcb065",
             "mtime": "2026-12-01T17:55:57+08:00"
+        },
+        "tests/i18n-independence.php": {
+            "size": 5281,
+            "sha256": "453c82ede16f35605fdf0a708e891d67375a3c94c2563d0bcd1b739624a14c76",
+            "mtime": "2026-12-09T19:09:32+08:00"
         },
         "tests/i18n-locale-coverage.php": {
             "size": 3419,
@@ -12317,9 +12332,9 @@
             "mtime": "2026-12-08T19:14:00+08:00"
         },
         "views/pages/scale.php": {
-            "size": 6708,
-            "sha256": "ef87e94186c58a4e314e57f1970425a4e5df586d0d24f71a29ab769ad957bed0",
-            "mtime": "2026-11-26T14:47:24+08:00"
+            "size": 6720,
+            "sha256": "d26ed33825bbc666fc6e782367b6e1567d0a7202ac15ddc135f819591fe2e4c2",
+            "mtime": "2026-12-09T19:08:44+08:00"
         },
         "views/pages/search-all.php": {
             "size": 11234,

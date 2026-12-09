@@ -95,6 +95,6 @@ echo '<div class="kpis"><div class="kpi"><b>' . number_format($plan['total']) . 
     . '<div class="kpi"><b>' . number_format($plan['pending']) . '</b><span>待办</span><em>PENDING</em></div>'
     . '<div class="kpi"><b>' . (int) $plan['waves'] . '</b><span>波次</span><em>250/波</em></div></div>';
 echo '<p class="hint">进度以 <code>storage/scale-plan-10000.csv</code> 为准，用 <code>php platform/bin/scale-plan-status.php</code> 查看，'
-    . '<code>php platform/bin/scale-plan-mark.php --ids=... --status=DONE</code> 标记。当前完成度 ' . $planPct . '%。</p>';
+    . '<code>php platform/bin/scale-plan-mark.php --ids=... --status=DONE</code> ' . I18n::t('scale.plan.marked') . ' ' . $planPct . '%。</p>';
 echo '<p class="hint">主体拆分结论：' . CuiHtml::e((string) $party['decision']) . '（' . (int) $party['shards']
     . ' 分片，3 副本 ' . $party['estimate']['total_gb'] . ' GB）。</p></section>';
