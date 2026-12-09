@@ -47,6 +47,7 @@ $check('店铺物料分类筛选', str_contains($service, 'public function categ
 $check('店铺评价分布', str_contains($service, 'public function reviewSummary') && str_contains($view, '评价分布') && str_contains($view, 'reviewSummary'));
 $check('店铺休假模式', str_contains($service, 'vacation_mode') && str_contains($view, 'vacation_mode') && str_contains($shop, 'vacation_mode') && str_contains((string) file_get_contents($root . '/database/144_store_vacation.sql'), 'vacation_mode'));
 $check('店铺库存 CSV 导出', str_contains($router, '/seller/store/inventory.csv') && str_contains((string) file_get_contents($root . '/views/pages/store-inventory.php'), 'inventory.csv'));
+$check('店铺订单 CSV 导出', str_contains($router, '/seller/store/orders.csv') && str_contains((string) file_get_contents($root . '/views/pages/store-orders.php'), 'orders.csv'));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));

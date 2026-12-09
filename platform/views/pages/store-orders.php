@@ -31,7 +31,7 @@ echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '�
 echo CuiPageHeader::render([
     'title' => '店铺订单',
     'subtitle' => '按店铺维度聚合订单与履约状态，进入订单详情处理发货、物流和售后。',
-    'actions' => [CuiButton::render(['label' => '返回店铺管理', 'icon' => 'back', 'href' => '/seller/store']), CuiButton::render(['label' => '预览店铺', 'icon' => 'box', 'href' => '/shop/' . rawurlencode((string) $store['slug'])])],
+    'actions' => [CuiButton::render(['label' => '下载', 'icon' => 'file', 'href' => '/seller/store/orders.csv']), CuiButton::render(['label' => '返回店铺管理', 'icon' => 'back', 'href' => '/seller/store']), CuiButton::render(['label' => '预览店铺', 'icon' => 'box', 'href' => '/shop/' . rawurlencode((string) $store['slug'])])],
 ]);
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $summary['total'] . '</b><span>店铺订单</span><em>全状态</em></div><div class="kpi"><b>¥' . number_format((float) $summary['gmv'], 2) . '</b><span>订单金额</span><em>累计</em></div><div class="kpi"><b>¥' . number_format((float) $summary['paid'], 2) . '</b><span>已付金额</span><em>累计</em></div><div class="kpi"><b>' . (int) (($summary['by_status']['pending_payment'] ?? 0) + ($summary['by_status']['paid'] ?? 0)) . '</b><span>待推进</span><em>支付/发货</em></div></div>';
 echo '<div class="filter-bar" style="margin:8px 0">';

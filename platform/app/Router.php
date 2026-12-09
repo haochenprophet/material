@@ -529,6 +529,44 @@ final class CuiRouter
 
         // ---- 店铺只读概况 API 在 API 分发前处理，见上方 ----
 
+        // ---- 店铺订单 CSV（只读，当前店铺） ----
+        if ($path === '/seller/store/orders.csv' && $method === 'GET') {
+            if (!Auth::can('listing.view')) { http_response_code(403); return; }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null || !Database::configured()) { http_response_code(403); return; }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                $store = $service->find($storeId);
+                if ($store === null) { http_response_code(404); return; }
+                $status = trim((string) ($_GET['status'] ?? ''));
+                header('Content-Type: text/csv; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="store-orders-' . $storeId . '-' . date('Ymd') . '.csv"');
+                header('Cache-Control: no-store');
+                echo "\xEF\xBB\xBF";
+                $out = fopen('php://output', 'w');
+                $write = static function (array $row) use ($out): void { fputcsv($out, $row, ',', '"', ''); };
+                $write(['订单号', '状态', '订单金额', '已付金额', '币种', '创建时间', '完成时间']);
+                foreach ($service->orders($storeId, $status, 100) as $order) {
+                    $write([
+                        (string) ($order['order_no'] ?? ''),
+                        (string) ($order['status'] ?? ''),
+                        number_format((float) ($order['total'] ?? 0), 2, '.', ''),
+                        number_format((float) ($order['paid_amount'] ?? 0), 2, '.', ''),
+                        (string) ($order['currency'] ?? 'CNY'),
+                        (string) ($order['created_at'] ?? ''),
+                        (string) ($order['completed_at'] ?? ''),
+                    ]);
+                }
+                fclose($out);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(500);
+                echo '订单导出失败';
+                return;
+            }
+        }
+
         // ---- 店铺库存 CSV（只读，当前店铺） ----
         if ($path === '/seller/store/inventory.csv' && $method === 'GET') {
             if (!Auth::can('listing.view')) { http_response_code(403); return; }
