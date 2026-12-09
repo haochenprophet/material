@@ -31,7 +31,7 @@ $check('下一动作与订单状态一致', TradeClosedLoopService::nextAction('
 
 $page = (string) file_get_contents(PLATFORM_PATH . '/views/pages/order.php');
 $check('订单详情接入交易闭环面板', str_contains($page, 'TradeClosedLoopService::stages') && str_contains($page, '交易闭环') && str_contains($page, '物料追溯') && str_contains($page, '物流追踪') && str_contains($page, '品质检验') && str_contains($page, '交易关闭') && str_contains($page, '售后服务'));
-$check('交易闭环提供阶段深链', str_contains($page, '/trace?order_no=') && str_contains($page, '/quality/analytics?order_no=') && str_contains($page, '/buyer/after-sales?order_no=') && str_contains($page, 'id="shipment"'));
+$check('交易闭环提供阶段深链', str_contains($page, '/trace?order_no=') && str_contains($page, '/quality/analytics?order_no=') && str_contains($page, '/buyer/after-sales?order_no=') && str_contains($page, 'id="shipment"') && str_contains($page, "str_starts_with((string) \$href, '#')"));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

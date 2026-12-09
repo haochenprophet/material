@@ -23,6 +23,11 @@ $login = (string) file_get_contents(PLATFORM_PATH . '/views/pages/login.php');
 $check('登录页提供注册入口', str_contains($login, "Cui::url('/register')") && str_contains($login, '注册账号'));
 $check('注册页表达买卖双向', str_contains($register, '买卖双向') && str_contains($register, '买家可卖、卖家可买') && str_contains($register, "'name' => 'display_name'") && str_contains($register, "'name' => 'account'"));
 $check('首页广告接入注册/入驻双 CTA', str_contains($home, "Cui::url('/register')") && str_contains($home, "Cui::url('/merchant')") && str_contains($home, '用户注册') && str_contains($home, '商家入驻'));
+$buyerAccount = (string) file_get_contents(PLATFORM_PATH . '/views/pages/account.php');
+$sellerWorkbench = (string) file_get_contents(PLATFORM_PATH . '/views/pages/seller-workbench.php');
+$buyerOrders = (string) file_get_contents(PLATFORM_PATH . '/views/pages/buyer-orders.php');
+$check('买家页面提供我要卖入口', str_contains($buyerAccount, "'我要卖'") && str_contains($buyerAccount, "'/seller'") && str_contains($buyerOrders, "'我要卖'"));
+$check('卖家工作台提供我要买入口', str_contains($sellerWorkbench, "'我要买'") && str_contains($sellerWorkbench, "'/buyer/requirements'"));
 $check('首页保留原底部汇总框', str_contains($home, "'class' => 'trust-card'") && str_contains($home, '120+'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

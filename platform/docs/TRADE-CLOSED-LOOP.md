@@ -103,10 +103,13 @@ flowchart LR
 - `sales_order` / `shipment` 负责历史交易与物流；
 - 保留 append-only 事件表，关闭/取消只改状态，不删除数据；
 - 继续使用现有索引：
-  - `idx_sc_trade_order_buyer_status`
-  - `idx_order_buyer_user_status`
-  - `idx_shipment_order_time`
-  - `idx_sc_after_sales_case_order`
+  - `sc_trade_order`：`uk_sc_trade_order_no`、`idx_sc_trade_order_buyer_status`
+  - `sc_trade_order_event`：`idx_sc_trade_order_event_cursor(order_no,id)`
+  - `sales_order`：`uk_order_no`、`idx_order_buyer_user_status`
+  - `shipment`：`uk_shipment_no`、`idx_shipment_order(order_id)`
+  - `shipment_event`：`idx_shipment_event_shipment(shipment_id,occurred_at)`
+  - `sc_inspection`：`idx_sc_inspection_lot(lot_id,created_at)`、`idx_sc_inspection_result`
+  - `material_provenance`：`uk_prov_trace(trace_code)`、`uk_prov_material`
 - 后续可评估统一订单主键、将 `sc_trade_order` 作为唯一交易入口；本轮不执行任何删除或破坏性迁移。
 
 ## 验证

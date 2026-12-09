@@ -36,6 +36,7 @@ echo CuiPageHeader::render([
     'subtitle' => '下单 → 确认 → 支付 → 发货 → 完成；订单金额、合同来源与每次流转全程留痕。',
     'actions' => [
         CuiButton::render(['label' => '新建订单', 'variant' => 'primary', 'icon' => 'plus', 'href' => '#order-create']),
+        CuiButton::render(['label' => '我要卖', 'icon' => 'upload', 'href' => '/seller']),
         CuiButton::render(['label' => '合同', 'icon' => 'list', 'href' => '/buyer/contracts']),
         CuiButton::render(['label' => '支付', 'icon' => 'list', 'href' => '/buyer/payments']),
     ],

@@ -3649,4 +3649,6 @@ return array (
   '源头工厂 · 全检保障 · 买卖双向' => 'Source factories · Full inspection · Buy and sell',
   '用户注册' => 'Create account',
   '免费入驻，直连平台活跃买家；买家可卖、卖家可买，一个账号打通采购与供给，让每一份能力都被认真看见。' => 'Join for free and reach active buyers; buyers can sell and sellers can buy, with one account spanning procurement and supply.',
+  '我要买' => 'I want to buy',
+  '我要卖' => 'I want to sell',
 );

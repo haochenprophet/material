@@ -95,7 +95,8 @@ $loopLinks = [
 echo '<section class="trade-loop-panel" aria-labelledby="trade-loop-title"><div class="trade-loop-head"><div><h2 id="trade-loop-title">交易闭环</h2><p>交易达成 → 物料追溯 → 物流追踪 → 品质检验 → 交易关闭 → 售后服务；点击阶段进入对应工作区。</p></div><a class="trade-loop-next" href="#order-actions">下一动作：' . CuiHtml::e($tradeNext['label']) . ' →</a></div><div class="trade-loop-grid">';
 foreach ($tradeLoop as $stage) {
     $href = $loopLinks[$stage['key']] ?? '/orders/' . rawurlencode((string) $o['no']);
-    echo '<a class="trade-loop-step ' . CuiHtml::e((string) $stage['state']) . '" href="' . CuiHtml::e(Cui::url($href)) . '"><span class="trade-loop-step-head"><b>' . CuiHtml::e((string) $stage['label']) . '</b><i aria-hidden="true"></i></span><small>' . CuiHtml::e((string) $stage['desc']) . '</small></a>';
+    $href = str_starts_with((string) $href, '#') ? (string) $href : Cui::url((string) $href);
+    echo '<a class="trade-loop-step ' . CuiHtml::e((string) $stage['state']) . '" href="' . CuiHtml::e($href) . '"><span class="trade-loop-step-head"><b>' . CuiHtml::e((string) $stage['label']) . '</b><i aria-hidden="true"></i></span><small>' . CuiHtml::e((string) $stage['desc']) . '</small></a>';
 }
 echo '</div></section>';
 

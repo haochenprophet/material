@@ -46,6 +46,7 @@ echo CuiPageHeader::render([
     'subtitle' => $storeId !== null ? '店铺 #' . $storeId . ' · 待办、提报、价格库存与收益' : '管理员视角 / 未绑定店铺',
     'actions' => [
         CuiButton::render(['label' => '提报物料', 'variant' => 'primary', 'href' => '/seller/listings/new']),
+        CuiButton::render(['label' => '我要买', 'icon' => 'search', 'href' => '/buyer/requirements']),
         CuiButton::render(['label' => '我的提报', 'href' => '/seller/listings']),
         CuiButton::render(['label' => '物料图片', 'href' => '/seller/images']),
         CuiButton::render(['label' => '卖家订单', 'href' => '/seller/orders']),
