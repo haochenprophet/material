@@ -96,6 +96,7 @@ final class CuiRouter
             '/service' => ['view' => 'service', 'layout' => ['title' => '服务与支持', 'active' => 'service']],
             '/account' => ['view' => 'account', 'permission' => 'order.view', 'layout' => ['title' => '买家中心', 'active' => 'buyer']],
             '/account/avatar' => ['view' => 'avatar-settings', 'permission' => 'order.view', 'layout' => ['title' => '更换头像', 'active' => 'buyer']],
+            '/buyer/stores' => ['view' => 'buyer-stores', 'permission' => 'order.view', 'layout' => ['title' => '关注', 'active' => 'buyer']],
             '/developers' => ['view' => 'developers', 'layout' => ['title' => '技术资源', 'active' => 'developers']],
             '/enterprise' => ['view' => 'enterprise', 'layout' => ['title' => '企业采购', 'active' => 'enterprise']],
             '/merchant' => ['view' => 'merchant', 'layout' => ['title' => '商家入驻', 'active' => 'merchant']],
@@ -4388,7 +4389,9 @@ final class CuiRouter
             } catch (Throwable $e) {
                 Cui::flash('shop_error', UserError::message($e, '关注失败，请稍后重试'));
             }
-            header('Location: ' . Cui::url('/shop/' . rawurlencode($slug)));
+            $return = (string) ($_POST['return'] ?? '');
+            $target = ($return !== '' && str_starts_with($return, '/') && !str_starts_with($return, '//')) ? $return : ('/shop/' . rawurlencode($slug));
+            header('Location: ' . Cui::url($target));
             return;
         }
 

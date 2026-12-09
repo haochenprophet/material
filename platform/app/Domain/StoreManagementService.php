@@ -451,6 +451,26 @@ final class StoreManagementService
         return $stmt->rowCount() > 0;
     }
 
+    /** @return array<int,array<string,mixed>> 当前买家关注的店铺。 */
+    public function followedStores(int $userId, int $limit = 50): array
+    {
+        if ($userId < 1) { return []; }
+        try {
+            $limit = max(1, min(100, $limit));
+            $stmt = $this->pdo->prepare(
+                'SELECT s.id,s.name,s.slug,s.logo,s.rating,s.rating_count,mc.grade,mc.score
+                 FROM sc_store_follow f JOIN store s ON s.id=f.store_id
+                 LEFT JOIN merchant_credit mc ON mc.store_id=s.id
+                 WHERE f.user_id=? AND f.status=\'active\' AND s.status=\'active\'
+                 ORDER BY f.updated_at DESC, f.id DESC LIMIT ' . $limit
+            );
+            $stmt->execute([$userId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
