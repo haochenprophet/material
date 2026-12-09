@@ -20,6 +20,7 @@ $finance = null;
 $topMaterials = [];
 $inventoryValue = ['items' => 0, 'units' => 0, 'value' => 0.0];
 $kyc = null;
+$actionItems = [];
 $merchantStores = MerchantContext::stores();
 $reviewRepo = null;
 $completeness = ['score' => 0, 'missing' => []];
@@ -41,6 +42,7 @@ if ($store !== null && $service !== null) {
     $topMaterials = $service->topMaterials($storeId);
     $inventoryValue = $service->inventoryValue($storeId);
     $kyc = $service->kycStatus($storeId);
+    $actionItems = $service->actionItems($storeId);
     $completeness = $service->completeness($store);
     $serviceTags = $service->serviceTags($store);
 }
@@ -115,6 +117,15 @@ if ($kyc !== null) { echo '<span>KYC ' . CuiHtml::e((string) ($kyc['status'] ?? 
 echo '<span>信用 ' . CuiHtml::e((string) ($store['grade'] ?? 'NA')) . ' / ' . (int) ($store['score'] ?? 0) . '</span><span>关注 ' . (int) $followState['count'] . '</span><span>店铺 #' . (int) $store['id'] . '</span></div></div><a class="btn btn-sm" href="/shop/' . rawurlencode((string) $store['slug']) . '">买家视角 →</a></section>';
 
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $dash['listed'] . '</b><span>在售物料</span><em>可被搜索</em></div><div class="kpi"><b>' . (int) $dash['pending'] . '</b><span>待审核</span><em>提报中</em></div><div class="kpi"><b>' . (int) $dash['orders'] . '</b><span>累计订单</span><em>店铺维度</em></div><div class="kpi"><b>' . (int) $dash['reviews'] . '</b><span>评价</span><em>信用沉淀</em></div></div>';
+
+if ($actionItems !== []) {
+    $todoHtml = '<div class="filter-bar" style="margin:0">';
+    foreach ($actionItems as $item) {
+        $todoHtml .= '<a class="btn btn-sm" href="' . Cui::url($item['href']) . '">' . CuiHtml::e($item['label']) . ' <b>' . (int) $item['count'] . '</b></a>';
+    }
+    $todoHtml .= '</div>';
+    echo CuiCard::render(CuiCard::header('店铺待办', count($actionItems) . ' 项') . $todoHtml);
+}
 
 $maxTrend = 0;
 $trendAmount = 0.0;

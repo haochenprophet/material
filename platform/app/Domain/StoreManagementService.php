@@ -701,6 +701,26 @@ final class StoreManagementService
         }
     }
 
+    /** @return array<int,array{label:string,count:int,href:string}> 店铺待办聚合。 */
+    public function actionItems(int $storeId): array
+    {
+        $items = [];
+        $dash = $this->dashboard($storeId);
+        if ((int) ($dash['pending'] ?? 0) > 0) { $items[] = ['label' => '待审核物料', 'count' => (int) $dash['pending'], 'href' => '/seller/store/listings']; }
+        if ((int) ($dash['pending_orders'] ?? 0) > 0) { $items[] = ['label' => '待推进订单', 'count' => (int) $dash['pending_orders'], 'href' => '/seller/store/orders']; }
+        $after = $this->afterSalesSummary($storeId);
+        if ((int) ($after['open'] ?? 0) > 0) { $items[] = ['label' => '待处理售后', 'count' => (int) $after['open'], 'href' => '/seller/store/after-sales']; }
+        $store = $this->find($storeId);
+        $threshold = max(0, (int) ($store['low_stock_threshold'] ?? 10));
+        $low = 0;
+        foreach ($this->inventory($storeId, 200) as $item) {
+            $qty = (int) ($item['quantity'] ?? 0);
+            if ($qty > 0 && $qty < $threshold) { $low++; }
+        }
+        if ($low > 0) { $items[] = ['label' => '低库存物料', 'count' => $low, 'href' => '/seller/store/inventory']; }
+        return $items;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
