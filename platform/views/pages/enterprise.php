@@ -12,6 +12,7 @@ echo CuiPageHeader::render([
     'subtitle' => '批量询价、合同账期、交付计划与对账开票；把零散采购变成可管理的企业供应链。',
     'actions' => [
         CuiButton::render(['label' => '供应链跟单', 'icon' => 'box', 'href' => '/enterprise/followup', 'variant' => 'primary']),
+        CuiButton::render(['label' => I18n::t('side.my_shop'), 'icon' => 'box', 'href' => '/seller/store']),
         CuiButton::render(['label' => '企业服务', 'icon' => 'chat', 'href' => '/support']),
         CuiButton::render(['label' => '联系供应商', 'icon' => 'chat', 'href' => '/messages?contact=supplier', 'variant' => 'primary']),
         CuiButton::render(['label' => '消息中心', 'icon' => 'chat', 'href' => '/messages']),

@@ -1,0 +1,39 @@
+<?php
+declare(strict_types=1);
+
+/** 店铺管理：资料/公告/精选/公开店铺/权限/迁移 静态闭环测试。 */
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+$pass = 0;
+$fail = 0;
+$check = static function (string $label, bool $ok, string $detail = '') use (&$pass, &$fail): void {
+    if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; }
+    else { $fail++; echo '  FAIL  ' . $label . ($detail !== '' ? ' (' . $detail . ')' : '') . PHP_EOL; }
+};
+$root = PLATFORM_PATH;
+$router = (string) file_get_contents($root . '/app/Router.php');
+$view = (string) file_get_contents($root . '/views/pages/store-management.php');
+$shop = (string) file_get_contents($root . '/views/pages/shop.php');
+$service = (string) file_get_contents($root . '/app/Domain/StoreManagementService.php');
+$migration = (string) file_get_contents($root . '/database/141_store_operations.sql');
+$sidebar = (string) file_get_contents($root . '/framework/CuiSidebar.php');
+
+$check('店铺管理路由存在', str_contains($router, "'/seller/store'") && str_contains($router, "'/merchant/store'") && str_contains($router, 'store-management'));
+$check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
+$check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
+$check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));
+$check('经营指标与买家预览', str_contains($view, '在售物料') && str_contains($view, '预览店铺') && str_contains($view, '买家视角'));
+$check('公开店铺接入横幅/服务/公告', str_contains($shop, 'shop-banner') && str_contains($shop, 'shop-tags') && str_contains($shop, 'announcements'));
+$check('侧栏/卖家/企业店铺入口', str_contains($sidebar, "'/seller/store'") && str_contains((string) file_get_contents($root . '/views/pages/seller-workbench.php'), "'/seller/store'") && str_contains((string) file_get_contents($root . '/views/pages/merchant.php'), "'/seller/store'") && str_contains((string) file_get_contents($root . '/views/pages/enterprise.php'), "'/seller/store'"));
+$check('店铺管理服务方法完整', str_contains($service, 'saveProfile') && str_contains($service, 'addAnnouncement') && str_contains($service, 'setFeatured') && str_contains($service, 'completeness'));
+$check('数据库 additive 且无删除', str_contains($migration, 'CREATE TABLE IF NOT EXISTS sc_store_setting') && str_contains($migration, 'sc_store_announcement') && str_contains($migration, 'sc_store_featured') && preg_match('/\b(DELETE|TRUNCATE|DROP|ALTER\s+TABLE\s+.*DROP)\b/i', $migration) !== 1);
+
+$svc = new StoreManagementService(new PDO('sqlite::memory:'));
+$full = $svc->completeness(['name' => 'A', 'description' => 'B', 'logo' => 'C', 'banner' => 'D', 'announcement' => 'E', 'service_tags' => 'F', 'shipping_policy' => 'G', 'after_sales_policy' => 'H']);
+$empty = $svc->completeness([]);
+$check('完整度计算', ($full['score'] ?? 0) === 100 && ($empty['score'] ?? 0) === 0 && count($empty['missing']) === 8);
+$check('服务标签解析', $svc->serviceTags(['service_tags' => '原厂渠道，全检,支持 BOM']) === ['原厂渠道', '全检', '支持 BOM']);
+
+echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
+exit($fail === 0 ? 0 : 1);

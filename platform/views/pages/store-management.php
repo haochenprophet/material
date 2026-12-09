@@ -1,0 +1,129 @@
+<?php
+declare(strict_types=1);
+
+/** 店铺管理：商家/卖家的资料、公告、精选、经营指标与买家端预览。 */
+$storeId = MerchantContext::storeId();
+$service = Database::configured() ? new StoreManagementService(Database::pdo()) : null;
+$store = $service !== null && $storeId !== null ? $service->find($storeId) : null;
+$dash = ['listed' => 0, 'pending' => 0, 'rejected' => 0, 'draft' => 0, 'orders' => 0, 'pending_orders' => 0, 'reviews' => 0];
+$announcements = [];
+$featured = [];
+$listings = [];
+$completeness = ['score' => 0, 'missing' => []];
+$serviceTags = [];
+if ($store !== null && $service !== null) {
+    $dash = $service->dashboard($storeId);
+    $announcements = $service->announcements($storeId);
+    $featured = $service->featured($storeId);
+    $listings = $service->listings($storeId);
+    $completeness = $service->completeness($store);
+    $serviceTags = $service->serviceTags($store);
+}
+$notice = Cui::flash('store_notice');
+$error = Cui::flash('store_error');
+
+echo '<style>
+.store-manage{display:flex;flex-direction:column;gap:12px}
+.store-health{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #dbeafe;border-radius:14px;background:linear-gradient(110deg,#f8fbff,#f0fdfa)}
+.store-health-ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#1e3a8a var(--pct),#e2e8f0 0);flex:0 0 auto;position:relative}
+.store-health-ring:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.store-health-ring b{position:relative;z-index:1;font-size:13px;color:#1e3a8a}
+.store-health-copy{flex:1;min-width:0}.store-health-copy h2{margin:0;font-size:16px}.store-health-copy p{margin:3px 0 0;color:#64748b;font-size:11px;line-height:1.6}
+.store-health-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.store-health-tags span{font-size:9.5px;padding:2px 7px;border-radius:999px;background:#eff6ff;color:#1e40af}
+.store-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:12px;align-items:start}
+.store-stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.store-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.store-field-grid .full{grid-column:1/-1}
+.store-form-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.store-preview{border:1px solid #e5e5ea;border-radius:14px;overflow:hidden;background:#fff}
+.store-preview-banner{height:88px;background:linear-gradient(120deg,#0b1733,#1e3a8a,#0f766e);display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-weight:800;font-size:14px}
+.store-preview-body{padding:12px}.store-preview-body h3{margin:0 0 3px;font-size:14px}.store-preview-body p{margin:0;color:#64748b;font-size:11px;line-height:1.6}
+.store-preview-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}.store-preview-tags span{font-size:9px;background:#ecfdf5;color:#047857;padding:2px 5px;border-radius:4px}
+.store-announce{border-left:3px solid #f59e0b;background:#fffbeb;border-radius:8px;padding:8px 10px;font-size:11px;color:#92400e;margin-bottom:8px}
+.store-feature-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #eef2f7;font-size:11.5px}
+.store-feature-row:last-child{border-bottom:0}
+.store-feature-row b{font-weight:700}.store-feature-row span{color:#94a3b8;font-size:10px}
+@media(max-width:900px){.store-grid{grid-template-columns:1fr}.store-field-grid{grid-template-columns:1fr}.store-health{align-items:flex-start}}
+</style>';
+
+echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '卖家工作台', 'href' => '/seller'], ['label' => '店铺管理']]);
+echo CuiPageHeader::render([
+    'title' => '店铺管理',
+    'subtitle' => '把店铺当成可经营的资产：资料、公告、服务承诺、精选物料和经营数据一处管理。',
+    'actions' => [
+        CuiButton::render(['label' => '预览店铺', 'icon' => 'box', 'href' => $store !== null ? '/shop/' . rawurlencode((string) $store['slug']) : '/shops']),
+        CuiButton::render(['label' => '提报物料', 'variant' => 'primary', 'href' => '/seller/listings/new']),
+        CuiButton::render(['label' => '卖家工作台', 'href' => '/seller']),
+    ],
+]);
+if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
+if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($error) . '</div>'; }
+if ($store === null) {
+    header('Location: ' . Cui::url('/seller/kyc'));
+    return;
+}
+
+echo '<div class="store-manage">';
+echo '<section class="store-health"><div class="store-health-ring" style="--pct:' . (int) $completeness['score'] . '%"><b>' . (int) $completeness['score'] . '%</b></div><div class="store-health-copy"><h2>店铺完整度 · ' . CuiHtml::e((string) $store['name']) . '</h2><p>' . ($completeness['missing'] === [] ? '资料已完整，买家可以清楚了解你的供给能力与服务承诺。' : '还缺：' . CuiHtml::e(implode('、', $completeness['missing'])) . '。补齐后更容易获得询价与成交。') . '</p><div class="store-health-tags"><span>' . CuiBadge::render((string) $store['status'], in_array((string) $store['status'], ['active'], true) ? 'ok' : 'warn') . '</span><span>信用 ' . CuiHtml::e((string) ($store['grade'] ?? 'NA')) . ' / ' . (int) ($store['score'] ?? 0) . '</span><span>店铺 #' . (int) $store['id'] . '</span></div></div><a class="btn btn-sm" href="/shop/' . rawurlencode((string) $store['slug']) . '">买家视角 →</a></section>';
+
+echo '<div class="kpis"><div class="kpi"><b>' . (int) $dash['listed'] . '</b><span>在售物料</span><em>可被搜索</em></div><div class="kpi"><b>' . (int) $dash['pending'] . '</b><span>待审核</span><em>提报中</em></div><div class="kpi"><b>' . (int) $dash['orders'] . '</b><span>累计订单</span><em>店铺维度</em></div><div class="kpi"><b>' . (int) $dash['reviews'] . '</b><span>评价</span><em>信用沉淀</em></div></div>';
+
+echo '<div class="store-grid"><div class="store-stack">';
+// 资料
+$form = '<form method="post" action="' . Cui::url('/seller/store/profile') . '">' . Cui::csrfField();
+$form .= '<div class="store-field-grid">';
+$form .= '<div class="full">' . CuiField::render(['label' => '店铺名称', 'name' => 'name', 'value' => (string) $store['name'], 'required' => true]) . '</div>';
+$form .= '<div class="full">' . CuiField::render(['label' => '店铺标语', 'name' => 'tagline', 'value' => (string) ($store['tagline'] ?? ''), 'placeholder' => '例如：工业连接器 · 原厂渠道 · 48 小时发货']) . '</div>';
+$form .= '<div class="full">' . CuiField::render(['label' => '店铺简介', 'name' => 'description', 'type' => 'textarea', 'value' => (string) ($store['description'] ?? ''), 'rows' => 3]) . '</div>';
+$form .= '<div>' . CuiField::render(['label' => 'Logo 地址', 'name' => 'logo', 'value' => (string) ($store['logo'] ?? ''), 'placeholder' => 'URL 或 /uploads/...']) . '</div>';
+$form .= '<div>' . CuiField::render(['label' => '店铺横幅', 'name' => 'banner', 'value' => (string) ($store['banner'] ?? $store['profile_banner'] ?? ''), 'placeholder' => 'URL 或 /uploads/...']) . '</div>';
+$form .= '<div>' . CuiField::render(['label' => '最小起订量', 'name' => 'min_order_qty', 'type' => 'number', 'value' => (string) ($store['min_order_qty'] ?? 1)]) . '</div>';
+$form .= '<div>' . CuiField::render(['label' => '响应时效（小时）', 'name' => 'response_hours', 'type' => 'number', 'value' => (string) ($store['response_hours'] ?? 24)]) . '</div>';
+$form .= '<div class="full">' . CuiField::render(['label' => '服务标签', 'name' => 'service_tags', 'value' => (string) ($store['service_tags'] ?? ''), 'placeholder' => '原厂渠道、全检、支持 BOM 配单（逗号分隔）']) . '</div>';
+$form .= '<div class="full">' . CuiField::render(['label' => '店铺公告', 'name' => 'announcement', 'type' => 'textarea', 'value' => (string) ($store['announcement'] ?? ''), 'rows' => 2, 'placeholder' => '展示在店铺首页的即时公告']) . '</div>';
+$form .= '<div>' . CuiField::render(['label' => '发货政策', 'name' => 'shipping_policy', 'type' => 'textarea', 'value' => (string) ($store['shipping_policy'] ?? ''), 'rows' => 2]) . '</div>';
+$form .= '<div>' . CuiField::render(['label' => '售后政策', 'name' => 'after_sales_policy', 'type' => 'textarea', 'value' => (string) ($store['after_sales_policy'] ?? ''), 'rows' => 2]) . '</div>';
+$form .= '</div><div class="store-form-actions">' . CuiButton::render(['label' => '保存店铺资料', 'variant' => 'primary', 'type' => 'submit']) . '<span class="muted small">修改会记录 updated_by，不会删除历史数据。</span></div></form>';
+echo CuiCard::render(CuiCard::header('店铺资料', '买家看到的店铺门面') . $form);
+
+// 公告
+$annHtml = '';
+foreach (array_slice($announcements, 0, 5) as $a) {
+    $annHtml .= '<div class="store-feature-row"><div><b>' . CuiHtml::e((string) ($a['title'] ?? '')) . '</b><span> · ' . CuiHtml::e((string) ($a['published_at'] ?? '')) . '</span></div>' . CuiBadge::render((string) ($a['status'] ?? ''), 'ok') . '</div>';
+}
+if ($annHtml === '') { $annHtml = '<p class="hint">暂无公告。发布一条公告，让买家知道交期、放假或新品信息。</p>'; }
+$annForm = '<form method="post" action="' . Cui::url('/seller/store/announcement') . '">' . Cui::csrfField()
+    . CuiField::render(['label' => '公告标题', 'name' => 'title', 'required' => true, 'placeholder' => '例如：春节交期安排'])
+    . CuiField::render(['label' => '公告内容', 'name' => 'body', 'type' => 'textarea', 'rows' => 2])
+    . CuiButton::render(['label' => '发布公告', 'variant' => 'primary', 'type' => 'submit'])
+    . '</form>';
+echo CuiCard::render(CuiCard::header('店铺公告', '经营动态') . $annHtml . $annForm);
+
+// 精选
+$featuredHtml = '';
+$selectedIds = [];
+foreach ($featured as $f) {
+    $selectedIds[(int) $f['listing_id']] = true;
+    $featuredHtml .= '<div class="store-feature-row"><div><b>' . CuiHtml::e((string) ($f['title'] ?? '')) . '</b><span> · ' . CuiHtml::e((string) ($f['part_number'] ?? '')) . ' · 排序 ' . (int) ($f['sort'] ?? 0) . '</span></div><form method="post" action="' . Cui::url('/seller/store/featured/hide') . '" style="display:inline">' . Cui::csrfField() . '<input type="hidden" name="listing_id" value="' . (int) $f['listing_id'] . '"><button class="btn btn-sm" type="submit">取消精选</button></form></div>';
+}
+if ($featuredHtml === '') { $featuredHtml = '<p class="hint">还没有精选物料。选 3–8 个优势物料，放到店铺首屏。</p>'; }
+$options = '<option value="">选择本店已上架物料</option>';
+foreach ($listings as $l) {
+    if ((string) ($l['status'] ?? '') !== 'listed') { continue; }
+    $options .= '<option value="' . (int) $l['id'] . '">' . CuiHtml::e((string) ($l['part_number'] ?? '') . ' · ' . (string) ($l['title'] ?? '')) . '</option>';
+}
+$featuredForm = '<form method="post" action="' . Cui::url('/seller/store/featured') . '" class="filter-bar">' . Cui::csrfField()
+    . '<select class="input" name="listing_id" required>' . $options . '</select>'
+    . '<input class="input" name="sort" type="number" value="0" placeholder="排序" style="width:80px">'
+    . '<button class="btn btn-primary" type="submit">设为精选</button></form>';
+echo CuiCard::render(CuiCard::header('店铺精选', count($featured) . ' 个') . $featuredHtml . $featuredForm);
+echo '</div>';
+
+// 侧栏
+echo '<div class="store-stack"><section class="store-preview"><div class="store-preview-banner">' . CuiHtml::e((string) ($store['tagline'] ?: $store['name'])) . '</div><div class="store-preview-body"><h3>' . CuiHtml::e((string) $store['name']) . '</h3><p>' . CuiHtml::e((string) ($store['description'] ?? '')) . '</p><div class="store-preview-tags">';
+foreach ($serviceTags as $tag) { echo '<span>' . CuiHtml::e($tag) . '</span>'; }
+echo '</div><p class="muted small" style="margin-top:8px">响应 &lt; ' . (int) ($store['response_hours'] ?? 24) . ' 小时 · 起订 ' . (int) ($store['min_order_qty'] ?? 1) . ' 件</p></div></section>';
+if ((string) ($store['announcement'] ?? '') !== '') { echo '<div class="store-announce"><b>给买家的公告</b><br>' . CuiHtml::e((string) $store['announcement']) . '</div>'; }
+echo CuiCard::render(CuiCard::header('买家服务承诺', '') . '<p class="small muted">' . CuiHtml::e((string) ($store['shipping_policy'] ?: '待补充发货政策')) . '</p><p class="small muted">' . CuiHtml::e((string) ($store['after_sales_policy'] ?: '待补充售后政策')) . '</p>');
+echo CuiCard::render(CuiCard::header('经营下一步', '') . '<p class="small muted">' . ($completeness['missing'] === [] ? '资料完整，优先补充精选物料与公告。' : '先补齐：' . CuiHtml::e(implode('、', $completeness['missing']))) . '</p>' . CuiButton::render(['label' => '预览买家端', 'variant' => 'primary', 'href' => '/shop/' . rawurlencode((string) $store['slug'])]) . '</section>');
+echo '</div></div></div>';

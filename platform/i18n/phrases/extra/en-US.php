@@ -1746,4 +1746,5 @@ return array (
   '当前没有近 90 天成交样本；接入真实交易后这里展示聚合分布。' => 'No completed samples in the last 90 days; aggregate distribution appears after real trades are connected.',
   '如需查看最近成交区间与近期交易物料统计，请进入' => 'For recent deal ranges and material stats, go to',
   '脱敏聚合视图：订单号与金额区间脱敏，不展示买卖双方身份和联系方式。' => 'Masked aggregate view: order numbers and amount bands are masked; buyer and seller identities and contacts are hidden.',
-  '按数量聚合 · 不含交易对手' => 'Aggregated by quantity; counterparties excluded',);
+  '按数量聚合 · 不含交易对手' => 'Aggregated by quantity; counterparts excluded',
+);

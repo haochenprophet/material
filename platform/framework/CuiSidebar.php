@@ -60,7 +60,7 @@ final class CuiSidebar
                 ['label' => 'side.seller_buyer', 'href' => '/orders/SO-20261124-0081', 'icon' => 'user', 'key' => 'seller-buyer'],
                 ['label' => 'nav.enterprise', 'href' => '/enterprise', 'icon' => 'box', 'key' => 'seller-enterprise'],
                 ['label' => 'side.seller_kyc', 'href' => '/seller/kyc', 'icon' => 'user', 'key' => 'seller-kyc'],
-                ['label' => 'side.my_shop', 'href' => '/shop/hqb-industrial', 'icon' => 'box', 'key' => 'seller-shop'],
+                ['label' => 'side.my_shop', 'href' => '/seller/store', 'icon' => 'box', 'key' => 'seller-shop'],
             ];
             $backend = [
                 ['label' => 'side.my_listings', 'href' => '/seller/listings', 'icon' => 'list', 'key' => 'seller-listings'],

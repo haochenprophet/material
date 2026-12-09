@@ -1,0 +1,207 @@
+<?php
+declare(strict_types=1);
+
+/** 店铺运营：资料、公告、精选、指标与公开店铺数据。所有写操作需 store 归属校验。 */
+final class StoreManagementService
+{
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    /** @return array<string,mixed>|null */
+    public function find(int $storeId): ?array
+    {
+        if ($storeId < 1) { return null; }
+        try {
+            $stmt = $this->pdo->prepare(
+                'SELECT s.*, mp.merchant_code, mp.contact_name, mp.phone, mp.email, mp.address, mp.banner AS profile_banner,
+                        mp.description AS profile_description, mc.score, mc.grade, mc.review_count, mc.avg_rating,
+                        ss.banner, ss.tagline, ss.announcement, ss.service_tags, ss.shipping_policy,
+                        ss.after_sales_policy, ss.min_order_qty, ss.response_hours
+                 FROM store s
+                 LEFT JOIN merchant_profile mp ON mp.store_id = s.id
+                 LEFT JOIN merchant_credit mc ON mc.store_id = s.id
+                 LEFT JOIN sc_store_setting ss ON ss.store_id = s.id
+                 WHERE s.id = ? LIMIT 1'
+            );
+            $stmt->execute([$storeId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            return is_array($row) ? $row : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /** @return array<string,mixed> */
+    public function dashboard(int $storeId): array
+    {
+        $out = ['listed' => 0, 'pending' => 0, 'rejected' => 0, 'draft' => 0, 'orders' => 0, 'pending_orders' => 0, 'reviews' => 0];
+        if ($storeId < 1) { return $out; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT status, COUNT(*) AS c FROM listing WHERE store_id=? AND deleted_at IS NULL GROUP BY status');
+            $stmt->execute([$storeId]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) {
+                $key = (string) ($r['status'] ?? '');
+                if (array_key_exists($key, $out)) { $out[$key] = (int) $r['c']; }
+            }
+            $store = $this->pdo->prepare('SELECT org_id FROM store WHERE id=? LIMIT 1');
+            $store->execute([$storeId]);
+            $orgId = (int) ($store->fetchColumn() ?: 0);
+            if ($orgId > 0) {
+                $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM sales_order WHERE seller_org_id=?');
+                $stmt->execute([$orgId]);
+                $out['orders'] = (int) ($stmt->fetchColumn() ?: 0);
+                $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM sales_order WHERE seller_org_id=? AND status IN ('pending','confirmed','paid','shipped')");
+                $stmt->execute([$orgId]);
+                $out['pending_orders'] = (int) ($stmt->fetchColumn() ?: 0);
+            }
+        } catch (Throwable) {}
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function announcements(int $storeId, int $limit = 10): array
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT id,title,body,status,published_at FROM sc_store_announcement WHERE store_id=? ORDER BY published_at DESC, id DESC LIMIT ' . max(1, min(50, $limit)));
+            $stmt->execute([$storeId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function featured(int $storeId, int $limit = 12): array
+    {
+        try {
+            $stmt = $this->pdo->prepare(
+                'SELECT f.id,f.sort,l.id AS listing_id,l.title,l.price,l.quantity,l.grade,l.material_id,m.part_number,m.name AS material_name
+                 FROM sc_store_featured f JOIN listing l ON l.id=f.listing_id
+                 LEFT JOIN material m ON m.id=l.material_id
+                 WHERE f.store_id=? AND f.status=\'active\' AND l.status=\'listed\' AND l.deleted_at IS NULL
+                 ORDER BY f.sort ASC, f.id ASC LIMIT ' . max(1, min(50, $limit))
+            );
+            $stmt->execute([$storeId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function listings(int $storeId, int $limit = 50): array
+    {
+        try {
+            $stmt = $this->pdo->prepare(
+                "SELECT l.id,l.title,l.price,l.quantity,l.grade,l.status,m.part_number,m.name AS material_name
+                 FROM listing l LEFT JOIN material m ON m.id=l.material_id
+                 WHERE l.store_id=? AND l.deleted_at IS NULL AND l.status IN ('listed','pending_review','rejected','draft')
+                 ORDER BY l.id DESC LIMIT " . max(1, min(100, $limit))
+            );
+            $stmt->execute([$storeId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    public function saveProfile(int $storeId, array $input, int $userId): array
+    {
+        $name = trim((string) ($input['name'] ?? ''));
+        $description = trim((string) ($input['description'] ?? ''));
+        $logo = trim((string) ($input['logo'] ?? ''));
+        $banner = trim((string) ($input['banner'] ?? ''));
+        $tagline = trim((string) ($input['tagline'] ?? ''));
+        $announcement = trim((string) ($input['announcement'] ?? ''));
+        $serviceTags = trim((string) ($input['service_tags'] ?? ''));
+        $shipping = trim((string) ($input['shipping_policy'] ?? ''));
+        $afterSales = trim((string) ($input['after_sales_policy'] ?? ''));
+        $minOrder = max(1, min(1000000, (int) ($input['min_order_qty'] ?? 1)));
+        $responseHours = max(1, min(168, (int) ($input['response_hours'] ?? 24)));
+        if ($name === '' || mb_strlen($name) > 100) { throw new InvalidArgumentException('店铺名称不能为空且不超过 100 字'); }
+        if (mb_strlen($description) > 2000 || mb_strlen($announcement) > 500 || mb_strlen($tagline) > 160) { throw new InvalidArgumentException('店铺资料超出长度限制'); }
+        if ($logo !== '' && filter_var($logo, FILTER_VALIDATE_URL) === false && !str_starts_with($logo, '/')) { throw new InvalidArgumentException('Logo 需为 URL 或站内路径'); }
+        $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare('UPDATE store SET name=?, description=?, logo=? WHERE id=?');
+            $stmt->execute([$name, $description, $logo !== '' ? $logo : null, $storeId]);
+            $check = $this->pdo->prepare('SELECT id FROM merchant_profile WHERE store_id=? LIMIT 1');
+            $check->execute([$storeId]);
+            if ((int) ($check->fetchColumn() ?: 0) > 0) {
+                $stmt = $this->pdo->prepare('UPDATE merchant_profile SET banner=?, description=?, updated_at=CURRENT_TIMESTAMP(3) WHERE store_id=?');
+                $stmt->execute([$banner !== '' ? $banner : null, $description, $storeId]);
+            } else {
+                $stmt = $this->pdo->prepare('INSERT INTO merchant_profile (store_id,merchant_code,description,banner,status) VALUES (?,?,?,?,\'active\')');
+                $stmt->execute([$storeId, 'M' . $storeId, $description, $banner !== '' ? $banner : null]);
+            }
+            $stmt = $this->pdo->prepare(
+                'INSERT INTO sc_store_setting (store_id,banner,tagline,announcement,service_tags,shipping_policy,after_sales_policy,min_order_qty,response_hours,updated_by)
+                 VALUES (?,?,?,?,?,?,?,?,?,?)
+                 ON DUPLICATE KEY UPDATE banner=VALUES(banner),tagline=VALUES(tagline),announcement=VALUES(announcement),
+                   service_tags=VALUES(service_tags),shipping_policy=VALUES(shipping_policy),after_sales_policy=VALUES(after_sales_policy),
+                   min_order_qty=VALUES(min_order_qty),response_hours=VALUES(response_hours),updated_by=VALUES(updated_by)'
+            );
+            $stmt->execute([$storeId, $banner, $tagline, $announcement, $serviceTags, $shipping, $afterSales, $minOrder, $responseHours, $userId]);
+            $this->pdo->commit();
+            return ['ok' => true, 'message' => '店铺资料已保存'];
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
+        }
+    }
+
+    public function addAnnouncement(int $storeId, string $title, string $body): int
+    {
+        $title = trim($title);
+        $body = trim($body);
+        if ($title === '' || mb_strlen($title) > 160 || mb_strlen($body) > 1000) { throw new InvalidArgumentException('公告标题不能为空且不超过 160 字，正文不超过 1000 字'); }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_store_announcement (store_id,title,body,status) VALUES (?,?,?,\'active\')');
+        $stmt->execute([$storeId, $title, $body]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function setFeatured(int $storeId, int $listingId, int $sort = 0): bool
+    {
+        $stmt = $this->pdo->prepare('SELECT id FROM listing WHERE id=? AND store_id=? AND status=\'listed\' AND deleted_at IS NULL LIMIT 1');
+        $stmt->execute([$listingId, $storeId]);
+        if ((int) ($stmt->fetchColumn() ?: 0) < 1) { throw new InvalidArgumentException('只能选择本店已上架物料'); }
+        $stmt = $this->pdo->prepare('INSERT INTO sc_store_featured (store_id,listing_id,sort,status) VALUES (?,?,?,\'active\') ON DUPLICATE KEY UPDATE status=\'active\',sort=VALUES(sort)');
+        $stmt->execute([$storeId, $listingId, max(0, min(999, $sort))]);
+        return true;
+    }
+
+    public function hideFeatured(int $storeId, int $listingId): bool
+    {
+        $stmt = $this->pdo->prepare('UPDATE sc_store_featured SET status=\'hidden\' WHERE store_id=? AND listing_id=?');
+        $stmt->execute([$storeId, $listingId]);
+        return true;
+    }
+
+    /** @return array{score:int,missing:array<int,string>} */
+    public function completeness(array $store): array
+    {
+        $checks = [
+            '店铺名称' => trim((string) ($store['name'] ?? '')) !== '',
+            '店铺简介' => trim((string) ($store['description'] ?? '')) !== '',
+            'Logo' => trim((string) ($store['logo'] ?? '')) !== '',
+            '店铺横幅' => trim((string) ($store['banner'] ?? $store['profile_banner'] ?? '')) !== '',
+            '店铺公告' => trim((string) ($store['announcement'] ?? '')) !== '',
+            '服务标签' => trim((string) ($store['service_tags'] ?? '')) !== '',
+            '发货政策' => trim((string) ($store['shipping_policy'] ?? '')) !== '',
+            '售后政策' => trim((string) ($store['after_sales_policy'] ?? '')) !== '',
+        ];
+        $missing = [];
+        $done = 0;
+        foreach ($checks as $label => $ok) { if ($ok) { $done++; } else { $missing[] = $label; } }
+        return ['score' => (int) round($done * 100 / max(1, count($checks))), 'missing' => $missing];
+    }
+
+    /** @return array<int,string> */
+    public function serviceTags(array $store): array
+    {
+        $raw = (string) ($store['service_tags'] ?? '');
+        if ($raw === '') { return []; }
+        return array_values(array_filter(array_map('trim', preg_split('/[,，\n]+/u', $raw) ?: []), static fn (string $v): bool => $v !== ''));
+    }
+}
