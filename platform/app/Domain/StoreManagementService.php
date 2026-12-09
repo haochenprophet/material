@@ -271,6 +271,34 @@ final class StoreManagementService
         }
     }
 
+    /** @return array<string,mixed> 店铺关注状态。 */
+    public function followState(int $storeId, int $userId): array
+    {
+        $out = ['count' => 0, 'following' => false];
+        if ($storeId < 1) { return $out; }
+        try {
+            $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM sc_store_follow WHERE store_id=? AND status='active'");
+            $stmt->execute([$storeId]);
+            $out['count'] = (int) ($stmt->fetchColumn() ?: 0);
+            if ($userId > 0) {
+                $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM sc_store_follow WHERE store_id=? AND user_id=? AND status='active'");
+                $stmt->execute([$storeId, $userId]);
+                $out['following'] = (int) ($stmt->fetchColumn() ?: 0) > 0;
+            }
+        } catch (Throwable) {}
+        return $out;
+    }
+
+    /** 关注/取消关注；只更新 status，不删除记录。 */
+    public function toggleFollow(int $storeId, int $userId, bool $follow): array
+    {
+        if ($storeId < 1 || $userId < 1) { throw new InvalidArgumentException('关注参数不合法'); }
+        $status = $follow ? 'active' : 'removed';
+        $stmt = $this->pdo->prepare('INSERT INTO sc_store_follow (store_id,user_id,status) VALUES (?,?,?) ON DUPLICATE KEY UPDATE status=VALUES(status)');
+        $stmt->execute([$storeId, $userId, $status]);
+        return $this->followState($storeId, $userId);
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

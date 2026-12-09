@@ -11,6 +11,7 @@ $featured = [];
 $featuredIds = [];
 $reviewRepo = null;
 $promotions = [];
+$followState = ['count' => 0, 'following' => false];
 if (Database::configured()) {
     $repo = new PdoStoreRepository(Database::pdo());
     $store = $repo->findBySlug((string) ($slug ?? ''));
@@ -26,6 +27,7 @@ if (Database::configured()) {
             if ($opsStore !== null) { $store = array_merge($store, $opsStore); }
             $announcements = $storeOps->announcements((int) $store['id'], 3);
             $promotions = $storeOps->promotions((int) $store['id'], true, 3);
+            $followState = $storeOps->followState((int) $store['id'], (int) (Auth::id() ?? 0));
             $featured = $storeOps->featured((int) $store['id'], 8);
             foreach ($featured as $f) { $featuredIds[(int) $f['listing_id']] = true; }
             if ($featuredIds !== []) {
@@ -64,13 +66,20 @@ if ($promotions !== []) {
 echo '<div class="shop-hero">';
 echo '<div><div class="eyebrow-dark">商家商城 · ' . CuiHtml::e((string) ($store['merchant_code'] ?? '未认证')) . '</div><div style="display:flex;align-items:center;gap:9px">' . ($logo !== '' ? '<img src="' . CuiHtml::e($logo) . '" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:cover">' : '') . '<h1>' . CuiHtml::e((string) $store['name']) . '</h1></div><p class="muted">' . CuiHtml::e((string) ($store['tagline'] ?? '')) . ' ' . CuiHtml::e((string) ($store['profile_description'] ?? $store['description'] ?? '')) . '</p><div class="shop-tags">';
 foreach (array_slice($serviceTags, 0, 8) as $tag) { echo '<span>' . CuiHtml::e($tag) . '</span>'; }
-echo '</div><div class="shop-stats"><span>★ ' . number_format($rating, 1) . '</span><span>' . (int) ($store['review_count'] ?? 0) . ' 条点评</span><span>' . count($listings) . ' 件在售</span><span>响应 &lt; ' . (int) ($store['response_hours'] ?? 24) . ' 小时</span><span>起订 ' . (int) ($store['min_order_qty'] ?? 1) . ' 件</span></div></div>';
+echo '</div><div class="shop-stats"><span>★ ' . number_format($rating, 1) . '</span><span>' . (int) ($store['review_count'] ?? 0) . ' 条点评</span><span>' . count($listings) . ' 件在售</span><span>关注 ' . (int) $followState['count'] . '</span><span>响应 &lt; ' . (int) ($store['response_hours'] ?? 24) . ' 小时</span><span>起订 ' . (int) ($store['min_order_qty'] ?? 1) . ' 件</span></div></div>';
 echo '<div class="credit-box"><div class="credit-grade credit-' . CuiHtml::e(strtolower($grade)) . '">' . CuiHtml::e($grade) . '</div><div><b>信用分 ' . $score . ' / 100</b><p class="small muted">由全部商品点评聚合，类似芝麻信用</p></div></div>';
 echo '</div>';
 $interactionType = 'store';
 $interactionId = (string) $store['id'];
 $interactionReturn = '/shop/' . rawurlencode((string) ($slug ?? ''));
 require PLATFORM_PATH . '/views/components/interaction-bar.php';
+if (Auth::check() && Auth::id() !== null) {
+    echo '<form method="post" action="' . Cui::url('/shop/' . rawurlencode((string) ($slug ?? '')) . '/follow') . '" style="display:inline-block;margin:6px 0">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit" aria-pressed="' . ($followState['following'] ? 'true' : 'false') . '">关注</button> <span class="small muted">' . (int) $followState['count'] . '</span></form>';
+}
+$shopNotice = Cui::flash('shop_notice');
+$shopError = Cui::flash('shop_error');
+if ($shopNotice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($shopNotice) . '</div>'; }
+if ($shopError !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($shopError) . '</div>'; }
 
 if ($historySpark !== '') {
     echo CuiCard::render(CuiCard::header('商家信用趋势', '最近 10 次重算') . $historySpark);

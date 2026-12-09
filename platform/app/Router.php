@@ -4272,6 +4272,34 @@ final class CuiRouter
             return;
         }
 
+        if (preg_match('#^/shop/([^/]+)/follow$#', $path, $m) === 1 && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                http_response_code(403);
+                return;
+            }
+            if (!Auth::check()) {
+                header('Location: ' . Cui::url('/login?next=' . rawurlencode('/shop/' . rawurldecode($m[1]))));
+                return;
+            }
+            $slug = rawurldecode($m[1]);
+            try {
+                $pdo = Database::pdo();
+                $stmt = $pdo->prepare("SELECT id FROM store WHERE slug=? AND status='active' LIMIT 1");
+                $stmt->execute([$slug]);
+                $storeId = (int) ($stmt->fetchColumn() ?: 0);
+                if ($storeId < 1) { throw new InvalidArgumentException('店铺不存在'); }
+                $service = new StoreManagementService($pdo);
+                $state = $service->followState($storeId, (int) (Auth::id() ?? 0));
+                $service->toggleFollow($storeId, (int) (Auth::id() ?? 0), !$state['following']);
+                Cui::flash('shop_notice', $state['following'] ? '已取消关注' : '已关注店铺');
+            } catch (Throwable $e) {
+                Cui::flash('shop_error', UserError::message($e, '关注失败，请稍后重试'));
+            }
+            header('Location: ' . Cui::url('/shop/' . rawurlencode($slug)));
+            return;
+        }
+
         if ($path === '/seller/kyc' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.create')) {
