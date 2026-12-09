@@ -3674,4 +3674,5 @@ return array (
   '输入订单号查看单个交易的六阶段闭环；管理员可从订单、物流、质检、售后模块协作推进。' => 'Enter an order number to view the six-stage loop; admins can coordinate order, logistics, quality and after-sales modules.',
   '下一动作：' => 'Next action:',
   '请先登录后查看全部问题一览。' => 'Sign in to view all issues.',
+  '用户注册 →' => 'Create account →',
 );

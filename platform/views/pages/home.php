@@ -45,7 +45,7 @@ echo '</form>';
 echo '<section class="supply-ad" aria-labelledby="supply-ad-title"><div class="supply-ad-inner">';
 echo '<div class="supply-ad-copy"><span class="supply-ad-kicker">源头工厂 · 全检保障 · 买卖双向</span><h2 class="supply-ad-title" id="supply-ad-title">把工厂能力，变成持续订单</h2><p>免费入驻，直连平台活跃买家；买家可卖、卖家可买，一个账号打通采购与供给，让每一份能力都被认真看见。</p></div>';
 echo '<div class="supply-ad-stats"><div class="supply-ad-stat"><strong>120+</strong><span>源头工厂/机构</span></div><div class="supply-ad-stat"><strong>1,200+</strong><span>活跃买家</span></div><div class="supply-ad-stat"><strong>100%</strong><span>货值 ≥5,000 元批次全检</span></div></div>';
-echo '<div class="supply-ad-actions"><a class="btn supply-ad-cta" href="' . Cui::url('/merchant') . '">商家入驻 →</a><a class="btn supply-ad-cta" href="' . Cui::url('/register') . '">用户注册</a></div>';
+echo '<div class="supply-ad-actions"><a class="btn supply-ad-cta" href="' . Cui::url('/merchant') . '">商家入驻 →</a><a class="btn supply-ad-cta" href="' . Cui::url('/register') . '">用户注册 →</a></div>';
 echo '</div></section>';
 echo '<div class="cat-hub-head"><div><span class="cat-kicker">品类寻料 · CATEGORY HUB</span><h2>按品类快速找料</h2><p>24 个物料大类，覆盖 25,270 条旧库样本；按商家、价格、交期、参数快速缩小范围。</p></div><a class="link" href="' . Cui::url('/search') . '">全站搜索 →</a></div>';
 echo '<div class="cat-hub-grid">';

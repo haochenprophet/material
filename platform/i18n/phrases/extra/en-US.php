@@ -1710,4 +1710,5 @@ return array (
   '金额' => 'Amount',
   '下一动作：' => 'Next action:',
   '请先登录后查看全部问题一览。' => 'Sign in to view all issues.',
+  '用户注册 →' => 'Create account →',
 );
