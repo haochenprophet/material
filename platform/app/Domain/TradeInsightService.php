@@ -19,12 +19,11 @@ final class TradeInsightService
         try {
             $since = max(1, min(365, $days));
             $cutoff = date('Y-m-d H:i:s', time() - $since * 86400);
-            $buyerKey = "COALESCE(NULLIF(buyer_org_id,0), NULLIF(buyer_user_id,0), id)";
-            $stmt = $this->pdo->prepare("SELECT COUNT(DISTINCT {$buyerKey}) AS buyers, COUNT(*) AS orders FROM sales_order WHERE created_at >= ?");
+            $stmt = $this->pdo->prepare("SELECT COUNT(DISTINCT COALESCE(NULLIF(buyer_org_id,0), NULLIF(buyer_user_id,0), id)) AS buyers, COUNT(*) AS orders FROM sales_order WHERE created_at >= ?");
             $stmt->execute([$cutoff]);
             $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
             $repeat = 0;
-            $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM (SELECT {$buyerKey} AS buyer_key, COUNT(*) AS c FROM sales_order WHERE created_at >= ? GROUP BY buyer_key HAVING c > 1) t");
+            $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM (SELECT COALESCE(NULLIF(buyer_org_id,0), NULLIF(buyer_user_id,0), id) AS buyer_key, COUNT(*) AS c FROM sales_order WHERE created_at >= ? GROUP BY buyer_key HAVING c > 1) t");
             $stmt->execute([$cutoff]);
             $repeat = (int) ($stmt->fetchColumn() ?: 0);
             $segments = [];
