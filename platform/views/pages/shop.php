@@ -15,6 +15,7 @@ $followState = ['count' => 0, 'following' => false];
 $q = trim((string) ($_GET['q'] ?? ''));
 $cat = max(0, (int) ($_GET['cat'] ?? 0));
 $categories = [];
+$reviewSummary = ['total' => 0, 'average' => 0.0, 'distribution' => [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0]];
 if (Database::configured()) {
     $repo = new PdoStoreRepository(Database::pdo());
     $store = $repo->findBySlug((string) ($slug ?? ''));
@@ -32,6 +33,7 @@ if (Database::configured()) {
             $promotions = $storeOps->promotions((int) $store['id'], true, 3);
             $followState = $storeOps->followState((int) $store['id'], (int) (Auth::id() ?? 0));
             $categories = $storeOps->categories((int) $store['id']);
+            $reviewSummary = $storeOps->reviewSummary((int) $store['id']);
             $featured = $storeOps->featured((int) $store['id'], 8);
             foreach ($featured as $f) { $featuredIds[(int) $f['listing_id']] = true; }
             if ($featuredIds !== []) {
@@ -189,6 +191,14 @@ if ($listings === []) {
 echo '</div>';
 
 $reviewHtml = '<div class="review-list">';
+$summaryMax = max(1, ...array_values($reviewSummary['distribution']));
+$reviewHtml .= '<div style="margin-bottom:8px">';
+foreach ([5, 4, 3, 2, 1] as $star) {
+    $count = (int) ($reviewSummary['distribution'][$star] ?? 0);
+    $width = (int) round($count / $summaryMax * 100);
+    $reviewHtml .= '<div style="display:flex;align-items:center;gap:6px;margin:2px 0"><span class="stars" style="width:58px">' . str_repeat('★', $star) . '</span><div style="flex:1;height:5px;background:#eef2f7;border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:' . $width . '%;background:#f59e0b"></i></div><span class="small muted">' . $count . '</span></div>';
+}
+$reviewHtml .= '</div>';
 if ($reviews === []) {
     $reviewHtml .= '<div class="notice">暂无点评。</div>';
 }
