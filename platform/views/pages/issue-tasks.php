@@ -22,7 +22,7 @@ $filters = [
 $boardOpen = (string) ($_GET['board'] ?? '') === '1';
 $data = [
     'items' => [], 'summary' => ['total' => 0, 'open' => 0, 'overdue' => 0, 'unassigned' => 0, 'people' => 0, 'roles' => 0, 'functions' => 0],
-    'by_role' => [], 'by_function' => [], 'by_person' => [], 'sources' => [], 'demo' => false,
+    'by_role' => [], 'by_function' => [], 'by_person' => [], 'sources' => [],
 ];
 if (Database::configured()) {
     try {
@@ -38,15 +38,11 @@ if (Database::configured()) {
     }
 }
 $summary = $data['summary'];
-$isAdmin = (string) (Auth::role()) === 'admin';
 $roleOptions = TaskCenterService::ROLE_LABELS;
 $statusOptions = TaskCenterService::STATUS_LABELS;
 
 echo '<style>
 .task-center{display:flex;flex-direction:column;gap:13px}
-.task-center-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid #e5e5ea;border-radius:16px;background:linear-gradient(120deg,#fff,#f7fbff)}
-.task-center-intro b{display:block;font-size:14px;color:#1d1d1f}
-.task-center-intro p{margin:4px 0 0;color:#6e6e73;font-size:11.5px;line-height:1.65}
 .task-center-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .task-center-card{background:#fff;border:1px solid #e5e5ea;border-radius:15px;padding:14px;min-width:0}
 .task-center-card h2{margin:0 0 3px;font-size:15px}
@@ -58,12 +54,23 @@ echo '<style>
 .task-center-card td .muted{color:#94a3b8;font-size:10px}
 .task-center-card tr:hover td{background:#f8fbff}
 .task-center-card a{color:#0066cc;font-weight:700}
-.task-center-sources{display:flex;gap:6px;flex-wrap:wrap}
-.task-center-sources .chip{font-size:10.5px;padding:4px 9px}
 .task-center-table .task-title{font-weight:700;color:#1d1d1f}
 .task-center-table .task-title a{color:inherit;text-decoration:none;border-bottom:1px dashed transparent}
 .task-center-table .task-title a:hover,.task-center-table .task-title a:focus-visible{color:#0066cc;border-bottom-color:currentColor;text-decoration:none}
 .task-center-table .task-open{font-weight:700;white-space:nowrap}
+.task-center-table .table-wrap{overflow:auto}
+.task-center-table .data-table{width:100%;table-layout:fixed}
+.task-center-table .data-table th,.task-center-table .data-table td{padding:7px 6px;font-size:10.5px;overflow-wrap:anywhere}
+.task-center-table .data-table th:nth-child(1){width:25%}
+.task-center-table .data-table th:nth-child(2){width:8%}
+.task-center-table .data-table th:nth-child(3){width:8%}
+.task-center-table .data-table th:nth-child(4){width:8%}
+.task-center-table .data-table th:nth-child(5){width:7%}
+.task-center-table .data-table th:nth-child(6){width:12%}
+.task-center-table .data-table th:nth-child(7){width:8%}
+.task-center-table .data-table th:nth-child(8){width:10%}
+.task-center-table .data-table th:nth-child(9){width:7%}
+.task-center-table .data-table th:nth-child(10){width:7%}
 .task-center-table tbody tr.task-row-clickable{cursor:pointer}
 .task-center-table .task-sub{display:block;color:#94a3b8;font-size:10px;margin-top:2px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .task-center-table .task-person{font-weight:700;color:#334155}
@@ -102,7 +109,6 @@ echo '<style>
 .task-board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 9px;color:#94a3b8;font-size:10.5px}
 .task-board-toolbar .btn{min-height:28px;font-size:10.5px}
 .task-board .task-center-grid{margin:0}
-.task-center .task-center-demo{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:10px;padding:9px 12px;font-size:11.5px}
 .task-center-searchbar{width:100%;padding:0}
 .task-center-searchbar .section-search{width:100%;max-width:none;box-sizing:border-box;margin:0;background:#fff;border:1px solid #e5e5ea;border-radius:10px;padding:7px 9px;box-shadow:0 1px 2px rgba(15,23,42,.025)}
 .task-center-searchbar .section-search .input{min-height:36px}
@@ -133,15 +139,6 @@ echo CuiPageHeader::render([
 
 echo '<div class="task-center">';
 echo '<div class="task-center-searchbar">' . CuiSectionSearch::render('tasks', $filters['q'], '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', $taskCenterReturn) . '</div>';
-if (!empty($data['demo'])) {
-    echo '<div class="task-center-demo">当前任务计划 / 研发 / 历史任务源较少，页面已加入角色与职能演示快照；接入真实任务、研发或问题数据后会自动替换为实时任务。</div>';
-}
-echo '<div class="task-center-intro"><div><b>' . ($isAdmin ? '全站任务视图' : '我的任务视图') . '</b><p>' . ($isAdmin ? '管理员视角汇聚所有角色、职能和人员；可使用来源、角色、职能、人员、截止筛选聚焦。' : '仅展示与当前角色或本人相关的任务；管理员可查看全站。') . '</p></div><div class="task-center-sources">';
-foreach ((array) $data['sources'] as $source => $count) {
-    echo '<a class="chip" href="' . Cui::url($taskCenterBase . '?' . http_build_query(['source' => $source])) . '">' . CuiHtml::e((string) $source) . ' · ' . (int) $count . '</a>';
-}
-echo '</div></div>';
-
 echo '<form method="get" action="' . Cui::url($taskCenterBase) . '" class="cat-filter">';
 if ($filters['state'] !== '') { echo '<input type="hidden" name="state" value="' . CuiHtml::e($filters['state']) . '">'; }
 if ($filters['assigned'] !== '') { echo '<input type="hidden" name="assigned" value="' . CuiHtml::e($filters['assigned']) . '">'; }

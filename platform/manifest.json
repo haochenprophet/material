@@ -3,7 +3,7 @@
     "version": "3.70.0",
     "release": "git-ai-test-v3.70.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-09T15:14:14+08:00",
+    "generated_at": "2026-12-09T15:19:07+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6994,7 +6994,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-09T15:12:10+08:00"
+            "mtime": "2026-12-09T15:16:42+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8230,6 +8230,11 @@
             "size": 2389,
             "sha256": "54abb3527438052476341f2564075b9095c10fa2159c703a9ddc0e2964762d34",
             "mtime": "2026-12-09T14:41:44+08:00"
+        },
+        "docs/TASK-CENTER-BOARD-COLLAPSE.md": {
+            "size": 1302,
+            "sha256": "cd5aae593e3c5cd8802e3e606bd9198fa6cbcdbe454e8c00320e9f9ed9bd2872",
+            "mtime": "2026-12-09T15:14:04+08:00"
         },
         "docs/TASK-CENTER-EDIT-PAGE-CLOSURE.md": {
             "size": 1999,
@@ -11362,9 +11367,9 @@
             "mtime": "2026-12-08T14:52:55+08:00"
         },
         "tests/task-center.php": {
-            "size": 17258,
-            "sha256": "00406cb3e6986dcdc232ec7d40c8e71a00fef16e62b0363607fa4393df45da07",
-            "mtime": "2026-12-09T15:13:32+08:00"
+            "size": 17303,
+            "sha256": "71bfde796dc772a57afc6126b5262f8db0888560746eed355b2cf33b43780946",
+            "mtime": "2026-12-09T15:18:04+08:00"
         },
         "tests/task-management.php": {
             "size": 5063,
@@ -11987,9 +11992,9 @@
             "mtime": "2026-12-01T15:23:25+08:00"
         },
         "views/pages/issue-tasks.php": {
-            "size": 22481,
-            "sha256": "b1dbe5826fc8056642912c3526fc01068d6a94e7752e444269f23a2a8c3db2ed",
-            "mtime": "2026-12-09T15:13:14+08:00"
+            "size": 21682,
+            "sha256": "aba467e952b47634534db173f883e9bf1af8e9d0ceef387094b846c35bf4d931",
+            "mtime": "2026-12-09T15:18:32+08:00"
         },
         "views/pages/issue-trace-global.php": {
             "size": 7222,
