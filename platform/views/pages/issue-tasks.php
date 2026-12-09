@@ -87,7 +87,11 @@ echo '<style>
 .task-center .cat-filter .filter-group:first-child{flex:none;min-width:0}
 .task-center .cat-filter .input{min-height:34px;width:100%;box-sizing:border-box}
 .task-center .cat-filter .filter-actions{display:flex;align-items:center;gap:6px;align-self:end;white-space:nowrap;padding-bottom:1px}
-.task-center .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.task-center .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.task-center .kpi{padding:7px 10px;border-radius:9px;min-height:0}
+.task-center .kpi b{font-size:18px;line-height:1.15;margin:0}
+.task-center .kpi span{font-size:10.5px;line-height:1.3}
+.task-center .kpi em,.task-center .kpi .kpi-hint{display:none}
 .task-center .kpi-link{display:block;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
 .task-center .kpi-link:hover{border-color:#93c5fd;box-shadow:0 5px 16px rgba(15,23,42,.07);transform:translateY(-1px);text-decoration:none}
 .task-center .kpi-link.is-active{border-color:#0071e3;background:#f0f7ff;box-shadow:0 0 0 1px #0071e3 inset}
@@ -171,10 +175,9 @@ $kpiHref = static function (array $extra) use ($taskCenterBase, $filters): strin
     return $taskCenterBase . ($params === [] ? '' : '?' . http_build_query($params));
 };
 $kpiCard = static function (string $value, string $label, string $trend, string $href, bool $active, string $hint = ''): string {
-    return '<a class="kpi kpi-link' . ($active ? ' is-active' : '') . '" href="' . Cui::url($href) . '"' . ($active ? ' aria-current="page"' : '') . '>'
+    $title = trim($label . ($trend !== '' ? ' · ' . $trend : '') . ($hint !== '' ? ' · ' . $hint : ''));
+    return '<a class="kpi kpi-link' . ($active ? ' is-active' : '') . '" href="' . Cui::url($href) . '" title="' . CuiHtml::e($title) . '"' . ($active ? ' aria-current="page"' : '') . '>'
         . '<b>' . CuiHtml::e($value) . '</b><span>' . CuiHtml::e($label) . '</span>'
-        . ($trend !== '' ? '<em>' . CuiHtml::e($trend) . '</em>' : '')
-        . ($hint !== '' ? '<small class="kpi-hint">' . CuiHtml::e($hint) . '</small>' : '')
         . '</a>';
 };
 $groupsParams = [];
