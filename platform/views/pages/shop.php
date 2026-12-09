@@ -12,6 +12,7 @@ $featuredIds = [];
 $reviewRepo = null;
 $promotions = [];
 $followState = ['count' => 0, 'following' => false];
+$q = trim((string) ($_GET['q'] ?? ''));
 if (Database::configured()) {
     $repo = new PdoStoreRepository(Database::pdo());
     $store = $repo->findBySlug((string) ($slug ?? ''));
@@ -44,6 +45,17 @@ if ($store === null) {
     echo CuiBreadcrumb::render([['label' => '物料商城', 'href' => '/shops'], ['label' => '商家']]);
     echo CuiEmpty::render('商城不存在或已暂停', '换一个商家看看。', CuiButton::render(['label' => '返回商城', 'href' => '/shops']));
     return;
+}
+if ($q !== '') {
+    $needle = mb_strtolower($q);
+    $listings = array_values(array_filter($listings, static function (array $row) use ($needle): bool {
+        $haystack = mb_strtolower(implode(' ', [
+            (string) ($row['title'] ?? ''),
+            (string) ($row['part_number'] ?? ''),
+            (string) ($row['material_name'] ?? ''),
+        ]));
+        return mb_strpos($haystack, $needle) !== false;
+    }));
 }
 $grade = (string) ($store['grade'] ?? 'NA');
 $score = (int) ($store['score'] ?? 0);
@@ -85,9 +97,12 @@ if ($historySpark !== '') {
     echo CuiCard::render(CuiCard::header('商家信用趋势', '最近 10 次重算') . $historySpark);
 }
 
-echo CuiCard::render(CuiCard::header('在售物料', '共 ' . count($listings) . ' 件'));
+echo CuiCard::render(CuiCard::header('在售物料', '共 ' . count($listings) . ' 件') . CuiSectionSearch::render('store_products', $q, '搜索'));
+if ($q !== '') {
+    echo '<p class="hint">搜索 <b>' . CuiHtml::e($q) . '</b> · ' . count($listings) . ' 件 · <a class="link" href="' . Cui::url('/shop/' . rawurlencode((string) ($slug ?? ''))) . '">全部</a></p>';
+}
 if ($listings === []) {
-    echo '<div class="notice">该商家暂无已上架物料。</div>';
+    echo '<div class="notice">' . ($q !== '' ? '搜索 · 物料' : '该商家暂无已上架物料。') . '</div>';
 } else {
     echo '<div class="product-grid">';
     foreach ($listings as $l) {
