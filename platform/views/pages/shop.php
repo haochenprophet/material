@@ -64,6 +64,8 @@ $banner = trim((string) ($store['banner'] ?? $store['profile_banner'] ?? ''));
 $logo = trim((string) ($store['logo'] ?? ''));
 $serviceTags = $storeOps !== null ? $storeOps->serviceTags($store) : [];
 $badges = $storeOps !== null ? $storeOps->trustBadges($store) : [];
+$shippingPolicy = trim((string) ($store['shipping_policy'] ?? ''));
+$afterSalesPolicy = trim((string) ($store['after_sales_policy'] ?? ''));
 echo '<style>.shop-banner{height:170px;border-radius:16px;background-size:cover;background-position:center;margin-bottom:10px;border:1px solid #e5e5ea}.shop-tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.shop-tags span{font-size:10px;background:#ecfdf5;color:#047857;padding:3px 7px;border-radius:4px}.shop-announce{border-left:3px solid #f59e0b;background:#fffbeb;border-radius:8px;padding:8px 11px;margin:8px 0;font-size:11.5px;color:#92400e}</style>';
 if ($banner !== '') { echo '<div class="shop-banner" style="background-image:url(' . CuiHtml::e($banner) . ')" role="img" aria-label="' . CuiHtml::e((string) $store['name']) . ' 店铺横幅"></div>'; }
 $announcementText = '';
@@ -81,6 +83,12 @@ echo '<div><div class="eyebrow-dark">商家商城 · ' . CuiHtml::e((string) ($s
 foreach ($badges as $badge) { echo '<span style="background:#eff6ff;color:#1e40af">' . CuiHtml::e((string) $badge['label']) . '</span>'; }
 foreach (array_slice($serviceTags, 0, 8) as $tag) { echo '<span>' . CuiHtml::e($tag) . '</span>'; }
 echo '</div><div class="shop-stats"><span>★ ' . number_format($rating, 1) . '</span><span>' . (int) ($store['review_count'] ?? 0) . ' 条点评</span><span>' . count($listings) . ' 件在售</span><span>关注 ' . (int) $followState['count'] . '</span><span>响应 &lt; ' . (int) ($store['response_hours'] ?? 24) . ' 小时</span><span>起订 ' . (int) ($store['min_order_qty'] ?? 1) . ' 件</span></div></div>';
+if ($shippingPolicy !== '' || $afterSalesPolicy !== '') {
+    echo '<div class="shop-tags" style="margin:6px 0">';
+    if ($shippingPolicy !== '') { echo '<span style="background:#f0fdf4;color:#166534">' . CuiHtml::e($shippingPolicy) . '</span>'; }
+    if ($afterSalesPolicy !== '') { echo '<span style="background:#fef2f2;color:#991b1b">' . CuiHtml::e($afterSalesPolicy) . '</span>'; }
+    echo '</div>';
+}
 echo '<div class="credit-box"><div class="credit-grade credit-' . CuiHtml::e(strtolower($grade)) . '">' . CuiHtml::e($grade) . '</div><div><b>信用分 ' . $score . ' / 100</b><p class="small muted">由全部商品点评聚合，类似芝麻信用</p></div></div>';
 echo '</div>';
 $interactionType = 'store';

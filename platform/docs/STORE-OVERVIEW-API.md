@@ -26,7 +26,11 @@ GET /api/v1/store/overview
     "review_count": 12,
     "response_hours": 12,
     "min_order_qty": 1,
-    "service_tags": ["原厂渠道", "全检"]
+    "service_tags": ["原厂渠道", "全检"],
+    "shipping_policy": "48 小时内发货",
+    "after_sales_policy": "7 天质量异议处理",
+    "tagline": "工业连接器 · 原厂渠道",
+    "announcement": "春节交期安排"
   },
   "dashboard": {
     "listed": 99,
