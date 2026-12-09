@@ -420,6 +420,20 @@ final class StoreManagementService
         return $stmt->rowCount() > 0;
     }
 
+    public function setListingPrice(int $storeId, int $listingId, float $price): bool
+    {
+        if ($price <= 0 || $price > 1000000000) { throw new InvalidArgumentException('价格必须大于 0 且不超过 10 亿'); }
+        $stmt = $this->pdo->prepare('SELECT status,price_mode FROM listing WHERE id=? AND store_id=? AND deleted_at IS NULL LIMIT 1');
+        $stmt->execute([$listingId, $storeId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) { throw new InvalidArgumentException('物料不存在或不属于本店'); }
+        if ((string) ($row['price_mode'] ?? '') !== 'fixed') { throw new InvalidArgumentException('阶梯价物料请到提报编辑中修改'); }
+        if (!in_array((string) ($row['status'] ?? ''), ['listed', 'paused'], true)) { throw new InvalidArgumentException('当前状态不允许修改价格'); }
+        $stmt = $this->pdo->prepare('UPDATE listing SET price=?,updated_at=CURRENT_TIMESTAMP(3) WHERE id=? AND store_id=?');
+        $stmt->execute([$price, $listingId, $storeId]);
+        return $stmt->rowCount() > 0;
+    }
+
     public function setListingVisibility(int $storeId, int $listingId, string $status): bool
     {
         if (!in_array($status, ['listed', 'paused'], true)) { throw new InvalidArgumentException('只允许上架或暂停状态'); }
@@ -471,7 +485,7 @@ final class StoreManagementService
     {
         try {
             $stmt = $this->pdo->prepare(
-                "SELECT l.id,l.title,l.price,l.quantity,l.grade,l.status,m.part_number,m.name AS material_name
+                "SELECT l.id,l.title,l.price,l.price_mode,l.quantity,l.grade,l.status,m.part_number,m.name AS material_name
                  FROM listing l LEFT JOIN material m ON m.id=l.material_id
                  WHERE l.store_id=? AND l.deleted_at IS NULL AND l.status IN ('listed','pending_review','rejected','draft')
                  ORDER BY l.id DESC LIMIT " . max(1, min(100, $limit))

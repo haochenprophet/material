@@ -41,7 +41,9 @@ if ($items === []) {
         $rows[] = [
             '<code>' . CuiHtml::e((string) ($item['part_number'] ?? '')) . '</code>',
             CuiHtml::e((string) ($item['title'] ?? '')),
-            '¥' . number_format((float) ($item['price'] ?? 0), 2),
+            ((string) ($item['price_mode'] ?? '') === 'fixed')
+                ? '<form method="post" action="' . Cui::url('/seller/store/listing-price') . '" style="display:flex;gap:4px;align-items:center">' . Cui::csrfField() . '<input type="hidden" name="listing_id" value="' . (int) $item['id'] . '"><input class="input" type="number" min="0.01" step="0.01" name="price" value="' . number_format((float) ($item['price'] ?? 0), 2, '.', '') . '" style="width:100px"><button class="btn btn-sm" type="submit">改价</button></form>'
+                : '¥' . number_format((float) ($item['price'] ?? 0), 2) . ' <span class="small muted">阶梯价</span>',
             number_format((float) ($item['quantity'] ?? 0), 0),
             CuiBadge::render($labels[$status] ?? $status, $kind[$status] ?? ''),
             $action,

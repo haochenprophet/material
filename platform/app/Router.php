@@ -4463,6 +4463,33 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/seller/store/listing-price' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.view')) {
+                http_response_code(403);
+                return;
+            }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null) {
+                Cui::flash('store_error', '当前账号未绑定店铺');
+                header('Location: ' . Cui::url('/seller/store/listings'));
+                return;
+            }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                $service->setListingPrice($storeId, (int) ($_POST['listing_id'] ?? 0), (float) ($_POST['price'] ?? 0));
+                AppLog::info('store.listing.price', ['user_id' => Auth::id(), 'store_id' => $storeId, 'listing_id' => (int) ($_POST['listing_id'] ?? 0), 'price' => (float) ($_POST['price'] ?? 0)]);
+                Cui::flash('store_notice', '物料价格已更新');
+            } catch (InvalidArgumentException $e) {
+                Cui::flash('store_error', $e->getMessage());
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::flash('store_error', UserError::message($e, '价格更新失败，请稍后重试'));
+            }
+            header('Location: ' . Cui::url('/seller/store/listings'));
+            return;
+        }
+
         if ($path === '/seller/kyc' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.create')) {

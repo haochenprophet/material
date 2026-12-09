@@ -3,7 +3,7 @@
     "version": "3.71.1",
     "release": "git-ai-test-v3.71.1",
     "branch": "ai-test",
-    "generated_at": "2026-12-09T21:10:02+08:00",
+    "generated_at": "2026-12-09T21:14:22+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2002,9 +2002,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Domain/StoreManagementService.php": {
-            "size": 31319,
-            "sha256": "5d99708d4999c7f833459528f7f74f414f56c9935407fe0613c2c7635e2a2520",
-            "mtime": "2026-12-09T21:09:42+08:00"
+            "size": 32426,
+            "sha256": "cbae7d0a2755e5274beed59501b3b80b44659a7e5290c471a8d6ccbd7e71b42e",
+            "mtime": "2026-12-09T21:14:10+08:00"
         },
         "app/Domain/StoreProductDirectoryService.php": {
             "size": 10099,
@@ -2617,9 +2617,9 @@
             "mtime": "2026-12-09T04:24:50+08:00"
         },
         "app/Router.php": {
-            "size": 453535,
-            "sha256": "5438486db5ccdf1162a6409fd00df6d07b3f13c3396531730f34589b33ac6987",
-            "mtime": "2026-12-09T21:09:45+08:00"
+            "size": 455012,
+            "sha256": "bb0ac54b82205aa14ba0854bbd1007b5bd83affd207cb964c1137cef03f6741c",
+            "mtime": "2026-12-09T21:14:10+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -6798,8 +6798,8 @@
         },
         "docs/RND-EXCELLENCE-ARTIFACT-DIGEST.md": {
             "size": 1484,
-            "sha256": "b8fde6061bf1fbc5ebdd1c799e8884c1dd7602ff25c9af27c399ffd4f93a3211",
-            "mtime": "2026-12-09T21:10:00+08:00"
+            "sha256": "3ad88fd34fec082321e661ebfc94bc6863676d380f98951a7f56508288d0e024",
+            "mtime": "2026-12-09T21:14:20+08:00"
         },
         "docs/RND-EXCELLENCE-DATA-MODEL.md": {
             "size": 6522,
@@ -6838,8 +6838,8 @@
         },
         "docs/RND-EXCELLENCE-RELEASE-READINESS.md": {
             "size": 5241,
-            "sha256": "4a2a3a6476798dbf224824b576d91d85593a197d14c26576ab270267e5da809e",
-            "mtime": "2026-12-09T21:10:00+08:00"
+            "sha256": "f67caa529628fa6db79bffbfbc3e2019a203ccb1f97ac1fcceeb3f66831c0c90",
+            "mtime": "2026-12-09T21:14:20+08:00"
         },
         "docs/RND-EXCELLENCE-TEST-MATRIX.md": {
             "size": 6232,
@@ -7064,7 +7064,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-09T21:06:20+08:00"
+            "mtime": "2026-12-09T21:10:47+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -11442,9 +11442,9 @@
             "mtime": "2026-11-28T17:44:56+08:00"
         },
         "tests/store-management.php": {
-            "size": 7653,
-            "sha256": "92ca380b22cd0dd92674d44abd96dff1476f13ff086185e0e9cb43d0a0354201",
-            "mtime": "2026-12-09T21:09:56+08:00"
+            "size": 7889,
+            "sha256": "441f115fb63aaaa6013ffb9803e3cc732be51b94665f1cbdb71807bb46899d2d",
+            "mtime": "2026-12-09T21:14:16+08:00"
         },
         "tests/storefront.php": {
             "size": 3695,
@@ -12465,6 +12465,11 @@
             "size": 3536,
             "sha256": "68f49b55ab1e8430ddee131db28b50128d1f288fb5a072552f6d181353e78fde",
             "mtime": "2026-12-09T21:05:15+08:00"
+        },
+        "views/pages/store-listings.php": {
+            "size": 4084,
+            "sha256": "0f6e9407836196a0775df7f13ed0f01ae4c99fafc00016d393561712eef2bf13",
+            "mtime": "2026-12-09T21:14:10+08:00"
         },
         "views/pages/store-management.php": {
             "size": 23129,
