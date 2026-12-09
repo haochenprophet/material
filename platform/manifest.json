@@ -3,7 +3,7 @@
     "version": "3.70.0",
     "release": "git-ai-test-v3.70.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-09T15:20:52+08:00",
+    "generated_at": "2026-12-09T15:22:22+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6994,7 +6994,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-09T15:16:42+08:00"
+            "mtime": "2026-12-09T15:22:18+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -11372,9 +11372,9 @@
             "mtime": "2026-12-08T14:52:55+08:00"
         },
         "tests/task-center.php": {
-            "size": 17303,
-            "sha256": "71bfde796dc772a57afc6126b5262f8db0888560746eed355b2cf33b43780946",
-            "mtime": "2026-12-09T15:18:04+08:00"
+            "size": 17227,
+            "sha256": "7ec4605d6ce893ac5484140a850f23504478e8afc54c2ca99ff2c9f896d13d38",
+            "mtime": "2026-12-09T15:22:20+08:00"
         },
         "tests/task-management.php": {
             "size": 5063,
@@ -11997,9 +11997,9 @@
             "mtime": "2026-12-01T15:23:25+08:00"
         },
         "views/pages/issue-tasks.php": {
-            "size": 21936,
-            "sha256": "6d34a8a280b4bf3c082824cab656359e0745e3073113fd33f68441acde7e0a18",
-            "mtime": "2026-12-09T15:20:27+08:00"
+            "size": 21736,
+            "sha256": "782951887592f73ea43e8069cc54d2d01a3550303e138fe5dc5f8ac6fe71b171",
+            "mtime": "2026-12-09T15:22:08+08:00"
         },
         "views/pages/issue-trace-global.php": {
             "size": 7222,

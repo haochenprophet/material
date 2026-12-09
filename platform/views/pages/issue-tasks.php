@@ -133,7 +133,6 @@ echo $taskCenterTopLevel
     : CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => '任务中心']]);
 echo CuiPageHeader::render([
     'title' => '任务中心',
-    'subtitle' => '把全站任务计划、研发交付、问题处理和历史 task.sql 五 W 事务，按角色、职能、人员统一梳理；一个人、一件事、一个来源都能找到。',
     'actions' => [
         CuiButton::render(['label' => '任务计划', 'icon' => 'list', 'href' => '/tasks']),
         CuiButton::render(['label' => '研发集成', 'icon' => 'settings', 'href' => '/rnd/integration']),
