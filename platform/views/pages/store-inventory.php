@@ -28,7 +28,7 @@ echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '�
 echo CuiPageHeader::render([
     'title' => '店铺库存',
     'subtitle' => '只维护本店在售/暂停/售罄物料的可用数量；价格与上架状态仍走提报与审核流程。',
-    'actions' => [CuiButton::render(['label' => '店铺订单', 'icon' => 'list', 'href' => '/seller/store/orders']), CuiButton::render(['label' => '返回店铺管理', 'icon' => 'back', 'href' => '/seller/store'])],
+    'actions' => [CuiButton::render(['label' => '下载', 'icon' => 'file', 'href' => '/seller/store/inventory.csv']), CuiButton::render(['label' => '店铺订单', 'icon' => 'list', 'href' => '/seller/store/orders']), CuiButton::render(['label' => '返回店铺管理', 'icon' => 'back', 'href' => '/seller/store'])],
 ]);
 if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error">' . CuiHtml::e($error) . '</div>'; }

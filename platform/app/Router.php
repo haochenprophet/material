@@ -529,6 +529,43 @@ final class CuiRouter
 
         // ---- 店铺只读概况 API 在 API 分发前处理，见上方 ----
 
+        // ---- 店铺库存 CSV（只读，当前店铺） ----
+        if ($path === '/seller/store/inventory.csv' && $method === 'GET') {
+            if (!Auth::can('listing.view')) { http_response_code(403); return; }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null || !Database::configured()) { http_response_code(403); return; }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                $store = $service->find($storeId);
+                if ($store === null) { http_response_code(404); return; }
+                header('Content-Type: text/csv; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="store-inventory-' . $storeId . '-' . date('Ymd') . '.csv"');
+                header('Cache-Control: no-store');
+                echo "\xEF\xBB\xBF";
+                $out = fopen('php://output', 'w');
+                $write = static function (array $row) use ($out): void { fputcsv($out, $row, ',', '"', ''); };
+                $write(['MPN', '物料', '价格', '库存', '状态', '库存健康']);
+                foreach ($service->inventory($storeId, 200) as $item) {
+                    $qty = (int) ($item['quantity'] ?? 0);
+                    $write([
+                        (string) ($item['part_number'] ?? ''),
+                        (string) ($item['title'] ?? ''),
+                        number_format((float) ($item['price'] ?? 0), 2, '.', ''),
+                        $qty,
+                        (string) ($item['status'] ?? ''),
+                        $qty <= 0 ? '售罄' : ($qty < 10 ? '低库存' : '正常'),
+                    ]);
+                }
+                fclose($out);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(500);
+                echo '库存导出失败';
+                return;
+            }
+        }
+
         // ---- 店铺经营报表 CSV（只读，按当前店铺上下文） ----
         if ($path === '/seller/store/report.csv' && $method === 'GET') {
             if (!Auth::can('listing.view')) { http_response_code(403); return; }
