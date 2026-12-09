@@ -26,7 +26,7 @@ $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_con
 $check('经营指标与买家预览', str_contains($view, '在售物料') && str_contains($view, '预览店铺') && str_contains($view, '买家视角'));
 $check('公开店铺接入横幅/服务/公告', str_contains($shop, 'shop-banner') && str_contains($shop, 'shop-tags') && str_contains($shop, 'announcements'));
 $check('侧栏/卖家/企业店铺入口', str_contains($sidebar, "'/seller/store'") && str_contains((string) file_get_contents($root . '/views/pages/seller-workbench.php'), "'/seller/store'") && str_contains((string) file_get_contents($root . '/views/pages/merchant.php'), "'/seller/store'") && str_contains((string) file_get_contents($root . '/views/pages/enterprise.php'), "'/seller/store'"));
-$check('店铺管理服务方法完整', str_contains($service, 'saveProfile') && str_contains($service, 'addAnnouncement') && str_contains($service, 'setFeatured') && str_contains($service, 'completeness'));
+$check('店铺管理服务方法完整', str_contains($service, 'saveProfile') && str_contains($service, 'addAnnouncement') && str_contains($service, 'setFeatured') && str_contains($service, 'recentOrders') && str_contains($service, 'completeness'));
 $check('数据库 additive 且无删除', str_contains($migration, 'CREATE TABLE IF NOT EXISTS sc_store_setting') && str_contains($migration, 'sc_store_announcement') && str_contains($migration, 'sc_store_featured') && preg_match('/\b(DELETE|TRUNCATE|DROP|ALTER\s+TABLE\s+.*DROP)\b/i', $migration) !== 1);
 
 $svc = new StoreManagementService(new PDO('sqlite::memory:'));

@@ -9,6 +9,7 @@ $dash = ['listed' => 0, 'pending' => 0, 'rejected' => 0, 'draft' => 0, 'orders' 
 $announcements = [];
 $featured = [];
 $listings = [];
+$recentOrders = [];
 $completeness = ['score' => 0, 'missing' => []];
 $serviceTags = [];
 if ($store !== null && $service !== null) {
@@ -16,6 +17,7 @@ if ($store !== null && $service !== null) {
     $announcements = $service->announcements($storeId);
     $featured = $service->featured($storeId);
     $listings = $service->listings($storeId);
+    $recentOrders = $service->recentOrders($storeId);
     $completeness = $service->completeness($store);
     $serviceTags = $service->serviceTags($store);
 }
@@ -52,6 +54,7 @@ echo CuiPageHeader::render([
     'subtitle' => '把店铺当成可经营的资产：资料、公告、服务承诺、精选物料和经营数据一处管理。',
     'actions' => [
         CuiButton::render(['label' => '预览店铺', 'icon' => 'box', 'href' => $store !== null ? '/shop/' . rawurlencode((string) $store['slug']) : '/shops']),
+        CuiButton::render(['label' => '店铺订单', 'icon' => 'list', 'href' => '/seller/orders']),
         CuiButton::render(['label' => '提报物料', 'variant' => 'primary', 'href' => '/seller/listings/new']),
         CuiButton::render(['label' => '卖家工作台', 'href' => '/seller']),
     ],
@@ -117,6 +120,13 @@ $featuredForm = '<form method="post" action="' . Cui::url('/seller/store/feature
     . '<input class="input" name="sort" type="number" value="0" placeholder="排序" style="width:80px">'
     . '<button class="btn btn-primary" type="submit">设为精选</button></form>';
 echo CuiCard::render(CuiCard::header('店铺精选', count($featured) . ' 个') . $featuredHtml . $featuredForm);
+
+$ordersHtml = '';
+foreach ($recentOrders as $o) {
+    $ordersHtml .= '<div class="store-feature-row"><div><b><a href="' . Cui::url('/orders/' . rawurlencode((string) $o['order_no'])) . '">' . CuiHtml::e((string) $o['order_no']) . '</a></b><span> · ' . CuiHtml::e((string) ($o['created_at'] ?? '')) . ' · ¥' . number_format((float) ($o['total'] ?? 0), 2) . '</span></div>' . CuiBadge::render((string) ($o['status'] ?? ''), in_array((string) ($o['status'] ?? ''), ['completed', 'received'], true) ? 'ok' : 'warn') . '</div>';
+}
+if ($ordersHtml === '') { $ordersHtml = '<p class="hint">还没有平台订单。订单产生后会在这里按店铺维度汇总。</p>'; }
+echo CuiCard::render(CuiCard::header('最近订单', count($recentOrders) . ' 条 · 待处理 ' . (int) $dash['pending_orders']) . $ordersHtml . '<p style="margin-top:6px"><a class="btn btn-sm" href="' . Cui::url('/seller/orders') . '">查看店铺订单 →</a></p>');
 echo '</div>';
 
 // 侧栏

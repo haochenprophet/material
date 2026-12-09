@@ -59,9 +59,29 @@ final class StoreManagementService
         return $out;
     }
 
-    /** @return array<int,array<string,mixed>> */
-    public function announcements(int $storeId, int $limit = 10): array
+    /** @return array<int,array<string,mixed>> 最近订单（店铺 org 维度）。 */
+    public function recentOrders(int $storeId, int $limit = 8): array
     {
+        if ($storeId < 1) { return []; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT org_id FROM store WHERE id=? LIMIT 1');
+            $stmt->execute([$storeId]);
+            $orgId = (int) ($stmt->fetchColumn() ?: 0);
+            if ($orgId < 1) { return []; }
+            $limit = max(1, min(30, $limit));
+            $stmt = $this->pdo->prepare(
+                'SELECT order_no,status,total,paid_amount,currency,created_at
+                 FROM sales_order WHERE seller_org_id=? ORDER BY id DESC LIMIT ' . $limit
+            );
+            $stmt->execute([$orgId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function announcements(int $storeId, int $limit = 10): array    {
         try {
             $stmt = $this->pdo->prepare('SELECT id,title,body,status,published_at FROM sc_store_announcement WHERE store_id=? ORDER BY published_at DESC, id DESC LIMIT ' . max(1, min(50, $limit)));
             $stmt->execute([$storeId]);
