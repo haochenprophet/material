@@ -63,6 +63,7 @@ echo CuiPageHeader::render([
     'actions' => [
         CuiButton::render(['label' => '预览店铺', 'icon' => 'box', 'href' => $store !== null ? '/shop/' . rawurlencode((string) $store['slug']) : '/shops']),
         CuiButton::render(['label' => '店铺订单', 'icon' => 'list', 'href' => '/seller/store/orders']),
+        CuiButton::render(['label' => '店铺履约', 'icon' => 'box', 'href' => '/seller/store/fulfillment']),
         CuiButton::render(['label' => '提报物料', 'variant' => 'primary', 'href' => '/seller/listings/new']),
         CuiButton::render(['label' => '卖家工作台', 'href' => '/seller']),
     ],

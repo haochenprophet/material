@@ -222,6 +222,55 @@ final class StoreManagementService
         return $stmt->rowCount() > 0;
     }
 
+    /** @return array<string,mixed> 店铺履约汇总。 */
+    public function fulfillmentSummary(int $storeId): array
+    {
+        $out = ['shipments' => 0, 'in_transit' => 0, 'delivered' => 0, 'pending' => 0, 'by_status' => []];
+        if ($storeId < 1) { return $out; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT org_id FROM store WHERE id=? LIMIT 1');
+            $stmt->execute([$storeId]);
+            $orgId = (int) ($stmt->fetchColumn() ?: 0);
+            if ($orgId < 1) { return $out; }
+            $stmt = $this->pdo->prepare(
+                'SELECT sh.status,COUNT(*) AS c FROM shipment sh JOIN sales_order o ON o.id=sh.order_id WHERE o.seller_org_id=? GROUP BY sh.status'
+            );
+            $stmt->execute([$orgId]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $r) {
+                $status = (string) ($r['status'] ?? 'unknown');
+                $count = (int) ($r['c'] ?? 0);
+                $out['by_status'][$status] = $count;
+                $out['shipments'] += $count;
+                if (in_array($status, ['shipped', 'in_transit', 'picked_up', 'out_for_delivery'], true)) { $out['in_transit'] += $count; }
+                if (in_array($status, ['delivered', 'signed'], true)) { $out['delivered'] += $count; }
+                if (in_array($status, ['pending', 'created'], true)) { $out['pending'] += $count; }
+            }
+        } catch (Throwable) {}
+        return $out;
+    }
+
+    /** @return array<int,array<string,mixed>> 店铺物流单。 */
+    public function shipments(int $storeId, int $limit = 50): array
+    {
+        if ($storeId < 1) { return []; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT org_id FROM store WHERE id=? LIMIT 1');
+            $stmt->execute([$storeId]);
+            $orgId = (int) ($stmt->fetchColumn() ?: 0);
+            if ($orgId < 1) { return []; }
+            $limit = max(1, min(100, $limit));
+            $stmt = $this->pdo->prepare(
+                'SELECT o.order_no,sh.shipment_no,sh.carrier,sh.tracking_no,sh.status,sh.shipped_at,sh.delivered_at
+                 FROM shipment sh JOIN sales_order o ON o.id=sh.order_id
+                 WHERE o.seller_org_id=? ORDER BY sh.id DESC LIMIT ' . $limit
+            );
+            $stmt->execute([$orgId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

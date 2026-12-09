@@ -24,6 +24,7 @@ $check('店铺订单页聚合与状态筛选', str_contains((string) file_get_co
 $check('店铺评价回复与归属校验', str_contains($router, '/seller/store/review-reply') && str_contains($router, '只能回复本店评价') && str_contains($view, '买家评价') && str_contains($shop, '商家回复'));
 $check('采购活动发布与暂停', str_contains($router, '/seller/store/promotion') && str_contains($router, '/seller/store/promotion/pause') && str_contains($view, '采购活动') && str_contains((string) file_get_contents($root . '/database/142_store_promotion.sql'), 'sc_store_promotion'));
 $check('店铺成员与店铺级访问', str_contains($router, '/seller/store/staff') && str_contains($view, '店铺成员') && str_contains($service, 'public function staff') && str_contains((string) file_get_contents($root . '/app/Security/MerchantContext.php'), 'sc_store_staff'));
+$check('店铺履约页与物流聚合', str_contains($router, '/seller/store/fulfillment') && str_contains((string) file_get_contents($root . '/views/pages/store-fulfillment.php'), 'shipment_no') && str_contains($service, 'fulfillmentSummary') && str_contains($service, 'public function shipments'));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));
