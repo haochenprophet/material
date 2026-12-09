@@ -9,12 +9,14 @@ $storeOps = null;
 $announcements = [];
 $featured = [];
 $featuredIds = [];
+$reviewRepo = null;
 if (Database::configured()) {
     $repo = new PdoStoreRepository(Database::pdo());
     $store = $repo->findBySlug((string) ($slug ?? ''));
     if ($store !== null && (string) $store['status'] === 'active') {
         $listings = $repo->listings((int) $store['id']);
         $reviews = (new PdoReviewRepository(Database::pdo()))->forStore((int) $store['id'], 20);
+        $reviewRepo = new PdoReviewRepository(Database::pdo());
         $history = (new PdoCreditRepository(Database::pdo()))->history('merchant', (int) $store['id'], 10);
         $historySpark = (new CreditHistory())->sparkline((new CreditHistory())->points($history), 320, 64);
         try {
@@ -96,7 +98,11 @@ if ($reviews === []) {
 }
 foreach ($reviews as $r) {
     $stars = str_repeat('★', (int) $r['rating']) . str_repeat('☆', 5 - (int) $r['rating']);
-    $reviewHtml .= '<div class="review-item"><div class="review-top"><b>' . CuiHtml::e((string) $r['author_name']) . '</b><span class="stars">' . $stars . '</span><span class="muted small">' . CuiHtml::e((string) ($r['material_name'] ?? '')) . ' · ' . CuiHtml::e(substr((string) $r['created_at'], 0, 10)) . '</span></div><p>' . CuiHtml::e((string) $r['content']) . '</p></div>';
+    $reviewHtml .= '<div class="review-item"><div class="review-top"><b>' . CuiHtml::e((string) $r['author_name']) . '</b><span class="stars">' . $stars . '</span><span class="muted small">' . CuiHtml::e((string) ($r['material_name'] ?? '')) . ' · ' . CuiHtml::e(substr((string) $r['created_at'], 0, 10)) . '</span></div><p>' . CuiHtml::e((string) $r['content']) . '</p>';
+    foreach ($reviewRepo !== null ? $reviewRepo->replies((int) $r['id']) : [] as $reply) {
+        $reviewHtml .= '<div class="muted small" style="background:#f8fafc;border-left:2px solid #93c5fd;padding:4px 8px;margin:4px 0">商家回复：' . CuiHtml::e((string) ($reply['content'] ?? '')) . '</div>';
+    }
+    $reviewHtml .= '</div>';
 }
 $reviewHtml .= '</div>';
 echo CuiCard::render(CuiCard::header('全部商品点评', count($reviews) . ' 条') . $reviewHtml);

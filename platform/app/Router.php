@@ -3390,9 +3390,15 @@ final class CuiRouter
             }
             if (Database::configured()) {
                 $pdo = Database::pdo();
-                $stmt = $pdo->prepare('SELECT listing_id FROM material_review WHERE id=?');
+                $stmt = $pdo->prepare('SELECT listing_id,store_id FROM material_review WHERE id=?');
                 $stmt->execute([(int) $m[1]]);
-                $listingId = (int) $stmt->fetchColumn();
+                $reviewRow = $stmt->fetch(PDO::FETCH_ASSOC);
+                $listingId = (int) ($reviewRow['listing_id'] ?? 0);
+                $reviewStoreId = (int) ($reviewRow['store_id'] ?? 0);
+                if ($reviewStoreId < 1 || !MerchantContext::canAccessStore($reviewStoreId)) {
+                    http_response_code(403);
+                    return;
+                }
                 try {
                     (new PdoReviewRepository($pdo))->reply((int) $m[1], Auth::user() ?? [], (string) ($_POST['content'] ?? ''));
                     Cui::flash('review_result', '商家回复已发布');
@@ -4159,6 +4165,38 @@ final class CuiRouter
             } catch (Throwable $e) {
                 AppLog::warning(__FILE__, $e);
                 Cui::flash('store_error', UserError::message($e, '店铺操作失败，请稍后重试'));
+            }
+            header('Location: ' . Cui::url('/seller/store'));
+            return;
+        }
+
+        if ($path === '/seller/store/review-reply' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.view')) {
+                http_response_code(403);
+                return;
+            }
+            $storeId = MerchantContext::storeId();
+            $reviewId = (int) ($_POST['review_id'] ?? 0);
+            if ($storeId === null || $reviewId < 1) {
+                Cui::flash('store_error', '无权回复该评价');
+                header('Location: ' . Cui::url('/seller/store'));
+                return;
+            }
+            try {
+                $pdo = Database::pdo();
+                $stmt = $pdo->prepare('SELECT store_id FROM material_review WHERE id=? AND status=\'visible\' LIMIT 1');
+                $stmt->execute([$reviewId]);
+                $ownerStoreId = (int) ($stmt->fetchColumn() ?: 0);
+                if ($ownerStoreId !== $storeId) { throw new InvalidArgumentException('只能回复本店评价'); }
+                (new PdoReviewRepository($pdo))->reply($reviewId, Auth::user() ?? [], (string) ($_POST['content'] ?? ''));
+                AppLog::info('store.review.reply', ['user_id' => Auth::id(), 'store_id' => $storeId, 'review_id' => $reviewId]);
+                Cui::flash('store_notice', '已回复买家评价');
+            } catch (InvalidArgumentException $e) {
+                Cui::flash('store_error', $e->getMessage());
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::flash('store_error', UserError::message($e, '回复失败，请稍后重试'));
             }
             header('Location: ' . Cui::url('/seller/store'));
             return;

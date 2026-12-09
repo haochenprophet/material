@@ -10,6 +10,8 @@ $announcements = [];
 $featured = [];
 $listings = [];
 $recentOrders = [];
+$reviews = [];
+$reviewRepo = null;
 $completeness = ['score' => 0, 'missing' => []];
 $serviceTags = [];
 if ($store !== null && $service !== null) {
@@ -18,6 +20,8 @@ if ($store !== null && $service !== null) {
     $featured = $service->featured($storeId);
     $listings = $service->listings($storeId);
     $recentOrders = $service->recentOrders($storeId);
+    $reviewRepo = new PdoReviewRepository(Database::pdo());
+    $reviews = $reviewRepo->forStore($storeId, 8);
     $completeness = $service->completeness($store);
     $serviceTags = $service->serviceTags($store);
 }
@@ -127,6 +131,20 @@ foreach ($recentOrders as $o) {
 }
 if ($ordersHtml === '') { $ordersHtml = '<p class="hint">还没有平台订单。订单产生后会在这里按店铺维度汇总。</p>'; }
 echo CuiCard::render(CuiCard::header('最近订单', count($recentOrders) . ' 条 · 待处理 ' . (int) $dash['pending_orders']) . $ordersHtml . '<p style="margin-top:6px"><a class="btn btn-sm" href="' . Cui::url('/seller/store/orders') . '">查看店铺订单 →</a></p>');
+
+$reviewsHtml = '';
+foreach ($reviews as $review) {
+    $rid = (int) $review['id'];
+    $stars = str_repeat('★', (int) ($review['rating'] ?? 0)) . str_repeat('☆', 5 - (int) ($review['rating'] ?? 0));
+    $replies = $reviewRepo !== null ? $reviewRepo->replies($rid) : [];
+    $reviewsHtml .= '<div class="store-feature-row" style="align-items:flex-start"><div style="min-width:0"><b>' . CuiHtml::e((string) ($review['author_name'] ?? '买家')) . '</b> <span class="stars">' . $stars . '</span><div class="small muted">' . CuiHtml::e((string) ($review['material_name'] ?? '')) . ' · ' . CuiHtml::e(substr((string) ($review['created_at'] ?? ''), 0, 10)) . '</div><p style="margin:4px 0">' . CuiHtml::e((string) ($review['content'] ?? '')) . '</p>';
+    foreach ($replies as $reply) {
+        $reviewsHtml .= '<div class="small" style="background:#f8fafc;border-left:2px solid #93c5fd;padding:4px 7px;margin:3px 0">商家回复：' . CuiHtml::e((string) ($reply['content'] ?? '')) . '</div>';
+    }
+    $reviewsHtml .= '<form method="post" action="' . Cui::url('/seller/store/review-reply') . '" style="display:flex;gap:5px;margin-top:4px">' . Cui::csrfField() . '<input type="hidden" name="review_id" value="' . $rid . '"><input class="input" name="content" placeholder="回复买家，2–500 字" required maxlength="500"><button class="btn btn-sm" type="submit">回复</button></form></div></div>';
+}
+if ($reviewsHtml === '') { $reviewsHtml = '<p class="hint">暂无买家评价。完成交易后，买家评价会显示在这里，可直接回复。</p>'; }
+echo CuiCard::render(CuiCard::header('买家评价', count($reviews) . ' 条 · 信任资产') . $reviewsHtml);
 echo '</div>';
 
 // 侧栏
