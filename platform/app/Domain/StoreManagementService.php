@@ -721,6 +721,14 @@ final class StoreManagementService
         return $items;
     }
 
+    /** @return array{badges:array<int,array{label:string,tone:string}>,tags:array<int,string>} */
+    public function publicBadges(int $storeId): array
+    {
+        $store = $this->find($storeId);
+        if ($store === null) { return ['badges' => [], 'tags' => []]; }
+        return ['badges' => $this->trustBadges($store), 'tags' => $this->serviceTags($store)];
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

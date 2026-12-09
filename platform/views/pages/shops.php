@@ -37,6 +37,18 @@ if (Database::configured()) {
     }
 }
 $layout = $page['layout'];
+$storeExtras = [];
+if ($stores !== [] && Database::configured()) {
+    try {
+        $ops = new StoreManagementService(Database::pdo());
+        foreach ($stores as $shopRow) {
+            $sid = (int) ($shopRow['store_id'] ?? 0);
+            if ($sid > 0) { $storeExtras[$sid] = $ops->publicBadges($sid); }
+        }
+    } catch (Throwable) {
+        $storeExtras = [];
+    }
+}
 
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '物料商城']]);
 echo CuiPageHeader::render([
@@ -91,6 +103,10 @@ if ($page['state'] === 'error') {
         echo '<article class="shop-directory-card" data-store-row>'
             . '<h3 class="shop-name"><a href="' . Cui::url((string) $s['url']) . '">' . CuiHtml::e((string) $s['store_name']) . '</a></h3>'
             . '<p class="muted small">' . CuiHtml::e((string) $s['store_slug']) . ' · 商品 ' . (int) $s['product_count'] . ' 件 · 有货 ' . (int) $s['in_stock_count'] . ' 件</p>'
+            . '<div class="shop-tags">';
+        foreach ($storeExtras[(int) $s['store_id']]['badges'] ?? [] as $badge) { echo '<span>' . CuiHtml::e((string) $badge['label']) . '</span>'; }
+        foreach (array_slice($storeExtras[(int) $s['store_id']]['tags'] ?? [], 0, 4) as $tag) { echo '<span>' . CuiHtml::e((string) $tag) . '</span>'; }
+        echo '</div>'
             . '<div class="shop-stats"><span>起价 ' . CuiHtml::e((string) $s['min_price_text']) . '</span><span>' . (int) $s['product_count'] . ' 件在售</span></div>'
             . '<div class="shop-actions">' . CuiButton::render(['label' => '进入商城', 'variant' => 'primary', 'href' => (string) $s['url']]) . '<a class="link" href="' . Cui::url('/demands?tab=publish') . '">批量询价 →</a></div>'
             . '</article>';
