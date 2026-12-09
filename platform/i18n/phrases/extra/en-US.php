@@ -1658,4 +1658,11 @@ return array (
   '搜全站' => 'Search all site',
   '任务范围内没有找到匹配结果，可以尝试全站搜索。' => 'No matching tasks in task scope; try all-site search.',
   '没有找到匹配任务' => 'No matching tasks',
+  '源头工厂 · 全检保障' => 'Source factories · Full inspection',
+  '把工厂能力，变成持续订单' => 'Turn factory capability into recurring orders',
+  '免费入驻，直连平台活跃买家；认证开店、报价成交、结算可追溯，让每一份供给被认真看见。' => 'Join for free and reach active platform buyers; verified storefront, quote-to-order flow and traceable settlement make every supply visible.',
+  '商家入驻' => 'Merchant onboarding',
+  '源头工厂/机构' => 'Source factories/institutions',
+  '活跃买家' => 'Active buyers',
+  '货值 ≥5,000 元批次全检' => '100% inspection for batches ≥ CNY 5,000',
 );

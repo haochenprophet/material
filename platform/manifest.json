@@ -3,7 +3,7 @@
     "version": "3.70.0",
     "release": "git-ai-test-v3.70.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-09T15:31:22+08:00",
+    "generated_at": "2026-12-09T15:54:00+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6671,10 +6671,25 @@
             "sha256": "f71eaa54fdb22e9020b7a86006fb039a2cab6417bd7b3d5ceca14e0271c2a4c6",
             "mtime": "2026-12-09T14:58:20+08:00"
         },
+        "docs/RND-256-FREEZE-AUDIT.md": {
+            "size": 1371,
+            "sha256": "3da623b1e35ccebe4e2c3cce7422f0a461df47218476e5079ad64b6e0466c022",
+            "mtime": "2026-12-09T15:43:47+08:00"
+        },
+        "docs/RND-258-FINAL-REGRESSION.md": {
+            "size": 912,
+            "sha256": "1a169c8ed39f6dadf29cde84922d5420f43bbb5eb4080c081fd05168483a1f27",
+            "mtime": "2026-12-09T15:53:10+08:00"
+        },
         "docs/RND-260-CLOSURE-PLAN.md": {
             "size": 1151,
             "sha256": "37f9ee4ac885a49123b41ba761b4f822852ae3fbe8902251e0a559b8749f98cb",
             "mtime": "2026-12-09T14:58:20+08:00"
+        },
+        "docs/RND-260-PRE-CLOSURE-EVIDENCE.md": {
+            "size": 1179,
+            "sha256": "ba6337d4ceb7ec72bc6f22dabbffd0eccee75ab632e14b27f408ded2e656ac17",
+            "mtime": "2026-12-09T15:39:26+08:00"
         },
         "docs/RND-AGENT-AUDIT-81.md": {
             "size": 2898,
@@ -6792,9 +6807,9 @@
             "mtime": "2026-12-08T03:18:05+08:00"
         },
         "docs/RND-EXCELLENCE-VERIFICATION-LOG.md": {
-            "size": 30962,
-            "sha256": "a177c338f1871aa74da10fa7a8e4109ff980ec19e01fd0d2efb5436c421090f2",
-            "mtime": "2026-12-09T15:30:15+08:00"
+            "size": 31439,
+            "sha256": "3256a3ef7d85f41fb157c878cd9ae8f562e1885801a9bf15448088395a254e9a",
+            "mtime": "2026-12-09T15:52:27+08:00"
         },
         "docs/RND-F3-AUTHZ-DECISIONS.md": {
             "size": 2154,
@@ -7004,7 +7019,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1079,
             "sha256": "4cfeb47de0dc8f0081e4fc04552a79ba8778fb2a2788f73ef9219db141d76e13",
-            "mtime": "2026-12-09T15:27:05+08:00"
+            "mtime": "2026-12-09T15:49:19+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8276,6 +8291,11 @@
             "sha256": "8a3e03b436bf24ef109481ee547574f9644d5d492bea450354ea806d450c2dbc",
             "mtime": "2026-11-26T11:15:16+08:00"
         },
+        "docs/TASK-SEARCH-TASK-SCOPE-UI.md": {
+            "size": 1546,
+            "sha256": "4f95f00dd57827b9066a9ea38725d1df153ac20acfe7d575349250bc4b4fc4a8",
+            "mtime": "2026-12-09T15:31:04+08:00"
+        },
         "docs/TENANT-ISOLATION.md": {
             "size": 404,
             "sha256": "8bc436c1e34cedf112767d02ba4a2d5c3a5e2d3c547169f375a74e5f39a81394",
@@ -8287,9 +8307,9 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/TRACEABILITY.md": {
-            "size": 74954,
-            "sha256": "ff497febcf6e951cd93c54e605d40b3f36573d6004db9669060a04de8d1778c5",
-            "mtime": "2026-12-09T15:30:45+08:00"
+            "size": 75604,
+            "sha256": "5094afece8bc5ce81b95b74fc9d18c1064fcf9d6b784768a4596620de2f1d4f6",
+            "mtime": "2026-12-09T15:53:10+08:00"
         },
         "docs/TRADE.md": {
             "size": 1781,
@@ -8587,9 +8607,9 @@
             "mtime": "2026-12-01T00:16:43+08:00"
         },
         "framework/CuiHeader.php": {
-            "size": 4153,
-            "sha256": "4d460d9473da49af45bc0994b55f01d2f8cce49456b7ce502a60a6de520fe153",
-            "mtime": "2026-12-09T10:54:51+08:00"
+            "size": 4682,
+            "sha256": "5e186b20c966bb1d3d480cea8a519cd47035701386c55d75a311fae4c6b8818c",
+            "mtime": "2026-12-09T15:45:07+08:00"
         },
         "framework/CuiHtml.php": {
             "size": 1974,
@@ -8772,9 +8792,9 @@
             "mtime": "2026-12-09T10:54:58+08:00"
         },
         "i18n/locales/en-US.php": {
-            "size": 9016,
-            "sha256": "b7c0fc1a7356b28bbf19421b8564ea92fce7d3dce49acad2c98b41dee1341429",
-            "mtime": "2026-12-09T10:54:58+08:00"
+            "size": 9106,
+            "sha256": "4eef60ee3a23073a0967b697d8f234ea4aab511d594dab9c526354c89e90c497",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/es-ES.php": {
             "size": 1161,
@@ -8782,59 +8802,59 @@
             "mtime": "2026-12-09T10:54:58+08:00"
         },
         "i18n/locales/extra/ar-SA.php": {
-            "size": 8892,
-            "sha256": "221ce476a07c2805e2167e89a52fbe636a781756cd884c5ae276bacad22d4d51",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 9034,
+            "sha256": "cbd73a7a291aacd6f60cbe96a062a16bd7796c141eec089bc8169365b90f3601",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/de-DE.php": {
-            "size": 6566,
-            "sha256": "83a9ff4c1275363cda19da23fd6869a4110a53dcedc47bbc720fc630ea26c23d",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 6678,
+            "sha256": "3a86c362b23445fbe1ff12838bab89613882a80f8a1d39178cefbe0d4cc86921",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/es-ES.php": {
-            "size": 7922,
-            "sha256": "1e4d2f35de5cc372615f34984499a0f421cbe5bb2d885f6c435144aae37023f6",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 8030,
+            "sha256": "6ec31e02fb298fe5f316dc462da6cd96f6a11d6033068b05bf013d413ccece55",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/fr-FR.php": {
-            "size": 7830,
-            "sha256": "309940554efc74178e32638c606066be23240813fb01233799e211903bb050ee",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 7949,
+            "sha256": "3da1b9b758d27f0aae216fe0e3e446e635737a8ee4008e81368769bb14444c81",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/hi-IN.php": {
-            "size": 10888,
-            "sha256": "1e14d53ae60aa211d87e60819019d069dcc309512d83666c88a40cab6fd19eb9",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 11034,
+            "sha256": "2375f5ffd06b0166bae8bc3153960cbad34e9dbfc72f576606e471db26659bf3",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/it-IT.php": {
-            "size": 7606,
-            "sha256": "bdca6de8476202b83bdac2e07547689e06d78b163628106971b3111e6f3d708c",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 7716,
+            "sha256": "b37a1746c339729018f212b17ed7fe60d001c837514773760021ba722e669996",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/ja-JP.php": {
-            "size": 7592,
-            "sha256": "09ce0d5cc7b52aa2bb7caffbc3f0e65a9778e36e3cde22711f7de735f95b0c94",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 7706,
+            "sha256": "6a1c0db249ca6798e291a0659f1f2a9502ae89c98b22927d377d1c8993b651fd",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/ko-KR.php": {
-            "size": 6614,
-            "sha256": "97c8683c3dcba879530c87393effa131c73cf16a28870b4641a1a20eeda4b5a8",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 6724,
+            "sha256": "832913425daf61864d976ba217c3ba3a69e1af62d1bb29ef4e05c3159b0520fc",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/pt-BR.php": {
-            "size": 7734,
-            "sha256": "9ff5fe8a90eb15c4bb1efc8efdba90e6f7c868c5706753ffc368c8c68ca0665b",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 7842,
+            "sha256": "5b0405074edd8dd91508f4a3d2e5b7e68563572b4c467812df03690ce43657bd",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/ru-RU.php": {
-            "size": 9846,
-            "sha256": "1fbd6101630576bed441dc27acefa92295363f1b130e58e99448e5238b1fb177",
-            "mtime": "2026-12-07T22:32:24+08:00"
+            "size": 9996,
+            "sha256": "86d6495cb59f33fa207aa1a83d2a55be5e8a11bbae11493d6d8da84e3863fe75",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/extra/zh-TW.php": {
-            "size": 7352,
-            "sha256": "66f790612ba57e193b02a8a89bd6aa205bab5de49a667d8cc6bf12d103c8ae99",
-            "mtime": "2026-12-09T10:55:32+08:00"
+            "size": 7477,
+            "sha256": "ad1bb4866fd6ca3d6513220f916c2796580d2a1e069a9c11537153d61d22d54d",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/locales/fr-FR.php": {
             "size": 1177,
@@ -8872,19 +8892,19 @@
             "mtime": "2026-12-09T10:54:58+08:00"
         },
         "i18n/locales/zh-CN.php": {
-            "size": 9391,
-            "sha256": "23f47f68517c4ad2a23d3f70c068ef1d3675cc00f556ad4dbdeaf5861767f926",
-            "mtime": "2026-12-09T10:54:58+08:00"
+            "size": 9487,
+            "sha256": "30d82679a04a5cbff8d838a56d9000cdc353cec2e02d0ea22e53fb3fadea1924",
+            "mtime": "2026-12-09T15:45:00+08:00"
         },
         "i18n/phrases/ar-SA.php": {
-            "size": 261606,
-            "sha256": "a3e281bb84c511e80642bb7947b7f672a572b526d38f16e064e1ddf36643a24a",
-            "mtime": "2026-12-09T15:30:44+08:00"
+            "size": 262227,
+            "sha256": "eff4db7895ec5bbcf8c7092ba7d01d3aa742e501bcec3a8c4ec98b7cc0176933",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/de-DE.php": {
-            "size": 229837,
-            "sha256": "787535e732120ee6d11313b7e94068b4e795c8c653cb8621de39deadf77997f8",
-            "mtime": "2026-12-09T15:30:44+08:00"
+            "size": 230464,
+            "sha256": "c0fd7b43f2524279bd347cd1e4152a4b785672c49378204eba53d8ccb1d0a183",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/en-US.php": {
             "size": 80884,
@@ -8892,39 +8912,39 @@
             "mtime": "2026-12-09T14:10:52+08:00"
         },
         "i18n/phrases/es-ES.php": {
-            "size": 234956,
-            "sha256": "f8a52e9204c20f15f346169ee1628eab76c00b89d44982100d01697195c7de99",
-            "mtime": "2026-12-09T15:30:44+08:00"
+            "size": 235582,
+            "sha256": "ebdd46699fbd458a76319a9163021a60e8e9470005d15c3ff2fea295a1cfe6ce",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/extra/en-US.php": {
-            "size": 145724,
-            "sha256": "f36e3b93b39096b4faec2a49de1d54fa759400a316832eff1199b4793852b492",
-            "mtime": "2026-12-09T15:30:44+08:00"
+            "size": 146394,
+            "sha256": "38e0c8d099d7676c88bf66483b2622f31b955c50803d1da96151b971d17333d9",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/fr-FR.php": {
-            "size": 236391,
-            "sha256": "2b47447ee3f57770dc1690ad8f91b8a81ce4e4c919643bace157f44fec8ac0f4",
-            "mtime": "2026-12-09T15:30:44+08:00"
+            "size": 237016,
+            "sha256": "01b07954df25c2e9ff7d78af88ef28e202e0ac2e687b250d6b76529e53a1a33c",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/hi-IN.php": {
-            "size": 313358,
-            "sha256": "5e4b8c7fb7c4078576a3116ff7848c64b835e452c01d14f9bd900e07763b0d8e",
-            "mtime": "2026-12-09T15:30:44+08:00"
+            "size": 313949,
+            "sha256": "9cead02d426917b6827b301a2f0e6c27febf5d31d64e8787f6167a05da7db74d",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/it-IT.php": {
-            "size": 232487,
-            "sha256": "d63373545290fd143a531e69be3de0a57b16415318927eb4abb67b3d6f7d776d",
-            "mtime": "2026-12-09T15:30:44+08:00"
+            "size": 233110,
+            "sha256": "9ceba3233f980a794df7fee0594730da85c70e3be43a9d16ce0d2a4338471dcb",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/ja-JP.php": {
-            "size": 234914,
-            "sha256": "d0d4db986df0115c72b7e5c94658c0b61afc58531f6626b4783a792fe8d5c01b",
-            "mtime": "2026-12-09T15:30:44+08:00"
+            "size": 235545,
+            "sha256": "7db7c954f0c32e0e2cc0e50ab46d726b194dcb4c213f93c8d2ec18df9f0c2771",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/ko-KR.php": {
-            "size": 225273,
-            "sha256": "ee6efdd9401d2941e0223c7ff6b13953e10eebb44fd9c6d1222beeb567040eff",
-            "mtime": "2026-12-09T15:30:45+08:00"
+            "size": 225903,
+            "sha256": "754bf62781861dcdec3f7fe7c758507a194d62d178136f9d9d03bcaf7472c81f",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/patterns.en-US.php": {
             "size": 2983,
@@ -8932,19 +8952,19 @@
             "mtime": "2026-11-30T21:45:14+08:00"
         },
         "i18n/phrases/pt-BR.php": {
-            "size": 231961,
-            "sha256": "e8fe1aa8772c479e40edeefff24aad54164eda9faf47e8038075ac5b88ac3260",
-            "mtime": "2026-12-09T15:30:45+08:00"
+            "size": 232590,
+            "sha256": "3787f09a196b4ec51aa1e3fb9b99dd9da548fcd90a071d435bd6eba9d96fb045",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/ru-RU.php": {
-            "size": 288741,
-            "sha256": "c9d8605ae579cbeccf7c539c5e7f57cd6382f8ed098e25456548486aca1e435d",
-            "mtime": "2026-12-09T15:30:45+08:00"
+            "size": 289346,
+            "sha256": "cb6639d3de879d3480023c5eebbf928fecd0f72816e156063dd9cf91e0535b18",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "i18n/phrases/zh-TW.php": {
-            "size": 207437,
-            "sha256": "44f797637422bbb5e5f2c2fccda7769266e2c36124d4224888eadd7ec7c43ebb",
-            "mtime": "2026-12-09T15:30:45+08:00"
+            "size": 208071,
+            "sha256": "0b9c8de6f350e0361320f5a5e99fb0c8e830cf79161f98f4892e21ce0d246cfd",
+            "mtime": "2026-12-09T15:53:12+08:00"
         },
         "public/.htaccess": {
             "size": 138,
@@ -8952,9 +8972,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 149661,
-            "sha256": "de4180ae4ece0da5a160fc72ccb26c16a858d41b248cd647454f9b31dbfb6fd8",
-            "mtime": "2026-12-09T09:52:53+08:00"
+            "size": 151110,
+            "sha256": "337a99714c34d88822a4d8cd93ea5dfcf498ab334a0470b0c988e6b3cf054d17",
+            "mtime": "2026-12-09T15:46:16+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -9032,9 +9052,9 @@
             "mtime": "2026-11-26T11:15:16+08:00"
         },
         "public/assets/js/app.js": {
-            "size": 110519,
-            "sha256": "f173625b8df1c9e790547d1f591f2dc07b50295f02e3384da791c4dfdb0ccc90",
-            "mtime": "2026-12-09T09:52:53+08:00"
+            "size": 112094,
+            "sha256": "ad9373ed6cde345c80782d3a6b85fdd40123f2e32aa1ac20d0b051e61463d881",
+            "mtime": "2026-12-09T15:45:07+08:00"
         },
         "public/assets/js/commerce.js": {
             "size": 849,
@@ -9776,6 +9796,11 @@
             "sha256": "bbb8ddb571a24c2df900cec95e68f3986c76de473cc2c398ed7fa808468b266d",
             "mtime": "2026-11-26T10:34:05+08:00"
         },
+        "tests/home-supply-ad.php": {
+            "size": 1635,
+            "sha256": "84d475904bd2343a88b2ca919151fd3e950c6e4eb14eebdc9417e6be8925553b",
+            "mtime": "2026-12-09T15:53:20+08:00"
+        },
         "tests/i18n-dynamic-copy.php": {
             "size": 5614,
             "sha256": "ddffb43273b6257b4432e7355147d15f8c43140ed1a2f30474609da3eafcb065",
@@ -10372,9 +10397,9 @@
             "mtime": "2026-12-08T21:18:49+08:00"
         },
         "tests/rnd-excellence-pages.php": {
-            "size": 75241,
-            "sha256": "2011b6b895e2f1d216ecf050231e7877971fe8a959de66cf6b1afd75cccc84e9",
-            "mtime": "2026-12-09T15:30:45+08:00"
+            "size": 75698,
+            "sha256": "247fe2200d12e957e0072c85dd7fba21cb2b87415a3c2c75bfb82c2e6d66eb91",
+            "mtime": "2026-12-09T15:53:10+08:00"
         },
         "tests/rnd-excellence-release-readiness.php": {
             "size": 4034,
@@ -10427,9 +10452,9 @@
             "mtime": "2026-12-09T11:46:00+08:00"
         },
         "tests/rnd-finance-page.php": {
-            "size": 3531,
-            "sha256": "e0314a763712f313197fb92982e2d89db47dd72aa3c1feb936dcad99dd0ebb99",
-            "mtime": "2026-12-09T13:16:40+08:00"
+            "size": 3605,
+            "sha256": "88438d4b73dbecea099fd6bc77a47c1129d20f614cba30ea0bb52b371c3878c5",
+            "mtime": "2026-12-09T15:48:10+08:00"
         },
         "tests/rnd-finance-validate.php": {
             "size": 1509,
@@ -10567,9 +10592,9 @@
             "mtime": "2026-12-07T15:15:52+08:00"
         },
         "tests/rnd-program-pages.php": {
-            "size": 23969,
-            "sha256": "ee3284fe9121c294620ab08ad6126bde271df3958d11e683cf5987a2fe287811",
-            "mtime": "2026-12-09T13:55:45+08:00"
+            "size": 24066,
+            "sha256": "f691dce01a8839524a44233c123337fb96f044446d5097de2fc5d21aec3d82a1",
+            "mtime": "2026-12-09T15:48:10+08:00"
         },
         "tests/rnd-program-repository.php": {
             "size": 41751,
@@ -10593,8 +10618,8 @@
         },
         "tests/rnd-requirement-audit.php": {
             "size": 2481,
-            "sha256": "5d32c49e1cdb3ef3c4bffdfd0a61e1ba9f268afbc5ca3da5ae5f176b38615c5f",
-            "mtime": "2026-12-09T15:30:45+08:00"
+            "sha256": "6a67774d99becefe5047fb5960e4956d2d1a141cd04911aa6d73ffd84c69b799",
+            "mtime": "2026-12-09T15:53:10+08:00"
         },
         "tests/rnd-signoff-e2e.php": {
             "size": 5460,
@@ -11972,9 +11997,9 @@
             "mtime": "2026-12-09T03:25:05+08:00"
         },
         "views/pages/home.php": {
-            "size": 8971,
-            "sha256": "fc5d1357de9708c460324d269e5af3423737a2beae852eb03b9090e5903fe6d8",
-            "mtime": "2026-11-29T20:44:10+08:00"
+            "size": 11803,
+            "sha256": "84fea19ee9351ee5c2d227dde2b3ce17e66316d3ab1483f98eb309d9d1b004ce",
+            "mtime": "2026-12-09T15:53:01+08:00"
         },
         "views/pages/inventory.php": {
             "size": 5037,
@@ -12172,9 +12197,9 @@
             "mtime": "2026-12-07T15:15:44+08:00"
         },
         "views/pages/rnd-finance.php": {
-            "size": 4379,
-            "sha256": "1559add4662f7cde9647fb916af2544481c9254c71f5eeda0f8e05434b7e2106",
-            "mtime": "2026-12-09T11:50:50+08:00"
+            "size": 4463,
+            "sha256": "7bda9c2aff7a730838d2158ea8d02d483147c0afeedeb7cb50af8962e6ef2aa0",
+            "mtime": "2026-12-09T15:48:18+08:00"
         },
         "views/pages/rnd-integration.php": {
             "size": 16118,
@@ -12197,9 +12222,9 @@
             "mtime": "2026-12-09T13:55:45+08:00"
         },
         "views/pages/rnd-programs.php": {
-            "size": 16361,
-            "sha256": "1851647efaccbdfdb316b775446e6622a6cd505f7738c63ec391eb6062034194",
-            "mtime": "2026-12-09T10:23:12+08:00"
+            "size": 16390,
+            "sha256": "98165dc07a91352b6e87f4b7f0ab75e79b8baaadbabbcdbeeb4772ed7367cd95",
+            "mtime": "2026-12-09T15:48:10+08:00"
         },
         "views/pages/rnd-project-detail.php": {
             "size": 20459,
