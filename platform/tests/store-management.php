@@ -49,6 +49,7 @@ $check('店铺休假模式', str_contains($service, 'vacation_mode') && str_cont
 $check('店铺库存 CSV 导出', str_contains($router, '/seller/store/inventory.csv') && str_contains((string) file_get_contents($root . '/views/pages/store-inventory.php'), 'inventory.csv'));
 $check('店铺订单 CSV 导出', str_contains($router, '/seller/store/orders.csv') && str_contains((string) file_get_contents($root . '/views/pages/store-orders.php'), 'orders.csv'));
 $check('店铺低库存阈值', str_contains($service, 'low_stock_threshold') && str_contains((string) file_get_contents($root . '/views/pages/store-inventory.php'), '$threshold') && str_contains((string) file_get_contents($root . '/database/145_store_inventory_threshold.sql'), 'low_stock_threshold'));
+$check('店铺公告编辑', str_contains($router, '/seller/store/announcement/edit') && str_contains($router, '/seller/store/announcement/update') && str_contains($service, 'updateAnnouncement') && str_contains((string) file_get_contents($root . '/views/pages/store-announcement-edit.php'), '公告内容'));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));

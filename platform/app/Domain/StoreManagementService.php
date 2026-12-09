@@ -502,6 +502,29 @@ final class StoreManagementService
         return ['updated' => $updated, 'skipped' => $skipped];
     }
 
+    /** @return array<string,mixed>|null */
+    public function announcement(int $storeId, int $announcementId): ?array
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT id,title,body,status,published_at FROM sc_store_announcement WHERE id=? AND store_id=? LIMIT 1');
+            $stmt->execute([$announcementId, $storeId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            return is_array($row) ? $row : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    public function updateAnnouncement(int $storeId, int $announcementId, string $title, string $body): bool
+    {
+        $title = trim($title);
+        $body = trim($body);
+        if ($title === '' || mb_strlen($title) > 160 || mb_strlen($body) > 1000) { throw new InvalidArgumentException('公告标题不能为空且不超过 160 字，正文不超过 1000 字'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_store_announcement SET title=?,body=? WHERE id=? AND store_id=?');
+        $stmt->execute([$title, $body, $announcementId, $storeId]);
+        return $stmt->rowCount() > 0;
+    }
+
     public function setAnnouncementStatus(int $storeId, int $announcementId, string $status): bool
     {
         if (!in_array($status, ['active', 'hidden'], true)) { throw new InvalidArgumentException('公告状态不合法'); }

@@ -38,6 +38,7 @@ final class CuiRouter
             '/seller/store/after-sales' => ['view' => 'store-after-sales', 'permission' => 'listing.view', 'layout' => ['title' => '店铺售后', 'active' => 'seller-store', 'variant' => 'seller']],
             '/seller/store/inventory' => ['view' => 'store-inventory', 'permission' => 'listing.view', 'layout' => ['title' => '店铺库存', 'active' => 'seller-store', 'variant' => 'seller']],
             '/seller/store/listings' => ['view' => 'store-listings', 'permission' => 'listing.view', 'layout' => ['title' => '店铺物料', 'active' => 'seller-store', 'variant' => 'seller']],
+            '/seller/store/announcement/edit' => ['view' => 'store-announcement-edit', 'permission' => 'listing.view', 'layout' => ['title' => '编辑公告', 'active' => 'seller-store', 'variant' => 'seller']],
             '/merchant/store' => ['view' => 'store-management', 'permission' => 'listing.view', 'layout' => ['title' => '店铺管理', 'active' => 'merchant-store', 'variant' => 'seller']],
             '/seller/listings' => ['view' => 'seller-listings', 'permission' => 'listing.create', 'layout' => ['title' => '我的提报', 'active' => 'seller-listings', 'variant' => 'seller']],
             '/seller/orders' => ['view' => 'seller-orders', 'permission' => 'listing.view', 'layout' => ['title' => '卖家订单', 'active' => 'seller-orders', 'variant' => 'seller']],
@@ -4600,6 +4601,34 @@ final class CuiRouter
                 Cui::flash('store_error', UserError::message($e, '批量操作失败，请稍后重试'));
             }
             header('Location: ' . Cui::url('/seller/store/listings'));
+            return;
+        }
+
+        if ($path === '/seller/store/announcement/update' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || !Auth::can('listing.view')) {
+                http_response_code(403);
+                return;
+            }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null) {
+                Cui::flash('store_error', '当前账号未绑定店铺');
+                header('Location: ' . Cui::url('/seller/store'));
+                return;
+            }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                $service->updateAnnouncement($storeId, (int) ($_POST['announcement_id'] ?? 0), (string) ($_POST['title'] ?? ''), (string) ($_POST['body'] ?? ''));
+                Cui::flash('store_notice', '公告已保存');
+                header('Location: ' . Cui::url('/seller/store'));
+                return;
+            } catch (InvalidArgumentException $e) {
+                Cui::flash('store_error', $e->getMessage());
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::flash('store_error', UserError::message($e, '公告保存失败，请稍后重试'));
+            }
+            header('Location: ' . Cui::url('/seller/store/announcement/edit?id=' . (int) ($_POST['announcement_id'] ?? 0)));
             return;
         }
 
