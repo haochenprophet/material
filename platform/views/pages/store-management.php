@@ -14,6 +14,7 @@ $reviews = [];
 $promotions = [];
 $staff = [];
 $followState = ['count' => 0, 'following' => false];
+$trend = [];
 $reviewRepo = null;
 $completeness = ['score' => 0, 'missing' => []];
 $serviceTags = [];
@@ -28,6 +29,7 @@ if ($store !== null && $service !== null) {
     $promotions = $service->promotions($storeId);
     $staff = $service->staff($storeId);
     $followState = $service->followState($storeId, (int) (Auth::id() ?? 0));
+    $trend = $service->orderTrend($storeId, 14);
     $completeness = $service->completeness($store);
     $serviceTags = $service->serviceTags($store);
 }
@@ -55,6 +57,10 @@ echo '<style>
 .store-feature-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #eef2f7;font-size:11.5px}
 .store-feature-row:last-child{border-bottom:0}
 .store-feature-row b{font-weight:700}.store-feature-row span{color:#94a3b8;font-size:10px}
+.store-trend{display:flex;align-items:flex-end;gap:3px;height:64px;padding:6px 0;border-bottom:1px solid #eef2f7}
+.store-trend-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0}
+.store-trend-bar span{width:100%;max-width:18px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#2563eb,#60a5fa)}
+.store-trend-bar small{font-size:7.5px;color:#94a3b8;white-space:nowrap;transform:scale(.9)}
 @media(max-width:900px){.store-grid{grid-template-columns:1fr}.store-field-grid{grid-template-columns:1fr}.store-health{align-items:flex-start}}
 </style>';
 
@@ -82,6 +88,18 @@ echo '<div class="store-manage">';
 echo '<section class="store-health"><div class="store-health-ring" style="--pct:' . (int) $completeness['score'] . '%"><b>' . (int) $completeness['score'] . '%</b></div><div class="store-health-copy"><h2>店铺完整度 · ' . CuiHtml::e((string) $store['name']) . '</h2><p>' . ($completeness['missing'] === [] ? '资料已完整，买家可以清楚了解你的供给能力与服务承诺。' : '还缺：' . CuiHtml::e(implode('、', $completeness['missing'])) . '。补齐后更容易获得询价与成交。') . '</p><div class="store-health-tags"><span>' . CuiBadge::render((string) $store['status'], in_array((string) $store['status'], ['active'], true) ? 'ok' : 'warn') . '</span><span>信用 ' . CuiHtml::e((string) ($store['grade'] ?? 'NA')) . ' / ' . (int) ($store['score'] ?? 0) . '</span><span>关注 ' . (int) $followState['count'] . '</span><span>店铺 #' . (int) $store['id'] . '</span></div></div><a class="btn btn-sm" href="/shop/' . rawurlencode((string) $store['slug']) . '">买家视角 →</a></section>';
 
 echo '<div class="kpis"><div class="kpi"><b>' . (int) $dash['listed'] . '</b><span>在售物料</span><em>可被搜索</em></div><div class="kpi"><b>' . (int) $dash['pending'] . '</b><span>待审核</span><em>提报中</em></div><div class="kpi"><b>' . (int) $dash['orders'] . '</b><span>累计订单</span><em>店铺维度</em></div><div class="kpi"><b>' . (int) $dash['reviews'] . '</b><span>评价</span><em>信用沉淀</em></div></div>';
+
+$maxTrend = 0;
+$trendAmount = 0.0;
+$trendOrders = 0;
+foreach ($trend as $day) { $maxTrend = max($maxTrend, (int) $day['count']); $trendAmount += (float) $day['amount']; $trendOrders += (int) $day['count']; }
+$trendHtml = '<div class="store-trend">';
+foreach ($trend as $day) {
+    $height = $maxTrend > 0 ? max(2, (int) round(((int) $day['count'] / $maxTrend) * 44)) : 2;
+    $trendHtml .= '<div class="store-trend-bar" title="' . CuiHtml::e((string) $day['date']) . ' · ' . (int) $day['count'] . ' 单"><span style="height:' . $height . 'px"></span><small>' . CuiHtml::e((string) $day['label']) . '</small></div>';
+}
+$trendHtml .= '</div>';
+echo CuiCard::render(CuiCard::header('近 14 天订单趋势', $trendOrders . ' 单 · ¥' . number_format($trendAmount, 2)) . $trendHtml . '<p class="small muted" style="margin:4px 0 0">按订单创建日期聚合店铺订单；无订单日期显示为 0。</p>');
 
 echo '<div class="store-grid"><div class="store-stack">';
 // 资料

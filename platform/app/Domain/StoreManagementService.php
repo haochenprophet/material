@@ -359,6 +359,38 @@ final class StoreManagementService
         }
     }
 
+    /** @return array<int,array{date:string,label:string,count:int,amount:float}> 近 N 天订单趋势。 */
+    public function orderTrend(int $storeId, int $days = 14): array
+    {
+        $days = max(7, min(30, $days));
+        $out = [];
+        for ($i = $days - 1; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime('-' . $i . ' days'));
+            $out[$date] = ['date' => $date, 'label' => date('m-d', strtotime($date)), 'count' => 0, 'amount' => 0.0];
+        }
+        if ($storeId < 1) { return array_values($out); }
+        try {
+            $stmt = $this->pdo->prepare('SELECT org_id FROM store WHERE id=? LIMIT 1');
+            $stmt->execute([$storeId]);
+            $orgId = (int) ($stmt->fetchColumn() ?: 0);
+            if ($orgId < 1) { return array_values($out); }
+            $stmt = $this->pdo->prepare(
+                'SELECT DATE(created_at) AS d,COUNT(*) AS c,COALESCE(SUM(total),0) AS amount
+                 FROM sales_order WHERE seller_org_id=? AND created_at >= DATE_SUB(CURDATE(), INTERVAL ' . ($days - 1) . ' DAY)
+                 GROUP BY DATE(created_at) ORDER BY d ASC'
+            );
+            $stmt->execute([$orgId]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+                $date = (string) ($row['d'] ?? '');
+                if (isset($out[$date])) {
+                    $out[$date]['count'] = (int) ($row['c'] ?? 0);
+                    $out[$date]['amount'] = (float) ($row['amount'] ?? 0);
+                }
+            }
+        } catch (Throwable) {}
+        return array_values($out);
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
