@@ -4,7 +4,21 @@ declare(strict_types=1);
  * 研发驾驶舱四联卡：职能覆盖 / 硬件门禁 / 概念就绪 / 财务健康。
  * 英文标签，避免多语言 UI 残留；全部动态输出经 CuiHtml::e() 转义。
  */
-$rk = RndFunctionMatrixPageData::data();
+$rkVids = null;
+if (Auth::check() && Auth::role() === 'rd' && Database::configured()) {
+    try {
+        $rkVids = (new PdoRndProgramRepository(Database::pdo()))->memberProgramIdsForUser((int) (Auth::id() ?? 0));
+    } catch (Throwable) {
+        $rkVids = [];
+    }
+}
+$rkVisibility = [
+    'finance' => RndVisibilityPolicy::canViewFinance(Auth::role(), is_array($rkVids) && $rkVids !== []),
+    'enforce_secrecy' => Auth::check(),
+    'audit' => false,
+    'program_ids' => $rkVids,
+];
+$rk = RndFunctionMatrixPageData::data(null, $rkVisibility);
 $rkDash = (array) ($rk['dashboard'] ?? []);
 $rkMatrix = (array) ($rkDash['matrix'] ?? []);
 $rkSummary = (array) ($rkMatrix['summary'] ?? []);
@@ -58,7 +72,7 @@ echo '</div>';
 if (($rk['source'] ?? '') !== 'database') {
     echo '<p class="hint">Portfolio pulse source: ' . CuiHtml::e((string) ($rk['source'] ?? 'unknown')) . '.</p>';
 }
-$rkActions = RndFunctionMatrixPageData::nextActions();
+$rkActions = RndFunctionMatrixPageData::nextActions($rkVisibility);
 if ($rkActions !== []) {
     echo '<h3>Next actions (read-only)</h3><ul>';
     foreach ($rkActions as $rkAction) {

@@ -10,7 +10,7 @@ $rndFinanceRows = (array) ($rndFinanceData['finance_rows'] ?? []);
 $rndFinanceSummary = (array) ($rndFinanceData['dashboard']['finance'] ?? []);
 $rndFinanceTrends = (array) ($rndFinanceData['finance_trends'] ?? []);
 $rndFinanceGaps = (array) ($rndFinanceData['finance_gaps'] ?? []);
-$rndMoney = static fn (float $cents): string => number_format($cents / 100, 2);
+$rndMoney = static fn (float $amount): string => number_format($amount, 2);
 
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => 'R&D Finance']]);
 echo CuiPageHeader::render([
@@ -48,7 +48,7 @@ foreach ($rndFinanceRows as $rndFinanceRow) {
 echo '<section class="service-panel"><div class="section-head"><h3>Latest finance snapshots</h3><span>' . count($rndFinanceTable) . ' rows</span></div>';
 echo $rndFinanceTable === []
     ? '<p class="hint">No finance snapshots.</p>'
-    : CuiTable::render(['Program', 'Budget', 'Committed', 'Spent', 'Forecast', 'Unit cost', 'Price', 'Volume', 'Captured by', 'Captured at'], $rndFinanceTable);
+    : CuiTable::render(['Program', 'Budget', 'Committed', 'Spent', 'Forecast', 'Unit cost', 'Price', 'Volume', 'Captured by', 'Captured at'], $rndFinanceTable, ['caption' => 'Latest finance snapshots']);
 echo '</section>';
 
 $rndTrendTable = [];
@@ -63,7 +63,7 @@ foreach ($rndFinanceTrends as $rndTrend) {
 }
 echo '<section class="service-panel"><div class="section-head"><h3>Forecast trend</h3><span>read-only</span></div>';
 echo $rndTrendTable === [] ? '<p class="hint">No trend data.</p>'
-    : CuiTable::render(['Program', 'Direction', 'Forecast Δ', 'Points', 'Consistency'], $rndTrendTable);
+    : CuiTable::render(['Program', 'Direction', 'Forecast Δ', 'Points', 'Consistency'], $rndTrendTable, ['caption' => 'Finance snapshot trend']);
 echo '</section>';
 
 if ($rndFinanceGaps !== []) {

@@ -179,7 +179,9 @@ v2p_check('系统融合面板含 6 个既有系统深链', str_contains($detail[
     })($detail['html']));
 v2p_check('程序时间线区块存在', str_contains($detail['html'], '程序时间线'));
 $detailCsrf = substr_count($detail['html'], 'name="_csrf"');
-v2p_check('程序详情 6 个写操作表单均带 CSRF', $detailCsrf === 6, 'csrf=' . $detailCsrf);
+$f3SignedForForms = RndF3Signoff::signed();
+v2p_check('程序详情写操作表单均带 CSRF 且 F3 pending 时锁成员表单', $detailCsrf === ($f3SignedForForms ? 6 : 5)
+    && ($f3SignedForForms || str_contains($detail['html'], 'locked until all F3 visibility decisions are signed')), 'csrf=' . $detailCsrf);
 $navDetail = v2p_nav_state($detail['html'], 'issue-tabs rnd-program-tabs');
 v2p_check('程序详情子导航当前页=研发程序', $navDetail['active'] === 1 && $navDetail['current'] === 1
     && str_ends_with($navDetail['href'], '/rnd/programs'));
@@ -331,6 +333,12 @@ v2p_check('程序创建表单标签关联', str_contains($rndProgramsSrc, 'for="
 v2p_check('程序预算字段 fail-closed 掩码', str_contains($rndProgramsSrc, '$rndCanViewBudget')
     && str_contains($rndDetailSrc, '$rndCanViewBudget')
     && str_contains($rndProgramsSrc, ": '—')") && str_contains($rndDetailSrc, ": '—']"));
+v2p_check('项目域财务金额对非全量角色掩码', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-projects.php'), '$rndCanViewFinance')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-projects.php'), "CuiBadge::render('Restricted'")
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-project-detail.php'), "'Restricted'"));
+v2p_check('程序详情跳转函数矩阵', str_contains($rndDetailSrc, '/rnd/disciplines?program_id='));
+v2p_check('成员表 caption', str_contains($rndDetailSrc, "'caption' => 'Program members'"));
+v2p_check('程序列表 caption', str_contains($rndProgramsSrc, "'caption' => 'R&D programs'"));
 v2p_check('程序行业筛选 label 关联控件', str_contains($rndProgramsSrc, 'for="rnd-industry-filter"')
     && str_contains($rndProgramsSrc, 'id="rnd-industry-filter"'));
 v2p_check('程序列表逾期/健康筛选入口', str_contains($rndProgramsSrc, 'Overdue programs')

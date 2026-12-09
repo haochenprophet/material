@@ -96,6 +96,22 @@ RndFunctionMatrixPageData::clearDataCache();
 $cacheFirst = RndFunctionMatrixPageData::data();
 $cacheSecond = RndFunctionMatrixPageData::data();
 pdt_check('请求内缓存返回同一结果', $cacheFirst === $cacheSecond && $cacheFirst['source'] === 'database');
+$restrictedVisibility = ['finance' => true, 'enforce_secrecy' => true, 'audit' => false, 'program_ids' => [2]];
+$restricted = RndFunctionMatrixPageData::data(null, $restrictedVisibility);
+pdt_check('可见性 2：items/features/重复为空', $restricted['items'] === [] && $restricted['features'] === []
+    && $restricted['duplicate_items'] === [] && $restricted['duplicate_features'] === []);
+pdt_check('可见性 2：财务仅 program 2', count($restricted['finance_rows']) === 1
+    && (int) $restricted['finance_rows'][0]['program_id'] === 2 && $restricted['finance_trends'] !== []
+    && (int) $restricted['finance_trends'][0]['program_id'] === 2);
+pdt_check('可见性 2：审计为空', $restricted['item_audit_rows'] === [] && $restricted['feature_audit_rows'] === []
+    && $restricted['hardware_audit_rows'] === []);
+pdt_check('可见性 2：次级区块不泄漏 program 1', RndFunctionMatrixPageData::featureActions(null, $restrictedVisibility) === []
+    && !str_contains(json_encode([RndFunctionMatrixPageData::functionFocus(null, $restrictedVisibility), RndFunctionMatrixPageData::ownerSuggestions(null, $restrictedVisibility)], JSON_UNESCAPED_UNICODE), '张工'));
+$restrictedImpact = RndFunctionMatrixPageData::changeImpact(1, 'item', 1, 'done', $restrictedVisibility);
+pdt_check('可见性 2：impact 不读 program 1', isset($restrictedImpact['error'])
+    || (float) ($restrictedImpact['before']['score'] ?? 0) === 0.0, json_encode($restrictedImpact));
+$auditHidden = RndFunctionMatrixPageData::data(1, ['finance' => true, 'enforce_secrecy' => true, 'audit' => false, 'program_ids' => [1]]);
+pdt_check('audit=false 清空 item/feature 审计', $auditHidden['item_audit_rows'] === [] && $auditHidden['feature_audit_rows'] === []);
 $pdo->exec("INSERT INTO sc_rnd_function_item (program_id,function_key,title,status,critical,deliverable,owner,evidence,created_at,updated_at) VALUES (2,'software','缓存新增项','planned',0,'','','','$now','$now')");
 pdt_check('缓存命中不立即刷新', count(RndFunctionMatrixPageData::data()['items']) === 2);
 RndFunctionMatrixPageData::clearDataCache();

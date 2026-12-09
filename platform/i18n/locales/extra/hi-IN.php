@@ -151,4 +151,6 @@ return [
     'side.laptop_npi_knowledge' => 'ज्ञान',
     'side.laptop_npi_integration' => 'एकीकरण',
     'side.rnd_excellence' => 'उत्पाद उत्कृष्टता',
+    'layout.sidebar_hide' => 'साइडबार छिपाएँ',
+    'layout.sidebar_show' => 'साइडबार दिखाएँ',
 ];

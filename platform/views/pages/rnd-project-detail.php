@@ -108,6 +108,7 @@ $rndJoin = static function (mixed $items): string {
 $rndMoney = static function (int $cents): string {
     return '¥' . number_format($cents / 100, 2);
 };
+$rndCanViewFinance = RndVisibilityPolicy::canViewAllFinance(Auth::role());
 /** 事件时间：完整日期取「月-日 时:分」。 */
 $rndTimeLabel = static function (string $at): string {
     $at = trim($at);
@@ -270,7 +271,7 @@ $rndOverview = [
     ['项目状态', $rndStatusText],
     ['项目负责人', $rndOwner !== '' ? $rndOwner : '未指派'],
     ['起止日期', ($rndStartDate !== '' ? $rndStartDate : '—') . ' ~ ' . ($rndTargetDate !== '' ? $rndTargetDate : '—')],
-    ['预算使用', $rndMoney($rndSpent) . ' / ' . $rndMoney($rndBudget) . '（' . $rndBudgetPct . '%）'],
+    ['预算使用', $rndCanViewFinance ? $rndMoney($rndSpent) . ' / ' . $rndMoney($rndBudget) . '（' . $rndBudgetPct . '%）' : 'Restricted'],
     ['健康分', $rndHealthScore . ' 分（' . $rndHealthLabel . '）'],
 ];
 foreach ($rndOverview as $rndOverviewItem) {

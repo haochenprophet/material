@@ -252,3 +252,46 @@ php material/platform/bin/rnd-excellence-healthcheck.php
 | 263 | 10:49 | F3 状态只读报告（REQ-238） | f3-status 4；verify 1346；release READY |
 | 264 | 10:59 | 财务导出用途表单（REQ-239） | rnd-finance 13 / excellence 197；verify 1346；release READY |
 | 265 | 11:09 | R&D 程序 CSV 导出（REQ-240） | programs-export 5 / excellence 198；verify 1347；release READY |
+| 266 | 10:38 | 程序导出用途 + 并发任务中心集成（REQ-241/242） | verify 1348；release READY（regression SKIP: 8091 未启动）；manifest 2430 |
+| 267 | 10:48 | 第 215 轮发布证据/9 套 e2e（REQ-243） | 183 PASS/0 FAIL；verify 1348；release READY；regression SKIP |
+| 268 | 10:58 | F3 签字记录状态（REQ-244） | f3-status 5；verify 1348；release READY（regression SKIP） |
+| 269 | 11:08 | F3 签字记录/并发任务中心同步（REQ-244/245） | verify 1348；release READY（regression SKIP）；manifest 2432 |
+| 270 | 11:15 | 发布证据自动化（REQ-246） | release-evidence 4；e2e 183 PASS；verify 1349；release READY |
+| 271 | 11:27 | DB-backed 8091 live 证据（REQ-247） | e2e 17 PASS；regression 24 PASS/5 SKIP；verify 1349；release READY |
+| 272 | 11:31 | R&D MySQL 迁移执行/链头初始化（REQ-248） | healthcheck 56 PASS/0 FAIL；preflight ok；e2e 17；release READY |
+| 273 | 11:41 | 迁移后 live DB 冒烟（REQ-249） | 12 PASS 手动；verify 1350；e2e 17；release READY |
+| 274 | 11:51 | F3 签字前成员门禁 + healthcheck 索引修复（REQ-251/252/253） | verify 1353；hc-mysql 3；e2e 17；release READY |
+| 275 | 12:01 | 矩阵次级可见性/驾驶舱/金额单位（REQ-254/255） | matrix-authz 10；verify 1353；e2e 17；release READY |
+| 276 | 12:11 | 127 R&D v1 迁移/live smoke 21（REQ-256） | R&D pending 0；全局 pending 6；verify 1353；release READY |
+| 277 | 12:21 | 项目域财务掩码（REQ-257） | program-pages 66；verify 1353；e2e 17；release READY |
+| 278 | 12:31 | DB auth rd/npi 映射（REQ-258） | auth-role 5；verify 1354；e2e 17；release READY |
+| 279 | 12:41 | 矩阵次级泄漏回归夹具（REQ-259） | pagedata-db 34；verify 1354；e2e 17；release READY |
+| 280 | 12:51 | 成员程序级授权/目标用户校验（REQ-260） | program-access 16；verify 1354；e2e 17；release READY |
+| 281 | 13:01 | F3 own 逻辑集成（REQ-261） | f3-own 7；verify 1355；e2e 17；release READY |
+| 282 | 13:11 | live gate SKIP=UNVERIFIED（REQ-262） | live-gate 4；DB 实测 health 62/strict/smoke 21/f3 PASS；verify 1356；release READY |
+| 283 | 13:21 | 076/080 迁移收口（REQ-263） | pending=0；missing_table 40 另列；verify 1356；release READY |
+| 284 | 13:31 | 扫描器停用词/窗口 ready（REQ-264） | missing 40→0；window ready=true；live-gate 五项 PASS；verify 1356；release READY |
+| 285 | 13:41 | release-check 可选 live gate（REQ-265） | live-gate 5；verify 1356；e2e 17；release READY |
+| 286 | 13:51 | 研究增量 v9（REQ-266） | 33 来源/22 原则；excellence 224；verify 1356；release READY |
+| 287 | 14:01 | AI 设计证据字段（REQ-267） | hardware 49 / matrix 107；verify 1356；release READY |
+| 288 | 14:11 | F3 own HTTP E2E（REQ-268） | f3-http 6 PASS；verify 1357；release READY |
+| 289 | 14:21 | 周报 AI 证据（REQ-269） | weekly-report 29；verify 1357；release READY |
+| 290 | 14:31 | 8091 R&D 页面 live smoke（REQ-270） | live-pages 8 PASS；verify 1358；release READY |
+| 291 | 14:41 | 成员软撤销（REQ-271） | program-access 19；verify 1358；release READY |
+| 292 | 14:51 | 财务 CSV purpose 服务端必填（REQ-272） | rnd-finance 15；verify 1358；release READY |
+| 293 | 15:01 | MySQL F3 own HTTP（REQ-273） | mysql-f3 6 PASS；verify 1359；release READY |
+| 294 | 15:11 | 导出 live smoke（REQ-274） | live-pages 13 PASS；verify 1359；release READY |
+| 295 | 15:21 | 角色矩阵 live + 403 语义（REQ-275） | role-matrix 20 PASS；verify 1360；release READY |
+| 296 | 15:31 | 新 live/F3 测试严格回归（REQ-276） | strict 7/7；verify 1360；release READY |
+| 297 | 15:41 | 程序→矩阵跳转 + 245 轮滚动复盘（REQ-277/278） | program-pages 67 / excellence 235；verify 1360；release READY |
+| 298 | 15:51 | live 页面扩展（REQ-279） | live-pages 18 PASS；verify 1360；release READY |
+| 299 | 16:01 | 表格 caption + 发布环境/i18n 收口（REQ-280/281） | caption a11y；regression 25/4；i18n 0；verify 1360；release READY |
+| 300 | 16:21 | F3 决策明细可读（REQ-282） | f3-status 6；regression 25/4；verify 1360；release READY |
+| 301 | 16:41 | 249 轮 live 证据快照（REQ-283） | 页面18/角色20/live gate PASS；verify 1360；release READY |
+| 302 | 17:01 | 250 轮里程碑/260 收尾计划（REQ-284） | verify 1360；e2e 17；regression 25/4；release READY |
+| 303 | 17:31 | 交付物清单（REQ-285）/外部并发稳定 | verify 1360；e2e 17；regression 25/4；release READY；manifest 2466 |
+| 304 | 17:51 | 260 收尾审计工具（REQ-286） | final-audit 4；verify 1361；e2e 17；release READY |
+| 305 | 18:01 | 260 最终质量扫描（REQ-287） | 143 PASS；live gate PASS；verify 1361；release READY |
+| 306 | 18:11 | 260 收尾前证据包（REQ-288） | e2e 183；live 18/20；final-audit 287；verify 1361；release READY |
+| 307 | 18:21 | 256 冻结审计（REQ-289） | manifest 2472；req 289；verify 1361；e2e 17；release READY |
+| 308 | 18:31 | 财务/程序表 caption a11y（REQ-290） | rnd-finance 16 / program-pages 69；verify 1361；release READY |

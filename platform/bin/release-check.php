@@ -93,6 +93,17 @@ $checks = [
     'avatar' => PLATFORM_PATH . '/tests/avatar.php',
     'avatar_settings' => PLATFORM_PATH . '/tests/avatar-settings.php',
     'task_center' => PLATFORM_PATH . '/tests/task-center.php',
+    'release_evidence' => PLATFORM_PATH . '/tests/release-evidence.php',
+    'rnd_live_db_smoke' => PLATFORM_PATH . '/tests/rnd-live-db-smoke.php',
+    'rnd_excellence_healthcheck_mysql' => PLATFORM_PATH . '/tests/rnd-excellence-healthcheck-mysql.php',
+    'auth_role_mapping' => PLATFORM_PATH . '/tests/auth-role-mapping.php',
+    'rnd_f3_own_integration' => PLATFORM_PATH . '/tests/rnd-f3-own-integration.php',
+    'rnd_live_gate' => PLATFORM_PATH . '/tests/rnd-live-gate.php',
+    'rnd_f3_http_e2e' => PLATFORM_PATH . '/tests/rnd-f3-http-e2e.php',
+    'rnd_live_pages_smoke' => PLATFORM_PATH . '/tests/rnd-live-pages-smoke.php',
+    'rnd_mysql_f3_http' => PLATFORM_PATH . '/tests/rnd-mysql-f3-http.php',
+    'rnd_live_role_matrix' => PLATFORM_PATH . '/tests/rnd-live-role-matrix.php',
+    'rnd_final_audit' => PLATFORM_PATH . '/tests/rnd-final-audit.php',
     'i18n_dynamic_copy' => PLATFORM_PATH . '/tests/i18n-dynamic-copy.php',
     'i18n_ui_residual' => PLATFORM_PATH . '/tests/i18n-ui-residual.php',
     'i18n_locale_coverage' => PLATFORM_PATH . '/tests/i18n-locale-coverage.php',
@@ -392,6 +403,9 @@ if ((string) getenv('DB_USER') !== '') {
     $liveChecks['listing_live'] = PLATFORM_PATH . '/tests/listing-repo-live.php';
     $liveChecks['auth_db_live'] = PLATFORM_PATH . '/tests/auth-db-live.php';
     $liveChecks['db_optimization'] = PLATFORM_PATH . '/tests/db-optimization.php';
+}
+if ((string) getenv('RND_LIVE_DB') === '1') {
+    $liveChecks['rnd_live_gate'] = PLATFORM_PATH . '/bin/rnd-live-gate.php';
 }
 
 $failed = [];

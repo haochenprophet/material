@@ -1845,6 +1845,23 @@ final class RndExcellenceEngine
      * @return array{gates: list<array<string, mixed>>, blockers: list<string>, warnings: list<string>, ready: bool, complete: int, total: int, tradeoffs: list<array<string, mixed>>}
      */
     /**
+     * AI 辅助设计证据（只读，不改变门禁）：是否使用、工具、评审人、评审证据、迭代次数。
+     * @param array<string,mixed> $input
+     * @return array{assisted:bool, tool:string, reviewer:string, evidence:string, iterations:int}
+     */
+    public function aiDesignMeta(array $input): array
+    {
+        $meta = is_array($input['ai_design'] ?? null) ? $input['ai_design'] : [];
+        return [
+            'assisted' => ($meta['assisted'] ?? false) === true,
+            'tool' => mb_substr(trim((string) ($meta['tool'] ?? '')), 0, 80),
+            'reviewer' => mb_substr(trim((string) ($meta['reviewer'] ?? '')), 0, 80),
+            'evidence' => mb_substr(trim((string) ($meta['evidence'] ?? '')), 0, 160),
+            'iterations' => max(0, (int) ($meta['iterations'] ?? 0)),
+        ];
+    }
+
+    /**
      * 维修评分/服务契约证据（只读，不改变门禁）：score/source/method/guarantee_years/spare_part_price_index。
      * @param array<string,mixed> $input
      * @return array{score:?float, source:string, method:string, guarantee_years:int, spare_part_price_index:?float}

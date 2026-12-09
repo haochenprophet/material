@@ -88,7 +88,10 @@ final class RndFunctionMatrixPageData
             }
             try {
                 foreach ((new PdoRndProgramRepository($pdo))->programs() as $knownProgram) {
-                    $knownProgramIds[] = (int) ($knownProgram['id'] ?? 0);
+                    $knownProgramId = (int) ($knownProgram['id'] ?? 0);
+                    if ($visibleProgramIds === null || in_array($knownProgramId, $visibleProgramIds, true)) {
+                        $knownProgramIds[] = $knownProgramId;
+                    }
                 }
             } catch (Throwable) {
                 // 程序表缺失时退化为业务行中的 program_id。
@@ -110,6 +113,10 @@ final class RndFunctionMatrixPageData
             }
             $duplicateItems = $repo->duplicateItemGroups(50, $programId);
             $duplicateFeatures = $repo->duplicateFeatureGroups(50, $programId);
+            if ($visibleProgramIds !== null) {
+                $duplicateItems = array_values(array_filter($duplicateItems, static fn (array $row): bool => in_array((int) ($row['program_id'] ?? 0), $visibleProgramIds, true)));
+                $duplicateFeatures = array_values(array_filter($duplicateFeatures, static fn (array $row): bool => in_array((int) ($row['program_id'] ?? 0), $visibleProgramIds, true)));
+            }
             $itemAuditRows = [];
             $featureAuditRows = [];
             $totalBudget = 0.0;
@@ -165,6 +172,7 @@ final class RndFunctionMatrixPageData
                     $readiness = (new RndExcellenceEngine([]))->hardwareReadiness($payload);
                     $service = (new RndExcellenceEngine([]))->serviceReadiness($payload);
                     $repairMeta = (new RndExcellenceEngine([]))->repairEvidenceMeta($payload);
+                    $aiMeta = (new RndExcellenceEngine([]))->aiDesignMeta($payload);
                     $hardwareRows[] = [
                         'program_id' => (int) ($assessment['program_id'] ?? 0),
                         'ready' => $readiness['ready'],
@@ -198,6 +206,11 @@ final class RndFunctionMatrixPageData
                         'repair_score_method' => $repairMeta['method'],
                         'guarantee_years' => $repairMeta['guarantee_years'],
                         'spare_part_price_index' => $repairMeta['spare_part_price_index'],
+                        'ai_assisted' => $aiMeta['assisted'],
+                        'ai_tool' => $aiMeta['tool'],
+                        'ai_reviewer' => $aiMeta['reviewer'],
+                        'ai_evidence' => $aiMeta['evidence'],
+                        'ai_iterations' => $aiMeta['iterations'],
                     ];
                 }
                 $audit = self::auditRowsFromEvents($excellenceRepo->events($programId, 200));
@@ -206,6 +219,12 @@ final class RndFunctionMatrixPageData
                 $hardwareAuditRows = $audit['hardware'];
                 if (!$showAudit) {
                     $hardwareAuditRows = [];
+                    $itemAuditRows = [];
+                    $featureAuditRows = [];
+                }
+                if ($visibleProgramIds !== null) {
+                    $itemAuditRows = array_values(array_filter($itemAuditRows, static fn (array $row): bool => in_array((int) ($row['program_id'] ?? 0), $visibleProgramIds, true)));
+                    $featureAuditRows = array_values(array_filter($featureAuditRows, static fn (array $row): bool => in_array((int) ($row['program_id'] ?? 0), $visibleProgramIds, true)));
                 }
             } catch (Throwable) {
                 $hardwareRows = [];
@@ -331,9 +350,9 @@ final class RndFunctionMatrixPageData
      *
      * @return array<string, mixed>
      */
-    public static function changeImpact(?int $programId, string $kind, int $id, string $toStatus): array
+    public static function changeImpact(?int $programId, string $kind, int $id, string $toStatus, array $visibility = []): array
     {
-        $data = self::data($programId);
+        $data = self::data($programId, $visibility);
         $engine = new RndFunctionMatrixEngine([
             'items' => (array) ($data['items'] ?? []),
             'features' => (array) ($data['features'] ?? []),
@@ -351,9 +370,9 @@ final class RndFunctionMatrixPageData
      *
      * @return list<array{priority: string, code: string, label: string, href: string, count: int}>
      */
-    public static function nextActions(): array
+    public static function nextActions(array $visibility = []): array
     {
-        $data = self::data();
+        $data = self::data(null, $visibility);
         if (($data['source'] ?? '') !== 'database') {
             return [];
         }
@@ -463,9 +482,9 @@ final class RndFunctionMatrixPageData
     }
 
     /** @return list<array<string, mixed>> */
-    public static function functionFocus(?int $programId = null): array
+    public static function functionFocus(?int $programId = null, array $visibility = []): array
     {
-        $data = self::data($programId);
+        $data = self::data($programId, $visibility);
         return self::functionFocusFromItems((array) ($data['items'] ?? []));
     }
 
@@ -561,9 +580,9 @@ final class RndFunctionMatrixPageData
     }
 
     /** @return list<array<string, mixed>> */
-    public static function featureActions(?int $programId = null): array
+    public static function featureActions(?int $programId = null, array $visibility = []): array
     {
-        $data = self::data($programId);
+        $data = self::data($programId, $visibility);
         return self::featureActionsFromFeatures((array) ($data['features'] ?? []));
     }
 
@@ -627,9 +646,9 @@ final class RndFunctionMatrixPageData
     }
 
     /** @return list<array<string, mixed>> */
-    public static function ownerSuggestions(?int $programId = null): array
+    public static function ownerSuggestions(?int $programId = null, array $visibility = []): array
     {
-        $data = self::data($programId);
+        $data = self::data($programId, $visibility);
         return self::ownerSuggestionsFromItems((array) ($data['items'] ?? []));
     }
 
@@ -753,6 +772,8 @@ final class RndFunctionMatrixPageData
         $hardwareFailedKeys = [];
         $hardwareServiceReady = 0;
         $repairScores = [];
+        $aiAssistedHardware = 0;
+        $aiReviewedHardware = 0;
         foreach ($hardwareRows as $row) {
             if (($row['ready'] ?? false) === true) {
                 $hardwareReady++;
@@ -762,6 +783,12 @@ final class RndFunctionMatrixPageData
             }
             if (isset($row['repair_score']) && is_numeric($row['repair_score'])) {
                 $repairScores[] = (float) $row['repair_score'];
+            }
+            if (($row['ai_assisted'] ?? false) === true) {
+                $aiAssistedHardware++;
+                if (trim((string) ($row['ai_reviewer'] ?? '')) !== '') {
+                    $aiReviewedHardware++;
+                }
             }
             foreach ((array) ($row['failed_keys'] ?? []) as $failedKey) {
                 $hardwareFailedKeys[] = (string) $failedKey;
@@ -856,6 +883,8 @@ final class RndFunctionMatrixPageData
             'hardware_failed_keys' => $hardwareFailedKeys,
             'hardware_service_ready' => $hardwareServiceReady,
             'repair_score_avg' => $repairScoreAvg,
+            'hardware_ai_assisted' => $aiAssistedHardware,
+            'hardware_ai_reviewed' => $aiReviewedHardware,
             'next_actions' => array_map(static fn (array $action): string => (string) ($action['code'] ?? ''), $actions),
             'finance_actions' => self::financeActionItems((array) ($finance['alerts'] ?? [])),
             'finance_gaps' => (array) ($data['finance_gaps'] ?? []),
@@ -926,6 +955,7 @@ final class RndFunctionMatrixPageData
             '- Failed gate keys: ' . ($r['hardware_failed_keys'] === [] ? 'none' : implode(', ', $r['hardware_failed_keys'])),
             '- Service-ready payloads: ' . (int) ($r['hardware_service_ready'] ?? 0) . '/' . (int) ($r['hardware_total'] ?? 0),
             '- Repair score avg (evidence only): ' . ($r['repair_score_avg'] === null ? 'n/a' : (string) $r['repair_score_avg']),
+            '- AI-assisted hardware payloads: ' . (int) ($r['hardware_ai_assisted'] ?? 0) . '; with reviewer: ' . (int) ($r['hardware_ai_reviewed'] ?? 0),
             '',
             '## Next actions (read-only)',
             '',

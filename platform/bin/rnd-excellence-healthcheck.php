@@ -64,6 +64,7 @@ try {
         $stmt = $pdo->prepare('SELECT index_name, non_unique, column_name FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name=? ORDER BY index_name, seq_in_index');
         $stmt->execute([$table]);
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $row = array_change_key_case($row, CASE_LOWER);
             $name = (string) ($row['index_name'] ?? '');
             if ($name === '') {
                 continue;

@@ -66,6 +66,10 @@ fmp_check('硬件保存合并不清空未知字段', str_contains($router, 'arra
     && str_contains($router, "(array) (\$existingHardware['tradeoffs'] ?? [])"));
 fmp_check('服务/评分汇总提示', str_contains($panel, 'Service-ready payloads:')
     && str_contains($panel, 'repair-score evidence:'));
+fmp_check('AI 设计证据展示/录入', str_contains($panel, 'AI assisted') && str_contains($panel, 'name="ai_assisted"')
+    && str_contains($panel, 'AI reviewer') && str_contains($router, "'ai_design' =>"));
+fmp_check('关键表格有 caption', str_contains($panel, "'caption' => 'R&D function matrix'")
+    && str_contains($panel, "'caption' => 'Laptop hardware gates'"));
 fmp_check('硬件表单含持续负载/可维修证据', str_contains($panel, 'sustained_load_minutes') && str_contains($panel, 'repair_disassembly_steps') && str_contains($panel, 'repair_tools'));
 fmp_check('硬件表单含服务寿命/法规口径', str_contains($panel, 'spare_parts_years') && str_contains($panel, 'manual_available') && str_contains($panel, 'regulatory_scope_status') && str_contains($router, "'regulatory_scope' =>"));
 fmp_check('硬件表单含电池可更换结构化字段', str_contains($panel, 'battery_replaceable') && str_contains($panel, 'battery_applies_date') && str_contains($panel, 'battery_exception_note') && str_contains($router, "'battery_applies_date'"));

@@ -14,12 +14,13 @@ if (Auth::check() && Auth::role() === 'rd' && Database::configured()) {
     }
 }
 $fmCanViewFinance = RndVisibilityPolicy::canViewFinance(Auth::role(), is_array($fmVisibleProgramIds) && $fmVisibleProgramIds !== []);
-$fmLoaded = RndFunctionMatrixPageData::data($fmFilterProgramId > 0 ? $fmFilterProgramId : null, [
+$fmVisibility = [
     'finance' => $fmCanViewFinance,
     'enforce_secrecy' => Auth::check(),
     'audit' => RndVisibilityPolicy::canViewAllFinance(Auth::role()),
     'program_ids' => $fmVisibleProgramIds,
-]);
+];
+$fmLoaded = RndFunctionMatrixPageData::data($fmFilterProgramId > 0 ? $fmFilterProgramId : null, $fmVisibility);
 $fmFinanceRestricted = (bool) ($fmLoaded['finance_restricted'] ?? false);
 $fmDashboard = (array) ($fmLoaded['dashboard'] ?? []);
 $fmMatrix = (array) ($fmDashboard['matrix'] ?? []);
@@ -69,7 +70,7 @@ foreach (array_merge(RndFunctionMatrixEngine::ITEM_STATUSES, RndFunctionMatrixEn
 }
 echo '</select></div><div class="filter-actions">' . CuiButton::render(['label' => 'Preview impact', 'type' => 'submit']) . '</div></form>';
 if ($fmImpactKind !== '' && $fmImpactId > 0 && $fmImpactStatus !== '') {
-    $fmImpact = RndFunctionMatrixPageData::changeImpact($fmFilterProgramId > 0 ? $fmFilterProgramId : null, $fmImpactKind, $fmImpactId, $fmImpactStatus);
+    $fmImpact = RndFunctionMatrixPageData::changeImpact($fmFilterProgramId > 0 ? $fmFilterProgramId : null, $fmImpactKind, $fmImpactId, $fmImpactStatus, $fmVisibility);
     if (isset($fmImpact['error'])) {
         echo '<div class="alert alert-error" role="alert">' . CuiHtml::e((string) $fmImpact['error']) . '</div>';
     } else {
@@ -209,6 +210,11 @@ if (Auth::can('rnd.manage')) {
     echo '<label class="filter-group"><span>Repair score method</span><input class="input" name="repair_score_method" maxlength="120"></label>';
     echo '<label class="filter-group"><span>Guarantee years</span><input class="input" type="number" min="0" name="guarantee_years" value="0"></label>';
     echo '<label class="filter-group"><span>Spare part price index</span><input class="input" type="number" min="0" step="0.01" name="spare_part_price_index" value=""></label>';
+    echo '<label class="filter-group"><span>AI assisted</span><input type="checkbox" name="ai_assisted" value="1"></label>';
+    echo '<label class="filter-group"><span>AI tool</span><input class="input" name="ai_tool" maxlength="80"></label>';
+    echo '<label class="filter-group"><span>AI reviewer</span><input class="input" name="ai_reviewer" maxlength="80"></label>';
+    echo '<label class="filter-group"><span>AI review evidence</span><input class="input" name="ai_evidence" maxlength="160"></label>';
+    echo '<label class="filter-group"><span>AI iterations</span><input class="input" type="number" min="0" name="ai_iterations" value="0"></label>';
     echo '<div class="filter-group"><span>Regulatory scope</span><select class="input" name="regulatory_scope_status" aria-label="Regulatory scope">'
         . '<option value="applies">applies</option><option value="not_applicable">not_applicable</option></select></div>';
     echo '<label class="filter-group"><span>Regulatory note</span><input class="input" name="regulatory_scope_note" maxlength="300"></label>';
@@ -250,7 +256,7 @@ foreach ($fmRows as $fmRow) {
 echo CuiTable::render(
     ['职能', 'Items', '完成', '阻断', '关键未完成', '交付物覆盖', '交付物缺口'],
     $fmMatrixRows,
-    ['empty' => '暂无职能工作事项；下一轮接入新增/编辑表单。']
+    ['empty' => '暂无职能工作事项；下一轮接入新增/编辑表单。', 'caption' => 'R&D function matrix']
 );
 $fmGaps = (array) ($fmMatrix['gaps'] ?? []);
 if ($fmGaps !== []) {
@@ -260,7 +266,7 @@ if ($fmGaps !== []) {
     }
     echo '</ul></div>';
 }
-$fmFunctionFocus = RndFunctionMatrixPageData::functionFocus($fmFilterProgramId > 0 ? $fmFilterProgramId : null);
+$fmFunctionFocus = RndFunctionMatrixPageData::functionFocus($fmFilterProgramId > 0 ? $fmFilterProgramId : null, $fmVisibility);
 if ($fmFunctionFocus !== []) {
     echo '<h3>Function focus (read-only)</h3>';
     $fmFunctionFocusTable = [];
@@ -276,7 +282,7 @@ if ($fmFunctionFocus !== []) {
     echo CuiTable::render(['Function', 'Missing deliverables', 'Blocked critical', 'Owner gap', 'Score'], $fmFunctionFocusTable);
     echo '<p class="hint">Top 5 focus areas by gap score; read-only suggestions.</p>';
 }
-$fmFeatureActions = RndFunctionMatrixPageData::featureActions($fmFilterProgramId > 0 ? $fmFilterProgramId : null);if ($fmFeatureActions !== []) {
+$fmFeatureActions = RndFunctionMatrixPageData::featureActions($fmFilterProgramId > 0 ? $fmFilterProgramId : null, $fmVisibility);if ($fmFeatureActions !== []) {
     echo '<h3>Concept evidence actions (read-only)</h3>';
     $fmFeatureActionTable = [];
     foreach ($fmFeatureActions as $fmFeatureAction) {
@@ -292,7 +298,7 @@ $fmFeatureActions = RndFunctionMatrixPageData::featureActions($fmFilterProgramId
     echo CuiTable::render(['Severity', 'Feature', 'Function', 'Status', 'Critical', 'Suggested action'], $fmFeatureActionTable);
     echo '<p class="hint">Suggestions only; feature status changes still use the controlled transition form.</p>';
 }
-$fmOwnerSuggestions = RndFunctionMatrixPageData::ownerSuggestions($fmFilterProgramId > 0 ? $fmFilterProgramId : null);if ($fmOwnerSuggestions !== []) {
+$fmOwnerSuggestions = RndFunctionMatrixPageData::ownerSuggestions($fmFilterProgramId > 0 ? $fmFilterProgramId : null, $fmVisibility);if ($fmOwnerSuggestions !== []) {
     echo '<h3>Owner suggestions (read-only)</h3>';
     $fmOwnerTable = [];
     foreach ($fmOwnerSuggestions as $fmOwnerSuggestion) {
@@ -349,6 +355,7 @@ if ($fmFeatureAuditRows !== []) {
     }
     echo CuiTable::render(['Feature', 'From', 'To', 'Score Δ', 'Coverage Δ', 'Actor', 'When'], $fmFeatureAuditTable);
 }
+if ($fmCanViewFinance) {
 echo '<h3>研发财务（每程序最新快照）</h3>';
 $fmFinanceTable = [];
 foreach ($fmFinanceRows as $fmFinanceRow) {
@@ -417,6 +424,9 @@ if ($fmFinanceTrends !== []) {
     }
     echo CuiTable::render(['Program', 'Snapshots', 'Budget Δ', 'Spent Δ', 'Forecast Δ', 'Direction', 'Diagnostics'], $fmFinanceTrendTable);
     echo '<p class="hint">Delta = latest − oldest snapshot (append-only history).</p>';
+}
+} else {
+    echo '<h3>研发财务</h3><p class="hint">Finance rows are hidden by visibility policy.</p>';
 }
 echo '<h3>最终产品概念就绪</h3>';
 $fmFeatureSummary = (array) ($fmConcept['feature_summary'] ?? []);
@@ -487,12 +497,17 @@ foreach ($fmHardwareRows as $fmHardwareRow) {
         CuiHtml::e((string) ($fmHardwareRow['repair_score_source'] ?? '')),
         (string) (int) ($fmHardwareRow['guarantee_years'] ?? 0),
         ($fmHardwareRow['spare_part_price_index'] ?? null) !== null ? (string) $fmHardwareRow['spare_part_price_index'] : '—',
+        (($fmHardwareRow['ai_assisted'] ?? false) === true) ? 'yes' : 'no',
+        CuiHtml::e((string) ($fmHardwareRow['ai_tool'] ?? '')),
+        CuiHtml::e((string) ($fmHardwareRow['ai_reviewer'] ?? '')),
+        CuiHtml::e((string) ($fmHardwareRow['ai_evidence'] ?? '')),
+        (string) (int) ($fmHardwareRow['ai_iterations'] ?? 0),
     ];
 }
 echo CuiTable::render(
-    ['Program', 'Ready', 'Passed', 'Blockers', 'Spare yrs', 'Manual', 'Key modules', 'Reg scope', 'Battery user', 'Applies', 'Claims v/i/s', 'Service kit', 'Service', 'Battery min', 'Repair score', 'Score source', 'Guarantee yrs', 'Spare price idx'],
+    ['Program', 'Ready', 'Passed', 'Blockers', 'Spare yrs', 'Manual', 'Key modules', 'Reg scope', 'Battery user', 'Applies', 'Claims v/i/s', 'Service kit', 'Service', 'Battery min', 'Repair score', 'Score source', 'Guarantee yrs', 'Spare price idx', 'AI assisted', 'AI tool', 'AI reviewer', 'AI evidence', 'AI iterations'],
     $fmHardwareTable,
-    ['empty' => 'No hardware payload yet; save a hardware gate in the form above.']
+    ['empty' => 'No hardware payload yet; save a hardware gate in the form above.', 'caption' => 'Laptop hardware gates']
 );
 if ($fmHardwareAuditRows !== []) {
     echo '<h3>Recent hardware saves</h3>';    $fmHardwareAuditTable = [];

@@ -64,7 +64,8 @@ $keywords = array_flip(['set', 'values', 'status', 'title', 'select', 'from', 'w
     'current_timestamp', 'now', 'null', 'default', 'on', 'duplicate', 'key', 'as', 'and', 'or', 'not', 'skip', 'locked',
     'tables', 'statistics', 'columns', 'views', 'events', 'schemata', 'table_constraints', 'referential_constraints',
     'key_column_usage', 'global_status', 'processlist', 'partitions', 'routines', 'triggers', 'engine', 'variables',
-    'information_schema', 'mysql', 'performance_schema', 'sys', 'sqlite_master', 'dual', 'limit', 'offset', 'order', 'group', 'having']);
+    'information_schema', 'mysql', 'performance_schema', 'sys', 'sqlite_master', 'dual', 'limit', 'offset', 'order', 'group', 'having',
+    'in', 'the', 'still', 'legacy', 'page', 'message', 'seller_kyc', 'issue', 'feedback', 'reported']);
 
 $files = [];
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(PLATFORM_PATH, FilesystemIterator::SKIP_DOTS));

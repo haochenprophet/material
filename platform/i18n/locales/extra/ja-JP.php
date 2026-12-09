@@ -144,4 +144,6 @@ return [
     'side.laptop_npi_knowledge' => 'ナレッジ',
     'side.laptop_npi_integration' => 'システム連携',
     'side.rnd_excellence' => '製品エクセレンス',
+    'layout.sidebar_hide' => 'サイドバーを隠す',
+    'layout.sidebar_show' => 'サイドバーを表示',
 ];

@@ -52,6 +52,8 @@ final class PdoAuthRepository
             'qc', 'warehouse' => 'qc',
             'seller_admin', 'seller_ops' => 'seller',
             'buyer_admin', 'buyer', 'viewer' => 'buyer',
+            'rd', 'rnd' => 'rd',
+            'npi' => 'npi',
             default => 'buyer',
         };
     }

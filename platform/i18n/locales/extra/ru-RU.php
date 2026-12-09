@@ -151,4 +151,6 @@ return [
     'side.laptop_npi_knowledge' => 'Знания',
     'side.laptop_npi_integration' => 'Интеграция',
     'side.rnd_excellence' => 'Превосходство продукта',
+    'layout.sidebar_hide' => 'Скрыть боковую панель',
+    'layout.sidebar_show' => 'Показать боковую панель',
 ];

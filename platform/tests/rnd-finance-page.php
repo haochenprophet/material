@@ -30,6 +30,10 @@ rfp_check('finance CSV 导出端点', str_contains($router, '/rnd/finance/report
 rfp_check('页面提供 CSV 下载', str_contains($page, 'Download CSV') && str_contains($page, '/rnd/finance/report.csv'));
 rfp_check('导出用途表单对齐 ExportGuard', str_contains($page, 'id="rnd-export-purpose"')
     && str_contains($page, 'name="purpose"') && str_contains($page, 'required'));
+rfp_check('金额单位与面板/CSV 一致（不除 100）', !str_contains($page, '/ 100') && !str_contains($page, '$cents'));
+rfp_check('CSV purpose 服务端必填', str_contains($router, 'purpose_required')
+    && str_contains($router, "\$exportPurpose === ''"));
+rfp_check('财务表 caption', substr_count($page, "'caption' =>") >= 2);
 rfp_check('CSV 导出写 rnd_export 审计', str_contains($router, "RndExportAudit::log('csv'")
     && is_file(PLATFORM_PATH . '/app/RndExportAudit.php'));
 rfp_check('CSV 文本列防公式注入', str_contains($router, 'CsvSafe::cell')

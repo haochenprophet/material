@@ -52,6 +52,7 @@ $rndHealthOf = static function (array $project) use ($rndEngine): array {
 $rndMoney = static function (int $cents): string {
     return '¥' . number_format($cents / 100, 2);
 };
+$rndCanViewFinance = RndVisibilityPolicy::canViewAllFinance(Auth::role());
 
 $rndNotice = Cui::flash('rnd_notice');
 $rndError = Cui::flash('rnd_error');
@@ -105,8 +106,9 @@ foreach ($rndProjects as $rndProjectRow) {
     $rndPct = $rndBudget > 0 ? (int) round($rndSpent / $rndBudget * 100) : 0;
     $rndPctKind = $rndPct > 90 ? 'fail' : ($rndPct > 70 ? 'warn' : 'ok');
     $rndStatus = (string) ($rndProjectRow['status'] ?? '');
-    $rndBudgetCell = CuiHtml::e($rndMoney($rndSpent) . ' / ' . $rndMoney($rndBudget))
-        . ' · ' . ($rndBudget > 0 ? CuiBadge::render($rndPct . '%', $rndPctKind) : CuiBadge::render('未设预算', 'warn'));
+    $rndBudgetCell = $rndCanViewFinance
+        ? CuiHtml::e($rndMoney($rndSpent) . ' / ' . $rndMoney($rndBudget)) . ' · ' . ($rndBudget > 0 ? CuiBadge::render($rndPct . '%', $rndPctKind) : CuiBadge::render('未设预算', 'warn'))
+        : CuiBadge::render('Restricted', 'warn');
     $rndRows[] = [
         '<a href="' . Cui::url('/rnd/projects/' . rawurlencode($rndProjectId)) . '"><b>' . CuiHtml::e((string) ($rndProjectRow['project_no'] ?? $rndProjectId)) . '</b></a>',
         CuiHtml::e((string) ($rndProjectRow['name'] ?? '')),

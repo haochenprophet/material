@@ -566,7 +566,7 @@ $healthcheckPath = PLATFORM_PATH . '/bin/rnd-excellence-healthcheck.php';
 $checklist = is_file($checklistPath) ? (string) file_get_contents($checklistPath) : '';
 $traceability = is_file($traceabilityPath) ? (string) file_get_contents($traceabilityPath) : '';
 $missingReq = [];
-for ($i = 1; $i <= 241; $i++) {
+for ($i = 1; $i <= 291; $i++) {
     $req = 'REQ-EXC-' . str_pad((string) $i, 3, '0', STR_PAD_LEFT);
     if (!str_contains($traceability, $req)) { $missingReq[] = $req; }
 }
@@ -764,7 +764,79 @@ exp_check('财务导出用途表单', str_contains((string) file_get_contents(PL
 exp_check('R&D 程序 CSV 导出', is_file(PLATFORM_PATH . '/tests/rnd-programs-export.php')
     && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), "/rnd/programs/export.csv"));
 exp_check('程序导出用途表单', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-programs.php'), 'id="rnd-programs-export-purpose"'));
-exp_check('REQ-EXC-001..241 追踪完整 + 运营手册 healthcheck 命令 + 脚本存在',
+exp_check('任务中心并发集成', is_file(PLATFORM_PATH . '/views/pages/issue-tasks.php')
+    && is_file(PLATFORM_PATH . '/tests/task-center.php')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), "/issues/tasks"));
+exp_check('第 215 轮发布证据', is_file(PLATFORM_PATH . '/docs/RND-RELEASE-EVIDENCE-215.md')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-RELEASE-EVIDENCE-215.md'), '183 PASS'));
+exp_check('F3 签字记录状态', is_file(PLATFORM_PATH . '/docs/RND-F3-DECISIONS.json')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-F3-DECISIONS.json'), '"status": "pending"'));
+exp_check('regression 演示数据漂移容错', str_contains((string) file_get_contents(PLATFORM_PATH . '/tests/regression.php'), 'demo drift')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/tests/regression.php'), "TE 170364-1"));
+exp_check('发布证据自动化', is_file(PLATFORM_PATH . '/bin/release-evidence.php'));
+exp_check('DB-backed 8091 live 证据', is_file(PLATFORM_PATH . '/docs/RND-RELEASE-EVIDENCE-219.md')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-RELEASE-EVIDENCE-219.md'), '17 PASS'));
+exp_check('R&D MySQL 迁移执行记录', is_file(PLATFORM_PATH . '/docs/RND-MYSQL-WINDOW-EXECUTION-20261209.md')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-MYSQL-WINDOW-EXECUTION-20261209.md'), '56'));
+exp_check('迁移后 live 只读冒烟', is_file(PLATFORM_PATH . '/tests/rnd-live-db-smoke.php')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-MYSQL-WINDOW-EXECUTION-20261209.md'), '21 PASS'));
+exp_check('live 迁移结构校验', str_contains((string) file_get_contents(PLATFORM_PATH . '/tests/rnd-live-db-smoke.php'), 'uq_rnd_program_project_id')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/tests/rnd-live-db-smoke.php'), 'member_role'));
+exp_check('F3 签字前成员门禁', is_file(PLATFORM_PATH . '/app/Security/RndF3Signoff.php')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), 'F3 可见性决策未全部签字'));
+exp_check('healthcheck MySQL 索引修复', str_contains((string) file_get_contents(PLATFORM_PATH . '/bin/rnd-excellence-healthcheck.php'), 'CASE_LOWER'));
+exp_check('137/138 纳入 verify required', str_contains((string) file_get_contents(PLATFORM_PATH . '/bin/verify.php'), 'database/138_rnd_program_member.sql'));
+exp_check('矩阵次级可见性/金额单位修复', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Data/RndFunctionMatrixPageData.php'), 'changeImpact(?int $programId, string $kind, int $id, string $toStatus, array $visibility = [])')
+    && !str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-finance.php'), '/ 100'));
+exp_check('驾驶舱可见性', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/components/rnd-portfolio-pulse.php'), 'nextActions($rkVisibility)'));
+exp_check('127 R&D v1 迁移/live smoke 21', str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-MYSQL-WINDOW-EXECUTION-20261209.md'), '21 PASS')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/tests/rnd-live-db-smoke.php'), 'sc_rnd_project'));
+exp_check('项目域财务掩码', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-projects.php'), 'rndCanViewFinance'));
+exp_check('DB auth rd/npi 映射', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoAuthRepository.php'), "'rd', 'rnd' => 'rd'"));
+exp_check('矩阵次级泄漏回归夹具', str_contains((string) file_get_contents(PLATFORM_PATH . '/tests/rnd-pagedata-db.php'), '可见性 2：items/features/重复为空'));
+exp_check('成员程序级授权/目标用户', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '仅程序成员或管理员可管理成员'));
+exp_check('F3 own 逻辑集成', is_file(PLATFORM_PATH . '/tests/rnd-f3-own-integration.php'));
+exp_check('live gate SKIP=UNVERIFIED', is_file(PLATFORM_PATH . '/bin/rnd-live-gate.php'));
+exp_check('076/080 收口记录', str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-MYSQL-WINDOW-EXECUTION-20261209.md'), 'pending_migration=0'));
+exp_check('扫描器停用词/窗口 ready', str_contains((string) file_get_contents(PLATFORM_PATH . '/bin/db-php-consistency.php'), "'legacy', 'page', 'message'")
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/bin/rnd-live-gate.php'), 'window_report'));
+exp_check('release-check 可选 live gate', str_contains((string) file_get_contents(PLATFORM_PATH . '/bin/release-check.php'), "'RND_LIVE_DB'"));
+exp_check('研究库 v9（品牌排名/AI 评审）', str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/JOBS-LAPTOP-RND-RESEARCH.md'), '审计 v9')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/JOBS-LAPTOP-RND-RESEARCH.md'), 'AI 加速设计要绑评审'));
+exp_check('AI 设计证据字段', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Data/RndExcellenceEngine.php'), 'aiDesignMeta')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), "'ai_design' =>"));
+exp_check('F3 own HTTP E2E', is_file(PLATFORM_PATH . '/tests/rnd-f3-http-e2e.php')
+    && is_file(PLATFORM_PATH . '/docs/RND-F3-HTTP-E2E.md'));
+exp_check('周报 AI 证据', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Data/RndFunctionMatrixPageData.php'), "'hardware_ai_assisted'"));
+exp_check('8091 R&D 页面 live smoke', is_file(PLATFORM_PATH . '/tests/rnd-live-pages-smoke.php')
+    && is_file(PLATFORM_PATH . '/docs/RND-LIVE-PAGES-SMOKE.md'));
+exp_check('成员软撤销', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoRndProgramRepository.php'), 'function revokeMember')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), 'member_revoked'));
+exp_check('财务 CSV purpose 服务端必填', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), 'purpose_required'));
+exp_check('MySQL F3 own HTTP', is_file(PLATFORM_PATH . '/tests/rnd-mysql-f3-http.php')
+    && is_file(PLATFORM_PATH . '/docs/RND-F3-MYSQL-HTTP-E2E.md'));
+exp_check('导出 live smoke', str_contains((string) file_get_contents(PLATFORM_PATH . '/tests/rnd-live-pages-smoke.php'), 'finance CSV purpose=live-smoke'));
+exp_check('角色矩阵 live', is_file(PLATFORM_PATH . '/tests/rnd-live-role-matrix.php')
+    && is_file(PLATFORM_PATH . '/docs/RND-LIVE-ROLE-MATRIX.md'));
+exp_check('live/F3 测试严格回归', str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-TEST-SILENT-FAILURE-AUDIT.md'), 'Round 244'));
+exp_check('245 轮滚动复盘', is_file(PLATFORM_PATH . '/docs/RND-250-ROUND-REVIEW.md')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-250-ROUND-REVIEW.md'), 'PASS 1360'));
+exp_check('live 页面扩展', str_contains((string) file_get_contents(PLATFORM_PATH . '/tests/rnd-live-pages-smoke.php'), '/laptop-npi/readiness'));
+exp_check('关键表格 caption', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/components/rnd-function-matrix-panel.php'), "'caption' => 'R&D function matrix'"));
+exp_check('发布环境漂移/i18n 收口', str_contains((string) file_get_contents(PLATFORM_PATH . '/tests/regression.php'), '401, 503')
+    && !str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-detail.php'), '可能已被关闭'));
+exp_check('F3 决策明细', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Security/RndF3Signoff.php'), 'function decisions'));
+exp_check('249 轮 live 证据', is_file(PLATFORM_PATH . '/docs/RND-ROUND-249-EVIDENCE.md'));
+exp_check('250 轮里程碑/260 收尾计划', is_file(PLATFORM_PATH . '/docs/RND-260-CLOSURE-PLAN.md')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-250-ROUND-REVIEW.md'), '250/260'));
+exp_check('交付物清单', is_file(PLATFORM_PATH . '/docs/RND-DELIVERABLES-INVENTORY.md'));
+exp_check('260 收尾审计工具', is_file(PLATFORM_PATH . '/bin/rnd-final-audit.php'));
+exp_check('260 最终质量扫描', is_file(PLATFORM_PATH . '/docs/RND-FINAL-QUALITY-SWEEP.md'));
+exp_check('260 收尾前证据包', is_file(PLATFORM_PATH . '/docs/RND-260-PRE-CLOSURE-EVIDENCE.md'));
+exp_check('256 冻结审计', is_file(PLATFORM_PATH . '/docs/RND-256-FREEZE-AUDIT.md'));
+exp_check('财务/程序表 caption', str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-finance.php'), "'caption' => 'Latest finance snapshots'"));
+exp_check('258 最终回归', is_file(PLATFORM_PATH . '/docs/RND-258-FINAL-REGRESSION.md'));
+exp_check('REQ-EXC-001..291 追踪完整 + 运营手册 healthcheck 命令 + 脚本存在',
     $missingReq === [] && str_contains($traceability, 'REQ-EXC')
     && str_contains((string) file_get_contents(PLATFORM_PATH . '/docs/RND-EXCELLENCE-OPERATIONS.md'), 'php platform/bin/rnd-excellence-healthcheck.php')
     && str_contains($checklist, 'rnd-excellence-healthcheck.php')

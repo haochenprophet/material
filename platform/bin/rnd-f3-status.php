@@ -27,13 +27,17 @@ $policy = [
     'rd_without_membership' => RndVisibilityPolicy::financeScope('rd', false),
     'npi' => RndVisibilityPolicy::financeScope('npi'),
 ];
+$signoff = RndF3Signoff::state();
+$decisions = RndF3Signoff::decisions();
 $result = [
     'ok' => true,
     'db_configured' => $dbConfigured,
     'members_table_ready' => $membersReady,
     'member_rows' => $memberRows,
     'error' => $error,
-    'f3_signed' => false,
+    'f3_signed' => $signoff['invalid'] === false && $signoff['pending'] === 0 && $signoff['approved'] > 0,
+    'f3_signoff' => $signoff,
+    'decisions' => $decisions,
     'fail_closed' => RndVisibilityPolicy::financeScope('rd', false) === RndVisibilityPolicy::SCOPE_NONE,
     'policy' => $policy,
 ];
@@ -41,9 +45,13 @@ if ($json) {
     echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL;
 } else {
     echo 'db_configured=' . ($dbConfigured ? '1' : '0') . ' members_table=' . ($membersReady ? '1' : '0')
-        . ' members=' . $memberRows . ' f3_signed=0' . PHP_EOL;
+        . ' members=' . $memberRows . ' f3_signed=' . ($result['f3_signed'] ? '1' : '0')
+        . ' approved=' . $signoff['approved'] . ' pending=' . $signoff['pending'] . PHP_EOL;
     foreach ($policy as $role => $scope) {
         echo '  ' . $role . ': ' . $scope . PHP_EOL;
+    }
+    foreach ($decisions as $decision) {
+        echo '  decision ' . $decision['id'] . ': ' . strtoupper($decision['status']) . ' — ' . $decision['question'] . PHP_EOL;
     }
 }
 exit(0);

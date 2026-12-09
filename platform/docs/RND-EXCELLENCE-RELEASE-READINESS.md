@@ -1,4 +1,4 @@
-# 研发产品卓越层 · 发布就绪报告（v3.70.0）
+# 研发产品卓越层 · 发布就绪报告（v3.71.0）
 
 > 目的：给 DBA / 发布经理 / PMO 一份可直接执行的上线前清单。所有数字以 2026-12-08 01:55 CST 冻结前后复跑为准。
 > 结论：**GO-WITH-RISKS（无 P0/P1）**；发布门禁仅剩既有 e2e 基线 7/10（非本模块）。
@@ -8,7 +8,7 @@
 | 项 | 值 |
 |---|---|
 | 应用版本 | `3.68.0`（VERSION） |
-| 发布标签 | `git-ai-test-v3.70.0`（RELEASE，由 `bin/snapshot.php` 生成） |
+| 发布标签 | `git-ai-test-v3.71.0`（RELEASE，由 `bin/snapshot.php` 生成） |
 | manifest | 以 `material/platform/manifest.json` 冻结为准 |
 | 数据库迁移 | `database/131_rnd_excellence.sql`（4 表）；`database/134_rnd_function_matrix.sql`（3 表）；`database/135_rnd_excellence_hardware.sql`（hardware_json 列）；`database/132_rnd_program_project_unique.sql`（可选唯一索引） |
 | 升级/检查工具 | `bin/rnd-excellence-upgrade-dri.php`、`bin/rnd-excellence-healthcheck.php` |
@@ -19,14 +19,14 @@
 
 | 文件 | SHA-256 前 16 |
 |---|---|
-| `app/Router.php` | `80e12a9d33f35ab5` |
-| `app/Data/RndExcellenceEngine.php` | `041099ae6b8ce32d` |
+| `app/Router.php` | `c3da5c570772be5f` |
+| `app/Data/RndExcellenceEngine.php` | `92efb9842db380c3` |
 | `app/Data/RndExcellencePageData.php` | `fe7bbb6a5c7f1cbb` |
 | `app/Repository/PdoRndExcellenceRepository.php` | `75455fb9b536c379` |
 | `database/131_rnd_excellence.sql` | `e79b9c4bdca4d090` |
 | `database/132_rnd_program_project_unique.sql` | `c26245f4c807727f` |
 | `bin/rnd-excellence-upgrade-dri.php` | `d72bc35a49a0dfdb` |
-| `bin/rnd-excellence-healthcheck.php` | `56c0f14bd43e7036` |
+| `bin/rnd-excellence-healthcheck.php` | `88799b8c6f841ccf` |
 
 ## 3. 验证证据（冻结前）
 

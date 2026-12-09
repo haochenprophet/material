@@ -20,8 +20,9 @@ function ad_check(string $label, bool $ok, string $detail = ''): void
 }
 $digestPath = $root . '/docs/RND-EXCELLENCE-ARTIFACT-DIGEST.md';
 $digest = is_file($digestPath) ? (string) file_get_contents($digestPath) : '';
+$version = trim((string) @file_get_contents($root . '/VERSION'));
 ad_check('摘要文件存在', $digest !== '');
-ad_check('摘要含 v3.70.0', str_contains($digest, 'v3.70.0'));
+ad_check('摘要含 v' . $version, str_contains($digest, 'v' . $version));
 ad_check('摘要不含 manifest（避免自引用）', !str_contains($digest, '`manifest.json` | `'));
 preg_match_all('/\| `([^`]+)` \| `([0-9a-f]{64})` \|/', $digest, $m, PREG_SET_ORDER);
 ad_check('摘要条目 ≥ 8', count($m) >= 8, 'entries=' . count($m));

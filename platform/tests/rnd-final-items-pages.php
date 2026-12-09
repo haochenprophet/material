@@ -266,11 +266,15 @@ v21p_check('门禁阻断列表含 Final Item 项（评分扣减生效）',
 preg_match_all('~action="(/rnd/programs/[^"]+)"~', $detail['html'], $actions);
 $actionList = $actions[1] ?? [];
 $expectedActions = ['/rnd/programs/submit', '/rnd/programs/decide', '/rnd/programs/discipline', '/rnd/programs/deliverable', '/rnd/programs/final-item', '/rnd/programs/member'];
+if (!RndF3Signoff::signed()) {
+    $expectedActions = array_values(array_filter($expectedActions, static fn (string $action): bool => $action !== '/rnd/programs/member'));
+}
 sort($actionList);
 sort($expectedActions);
-v21p_check('程序详情共 6 个写表单（submit/decide/discipline/deliverable/final-item/member）',
+v21p_check('程序详情写表单完整（F3 pending 时锁 member）',
     $actionList === $expectedActions, implode(',', $actionList));
-v21p_check('程序详情 6 个写表单均带 CSRF', substr_count($detail['html'], 'name="_csrf"') === 6,
+$expectedCsrf = RndF3Signoff::signed() ? 6 : 5;
+v21p_check('程序详情写表单均带 CSRF', substr_count($detail['html'], 'name="_csrf"') === $expectedCsrf,
     'csrf=' . substr_count($detail['html'], 'name="_csrf"'));
 $finalForm = '';
 if (preg_match('~<form[^>]*action="/rnd/programs/final-item".*?</form>~s', $detail['html'], $fm) === 1) {

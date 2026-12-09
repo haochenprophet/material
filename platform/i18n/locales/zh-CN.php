@@ -200,4 +200,6 @@ return [
     'side.laptop_npi_knowledge' => '知识库',
     'side.laptop_npi_integration' => '系统集成',
     'side.rnd_excellence' => '产品卓越',
+    'layout.sidebar_hide' => '隐藏侧边栏',
+    'layout.sidebar_show' => '显示侧边栏',
 ];

@@ -151,4 +151,6 @@ return [
     'side.laptop_npi_knowledge' => 'المعرفة',
     'side.laptop_npi_integration' => 'التكامل',
     'side.rnd_excellence' => 'تميّز المنتج',
+    'layout.sidebar_hide' => 'إخفاء الشريط الجانبي',
+    'layout.sidebar_show' => 'إظهار الشريط الجانبي',
 ];

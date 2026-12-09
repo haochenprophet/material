@@ -151,4 +151,6 @@ return [
     'side.laptop_npi_knowledge' => 'Conoscenza',
     'side.laptop_npi_integration' => 'Integrazione',
     'side.rnd_excellence' => 'Eccellenza prodotto',
+    'layout.sidebar_hide' => 'Nascondi barra laterale',
+    'layout.sidebar_show' => 'Mostra barra laterale',
 ];

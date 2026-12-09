@@ -319,6 +319,7 @@ echo CuiPageHeader::render([
     'meta' => CuiBadge::render($rndCurrentPhaseLabel, 'blue') . ' ' . CuiBadge::render($rndStatusLabels[$rndProgramStatus] ?? $rndProgramStatus, $rndStatusKinds[$rndProgramStatus] ?? ''),
     'actions' => [
         CuiButton::render(['label' => '返回程序列表', 'icon' => 'back', 'href' => '/rnd/programs']),
+        CuiButton::render(['label' => 'Function matrix', 'icon' => 'box', 'href' => '/rnd/disciplines?program_id=' . (int) $rndProgramId]),
         CuiButton::render(['label' => '系统集成', 'icon' => 'box', 'href' => '/rnd/integration']),
     ],
 ]);
@@ -380,14 +381,22 @@ if ($rndMembers === []) {
     foreach ($rndMembers as $rndMember) {
         $rndMemberRows[] = ['#' . (int) ($rndMember['user_id'] ?? 0), CuiHtml::e((string) ($rndMember['member_role'] ?? 'member')), CuiHtml::e((string) ($rndMember['created_at'] ?? ''))];
     }
-    echo CuiTable::render(['User', 'Role', 'Added at'], $rndMemberRows);
+    echo CuiTable::render(['User', 'Role', 'Added at'], $rndMemberRows, ['caption' => 'Program members']);
 }
 if (Auth::can('rnd.member.manage')) {
-    echo '<form method="post" action="' . Cui::url('/rnd/programs/member') . '" class="cat-filter" style="margin-top:10px">' . Cui::csrfField();
-    echo '<input type="hidden" name="program_id" value="' . (int) $rndProgramId . '">';
-    echo '<div class="filter-group"><label for="rnd-member-user">User ID</label><input class="input" id="rnd-member-user" name="user_id" type="number" min="1" required></div>';
-    echo '<div class="filter-group"><label for="rnd-member-role">Role</label><select class="input" id="rnd-member-role" name="member_role"><option value="member">member</option><option value="observer">observer</option></select></div>';
-    echo '<div class="filter-actions">' . CuiButton::render(['label' => 'Add member', 'type' => 'submit']) . '</div></form>';
+    if (RndF3Signoff::signed()) {
+        echo '<form method="post" action="' . Cui::url('/rnd/programs/member') . '" class="cat-filter" style="margin-top:10px">' . Cui::csrfField();
+        echo '<input type="hidden" name="program_id" value="' . (int) $rndProgramId . '">';
+        echo '<div class="filter-group"><label for="rnd-member-user">User ID</label><input class="input" id="rnd-member-user" name="user_id" type="number" min="1" required></div>';
+        echo '<div class="filter-group"><label for="rnd-member-role">Role</label><select class="input" id="rnd-member-role" name="member_role"><option value="member">member</option><option value="observer">observer</option></select></div>';
+        echo '<div class="filter-actions">' . CuiButton::render(['label' => 'Add member', 'type' => 'submit']) . '</div></form>';
+        echo '<form method="post" action="' . Cui::url('/rnd/programs/member/revoke') . '" class="cat-filter" style="margin-top:10px">' . Cui::csrfField();
+        echo '<input type="hidden" name="program_id" value="' . (int) $rndProgramId . '">';
+        echo '<div class="filter-group"><label for="rnd-member-revoke-user">User ID</label><input class="input" id="rnd-member-revoke-user" name="user_id" type="number" min="1" required></div>';
+        echo '<div class="filter-actions">' . CuiButton::render(['label' => 'Revoke member (soft)', 'type' => 'submit']) . '</div></form>';
+    } else {
+        echo '<p class="hint">Member management is locked until all F3 visibility decisions are signed.</p>';
+    }
 }
 echo '</section>';
 

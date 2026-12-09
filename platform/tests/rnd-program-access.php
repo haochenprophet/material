@@ -20,6 +20,11 @@ rpa_check('重复成员不抛异常', $repo->addMember(101, 7) === false);
 rpa_check('按用户查程序 id', $repo->memberProgramIdsForUser(7) === [101]);
 $members = $repo->members(101);
 rpa_check('成员列表含角色/时间', count($members) === 1 && ($members[0]['member_role'] ?? '') === 'member' && ($members[0]['created_at'] ?? '') !== '');
+rpa_check('软撤销成员不删行', $repo->revokeMember(101, 7) === true
+    && $repo->memberProgramIdsForUser(7) === [] && $repo->members(101) === [] && $repo->memberExists(101, 7) === false);
+rpa_check('撤销后可重新激活', $repo->addMember(101, 7, 'observer') === true
+    && $repo->memberProgramIdsForUser(7) === [101]
+    && ($repo->members(101)[0]['member_role'] ?? '') === 'observer');
 rpa_check('Router 含成员添加动作', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), "case '/rnd/programs/member'")
     && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), 'addMember('));
 rpa_check('成员添加写审计事件', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), "'member_added'")
@@ -31,6 +36,16 @@ $routerSrc = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
 rpa_check('成员添加校验程序存在', str_contains($routerSrc, '程序不存在，禁止添加成员')
     && str_contains($routerSrc, 'findProgram($programId)'));
 rpa_check('成员角色白名单', str_contains($routerSrc, "in_array(\$memberRole, ['member', 'observer'], true)"));
+rpa_check('F3 pending 时成员管理锁', RndF3Signoff::signed() === false
+    && str_contains($routerSrc, 'F3 可见性决策未全部签字')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-program-detail.php'), 'locked until all F3 visibility decisions are signed'));
+rpa_check('成员程序级授权/目标用户校验', str_contains($routerSrc, '仅程序成员或管理员可管理成员')
+    && str_contains($routerSrc, '目标用户不存在或已停用')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoRndProgramRepository.php'), 'function memberExists')
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoRndProgramRepository.php'), 'function userIsActive'));
+rpa_check('软撤销路由/审计/UI', str_contains($routerSrc, "case '/rnd/programs/member/revoke'")
+    && str_contains($routerSrc, "'member_revoked'")
+    && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/rnd-program-detail.php'), '/rnd/programs/member/revoke'));
 rpa_check('他人无成员', $repo->memberProgramIdsForUser(8) === []);
 rpa_check('rd own 策略', RndVisibilityPolicy::financeScope('rd', true) === 'own'
     && RndVisibilityPolicy::canViewFinance('rd', true) === true);

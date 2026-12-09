@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "note": "F3 sign-off record. Edit status to approved only by the authorized approver; never mark approved programmatically.",
+  "decisions": [
+    {
+      "id": "finance_visibility",
+      "question": "财务金额可见范围",
+      "proposed": "admin/finance all; rd own (needs 138 membership); npi/buyer/seller/qc aggregated or none",
+      "status": "pending",
+      "approver": "",
+      "signed_at": ""
+    },
+    {
+      "id": "export_inheritance",
+      "question": "导出是否继承密级",
+      "proposed": "inherit + secondary check + rnd_export audit",
+      "status": "pending",
+      "approver": "",
+      "signed_at": ""
+    },
+    {
+      "id": "legacy_default",
+      "question": "历史数据默认密级",
+      "proposed": "inherit program; fallback internal",
+      "status": "pending",
+      "approver": "",
+      "signed_at": ""
+    },
+    {
+      "id": "hardware_secrecy",
+      "question": "硬件 payload 独立密级",
+      "proposed": "add hardware_secrecy column (136) after sign-off",
+      "status": "pending",
+      "approver": "",
+      "signed_at": ""
+    }
+  ]
+}

@@ -374,6 +374,56 @@
 | REQ-EXC-239 | 财务导出用途表单 | `/rnd/finance` 提供 purpose 输入并提交 CSV | 与 ExportGuard purpose 必填对齐；不再仅默认值 | view | rnd-finance 13 | DONE（1000 轮迭代 217） |
 | REQ-EXC-240 | R&D 程序 CSV 导出 | `/rnd/programs/export.csv` + ExportGuard + 审计 | 非 admin 预算列留空；CSV 安全 | app/view | programs-export 5 | DONE（1000 轮迭代 218） |
 | REQ-EXC-241 | 程序导出用途表单 | 程序列表提供 purpose 输入并提交 CSV | 与 ExportGuard 对齐；英文标签 | view | programs-export 6 | DONE（1000 轮迭代 219） |
+| REQ-EXC-242 | 并发任务中心集成 | `/issues/tasks` + TaskCenterService + task-center 测试纳入发布 | 与并发改动合并；manifest 冻结 | app/view | task-center 11 | DONE（1000 轮迭代 219） |
+| REQ-EXC-243 | 第 215 轮发布证据 | `RND-RELEASE-EVIDENCE-215.md` + 9 套 e2e 实测 | 183 PASS/0 FAIL；regression SKIP caveat | docs | pages 201 | DONE（1000 轮迭代 220） |
+| REQ-EXC-244 | F3 签字记录状态 | `RND-F3-DECISIONS.json` + status 读取 approved/pending | 默认 4 pending；不可程序化标记 approved | app/docs | f3-status 5 | DONE（1000 轮迭代 221） |
+| REQ-EXC-245 | regression 演示数据漂移容错 | 商城/API 数据缺失时 SKIP；首页只断言产品号 | 避免 demo DB 漂移被误报代码失败 | tests | regression 24 PASS/5 SKIP | DONE（1000 轮迭代 222） |
+| REQ-EXC-246 | 发布证据自动化 | `bin/release-evidence.php` 运行 9 套 e2e，JSON/可选写 storage | 183 PASS/0 FAIL；可重复生成证据 | bin | release-evidence 4 | DONE（1000 轮迭代 223） |
+| REQ-EXC-247 | DB-backed 8091 live 证据 | `RND-RELEASE-EVIDENCE-219.md` + e2e/regression | e2e 17 PASS；regression 24 PASS/5 SKIP；READY | docs | e2e 17 | DONE（1000 轮迭代 224） |
+| REQ-EXC-248 | R&D MySQL 迁移执行 | 128/129/130/131/132/134/135/137/138 + 链头初始化 | healthcheck 56 PASS/0 FAIL；preflight ok；无删除 | db | healthcheck 56 | DONE（1000 轮迭代 225） |
+| REQ-EXC-249 | 迁移后 live 只读冒烟 | `rnd-live-db-smoke` 10 表/链头/计数 | 12 PASS；member 表就绪；F3 仍 pending | tests | live-db-smoke 12 | DONE（1000 轮迭代 226） |
+| REQ-EXC-250 | live 迁移结构校验 | 132 唯一索引 + 138 成员列只读检查 | live smoke 14 PASS；无写操作 | tests | live-db-smoke 14 | DONE（1000 轮迭代 227） |
+| REQ-EXC-251 | F3 签字前成员门禁 | `RndF3Signoff` + Router/页面双锁 | pending 时拒绝成员写入/隐藏表单；fail-closed | app/view | program-access 15 | DONE（1000 轮迭代 227） |
+| REQ-EXC-252 | healthcheck MySQL 索引误报 | information_schema 键名大小写归一 | MySQL 0 误报 WARN；3 PASS | bin | hc-mysql 3 | DONE（1000 轮迭代 227） |
+| REQ-EXC-253 | 137/138 纳入 verify required | 迁移文件随发布强制存在 | 补齐发布物缺口 | release | verify 1352 | DONE（1000 轮迭代 227） |
+| REQ-EXC-254 | 矩阵次级数据可见性/金额单位 | duplicates/audit/focus/actions/owner/impact 按 program_ids；finance 页不再除 100 | 堵跨程序泄漏；金额三处一致 | app/view | matrix-authz 9 / rnd-finance 14 | DONE（1000 轮迭代 228） |
+| REQ-EXC-255 | 驾驶舱可见性 | `/rnd` pulse + nextActions 传 program_ids/finance | rd 无成员不泄漏全量指标 | view | matrix-authz 10 | DONE（1000 轮迭代 228） |
+| REQ-EXC-256 | 127 R&D v1 迁移 | 7 表 additive 执行 + smoke 扩展 17 表 | R&D pending 清零；全局 pending 6（非 R&D） | db | live-smoke 21 | DONE（1000 轮迭代 229） |
+| REQ-EXC-257 | 项目域财务掩码 | `/rnd/projects` 与详情对非 admin/finance 显示 Restricted | 堵 rd/npi 预算实耗泄漏；原单位不变 | view | program-pages 66 | DONE（1000 轮迭代 230） |
+| REQ-EXC-258 | DB auth rd/npi 角色映射 | mapRole 支持 rd/rnd/npi | F3 own 端到端前提；既有映射不回归 | app | auth-role 5 | DONE（1000 轮迭代 231） |
+| REQ-EXC-259 | 矩阵次级泄漏回归夹具 | SQLite 双程序 fixture：items/features/duplicates/audit/focus/impact 按可见性 | 34 PASS；防回退 | tests | pagedata-db 34 | DONE（1000 轮迭代 232） |
+| REQ-EXC-260 | 成员程序级授权/目标用户 | 非 admin 需已是程序成员；目标 user 必须 active | 防自助扩权/孤儿成员；F3 门禁保留 | app | program-access 16 | DONE（1000 轮迭代 233） |
+| REQ-EXC-261 | F3 own 逻辑集成 | SQLite 双程序 + 成员：memberProgramIds → data 仅 own | 7 PASS；own/无成员 fail-closed | tests | f3-own 7 | DONE（1000 轮迭代 234） |
+| REQ-EXC-262 | live gate（SKIP=UNVERIFIED） | `rnd-live-gate` 聚合 healthcheck/strict/smoke/f3 | 无 DB 明确 UNVERIFIED；有 DB 实测 PASS | bin | live-gate 4 | DONE（1000 轮迭代 235） |
+| REQ-EXC-263 | 076/080 迁移收口 | 订单生命周期 + 信用账户 additive 执行 | pending_migration=0；missing_table 40 另列 | db | pending 0 | DONE（1000 轮迭代 236） |
+| REQ-EXC-264 | 扫描器停用词/窗口 ready | missing_table 40→0；window ready=true；live gate 增 window 检查 | 误报清理；五项 live 全过 | bin | live-gate 4 / window ready | DONE（1000 轮迭代 237） |
+| REQ-EXC-265 | release-check 可选 live gate | `RND_LIVE_DB=1` 时追加 `rnd-live-gate` | 默认离线不跑；显式发布门禁 | release | live-gate 5 | DONE（1000 轮迭代 238） |
+| REQ-EXC-266 | 研究增量 v9 | S32–S33、原则 21–22、审计 v9 | 品牌排名仅方向；AI 产出绑评审 | docs | excellence 224 | DONE（1000 轮迭代 239） |
+| REQ-EXC-267 | AI 设计证据字段 | `ai_design` 引擎/矩阵展示/录入/持久化 | 只读不改变门禁；评审/证据/迭代次数 | app/view | hardware 49 / matrix 107 | DONE（1000 轮迭代 240） |
+| REQ-EXC-268 | F3 own HTTP E2E | SQLite 夹具 + DB auth + rd 登录 + `/rnd/disciplines` | 6 PASS；own 仅 program2、不泄漏 program1 | tests | f3-http 6 | DONE（1000 轮迭代 241） |
+| REQ-EXC-269 | 周报 AI 证据 | JSON/MD 增加 AI assisted/reviewed 覆盖 | 只读提示；reviewed≤assisted | app | weekly-report 29 | DONE（1000 轮迭代 242） |
+| REQ-EXC-270 | 8091 R&D 页面 live smoke | 8 个 R&D/NPI 页面真实登录/DB/空态 | 8 PASS；无 Fatal/500 | tests | live-pages 8 | DONE（1000 轮迭代 243） |
+| REQ-EXC-271 | 成员软撤销 | `revokeMember` 改 member_role=revoked；不删行；可重新激活 | 路由/审计/UI；F3 门禁保留 | app/view | program-access 19 | DONE（1000 轮迭代 244） |
+| REQ-EXC-272 | 财务 CSV purpose 必填 | 服务端缺失 purpose 返回 400 purpose_required | 不再依赖默认值；审计用途可追溯 | app | rnd-finance 15 | DONE（1000 轮迭代 245） |
+| REQ-EXC-273 | MySQL F3 own HTTP | 真实 MySQL + DB auth rd 登录 + own 页面 | 6 PASS；secret 不泄漏；软清理无删除 | tests | mysql-f3 6 | DONE（1000 轮迭代 246） |
+| REQ-EXC-274 | 导出 live smoke | 8091 财务/周报/程序导出 + purpose 400 | 13 PASS；真实 DB/会话 | tests | live-pages 13 | DONE（1000 轮迭代 247） |
+| REQ-EXC-275 | 角色矩阵 live | 4 端点 × 5 角色权限边界 | 20 PASS；登录无权限改 403 | tests/app | role-matrix 20 | DONE（1000 轮迭代 248） |
+| REQ-EXC-276 | 新增 live/F3 测试严格回归 | 7 个新测试严格模式 | 7 PASS/0 FAIL；SKIP 不误报 | tests | strict 7 | DONE（1000 轮迭代 249） |
+| REQ-EXC-277 | 程序详情→矩阵跳转 | `Function matrix` 按 program_id 过滤 | UI 流程打通；英文标签 | view | program-pages 67 | DONE（1000 轮迭代 250） |
+| REQ-EXC-278 | 245 轮滚动复盘 | `RND-250-ROUND-REVIEW.md`（面向 250 轮）+ 指标/未闭环 | 220–245 进展与下一阶段 | docs | excellence 235 | DONE（1000 轮迭代 250） |
+| REQ-EXC-279 | live 页面扩展 | 新增 5 个 NPI/集成页面 smoke | 18 PASS；真实 DB/会话 | tests | live-pages 18 | DONE（1000 轮迭代 251） |
+| REQ-EXC-280 | 关键表格 caption | 职能矩阵/硬件/成员表加 caption | a11y 提升；无布局变化 | view | matrix 108 / program-pages 68 | DONE（1000 轮迭代 252） |
+| REQ-EXC-281 | 发布环境漂移/i18n 收口 | 8095 API 401 归为 demo drift；task-center 空态英文化 + 词条 | regression 25 PASS/4 SKIP；i18n 0 | tests/view | i18n 5 | DONE（1000 轮迭代 253） |
+| REQ-EXC-282 | F3 决策明细可读 | `RndF3Signoff::decisions()` + status 输出每项 pending | 便于人工签字/最终收尾 | app | f3-status 6 | DONE（1000 轮迭代 254） |
+| REQ-EXC-283 | 249 轮 live 证据 | 页面18/角色20/live gate 全 PASS | 260 前收尾基线 | docs | excellence 240 | DONE（1000 轮迭代 255） |
+| REQ-EXC-284 | 250 轮里程碑/260 收尾计划 | `RND-250-ROUND-REVIEW.md` + `RND-260-CLOSURE-PLAN.md` | 250/260 状态与 256–260 安排 | docs | excellence 241 | DONE（1000 轮迭代 256） |
+| REQ-EXC-285 | 交付物清单 | `RND-DELIVERABLES-INVENTORY.md` | 260 最终汇总索引 | docs | excellence 242 | DONE（1000 轮迭代 257） |
+| REQ-EXC-286 | 260 收尾审计工具 | `rnd-final-audit`：manifest/req/F3/哈希 | 只读；ready_for_close 依据签字 | bin | final-audit 4 | DONE（1000 轮迭代 258） |
+| REQ-EXC-287 | 260 最终质量扫描 | 11 项专项测试 + live gate | 143 PASS；全绿 | docs | 143 | DONE（1000 轮迭代 259） |
+| REQ-EXC-288 | 260 收尾前证据包 | e2e 183/live 18+20/final audit | 255 轮证据归档 | docs | excellence 245 | DONE（1000 轮迭代 260） |
+| REQ-EXC-289 | 256 冻结审计 | `RND-256-FREEZE-AUDIT.md` + 哈希/证据索引 | 260 收尾冻结基线 | docs | excellence 246 | DONE（1000 轮迭代 261） |
+| REQ-EXC-290 | 财务/程序表 caption | Latest snapshots / trend / programs 三表 | a11y 最后补全 | view | rnd-finance 16 / program-pages 69 | DONE（1000 轮迭代 262） |
+| REQ-EXC-291 | 258 最终回归 | live gate 5 项 + 页面18 + 角色20 + strict 8 | 全 PASS；READY | docs | 全绿 | DONE（1000 轮迭代 263） |
 
 ## 验证命令
 

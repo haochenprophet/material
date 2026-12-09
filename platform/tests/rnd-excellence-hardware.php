@@ -132,5 +132,9 @@ $repairMeta = $engine->repairEvidenceMeta(['repair_evidence_meta' => ['score' =>
 hw_check('维修评分证据规范化', $repairMeta['score'] === 88.0 && $repairMeta['guarantee_years'] === 3 && $repairMeta['spare_part_price_index'] === 1.2);
 $repairClamp = $engine->repairEvidenceMeta(['repair_evidence_meta' => ['score' => 120, 'guarantee_years' => -2]]);
 hw_check('维修评分边界钳制', $repairClamp['score'] === 100.0 && $repairClamp['guarantee_years'] === 0 && $repairClamp['source'] === '');
+$aiMeta = $engine->aiDesignMeta(['ai_design' => ['assisted' => true, 'tool' => 'CAD-AI', 'reviewer' => 'Engineer A', 'evidence' => 'EV-9', 'iterations' => 4]]);
+hw_check('AI 设计证据规范化', $aiMeta['assisted'] === true && $aiMeta['tool'] === 'CAD-AI' && $aiMeta['iterations'] === 4);
+$aiDefault = $engine->aiDesignMeta([]);
+hw_check('AI 设计缺省不启用', $aiDefault['assisted'] === false && $aiDefault['tool'] === '' && $aiDefault['iterations'] === 0);
 echo PHP_EOL . 'rnd-excellence-hardware 结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

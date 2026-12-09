@@ -141,4 +141,6 @@ return [
     'side.laptop_npi_knowledge' => '지식',
     'side.laptop_npi_integration' => '시스템 통합',
     'side.rnd_excellence' => '제품 우수성',
+    'layout.sidebar_hide' => '사이드바 숨기기',
+    'layout.sidebar_show' => '사이드바 보이기',
 ];

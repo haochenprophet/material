@@ -2744,4 +2744,41 @@
   else initConfirmActions();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLocalizedFiles);
   else initLocalizedFiles();
+
+  function initSidebarCollapse() {
+    var shell = document.querySelector('.app-shell');
+    var btn = document.querySelector('[data-action="toggle-sidebar-collapse"]');
+    if (!shell || !btn) return;
+    var storageKey = 'gwz.sidebar-collapsed';
+    var hideLabel = btn.getAttribute('data-label-hide') || '';
+    var showLabel = btn.getAttribute('data-label-show') || '';
+    function readStored() {
+      try { return localStorage.getItem(storageKey) === '1'; } catch (e) { return false; }
+    }
+    function isDesktop() { return window.innerWidth > 980; }
+    function apply(collapsed, persist) {
+      var effective = !!collapsed && isDesktop();
+      shell.classList.toggle('sidebar-collapsed', effective);
+      btn.setAttribute('aria-expanded', effective ? 'false' : 'true');
+      var label = effective ? showLabel : hideLabel;
+      if (label) {
+        btn.setAttribute('title', label);
+        btn.setAttribute('aria-label', label);
+      }
+      if (persist) {
+        try { localStorage.setItem(storageKey, collapsed ? '1' : '0'); } catch (e) {}
+      }
+    }
+    apply(readStored(), false);
+    btn.addEventListener('click', function () {
+      apply(!shell.classList.contains('sidebar-collapsed'), true);
+    });
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { apply(readStored(), false); }, 80);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSidebarCollapse);
+  else initSidebarCollapse();
 })();

@@ -195,4 +195,6 @@ return [
     'side.laptop_npi_knowledge' => 'Knowledge',
     'side.laptop_npi_integration' => 'Integration',
     'side.rnd_excellence' => 'Product Excellence',
+    'layout.sidebar_hide' => 'Hide sidebar',
+    'layout.sidebar_show' => 'Show sidebar',
 ];

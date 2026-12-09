@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+
+/** i18n — 增量補詞。 */
 return array (
   'aria.account' => '帳戶',
   'aria.language' => '切換語言',
@@ -173,4 +175,6 @@ return array (
   'side.laptop_npi_integration' => '系統整合',
   'side.rnd_excellence' => '產品卓越',
   'nav.task_center' => '任務中心',
+  'layout.sidebar_hide' => '隱藏側邊欄',
+  'layout.sidebar_show' => '顯示側邊欄',
 );

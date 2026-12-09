@@ -20,6 +20,10 @@ rf3_check('输出策略矩阵', is_array($result) && ($result['policy']['admin']
     && ($result['policy']['finance'] ?? '') === 'all' && ($result['policy']['npi'] ?? '') === 'none');
 rf3_check('无 DB 时成员表未就绪且 fail-closed', is_array($result) && ($result['members_table_ready'] ?? true) === false
     && ($result['fail_closed'] ?? false) === true);
+rf3_check('签字记录默认 pending 且不算已签', is_array($result) && ($result['f3_signed'] ?? true) === false
+    && ($result['f3_signoff']['pending'] ?? 0) === 4 && is_file(PLATFORM_PATH . '/docs/RND-F3-DECISIONS.json'));
+rf3_check('签字决策明细可读', is_array($result) && count($result['decisions'] ?? []) === 4
+    && ($result['decisions'][0]['id'] ?? '') !== '' && ($result['decisions'][0]['status'] ?? '') === 'pending');
 $src = (string) file_get_contents(PLATFORM_PATH . '/bin/rnd-f3-status.php');
 rf3_check('只读无写库/删除', preg_match('/->(?:exec|prepare)\(|INSERT|UPDATE|DELETE|DROP/i', $src) !== 1);
 

@@ -205,7 +205,7 @@ echo '<section class="service-panel"><div class="section-head"><h2>程序列表<
 echo CuiTable::render(
     ['程序编号', '名称', '行业', '产品形态', '当前阶段', '健康', 'PM', '目标日期', '门禁就绪', '状态', '预算使用'],
     $rndRows,
-    ['empty' => '当前筛选条件下暂无程序；可在下方新建程序或切换行业。']
+    ['empty' => '当前筛选条件下暂无程序；可在下方新建程序或切换行业。', 'caption' => 'R&D programs']
 ) . '</section>';
 
 // ---- 新建程序 ----

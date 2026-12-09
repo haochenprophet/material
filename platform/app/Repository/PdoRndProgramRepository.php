@@ -74,7 +74,7 @@ final class PdoRndProgramRepository
             return [];
         }
         try {
-            $stmt = $this->pdo->prepare('SELECT program_id FROM sc_rnd_program_member WHERE user_id=? ORDER BY program_id ASC');
+            $stmt = $this->pdo->prepare("SELECT program_id FROM sc_rnd_program_member WHERE user_id=? AND member_role<>'revoked' ORDER BY program_id ASC");
             $stmt->execute([$userId]);
             return array_values(array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN) ?: []));
         } catch (Throwable) {
@@ -93,6 +93,27 @@ final class PdoRndProgramRepository
             $stmt->execute([$programId, $userId, $role, date('Y-m-d H:i:s')]);
             return true;
         } catch (Throwable) {
+            try {
+                $reactivate = $this->pdo->prepare("UPDATE sc_rnd_program_member SET member_role=?, created_at=? WHERE program_id=? AND user_id=? AND member_role='revoked'");
+                $reactivate->execute([$role, date('Y-m-d H:i:s'), $programId, $userId]);
+                return $reactivate->rowCount() > 0;
+            } catch (Throwable) {
+                return false;
+            }
+        }
+    }
+
+    /** 软撤销成员（仅改 member_role='revoked'，不删除行）。 */
+    public function revokeMember(int $programId, int $userId): bool
+    {
+        if ($programId < 1 || $userId < 1) {
+            return false;
+        }
+        try {
+            $stmt = $this->pdo->prepare("UPDATE sc_rnd_program_member SET member_role='revoked' WHERE program_id=? AND user_id=? AND member_role<>'revoked'");
+            $stmt->execute([$programId, $userId]);
+            return $stmt->rowCount() > 0;
+        } catch (Throwable) {
             return false;
         }
     }
@@ -104,7 +125,7 @@ final class PdoRndProgramRepository
             return [];
         }
         try {
-            $stmt = $this->pdo->prepare('SELECT user_id,member_role,created_at FROM sc_rnd_program_member WHERE program_id=? ORDER BY user_id ASC');
+            $stmt = $this->pdo->prepare("SELECT user_id,member_role,created_at FROM sc_rnd_program_member WHERE program_id=? AND member_role<>'revoked' ORDER BY user_id ASC");
             $stmt->execute([$programId]);
             $out = [];
             foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
@@ -113,6 +134,36 @@ final class PdoRndProgramRepository
             return $out;
         } catch (Throwable) {
             return [];
+        }
+    }
+
+    /** 操作者是否已是程序成员（程序级成员管理授权）。 */
+    public function memberExists(int $programId, int $userId): bool
+    {
+        if ($programId < 1 || $userId < 1) {
+            return false;
+        }
+        try {
+            $stmt = $this->pdo->prepare("SELECT 1 FROM sc_rnd_program_member WHERE program_id=? AND user_id=? AND member_role<>'revoked' LIMIT 1");
+            $stmt->execute([$programId, $userId]);
+            return $stmt->fetchColumn() !== false;
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    /** 目标用户存在且启用（表缺失/查询异常时 fail-closed）。 */
+    public function userIsActive(int $userId): bool
+    {
+        if ($userId < 1) {
+            return false;
+        }
+        try {
+            $stmt = $this->pdo->prepare('SELECT 1 FROM `user` WHERE id=? AND status=\'active\' AND deleted_at IS NULL LIMIT 1');
+            $stmt->execute([$userId]);
+            return $stmt->fetchColumn() !== false;
+        } catch (Throwable) {
+            return false;
         }
     }
 

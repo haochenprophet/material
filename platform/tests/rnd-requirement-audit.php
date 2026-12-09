@@ -25,7 +25,7 @@ $rows = [];
 foreach ($matches as $match) {
     $rows[(int) $match[2]] = $match[3];
 }
-rat_check('REQ-EXC-001..241 连续', count($rows) === 241 && array_keys($rows) === range(1, 241), (string) count($rows));
+rat_check('REQ-EXC-001..291 连续', count($rows) === 291 && array_keys($rows) === range(1, 291), (string) count($rows));
 $missingDone = [];
 $missingPath = [];
 $todo = [];

@@ -93,3 +93,10 @@
 - 覆盖：csv-safe、silent-regression、strict-scan、db-pending、rnd-cli-robustness、chain-head、matrix-authz、finance-page、file-raw、ui-mobile、label/heading a11y、finance-object-authz、program-access、migration-safety、unique-preflight、mysql-window-report。
 - 结论：本轮新增代码未引入“异常但 exit 0”假通过。
 
+## Round 244 新增 live/F3 测试严格回归
+
+7 个新增测试（角色映射、F3 own 逻辑、live gate、F3 HTTP、live pages、MySQL F3 HTTP、角色矩阵）严格模式：
+
+- **7 PASS / 0 FAIL**（默认 SKIP 的 live 测试在无环境时 exit 0，严格扫描不误报）
+- 结论：live/F3 测试自身没有异常退出假通过。
+

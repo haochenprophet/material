@@ -43,6 +43,9 @@ final class CuiHeader
             : CuiHtml::e($initial);
 
         $html = '<header class="app-header">';
+        $sidebarHide = te('layout.sidebar_hide');
+        $sidebarShow = te('layout.sidebar_show');
+        $html .= '<button type="button" class="icon-btn sidebar-collapse-toggle" data-action="toggle-sidebar-collapse" data-label-hide="' . CuiHtml::e($sidebarHide) . '" data-label-show="' . CuiHtml::e($sidebarShow) . '" aria-controls="appSidebar" aria-expanded="true" aria-label="' . CuiHtml::e($sidebarHide) . '" title="' . CuiHtml::e($sidebarHide) . '"><span class="sidebar-toggle-glyph" aria-hidden="true"></span></button>';
         $html .= '<button type="button" class="icon-btn only-mobile" data-action="toggle-sidebar" aria-label="' . te('layout.menu_open') . '" aria-expanded="false">' . Cui::icon('menu') . '</button>';
         $html .= '<a class="app-logo" href="' . Cui::url('/') . '">' . CuiHtml::e(APP_NAME) . '</a>';
         $html .= '<nav class="app-menu" aria-label="' . te('aria.main_nav') . '">';
