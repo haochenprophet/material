@@ -30,7 +30,10 @@ GET /api/v1/store/overview
     "shipping_policy": "48 小时内发货",
     "after_sales_policy": "7 天质量异议处理",
     "tagline": "工业连接器 · 原厂渠道",
-    "announcement": "春节交期安排"
+    "announcement": "春节交期安排",
+    "vacation_mode": 0,
+    "vacation_note": "",
+    "vacation_until": ""
   },
   "dashboard": {
     "listed": 99,

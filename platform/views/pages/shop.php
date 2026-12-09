@@ -112,6 +112,9 @@ if ($shippingPolicy !== '' || $afterSalesPolicy !== '') {
     if ($afterSalesPolicy !== '') { echo '<span style="background:#fef2f2;color:#991b1b">' . CuiHtml::e($afterSalesPolicy) . '</span>'; }
     echo '</div>';
 }
+if ((int) ($store['vacation_mode'] ?? 0) === 1) {
+    echo '<div class="shop-announce"><b>' . CuiHtml::e((string) ($store['vacation_note'] ?: '休假中')) . '</b>' . ((string) ($store['vacation_until'] ?? '') !== '' ? ' · ' . CuiHtml::e((string) $store['vacation_until']) : '') . '</div>';
+}
 echo '<div class="credit-box"><div class="credit-grade credit-' . CuiHtml::e(strtolower($grade)) . '">' . CuiHtml::e($grade) . '</div><div><b>信用分 ' . $score . ' / 100</b><p class="small muted">由全部商品点评聚合，类似芝麻信用</p></div></div>';
 echo '</div>';
 $interactionType = 'store';
