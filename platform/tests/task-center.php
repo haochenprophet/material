@@ -120,6 +120,7 @@ $check('添加 Trace 按钮移动到任务 Trace 标题后', $traceTitlePos !== 
 $searchPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/search-all.php');
 $sectionSearch = CuiSectionSearch::render('tasks', '李工', '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', '/task-center');
 $check('搜索页保留任务中心返回入口', str_contains($searchPage, '返回任务中心') && str_contains($searchPage, '$returnPath') && str_contains($searchPage, 'name="return"'));
+$check('任务来源搜索隐藏其它范围标签', str_contains($searchPage, '$fromTaskCenter') && str_contains($searchPage, 'if (!$fromTaskCenter)') && str_contains($searchPage, '搜全站') && str_contains($searchPage, '没有找到匹配任务'));
 $check('任务搜索框携带返回路径', str_contains($sectionSearch, 'name="return" value="/task-center"') && str_contains($sectionSearch, 'name="scope" value="tasks"'));
 $emptySearch = (new TaskCenterService(new PDO('sqlite::memory:'), ['id' => 1, 'role' => 'admin']))->collect(['q' => '李工']);
 $check('任务中心可搜索演示人员李工', ($emptySearch['summary']['total'] ?? 0) >= 1);

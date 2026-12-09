@@ -1466,7 +1466,7 @@ return array (
   '提醒' => '알림',
   '插件' => '플러그인',
   '插件电阻' => '리드 저항',
-  '搜全站' => '사이트 전체 검색',
+  '搜全站' => 'Search all site',
   '搜索' => 'Search',
   '搜索 RFQ 编号或标题' => 'RFQ 번호 또는 제목 검색',
   '搜索售后单号 / 主题' => '애프터서비스 번호/제목 검색',
@@ -3623,4 +3623,6 @@ return array (
   '按角色 / 职能 / 人员归类统计' => 'Grouped by role / function / person',
   '点击下方归类行可继续筛选任务' => 'Click a grouped row below to filter tasks',
   '隐藏任务看板' => 'Hide task board',
+  '任务范围内没有找到匹配结果，可以尝试全站搜索。' => 'No matching tasks in task scope; try all-site search.',
+  '没有找到匹配任务' => 'No matching tasks',
 );

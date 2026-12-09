@@ -1466,7 +1466,7 @@ return array (
   '提醒' => 'Recordatorio',
   '插件' => 'Plugin',
   '插件电阻' => 'Resistencias de inserción',
-  '搜全站' => 'Buscar en todo el sitio',
+  '搜全站' => 'Search all site',
   '搜索' => 'Search',
   '搜索 RFQ 编号或标题' => 'Buscar número o título de RFQ',
   '搜索售后单号 / 主题' => 'Buscar número de posventa / asunto',
@@ -3623,4 +3623,6 @@ return array (
   '按角色 / 职能 / 人员归类统计' => 'Grouped by role / function / person',
   '点击下方归类行可继续筛选任务' => 'Click a grouped row below to filter tasks',
   '隐藏任务看板' => 'Hide task board',
+  '任务范围内没有找到匹配结果，可以尝试全站搜索。' => 'No matching tasks in task scope; try all-site search.',
+  '没有找到匹配任务' => 'No matching tasks',
 );

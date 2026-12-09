@@ -1655,4 +1655,7 @@ return array (
   '收起' => 'Collapse',
   '点击下方归类行可继续筛选任务' => 'Click a grouped row below to filter tasks',
   '隐藏任务看板' => 'Hide task board',
+  '搜全站' => 'Search all site',
+  '任务范围内没有找到匹配结果，可以尝试全站搜索。' => 'No matching tasks in task scope; try all-site search.',
+  '没有找到匹配任务' => 'No matching tasks',
 );

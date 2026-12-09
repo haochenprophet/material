@@ -10,6 +10,7 @@ $returnPath = trim((string) ($_GET['return'] ?? ''));
 $returnPath = $returnPath !== '' ? Cui::safeInternalPath($returnPath, '') : '';
 if ($returnPath === '' && $scope === 'tasks') { $returnPath = '/task-center'; }
 $explicitReturn = $returnPath !== '';
+$fromTaskCenter = $scope === 'tasks' || ($explicitReturn && (str_starts_with($returnPath, '/task-center') || str_starts_with($returnPath, '/issues/tasks')));
 $backHref = $explicitReturn ? $returnPath : '/';
 $backLabel = $explicitReturn ? '返回任务中心' : '返回上一页';
 $referer = trim((string) ($_SERVER['HTTP_REFERER'] ?? ''));
@@ -28,10 +29,10 @@ if ($referer !== '' && !$explicitReturn) {
 $scopes = UniversalSearchService::scopes();
 $universal = null;
 $notice = '';
+$limit = $scope === 'all' ? 40 : 20;
 if (Database::configured()) {
     try {
         $started = microtime(true);
-        $limit = $scope === 'all' ? 40 : 20;
         $universal = (new UniversalSearchService(Database::pdo()))->search($q, $scope, Auth::user(), $limit, $page, ['status' => $statusFilter]);
         $scope = (string) ($universal['scope'] ?? $scope);
         $page = (int) ($universal['page'] ?? $page);
@@ -39,11 +40,21 @@ if (Database::configured()) {
     } catch (Throwable $e) {
         $notice = UserError::message($e, '搜索暂不可用，请稍后重试');
     }
+} elseif ($scope === 'tasks') {
+    // Demo 模式下任务中心自身用 SQLite 内存库展示演示任务；任务搜索也应能检索这些演示人员/任务，
+    // 而不是整页显示“搜索暂不可用”。其它 scope 仍需要真实数据库。
+    try {
+        $universal = (new UniversalSearchService(new PDO('sqlite::memory:')))->search($q, $scope, Auth::user(), $limit, $page, ['status' => $statusFilter]);
+        $scope = (string) ($universal['scope'] ?? $scope);
+        $page = (int) ($universal['page'] ?? $page);
+    } catch (Throwable $e) {
+        $notice = UserError::message($e, '搜索暂不可用，请稍后重试');
+    }
 }
 
 $searchLabel = $scope === 'tasks' ? '任务搜索' : '全站搜索';
 $searchSubtitle = $scope === 'tasks'
-    ? '在任务中心的全部任务、角色、职能、人员、项目、来源和状态中检索；可继续按范围精确筛选。'
+    ? ($fromTaskCenter ? '在任务中心范围内检索任务、角色、职能、人员、项目和来源；没有结果时可切换全站搜索。' : '在任务中心的全部任务、角色、职能、人员、项目、来源和状态中检索；可继续按范围精确筛选。')
     : '一次检索物料、需求、供应商、企业、项目、文件与问题；按范围可继续精确筛选。';
 $crumbs = [['label' => '首页', 'href' => '/']];
 if ($explicitReturn && $scope === 'tasks') {
@@ -54,10 +65,10 @@ echo CuiBreadcrumb::render($crumbs);
 echo CuiPageHeader::render([
     'title' => $q !== '' ? $searchLabel . '：' . $q : $searchLabel,
     'subtitle' => $searchSubtitle,
-    'actions' => [
+    'actions' => array_values(array_filter([
         CuiButton::render(['label' => $backLabel, 'icon' => 'back', 'href' => $backHref]),
-        CuiButton::render(['label' => '精准物料搜索', 'icon' => 'search', 'href' => '/search' . ($q !== '' ? '?q=' . rawurlencode($q) : '')]),
-    ],
+        $fromTaskCenter ? '' : CuiButton::render(['label' => '精准物料搜索', 'icon' => 'search', 'href' => '/search' . ($q !== '' ? '?q=' . rawurlencode($q) : '')]),
+    ])),
 ]);
 if ($notice !== '') { echo '<div class="alert alert-error">' . CuiHtml::e($notice) . '</div>'; }
 
@@ -68,20 +79,22 @@ echo '<input type="hidden" name="scope" value="' . CuiHtml::e($scope) . '">';
 if ($explicitReturn) {
     echo '<input type="hidden" name="return" value="' . CuiHtml::e($returnPath) . '">';
 }
-if ($scope !== 'all') {
+if ($scope !== 'all' && !$fromTaskCenter) {
     echo '<input class="input" name="status" value="' . CuiHtml::e($statusFilter) . '" placeholder="状态筛选（可选）" aria-label="状态筛选">';
 }
 echo CuiButton::render(['label' => '搜索', 'variant' => 'primary', 'type' => 'submit', 'attrs' => ['class' => 'btn-sm']]);
 echo '</form>';
 
-echo '<nav class="search-scope-tabs" aria-label="搜索范围">';
-$tabs = ['all' => '全部'] + array_map(static fn (array $meta): string => (string) $meta['label'], $scopes);
 $returnQuery = $explicitReturn ? ['return' => $returnPath] : [];
-foreach ($tabs as $key => $label) {
-    $href = '/search/all?' . http_build_query(array_filter(array_merge(['q' => $q, 'scope' => $key, 'status' => $statusFilter], $returnQuery), static fn ($v): bool => $v !== ''));
-    echo '<a class="search-scope-tab' . ($scope === $key ? ' is-active' : '') . '" href="' . Cui::url($href) . '">' . CuiHtml::e($label) . '</a>';
+if (!$fromTaskCenter) {
+    echo '<nav class="search-scope-tabs" aria-label="搜索范围">';
+    $tabs = ['all' => '全部'] + array_map(static fn (array $meta): string => (string) $meta['label'], $scopes);
+    foreach ($tabs as $key => $label) {
+        $href = '/search/all?' . http_build_query(array_filter(array_merge(['q' => $q, 'scope' => $key, 'status' => $statusFilter], $returnQuery), static fn ($v): bool => $v !== ''));
+        echo '<a class="search-scope-tab' . ($scope === $key ? ' is-active' : '') . '" href="' . Cui::url($href) . '">' . CuiHtml::e($label) . '</a>';
+    }
+    echo '</nav>';
 }
-echo '</nav>';
 
 if ($q === '') {
     echo CuiEmpty::render('输入关键词开始全站搜索', '可搜索料号、需求编号、供应商名称、企业、项目、文件名或问题编号。');
@@ -97,7 +110,14 @@ if ($universal !== null && $q !== '') {
     echo '<div class="section-head"><h2>' . CuiHtml::e((string) ($universal['label'] ?? '全站')) . '结果</h2><span>' . count($items) . ' 条</span></div>';
     if ($items === []) {
         $backAction = '<a class="btn btn-primary" href="' . CuiHtml::e($backHref) . '">' . CuiHtml::e($backLabel) . '</a>';
-        echo CuiEmpty::render('没有找到匹配结果', '尝试更短的料号/编号，或切换到其它搜索范围。', $backAction);
+        $emptyHint = '尝试更短或更准确的关键词，或返回任务中心调整筛选。';
+        if ($fromTaskCenter && $scope === 'tasks') {
+            $allHref = '/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => 'all', 'return' => $returnPath], static fn ($v): bool => $v !== ''));
+            $backAction = '<div class="filter-actions"><a class="btn btn-primary" href="' . Cui::url($allHref) . '">搜全站</a>'
+                . '<a class="btn" href="' . CuiHtml::e($backHref) . '">返回任务中心</a></div>';
+            $emptyHint = '任务范围内没有找到匹配结果，可以尝试全站搜索。';
+        }
+        echo CuiEmpty::render($fromTaskCenter ? '没有找到匹配任务' : '没有找到匹配结果', $emptyHint, $backAction);
         $suggestions = array_values((array) ($universal['suggestions'] ?? []));
         if ($suggestions !== []) {
             echo '<div class="search-suggestions"><b>试试：</b>';
