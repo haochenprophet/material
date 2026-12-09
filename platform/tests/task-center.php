@@ -65,6 +65,12 @@ $sidebarLabels = [];
 foreach ($sidebar as $group) { foreach ($group['items'] as $item) { $sidebarLabels[$item['key']] = $item['label']; } }
 $check('任务中心页面存在聚合与筛选', str_contains($page, 'TaskCenterService') && str_contains($page, '按角色') && str_contains($page, '全站任务明细') && str_contains($page, '按职能') && str_contains($page, '按人员'));
 $check('任务中心接入搜索引擎', str_contains($page, '任务搜索引擎') && str_contains($page, "CuiSectionSearch::render('tasks'"));
+$searchPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/search-all.php');
+$sectionSearch = CuiSectionSearch::render('tasks', '李工', '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', '/task-center');
+$check('搜索页保留任务中心返回入口', str_contains($searchPage, '返回任务中心') && str_contains($searchPage, '$returnPath') && str_contains($searchPage, 'name="return"'));
+$check('任务搜索框携带返回路径', str_contains($sectionSearch, 'name="return" value="/task-center"') && str_contains($sectionSearch, 'name="scope" value="tasks"'));
+$emptySearch = (new TaskCenterService(new PDO('sqlite::memory:'), ['id' => 1, 'role' => 'admin']))->collect(['q' => '李工']);
+$check('任务中心可搜索演示人员李工', ($emptySearch['summary']['total'] ?? 0) >= 1);
 $check('主导航问题中心后加入任务中心', str_contains($header, '任务中心') && str_contains($header, '/task-center') && strpos($header, '问题中心') < strpos($header, '任务中心'));
 $check('侧栏加入任务中心', ($sidebarLabels['tasks'] ?? '') === '任务中心');
 $check('问题中心菜单加入任务中心', str_contains($tabs, '任务中心') && str_contains($tabs, '/issues/tasks') && str_contains($router, "'/issues/tasks'") && str_contains($router, "'/task-center'"));

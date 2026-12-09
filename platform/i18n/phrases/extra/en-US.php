@@ -1598,4 +1598,8 @@ return array (
   '跨任务内容、角色、职能、人员、项目、来源、状态检索' => 'Search across task content, role, function, person, project, source and status',
   '搜索任务 / 人员 / 职能 / 项目 / 来源' => 'Search tasks / people / functions / projects / sources',
   '搜索引擎会同时检索当前任务中心的全部来源和字段；下方筛选可继续按来源、角色、职能、人员、状态和截止日期收窄。' => 'The search engine covers every task-center source and field; use the filters below to narrow by source, role, function, person, status and due date.',
+  '返回任务中心' => 'Back to task center',
+  '返回上一页' => 'Back to previous page',
+  '任务搜索' => 'Task search',
+  '在任务中心的全部任务、角色、职能、人员、项目、来源和状态中检索；可继续按范围精确筛选。' => 'Search all task-center tasks, roles, functions, people, projects, sources and statuses; keep narrowing by scope.',
 );

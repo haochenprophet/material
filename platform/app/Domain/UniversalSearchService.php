@@ -641,7 +641,6 @@ final class UniversalSearchService
         }
         $out = [];
         foreach ((array) ($data['items'] ?? []) as $item) {
-            if ((bool) ($item['demo'] ?? false)) { continue; }
             $title = trim((string) ($item['title'] ?? ''));
             if ($title === '') { continue; }
             $subtitle = implode(' · ', array_values(array_filter([

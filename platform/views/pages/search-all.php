@@ -5,10 +5,15 @@ $q = trim((string) ($_GET['q'] ?? ''));
 $scope = (string) ($_GET['scope'] ?? 'all');
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $statusFilter = mb_substr(trim((string) ($_GET['status'] ?? '')), 0, 40);
-// 返回入口：优先回到来源页（Referer 只取站内路径，避免开放重定向），没有来源时回首页。
-$backHref = '/';
+// 返回入口：优先显式 return（任务中心搜索框），其次站内 Referer，避免开放重定向。
+$returnPath = trim((string) ($_GET['return'] ?? ''));
+$returnPath = $returnPath !== '' ? Cui::safeInternalPath($returnPath, '') : '';
+if ($returnPath === '' && $scope === 'tasks') { $returnPath = '/task-center'; }
+$explicitReturn = $returnPath !== '';
+$backHref = $explicitReturn ? $returnPath : '/';
+$backLabel = $explicitReturn ? '返回任务中心' : '返回上一页';
 $referer = trim((string) ($_SERVER['HTTP_REFERER'] ?? ''));
-if ($referer !== '') {
+if ($referer !== '' && !$explicitReturn) {
     $ref = parse_url($referer);
     $selfHost = preg_replace('/:\d+$/', '', strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''))) ?? '';
     if (is_array($ref)
@@ -36,11 +41,23 @@ if (Database::configured()) {
     }
 }
 
-echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '全站搜索']]);
+$searchLabel = $scope === 'tasks' ? '任务搜索' : '全站搜索';
+$searchSubtitle = $scope === 'tasks'
+    ? '在任务中心的全部任务、角色、职能、人员、项目、来源和状态中检索；可继续按范围精确筛选。'
+    : '一次检索物料、需求、供应商、企业、项目、文件与问题；按范围可继续精确筛选。';
+$crumbs = [['label' => '首页', 'href' => '/']];
+if ($explicitReturn && $scope === 'tasks') {
+    $crumbs[] = ['label' => '任务中心', 'href' => $returnPath];
+}
+$crumbs[] = ['label' => $searchLabel];
+echo CuiBreadcrumb::render($crumbs);
 echo CuiPageHeader::render([
-    'title' => $q !== '' ? '全站搜索：' . $q : '全站搜索',
-    'subtitle' => '一次检索物料、需求、供应商、企业、项目、文件与问题；按范围可继续精确筛选。',
-    'actions' => [CuiButton::render(['label' => '精准物料搜索', 'icon' => 'search', 'href' => '/search' . ($q !== '' ? '?q=' . rawurlencode($q) : '')])],
+    'title' => $q !== '' ? $searchLabel . '：' . $q : $searchLabel,
+    'subtitle' => $searchSubtitle,
+    'actions' => [
+        CuiButton::render(['label' => $backLabel, 'icon' => 'back', 'href' => $backHref]),
+        CuiButton::render(['label' => '精准物料搜索', 'icon' => 'search', 'href' => '/search' . ($q !== '' ? '?q=' . rawurlencode($q) : '')]),
+    ],
 ]);
 if ($notice !== '') { echo '<div class="alert alert-error">' . CuiHtml::e($notice) . '</div>'; }
 
@@ -48,6 +65,9 @@ echo '<form class="app-search app-search-page" action="' . Cui::url('/search/all
 echo Cui::icon('search');
 echo '<input type="search" class="input" name="q" value="' . CuiHtml::e($q) . '" placeholder="' . CuiHtml::e(te('nav.global_search')) . '" aria-label="' . CuiHtml::e(te('nav.global_search')) . '" autofocus>';
 echo '<input type="hidden" name="scope" value="' . CuiHtml::e($scope) . '">';
+if ($explicitReturn) {
+    echo '<input type="hidden" name="return" value="' . CuiHtml::e($returnPath) . '">';
+}
 if ($scope !== 'all') {
     echo '<input class="input" name="status" value="' . CuiHtml::e($statusFilter) . '" placeholder="状态筛选（可选）" aria-label="状态筛选">';
 }
@@ -56,8 +76,10 @@ echo '</form>';
 
 echo '<nav class="search-scope-tabs" aria-label="搜索范围">';
 $tabs = ['all' => '全部'] + array_map(static fn (array $meta): string => (string) $meta['label'], $scopes);
+$returnQuery = $explicitReturn ? ['return' => $returnPath] : [];
 foreach ($tabs as $key => $label) {
-    echo '<a class="search-scope-tab' . ($scope === $key ? ' is-active' : '') . '" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $key, 'status' => $statusFilter], static fn ($v): bool => $v !== ''))) . '">' . CuiHtml::e($label) . '</a>';
+    $href = '/search/all?' . http_build_query(array_filter(array_merge(['q' => $q, 'scope' => $key, 'status' => $statusFilter], $returnQuery), static fn ($v): bool => $v !== ''));
+    echo '<a class="search-scope-tab' . ($scope === $key ? ' is-active' : '') . '" href="' . Cui::url($href) . '">' . CuiHtml::e($label) . '</a>';
 }
 echo '</nav>';
 
@@ -67,20 +89,21 @@ if ($q === '') {
     echo '<div class="alert alert-warn">' . CuiHtml::e((string) $universal['error']) . '</div>';
 }
 if ($q !== '' && $universal === null) {
-    $backAction = '<a class="btn btn-primary" href="' . CuiHtml::e($backHref) . '">' . te('search.back') . '</a>';
+    $backAction = '<a class="btn btn-primary" href="' . CuiHtml::e($backHref) . '">' . CuiHtml::e($backLabel) . '</a>';
     echo CuiEmpty::render('搜索暂不可用，请稍后重试', '当前搜索服务不可用，你可以返回上一页继续浏览。', $backAction);
 }
 if ($universal !== null && $q !== '') {
     $items = (array) ($universal['items'] ?? []);
     echo '<div class="section-head"><h2>' . CuiHtml::e((string) ($universal['label'] ?? '全站')) . '结果</h2><span>' . count($items) . ' 条</span></div>';
     if ($items === []) {
-        $backAction = '<a class="btn btn-primary" href="' . CuiHtml::e($backHref) . '">' . te('search.back') . '</a>';
+        $backAction = '<a class="btn btn-primary" href="' . CuiHtml::e($backHref) . '">' . CuiHtml::e($backLabel) . '</a>';
         echo CuiEmpty::render('没有找到匹配结果', '尝试更短的料号/编号，或切换到其它搜索范围。', $backAction);
         $suggestions = array_values((array) ($universal['suggestions'] ?? []));
         if ($suggestions !== []) {
             echo '<div class="search-suggestions"><b>试试：</b>';
             foreach ($suggestions as $suggestion) {
-                echo '<a class="search-suggestion" href="' . Cui::url('/search/all?' . http_build_query(['q' => (string) $suggestion, 'scope' => $scope, 'status' => $statusFilter])) . '">' . CuiHtml::e((string) $suggestion) . '</a>';
+                $suggestHref = '/search/all?' . http_build_query(array_filter(array_merge(['q' => (string) $suggestion, 'scope' => $scope, 'status' => $statusFilter], $returnQuery), static fn ($v): bool => $v !== ''));
+                echo '<a class="search-suggestion" href="' . Cui::url($suggestHref) . '">' . CuiHtml::e((string) $suggestion) . '</a>';
             }
             echo '</div>';
         }
@@ -114,11 +137,13 @@ if ($universal !== null && $q !== '') {
     if ($pages > 1) {
         echo '<nav class="search-pager" aria-label="搜索结果分页">';
         if ($page > 1) {
-            echo '<a class="link" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $scope, 'status' => $statusFilter, 'page' => $page - 1], static fn ($v): bool => $v !== ''))) . '">上一页</a>';
+            $prevHref = '/search/all?' . http_build_query(array_filter(array_merge(['q' => $q, 'scope' => $scope, 'status' => $statusFilter, 'page' => $page - 1], $returnQuery), static fn ($v): bool => $v !== ''));
+            echo '<a class="link" href="' . Cui::url($prevHref) . '">上一页</a>';
         }
         echo '<span>第 ' . $page . ' / ' . $pages . ' 页 · 共 ' . (int) ($universal['total'] ?? 0) . ' 条</span>';
         if (!empty($universal['has_more'])) {
-            echo '<a class="link" href="' . Cui::url('/search/all?' . http_build_query(array_filter(['q' => $q, 'scope' => $scope, 'status' => $statusFilter, 'page' => $page + 1], static fn ($v): bool => $v !== ''))) . '">下一页</a>';
+            $nextHref = '/search/all?' . http_build_query(array_filter(array_merge(['q' => $q, 'scope' => $scope, 'status' => $statusFilter, 'page' => $page + 1], $returnQuery), static fn ($v): bool => $v !== ''));
+            echo '<a class="link" href="' . Cui::url($nextHref) . '">下一页</a>';
         }
         echo '</nav>';
     }

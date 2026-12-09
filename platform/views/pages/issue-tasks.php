@@ -72,6 +72,10 @@ echo '<style>
 
 $taskCenterPath = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/issues/tasks', PHP_URL_PATH) ?: '/issues/tasks');
 $taskCenterTopLevel = str_starts_with($taskCenterPath, '/task-center');
+$taskCenterBase = $taskCenterTopLevel ? '/task-center' : '/issues/tasks';
+$taskCenterReturn = $taskCenterBase;
+$taskCenterQuery = trim((string) ($_SERVER['QUERY_STRING'] ?? ''));
+if ($taskCenterQuery !== '') { $taskCenterReturn .= '?' . $taskCenterQuery; }
 echo $taskCenterTopLevel
     ? CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '任务中心']])
     : CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => '任务中心']]);
@@ -91,15 +95,15 @@ if (!empty($data['demo'])) {
 }
 echo '<div class="task-center-intro"><div><b>' . ($isAdmin ? '全站任务视图' : '我的任务视图') . '</b><p>' . ($isAdmin ? '管理员视角汇聚所有角色、职能和人员；可使用来源、角色、职能、人员、截止筛选聚焦。' : '仅展示与当前角色或本人相关的任务；管理员可查看全站。') . '</p></div><div class="task-center-sources">';
 foreach ((array) $data['sources'] as $source => $count) {
-    echo '<a class="chip" href="' . Cui::url('/issues/tasks?' . http_build_query(['source' => $source])) . '">' . CuiHtml::e((string) $source) . ' · ' . (int) $count . '</a>';
+    echo '<a class="chip" href="' . Cui::url($taskCenterBase . '?' . http_build_query(['source' => $source])) . '">' . CuiHtml::e((string) $source) . ' · ' . (int) $count . '</a>';
 }
 echo '</div></div>';
 
 echo '<section class="service-panel task-center-search"><div class="section-head"><h2>任务搜索引擎</h2><span>跨任务内容、角色、职能、人员、项目、来源、状态检索</span></div>';
-echo CuiSectionSearch::render('tasks', $filters['q'], '搜索任务 / 人员 / 职能 / 项目 / 来源');
+echo CuiSectionSearch::render('tasks', $filters['q'], '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', $taskCenterReturn);
 echo '<p class="hint">搜索引擎会同时检索当前任务中心的全部来源和字段；下方筛选可继续按来源、角色、职能、人员、状态和截止日期收窄。</p>';
 echo '</section>';
-echo '<form method="get" action="' . Cui::url('/issues/tasks') . '" class="cat-filter">';
+echo '<form method="get" action="' . Cui::url($taskCenterBase) . '" class="cat-filter">';
 echo '<div class="filter-group"><label for="task-center-q">搜索</label><input id="task-center-q" class="input" name="q" value="' . CuiHtml::e($filters['q']) . '" placeholder="任务 / 项目 / 人员 / 职能"></div>';
 echo '<div class="filter-group"><label for="task-center-source">来源</label><select id="task-center-source" class="input" name="source"><option value="">全部来源</option>';
 foreach ((array) $data['sources'] as $source => $count) { echo '<option value="' . CuiHtml::e((string) $source) . '"' . ($filters['source'] === (string) $source ? ' selected' : '') . '>' . CuiHtml::e((string) $source) . ' (' . (int) $count . ')</option>'; }
@@ -113,7 +117,7 @@ echo '<div class="filter-group"><label for="task-center-due">截止</label><sele
 echo '<div class="filter-group"><label for="task-center-status">状态</label><select id="task-center-status" class="input" name="status"><option value="">全部状态</option>';
 foreach ($statusOptions as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($filters['status'] === $key ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
 echo '</select></div>';
-echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) . '<a class="btn" href="' . Cui::url('/issues/tasks') . '">重置</a></div>';
+echo '<div class="filter-actions">' . CuiButton::render(['label' => '筛选', 'variant' => 'primary', 'type' => 'submit']) . '<a class="btn" href="' . Cui::url($taskCenterBase) . '">重置</a></div>';
 echo '</form>';
 
 echo '<div class="kpis">';
@@ -124,11 +128,11 @@ echo CuiKpi::render((string) $summary['people'], '涉及人员', '负责人 / �
 echo CuiKpi::render((string) $summary['roles'] . ' / ' . $summary['functions'], '角色 / 职能', '整合维度');
 echo '</div>';
 
-$renderBucket = static function (array $rows, string $label, string $filterKey): string {
+$renderBucket = static function (array $rows, string $label, string $filterKey) use ($taskCenterBase): string {
     if ($rows === []) { return '<p class="muted">暂无数据。</p>'; }
     $html = '<table><thead><tr><th>' . CuiHtml::e($label) . '</th><th>任务</th><th>未完成</th><th>逾期</th><th>人员</th></tr></thead><tbody>';
     foreach (array_slice($rows, 0, 30, true) as $key => $row) {
-        $href = '/issues/tasks?' . http_build_query([$filterKey => (string) $key]);
+        $href = $taskCenterBase . '?' . http_build_query([$filterKey => (string) $key]);
         $html .= '<tr><td><a href="' . Cui::url($href) . '"><b>' . CuiHtml::e((string) $key) . '</b></a><span class="muted"> ' . CuiHtml::e((string) ($row['roles_count'] ?? '')) . '</span></td><td>' . (int) $row['total'] . '</td><td>' . (int) $row['open'] . '</td><td>' . (int) $row['overdue'] . '</td><td>' . (int) ($row['people_count'] ?? 0) . '</td></tr>';
     }
     return $html . '</tbody></table>';
