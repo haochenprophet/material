@@ -685,6 +685,22 @@ final class StoreManagementService
         }
     }
 
+    /** @return int|null 店铺可联系的用户 ID（优先店主/卖家）。 */
+    public function contactUserId(int $storeId): ?int
+    {
+        try {
+            $stmt = $this->pdo->prepare(
+                "SELECT om.user_id FROM store s JOIN org_member om ON om.org_id=s.org_id
+                 WHERE s.id=? AND om.status='active' ORDER BY om.id LIMIT 1"
+            );
+            $stmt->execute([$storeId]);
+            $uid = $stmt->fetchColumn();
+            return $uid !== false ? (int) $uid : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

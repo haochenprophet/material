@@ -16,6 +16,7 @@ $q = trim((string) ($_GET['q'] ?? ''));
 $cat = max(0, (int) ($_GET['cat'] ?? 0));
 $categories = [];
 $reviewSummary = ['total' => 0, 'average' => 0.0, 'distribution' => [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0]];
+$contactUserId = null;
 if (Database::configured()) {
     $repo = new PdoStoreRepository(Database::pdo());
     $store = $repo->findBySlug((string) ($slug ?? ''));
@@ -34,6 +35,7 @@ if (Database::configured()) {
             $followState = $storeOps->followState((int) $store['id'], (int) (Auth::id() ?? 0));
             $categories = $storeOps->categories((int) $store['id']);
             $reviewSummary = $storeOps->reviewSummary((int) $store['id']);
+            $contactUserId = $storeOps->contactUserId((int) $store['id']);
             $featured = $storeOps->featured((int) $store['id'], 8);
             foreach ($featured as $f) { $featuredIds[(int) $f['listing_id']] = true; }
             if ($featuredIds !== []) {
@@ -134,6 +136,8 @@ require PLATFORM_PATH . '/views/components/interaction-bar.php';
 if (Auth::check() && Auth::id() !== null) {
     echo '<form method="post" action="' . Cui::url('/shop/' . rawurlencode((string) ($slug ?? '')) . '/follow') . '" style="display:inline-block;margin:6px 0">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit" aria-pressed="' . ($followState['following'] ? 'true' : 'false') . '">关注</button> <span class="small muted">' . (int) $followState['count'] . '</span></form>';
 }
+$contactHref = $contactUserId !== null ? '/messages?to=' . $contactUserId . '&contact=seller' : '/messages?contact=seller';
+echo '<span style="display:inline-block;margin-left:6px">' . CuiButton::render(['label' => '消息', 'icon' => 'chat', 'href' => $contactHref]) . '</span>';
 $shopNotice = Cui::flash('shop_notice');
 $shopError = Cui::flash('shop_error');
 if ($shopNotice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($shopNotice) . '</div>'; }
