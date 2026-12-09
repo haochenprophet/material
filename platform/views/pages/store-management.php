@@ -75,6 +75,7 @@ echo CuiPageHeader::render([
         CuiButton::render(['label' => '店铺订单', 'icon' => 'list', 'href' => '/seller/store/orders']),
         CuiButton::render(['label' => '店铺履约', 'icon' => 'box', 'href' => '/seller/store/fulfillment']),
         CuiButton::render(['label' => '店铺售后', 'icon' => 'alert', 'href' => '/seller/store/after-sales']),
+        CuiButton::render(['label' => '店铺库存', 'icon' => 'box', 'href' => '/seller/store/inventory']),
         CuiButton::render(['label' => '提报物料', 'variant' => 'primary', 'href' => '/seller/listings/new']),
         CuiButton::render(['label' => '卖家工作台', 'href' => '/seller']),
     ],

@@ -391,6 +391,35 @@ final class StoreManagementService
         return array_values($out);
     }
 
+    /** @return array<int,array<string,mixed>> 店铺库存列表。 */
+    public function inventory(int $storeId, int $limit = 100): array
+    {
+        try {
+            $limit = max(1, min(200, $limit));
+            $stmt = $this->pdo->prepare(
+                'SELECT l.id,l.title,l.price,l.quantity,l.status,l.grade,m.part_number,m.name AS material_name
+                 FROM listing l LEFT JOIN material m ON m.id=l.material_id
+                 WHERE l.store_id=? AND l.deleted_at IS NULL AND l.status IN (\'listed\',\'paused\',\'sold_out\')
+                 ORDER BY CASE WHEN l.quantity<=0 THEN 0 WHEN l.quantity<10 THEN 1 ELSE 2 END, l.id DESC LIMIT ' . $limit
+            );
+            $stmt->execute([$storeId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    public function updateStock(int $storeId, int $listingId, int $quantity): bool
+    {
+        $quantity = max(0, min(100000000, $quantity));
+        $stmt = $this->pdo->prepare('SELECT id FROM listing WHERE id=? AND store_id=? AND deleted_at IS NULL LIMIT 1');
+        $stmt->execute([$listingId, $storeId]);
+        if ((int) ($stmt->fetchColumn() ?: 0) < 1) { throw new InvalidArgumentException('只能修改本店物料库存'); }
+        $stmt = $this->pdo->prepare('UPDATE listing SET quantity=?,updated_at=CURRENT_TIMESTAMP(3) WHERE id=? AND store_id=?');
+        $stmt->execute([$quantity, $listingId, $storeId]);
+        return $stmt->rowCount() > 0;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {
