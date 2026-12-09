@@ -1649,4 +1649,10 @@ return array (
   '点击筛选逾期' => 'Show overdue tasks',
   '点击筛选已指派' => 'Show assigned tasks',
   '点击查看归类' => 'View grouping',
+  '任务看板' => 'Task board',
+  '按角色 / 职能 / 人员归类统计' => 'Grouped by role / function / person',
+  '展开' => 'Expand',
+  '收起' => 'Collapse',
+  '点击下方归类行可继续筛选任务' => 'Click a grouped row below to filter tasks',
+  '隐藏任务看板' => 'Hide task board',
 );

@@ -106,6 +106,7 @@ $demoNoticePos = strpos($page, "echo '<div class=\"task-center-demo\">");
 $check('任务中心搜索条简化并位于演示提示上方', str_contains($page, 'task-center-searchbar') && str_contains($page, "CuiSectionSearch::render('tasks'") && !str_contains($page, '任务搜索引擎') && $searchbarPos !== false && $demoNoticePos !== false && $searchbarPos < $demoNoticePos);
 $check('任务中心搜索条与提示条同宽、布局对齐', !str_contains($page, 'max-width:820px') && str_contains($page, '.task-center-searchbar .section-search{width:100%') && str_contains($page, '.task-center .kpis{grid-template-columns:repeat(5'));
 $check('KPI 卡片可点击筛选任务', str_contains($page, 'kpi-link') && str_contains($page, "state' => 'open") && str_contains($page, "due' => 'overdue") && str_contains($page, "assigned' => '1") && str_contains($page, 'id="task-groups"') && str_contains($page, 'aria-current="page"'));
+$check('任务看板默认折叠且可展开/隐藏', str_contains($page, 'class="task-board"') && str_contains($page, 'id="taskBoard"') && str_contains($page, '$boardOpen') && str_contains($page, '#taskBoard') && str_contains($page, 'data-task-board-close') && str_contains($page, '任务看板'));
 $check('任务中心逾期状态高亮', str_contains($page, 'task-center-status-overdue') && str_contains($page, 'task-overdue') && str_contains($page, "item['overdue']"));
 $detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-detail.php');
 $editPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-edit.php');

@@ -19,6 +19,7 @@ $filters = [
     'state' => trim((string) ($_GET['state'] ?? '')),
     'assigned' => trim((string) ($_GET['assigned'] ?? '')),
 ];
+$boardOpen = (string) ($_GET['board'] ?? '') === '1';
 $data = [
     'items' => [], 'summary' => ['total' => 0, 'open' => 0, 'overdue' => 0, 'unassigned' => 0, 'people' => 0, 'roles' => 0, 'functions' => 0],
     'by_role' => [], 'by_function' => [], 'by_person' => [], 'sources' => [], 'demo' => false,
@@ -87,6 +88,20 @@ echo '<style>
 .task-center .kpi-link .kpi-hint{display:block;font-size:9.5px;color:#94a3b8;margin-top:2px}
 .task-center .kpi-link.is-active .kpi-hint{color:#0066cc}
 #task-groups{scroll-margin-top:88px}
+.task-board{background:#fff;border:1px solid #e5e5ea;border-radius:12px;overflow:hidden}
+.task-board>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#f8fbff;transition:background .15s}
+.task-board>summary::-webkit-details-marker{display:none}
+.task-board>summary:hover{background:#f0f7ff}
+.task-board-toggle-copy{display:flex;align-items:center;gap:8px;min-width:0}
+.task-board-toggle-copy b{font-size:13px;color:#1e293b}
+.task-board-toggle-copy small{font-size:10px;color:#94a3b8}
+.task-board-caret{display:inline-flex;align-items:center;gap:5px;color:#0066cc;font-size:10.5px;font-weight:700;white-space:nowrap}
+.task-board-caret:after{content:"▾";font-size:13px;line-height:1;transition:transform .15s}
+.task-board[open] .task-board-caret:after{transform:rotate(180deg)}
+.task-board-body{padding:12px 14px 14px;border-top:1px solid #eef2f7}
+.task-board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 9px;color:#94a3b8;font-size:10.5px}
+.task-board-toolbar .btn{min-height:28px;font-size:10.5px}
+.task-board .task-center-grid{margin:0}
 .task-center .task-center-demo{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:10px;padding:9px 12px;font-size:11.5px}
 .task-center-searchbar{width:100%;padding:0}
 .task-center-searchbar .section-search{width:100%;max-width:none;box-sizing:border-box;margin:0;background:#fff;border:1px solid #e5e5ea;border-radius:10px;padding:7px 9px;box-shadow:0 1px 2px rgba(15,23,42,.025)}
@@ -130,6 +145,7 @@ echo '</div></div>';
 echo '<form method="get" action="' . Cui::url($taskCenterBase) . '" class="cat-filter">';
 if ($filters['state'] !== '') { echo '<input type="hidden" name="state" value="' . CuiHtml::e($filters['state']) . '">'; }
 if ($filters['assigned'] !== '') { echo '<input type="hidden" name="assigned" value="' . CuiHtml::e($filters['assigned']) . '">'; }
+if ($boardOpen) { echo '<input type="hidden" name="board" value="1">'; }
 echo '<div class="filter-group"><label for="task-center-q">搜索</label><input id="task-center-q" class="input" name="q" value="' . CuiHtml::e($filters['q']) . '" placeholder="任务 / 项目 / 人员 / 职能"></div>';
 echo '<div class="filter-group"><label for="task-center-source">来源</label><select id="task-center-source" class="input" name="source"><option value="">全部来源</option>';
 foreach ((array) $data['sources'] as $source => $count) { echo '<option value="' . CuiHtml::e((string) $source) . '"' . ($filters['source'] === (string) $source ? ' selected' : '') . '>' . CuiHtml::e((string) $source) . ' (' . (int) $count . ')</option>'; }
@@ -168,7 +184,8 @@ $groupsParams = [];
 foreach (['q', 'source', 'role', 'function', 'person'] as $key) {
     if (($filters[$key] ?? '') !== '') { $groupsParams[$key] = $filters[$key]; }
 }
-$groupsHref = $taskCenterBase . ($groupsParams === [] ? '' : '?' . http_build_query($groupsParams)) . '#task-groups';
+$groupsParams['board'] = '1';
+$groupsHref = $taskCenterBase . ($groupsParams === [] ? '' : '?' . http_build_query($groupsParams)) . '#taskBoard';
 echo '<div class="kpis">';
 echo $kpiCard((string) $summary['total'], '任务总数', '全站事务', $taskCenterBase, $taskCenterFiltersActive, '点击查看全部');
 echo $kpiCard((string) $summary['open'], '未完成', '待办 / 进行 / 验收', $kpiHref(['state' => 'open']), $filters['state'] === 'open', '点击筛选未完成');
@@ -186,11 +203,14 @@ $renderBucket = static function (array $rows, string $label, string $filterKey) 
     }
     return $html . '</tbody></table>';
 };
+echo '<details class="task-board" id="taskBoard"' . ($boardOpen ? ' open' : '') . '>';
+echo '<summary><span class="task-board-toggle-copy"><b>任务看板</b><small>按角色 / 职能 / 人员归类统计</small></span><span class="task-board-caret">' . ($boardOpen ? '收起' : '展开') . '</span></summary>';
+echo '<div class="task-board-body"><div class="task-board-toolbar"><span>点击下方归类行可继续筛选任务</span><button type="button" class="btn btn-sm" data-task-board-close>隐藏任务看板</button></div>';
 echo '<div class="task-center-grid" id="task-groups">';
 echo '<section class="task-center-card"><h2>按角色</h2><p>买家 / 卖家 / 商家 / 企业 / 研发 / 平台</p>' . $renderBucket((array) $data['by_role'], '角色', 'role') . '</section>';
 echo '<section class="task-center-card"><h2>按职能</h2><p>EE / ME / 采购 / 质量 / 财务 / 项目管理</p>' . $renderBucket((array) $data['by_function'], '职能', 'function') . '</section>';
 echo '<section class="task-center-card"><h2>按人员</h2><p>每个人的任务负载与逾期情况</p>' . $renderBucket((array) $data['by_person'], '人员', 'person') . '</section>';
-echo '</div>';
+echo '</div></div></details>';
 
 echo '<section class="service-panel task-center-table"><div class="section-head"><h2>全站任务明细</h2><span>' . count($data['items']) . ' 条 · 按逾期 / 截止 / 优先级排序</span></div>';
 if ($data['items'] === []) {
@@ -233,4 +253,8 @@ echo '<script nonce="' . CuiHtml::e(Cui::cspNonce()) . '">'
     . 'tr.classList.add("task-row-clickable");'
     . 'tr.addEventListener("click",function(e){if(e.target.closest("a,button,form,input,select,textarea"))return;window.location.href=a.href;});'
     . '});'
+    . '(function(){var board=document.getElementById("taskBoard");if(!board)return;var summary=board.querySelector("summary");var caret=board.querySelector(".task-board-caret");'
+    . 'board.addEventListener("toggle",function(){if(caret)caret.textContent=board.open?"收起":"展开";});'
+    . 'board.querySelectorAll("[data-task-board-close]").forEach(function(btn){btn.addEventListener("click",function(){board.open=false;if(summary)summary.focus();});});'
+    . '})();'
     . '</script>';
