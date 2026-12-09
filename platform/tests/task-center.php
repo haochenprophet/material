@@ -91,6 +91,9 @@ $check('任务中心接入搜索引擎', str_contains($page, '任务搜索引擎
 $check('任务中心逾期状态高亮', str_contains($page, 'task-center-status-overdue') && str_contains($page, 'task-overdue') && str_contains($page, "item['overdue']"));
 $detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-detail.php');
 $check('任务详情页支持编辑与 Trace', str_contains($detail, 'name="action" value="update"') && str_contains($detail, 'name="action" value="add_trace"') && str_contains($detail, '<video controls') && str_contains($detail, 'type="file" name="media[]"'));
+$traceTitlePos = strpos($detail, '任务 Trace');
+$addTracePos = strpos($detail, '＋ 添加 Trace');
+$check('添加 Trace 按钮移动到任务 Trace 标题后', $traceTitlePos !== false && $addTracePos !== false && $addTracePos > $traceTitlePos && str_contains($detail, 'id="traceComposer"') && str_contains($detail, 'id="taskEdit"') && str_contains($detail, '快速编辑'));
 $searchPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/search-all.php');
 $sectionSearch = CuiSectionSearch::render('tasks', '李工', '搜索任务 / 人员 / 职能 / 项目 / 来源', '/search/all', '/task-center');
 $check('搜索页保留任务中心返回入口', str_contains($searchPage, '返回任务中心') && str_contains($searchPage, '$returnPath') && str_contains($searchPage, 'name="return"'));

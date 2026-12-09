@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * 任务中心 · 任务详情 / Trace 追踪。
- * 支持编辑任务状态、等级、进展、归属、截止时间，并以时间线记录文字/图片/视频/文件证据。
+ * 布局：任务摘要 + 左侧 Trace 时间线 + 右侧快速编辑；添加 Trace 按钮位于 Trace 标题后。
  */
 $viewer = Auth::user() ?? [];
 $taskId = trim((string) ($_GET['id'] ?? ''));
@@ -33,61 +33,85 @@ $priorityKey = (string) ($task['priority'] ?? 'normal');
 $isOverdue = !empty($task['overdue']);
 
 echo '<style>
-.task-detail-page{display:flex;flex-direction:column;gap:14px}
-.task-detail-card{background:#fff;border:1px solid #e5e5ea;border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
-.task-detail-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 14px}
-.task-detail-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#6e6e73;font-size:12px}
-.task-detail-what{margin:0 0 16px;padding:11px 13px;border:1px solid #e7edf5;border-radius:12px;background:#f8fbff;color:#334155;font-size:12.5px;line-height:1.7}
-.task-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;border-top:1px dashed #e2e8f0;padding-top:16px}
-.task-detail-field{min-width:0}
-.task-detail-field dt{margin:0 0 3px;color:#94a3b8;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-.task-detail-field dd{margin:0;color:#1d1d1f;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
-.task-detail-field dd .task-sub{display:block;color:#94a3b8;font-size:10.5px;margin-top:2px}
-.task-detail-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #f0f2f5}
-.task-detail-footer .hint{margin:0;color:#94a3b8;font-size:11px}
-.task-detail-alert{padding:10px 13px;border-radius:12px;font-size:12px;font-weight:650}
+.task-detail-page{display:flex;flex-direction:column;gap:12px;max-width:1440px}
+.task-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.52fr);gap:22px;padding:20px 22px;background:#fff;border:1px solid #e6eaf0;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.035)}
+.task-hero-main{min-width:0}
+.task-hero-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.task-hero-desc{margin:9px 0 0;color:#475569;font-size:13px;line-height:1.72;max-width:78ch}
+.task-hero-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.task-hero-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #e6edf5;border-radius:7px;background:#f8fbff;color:#64748b;font-size:10.5px;white-space:nowrap}
+.task-hero-chip b{color:#334155;font-weight:700}
+.task-progress-row{display:flex;align-items:center;gap:9px;margin-top:14px;max-width:520px}
+.task-progress-row span{color:#94a3b8;font-size:10.5px;white-space:nowrap}
+.task-progress-row .bar{height:7px;border-radius:999px;background:#eef2f7;flex:1;overflow:hidden}
+.task-progress-row .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0071e3,#42a5f5)}
+.task-progress-row b{min-width:34px;text-align:right;color:#334155;font-size:11.5px}
+.task-hero-side{align-self:start;border-left:1px solid #edf1f6;padding-left:20px}
+.task-hero-side dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0}
+.task-hero-side dt{margin:0 0 2px;color:#94a3b8;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.task-hero-side dd{margin:0;color:#1e293b;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.task-hero-side .overdue{color:#dc2626;font-weight:800}
+.task-detail-alert{padding:9px 12px;border-radius:10px;font-size:12px;font-weight:650}
 .task-detail-alert.is-overdue{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
-.task-detail-alert.is-ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
 .task-detail-alert.is-error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
 .task-detail-alert.is-notice{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
-.task-detail-progress{display:flex;align-items:center;gap:10px;margin-top:12px}
-.task-detail-progress .bar{height:8px;border-radius:999px;background:#eff2f7;flex:1;overflow:hidden}
-.task-detail-progress .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0071e3,#42a5f5)}
-.task-detail-progress b{min-width:36px;text-align:right;font-size:12px;color:#334155}
-.task-edit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px}
-.task-edit-grid label{display:flex;flex-direction:column;gap:5px;min-width:0;color:#64748b;font-size:11px;font-weight:700}
-.task-edit-grid label.is-wide{grid-column:span 2}
-.task-edit-grid .input{width:100%;box-sizing:border-box}
-.task-edit-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
-.task-trace-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.task-trace-head h2{margin:0;font-size:16px}
-.task-trace-head p{margin:3px 0 0;color:#94a3b8;font-size:11px}
-.task-trace-timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
-.task-trace-item{position:relative;display:flex;gap:12px;padding:0 0 18px 0}
-.task-trace-item:before{content:"";position:absolute;left:16px;top:32px;bottom:0;width:1px;background:#e2e8f0}
+.task-workspace{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:12px;align-items:start}
+.task-panel{background:#fff;border:1px solid #e6eaf0;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.03);min-width:0}
+.task-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.task-panel-head h2{margin:0;font-size:15px;color:#1e293b}
+.task-panel-head p{margin:3px 0 0;color:#94a3b8;font-size:10.5px;line-height:1.55}
+.task-panel-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.task-count{display:inline-flex;padding:3px 8px;border-radius:999px;background:#f1f5f9;color:#64748b;font-size:10px;font-weight:700}
+.task-trace-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.task-trace-item{position:relative;display:flex;gap:10px;padding:0 0 14px 0}
+.task-trace-item:before{content:"";position:absolute;left:14px;top:29px;bottom:0;width:1px;background:#e6edf5}
 .task-trace-item:last-child{padding-bottom:0}
 .task-trace-item:last-child:before{display:none}
-.task-trace-avatar{position:relative;z-index:1;flex:0 0 33px;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#eef5ff;color:#0066cc;font-weight:800;font-size:12px;border:1px solid #dbeafe}
-.task-trace-body{min-width:0;flex:1;background:#fbfdff;border:1px solid #e8eef7;border-radius:12px;padding:10px 12px}
-.task-trace-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#94a3b8;font-size:10.5px;margin-bottom:5px}
-.task-trace-meta b{color:#334155;font-size:11.5px}
-.task-trace-type{display:inline-flex;padding:2px 7px;border-radius:999px;background:#eef2ff;color:#4338ca;font-size:9.5px;font-weight:700}
-.task-trace-text{margin:0;color:#334155;font-size:12.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-.task-trace-transition{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.task-trace-media{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
-.task-trace-media a,.task-trace-media video{display:block;border-radius:9px;overflow:hidden;border:1px solid #e2e8f0;background:#fff}
-.task-trace-media img{display:block;width:100%;height:110px;object-fit:cover}
-.task-trace-media video{width:100%;max-height:180px;background:#0f172a}
-.task-trace-media .file{display:flex;align-items:center;justify-content:center;min-height:64px;padding:8px;color:#0066cc;font-size:11px;text-align:center;overflow-wrap:anywhere}
-.task-trace-form{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #eef2f7}
-.task-trace-form textarea{width:100%;box-sizing:border-box;min-height:74px;resize:vertical}
-.task-trace-form-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.task-trace-form-row .input[type=file]{max-width:100%;font-size:11px}
-.task-trace-empty{padding:20px;text-align:center;border:1px dashed #cbd5e1;border-radius:12px;background:#f8fafc;color:#64748b;font-size:12px}
+.task-trace-avatar{position:relative;z-index:1;flex:0 0 29px;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#eef5ff;color:#0066cc;font-weight:800;font-size:11px;border:1px solid #dbeafe}
+.task-trace-body{min-width:0;flex:1;border:1px solid #edf1f6;border-radius:10px;padding:9px 11px;background:#fcfdff}
+.task-trace-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#94a3b8;font-size:10px;margin-bottom:4px}
+.task-trace-meta b{color:#334155;font-size:11px}
+.task-trace-type{display:inline-flex;padding:1px 6px;border-radius:999px;background:#eef2ff;color:#4338ca;font-size:9px;font-weight:700}
+.task-trace-text{margin:0;color:#334155;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.task-trace-transition{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.task-trace-transition .chip{font-size:9.5px;padding:2px 7px}
+.task-trace-media{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:8px}
+.task-trace-media a,.task-trace-media video{display:block;border-radius:7px;overflow:hidden;border:1px solid #e2e8f0;background:#fff}
+.task-trace-media img{display:block;width:100%;height:92px;object-fit:cover}
+.task-trace-media video{width:100%;max-height:150px;background:#0f172a}
+.task-trace-media .file{display:flex;align-items:center;justify-content:center;min-height:52px;padding:7px;color:#0066cc;font-size:10.5px;text-align:center;overflow-wrap:anywhere}
+.task-trace-empty{padding:18px;text-align:center;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc;color:#64748b;font-size:11.5px}
+.trace-composer{margin-top:14px;border-top:1px solid #eef2f7;padding-top:12px}
+.trace-composer summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;color:#334155;font-size:12px;font-weight:700;padding:7px 9px;border:1px solid #e6edf5;border-radius:8px;background:#f8fbff}
+.trace-composer summary::-webkit-details-marker{display:none}
+.trace-composer summary:after{content:"＋";color:#0066cc;font-size:15px;line-height:1}
+.trace-composer[open] summary:after{content:"－"}
+.trace-composer summary small{color:#94a3b8;font-size:10px;font-weight:500}
+.trace-form{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+.trace-form textarea{width:100%;box-sizing:border-box;min-height:76px;resize:vertical}
+.trace-form-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trace-form-row .input[type=file]{max-width:100%;font-size:10.5px}
+.trace-form-row .hint{font-size:10px;color:#94a3b8}
+.task-edit-form{display:flex;flex-direction:column;gap:9px}
+.task-edit-form label{display:flex;flex-direction:column;gap:4px;color:#64748b;font-size:10.5px;font-weight:700}
+.task-edit-form .input{width:100%;box-sizing:border-box}
+.task-edit-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.task-edit-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:2px}
+.task-edit-actions .hint{font-size:10px;color:#94a3b8}
+.task-side-stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.task-info-list{display:flex;flex-direction:column;gap:8px;margin:0}
+.task-info-list div{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid #f0f4f8}
+.task-info-list div:first-child{padding-top:0;border-top:0}
+.task-info-list dt{color:#94a3b8;font-size:10.5px;white-space:nowrap}
+.task-info-list dd{margin:0;color:#334155;font-size:11.5px;text-align:right;overflow-wrap:anywhere}
 .task-overdue{color:#dc2626 !important;font-weight:800}
 .task-center-status-overdue{display:inline-flex;margin-left:5px;padding:1px 6px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:9.5px;font-weight:800}
-@media(max-width:900px){.task-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.task-detail-card{padding:16px}.task-detail-grid{grid-template-columns:1fr}.task-detail-hero{display:block}.task-edit-grid{grid-template-columns:1fr}.task-edit-grid label.is-wide{grid-column:auto}}
+.task-demo-note{display:inline-flex;padding:2px 7px;border-radius:999px;background:#fff7ed;color:#9a3412;font-size:9.5px;font-weight:700}
+.task-panel .section-head{margin-bottom:0}
+.task-panel .section-head h2{font-size:15px}
+@media(max-width:1050px){.task-hero{grid-template-columns:1fr}.task-hero-side{border-left:0;border-top:1px solid #edf1f6;padding-left:0;padding-top:14px}.task-workspace{grid-template-columns:1fr}.task-side-stack{display:grid;grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:700px){.task-detail-page{gap:9px}.task-hero,.task-panel{padding:14px;border-radius:13px}.task-hero-side dl{grid-template-columns:1fr 1fr}.task-side-stack{grid-template-columns:1fr}.task-edit-row{grid-template-columns:1fr}.task-hero-desc{font-size:12px}.task-trace-media{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}}
+#taskEdit,#traceComposer{scroll-margin-top:92px}
 </style>';
 
 echo CuiBreadcrumb::render([
@@ -101,7 +125,7 @@ if ($task === null) {
         'title' => '任务详情',
         'actions' => [CuiButton::render(['label' => '返回任务中心', 'icon' => 'back', 'href' => $backHref])],
     ]);
-    echo '<div class="task-detail-page"><div class="task-detail-card">'
+    echo '<div class="task-detail-page"><div class="task-panel">'
         . CuiEmpty::render('任务不存在或已不可见', '任务可能已关闭、被删除，或当前账号无权查看。', '<a class="btn" href="' . CuiHtml::e($backHref) . '">返回任务中心</a>')
         . '</div></div>';
     return;
@@ -127,7 +151,6 @@ if ($isOverdue && $due !== '') {
     $days = (int) floor((strtotime(date('Y-m-d')) - strtotime($due)) / 86400);
     $overdueDays = $days > 0 ? ('已逾期 ' . $days . ' 天') : '已超截止时间';
 }
-
 $statusTone = $isOverdue ? 'fail' : 'warn';
 if (str_contains($status, '完成') || str_contains($status, '关闭') || str_contains($status, '已解决')) { $statusTone = 'ok'; }
 
@@ -136,6 +159,7 @@ echo CuiPageHeader::render([
     'subtitle' => trim(implode(' · ', array_unique(array_values(array_filter([$source, $role, $function, $person], static fn (string $v): bool => $v !== ''))))),
     'actions' => [
         CuiButton::render(['label' => '返回任务中心', 'icon' => 'back', 'href' => $backHref]),
+        CuiButton::render(['label' => '快速编辑', 'icon' => 'settings', 'href' => '#taskEdit']),
         $sourceUrl !== '' ? CuiButton::render(['label' => '打开来源页面', 'icon' => 'chevron', 'href' => $sourceUrl]) : '',
     ],
 ]);
@@ -147,68 +171,37 @@ if ($isOverdue) {
     echo '<div class="task-detail-alert is-overdue" role="alert"><b>截止日期已过：' . CuiHtml::e($due) . '</b> · ' . CuiHtml::e($overdueDays) . '，请优先处理或在 Trace 中说明延期原因。</div>';
 }
 
-echo '<section class="task-detail-card" aria-label="任务详情">';
-echo '<div class="task-detail-hero"><div class="task-detail-meta">' . CuiBadge::render($status, $statusTone);
+echo '<section class="task-hero" aria-label="任务摘要"><div class="task-hero-main">';
+echo '<div class="task-hero-badges">' . CuiBadge::render($status, $statusTone);
 if ($priorityLabel !== '') { echo ' ' . CuiBadge::render($priorityLabel, 'blue'); }
-if ($isDemo) { echo ' <span class="chip">演示任务</span>'; }
-echo '</div></div>';
-if ($what !== '' && $what !== $title) {
-    echo '<p class="task-detail-what"><b>任务内容：</b>' . CuiHtml::e(mb_substr($what, 0, 600)) . '</p>';
-}
-echo '<div class="task-detail-progress"><span class="hint">进展</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . $progress . '"><i style="width:' . $progress . '%"></i></div><b>' . $progress . '%</b></div>';
-echo '<dl class="task-detail-grid">';
-$fields = [
-    '来源' => $source,
-    '角色' => $role,
-    '职能' => $function,
-    '人员' => $person !== '' ? $person : '未指派',
-    '项目 / 场景' => trim($project . ($where !== '' ? ' / ' . $where : '')),
-    '状态' => $status,
-    '等级' => $priorityLabel,
-    '截止日期' => $due !== '' ? ($due . ($isOverdue ? '（已逾期）' : '')) : '',
-    '开始日期' => $start,
-    '任务编号' => (string) ($task['id'] ?? ''),
-];
-foreach ($fields as $label => $value) {
-    if (trim((string) $value) === '') { continue; }
-    echo '<div class="task-detail-field"><dt>' . CuiHtml::e($label) . '</dt><dd' . (($label === '截止日期' && $isOverdue) ? ' class="task-overdue"' : '') . '>' . CuiHtml::e((string) $value) . '</dd></div>';
-}
-echo '</dl>';
-echo '<div class="task-detail-footer"><p class="hint">任务中心明细页 · 返回后会保留进入前的筛选条件。</p>'
-    . '<div class="filter-actions"><a class="btn" href="' . CuiHtml::e($backHref) . '">返回任务中心</a>'
-    . ($sourceUrl !== '' ? '<a class="btn" href="' . CuiHtml::e($sourceUrl) . '">打开来源页面</a>' : '')
-    . '</div></div>';
-echo '</section>';
-
-// ---- 编辑任务：状态 / 等级 / 进展 / 归属 / 截止时间 / 标题 ----
-echo '<section class="task-detail-card" aria-label="编辑任务"><div class="section-head"><h2>编辑任务</h2><span>状态、等级、进展、归属、截止时间</span></div>';
-echo '<form method="post" action="' . Cui::url('/task-center/task') . '">';
-echo Cui::csrfField();
-echo '<input type="hidden" name="action" value="update"><input type="hidden" name="id" value="' . CuiHtml::e($taskId) . '"><input type="hidden" name="return" value="' . CuiHtml::e($backHref) . '">';
-echo '<div class="task-edit-grid">';
-echo '<label class="is-wide">任务标题<input class="input" name="title" maxlength="300" required value="' . CuiHtml::e($title) . '"></label>';
-echo '<label>状态<select class="input" name="status">';
-foreach ($statusLabels as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($key === $statusKey ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
-if (!isset($statusLabels[$statusKey])) { echo '<option value="' . CuiHtml::e($statusKey) . '" selected>' . CuiHtml::e($status) . '</option>'; }
-echo '</select></label>';
-echo '<label>等级<select class="input" name="priority">';
-foreach ($priorityLabels as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($key === $priorityKey ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
-if (!isset($priorityLabels[$priorityKey])) { echo '<option value="' . CuiHtml::e($priorityKey) . '" selected>' . CuiHtml::e($priorityKey) . '</option>'; }
-echo '</select></label>';
-echo '<label>进展 %<input class="input" type="number" name="progress" min="0" max="100" step="1" value="' . $progress . '"></label>';
-echo '<label>归属<input class="input" name="owner" maxlength="160" value="' . CuiHtml::e($person) . '" placeholder="负责人 / 处理人"></label>';
-echo '<label>截止日期<input class="input" type="date" name="due_date" value="' . CuiHtml::e($due) . '"></label>';
+if ($isDemo) { echo ' <span class="task-demo-note">演示任务</span>'; }
+if ($isOverdue) { echo ' <span class="task-center-status-overdue">逾期</span>'; }
 echo '</div>';
-echo '<div class="task-edit-actions">' . CuiButton::render(['label' => '保存修改', 'variant' => 'primary', 'type' => 'submit'])
-    . '<span class="hint">修改会写入任务中心覆盖层，并自动生成一条 Trace 更新记录。</span></div>';
-echo '</form></section>';
+$desc = $what !== '' && $what !== $title ? $what : '';
+if ($desc !== '') { echo '<p class="task-hero-desc">' . CuiHtml::e(mb_substr($desc, 0, 600)) . '</p>'; }
+echo '<div class="task-hero-meta">';
+foreach (['来源' => $source, '角色' => $role, '职能' => $function, '人员' => $person !== '' ? $person : '未指派', '项目 / 场景' => trim($project . ($where !== '' ? ' / ' . $where : ''))] as $label => $value) {
+    if (trim((string) $value) === '') { continue; }
+    echo '<span class="task-hero-chip">' . CuiHtml::e($label) . ' <b>' . CuiHtml::e((string) $value) . '</b></span>';
+}
+echo '</div><div class="task-progress-row"><span>进展</span><div class="bar" role="progressbar" aria-label="任务进展" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . $progress . '"><i style="width:' . $progress . '%"></i></div><b>' . $progress . '%</b></div>';
+echo '</div><aside class="task-hero-side"><dl>';
+echo '<div><dt>状态</dt><dd>' . CuiHtml::e($status) . '</dd></div>';
+echo '<div><dt>等级</dt><dd>' . CuiHtml::e($priorityLabel) . '</dd></div>';
+echo '<div><dt>截止日期</dt><dd' . ($isOverdue ? ' class="overdue"' : '') . '>' . CuiHtml::e($due !== '' ? $due : '—') . '</dd></div>';
+echo '<div><dt>开始日期</dt><dd>' . CuiHtml::e($start !== '' ? $start : '—') . '</dd></div>';
+echo '<div><dt>任务编号</dt><dd>' . CuiHtml::e((string) ($task['id'] ?? '')) . '</dd></div>';
+echo '<div><dt>来源</dt><dd>' . CuiHtml::e($source !== '' ? $source : '—') . '</dd></div>';
+echo '</dl></aside></section>';
 
-// ---- Trace 时间线 ----
-echo '<section class="task-detail-card" aria-label="任务 Trace"><div class="task-trace-head"><div><h2>任务 Trace</h2><p>按时间线记录任务进展、决策、阻塞、证据与多媒体附件。</p></div><span class="chip">' . count($traces) . ' 条记录</span></div>';
+echo '<div class="task-workspace">';
+
+// ---- 主区域：Trace ----
+echo '<section class="task-panel" aria-label="任务 Trace"><div class="task-panel-head"><div><h2>任务 Trace</h2><p>按时间线记录进展、决策、阻塞和证据。</p></div><div class="task-panel-actions"><span class="task-count">' . count($traces) . ' 条</span><a class="btn btn-primary btn-sm" href="#traceComposer" data-trace-open aria-controls="traceComposer" aria-expanded="false">＋ 添加 Trace</a></div></div>';
 if ($traces === []) {
-    echo '<div class="task-trace-empty">还没有进展记录。在下方记录第一条 Trace，支持文字、图片、视频和文件。</div>';
+    echo '<div class="task-trace-empty">还没有进展记录。点击右上角“添加 Trace”，记录第一条进展。</div>';
 } else {
-    echo '<ol class="task-trace-timeline">';
+    echo '<ol class="task-trace-list">';
     $typeLabels = ['note' => '进展', 'update' => '任务更新', 'status' => '状态变更', 'progress' => '进展更新', 'assignment' => '归属变更', 'evidence' => '证据'];
     foreach ($traces as $trace) {
         $actor = trim((string) ($trace['actor_name'] ?? ''));
@@ -251,10 +244,45 @@ if ($traces === []) {
     }
     echo '</ol>';
 }
-echo '<form class="task-trace-form" method="post" action="' . Cui::url('/task-center/task') . '" enctype="multipart/form-data">';
+echo '<details class="trace-composer" id="traceComposer"' . ($traces === [] ? ' open' : '') . '><summary><span>记录一条 Trace</span><small>文字 / 图片 / 视频 / 文件</small></summary>';
+echo '<form class="trace-form" method="post" action="' . Cui::url('/task-center/task') . '" enctype="multipart/form-data">';
 echo Cui::csrfField();
 echo '<input type="hidden" name="action" value="add_trace"><input type="hidden" name="id" value="' . CuiHtml::e($taskId) . '"><input type="hidden" name="return" value="' . CuiHtml::e($backHref) . '">';
-echo '<label for="task-trace-body" style="font-size:11px;font-weight:700;color:#64748b">记录进展</label>';
-echo '<textarea class="input" id="task-trace-body" name="body" maxlength="12000" placeholder="记录本次进展、阻塞、决策或需要同步的事项…"></textarea>';
-echo '<div class="task-trace-form-row"><input class="input" type="file" name="media[]" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,application/pdf,application/zip,.docx,.xlsx,.txt,.csv"><button class="btn btn-primary" type="submit">添加 Trace</button><span class="hint">支持图片、视频、PDF、文档；最多 9 个附件。</span></div>';
-echo '</form></section></div>';
+echo '<label for="task-trace-body" class="hint">记录本次进展、阻塞、决策或需要同步的事项</label>';
+echo '<textarea class="input" id="task-trace-body" name="body" maxlength="12000" placeholder="例如：已完成规格核对，等待 DQA 签核…"></textarea>';
+echo '<div class="trace-form-row"><input class="input" type="file" name="media[]" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,application/pdf,application/zip,.docx,.xlsx,.txt,.csv"><button class="btn btn-primary" type="submit">发布 Trace</button><span class="hint">最多 9 个附件</span></div>';
+echo '</form></details>';
+echo '</section>';
+
+// ---- 右侧：快速编辑 + 任务信息 ----
+echo '<aside class="task-side-stack"><section class="task-panel" id="taskEdit" aria-label="编辑任务"><div class="task-panel-head"><div><h2>快速编辑</h2><p>修改后自动写入 Trace。</p></div></div>';
+echo '<form class="task-edit-form" method="post" action="' . Cui::url('/task-center/task') . '">';
+echo Cui::csrfField();
+echo '<input type="hidden" name="action" value="update"><input type="hidden" name="id" value="' . CuiHtml::e($taskId) . '"><input type="hidden" name="return" value="' . CuiHtml::e($backHref) . '">';
+echo '<label>任务标题<input class="input" name="title" maxlength="300" required value="' . CuiHtml::e($title) . '"></label>';
+echo '<div class="task-edit-row"><label>状态<select class="input" name="status">';
+foreach ($statusLabels as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($key === $statusKey ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
+if (!isset($statusLabels[$statusKey])) { echo '<option value="' . CuiHtml::e($statusKey) . '" selected>' . CuiHtml::e($status) . '</option>'; }
+echo '</select></label><label>等级<select class="input" name="priority">';
+foreach ($priorityLabels as $key => $label) { echo '<option value="' . CuiHtml::e($key) . '"' . ($key === $priorityKey ? ' selected' : '') . '>' . CuiHtml::e($label) . '</option>'; }
+if (!isset($priorityLabels[$priorityKey])) { echo '<option value="' . CuiHtml::e($priorityKey) . '" selected>' . CuiHtml::e($priorityKey) . '</option>'; }
+echo '</select></label></div>';
+echo '<div class="task-edit-row"><label>进展 %<input class="input" type="number" name="progress" min="0" max="100" step="1" value="' . $progress . '"></label><label>截止日期<input class="input" type="date" name="due_date" value="' . CuiHtml::e($due) . '"></label></div>';
+echo '<label>归属<input class="input" name="owner" maxlength="160" value="' . CuiHtml::e($person) . '" placeholder="负责人 / 处理人"></label>';
+echo '<div class="task-edit-actions"><button class="btn btn-primary" type="submit">保存修改</button><span class="hint">状态 / 等级 / 进展 / 归属 / 截止</span></div>';
+echo '</form></section>';
+
+echo '<section class="task-panel" aria-label="任务信息"><div class="task-panel-head"><div><h2>任务信息</h2><p>来源与关联对象</p></div></div><dl class="task-info-list">';
+foreach (['任务编号' => (string) ($task['id'] ?? ''), '来源' => $source, '角色' => $role, '职能' => $function, '人员' => $person !== '' ? $person : '未指派', '项目 / 场景' => trim($project . ($where !== '' ? ' / ' . $where : ''))] as $label => $value) {
+    if (trim((string) $value) === '') { continue; }
+    echo '<div><dt>' . CuiHtml::e($label) . '</dt><dd' . ($label === '人员' && $isOverdue ? '' : '') . '>' . CuiHtml::e((string) $value) . '</dd></div>';
+}
+echo '</dl>';
+echo '<div class="task-edit-actions" style="margin-top:12px"><a class="btn btn-sm" href="' . CuiHtml::e($backHref) . '">返回任务中心</a>' . ($sourceUrl !== '' ? '<a class="btn btn-sm" href="' . CuiHtml::e($sourceUrl) . '">打开来源页面</a>' : '') . '</div></section></aside>';
+echo '</div></div>';
+
+echo '<script nonce="' . CuiHtml::e(Cui::cspNonce()) . '">'
+    . '(function(){var d=document.getElementById("traceComposer");var a=document.querySelector("[data-trace-open]");if(!d||!a)return;'
+    . 'a.addEventListener("click",function(e){e.preventDefault();d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});var t=d.querySelector("textarea");if(t){window.setTimeout(function(){t.focus();},220);}a.setAttribute("aria-expanded","true");});'
+    . 'd.addEventListener("toggle",function(){a.setAttribute("aria-expanded",d.open?"true":"false");});'
+    . '})();</script>';
