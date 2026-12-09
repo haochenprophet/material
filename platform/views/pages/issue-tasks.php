@@ -95,6 +95,10 @@ foreach ((array) $data['sources'] as $source => $count) {
 }
 echo '</div></div>';
 
+echo '<section class="service-panel task-center-search"><div class="section-head"><h2>任务搜索引擎</h2><span>跨任务内容、角色、职能、人员、项目、来源、状态检索</span></div>';
+echo CuiSectionSearch::render('tasks', $filters['q'], '搜索任务 / 人员 / 职能 / 项目 / 来源');
+echo '<p class="hint">搜索引擎会同时检索当前任务中心的全部来源和字段；下方筛选可继续按来源、角色、职能、人员、状态和截止日期收窄。</p>';
+echo '</section>';
 echo '<form method="get" action="' . Cui::url('/issues/tasks') . '" class="cat-filter">';
 echo '<div class="filter-group"><label for="task-center-q">搜索</label><input id="task-center-q" class="input" name="q" value="' . CuiHtml::e($filters['q']) . '" placeholder="任务 / 项目 / 人员 / 职能"></div>';
 echo '<div class="filter-group"><label for="task-center-source">来源</label><select id="task-center-source" class="input" name="source"><option value="">全部来源</option>';

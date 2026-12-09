@@ -390,8 +390,19 @@ final class TaskCenterService
             if ($due === 'today') { return (string) ($item['due'] ?? '') === $today; }
             if ($due === 'week') { return (string) ($item['due'] ?? '') !== '' && (string) $item['due'] <= $week; }
             if ($q !== '') {
-                $hay = mb_strtolower(implode(' ', [(string) ($item['title'] ?? ''), (string) ($item['what'] ?? ''), (string) ($item['person'] ?? ''), (string) ($item['project'] ?? ''), (string) ($item['function'] ?? '')]), 'UTF-8');
-                if (!str_contains($hay, mb_strtolower($q, 'UTF-8'))) { return false; }
+                $needles = array_values(array_filter(preg_split('/\s+/u', mb_strtolower($q, 'UTF-8')) ?: [], static fn (string $part): bool => $part !== ''));
+                $hay = mb_strtolower(implode(' ', [
+                    (string) ($item['title'] ?? ''), (string) ($item['what'] ?? ''),
+                    (string) ($item['person'] ?? ''), (string) ($item['project'] ?? ''),
+                    (string) ($item['function'] ?? ''), (string) ($item['role'] ?? ''),
+                    (string) ($item['role_label'] ?? ''), (string) ($item['status_label'] ?? ''),
+                    (string) ($item['source'] ?? ''), (string) ($item['source_label'] ?? ''),
+                    (string) ($item['where'] ?? ''), (string) ($item['priority'] ?? ''),
+                    (string) ($item['due'] ?? ''),
+                ]), 'UTF-8');
+                foreach ($needles as $needle) {
+                    if (!str_contains($hay, $needle)) { return false; }
+                }
             }
             return true;
         }));

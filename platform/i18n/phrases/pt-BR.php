@@ -275,7 +275,7 @@ return array (
   '价格/成本趋势在缺少历史价目表时以当前值平推；接入采购价历史后会自动反映趋势。' => 'Tendências de preço/custo usam valores atuais quando faltam históricos de preços; passam a refletir tendências após conectar o histórico de preços de compra.',
   '价格带' => 'Faixa de preço',
   '任何' => 'Qualquer',
-  '任务' => 'Tarefas',
+  '任务' => 'Task',
   '任意' => 'Qualquer',
   '企业' => 'Enterprise',
   '企业名录' => 'Diretório de empresas',
@@ -3566,4 +3566,8 @@ return array (
   '已计划' => 'Planned',
   '未开始' => 'Not started',
   '当前任务计划 / 研发 / 历史任务源较少，页面已加入角色与职能演示快照；接入真实任务、研发或问题数据后会自动替换为实时任务。' => 'Task-plan, R&D and legacy sources are sparse, so role and function demo snapshots are included; live task, R&D or issue data will replace them automatically.',
+  '任务搜索引擎' => 'Task search engine',
+  '跨任务内容、角色、职能、人员、项目、来源、状态检索' => 'Search across task content, role, function, person, project, source and status',
+  '搜索任务 / 人员 / 职能 / 项目 / 来源' => 'Search tasks / people / functions / projects / sources',
+  '搜索引擎会同时检索当前任务中心的全部来源和字段；下方筛选可继续按来源、角色、职能、人员、状态和截止日期收窄。' => 'The search engine covers every task-center source and field; use the filters below to narrow by source, role, function, person, status and due date.',
 );

@@ -9,6 +9,7 @@ $pdo->exec("CREATE TABLE sc_demand_profile (id INTEGER PRIMARY KEY AUTOINCREMENT
 $pdo->exec("CREATE TABLE sc_supplier (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, name TEXT, supplier_type TEXT, status TEXT, rating REAL, lead_days INTEGER, email TEXT, phone TEXT, note TEXT)");
 $pdo->exec("CREATE TABLE sc_enterprise (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, name TEXT, industry TEXT, region TEXT, scale TEXT, status TEXT)");
 $pdo->exec("CREATE TABLE sc_project (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, name TEXT, project_type TEXT, stage TEXT, status TEXT, owner TEXT, customer TEXT, target_date TEXT)");
+$pdo->exec("CREATE TABLE sc_task (id INTEGER PRIMARY KEY AUTOINCREMENT, task_no TEXT, title TEXT, description TEXT, role TEXT, owner_user_id INTEGER, enterprise_id INTEGER, project_id INTEGER, priority TEXT, status TEXT, progress INTEGER, start_date TEXT, due_date TEXT, estimate_hours REAL, actual_hours REAL)");
 $pdo->exec("CREATE TABLE sc_file (id INTEGER PRIMARY KEY AUTOINCREMENT, file_key TEXT, owner_user_id INTEGER, original_name TEXT, mime_type TEXT, category TEXT, status TEXT, download_count INTEGER)");
 $pdo->exec("CREATE TABLE sc_issue (id INTEGER PRIMARY KEY AUTOINCREMENT, issue_no TEXT, title TEXT, description TEXT, status_code TEXT, priority TEXT, severity TEXT, queue_code TEXT, labels_json TEXT, sla_due_at TEXT, source_channel TEXT, source_ref_id TEXT, reporter_user_id INTEGER, assignee_user_id INTEGER)");
 $pdo->exec("CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT, order_no TEXT, buyer_user_id INTEGER, status TEXT, currency TEXT, total REAL, remark TEXT, created_at TEXT)");
@@ -86,6 +87,7 @@ $pdo->exec("INSERT INTO sc_rnd_requirement (req_no,title,description,priority,st
 $pdo->exec("INSERT INTO sc_rnd_defect (defect_no,title,description,severity,status,owner,project_id) VALUES ('RDDEF-1','CONNECTOR defect','connector defect','major','open','Owner',1)");
 $pdo->exec("INSERT INTO sc_rnd_release (release_no,version,name,status,gate) VALUES ('RDREL-1','v1','CONNECTOR release','draft','evt')");
 $pdo->exec("INSERT INTO sc_rnd_final_item (program_id,stage,item_no,name,owner_discipline,status,owner,note) VALUES (1,'evt',1,'CONNECTOR final item','ee','not_started','Owner','connector')");
+$pdo->exec("INSERT INTO sc_task (task_no,title,description,role,owner_user_id,project_id,priority,status,start_date,due_date) VALUES ('TK-SEARCH-1','CONNECTOR task search','task center search connector','buyer',7,1,'high','todo','2026-12-01','2026-12-20')");
 $pdo->exec("INSERT INTO sc_material_quality_issue (rule_code,severity,detail,status) VALUES ('QC-1','high','连接器虚焊','open')");
 $pdo->exec("INSERT INTO sc_demand_notification (user_id,rfq_no,notice_type,title,message,status) VALUES (7,'RFQ-A','submitted','需求提交','连接器需求已提交','unread')");
 $pdo->exec("INSERT INTO sc_buyer_profile (enterprise_id,procurement_categories,procurement_note) VALUES (1,'连接器/电阻','搜索测试买家')");
@@ -169,6 +171,11 @@ $rnd = $service->search('CONNECTOR', 'rnd', $admin, 30);
 $rndTitles = array_map(static fn (array $item): string => (string) ($item['title'] ?? ''), (array) ($rnd['items'] ?? []));
 us_check('研发×物料融合搜索', ($rnd['total'] ?? 0) >= 4 && in_array('RND CONNECTOR PROGRAM', $rndTitles, true) && in_array('RND CONNECTOR material', $rndTitles, true) && in_array('BOM CONNECTOR', $rndTitles, true));
 us_check('研发搜索权限', ($service->search('CONNECTOR', 'rnd', $buyer, 10)['total'] ?? -1) === 0);
+us_check('任务搜索范围注册', isset(UniversalSearchService::scopes()['tasks']));
+$taskSearch = $service->search('CONNECTOR', 'tasks', $admin, 20);
+$taskTitles = array_map(static fn (array $item): string => (string) ($item['title'] ?? ''), (array) ($taskSearch['items'] ?? []));
+us_check('任务中心搜索引擎', ($taskSearch['total'] ?? 0) >= 1 && in_array('CONNECTOR task search', $taskTitles, true) && ($taskSearch['scope'] ?? '') === 'tasks');
+us_check('任务搜索权限与本人可见', ($service->search('CONNECTOR', 'tasks', $buyer, 20)['total'] ?? 0) >= 1 && ($service->search('CONNECTOR', 'tasks', null, 10)['total'] ?? -1) === 0);
 $project = $service->search('国产化', 'projects', $admin, 10);
 us_check('项目搜索仅管理员', ($project['total'] ?? 0) === 1 && ($service->search('国产化', 'projects', $buyer, 10)['total'] ?? 0) === 0);
 $all = $service->search('连接器', 'all', $buyer, 10);

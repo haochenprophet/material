@@ -53,6 +53,7 @@ final class UniversalSearchService
             'supply_chain' => ['label' => '供应链', 'icon' => 'box'],
             'bom' => ['label' => 'BOM', 'icon' => 'file'],
             'rnd' => ['label' => '研发', 'icon' => 'chip'],
+            'tasks' => ['label' => '任务', 'icon' => 'check'],
         ];
     }
 
@@ -102,8 +103,9 @@ final class UniversalSearchService
             'supply_chain' => ['/supply-chain', '/inventory'],
             'bom' => ['/bom', '/bom/*'],
             'rnd' => ['/rnd', '/rnd/*'],
+            'tasks' => ['/task-center', '/issues/tasks'],
         ];
-        $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation', 'rnd'];
+        $restricted = ['projects', 'files', 'issues', 'contracts', 'invoices', 'settlements', 'tokens', 'buyers', 'sellers', 'commission', 'charges', 'kyc', 'audit', 'refunds', 'reconciliation', 'rnd', 'tasks'];
         $rows = [];
         foreach (self::scopes() as $key => $meta) {
             $rows[] = ['scope' => $key, 'label' => $meta['label'], 'sections' => $sections[$key] ?? [], 'permission' => in_array($key, $restricted, true) ? '受限' : '公开/本人'];
@@ -338,6 +340,7 @@ final class UniversalSearchService
             'supply_chain' => $this->supplyChain($q, $viewer, $limit),
             'bom' => $this->bom($q, $viewer, $limit),
             'rnd' => $this->rnd($q, $viewer, $limit),
+            'tasks' => $this->tasks($q, $viewer, $limit),
             default => [],
         };
     }
@@ -622,6 +625,37 @@ final class UniversalSearchService
             $out[] = $this->item('rnd', 'bom:' . (int) $row['id'], (string) ($row['name'] ?? ''), '研发 BOM · ' . (string) ($row['project_name'] ?? '') . ' · v' . (string) ($row['version'] ?? '') . ' · ' . (string) ($row['status'] ?? ''), '/bom/' . (int) $row['id'], (string) ($row['status'] ?? ''), ['kind' => 'bom']);
         }
         return array_slice($out, 0, $limit);
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function tasks(string $q, ?array $viewer, int $limit): array
+    {
+        $role = (string) ($viewer['role'] ?? '');
+        if ($viewer === null || (!Rbac::can($role, 'issue.view') && $role !== 'admin')) {
+            return [];
+        }
+        try {
+            $data = (new TaskCenterService($this->pdo, $viewer))->collect(['q' => $q]);
+        } catch (Throwable) {
+            return [];
+        }
+        $out = [];
+        foreach ((array) ($data['items'] ?? []) as $item) {
+            if ((bool) ($item['demo'] ?? false)) { continue; }
+            $title = trim((string) ($item['title'] ?? ''));
+            if ($title === '') { continue; }
+            $subtitle = implode(' · ', array_values(array_filter([
+                '任务中心',
+                (string) ($item['role_label'] ?? $item['role'] ?? ''),
+                (string) ($item['function'] ?? ''),
+                (string) ($item['person'] ?? '') !== '' ? (string) $item['person'] : '未指派',
+                (string) ($item['source_label'] ?? $item['source'] ?? ''),
+                (string) ($item['due'] ?? '') !== '' ? '截止 ' . (string) $item['due'] : '',
+            ], static fn (string $part): bool => $part !== '')));
+            $out[] = $this->item('tasks', (string) ($item['id'] ?? ''), $title, $subtitle, (string) ($item['url'] ?? '/task-center'), (string) ($item['status_label'] ?? $item['status'] ?? ''), ['kind' => (string) ($item['source'] ?? 'task')]);
+            if (count($out) >= $limit) { break; }
+        }
+        return $out;
     }
 
     /** @return array<int,array<string,mixed>> */
