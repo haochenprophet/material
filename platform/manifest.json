@@ -3,7 +3,7 @@
     "version": "3.72.0",
     "release": "git-ai-test-v3.72.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T00:24:03+08:00",
+    "generated_at": "2026-12-10T00:29:10+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6656,6 +6656,11 @@
             "sha256": "407b3daf679282982d07450629661372f2a245bcbe321b0be961c50f7e1ddd77",
             "mtime": "2026-11-25T22:25:07+08:00"
         },
+        "docs/RELEASE-SMOKE-v3.72.0.md": {
+            "size": 1669,
+            "sha256": "e290c6ded7b6b850b9849b7a5595ccfc0905d5c1afa68beb984fe05e4ead82f5",
+            "mtime": "2026-12-10T00:24:01+08:00"
+        },
         "docs/REPLY-EMOJI-PREVIEW-OPTIMIZATION-100.md": {
             "size": 7151,
             "sha256": "e96c30b2abae86898c96e6a528bf8823260538228b4ef88bb529c0b4591e69a4",
@@ -7079,7 +7084,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-10T00:20:29+08:00"
+            "mtime": "2026-12-10T00:24:50+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
