@@ -4500,6 +4500,32 @@ final class CuiRouter
             return;
         }
 
+        if ($path === '/seller/store/staff-role' && $method === 'POST') {
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || Auth::role() !== 'seller') {
+                http_response_code(403);
+                return;
+            }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null) {
+                Cui::flash('store_error', '当前账号未绑定店铺');
+                header('Location: ' . Cui::url('/seller/store'));
+                return;
+            }
+            try {
+                $service = new StoreManagementService(Database::pdo());
+                $service->setStaffRole($storeId, (int) ($_POST['staff_id'] ?? 0), (string) ($_POST['role'] ?? ''));
+                Cui::flash('store_notice', '成员角色已更新');
+            } catch (InvalidArgumentException $e) {
+                Cui::flash('store_error', $e->getMessage());
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::flash('store_error', UserError::message($e, '成员角色更新失败，请稍后重试'));
+            }
+            header('Location: ' . Cui::url('/seller/store'));
+            return;
+        }
+
         if ($path === '/seller/store/staff' && $method === 'POST') {
             $token = $_POST['_csrf'] ?? '';
             if (!is_string($token) || !hash_equals(Cui::csrf(), $token) || Auth::role() !== 'seller') {

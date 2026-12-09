@@ -216,6 +216,14 @@ final class StoreManagementService
         return $userId;
     }
 
+    public function setStaffRole(int $storeId, int $staffId, string $role): bool
+    {
+        if (!in_array($role, ['manager', 'operator', 'viewer'], true)) { throw new InvalidArgumentException('成员角色不合法'); }
+        $stmt = $this->pdo->prepare('UPDATE sc_store_staff SET role=? WHERE id=? AND store_id=?');
+        $stmt->execute([$role, $staffId, $storeId]);
+        return $stmt->rowCount() > 0;
+    }
+
     public function setStaffStatus(int $storeId, int $staffId, string $status): bool
     {
         if (!in_array($status, ['active', 'disabled'], true)) { throw new InvalidArgumentException('成员状态不合法'); }
