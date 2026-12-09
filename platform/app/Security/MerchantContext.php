@@ -76,6 +76,31 @@ final class MerchantContext
         return Auth::can('admin.view');
     }
 
+    /** @return string|null 当前店铺角色：owner/manager/operator/viewer/admin。 */
+    public static function storeRole(): ?string
+    {
+        $storeId = self::storeId();
+        if ($storeId === null) { return null; }
+        if (self::isAdmin()) { return 'admin'; }
+        if (Auth::role() === 'seller') { return 'owner'; }
+        $userId = Auth::id();
+        if ($userId === null || $userId < 1 || !Database::configured()) { return null; }
+        try {
+            $stmt = Database::pdo()->prepare("SELECT role FROM sc_store_staff WHERE store_id=? AND user_id=? AND status='active' LIMIT 1");
+            $stmt->execute([$storeId, $userId]);
+            $role = $stmt->fetchColumn();
+            return $role !== false ? (string) $role : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /** 只读成员不能执行店铺写操作。 */
+    public static function canWriteStore(): bool
+    {
+        return in_array(self::storeRole(), ['owner', 'manager', 'operator', 'admin'], true);
+    }
+
     public static function canAccessStore(int $storeId): bool
     {
         return self::isAdmin() || ($storeId > 0 && in_array($storeId, self::accessibleStoreIds(), true));

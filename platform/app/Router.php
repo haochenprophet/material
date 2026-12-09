@@ -241,8 +241,13 @@ final class CuiRouter
             return;
         }
 
-        if ($path === '/health') {
-            $manifest = $this->manifestSummary();
+        // 店铺写操作统一角色门禁：viewer 只读；owner/manager/operator 可写。
+        if ($method === 'POST' && str_starts_with($path, '/seller/store/') && $path !== '/seller/store/switch' && !MerchantContext::canWriteStore()) {
+            http_response_code(403);
+            return;
+        }
+
+        if ($path === '/health') {            $manifest = $this->manifestSummary();
             $dbStatus = Database::configured() ? 'configured' : 'not_configured';
             if (Database::configured()) {
                 try { Database::pdo()->query('SELECT 1'); $dbStatus = 'ok'; } catch (Throwable) { $dbStatus = 'error'; }

@@ -90,6 +90,8 @@ if ($store === null) {
     header('Location: ' . Cui::url('/seller/kyc'));
     return;
 }
+$canWriteStore = MerchantContext::canWriteStore();
+if (!$canWriteStore) { echo '<div class="alert alert-warn">当前为只读成员：可以查看店铺，但不能修改资料、公告、活动、库存或物料。</div>'; }
 
 echo '<div class="store-manage">';
 if (count($merchantStores) > 1) {
