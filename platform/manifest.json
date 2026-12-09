@@ -3,7 +3,7 @@
     "version": "3.71.1",
     "release": "git-ai-test-v3.71.1",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T00:05:04+08:00",
+    "generated_at": "2026-12-10T00:09:21+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -7079,7 +7079,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-10T00:01:16+08:00"
+            "mtime": "2026-12-10T00:05:50+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8255,6 +8255,11 @@
             "size": 6437,
             "sha256": "701a1b516d88133349065eb0b4bae8e7c7747cead7cae5dc4b9dc133c85fcb4a",
             "mtime": "2026-12-09T19:37:06+08:00"
+        },
+        "docs/STORE-ENGINEERING-REPORT.md": {
+            "size": 6967,
+            "sha256": "dac1bcf322209853cc86a1834ee187fdb7ac02bf5b18cabad7d8b6ebcce4ccd7",
+            "mtime": "2026-12-10T00:04:59+08:00"
         },
         "docs/STORE-OVERVIEW-API.md": {
             "size": 2819,
