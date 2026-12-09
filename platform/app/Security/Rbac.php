@@ -11,7 +11,7 @@ final class Rbac
         'buyer' => ['catalog.view', 'bom.upload', 'quote.create', 'listing.create', 'listing.view', 'settlement.view', 'order.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
         'seller' => ['catalog.view', 'listing.create', 'listing.view', 'quote.create', 'order.view', 'settlement.view', 'bom.upload', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
         'qc' => ['catalog.view', 'qc.report', 'order.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
-        'finance' => ['order.view', 'settlement.view', 'settlement.approve', 'trace.view', 'issue.view', 'task.view', 'rnd.finance.view'],
+        'finance' => ['order.view', 'settlement.view', 'settlement.approve', 'trace.view', 'issue.view', 'task.view', 'rnd.finance.view', 'trade.insight.view'],
         'rd' => ['rnd.view', 'rnd.manage', 'rnd.member.manage', 'npi.view', 'catalog.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
         'npi' => ['npi.view', 'npi.manage', 'rnd.view', 'catalog.view', 'trace.view', 'issue.view', 'issue.create', 'task.view'],
         'admin' => ['*'],

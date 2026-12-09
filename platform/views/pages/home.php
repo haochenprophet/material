@@ -43,6 +43,10 @@ echo '<style>
 .home-fold[open]>.cat-hub-grid{margin-top:4px}
 .cat-hub-spec-wrap{position:relative;margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,113,227,.12)}
 .cat-hub-spec-wrap .cat-hub-head{margin-bottom:10px}
+.trust-link{display:flex;flex-direction:column;align-items:center;gap:2px;color:inherit;text-decoration:none;border-radius:10px;padding:8px 6px;transition:background .15s,transform .15s}
+.trust-link:hover{background:#eff6ff;text-decoration:none;transform:translateY(-1px)}
+.trust-link em{font-style:normal;font-size:9.5px;color:#0066cc;font-weight:700}
+.trust-link b{color:#0066cc}
 @media(max-width:980px){.supply-ad-stats{flex:1 1 100%;justify-content:flex-start;order:3}.supply-ad-actions{margin-left:auto}}
 @media(max-width:620px){.supply-ad{padding:13px}.supply-ad-inner{gap:10px}.supply-ad-title{font-size:16px}.supply-ad-stats{gap:5px}.supply-ad-stat{min-width:0;flex:1;padding:6px 5px}.supply-ad-stat strong{font-size:16px}.supply-ad-stat span{font-size:8.5px;white-space:normal}.supply-ad-actions{width:100%;margin:2px 0 0;flex:0 0 auto}.supply-ad-actions .supply-ad-cta{flex:0 0 auto;margin:0}}
 </style>';
@@ -160,6 +164,10 @@ foreach ($products as $p) {
 echo '</div>';
 
 echo CuiCard::render(
-    '<div class="grid3"><div class="mini"><b>120+</b><span>源头工厂/机构</span></div><div class="mini"><b>1,200+</b><span>活跃买家</span></div><div class="mini"><b>100%</b><span>货值 ≥5,000 元批次全检</span></div></div>',
+    '<div class="grid3">'
+    . '<a class="mini trust-link" href="' . Cui::url('/sources') . '" aria-label="查看源头工厂名录"><b>120+</b><span>源头工厂/机构</span><em>查看名录 →</em></a>'
+    . '<a class="mini trust-link" href="' . Cui::url('/active-buyers') . '" aria-label="查看活跃买家"><b>1,200+</b><span>活跃买家</span><em>查看买家 →</em></a>'
+    . '<a class="mini trust-link" href="' . Cui::url('/trade/insights') . '" aria-label="查看最近成交和近期交易物料统计"><b>100%</b><span>货值 ≥5,000 元批次全检</span><em>成交 / 物料统计 →</em></a>'
+    . '</div>',
     ['class' => 'trust-card']
 );
