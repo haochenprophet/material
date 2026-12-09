@@ -47,6 +47,14 @@ GET /api/v1/store/overview
     "pending_orders": 1,
     "reviews": 12
   },
+  "finance": {
+    "orders": 3,
+    "gross": 1200.0,
+    "commission": 60.0,
+    "service_fee": 12.0,
+    "net": 1128.0,
+    "settle_pending": 400.0
+  },
   "orders": {
     "total": 3,
     "gmv": 1200.0,

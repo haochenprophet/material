@@ -615,6 +615,22 @@ final class StoreManagementService
         }
     }
 
+    /** @return array<string,mixed> 店铺财务摘要（按 store.org_id 归集）。 */
+    public function financeSummary(int $storeId): array
+    {
+        $empty = ['orders' => 0, 'gross' => 0.0, 'paid' => 0.0, 'refunds' => 0.0, 'completed' => 0, 'pending_orders' => 0, 'settle_gross' => 0.0, 'commission' => 0.0, 'service_fee' => 0.0, 'settle_refund' => 0.0, 'net' => 0.0, 'settled_paid' => 0.0, 'settle_pending' => 0.0];
+        if ($storeId < 1) { return $empty; }
+        try {
+            $stmt = $this->pdo->prepare('SELECT org_id FROM store WHERE id=? LIMIT 1');
+            $stmt->execute([$storeId]);
+            $orgId = (int) ($stmt->fetchColumn() ?: 0);
+            if ($orgId < 1) { return $empty; }
+            return (new PdoFinanceRepository($this->pdo))->sellerSummary($orgId);
+        } catch (Throwable) {
+            return $empty;
+        }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

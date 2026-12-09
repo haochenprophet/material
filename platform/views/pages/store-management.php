@@ -16,6 +16,7 @@ $staff = [];
 $followState = ['count' => 0, 'following' => false];
 $trend = [];
 $reviewSummary = ['total' => 0, 'average' => 0.0, 'distribution' => [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0]];
+$finance = null;
 $merchantStores = MerchantContext::stores();
 $reviewRepo = null;
 $completeness = ['score' => 0, 'missing' => []];
@@ -33,6 +34,7 @@ if ($store !== null && $service !== null) {
     $followState = $service->followState($storeId, (int) (Auth::id() ?? 0));
     $trend = $service->orderTrend($storeId, 14);
     $reviewSummary = $service->reviewSummary($storeId);
+    $finance = $service->financeSummary($storeId);
     $completeness = $service->completeness($store);
     $serviceTags = $service->serviceTags($store);
 }
@@ -127,6 +129,9 @@ foreach ([5, 4, 3, 2, 1] as $star) {
     $reviewBars .= '<div class="store-feature-row"><span style="width:42px">' . str_repeat('★', $star) . '</span><div style="flex:1;height:6px;background:#eef2f7;border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:' . $width . '%;background:#f59e0b"></i></div><b style="width:32px;text-align:right">' . $count . '</b></div>';
 }
 echo CuiCard::render(CuiCard::header('评价分布', number_format((float) $reviewSummary['average'], 2) . ' · ' . (int) $reviewSummary['total'] . ' 条') . $reviewBars);
+
+$financeHtml = '<div class="kpis" style="margin:0"><div class="kpi"><b>¥' . number_format((float) ($finance['gross'] ?? 0), 2) . '</b><span>累计成交</span></div><div class="kpi"><b>¥' . number_format((float) ($finance['commission'] ?? 0) + (float) ($finance['service_fee'] ?? 0), 2) . '</b><span>平台费用</span></div><div class="kpi"><b>¥' . number_format((float) ($finance['net'] ?? 0), 2) . '</b><span>净额</span></div><div class="kpi"><b>¥' . number_format((float) ($finance['settle_pending'] ?? 0), 2) . '</b><span>待结算</span></div></div><p style="margin-top:6px"><a class="btn btn-sm" href="' . Cui::url('/finance?as=seller') . '">财务明细 →</a></p>';
+echo CuiCard::render(CuiCard::header('店铺收益', '按店铺 org 归集') . $financeHtml);
 
 echo '<div class="store-grid"><div class="store-stack">';
 // 资料

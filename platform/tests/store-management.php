@@ -53,6 +53,7 @@ $check('店铺公告编辑', str_contains($router, '/seller/store/announcement/e
 $check('店铺数据导出中心', str_contains($router, '/seller/store/exports') && str_contains($router, '/seller/store/after-sales.csv') && str_contains($router, '/seller/store/reviews.csv') && str_contains($service, 'public function reviews'));
 $check('店铺成员写权限门禁', str_contains($router, 'MerchantContext::canWriteStore()') && str_contains((string) file_get_contents($root . '/app/Security/MerchantContext.php'), 'storeRole') && str_contains((string) file_get_contents($root . '/app/Security/MerchantContext.php'), 'canWriteStore'));
 $check('店铺服务时间与电话', str_contains($service, 'service_hours') && str_contains($shop, 'serviceHours') && str_contains($shop, 'servicePhone') && str_contains((string) file_get_contents($root . '/database/146_store_service_contact.sql'), 'service_hours'));
+$check('店铺收益摘要', str_contains($service, 'public function financeSummary') && str_contains($view, '店铺收益') && str_contains($router, "'finance' => \$service->financeSummary"));
 $check('店铺资料保存 POST 与 CSRF', str_contains($router, '/seller/store/profile') && str_contains($router, '/seller/store/announcement') && str_contains($router, '/seller/store/featured') && str_contains($router, 'hash_equals(Cui::csrf()'));
 $check('店铺归属校验', str_contains($router, 'MerchantContext::storeId()') && str_contains($service, 'WHERE s.id = ?'));
 $check('资料/公告/精选 UI', str_contains($view, '店铺资料') && str_contains($view, '店铺公告') && str_contains($view, '店铺精选') && str_contains($view, '店铺完整度'));

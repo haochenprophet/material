@@ -222,6 +222,7 @@ final class CuiRouter
                         'service_phone' => (string) ($store['service_phone'] ?? ''),
                     ],
                     'dashboard' => $service->dashboard($storeId),
+                    'finance' => $service->financeSummary($storeId),
                     'orders' => $service->orderSummary($storeId),
                     'after_sales' => $service->afterSalesSummary($storeId),
                     'fulfillment' => $service->fulfillmentSummary($storeId),
