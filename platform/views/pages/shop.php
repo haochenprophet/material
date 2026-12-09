@@ -57,6 +57,23 @@ if ($q !== '') {
         return mb_strpos($haystack, $needle) !== false;
     }));
 }
+$sort = (string) ($_GET['sort'] ?? '');
+if ($sort === 'price_asc') {
+    usort($listings, static fn (array $a, array $b): int => (float) ($a['price'] ?? 0) <=> (float) ($b['price'] ?? 0));
+} elseif ($sort === 'price_desc') {
+    usort($listings, static fn (array $a, array $b): int => (float) ($b['price'] ?? 0) <=> (float) ($a['price'] ?? 0));
+} elseif ($sort === 'newest') {
+    usort($listings, static fn (array $a, array $b): int => (int) ($b['id'] ?? 0) <=> (int) ($a['id'] ?? 0));
+}
+$totalListings = count($listings);
+$perPage = 24;
+$totalPages = max(1, (int) ceil($totalListings / $perPage));
+$pageNo = max(1, min($totalPages, (int) ($_GET['page'] ?? 1)));
+$pageListings = array_slice($listings, ($pageNo - 1) * $perPage, $perPage);
+$shopUrl = static function (array $params) use ($slug): string {
+    $params = array_filter($params, static fn ($v): bool => $v !== '' && $v !== null);
+    return '/shop/' . rawurlencode((string) $slug) . ($params !== [] ? '?' . http_build_query($params) : '');
+};
 $grade = (string) ($store['grade'] ?? 'NA');
 $score = (int) ($store['score'] ?? 0);
 $rating = (float) ($store['rating'] ?? 0);
@@ -82,7 +99,7 @@ echo '<div class="shop-hero">';
 echo '<div><div class="eyebrow-dark">商家商城 · ' . CuiHtml::e((string) ($store['merchant_code'] ?? '未认证')) . '</div><div style="display:flex;align-items:center;gap:9px">' . ($logo !== '' ? '<img src="' . CuiHtml::e($logo) . '" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:cover">' : '') . '<h1>' . CuiHtml::e((string) $store['name']) . '</h1></div><p class="muted">' . CuiHtml::e((string) ($store['tagline'] ?? '')) . ' ' . CuiHtml::e((string) ($store['profile_description'] ?? $store['description'] ?? '')) . '</p><div class="shop-tags">';
 foreach ($badges as $badge) { echo '<span style="background:#eff6ff;color:#1e40af">' . CuiHtml::e((string) $badge['label']) . '</span>'; }
 foreach (array_slice($serviceTags, 0, 8) as $tag) { echo '<span>' . CuiHtml::e($tag) . '</span>'; }
-echo '</div><div class="shop-stats"><span>★ ' . number_format($rating, 1) . '</span><span>' . (int) ($store['review_count'] ?? 0) . ' 条点评</span><span>' . count($listings) . ' 件在售</span><span>关注 ' . (int) $followState['count'] . '</span><span>响应 &lt; ' . (int) ($store['response_hours'] ?? 24) . ' 小时</span><span>起订 ' . (int) ($store['min_order_qty'] ?? 1) . ' 件</span></div></div>';
+echo '</div><div class="shop-stats"><span>★ ' . number_format($rating, 1) . '</span><span>' . (int) ($store['review_count'] ?? 0) . ' 条点评</span><span>' . $totalListings . ' 件在售</span><span>关注 ' . (int) $followState['count'] . '</span><span>响应 &lt; ' . (int) ($store['response_hours'] ?? 24) . ' 小时</span><span>起订 ' . (int) ($store['min_order_qty'] ?? 1) . ' 件</span></div></div>';
 if ($shippingPolicy !== '' || $afterSalesPolicy !== '') {
     echo '<div class="shop-tags" style="margin:6px 0">';
     if ($shippingPolicy !== '') { echo '<span style="background:#f0fdf4;color:#166534">' . CuiHtml::e($shippingPolicy) . '</span>'; }
@@ -107,15 +124,20 @@ if ($historySpark !== '') {
     echo CuiCard::render(CuiCard::header('商家信用趋势', '最近 10 次重算') . $historySpark);
 }
 
-echo CuiCard::render(CuiCard::header('在售物料', '共 ' . count($listings) . ' 件') . CuiSectionSearch::render('store_products', $q, '搜索'));
+echo CuiCard::render(CuiCard::header('在售物料', '共 ' . $totalListings . ' 件') . CuiSectionSearch::render('store_products', $q, '搜索'));
+echo '<div class="filter-bar" style="margin:6px 0">';
+foreach (['' => '★', 'price_asc' => '¥↑', 'price_desc' => '¥↓', 'newest' => '#'] as $sortKey => $sortLabel) {
+    echo '<a class="btn btn-sm' . ($sort === $sortKey ? ' btn-primary' : '') . '" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sortKey])) . '">' . CuiHtml::e($sortLabel) . '</a>';
+}
+echo '</div>';
 if ($q !== '') {
-    echo '<p class="hint">搜索 <b>' . CuiHtml::e($q) . '</b> · ' . count($listings) . ' 件 · <a class="link" href="' . Cui::url('/shop/' . rawurlencode((string) ($slug ?? ''))) . '">全部</a></p>';
+    echo '<p class="hint">搜索 <b>' . CuiHtml::e($q) . '</b> · ' . $totalListings . ' 件 · <a class="link" href="' . Cui::url($shopUrl(['sort' => $sort])) . '">全部</a></p>';
 }
 if ($listings === []) {
     echo '<div class="notice">' . ($q !== '' ? '搜索 · 物料' : '该商家暂无已上架物料。') . '</div>';
 } else {
     echo '<div class="product-grid">';
-    foreach ($listings as $l) {
+    foreach ($pageListings as $l) {
         $img = (string) ($l['image_path'] ?? '');
         echo CuiProductCard::render([
             'id' => 'p' . (int) $l['id'],
@@ -132,6 +154,13 @@ if ($listings === []) {
         ]);
     }
     echo '</div>';
+    if ($totalPages > 1) {
+        echo '<div class="filter-bar" style="margin:8px 0">';
+        if ($pageNo > 1) { echo '<a class="btn btn-sm" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sort, 'page' => $pageNo - 1])) . '">←</a>'; }
+        echo '<span class="small muted">' . $pageNo . ' / ' . $totalPages . '</span>';
+        if ($pageNo < $totalPages) { echo '<a class="btn btn-sm" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sort, 'page' => $pageNo + 1])) . '">→</a>'; }
+        echo '</div>';
+    }
 }
 echo '</div>';
 

@@ -3,7 +3,7 @@
     "version": "3.71.1",
     "release": "git-ai-test-v3.71.1",
     "branch": "ai-test",
-    "generated_at": "2026-12-09T21:45:30+08:00",
+    "generated_at": "2026-12-09T21:49:56+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -7064,7 +7064,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-09T21:39:56+08:00"
+            "mtime": "2026-12-09T21:46:15+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8242,9 +8242,9 @@
             "mtime": "2026-12-09T19:37:06+08:00"
         },
         "docs/STORE-OVERVIEW-API.md": {
-            "size": 1732,
-            "sha256": "bc00fca92454c7d31db112758545d32dba7e617092fc4bf7f9b9a4dadc9f60b7",
-            "mtime": "2026-12-09T20:56:37+08:00"
+            "size": 1922,
+            "sha256": "9de94695a314257f406c9493bbff05ce0869800ee8bbb817cd1ab0bc952f5a05",
+            "mtime": "2026-12-09T21:49:22+08:00"
         },
         "docs/STORE-PRODUCT-DIRECTORY.md": {
             "size": 4028,
@@ -11442,9 +11442,9 @@
             "mtime": "2026-11-28T17:44:56+08:00"
         },
         "tests/store-management.php": {
-            "size": 9104,
-            "sha256": "503cc01f65db4174fc8b23d3dcb3f2bf5c2c56f04b75ace397a122e92cf46331",
-            "mtime": "2026-12-09T21:45:23+08:00"
+            "size": 9255,
+            "sha256": "813c5085ccdc555589a0a9b9cb8315f52e17520ebca10faaa6078fd626649ead",
+            "mtime": "2026-12-09T21:49:54+08:00"
         },
         "tests/storefront.php": {
             "size": 3695,
@@ -12442,9 +12442,9 @@
             "mtime": "2026-11-29T04:42:26+08:00"
         },
         "views/pages/shop.php": {
-            "size": 10203,
-            "sha256": "6e1c67c77085a7be10816cedd2648b9f64c193ab5aa4bfe8c24d84ed5c70b182",
-            "mtime": "2026-12-09T21:45:12+08:00"
+            "size": 12084,
+            "sha256": "3e98cbc27ed9387d22da70215ae5c02d7cdcf4bbfde2ee7e8f68dd78cc1b7fec",
+            "mtime": "2026-12-09T21:49:49+08:00"
         },
         "views/pages/shops.php": {
             "size": 7851,
