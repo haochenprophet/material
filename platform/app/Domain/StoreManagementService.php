@@ -531,6 +531,27 @@ final class StoreManagementService
         return $badges;
     }
 
+    /** @return array<int,array{id:int,name:string,count:int}> 店铺在售物料分类。 */
+    public function categories(int $storeId): array
+    {
+        try {
+            $stmt = $this->pdo->prepare(
+                "SELECT l.category_id AS id,COALESCE(c.name,CONCAT('#',l.category_id)) AS name,COUNT(*) AS c
+                 FROM listing l LEFT JOIN category c ON c.id=l.category_id
+                 WHERE l.store_id=? AND l.status='listed' AND l.deleted_at IS NULL
+                 GROUP BY l.category_id,c.name ORDER BY c ASC LIMIT 30"
+            );
+            $stmt->execute([$storeId]);
+            return array_map(static fn (array $r): array => [
+                'id' => (int) $r['id'],
+                'name' => (string) $r['name'],
+                'count' => (int) $r['c'],
+            ], $stmt->fetchAll(PDO::FETCH_ASSOC) ?: []);
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

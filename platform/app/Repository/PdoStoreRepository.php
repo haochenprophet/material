@@ -65,7 +65,7 @@ final class PdoStoreRepository
     /** @return array<int, array<string, mixed>> */
     public function listings(int $storeId): array
     {
-        $sql = "SELECT l.id, l.title, l.price, l.quantity, l.grade, l.material_id,
+        $sql = "SELECT l.id, l.title, l.price, l.quantity, l.grade, l.material_id, l.category_id,
                        m.part_number, m.name AS material_name,
                        mc.score AS material_score, mc.grade AS material_grade, mc.avg_rating,
                        (SELECT ma.path FROM material_attachment ma WHERE ma.material_id=m.id AND ma.type='image' AND ma.deleted_at IS NULL ORDER BY ma.is_primary DESC, ma.sort ASC, ma.id ASC LIMIT 1) AS image_path

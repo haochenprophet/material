@@ -13,6 +13,8 @@ $reviewRepo = null;
 $promotions = [];
 $followState = ['count' => 0, 'following' => false];
 $q = trim((string) ($_GET['q'] ?? ''));
+$cat = max(0, (int) ($_GET['cat'] ?? 0));
+$categories = [];
 if (Database::configured()) {
     $repo = new PdoStoreRepository(Database::pdo());
     $store = $repo->findBySlug((string) ($slug ?? ''));
@@ -29,6 +31,7 @@ if (Database::configured()) {
             $announcements = $storeOps->announcements((int) $store['id'], 3);
             $promotions = $storeOps->promotions((int) $store['id'], true, 3);
             $followState = $storeOps->followState((int) $store['id'], (int) (Auth::id() ?? 0));
+            $categories = $storeOps->categories((int) $store['id']);
             $featured = $storeOps->featured((int) $store['id'], 8);
             foreach ($featured as $f) { $featuredIds[(int) $f['listing_id']] = true; }
             if ($featuredIds !== []) {
@@ -56,6 +59,9 @@ if ($q !== '') {
         ]));
         return mb_strpos($haystack, $needle) !== false;
     }));
+}
+if ($cat > 0) {
+    $listings = array_values(array_filter($listings, static fn (array $row): bool => (int) ($row['category_id'] ?? 0) === $cat));
 }
 $sort = (string) ($_GET['sort'] ?? '');
 if ($sort === 'price_asc') {
@@ -125,13 +131,20 @@ if ($historySpark !== '') {
 }
 
 echo CuiCard::render(CuiCard::header('在售物料', '共 ' . $totalListings . ' 件') . CuiSectionSearch::render('store_products', $q, '搜索'));
+if ($categories !== []) {
+    echo '<div class="filter-bar" style="margin:6px 0"><a class="btn btn-sm' . ($cat === 0 ? ' btn-primary' : '') . '" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sort])) . '">全部</a>';
+    foreach ($categories as $category) {
+        echo '<a class="btn btn-sm' . ($cat === (int) $category['id'] ? ' btn-primary' : '') . '" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sort, 'cat' => (int) $category['id']])) . '">' . CuiHtml::e((string) $category['name']) . ' (' . (int) $category['count'] . ')</a>';
+    }
+    echo '</div>';
+}
 echo '<div class="filter-bar" style="margin:6px 0">';
 foreach (['' => '★', 'price_asc' => '¥↑', 'price_desc' => '¥↓', 'newest' => '#'] as $sortKey => $sortLabel) {
-    echo '<a class="btn btn-sm' . ($sort === $sortKey ? ' btn-primary' : '') . '" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sortKey])) . '">' . CuiHtml::e($sortLabel) . '</a>';
+    echo '<a class="btn btn-sm' . ($sort === $sortKey ? ' btn-primary' : '') . '" href="' . Cui::url($shopUrl(['q' => $q, 'cat' => $cat, 'sort' => $sortKey])) . '">' . CuiHtml::e($sortLabel) . '</a>';
 }
 echo '</div>';
 if ($q !== '') {
-    echo '<p class="hint">搜索 <b>' . CuiHtml::e($q) . '</b> · ' . $totalListings . ' 件 · <a class="link" href="' . Cui::url($shopUrl(['sort' => $sort])) . '">全部</a></p>';
+    echo '<p class="hint">搜索 <b>' . CuiHtml::e($q) . '</b> · ' . $totalListings . ' 件 · <a class="link" href="' . Cui::url($shopUrl(['sort' => $sort, 'cat' => $cat])) . '">全部</a></p>';
 }
 if ($listings === []) {
     echo '<div class="notice">' . ($q !== '' ? '搜索 · 物料' : '该商家暂无已上架物料。') . '</div>';
@@ -156,9 +169,9 @@ if ($listings === []) {
     echo '</div>';
     if ($totalPages > 1) {
         echo '<div class="filter-bar" style="margin:8px 0">';
-        if ($pageNo > 1) { echo '<a class="btn btn-sm" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sort, 'page' => $pageNo - 1])) . '">←</a>'; }
+        if ($pageNo > 1) { echo '<a class="btn btn-sm" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sort, 'cat' => $cat, 'page' => $pageNo - 1])) . '">←</a>'; }
         echo '<span class="small muted">' . $pageNo . ' / ' . $totalPages . '</span>';
-        if ($pageNo < $totalPages) { echo '<a class="btn btn-sm" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sort, 'page' => $pageNo + 1])) . '">→</a>'; }
+        if ($pageNo < $totalPages) { echo '<a class="btn btn-sm" href="' . Cui::url($shopUrl(['q' => $q, 'sort' => $sort, 'cat' => $cat, 'page' => $pageNo + 1])) . '">→</a>'; }
         echo '</div>';
     }
 }
