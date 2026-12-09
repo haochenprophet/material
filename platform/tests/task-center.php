@@ -100,6 +100,7 @@ $check('任务中心页面存在聚合与筛选', str_contains($page, 'TaskCente
 $searchbarPos = strpos($page, "echo '<div class=\"task-center-searchbar\">");
 $demoNoticePos = strpos($page, "echo '<div class=\"task-center-demo\">");
 $check('任务中心搜索条简化并位于演示提示上方', str_contains($page, 'task-center-searchbar') && str_contains($page, "CuiSectionSearch::render('tasks'") && !str_contains($page, '任务搜索引擎') && $searchbarPos !== false && $demoNoticePos !== false && $searchbarPos < $demoNoticePos);
+$check('任务中心搜索条与提示条同宽、布局对齐', !str_contains($page, 'max-width:820px') && str_contains($page, '.task-center-searchbar .section-search{width:100%') && str_contains($page, '.task-center .kpis{grid-template-columns:repeat(5'));
 $check('任务中心逾期状态高亮', str_contains($page, 'task-center-status-overdue') && str_contains($page, 'task-overdue') && str_contains($page, "item['overdue']"));
 $detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-detail.php');
 $editPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-edit.php');

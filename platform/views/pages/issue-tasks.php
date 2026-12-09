@@ -71,16 +71,21 @@ echo '<style>
 .task-progress-mini .bar{height:5px;border-radius:999px;background:#eef2f7;flex:1;overflow:hidden}
 .task-progress-mini .bar i{display:block;height:100%;border-radius:999px;background:#0071e3}
 .task-center-empty{padding:20px;text-align:center;border:1px dashed #cbd5e1;border-radius:12px;color:#6e6e73;background:#f8fafc}
-.task-center .cat-filter{flex-wrap:wrap;margin:0}
-.task-center .cat-filter .filter-group{min-width:132px}
-.task-center .cat-filter .filter-group:first-child{flex:1;min-width:210px}
-.task-center .cat-filter .input{min-height:34px}
+.task-center .cat-filter{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(118px,1fr)) minmax(140px,1.3fr) repeat(2,minmax(126px,1fr)) auto;align-items:end;gap:8px;padding:10px 12px;margin:0;background:#fff;border:1px solid #e5e5ea;border-radius:12px}
+.task-center .cat-filter .filter-group{display:flex;flex-direction:column;gap:4px;min-width:0}
+.task-center .cat-filter .filter-group label{font-size:10px;color:#64748b;font-weight:700}
+.task-center .cat-filter .filter-group:first-child{flex:none;min-width:0}
+.task-center .cat-filter .input{min-height:34px;width:100%;box-sizing:border-box}
+.task-center .cat-filter .filter-actions{display:flex;align-items:center;gap:6px;align-self:end;white-space:nowrap;padding-bottom:1px}
+.task-center .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
 .task-center .task-center-demo{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:10px;padding:9px 12px;font-size:11.5px}
-.task-center-searchbar{padding:0}
-.task-center-searchbar .section-search{max-width:820px;margin:0 auto;background:#fff;border:1px solid #e5e5ea;border-radius:12px;padding:7px 9px;box-shadow:0 1px 2px rgba(15,23,42,.025)}
+.task-center-searchbar{width:100%;padding:0}
+.task-center-searchbar .section-search{width:100%;max-width:none;box-sizing:border-box;margin:0;background:#fff;border:1px solid #e5e5ea;border-radius:10px;padding:7px 9px;box-shadow:0 1px 2px rgba(15,23,42,.025)}
 .task-center-searchbar .section-search .input{min-height:36px}
 .task-center-searchbar .section-search .btn{min-height:36px}
-@media(max-width:980px){.task-center-grid{grid-template-columns:1fr}.task-center-table .table-wrap{overflow:auto}}
+@media(max-width:1180px){.task-center .cat-filter{grid-template-columns:minmax(200px,1.6fr) repeat(2,minmax(130px,1fr))}.task-center .cat-filter .filter-actions{grid-column:1/-1;justify-content:flex-end}.task-center .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.task-center-grid{grid-template-columns:1fr}.task-center-table .table-wrap{overflow:auto}.task-center .cat-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.task-center .cat-filter .filter-actions{grid-column:1/-1}.task-center .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.task-center .cat-filter{grid-template-columns:1fr}.task-center .cat-filter .filter-actions{grid-column:auto}.task-center-searchbar .section-search{flex-wrap:wrap}.task-center-searchbar .section-search .input{flex:1 1 0;width:auto;min-width:0;order:0}.task-center-searchbar .section-search .btn{flex:1 1 100%;order:0;width:100%}}
 </style>';
 
 $taskCenterPath = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/issues/tasks', PHP_URL_PATH) ?: '/issues/tasks');
