@@ -1326,7 +1326,6 @@ final class CuiRouter
                     $storage = new CommentMediaStorage(PUBLIC_PATH . '/uploads/tasks', '/uploads/tasks');
                     foreach ($files as $file) { $media[] = $storage->store($file); }
                     $service->addTrace($taskKey, $uid, $actor, (string) ($_POST['body'] ?? ''), $media !== [] ? 'evidence' : 'note', $media);
-                    Cui::flash('task_notice', 'Trace 已添加');
                 } else {
                     throw new InvalidArgumentException('未知操作');
                 }

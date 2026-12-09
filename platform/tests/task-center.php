@@ -101,6 +101,7 @@ $check('任务中心接入搜索引擎', str_contains($page, '任务搜索引擎
 $check('任务中心逾期状态高亮', str_contains($page, 'task-center-status-overdue') && str_contains($page, 'task-overdue') && str_contains($page, "item['overdue']"));
 $detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-detail.php');
 $check('任务详情页支持编辑与 Trace', str_contains($detail, 'name="action" value="update"') && str_contains($detail, 'name="action" value="add_trace"') && str_contains($detail, '<video controls') && str_contains($detail, 'type="file" name="media[]"'));
+$check('Trace 成功不弹提示、失败保留错误提示', !str_contains($router, 'Trace 已添加') && str_contains($router, "task_error") && str_contains($router, '任务操作失败'));
 $traceTitlePos = strpos($detail, '任务 Trace');
 $addTracePos = strpos($detail, '＋ 添加 Trace');
 $check('添加 Trace 按钮移动到任务 Trace 标题后', $traceTitlePos !== false && $addTracePos !== false && $addTracePos > $traceTitlePos && str_contains($detail, 'id="traceComposer"') && str_contains($detail, 'id="taskEdit"') && str_contains($detail, '快速编辑'));

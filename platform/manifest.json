@@ -3,7 +3,7 @@
     "version": "3.70.0",
     "release": "git-ai-test-v3.70.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-09T14:41:57+08:00",
+    "generated_at": "2026-12-09T14:45:49+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2597,9 +2597,9 @@
             "mtime": "2026-12-09T04:24:50+08:00"
         },
         "app/Router.php": {
-            "size": 427413,
-            "sha256": "9c385ccf6f82382f43eee8bc65838182ffba091330c965d499e53ac6cd1bf519",
-            "mtime": "2026-12-09T14:39:29+08:00"
+            "size": 427347,
+            "sha256": "95a40c4a1afc637a99a8a56917c0ae1b78db6dc758da8709dc478995096eddc9",
+            "mtime": "2026-12-09T14:45:39+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -8216,6 +8216,11 @@
             "sha256": "74c2a769b00438bd313cef33229b74bc4106ce100f658bd1bd0ec295c5ab2ff7",
             "mtime": "2026-12-09T14:22:17+08:00"
         },
+        "docs/TASK-CENTER-BARS-CLOSURE.md": {
+            "size": 2389,
+            "sha256": "54abb3527438052476341f2564075b9095c10fa2159c703a9ddc0e2964762d34",
+            "mtime": "2026-12-09T14:41:44+08:00"
+        },
         "docs/TASK-CENTER-UI-10-ROUND-CLOSURE.md": {
             "size": 1706,
             "sha256": "b0ce7923690cc255deea17c05ab4defe0d70993e1754bbeaf6b416376859e2b4",
@@ -11337,9 +11342,9 @@
             "mtime": "2026-12-08T14:52:55+08:00"
         },
         "tests/task-center.php": {
-            "size": 15327,
-            "sha256": "92a289d5cb3c6bd900fdb8f295061f5dfd67cc4f870f415f336adb8195731947",
-            "mtime": "2026-12-09T14:40:47+08:00"
+            "size": 15519,
+            "sha256": "bffb266861b08d65fe0cb36ef185cfd0f79dfd280e46eac559f5f338054b230b",
+            "mtime": "2026-12-09T14:45:39+08:00"
         },
         "tests/task-management.php": {
             "size": 5063,
