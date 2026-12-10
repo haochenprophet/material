@@ -81,7 +81,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <?= CuiBadge::render((string) $issue['severity_label'], $issue['severity'] === 'S1' ? 'danger' : 'warn') ?>
         <?php if ($issue['sla_state'] === 'breached'): ?><span class="issue-sla is-breached">SLA 超时</span><?php elseif ($issue['sla_state'] === 'at_risk'): ?><span class="issue-sla is-risk">即将超时</span><?php endif; ?>
       </div>
-      <div class="comment-body issue-description"><?= CommentText::html((string) $issue['description']) ?></div>
+      <div class="comment-body issue-description"><?= RichText::html((string) $issue['description']) ?></div>
       <?php if ($descriptionMedia !== []): $issueMedia = $descriptionMedia; require PLATFORM_PATH . '/views/components/issue-media-gallery.php'; endif; ?>
       <div class="issue-source">
         <span>来源：<?= CuiHtml::e($sourceLabel) ?></span>

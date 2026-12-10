@@ -231,8 +231,11 @@ final class PdoIssueRepository
     {
         $title = trim((string) ($data['title'] ?? ''));
         $description = trim((string) ($data['description'] ?? ''));
+        if (RichText::isRich($description)) {
+            $description = RichText::sanitize($description, 20000);
+        }
         if ($title === '' || mb_strlen($title) > 200) { throw new InvalidArgumentException('问题标题不能为空且不超过 200 字'); }
-        if ($description === '' || mb_strlen($description) > 20000) { throw new InvalidArgumentException('问题描述不能为空'); }
+        if ($description === '' || RichText::plainText($description) === '' || mb_strlen(RichText::plainText($description), 'UTF-8') > 20000) { throw new InvalidArgumentException('问题描述不能为空且不超过 20000 字'); }
         $type = (string) ($data['issue_type'] ?? 'customer');
         if (!isset(self::TYPES[$type])) { $type = 'other'; }
         $scope = (string) ($data['scope_type'] ?? 'buyer');

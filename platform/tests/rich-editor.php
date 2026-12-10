@@ -49,6 +49,9 @@ $check('任务 Trace 富文本接入', str_contains($taskDetail, 'richNoUpload')
 $check('任务 Trace 内联资源上传', str_contains($taskDetail, "'/task-center/media/upload'") && str_contains($taskDetail, 'richTaskKey') && str_contains($router, "'/task-center/media/upload'") && str_contains($js, "getAttribute('data-task-key')"));
 $messages = (string) file_get_contents(PLATFORM_PATH . '/views/pages/messages.php');
 $check('消息正文富文本资源', str_contains($messages, 'richOwnerType') && str_contains($messages, "'/messages/media/upload'") && str_contains($messages, 'RichText::html') && str_contains($router, "'/messages/media/upload'"));
+$issueNew = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-new.php');
+$check('提报问题页 5W2H/描述富文本', substr_count($issueNew, '$renderNewRich(') >= 7 && !str_contains($issueNew, '<textarea') && str_contains($issueNew, 'rich-editor.js'));
+$check('问题描述富文本保存/渲染', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoIssueRepository.php'), 'RichText::sanitize($description') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php'), 'RichText::html((string) $issue'));
 $check('任务 Trace 时间线剥离 HTML', !str_contains((string) (TimelineEvent::fromTaskTrace(['entry_type' => 'note', 'body' => '<p>进展</p>', 'created_at' => ''])['description'] ?? ''), '<p>'));
 $check('Trace 时间线剥离 HTML', !str_contains((string) (TimelineEvent::fromIssueTrace(['what_item' => 'x', 'why_do' => '<p>原因</p>', 'item_type' => 'action', 'status' => 'doing'])['description'] ?? ''), '<p>'));
 $check('编辑器工具栏/资源上传/链接', str_contains($component, 'data-rich-cmd="bold"') && str_contains($component, 'data-rich-color') && str_contains($component, 'data-rich-upload') && str_contains($component, 'data-rich-link'));

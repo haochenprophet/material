@@ -35,6 +35,17 @@ $dimMeta = [
     'how_much' => ['How much', '影响范围 / 数量 / 金额 / 工时', false],
 ];
 $dimTotal = count($dimMeta);
+$renderNewRich = static function (string $name, string $value, string $placeholder, int $rows = 3) : void {
+    $richName = $name;
+    $richValue = $value;
+    $richPlaceholder = $placeholder;
+    $richRows = $rows;
+    $richIssueId = 0;
+    $richFieldKey = '';
+    $richDisabled = false;
+    $richNoUpload = true;
+    require PLATFORM_PATH . '/views/components/rich-editor.php';
+};
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => '提报问题']]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
 echo CuiPageHeader::render([
@@ -71,7 +82,7 @@ if ($uid < 1) {
             <small class="issue-field-meta" id="titleCounter"><span id="titleCount">0</span>/200 字</small>
           </label>
           <label class="field field-wide"><span>问题描述 <b class="issue-req">必填</b><small class="issue-field-tip">现象、错误码、期望结果；可附截图文字说明</small></span>
-            <textarea class="input" name="description" rows="5" required maxlength="20000" placeholder="发生了什么、影响范围、期望处理方式；可附订单号/批次号/物料号。"><?= CuiHtml::e($prefillDescription) ?></textarea>
+            <?php $renderNewRich('description', $prefillDescription, '发生了什么、影响范围、期望处理方式；可附订单号/批次号/物料号。', 5); ?>
             <small class="issue-field-meta"><span id="descriptionCount">0</span>/20000 字</small>
           </label>
           <div class="field field-wide issue-media-field">
@@ -103,21 +114,21 @@ if ($uid < 1) {
           <fieldset class="issue-dim is-required" data-dim="what">
             <legend><b>What</b><span>问题是什么</span><b class="issue-req">进入分诊必填</b></legend>
             <label class="field"><span>问题现象</span>
-              <textarea class="input" name="what_issue" rows="3" maxlength="4000" placeholder="错误信息、页面入口、期望结果与实际结果"></textarea>
+              <?php $renderNewRich('what_issue', '', '错误信息、页面入口、期望结果与实际结果', 3); ?>
               <small class="issue-field-tip">例：支付回调成功但订单仍显示待支付，错误码 PAY-502。</small>
             </label>
           </fieldset>
           <fieldset class="issue-dim" data-dim="why">
             <legend><b>Why</b><span>为什么发生 / 为什么重要</span><b class="issue-opt">选填</b></legend>
             <label class="field"><span>原因与影响</span>
-              <textarea class="input" name="why_reason" rows="3" maxlength="4000" placeholder="初步判断的直接原因；不处理会带来什么业务后果"></textarea>
+              <?php $renderNewRich('why_reason', '', '初步判断的直接原因；不处理会带来什么业务后果', 3); ?>
               <small class="issue-field-tip">例：供应商延迟发货；影响 3 家客户履约考核。</small>
             </label>
           </fieldset>
           <fieldset class="issue-dim is-required" data-dim="who">
             <legend><b>Who</b><span>谁提报 / 谁受影响 / 谁负责</span><b class="issue-req">进入分诊必填</b></legend>
             <label class="field"><span>谁受影响 <b class="issue-req">必填</b></span>
-              <textarea class="input" name="who_impact" rows="2" maxlength="500" placeholder="受影响客户、订单、批次、项目或产线"></textarea>
+              <?php $renderNewRich('who_impact', '', '受影响客户、订单、批次、项目或产线', 3); ?>
             </label>
             <div class="issue-field-row">
               <label class="field"><span>谁提报</span><input class="input" name="who_reporter" maxlength="200" placeholder="提报人 / 角色"></label>
@@ -142,9 +153,9 @@ if ($uid < 1) {
           </fieldset>
           <fieldset class="issue-dim" data-dim="how">
             <legend><b>How</b><span>如何复现 / 处理 / 验证</span><b class="issue-opt">建议填写</b></legend>
-            <label class="field"><span>如何复现</span><textarea class="input" name="how_repro" rows="3" maxlength="4000" placeholder="步骤 1 / 2 / 3；必现还是偶发"></textarea></label>
-            <label class="field"><span>如何处理</span><textarea class="input" name="how_action" rows="2" maxlength="4000" placeholder="处置方案、责任人、时间点"></textarea></label>
-            <label class="field"><span>如何验证</span><textarea class="input" name="how_verify" rows="2" maxlength="4000" placeholder="验证口径、样本、通过标准"></textarea></label>
+            <label class="field"><span>如何复现</span><?php $renderNewRich('how_repro', '', '步骤 1 / 2 / 3；必现还是偶发', 3); ?></label>
+            <label class="field"><span>如何处理</span><?php $renderNewRich('how_action', '', '处置方案、责任人、时间点', 3); ?></label>
+            <label class="field"><span>如何验证</span><?php $renderNewRich('how_verify', '', '验证口径、样本、通过标准', 3); ?></label>
           </fieldset>
           <fieldset class="issue-dim" data-dim="how_much">
             <legend><b>How much</b><span>影响范围 / 数量 / 金额 / 工时</span><b class="issue-opt">建议填写</b></legend>
@@ -295,3 +306,4 @@ var ISSUE_FORM_I18N = <?= json_encode([
   update();
 })();
 </script>
+<script src="<?= CuiHtml::e(Cui::asset('js/rich-editor.js')) ?>" defer></script>
