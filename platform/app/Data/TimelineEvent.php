@@ -116,6 +116,23 @@ final class TimelineEvent
     }
 
     /** @param array<string,mixed> $row */
+    public static function fromProjectEvent(array $row): array
+    {
+        $status = (string) ($row['status'] ?? '');
+        $type = (string) ($row['event_type'] ?? '');
+        return [
+            'id' => 'project-event-' . (string) ($row['id'] ?? ''),
+            'at' => (string) ($row['event_at'] ?? $row['created_at'] ?? ''),
+            'title' => (string) ($row['title'] ?? '项目事件'),
+            'description' => trim((string) ($row['detail'] ?? $row['note'] ?? '')),
+            'actor' => (string) ($row['actor'] ?? ''),
+            'type' => $type,
+            'tone' => self::toneForStatus($status !== '' ? $status : $type),
+            'meta' => $type !== '' ? [$type] : [],
+        ];
+    }
+
+    /** @param array<string,mixed> $row */
     public static function fromShipment(array $row): array
     {
         $status = (string) ($row['status'] ?? '');

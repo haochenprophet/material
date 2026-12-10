@@ -44,6 +44,8 @@ $shipment = TimelineEvent::fromShipment(['id' => 4, 'status' => 'delivered', 'so
 $check('物流轨迹适配', $shipment['title'] === '已签收' && $shipment['tone'] === 'ok' && $shipment['actor'] === 'carrier');
 $comment = TimelineEvent::fromComment(['id' => 5, 'user_id' => 8, 'body' => '批次照片已上传', 'created_at' => '2026-12-10 12:10:00'], 1);
 $check('评论/回复适配', $comment['title'] === '回复 · 用户 #8' && $comment['type'] === '回复' && $comment['href'] === '#comment-5');
+$projectEvent = TimelineEvent::fromProjectEvent(['id' => 6, 'event_at' => '2026-12-10 12:20:00', 'title' => '收货 LOT-001', 'event_type' => 'inventory_receive', 'actor' => 'warehouse', 'status' => 'done']);
+$check('项目/供应链事件适配', $projectEvent['title'] === '收货 LOT-001' && $projectEvent['tone'] === 'ok' && $projectEvent['actor'] === 'warehouse');
 $check('买家/卖家动态服务', class_exists('BuyerActivityTimelineService') && method_exists('BuyerActivityTimelineService', 'timeline') && method_exists('StoreManagementService', 'activityTimeline') && method_exists('MerchantOnboardingTimelineService', 'timeline'));
 $viewFiles = [
     'views/pages/account.php',
@@ -51,6 +53,7 @@ $viewFiles = [
     'views/pages/merchant.php',
     'views/pages/admin-risk-control.php',
     'views/pages/qc.php',
+    'views/pages/project-detail.php',
     'views/pages/detail.php',
     'views/pages/issue-trace.php',
     'views/pages/issue-trace-global.php',

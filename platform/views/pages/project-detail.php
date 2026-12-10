@@ -238,11 +238,5 @@ if (!Auth::check()) {
 echo '</section>';
 
 echo '<section class="service-panel"><div class="section-head"><h3>项目时间线</h3><span>' . count($timeline) . ' 个事件</span></div>';
-if ($timeline === []) {
-    echo '<p class="hint">暂无事件。</p>';
-} else {
-    foreach ($timeline as $ev) {
-        echo '<div class="bom-line"><span class="no">' . CuiHtml::e(substr((string) $ev['event_at'], 11, 5)) . '</span><div class="grow"><b>' . CuiHtml::e((string) $ev['title']) . '</b><small>' . CuiHtml::e((string) $ev['event_type']) . ' · ' . CuiHtml::e((string) ($ev['actor'] ?? '')) . '</small></div>' . CuiBadge::render((string) $ev['status'], $ev['status'] === 'done' ? 'ok' : 'warn') . '</div>';
-    }
-}
+echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromProjectEvent'], $timeline), ['label' => '项目事件时间线', 'order' => 'asc', 'density' => 'compact', 'searchable' => true, 'empty_text' => '暂无事件。']);
 echo '</section>';
