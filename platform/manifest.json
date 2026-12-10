@@ -3,7 +3,7 @@
     "version": "3.72.0",
     "release": "git-ai-test-v3.72.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T12:14:00+08:00",
+    "generated_at": "2026-12-10T12:15:13+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -8435,6 +8435,11 @@
             "size": 3824,
             "sha256": "1d85c4665792c08aeecdf2d5c8a33e1b1d4b6d521d8cb0062cc0cdf97e5cf7bb",
             "mtime": "2026-12-10T12:12:45+08:00"
+        },
+        "docs/TIMELINE-RELEASE-CHECKLIST.md": {
+            "size": 2244,
+            "sha256": "1453e375e8f366f710e4c3574dd10cef8cb71bbd75ee6f1334e55a646b62e289",
+            "mtime": "2026-12-10T12:15:01+08:00"
         },
         "docs/TRACEABILITY.md": {
             "size": 75604,
