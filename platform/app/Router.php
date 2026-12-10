@@ -778,6 +778,45 @@ final class CuiRouter
             }
         }
 
+        // ---- 任务 Trace CSV（只读，按任务可见范围） ----
+        if ($path === '/task-center/task.csv' && $method === 'GET') {
+            if (!Auth::can('issue.view')) { http_response_code(403); return; }
+            if (!Database::configured()) { http_response_code(503); return; }
+            $taskKey = trim((string) ($_GET['id'] ?? ''));
+            if ($taskKey === '') { http_response_code(400); return; }
+            try {
+                $service = new TaskCenterService(Database::pdo(), Auth::user());
+                if ($service->find($taskKey) === null) { http_response_code(404); return; }
+                $traces = $service->traces($taskKey);
+                header('Content-Type: text/csv; charset=UTF-8');
+                header('Content-Disposition: attachment; filename="task-trace-' . preg_replace('/[^A-Za-z0-9_-]+/', '-', $taskKey) . '-' . date('Ymd') . '.csv"');
+                header('Cache-Control: no-store');
+                echo "\xEF\xBB\xBF";
+                $out = fopen('php://output', 'w');
+                $write = static function (array $row) use ($out): void { fputcsv($out, $row, ',', '"', ''); };
+                $write(['时间', '类型', '内容', '状态从', '状态到', '进度从', '进度到', '操作人']);
+                foreach ($traces as $trace) {
+                    $write([
+                        (string) ($trace['created_at'] ?? ''),
+                        (string) ($trace['entry_type'] ?? ''),
+                        (string) ($trace['body'] ?? ''),
+                        (string) ($trace['status_from'] ?? ''),
+                        (string) ($trace['status_to'] ?? ''),
+                        (string) ($trace['progress_from'] ?? ''),
+                        (string) ($trace['progress_to'] ?? ''),
+                        (string) ($trace['actor_name'] ?? ''),
+                    ]);
+                }
+                fclose($out);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(500);
+                echo 'Trace 导出失败';
+                return;
+            }
+        }
+
         // ---- 店铺经营报表 CSV（只读，按当前店铺上下文） ----
         if ($path === '/seller/store/report.csv' && $method === 'GET') {
             if (!Auth::can('listing.view')) { http_response_code(403); return; }

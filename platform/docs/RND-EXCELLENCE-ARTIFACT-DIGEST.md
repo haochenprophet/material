@@ -4,7 +4,7 @@
 
 | 文件 | SHA-256 |
 |---|---|
-| `app/Router.php` | `c036c3bfa670c3fd6c641e440d6506f8c934db0cfeebc0b7a8fafceb0300d77a` |
+| `app/Router.php` | `bf4e0bda039fdc0be9573449ed5baa05390abec7c9dcf2a845dad4dfe6c4d1e2` |
 | `app/Data/RndExcellenceEngine.php` | `92efb9842db380c3640549d6c507f78d8c1090b8b251dc0a97903d2224de2b38` |
 | `app/Data/RndExcellencePageData.php` | `fe7bbb6a5c7f1cbb60319e58535b554e10cc1dc89463fbfd1eae28380e39f8cd` |
 | `app/Repository/PdoRndExcellenceRepository.php` | `75455fb9b536c379eeef8a5bb61d1583dd05d2918963f9fc3d5206fb15e881c5` |

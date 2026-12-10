@@ -196,7 +196,7 @@ foreach (['来源' => $source, '角色' => $roleLabels[$role] ?? $role, '职能'
 echo '</div><div class="task-progress-row"><span>进展</span><div class="bar" role="progressbar" aria-label="任务进展" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . $progress . '"><i style="width:' . $progress . '%"></i></div><b>' . $progress . '%</b></div></section>';
 
 // ---- 全宽 Trace 工作区（编辑入口独立到 /task-center/task/edit） ----
-echo '<section class="task-trace-panel" aria-label="任务 Trace"><div class="task-trace-head"><div><h2>任务 Trace</h2><p>按时间线记录进展、决策、阻塞和证据；任务信息变更会自动追加在这里。</p></div><div class="task-trace-actions"><span class="task-count">' . count($traces) . ' 条</span><a class="btn btn-primary btn-sm" href="#traceComposer" data-trace-open aria-controls="traceComposer" aria-expanded="false">＋ 添加 Trace</a></div></div>';
+echo '<section class="task-trace-panel" aria-label="任务 Trace"><div class="task-trace-head"><div><h2>任务 Trace</h2><p>按时间线记录进展、决策、阻塞和证据；任务信息变更会自动追加在这里。</p></div><div class="task-trace-actions"><span class="task-count">' . count($traces) . ' 条</span><a class="btn btn-sm" href="' . Cui::url('/task-center/task.csv?id=' . rawurlencode($taskId)) . '">下载</a><a class="btn btn-primary btn-sm" href="#traceComposer" data-trace-open aria-controls="traceComposer" aria-expanded="false">＋ 添加 Trace</a></div></div>';
 if ($traces === []) {
     echo '<div class="task-trace-empty">还没有进展记录。点击右上角“添加 Trace”，记录第一条进展。</div>';
 } else {

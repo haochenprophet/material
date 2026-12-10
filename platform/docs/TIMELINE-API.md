@@ -66,7 +66,19 @@ GET /api/v1/timeline/task/issue%3A3
 | 500 | `internal_error` |
 | 503 | `database_not_configured` |
 
-## 4. 与页面一致
+## 4. CSV 导出
+
+```text
+GET /issues/{id}/trace.csv
+GET /task-center/task.csv?id={task_key}
+```
+
+- 权限：`issue.view`；
+- 只读；
+- UTF-8 BOM；
+- 任务 CSV 字段：时间、类型、内容、状态从/到、进度从/到、操作人。
+
+## 5. 与页面一致
 
 - 问题事件由 `TimelineEvent::fromIssueTrace()` 生成；
 - 任务事件由 `TimelineEvent::fromTaskTrace()` 生成；
