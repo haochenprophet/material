@@ -263,6 +263,23 @@ final class CuiRouter
                 return;
             }
         }
+        if (preg_match('#^/api/v1/timeline/project/(\d+)$#', $path, $pm) === 1 && $method === 'GET') {
+            if (!Auth::can('admin.view')) { Cui::json(['ok' => false, 'error' => 'forbidden'], 403); return; }
+            if (!Database::configured()) { Cui::json(['ok' => false, 'error' => 'database_not_configured'], 503); return; }
+            try {
+                $projectId = (int) $pm[1];
+                $repo = new PdoSupplyChainRepository(Database::pdo());
+                $events = array_map([TimelineEvent::class, 'fromProjectEvent'], $repo->timeline($projectId));
+                $txns = array_map([TimelineEvent::class, 'fromInventoryTransaction'], $repo->recentTransactions($projectId, 20));
+                Cui::json(['ok' => true, 'generated_at' => date('c'), 'entity' => 'project', 'entity_id' => $projectId, 'count' => count($events) + count($txns), 'events' => $events, 'inventory' => $txns]);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::json(['ok' => false, 'error' => 'internal_error'], 500);
+                return;
+            }
+        }
+
         if ($method === 'GET' && $path === '/api/v1/timeline/buyer') {
             if (!Auth::check()) { Cui::json(['ok' => false, 'error' => 'unauthorized'], 401); return; }
             if (!Database::configured()) { Cui::json(['ok' => false, 'error' => 'database_not_configured'], 503); return; }

@@ -115,7 +115,21 @@ GET /api/v1/timeline/merchant
 
 返回店铺创建、认证、物料提报/上架等里程碑。
 
-## 8. 与页面一致
+## 8. 项目 / 供应链
+
+```http
+GET /api/v1/timeline/project/{id}
+```
+
+权限：`admin.view`。
+
+返回：
+
+- `events`：`sc_project_event` 项目事件；
+- `inventory`：`sc_inventory_txn` 库存流水；
+- `count`：两者合计。
+
+## 9. 与页面一致
 
 - 问题事件由 `TimelineEvent::fromIssueTrace()` 生成；
 - 任务事件由 `TimelineEvent::fromTaskTrace()` 生成；

@@ -110,7 +110,7 @@ $supplyRepo = new PdoSupplyChainRepository($pdo);
 $txns = $supplyRepo->recentTransactions(null, 10);
 $txnEvent = TimelineEvent::fromInventoryTransaction($txns[0] ?? []);
 $check('库存流水聚合 SQL', count($txns) === 1 && str_contains($txnEvent['title'], '收货入库') && $txnEvent['tone'] === 'ok');
-$check('时间线 JSON API', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/issue/') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/task') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/store') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/buyer') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/merchant'));
+$check('时间线 JSON API', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/issue/') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/task') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/store') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/buyer') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/merchant') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/project/'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);
