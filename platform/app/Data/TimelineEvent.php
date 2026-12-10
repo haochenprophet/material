@@ -116,6 +116,26 @@ final class TimelineEvent
     }
 
     /** @param array<string,mixed> $row */
+    public static function fromInventoryTransaction(array $row): array
+    {
+        $type = (string) ($row['txn_type'] ?? '');
+        $labels = ['receive' => '收货入库', 'reserve' => '预留', 'issue' => '生产领料', 'return' => '生产退料', 'adjust' => '库存调整'];
+        $tones = ['receive' => 'ok', 'reserve' => 'warn', 'issue' => 'info', 'return' => 'muted', 'adjust' => 'warn'];
+        $part = (string) ($row['material_part'] ?? '');
+        $qty = (float) ($row['quantity'] ?? 0);
+        return [
+            'id' => 'inventory-txn-' . (string) ($row['id'] ?? ''),
+            'at' => (string) ($row['created_at'] ?? ''),
+            'title' => ($labels[$type] ?? ($type !== '' ? $type : '库存变动')) . ($part !== '' ? ' · ' . $part : ''),
+            'description' => trim((string) ($row['note'] ?? '')),
+            'actor' => (string) ($row['ref_type'] ?? ''),
+            'type' => $labels[$type] ?? $type,
+            'tone' => $tones[$type] ?? 'info',
+            'meta' => array_values(array_filter([$qty > 0 ? '数量 ' . rtrim(rtrim(number_format($qty, 3, '.', ''), '0'), '.') : '', (string) ($row['lot_no'] ?? '') !== '' ? '批次 ' . (string) $row['lot_no'] : '', (string) ($row['warehouse'] ?? '')])),
+        ];
+    }
+
+    /** @param array<string,mixed> $row */
     public static function fromProjectEvent(array $row): array
     {
         $status = (string) ($row['status'] ?? '');

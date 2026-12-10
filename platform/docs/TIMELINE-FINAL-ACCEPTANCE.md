@@ -44,6 +44,7 @@ TimelineEvent::fromLifecycle()
 TimelineEvent::fromShipment()
 TimelineEvent::fromComment()
 TimelineEvent::fromProjectEvent()
+TimelineEvent::fromInventoryTransaction()
 TimelineEvent::fromAudit()
 ```
 
@@ -113,7 +114,7 @@ release: READY
 ## 6. 已知边界
 
 - 风控和质检目前只有**时点视图**，不是完整审批事件流；
-- 库存流水仍有 GAP，未新增事件表；
+- 库存流水已接入 `sc_inventory_txn` 只读时间线，但没有独立库存审计表；
 - 店铺/买家/卖家/商家为**派生聚合**，不替代独立审计事件表；
 - 演示账号可能没有持久买家 ID，买家动态为空；
 - 附件/图片/视频不进入时间线主体，仍由原详情组件承载。

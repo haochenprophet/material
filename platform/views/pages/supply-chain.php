@@ -60,3 +60,16 @@ echo CuiTable::render(['工单', '项目', '物料', '数量', '领料', '退料
 ]);
 echo '</section>';
 echo '<div class="account-tip">' . Cui::icon('check') . ' 首批数据库迁移 `016_supply_chain_core.sql` + `tests/supply-chain.php` 16 PASS；本页为演示可视化，生产写入需迁移与权限。</div>';
+
+if (Database::configured()) {
+    try {
+        $inventoryTxns = (new PdoSupplyChainRepository(Database::pdo()))->recentTransactions(null, 20);
+        if ($inventoryTxns !== []) {
+            echo '<section class="service-panel"><div class="section-head"><h3>库存流水时间线</h3><span>收货 / 预留 / 领料 / 退料 · 最近 ' . count($inventoryTxns) . ' 条</span></div>'
+                . CuiTimeline::render(array_map([TimelineEvent::class, 'fromInventoryTransaction'], $inventoryTxns), ['label' => '库存流水时间线', 'order' => 'desc', 'density' => 'compact', 'searchable' => true])
+                . '</section>';
+        }
+    } catch (Throwable $e) {
+        AppLog::warning(__FILE__, $e);
+    }
+}

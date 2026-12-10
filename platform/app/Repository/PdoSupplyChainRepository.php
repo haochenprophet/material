@@ -482,6 +482,19 @@ final class PdoSupplyChainRepository
         return $stmt->fetchAll() ?: [];
     }
 
+    /** @return array<int,array<string,mixed>> 最近库存流水（可选项目过滤）。 */
+    public function recentTransactions(?int $projectId = null, int $limit = 20): array
+    {
+        $limit = max(1, min(100, $limit));
+        $sql = 'SELECT t.id,t.txn_type,t.quantity,t.ref_type,t.ref_id,t.note,t.created_at,l.material_part,l.material_name,l.warehouse,l.lot_no FROM sc_inventory_txn t LEFT JOIN sc_inventory_lot l ON l.id=t.lot_id';
+        $args = [];
+        if ($projectId !== null && $projectId > 0) { $sql .= ' WHERE t.project_id=?'; $args[] = $projectId; }
+        $sql .= ' ORDER BY t.id DESC LIMIT ' . $limit;
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($args);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
     /** @return array<string,float|int> */
     public function projectSummary(int $projectId): array
     {

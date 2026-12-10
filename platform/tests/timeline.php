@@ -54,6 +54,7 @@ $viewFiles = [
     'views/pages/admin-risk-control.php',
     'views/pages/qc.php',
     'views/pages/project-detail.php',
+    'views/pages/supply-chain.php',
     'views/pages/detail.php',
     'views/pages/issue-trace.php',
     'views/pages/issue-trace-global.php',
@@ -101,6 +102,14 @@ $pdo->exec("INSERT INTO listing (store_id,status,created_at,published_at,deleted
 $merchant = new MerchantOnboardingTimelineService($pdo);
 $merchantEvents = $merchant->timeline(1);
 $check('入驻里程碑聚合 SQL', count($merchantEvents) === 5 && $merchantEvents[0]['title'] === '店铺创建 · 测试店' && $merchantEvents[4]['title'] === '首件物料上架');
+$pdo->exec('CREATE TABLE sc_inventory_lot (id INTEGER PRIMARY KEY AUTOINCREMENT,material_part TEXT,material_name TEXT,warehouse TEXT,lot_no TEXT)');
+$pdo->exec("INSERT INTO sc_inventory_lot (material_part,material_name,warehouse,lot_no) VALUES ('TE-170364-1','连接器','WH-A','LOT-001')");
+$pdo->exec('CREATE TABLE sc_inventory_txn (id INTEGER PRIMARY KEY AUTOINCREMENT,lot_id INTEGER,project_id INTEGER,txn_type TEXT,quantity REAL,ref_type TEXT,ref_id TEXT,note TEXT,created_at TEXT)');
+$pdo->exec("INSERT INTO sc_inventory_txn (lot_id,project_id,txn_type,quantity,ref_type,note,created_at) VALUES (1,1,'receive',100,'receipt','收货入库','2026-12-10 10:00:00')");
+$supplyRepo = new PdoSupplyChainRepository($pdo);
+$txns = $supplyRepo->recentTransactions(null, 10);
+$txnEvent = TimelineEvent::fromInventoryTransaction($txns[0] ?? []);
+$check('库存流水聚合 SQL', count($txns) === 1 && str_contains($txnEvent['title'], '收货入库') && $txnEvent['tone'] === 'ok');
 $check('时间线 JSON API', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/issue/') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/task') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/store') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/buyer') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/merchant'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
