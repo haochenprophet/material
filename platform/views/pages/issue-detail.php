@@ -141,7 +141,10 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <?php endforeach; ?>
         <?php if ($events !== []): ?>
           <details class="issue-events" open><summary>系统变更历史（<?= count($events) ?>）</summary>
-            <ul><?php foreach ($events as $event): ?><li><time><?= CuiHtml::e((string) $event['created_at']) ?></time><b><?= CuiHtml::e($eventLabels[(string) $event['event_type']] ?? (string) $event['event_type']) ?></b><?php $eventNote = (string) $event['note']; if ($eventNote !== '' && $eventNote !== ($eventLabels[(string) $event['event_type']] ?? $event['event_type'])): ?><span><?= CuiHtml::e($eventNote) ?></span><?php endif; ?></li><?php endforeach; ?></ul>
+            <?php
+            $issueTimelineEvents = array_map([TimelineEvent::class, 'fromLifecycle'], $events);
+            echo CuiTimeline::render($issueTimelineEvents, ['label' => '问题系统变更时间线', 'order' => 'asc', 'density' => 'compact']);
+            ?>
           </details>
         <?php endif; ?>
       </div>

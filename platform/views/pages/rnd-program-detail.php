@@ -808,18 +808,5 @@ echo '</div></section>';
 // ---- 时间线 ----
 $rndEvents = array_slice($rndTimeline, 0, 20);
 echo '<section class="service-panel"><div class="section-head"><h3>程序时间线</h3><span>最近 ' . count($rndEvents) . ' 条留痕 · 倒序</span></div>';
-if ($rndEvents === []) {
-    echo '<p class="hint">暂无事件；提交阶段门、更新交付物或决策后自动留痕。</p>';
-} else {
-    foreach ($rndEvents as $rndEvent) {
-        $rndEntity = (string) ($rndEvent['entity_type'] ?? '');
-        $rndAction = (string) ($rndEvent['action'] ?? '');
-        $rndActionLabel = $rndActionLabels[$rndAction] ?? $rndAction;
-        $rndActionKind = in_array($rndAction, ['approved', 'closed'], true) ? 'ok' : ($rndAction === 'rejected' ? 'fail' : 'blue');
-        echo '<div class="bom-line"><span class="no">' . CuiHtml::e($rndTimeLabel((string) ($rndEvent['created_at'] ?? ''))) . '</span>'
-            . '<div class="grow"><b>' . CuiHtml::e((string) ($rndEvent['message'] ?? '')) . '</b>'
-            . '<small>' . CuiHtml::e(($rndEntityLabels[$rndEntity] ?? $rndEntity) . ' · ' . (string) ($rndEvent['actor'] ?? '系统')) . '</small></div>'
-            . CuiBadge::render($rndActionLabel, $rndActionKind) . '</div>';
-    }
-}
+echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $rndEvents), ['label' => '程序事件时间线', 'order' => 'desc', 'density' => 'compact', 'empty_text' => '暂无事件；提交阶段门、更新交付物或决策后自动留痕。']);
 echo '</section>';

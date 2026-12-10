@@ -1289,6 +1289,7 @@ if ($exCanManage) {
     if ($exAuditRows === []) {
         echo '<p class="hint">暂无审计事件（迁移/仓储 events() 未接入或尚未产生操作）；本区只读，不提供新增/修改表单。</p>';
     } else {
+        echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromAudit'], $exAuditRaw), ['label' => '研发卓越操作审计时间线', 'order' => 'desc', 'density' => 'compact', 'limit' => 20]);
         echo CuiTable::render(['时间', '动作', '程序', '操作人', '摘要'], $exAuditRows, ['empty' => '暂无审计事件。']);
     }
     echo '</section>';

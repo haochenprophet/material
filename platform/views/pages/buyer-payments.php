@@ -208,8 +208,7 @@ if ($detail !== null) {
         echo '</div>';
     }
     echo '<h3>事件时间线</h3>';
-    echo '<ol class="pay-timeline" data-payment-events>';
-    echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '支付事件时间线', 'order' => 'asc', 'density' => 'compact']);
+    echo '<div data-payment-events>' . CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '支付事件时间线', 'order' => 'asc', 'density' => 'compact']) . '</div>';
     echo '<a class="link" href="' . Cui::url('/buyer/payments') . '">返回支付列表</a>';
     echo '</section>';
 }

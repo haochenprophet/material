@@ -135,11 +135,9 @@ echo '<span id="order-actions"></span>';
 echo CuiCard::render('<div class="pay-summary"><div class="total"><span>应付</span><b>' . CuiHtml::e($o['amount']) . '</b></div><div class="actions">' . $orderActions . ($trace === null ? CuiButton::render(['label' => '确认收货', 'variant' => 'primary', 'data' => ['action' => 'toast', 'toast' => '演示：确认收货']]) : '') . '</div></div>');
 
 if ($shipmentEvents !== []) {
-    $eventRows = [];
-    foreach ($shipmentEvents as $ev) {
-        $eventRows[] = [CuiHtml::e((string) ($ev['occurred_at'] ?? '')), CuiBadge::render((string) ($ev['status'] ?? ''), (string) ($ev['status'] ?? '') === 'delivered' ? 'ok' : 'warn'), CuiHtml::e((string) ($ev['source'] ?? '')), CuiHtml::e((string) ($ev['note'] ?? ''))];
-    }
-    echo '<section class="service-panel" id="shipment"><div class="section-head"><h3>物流轨迹</h3><span>append-only shipment_event</span></div>' . CuiTable::render(['时间', '状态', '来源', '备注'], $eventRows) . '</section>';
+    echo '<section class="service-panel" id="shipment"><div class="section-head"><h3>物流轨迹</h3><span>append-only shipment_event · ' . count($shipmentEvents) . ' 条</span></div>'
+        . CuiTimeline::render(array_map([TimelineEvent::class, 'fromShipment'], $shipmentEvents), ['label' => '物流轨迹时间线', 'order' => 'asc', 'density' => 'compact'])
+        . '</section>';
 }
 
 if ($trace !== null) {

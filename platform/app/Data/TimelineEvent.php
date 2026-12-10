@@ -98,6 +98,23 @@ final class TimelineEvent
     }
 
     /** @param array<string,mixed> $row */
+    public static function fromShipment(array $row): array
+    {
+        $status = (string) ($row['status'] ?? '');
+        $note = trim((string) ($row['note'] ?? ''));
+        return [
+            'id' => 'shipment-' . (string) ($row['id'] ?? ''),
+            'at' => (string) ($row['occurred_at'] ?? ''),
+            'title' => $note !== '' ? $note : ($status !== '' ? $status : '物流事件'),
+            'description' => $note !== '' && $status !== '' ? $status : '',
+            'actor' => (string) ($row['source'] ?? ''),
+            'type' => $status,
+            'tone' => self::toneForStatus($status),
+            'meta' => $note !== '' && $status !== '' ? [$status] : [],
+        ];
+    }
+
+    /** @param array<string,mixed> $row */
     public static function fromAudit(array $row): array
     {
         $action = (string) ($row['action'] ?? $row['event_type'] ?? $row['type'] ?? '');

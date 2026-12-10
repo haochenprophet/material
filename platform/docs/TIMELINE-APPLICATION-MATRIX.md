@@ -43,21 +43,22 @@ GAP       应有事件，但当前缺少持久化事件表
 | 11 | 发布流水线 | release events | 构建/灰度/回滚 | DONE |
 | 12 | 需求中心 | demand events | 发布/审核/报价/关闭 | DONE |
 | 13 | 风控事件 | risk events | 评估/命中/处置 | NEXT |
-| 14 | 研发卓越审计 | `sc_rnd_excellence_event` | 评估/门禁/签署 | NEXT |
-| 15 | NPI 项目 | NPI events | 阶段/评审/变更 | NEXT |
-| 16 | 笔记本 NPI | NPI events | 试产/验证/放量 | NEXT |
-| 17 | 质检 | QC events | 抽检/判定/复检 | CANDIDATE |
-| 18 | 批次追溯 | trace events | 生产/质检/发货 | CANDIDATE |
-| 19 | 库存变动 | 无统一流水 | 入库/出库/锁定/释放 | GAP |
-| 20 | 店铺运营 | 无统一流水 | 资料/公告/活动/上下架 | GAP |
-| 21 | 文件审计 | audit log | 上传/下载/删除申请 | CANDIDATE |
-| 22 | 用户/权限审计 | audit log | 登录/授权/提权 | CANDIDATE |
-| 23 | 通知中心 | 通知投递记录 | 发送/失败/重试 | CANDIDATE |
-| 24 | 搜索分析 | 点击流 | 搜索→点击 | NO（聚合分析） |
-| 25 | 经营报表 | 聚合指标 | KPI 趋势 | NO（图表） |
-| 26 | BOM 匹配 | 匹配结果 | 一次性计算 | NO |
-| 27 | 静态目录 | 目录数据 | 无状态迁移 | NO |
-| 28 | 配置中心 | 配置变更 | 审计可选 | CANDIDATE |
+| 14 | 研发卓越审计 | `sc_rnd_excellence_event` | 评估/门禁/签署 | DONE |
+| 15 | NPI 项目 | NPI events | 阶段/评审/变更 | DONE |
+| 16 | 笔记本 NPI | NPI events | 试产/验证/放量 | DONE |
+| 17 | 物流轨迹 | `shipment_event` | 发货/在途/签收/异常 | DONE |
+| 18 | 质检 | QC events | 抽检/判定/复检 | CANDIDATE |
+| 19 | 批次追溯 | trace events | 生产/质检/发货 | CANDIDATE |
+| 20 | 库存变动 | 无统一流水 | 入库/出库/锁定/释放 | GAP |
+| 21 | 店铺运营 | 无统一流水 | 资料/公告/活动/上下架 | GAP |
+| 22 | 文件审计 | audit log | 上传/下载/删除申请 | CANDIDATE |
+| 23 | 用户/权限审计 | audit log | 登录/授权/提权 | CANDIDATE |
+| 24 | 通知中心 | 通知投递记录 | 发送/失败/重试 | CANDIDATE |
+| 25 | 搜索分析 | 点击流 | 搜索→点击 | NO（聚合分析） |
+| 26 | 经营报表 | 聚合指标 | KPI 趋势 | NO（图表） |
+| 27 | BOM 匹配 | 匹配结果 | 一次性计算 | NO |
+| 28 | 静态目录 | 目录数据 | 无状态迁移 | NO |
+| 29 | 配置中心 | 配置变更 | 审计可选 | CANDIDATE |
 
 ## 3. 已接入页面的统一行为
 

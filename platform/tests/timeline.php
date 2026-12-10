@@ -37,10 +37,14 @@ $task = TimelineEvent::fromTaskTrace(['id' => 9, 'entry_type' => 'status', 'body
 $check('任务 Trace 适配', $task['title'] === '状态变更' && $task['actor'] === '张三' && $task['tone'] === 'warn');
 $life = TimelineEvent::fromLifecycle(['id' => 3, 'event_type' => 'shipped', 'message' => '订单已发货', 'occurred_at' => '2026-12-10 11:20:00', 'actor' => 'seller']);
 $check('生命周期适配', $life['title'] === '订单已发货' && $life['tone'] === 'info');
+$shipment = TimelineEvent::fromShipment(['id' => 4, 'status' => 'delivered', 'source' => 'carrier', 'note' => '已签收', 'occurred_at' => '2026-12-10 12:00:00']);
+$check('物流轨迹适配', $shipment['title'] === '已签收' && $shipment['tone'] === 'ok' && $shipment['actor'] === 'carrier');
 $viewFiles = [
     'views/pages/issue-trace.php',
     'views/pages/issue-trace-global.php',
+    'views/pages/issue-detail.php',
     'views/pages/task-center-detail.php',
+    'views/pages/order.php',
     'views/pages/buyer-orders.php',
     'views/pages/buyer-payments.php',
     'views/pages/buyer-after-sales.php',
@@ -50,6 +54,9 @@ $viewFiles = [
     'views/pages/buyer-purchase-requirements.php',
     'views/pages/admin-release-pipeline.php',
     'views/pages/demand-center.php',
+    'views/pages/rnd-excellence.php',
+    'views/pages/rnd-program-detail.php',
+    'views/pages/laptop-npi-program-detail.php',
 ];
 $missing = [];
 foreach ($viewFiles as $file) {

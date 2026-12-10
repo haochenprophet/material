@@ -672,21 +672,7 @@ echo '</div></section>';
 // ---- 时间线 ----
 $npiEvents = array_slice($npiTimeline, 0, 20);
 echo '<section class="service-panel"><div class="section-head"><h3>项目时间线</h3><span>最近 ' . count($npiEvents) . ' 条留痕 · 倒序</span></div>';
-if ($npiEvents === []) {
-    echo '<p class="hint">暂无事件；提交门禁、更新检查项/任务/风险后自动留痕。</p>';
-} else {
-    $npiEntityLabels = ['program' => '项目', 'stage' => '阶段', 'check' => '检查项', 'task' => '任务', 'risk' => '风险', 'decision' => '决策'];
-    foreach ($npiEvents as $npiEvent) {
-        $npiEntity = (string) ($npiEvent['entity_type'] ?? '');
-        $npiAction = (string) ($npiEvent['action'] ?? '');
-        $npiActionLabels = ['created' => '创建', 'submitted' => '提交', 'approved' => '通过', 'rejected' => '驳回', 'updated' => '更新', 'decided' => '决策', 'closed' => '关闭'];
-        $npiActionKind = in_array($npiAction, ['approved', 'closed'], true) ? 'ok' : ($npiAction === 'rejected' ? 'fail' : 'blue');
-        echo '<div class="bom-line"><span class="no">' . CuiHtml::e($npiTimeLabel((string) ($npiEvent['created_at'] ?? ''))) . '</span>'
-            . '<div class="grow"><b>' . CuiHtml::e((string) ($npiEvent['message'] ?? '')) . '</b>'
-            . '<small>' . CuiHtml::e(($npiEntityLabels[$npiEntity] ?? $npiEntity) . ' · ' . (string) ($npiEvent['actor'] ?? '系统')) . '</small></div>'
-            . CuiBadge::render($npiActionLabels[$npiAction] ?? $npiAction, $npiActionKind) . '</div>';
-    }
-}
+echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $npiEvents), ['label' => '项目事件时间线', 'order' => 'desc', 'density' => 'compact', 'empty_text' => '暂无事件；提交门禁、更新检查项/任务/风险后自动留痕。']);
 echo '</section>';
 require PLATFORM_PATH . '/views/components/npi-rnd-gate-preview.php';
 require PLATFORM_PATH . '/views/components/npi-stage-evidence-focus.php';

@@ -167,8 +167,7 @@ if ($detail !== null) {
         echo '</div>';
     }
     echo '<h3>事件时间线</h3>';
-    echo '<ol class="as-timeline" data-after-sales-events>';
-    echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '售后事件时间线', 'order' => 'asc', 'density' => 'compact']);
+    echo '<div data-after-sales-events>' . CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '售后事件时间线', 'order' => 'asc', 'density' => 'compact']) . '</div>';
     echo '<a class="link" href="' . Cui::url('/buyer/after-sales') . '">返回售后列表</a>';
     echo '</section>';
 }
