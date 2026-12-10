@@ -3,7 +3,7 @@
     "version": "3.72.0",
     "release": "git-ai-test-v3.72.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T12:16:13+08:00",
+    "generated_at": "2026-12-10T12:17:24+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -8902,9 +8902,9 @@
             "mtime": "2026-12-08T23:07:05+08:00"
         },
         "framework/components/CuiTimeline.php": {
-            "size": 12448,
-            "sha256": "24087941d5c8d12ebebb9a4f412c0cdb656950c07daa39d958092b617f03cf28",
-            "mtime": "2026-12-10T12:16:00+08:00"
+            "size": 12706,
+            "sha256": "6586bf812de036972fbfe34fb82afe6d048decf266ac19795a7afc10ab260409",
+            "mtime": "2026-12-10T12:17:07+08:00"
         },
         "framework/components/CuiUploader.php": {
             "size": 1711,
@@ -9132,9 +9132,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 157903,
-            "sha256": "43e24c6dde935b3a3692ccecb7a8446d3db92bc9384061d1683240b7fccca6be",
-            "mtime": "2026-12-10T11:53:48+08:00"
+            "size": 157957,
+            "sha256": "053a086f055bf324bb82ba6eb2c633f5118cd1591a9e25c312634db4d1100350",
+            "mtime": "2026-12-10T12:17:07+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -11637,9 +11637,9 @@
             "mtime": "2026-11-28T22:46:10+08:00"
         },
         "tests/timeline.php": {
-            "size": 10836,
-            "sha256": "f1a35bbe9bd90a523f92f714a5199ee2c7f4a7a2970cf9bf83bae9005cbba1f4",
-            "mtime": "2026-12-10T12:16:05+08:00"
+            "size": 10982,
+            "sha256": "773bbe5ae1c8a18e75c150ce1914c188272e5a9fff584459149f828ae6201fee",
+            "mtime": "2026-12-10T12:17:12+08:00"
         },
         "tests/trade-closed-loop.php": {
             "size": 3073,

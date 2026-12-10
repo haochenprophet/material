@@ -1851,6 +1851,7 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 .cui-timeline-filter:focus-visible{outline:3px solid rgba(0,113,227,.25);outline-offset:1px}
 .cui-timeline-visible{margin-left:auto;color:#94a3b8;font:700 10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
 .cui-timeline-item[hidden],.cui-timeline-day[hidden]{display:none}
+.cui-timeline-no-results{margin-top:7px;padding:12px}
 @media(max-width:640px){.cui-timeline-toolbar{gap:5px}.cui-timeline-search{max-width:none;flex:1 1 100%}.cui-timeline-visible{margin-left:0}}
 @media(max-width:640px){
   .cui-timeline::before{left:57px}

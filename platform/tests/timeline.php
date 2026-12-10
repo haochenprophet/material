@@ -30,6 +30,7 @@ $searchable = CuiTimeline::render($events, ['searchable' => true]);
 $check('时间线搜索/筛选', str_contains($searchable, 'data-cui-timeline-search') && str_contains($searchable, 'data-cui-timeline-tone') && str_contains($searchable, 'data-cui-timeline-item') && str_contains($searchable, 'cui-timeline-toolbar'));
 $check('时间线搜索脚本', str_contains($searchable, 'data-cui-timeline-text') && str_contains($searchable, 'addEventListener("input"') && str_contains($searchable, 'nonce='));
 $check('时间线无障碍状态', str_contains($searchable, 'aria-live="polite"') && str_contains($searchable, 'aria-pressed="true"') && str_contains($searchable, 'aria-atomic="true"'));
+$check('时间线空筛选提示', str_contains($searchable, 'data-cui-timeline-no-results') && str_contains($searchable, 'e.hidden=shown!==0'));
 
 $issue = TimelineEvent::fromIssueTrace([
     'id' => 7, 'timeline_at' => '2026-12-10 11:00:00', 'what_item' => '修复证书',
