@@ -33,7 +33,12 @@ check('初始未登录', !Auth::check());
 check('错误密码拒绝', !Auth::attempt('admin@demo', 'wrong'));
 check('未知账号拒绝', !Auth::attempt('nobody@demo', 'demo123'));
 check('buyer 登录', Auth::attempt('buyer@demo', 'demo123') && Auth::role() === 'buyer');
-check('demo 无 DB id', Auth::id() === null);
+check('demo 登录后拥有稳定身份 id', is_int(Auth::id()) && Auth::id() > 0 && Auth::id() === Auth::user()['id']);
+check('演示账号标记为无数据库身份', !Auth::hasDatabaseIdentity());
+check('旧演示会话自动补齐身份 id', (static function (): bool {
+    $_SESSION['auth_user']['id'] = null;
+    return Auth::id() !== null && (int) $_SESSION['auth_user']['id'] > 0;
+})());
 check('buyer 可看目录', Auth::can('catalog.view'));
 check('buyer 不可看后台', !Auth::can('admin.view'));
 check('buyer 不可审批结算', !Auth::can('settlement.approve'));
@@ -64,6 +69,19 @@ check('矩阵非空', count(Rbac::matrix()) === 7);
 $bootstrap = (string) file_get_contents(PLATFORM_PATH . '/app/bootstrap.php');
 check('session 严格模式', str_contains($bootstrap, "session.use_strict_mode', '1'") && str_contains($bootstrap, "session.use_only_cookies', '1'"));
 check('HTTPS 自动 secure cookie', str_contains($bootstrap, "SERVER_PORT'] ?? '') === '443'"));
+
+// 回归：已登录（含旧 session 无 id）访问 /issues/new 不得再要求登录。
+Auth::logout();
+Auth::attempt('buyer@demo', 'demo123');
+$_SESSION['auth_user']['id'] = null;
+$_SERVER['REQUEST_METHOD'] = 'GET';
+$_SERVER['REQUEST_URI'] = '/issues/new';
+$_SERVER['HTTP_HOST'] = '127.0.0.1:8095';
+$_GET = [];
+ob_start();
+CuiRouter::dispatch();
+$issueNewHtml = (string) ob_get_clean();
+check('旧会话访问问题提报不再要求登录', str_contains($issueNewHtml, 'issueNewForm') && !str_contains($issueNewHtml, '请先登录后提报问题'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail > 0 ? 1 : 0);

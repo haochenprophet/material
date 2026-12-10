@@ -28,7 +28,7 @@ if (!Auth::check()) {
     return;
 }
 
-if ($uid === null || $uid < 1) {
+if (!Auth::hasDatabaseIdentity()) {
     echo '<section class="service-panel"><div class="section-head"><h3>文件空间未启用</h3><span>演示会话</span></div>';
     echo '<p class="hint">当前为演示账号（无数据库用户 ID），文件管理需要绑定数据库账号后才能使用。请使用平台数据库账号登录，或在配置 <code>DB_USER</code> 后重试。</p>';
     echo '</section>';

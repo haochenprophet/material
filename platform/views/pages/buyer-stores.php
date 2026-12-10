@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /** 买家关注店铺列表；取消关注复用店铺关注路由。 */
-$userId = Auth::id() !== null ? (int) Auth::id() : 0;
+$userId = Auth::hasDatabaseIdentity() ? (int) Auth::id() : 0;
 $stores = [];
 $service = Database::configured() ? new StoreManagementService(Database::pdo()) : null;
 if ($service !== null && $userId > 0) {
@@ -15,8 +15,10 @@ echo CuiPageHeader::render([
     'actions' => [CuiButton::render(['label' => '店铺', 'icon' => 'box', 'href' => '/shops']), CuiButton::render(['label' => '买家中心', 'icon' => 'user', 'href' => '/account'])],
 ]);
 if ($notice !== null) { echo '<div class="alert alert-ok">' . CuiHtml::e($notice) . '</div>'; }
-if ($userId < 1) {
+if (!Auth::check()) {
     echo '<div class="alert alert-warn">登录后可查看关注的店铺。</div>';
+} elseif (!Auth::hasDatabaseIdentity()) {
+    echo '<div class="alert alert-warn">当前为演示账号，关注店铺需要绑定数据库账号后才能使用。</div>';
 } elseif ($stores === []) {
     echo CuiEmpty::render('关注', '店铺', CuiButton::render(['label' => '店铺', 'variant' => 'primary', 'href' => '/shops']));
 } else {

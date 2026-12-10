@@ -150,7 +150,7 @@ $interactionType = 'store';
 $interactionId = (string) $store['id'];
 $interactionReturn = '/shop/' . rawurlencode((string) ($slug ?? ''));
 require PLATFORM_PATH . '/views/components/interaction-bar.php';
-if (Auth::check() && Auth::id() !== null) {
+if (Auth::check() && Auth::hasDatabaseIdentity()) {
     echo '<form method="post" action="' . Cui::url('/shop/' . rawurlencode((string) ($slug ?? '')) . '/follow') . '" style="display:inline-block;margin:6px 0">' . Cui::csrfField() . '<button class="btn btn-sm" type="submit" aria-pressed="' . ($followState['following'] ? 'true' : 'false') . '">关注</button> <span class="small muted">' . (int) $followState['count'] . '</span></form>';
 }
 $contactHref = $contactUserId !== null ? '/messages?to=' . $contactUserId . '&contact=seller' : '/messages?contact=seller';
