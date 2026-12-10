@@ -88,6 +88,13 @@ API 说明见 [`docs/API.md`](docs/API.md)；店铺 API 见 [`docs/STORE-OVERVIE
 - [`docs/STORE-BENCHMARK-50.md`](docs/STORE-BENCHMARK-50.md)
 - [`docs/STORE-50-ROUND-ACCEPTANCE.md`](docs/STORE-50-ROUND-ACCEPTANCE.md)
 
+### 统一事件时间线
+
+- [`docs/TIMELINE-APPLICATION-MATRIX.md`](docs/TIMELINE-APPLICATION-MATRIX.md)
+- [`docs/TIMELINE-DESIGN.md`](docs/TIMELINE-DESIGN.md)
+- [`docs/TIMELINE-API.md`](docs/TIMELINE-API.md)
+- [`docs/TIMELINE-FINAL-ACCEPTANCE.md`](docs/TIMELINE-FINAL-ACCEPTANCE.md)
+
 ## 代码结构
 
 ```text
