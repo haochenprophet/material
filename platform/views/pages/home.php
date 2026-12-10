@@ -156,12 +156,14 @@ echo CuiChips::render([
     ['label' => '设备/仪器', 'href' => '/search'],
 ]);
 
-echo CuiCard::header('为你推荐 · 检测过、可追溯', '', '<a class="link" href="' . Cui::url('/search') . '">查看全部 →</a>');
+echo '<details class="home-recommend" id="home-recommend">';
+echo '<summary class="home-recommend-head"><span class="home-recommend-title">为你推荐 · 检测过、可追溯</span><span class="home-recommend-actions"><a class="link" href="' . Cui::url('/search') . '">查看全部 →</a><span class="home-recommend-chevron" aria-hidden="true"></span></span></summary>';
 echo '<div class="product-grid">';
 foreach ($products as $p) {
     echo CuiProductCard::render($p);
 }
 echo '</div>';
+echo '</details>';
 
 echo CuiCard::render(
     '<div class="grid3">'

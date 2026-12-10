@@ -3,7 +3,7 @@
     "version": "3.73.0",
     "release": "git-ai-test-v3.73.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T12:49:10+08:00",
+    "generated_at": "2026-12-10T13:47:22+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -9137,9 +9137,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 157957,
-            "sha256": "053a086f055bf324bb82ba6eb2c633f5118cd1591a9e25c312634db4d1100350",
-            "mtime": "2026-12-10T12:17:07+08:00"
+            "size": 159181,
+            "sha256": "0566a68e76418ed46583273ecd6a1e264f2638e9d2c6ad7ab4a4e401a21b758f",
+            "mtime": "2026-12-10T13:46:46+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -9967,9 +9967,9 @@
             "mtime": "2026-11-26T10:34:05+08:00"
         },
         "tests/home-supply-ad.php": {
-            "size": 3588,
-            "sha256": "26a3e6ad1350f0c7326aceecfd33b0bece89a580a4007df28179329b95012a4c",
-            "mtime": "2026-12-09T17:16:17+08:00"
+            "size": 3879,
+            "sha256": "2a336d0860614f7cb75f9652618ece5c5ec878f6d38a7f4e488880b92c766a25",
+            "mtime": "2026-12-10T13:47:13+08:00"
         },
         "tests/i18n-dynamic-copy.php": {
             "size": 5614,
@@ -12207,9 +12207,9 @@
             "mtime": "2026-12-09T03:25:05+08:00"
         },
         "views/pages/home.php": {
-            "size": 14731,
-            "sha256": "4f754a568a0dc5c6c1388c1d17822f35e56aef537673fb7698bf16599c6fee32",
-            "mtime": "2026-12-09T16:42:10+08:00"
+            "size": 14982,
+            "sha256": "190c265c5966edf3f0e16f2f70054ee479b06bad2887ee746bd0ac91b1bf0caa",
+            "mtime": "2026-12-10T13:46:45+08:00"
         },
         "views/pages/inventory.php": {
             "size": 5037,

@@ -27,6 +27,7 @@ $check('品类与规格在同一个 cat-hub 域内', $categoryStart !== false &&
 $check('广告条位于搜索框后、品类头前', strpos($home, "echo '<section class=\"supply-ad\"") > strpos($home, "echo '<form class=\"cat-hub-search") && strpos($home, "echo '<section class=\"supply-ad\"") < strpos($home, "echo '<details class=\"home-fold\" id=\"category-fold\""));
 $check('广告条声明买卖双向', str_contains($home, '买家可卖、卖家可买'));
 $check('原底部统计卡保留', str_contains($home, "'class' => 'trust-card'") && str_contains($home, 'grid3'));
+$check('为你推荐默认折叠且可点击展开', preg_match('/<details class="home-recommend" id="home-recommend"(?![^>]*\bopen\b)/', $home) === 1 && str_contains($home, 'home-recommend-head') && str_contains($home, 'home-recommend-chevron') && str_contains($home, '查看全部 →'));
 $check('底部三个统计可点击并接入业务页面', str_contains($home, 'trust-link') && str_contains($home, "Cui::url('/sources')") && str_contains($home, "Cui::url('/active-buyers')") && str_contains($home, "Cui::url('/trade/insights')") && str_contains($home, '查看名录 →') && str_contains($home, '查看买家 →') && str_contains($home, '成交 / 物料统计 →'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;

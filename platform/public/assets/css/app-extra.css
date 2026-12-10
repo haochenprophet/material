@@ -1870,3 +1870,16 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
   .cui-timeline::before{background:#cbd5e1}
 }
 
+
+/* ---- 首页推荐折叠：默认隐藏，点击标题展开 ---- */
+.home-recommend{margin:0 0 12px;border:0}
+.home-recommend>summary.home-recommend-head{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:2px 0 10px;color:var(--ink)}
+.home-recommend>summary.home-recommend-head::-webkit-details-marker{display:none}
+.home-recommend-title{font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.1px}
+.home-recommend-actions{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto}
+.home-recommend-actions .link{font-size:11px;font-weight:700;white-space:nowrap}
+.home-recommend-chevron{display:inline-block;width:8px;height:8px;border-right:2px solid #64748b;border-bottom:2px solid #64748b;transform:rotate(45deg) translateY(-2px);transition:transform .16s ease}
+.home-recommend[open] .home-recommend-chevron{transform:rotate(-135deg) translateY(-2px)}
+.home-recommend .product-grid{margin:0 0 14px;padding:0}
+.home-recommend:focus-within>summary.home-recommend-head{color:#0066cc}
+@media(max-width:540px){.home-recommend>summary.home-recommend-head{padding-bottom:8px}.home-recommend-title{font-size:13px}.home-recommend .product-grid{gap:7px}}
