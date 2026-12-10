@@ -54,7 +54,8 @@ $composer = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-
 $gallery = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-media-gallery.php');
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
 $check('创建表单支持多媒体', str_contains($new, 'enctype="multipart/form-data"') && str_contains($new, 'issue-media-composer.php'));
-$descPos = strpos($new, 'name="description"');
+$descPos = strpos($new, '$renderNewRich(\'description\'');
+if ($descPos === false) { $descPos = strpos($new, 'name="description"'); }
 $detailsPos = strpos($new, 'class="issue-media-details"');
 $typePos = strpos($new, 'name="issue_type"');
 $check('多媒体描述位于问题描述与问题类型之间且默认收起', $descPos !== false && $detailsPos !== false && $typePos !== false && $descPos < $detailsPos && $detailsPos < $typePos && str_contains($new, '<details class="issue-media-details">'));
