@@ -1,6 +1,6 @@
 # 研发产品卓越层 · 运营手册（迭代 24）
 
-> 适用版本：platform v3.78.0（迁移 131/134/135 + 1000 轮目标迭代 1–13）。读者：研发负责人（rd）、NPI 负责人、PMO、DBA。
+> 适用版本：platform v3.79.0（迁移 131/134/135 + 1000 轮目标迭代 1–13）。读者：研发负责人（rd）、NPI 负责人、PMO、DBA。
 > 本手册说明“系统怎么用”，不替代 `RND-EXCELLENCE-OPTIMIZATION.md`（方案）与 `RND-EXCELLENCE-ARCHITECTURE-REVIEW.md`（审计）。
 
 ## 1. 入口与权限

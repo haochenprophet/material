@@ -32,6 +32,16 @@ final class PdoAfterSalesCaseRepository
     {
     }
 
+    private ?bool $plainReason = null;
+
+    private function hasPlainReason(): bool
+    {
+        if ($this->plainReason !== null) { return $this->plainReason; }
+        try { $this->pdo->query('SELECT reason_plain FROM sc_after_sales_case LIMIT 0'); $this->plainReason = true; }
+        catch (Throwable) { $this->plainReason = false; }
+        return $this->plainReason;
+    }
+
     /**
      * 幂等创建售后工单：case_no 或 dedupe_key 命中时返回既有行（created=false）。
      *
@@ -186,7 +196,8 @@ final class PdoAfterSalesCaseRepository
                 throw new InvalidArgumentException('查询词最长 60 字符');
             }
             $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
-            $clause .= " AND (case_no LIKE ? ESCAPE '!' OR order_no LIKE ? ESCAPE '!' OR seller_name LIKE ? ESCAPE '!' OR reason LIKE ? ESCAPE '!')";
+            $reasonExpr = $this->hasPlainReason() ? 'COALESCE(reason_plain,reason)' : 'reason';
+            $clause .= " AND (case_no LIKE ? ESCAPE '!' OR order_no LIKE ? ESCAPE '!' OR seller_name LIKE ? ESCAPE '!' OR " . $reasonExpr . " LIKE ? ESCAPE '!')";
             $args[] = $like;
             $args[] = $like;
             $args[] = $like;
@@ -493,8 +504,9 @@ final class PdoAfterSalesCaseRepository
             throw new InvalidArgumentException('售后原因码非法');
         }
         $reason = trim((string) ($input['reason'] ?? ''));
-        if (mb_strlen($reason) > 255) {
-            throw new InvalidArgumentException('问题描述最长 255 字符');
+        if (RichText::isRich($reason)) { $reason = RichText::sanitize($reason, 2000); }
+        if (mb_strlen(RichText::plainText($reason), 'UTF-8') > 2000) {
+            throw new InvalidArgumentException('问题描述最长 2000 字符');
         }
         $priority = strtolower(trim((string) ($input['priority'] ?? 'normal')));
         if (!in_array($priority, AfterSalesCaseService::PRIORITIES, true)) {

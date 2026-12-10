@@ -75,6 +75,9 @@ foreach ($tradeRepos as $file) {
     if (!str_contains($src, 'RichText::sanitize') || !str_contains($src, "RichText::plainText((string) (\$row['note']")) { $tradeRepoOk = false; }
 }
 $check('交易备注富文本降级', $tradeOk && $tradeRepoOk);
+$afterSales = (string) file_get_contents(PLATFORM_PATH . '/views/pages/buyer-after-sales.php');
+$afterSalesRepo = (string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoAfterSalesCaseRepository.php');
+$check('售后原因富文本', str_contains($afterSales, 'rich-editor.php') && !preg_match('/<textarea[^>]*name="reason"/', $afterSales) && str_contains($afterSalesRepo, 'RichText::sanitize') && str_contains((string) file_get_contents(PLATFORM_PATH . '/database/152_after_sales_reason_rich.sql'), 'reason_plain'));
 $exportRow = Issue5W2H::exportRow(['issue_no' => 'ISS-1'], ['what_issue' => '<p style="color:#f00">红色</p><script>alert(1)</script>'], []);
 $check('问题 CSV 富文本转纯文本', isset($exportRow[18]) && str_contains((string) $exportRow[18], '红色') && !str_contains((string) $exportRow[18], '<p'));
 $check('任务 Trace 时间线剥离 HTML', !str_contains((string) (TimelineEvent::fromTaskTrace(['entry_type' => 'note', 'body' => '<p>进展</p>', 'created_at' => ''])['description'] ?? ''), '<p>'));

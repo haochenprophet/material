@@ -149,7 +149,7 @@ if ($detail !== null) {
     echo '<div><dt>退款时间</dt><dd>' . CuiHtml::e((string) ($detail['refunded_at'] !== '' ? $detail['refunded_at'] : '—')) . '</dd></div>';
     echo '</dl>';
     if ((string) $detail['reason'] !== '') {
-        echo '<div class="alert" data-after-sales-reason>问题描述：' . CuiHtml::e((string) $detail['reason']) . '</div>';
+        echo '<div class="alert" data-after-sales-reason>问题描述：' . RichText::html((string) $detail['reason']) . '</div>';
     }
     if ($detail['available_actions'] !== []) {
         echo '<div class="as-actions" data-after-sales-actions>';
@@ -194,7 +194,9 @@ foreach ($model['priorities'] as $code => $label) {
 echo '</select></div>';
 echo '<div class="field"><label for="as-qty">数量</label><input class="input" id="as-qty" name="qty" type="number" min="0.0001" step="0.0001" value="1" required></div>';
 echo '<div class="field"><label for="as-amount">申请金额（元）</label><input class="input" id="as-amount" name="amount" type="number" min="0.01" step="0.01" required></div>';
-echo '<div class="field"><label for="as-reason">问题描述</label><textarea class="input" id="as-reason" name="reason" rows="2"></textarea></div>';
+echo '<div class="field"><label>问题描述</label>';
+$richName='reason'; $richValue=''; $richPlaceholder='问题描述、批次、现象与证据'; $richRows=3; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+echo '</div>';
 echo '<div class="as-form-actions">' . CuiButton::render(['label' => '提交售后', 'type' => 'submit', 'variant' => 'primary']) . '</div>';
 echo '</form>';
 echo '</section>';

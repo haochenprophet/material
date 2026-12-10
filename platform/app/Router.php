@@ -669,7 +669,7 @@ final class CuiRouter
                         (string) ($case['priority'] ?? ''),
                         number_format((float) ($case['amount'] ?? 0), 2, '.', ''),
                         number_format((float) ($case['refund_amount'] ?? 0), 2, '.', ''),
-                        (string) ($case['reason'] ?? ''),
+                        RichText::plainText((string) ($case['reason'] ?? '')),
                         (string) ($case['created_at'] ?? ''),
                     ]);
                 }
