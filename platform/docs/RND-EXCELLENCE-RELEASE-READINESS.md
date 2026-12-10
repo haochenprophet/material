@@ -1,4 +1,4 @@
-# 研发产品卓越层 · 发布就绪报告（v3.77.0）
+# 研发产品卓越层 · 发布就绪报告（v3.78.0）
 
 > 目的：给 DBA / 发布经理 / PMO 一份可直接执行的上线前清单。所有数字以 2026-12-08 01:55 CST 冻结前后复跑为准。
 > 结论：**GO-WITH-RISKS（无 P0/P1）**；发布门禁仅剩既有 e2e 基线 7/10（非本模块）。
@@ -7,8 +7,8 @@
 
 | 项 | 值 |
 |---|---|
-| 应用版本 | `3.77.0`（VERSION） |
-| 发布标签 | `git-ai-test-v3.77.0`（RELEASE，由 `bin/snapshot.php` 生成） |
+| 应用版本 | `3.78.0`（VERSION） |
+| 发布标签 | `git-ai-test-v3.78.0`（RELEASE，由 `bin/snapshot.php` 生成） |
 | manifest | 以 `material/platform/manifest.json` 冻结为准 |
 | 数据库迁移 | `database/131_rnd_excellence.sql`（4 表）；`database/134_rnd_function_matrix.sql`（3 表）；`database/135_rnd_excellence_hardware.sql`（hardware_json 列）；`database/132_rnd_program_project_unique.sql`（可选唯一索引） |
 | 升级/检查工具 | `bin/rnd-excellence-upgrade-dri.php`、`bin/rnd-excellence-healthcheck.php` |

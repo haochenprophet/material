@@ -101,7 +101,7 @@ API 说明见 [`docs/API.md`](docs/API.md)；店铺 API 见 [`docs/STORE-OVERVIE
 - [`docs/RICH-INPUT-INVENTORY.md`](docs/RICH-INPUT-INVENTORY.md)
 - [`docs/RICH-RESOURCE-AUTH.md`](docs/RICH-RESOURCE-AUTH.md)
 - [`docs/RICH-EDITOR-FINAL-ACCEPTANCE.md`](docs/RICH-EDITOR-FINAL-ACCEPTANCE.md)
-- [`docs/RELEASE-NOTES-v3.77.0.md`](docs/RELEASE-NOTES-v3.77.0.md)\n- [`docs/RELEASE-NOTES-v3.76.0.md`](docs/RELEASE-NOTES-v3.76.0.md)\n- [`docs/RELEASE-NOTES-v3.75.0.md`](docs/RELEASE-NOTES-v3.75.0.md)
+- [`docs/RELEASE-NOTES-v3.78.0.md`](docs/RELEASE-NOTES-v3.78.0.md)\n- [`docs/RELEASE-NOTES-v3.77.0.md`](docs/RELEASE-NOTES-v3.77.0.md)\n- [`docs/RELEASE-NOTES-v3.76.0.md`](docs/RELEASE-NOTES-v3.76.0.md)\n- [`docs/RELEASE-NOTES-v3.75.0.md`](docs/RELEASE-NOTES-v3.75.0.md)
 
 ## 代码结构
 
@@ -140,7 +140,7 @@ php -S 127.0.0.1:8091 -t material\platform\public material\platform\public\route
 
 发布流程、回滚与证据：
 
-- [`docs/RELEASE-SMOKE-v3.77.0.md`](docs/RELEASE-SMOKE-v3.77.0.md)\n- [`docs/RELEASE-SMOKE-v3.76.0.md`](docs/RELEASE-SMOKE-v3.76.0.md)\n- [`docs/RELEASE-SMOKE-v3.75.0.md`](docs/RELEASE-SMOKE-v3.75.0.md)
+- [`docs/RELEASE-SMOKE-v3.78.0.md`](docs/RELEASE-SMOKE-v3.78.0.md)\n- [`docs/RELEASE-SMOKE-v3.77.0.md`](docs/RELEASE-SMOKE-v3.77.0.md)\n- [`docs/RELEASE-SMOKE-v3.76.0.md`](docs/RELEASE-SMOKE-v3.76.0.md)\n- [`docs/RELEASE-SMOKE-v3.75.0.md`](docs/RELEASE-SMOKE-v3.75.0.md)
 - [`docs/RELEASE-SMOKE-v3.74.0.md`](docs/RELEASE-SMOKE-v3.74.0.md)
 - [`docs/RELEASE-SMOKE-v3.73.0.md`](docs/RELEASE-SMOKE-v3.73.0.md)
 - [`docs/RELEASE-SMOKE-v3.72.0.md`](docs/RELEASE-SMOKE-v3.72.0.md)
