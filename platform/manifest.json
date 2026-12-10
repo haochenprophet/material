@@ -1,9 +1,9 @@
 {
     "app": "格物致知 MaterialGrid",
-    "version": "3.75.0",
-    "release": "git-ai-test-v3.75.0",
+    "version": "3.76.0",
+    "release": "git-ai-test-v3.76.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T16:26:54+08:00",
+    "generated_at": "2026-12-10T16:32:37+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -27,14 +27,14 @@
             "mtime": "2026-12-10T00:14:54+08:00"
         },
         "README.md": {
-            "size": 5791,
-            "sha256": "8cd116f413717e0b34825ad00e2926c04781460f138651070b60e577b3fb7aec",
-            "mtime": "2026-12-10T15:38:51+08:00"
+            "size": 5927,
+            "sha256": "b1e2fef8d5e597a25593d5c084fc3215e77f0134379f91734c71e3744ece9980",
+            "mtime": "2026-12-10T16:32:32+08:00"
         },
         "VERSION": {
             "size": 6,
-            "sha256": "11c50e043266a80f2fa0c1e661a723af01326dc617451b420adfdd7cc583d38f",
-            "mtime": "2026-12-10T15:38:45+08:00"
+            "sha256": "df5b2fe4a89a381b5ff48fce225a8c9fec381d8204951128363685dc24ce201d",
+            "mtime": "2026-12-10T16:32:31+08:00"
         },
         "api/openapi.json": {
             "size": 259568,
@@ -6233,18 +6233,18 @@
         },
         "docs/JOBS-PRINCIPLES-TRACEABILITY.md": {
             "size": 5151,
-            "sha256": "a56b72ebd8d580f59a1081832fdf9719023fdb2296857401039d0df5db0fe0b3",
-            "mtime": "2026-12-10T15:45:35+08:00"
+            "sha256": "83b3e0e36392d79e0b718780bc466d1d31c6d8e37b405e7412dccb48665d0a11",
+            "mtime": "2026-12-10T16:32:32+08:00"
         },
         "docs/JOBS-RND-ACCEPTANCE-CHECKLIST.md": {
             "size": 5135,
-            "sha256": "504fde8c0c2c860ff1afd3e4051cbdb9b487c9286fb25226ed579000368053aa",
-            "mtime": "2026-12-10T15:45:35+08:00"
+            "sha256": "b170c2e70e4a2c5b30cfd7aea0addc06fbb0fad27693a22bc8b115a17ea2fa5f",
+            "mtime": "2026-12-10T16:32:32+08:00"
         },
         "docs/JOBS-RND-SYSTEM-SUMMARY.md": {
             "size": 7592,
-            "sha256": "0bc531a05b2ce19e82e72c19fa4b3c01cc28849903023894415ebba6af7fed75",
-            "mtime": "2026-12-10T15:45:35+08:00"
+            "sha256": "0e96afc46bbe704bcfd15465f126c30e4b3c9e0dbabe40ed88f5dd0b051839b0",
+            "mtime": "2026-12-10T16:32:32+08:00"
         },
         "docs/KEY-ROTATION.md": {
             "size": 452,
@@ -6696,6 +6696,11 @@
             "sha256": "99971ac2939cf2f671ec351dcb0742565c2ee47c620fd4c4ff84ae15d570425b",
             "mtime": "2026-12-10T15:29:31+08:00"
         },
+        "docs/RELEASE-NOTES-v3.76.0.md": {
+            "size": 1648,
+            "sha256": "1c00abc8c01f1fed58a3ca0b8cdc423f9744f7452eaf11f030d3f4e9ae35361f",
+            "mtime": "2026-12-10T16:32:32+08:00"
+        },
         "docs/RELEASE-PIPELINE.md": {
             "size": 5912,
             "sha256": "196694f657513c03a2eef18d3f09db4b923d626177ab1a2676b831c75b765ee5",
@@ -6725,6 +6730,11 @@
             "size": 2957,
             "sha256": "e407ecd4bb952909e2cb87644785b25dc0046631e236fc4e82326d121366b84e",
             "mtime": "2026-12-10T15:38:45+08:00"
+        },
+        "docs/RELEASE-SMOKE-v3.76.0.md": {
+            "size": 1681,
+            "sha256": "f2966b90a2217ddbe3d1a65d7e811d7aea05da1e455f1afbe9ff8b2957a0c166",
+            "mtime": "2026-12-10T16:32:32+08:00"
         },
         "docs/REPLY-EMOJI-PREVIEW-OPTIMIZATION-100.md": {
             "size": 7151,
@@ -6888,8 +6898,8 @@
         },
         "docs/RND-EXCELLENCE-ARTIFACT-DIGEST.md": {
             "size": 1484,
-            "sha256": "635a548c44b628f42a43d0c3d379afaefddcca64d41d2daddfe41392fc719f90",
-            "mtime": "2026-12-10T15:45:35+08:00"
+            "sha256": "fe1a219515a9adedd59194b50dee0506c33c59d73fe465ff58111748dd895b46",
+            "mtime": "2026-12-10T16:32:32+08:00"
         },
         "docs/RND-EXCELLENCE-DATA-MODEL.md": {
             "size": 6522,
@@ -6913,8 +6923,8 @@
         },
         "docs/RND-EXCELLENCE-OPERATIONS.md": {
             "size": 8422,
-            "sha256": "ed86b8d5c6048a6d54cb58d5ff9f66edcd1b57c35a932cea56707f434e9fa3b4",
-            "mtime": "2026-12-10T15:45:35+08:00"
+            "sha256": "66ebc9ffffd8c52b2496d55205ebb3fc33298d27f92e7f8aee6cc62497d8ce15",
+            "mtime": "2026-12-10T16:32:32+08:00"
         },
         "docs/RND-EXCELLENCE-OPTIMIZATION.md": {
             "size": 12316,
@@ -6928,13 +6938,13 @@
         },
         "docs/RND-EXCELLENCE-RELEASE-READINESS.md": {
             "size": 5241,
-            "sha256": "51fc83882033986fed9b5d460254681cb3ff60b35b84d369635bb70085faf8e1",
-            "mtime": "2026-12-10T15:45:35+08:00"
+            "sha256": "b8eb5aee886e60bba8309b5532a27a469d394754a01ea2ec096dc93a514ebb8c",
+            "mtime": "2026-12-10T16:32:32+08:00"
         },
         "docs/RND-EXCELLENCE-TEST-MATRIX.md": {
             "size": 6232,
-            "sha256": "c2360b3a88a3ed2822f149d39963254aea32162e2779e309a1f40433e3bb629a",
-            "mtime": "2026-12-10T15:45:35+08:00"
+            "sha256": "9d3ce10cc8330f4bda5c9498d4766fc269d5393e0b655da372eeab79bfa8299f",
+            "mtime": "2026-12-10T16:32:32+08:00"
         },
         "docs/RND-EXCELLENCE-USER-GUIDE.md": {
             "size": 4120,
@@ -7154,7 +7164,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-10T16:21:29+08:00"
+            "mtime": "2026-12-10T16:28:05+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
