@@ -1889,6 +1889,24 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 @media(max-width:540px){.home-recommend>summary.home-recommend-head{padding-bottom:8px}.home-recommend-title{font-size:13px}.home-recommend .product-grid{gap:7px}}
 
 /* ---- 问题多媒体描述：创建/展示 ---- */
+.issue-media-field{margin-top:2px}
+.issue-media-details{border:1px solid #e2e8f0;border-radius:12px;background:#fbfdff;overflow:hidden}
+.issue-media-details[open]{background:#fff;border-color:#dbe3ee}
+.issue-media-summary{display:flex;align-items:center;gap:10px;padding:11px 13px;cursor:pointer;list-style:none;color:#334155}
+.issue-media-summary::-webkit-details-marker{display:none}
+.issue-media-summary:hover{background:#f8fbff}
+.issue-media-summary-plus{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#e8f2ff;color:#0066cc;font-size:17px;font-weight:700;line-height:1;flex:none}
+.issue-media-summary-plus::before{content:"＋"}
+.issue-media-details[open] .issue-media-summary-plus::before{content:"−"}
+.issue-media-summary-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.issue-media-summary-copy b{font-size:12.5px;color:#1e293b}
+.issue-media-summary-copy small{font-size:10.5px;color:#94a3b8;line-height:1.5}
+.issue-media-summary-action{margin-left:auto;flex:none;font-size:10.5px;font-weight:700;color:#0066cc}
+.issue-media-summary-when-open{display:none}
+.issue-media-details[open] .issue-media-summary-when-closed{display:none}
+.issue-media-details[open] .issue-media-summary-when-open{display:inline}
+.issue-media-details-body{padding:0 13px 13px;border-top:1px dashed #e2e8f0}
+.issue-media-details-body .issue-media-composer{margin-top:0;padding-top:12px;border-top:0}
 .issue-media-composer{margin-top:14px;padding-top:14px;border-top:1px solid #eef2f7}
 .issue-media-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 9px}
 .issue-media-head h3{margin:0;font-size:13px;color:#1e293b}

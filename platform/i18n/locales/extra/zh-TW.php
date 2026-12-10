@@ -178,4 +178,6 @@ return array (
   'layout.sidebar_hide' => '隱藏側邊欄',
   'layout.sidebar_show' => '顯示側邊欄',
   'scale.plan.marked' => '標記。當前完成度',
+  'issue.media_summary' => '多媒體描述',
+  'issue.media_summary_hint' => '選填 · 圖片、影片、聲音、檔案或連結，協助更快定位問題',
 );

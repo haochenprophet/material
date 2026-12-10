@@ -154,4 +154,6 @@ return [
     'side.rnd_excellence' => 'उत्पाद उत्कृष्टता',
     'layout.sidebar_hide' => 'साइडबार छिपाएँ',
     'layout.sidebar_show' => 'साइडबार दिखाएँ',
+    'issue.media_summary' => 'मीडिया विवरण',
+    'issue.media_summary_hint' => 'वैकल्पिक · समस्या को जल्दी पहचानने के लिए चित्र, वीडियो, ऑडियो, फ़ाइल या लिंक',
 ];

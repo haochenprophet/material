@@ -2,16 +2,19 @@
 declare(strict_types=1);
 /** 问题多媒体描述编辑器：文字正文之外的图片、视频、音频、文件、超链接。 */
 $mediaAdmin = Auth::role() === 'admin';
+$mediaEmbedded = $mediaEmbedded ?? false;
 $mediaAccept = 'image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,audio/mpeg,audio/wav,audio/mp4,audio/ogg,audio/aac,audio/webm,.pdf,.zip,.docx,.xlsx,.txt,.csv';
 ?>
-<section class="issue-media-composer" aria-labelledby="issue-media-title">
+<section class="issue-media-composer<?= $mediaEmbedded ? ' is-embedded' : '' ?>"<?= $mediaEmbedded ? ' aria-label="' . CuiHtml::e(te('issue.media_summary')) . '"' : ' aria-labelledby="issue-media-title"' ?>>
+  <?php if (!$mediaEmbedded): ?>
   <div class="issue-media-head">
     <div>
-      <h3 id="issue-media-title">多媒体描述</h3>
+      <h3 id="issue-media-title"><?= te('issue.media_summary') ?></h3>
       <p>除文字外，可附加图片、视频、声音、文件或超级链接；最多 9 个文件 + 5 个链接。</p>
     </div>
     <span class="issue-media-badge">可选</span>
   </div>
+  <?php endif; ?>
 
   <div class="issue-media-drop" data-media-drop>
     <input id="issue-media-files" class="sr-only" type="file" name="media_files[]" multiple accept="<?= CuiHtml::e($mediaAccept) ?>" data-media-files>

@@ -154,4 +154,6 @@ return [
     'side.rnd_excellence' => 'Excelência de produto',
     'layout.sidebar_hide' => 'Ocultar barra lateral',
     'layout.sidebar_show' => 'Mostrar barra lateral',
+    'issue.media_summary' => 'Descrição multimídia',
+    'issue.media_summary_hint' => 'Opcional · imagens, vídeos, áudio, arquivos ou links para localizar o problema mais rápido',
 ];

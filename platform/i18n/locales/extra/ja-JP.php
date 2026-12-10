@@ -147,4 +147,6 @@ return [
     'side.rnd_excellence' => '製品エクセレンス',
     'layout.sidebar_hide' => 'サイドバーを隠す',
     'layout.sidebar_show' => 'サイドバーを表示',
+    'issue.media_summary' => 'マルチメディア説明',
+    'issue.media_summary_hint' => '任意 · 画像・動画・音声・ファイル・リンクで問題の特定を支援',
 ];

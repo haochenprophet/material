@@ -154,4 +154,6 @@ return [
     'side.rnd_excellence' => 'تميّز المنتج',
     'layout.sidebar_hide' => 'إخفاء الشريط الجانبي',
     'layout.sidebar_show' => 'إظهار الشريط الجانبي',
+    'issue.media_summary' => 'وصف الوسائط المتعددة',
+    'issue.media_summary_hint' => 'اختياري · صور أو فيديوهات أو صوتيات أو ملفات أو روابط لتحديد المشكلة بسرعة',
 ];

@@ -144,4 +144,6 @@ return [
     'side.rnd_excellence' => 'Produktexzellenz',
     'layout.sidebar_hide' => 'Seitenleiste ausblenden',
     'layout.sidebar_show' => 'Seitenleiste einblenden',
+    'issue.media_summary' => 'Medienbeschreibung',
+    'issue.media_summary_hint' => 'Optional · Bilder, Videos, Audio, Dateien oder Links zur schnelleren Problemlokalisierung',
 ];

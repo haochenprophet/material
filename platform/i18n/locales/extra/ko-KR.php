@@ -144,4 +144,6 @@ return [
     'side.rnd_excellence' => '제품 우수성',
     'layout.sidebar_hide' => '사이드바 숨기기',
     'layout.sidebar_show' => '사이드바 보이기',
+    'issue.media_summary' => '멀티미디어 설명',
+    'issue.media_summary_hint' => '선택 사항 · 이미지, 동영상, 오디오, 파일 또는 링크로 문제를 더 빠르게 파악',
 ];

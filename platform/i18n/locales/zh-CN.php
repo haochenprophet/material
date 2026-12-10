@@ -203,4 +203,6 @@ return [
     'side.rnd_excellence' => '产品卓越',
     'layout.sidebar_hide' => '隐藏侧边栏',
     'layout.sidebar_show' => '显示侧边栏',
+    'issue.media_summary' => '多媒体描述',
+    'issue.media_summary_hint' => '可选 · 图片、视频、声音、文件或链接，帮助更快定位问题',
 ];

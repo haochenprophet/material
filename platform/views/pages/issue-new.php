@@ -74,10 +74,24 @@ if ($uid < 1) {
             <textarea class="input" name="description" rows="5" required maxlength="20000" placeholder="发生了什么、影响范围、期望处理方式；可附订单号/批次号/物料号。"><?= CuiHtml::e($prefillDescription) ?></textarea>
             <small class="issue-field-meta"><span id="descriptionCount">0</span>/20000 字</small>
           </label>
+          <div class="field field-wide issue-media-field">
+            <details class="issue-media-details">
+              <summary class="issue-media-summary">
+                <span class="issue-media-summary-plus" aria-hidden="true"></span>
+                <span class="issue-media-summary-copy">
+                  <b><?= te('issue.media_summary') ?></b>
+                  <small><?= te('issue.media_summary_hint') ?></small>
+                </span>
+                <span class="issue-media-summary-action" aria-hidden="true"><span class="issue-media-summary-when-closed">展开</span><span class="issue-media-summary-when-open">收起</span></span>
+              </summary>
+              <div class="issue-media-details-body">
+                <?php $mediaEmbedded = true; require PLATFORM_PATH . '/views/components/issue-media-composer.php'; ?>
+              </div>
+            </details>
+          </div>
           <label class="field"><span>问题类型</span><select class="input" name="issue_type"><?php foreach (PdoIssueRepository::TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === $prefillType ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
           <label class="field"><span>提报角色</span><select class="input" name="scope_type"><?php foreach (PdoIssueRepository::SCOPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === $prefillScope ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
         </div>
-        <?php require PLATFORM_PATH . '/views/components/issue-media-composer.php'; ?>
       </section>
       <section class="issue-form-card" aria-labelledby="issue-sec-5w2h">
         <div class="issue-form-card-head">

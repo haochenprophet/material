@@ -198,4 +198,6 @@ return [
     'side.rnd_excellence' => 'Product Excellence',
     'layout.sidebar_hide' => 'Hide sidebar',
     'layout.sidebar_show' => 'Show sidebar',
+    'issue.media_summary' => 'Media description',
+    'issue.media_summary_hint' => 'Optional · images, video, audio, files or links to help locate the issue faster',
 ];
