@@ -3,7 +3,7 @@
     "version": "3.74.0",
     "release": "git-ai-test-v3.74.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T15:20:16+08:00",
+    "generated_at": "2026-12-10T15:29:40+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -6691,6 +6691,11 @@
             "sha256": "9f7935a2353f2e6abe6eaca617475793c8eb24686b693a6660a3ea83709a685b",
             "mtime": "2026-11-25T12:07:02+08:00"
         },
+        "docs/RELEASE-NOTES-v3.75.0.md": {
+            "size": 1934,
+            "sha256": "99971ac2939cf2f671ec351dcb0742565c2ee47c620fd4c4ff84ae15d570425b",
+            "mtime": "2026-12-10T15:29:31+08:00"
+        },
         "docs/RELEASE-PIPELINE.md": {
             "size": 5912,
             "sha256": "196694f657513c03a2eef18d3f09db4b923d626177ab1a2676b831c75b765ee5",
@@ -7144,7 +7149,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-10T14:32:04+08:00"
+            "mtime": "2026-12-10T15:21:54+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -10547,9 +10552,9 @@
             "mtime": "2026-11-28T18:44:26+08:00"
         },
         "tests/rich-editor.php": {
-            "size": 6519,
-            "sha256": "da1d426608c51df75786247ce59b029c28ce691c0709cb5af1b9b03f50e1c29b",
-            "mtime": "2026-12-10T15:19:32+08:00"
+            "size": 6844,
+            "sha256": "f40de89e720246b6d563c3944d46d6f583da55cbc17977f45f7b0b89170a4347",
+            "mtime": "2026-12-10T15:29:31+08:00"
         },
         "tests/rnd-authz-plan.php": {
             "size": 1977,

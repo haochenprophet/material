@@ -19,6 +19,7 @@ $check('脚本和事件属性移除', !str_contains($safe, '<script') && !str_co
 $check('外部链接补安全属性', str_contains($safe, 'rel="nofollow ugc noopener noreferrer"') && str_contains($safe, 'target="_blank"'));
 $check('图片/音频资源保留', str_contains(RichText::sanitize('<img src="/issues/media/12" onerror="x"><audio controls src="/issues/media/13"></audio>'), '<img') && str_contains(RichText::sanitize('<img src="/issues/media/12"><audio controls src="/issues/media/13"></audio>'), '<audio'));
 $check('非白名单媒体域名拒绝', !str_contains(RichText::sanitize('<img src="https://evil.example/x.png">'), '<img'));
+$check('任务/消息内联资源白名单', str_contains(RichText::sanitize('<img src="/uploads/tasks/2026/12/a.png">'), '<img') && str_contains(RichText::sanitize('<audio controls src="/uploads/messages/2026/12/a.mp3"></audio>'), '<audio') && !str_contains(RichText::sanitize('<img src="/uploads/other/a.png">'), '<img'));
 $check('纯文本回退', str_contains(RichText::html('普通问题说明'), '普通问题说明'));
 $check('脚本纯文本转义', str_contains(RichText::html('<script>alert(1)</script>'), '&lt;script&gt;'));
 $check('空富文本无内容', RichText::sanitize('<p><br></p>') === '');
