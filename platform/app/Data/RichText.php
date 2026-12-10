@@ -33,6 +33,9 @@ final class RichText
     {
         $html = trim($html);
         if ($html === '') { return ''; }
+        if (strlen($html) > 200000) {
+            return nl2br(CuiHtml::e(mb_substr(self::plainText($html), 0, $maxText)), false);
+        }
         if (!self::isRich($html)) {
             $html = nl2br(CuiHtml::e($html), false);
         }
@@ -121,6 +124,7 @@ final class RichText
             }
             if (in_array($tag, ['video', 'audio', 'source'], true)) {
                 if ($name === 'src' && !self::safeMediaUrl($value)) { $remove[] = $name; }
+                elseif ($name === 'poster' && !self::safeMediaUrl($value)) { $remove[] = $name; }
                 elseif (!in_array($name, ['src', 'type', 'controls', 'preload', 'poster', 'title'], true)) { $remove[] = $name; }
                 continue;
             }
@@ -161,6 +165,7 @@ final class RichText
     private static function safeLink(string $url): bool
     {
         if (preg_match('#^https?://#i', $url) === 1 && filter_var($url, FILTER_VALIDATE_URL) !== false) { return true; }
+        if (str_contains($url, '..') || str_contains($url, '\\')) { return false; }
         return preg_match('#^/issues/media/\d+$#i', $url) === 1
             || preg_match('#^/uploads/(tasks|comments|messages)/[A-Za-z0-9/._-]+$#', $url) === 1
             || preg_match('#^/files/(view|raw|download)\?[^"\s]+$#i', $url) === 1;
@@ -168,6 +173,7 @@ final class RichText
 
     private static function safeMediaUrl(string $url): bool
     {
+        if (str_contains($url, '..') || str_contains($url, '\\')) { return false; }
         return preg_match('#^/issues/media/\d+$#', $url) === 1
             || preg_match('#^/uploads/(tasks|comments|messages)/[A-Za-z0-9/._-]+$#', $url) === 1;
     }
