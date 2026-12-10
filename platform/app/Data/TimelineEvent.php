@@ -1,0 +1,127 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * 将各模块事件行适配成 CuiTimeline 的统一事件结构。
+ * 只做字段映射，不连接数据库、不改变业务数据。
+ */
+final class TimelineEvent
+{
+    /** @param array<string,mixed> $event */
+    public static function make(array $event): array
+    {
+        return $event;
+    }
+
+    /** @param array<string,mixed> $row */
+    public static function fromIssueTrace(array $row): array
+    {
+        $status = (string) ($row['status'] ?? 'todo');
+        $statusLabels = class_exists('PdoIssueRepository') ? PdoIssueRepository::TRACE_STATUSES : [];
+        $typeLabels = class_exists('PdoIssueRepository') ? PdoIssueRepository::TRACE_TYPES : [];
+        $stageLabels = class_exists('PdoIssueRepository') ? PdoIssueRepository::TRACE_STAGES : [];
+        $level = (string) ($row['trace_level'] ?? '');
+        $why = trim((string) ($row['why_do'] ?? ''));
+        $how = trim((string) ($row['how_do'] ?? ''));
+        $remark = trim((string) ($row['remark'] ?? ''));
+        $description = $why;
+        $meta = [];
+        $type = (string) ($row['item_type'] ?? 'other');
+        if (isset($typeLabels[$type])) { $meta[] = (string) $typeLabels[$type]; }
+        if (isset($stageLabels[(string) ($row['stage'] ?? '')])) { $meta[] = '阶段 ' . (string) $stageLabels[(string) $row['stage']]; }
+        if ($level !== '') { $meta[] = $level; }
+        if ((string) ($row['who_leading'] ?? '') !== '') { $meta[] = '负责 ' . (string) $row['who_leading']; }
+        if ((string) ($row['when_target'] ?? '') !== '') { $meta[] = '目标 ' . (string) $row['when_target']; }
+        if ($how !== '') { $meta[] = 'How: ' . $how; }
+        if ($remark !== '') { $meta[] = '备注: ' . $remark; }
+        return [
+            'id' => 'issue-trace-' . (string) ($row['id'] ?? ''),
+            'at' => (string) ($row['timeline_at'] ?? $row['created_at'] ?? ''),
+            'title' => (string) ($row['what_item'] ?? '追踪项'),
+            'description' => $description,
+            'actor' => '',
+            'type' => $statusLabels[$status] ?? $status,
+            'status' => $status,
+            'tone' => self::toneForStatus($status),
+            'is_key' => !empty($row['is_key']),
+            'voided' => !empty($row['voided_at']) || $status === 'void',
+            'meta' => $meta,
+        ];
+    }
+
+    /** @param array<string,mixed> $row */
+    public static function fromTaskTrace(array $row): array
+    {
+        $type = (string) ($row['entry_type'] ?? 'note');
+        $typeLabels = ['note' => '进展', 'update' => '任务更新', 'status' => '状态变更', 'progress' => '进展更新', 'assignment' => '归属变更', 'evidence' => '证据'];
+        $meta = [];
+        $from = trim((string) ($row['status_from'] ?? ''));
+        $to = trim((string) ($row['status_to'] ?? ''));
+        if ($from !== '' || $to !== '') { $meta[] = trim($from . ' → ' . $to); }
+        $pf = $row['progress_from'] ?? null;
+        $pt = $row['progress_to'] ?? null;
+        if ($pf !== null || $pt !== null) { $meta[] = '进展 ' . ($pf !== null ? (int) $pf : '?') . '% → ' . ($pt !== null ? (int) $pt : '?') . '%'; }
+        return [
+            'id' => 'task-trace-' . (string) ($row['id'] ?? ''),
+            'at' => (string) ($row['created_at'] ?? ''),
+            'title' => $typeLabels[$type] ?? $type,
+            'description' => (string) ($row['body'] ?? ''),
+            'actor' => (string) ($row['actor_name'] ?? ''),
+            'type' => $typeLabels[$type] ?? $type,
+            'tone' => in_array($type, ['status'], true) ? 'warn' : 'info',
+            'meta' => $meta,
+        ];
+    }
+
+    /** @param array<string,mixed> $row */
+    public static function fromLifecycle(array $row): array
+    {
+        $type = (string) ($row['event_type'] ?? $row['type'] ?? '');
+        $meta = [];
+        $amount = trim((string) ($row['amount_display'] ?? ''));
+        if ($amount !== '') { $meta[] = $amount; }
+        foreach ((array) ($row['meta'] ?? []) as $entry) {
+            if (is_scalar($entry) && trim((string) $entry) !== '') { $meta[] = trim((string) $entry); }
+        }
+        $title = (string) ($row['message'] ?? $row['event'] ?? '');
+        if ($title === '') { $title = $type !== '' ? $type : '事件'; }
+        return [
+            'id' => (string) ($row['id'] ?? ''),
+            'at' => (string) ($row['occurred_at'] ?? $row['created_at'] ?? ''),
+            'title' => $title,
+            'description' => trim((string) ($row['detail'] ?? $row['description'] ?? '')),
+            'actor' => (string) ($row['actor'] ?? $row['actor_role'] ?? ''),
+            'type' => $type,
+            'tone' => self::toneForStatus($type),
+            'meta' => $meta,
+        ];
+    }
+
+    /** @param array<string,mixed> $row */
+    public static function fromAudit(array $row): array
+    {
+        $action = (string) ($row['action'] ?? $row['event_type'] ?? $row['type'] ?? '');
+        $title = (string) ($row['summary'] ?? $row['message'] ?? '');
+        if ($title === '') { $title = $action !== '' ? $action : '审计事件'; }
+        return [
+            'id' => (string) ($row['id'] ?? ''),
+            'at' => (string) ($row['created_at'] ?? $row['occurred_at'] ?? ''),
+            'title' => $title,
+            'description' => trim((string) ($row['detail'] ?? '')),
+            'actor' => (string) ($row['actor'] ?? $row['operator'] ?? ''),
+            'type' => $action,
+            'tone' => self::toneForStatus($row['status'] ?? $action),
+            'meta' => [],
+        ];
+    }
+
+    private static function toneForStatus(mixed $status): string
+    {
+        $s = strtolower(trim((string) $status));
+        if (in_array($s, ['done', 'ok', 'success', 'approved', 'verified', 'completed', 'resolved', 'active', 'paid', 'received', 'delivered', 'signed'], true)) { return 'ok'; }
+        if (in_array($s, ['blocked', 'warn', 'warning', 'pending', 'reviewing', 'pending_review', 'overdue', 'pending_payment'], true)) { return 'warn'; }
+        if (in_array($s, ['error', 'failed', 'rejected', 'refunded', 'expired', 'cancelled', 'canceled'], true)) { return 'danger'; }
+        if (in_array($s, ['void', 'voided', 'draft', 'muted', 'disabled'], true)) { return 'muted'; }
+        return 'info';
+    }
+}

@@ -168,16 +168,7 @@ if ($detail !== null) {
     }
     echo '<h3>事件时间线</h3>';
     echo '<ol class="as-timeline" data-after-sales-events>';
-    if ($detail['events'] === []) {
-        echo '<li class="hint">暂无事件</li>';
-    }
-    foreach ($detail['events'] as $event) {
-        echo '<li data-after-sales-event="' . CuiHtml::e((string) $event['event_type']) . '">'
-            . '<time datetime="' . CuiHtml::e((string) $event['occurred_at']) . '">' . CuiHtml::e((string) $event['occurred_at']) . '</time>'
-            . '<span>' . CuiHtml::e((string) $event['message']) . '</span>'
-            . '<em>' . CuiHtml::e((string) ($event['actor'] !== '' ? $event['actor'] : 'system')) . '</em></li>';
-    }
-    echo '</ol>';
+    echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '售后事件时间线', 'order' => 'asc', 'density' => 'compact']);
     echo '<a class="link" href="' . Cui::url('/buyer/after-sales') . '">返回售后列表</a>';
     echo '</section>';
 }

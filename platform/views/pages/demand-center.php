@@ -702,11 +702,9 @@ if ($detail === null) {
         }
     }
     echo '</div>';
-    echo '<div class="demand-block"><h3>需求 Trace</h3><ol class="demand-trace">';
-    foreach ($detail['events'] as $event) {
-        echo '<li class="demand-trace-item"><span class="demand-trace-dot" aria-hidden="true"></span><div><b>' . $e($event['message']) . '</b><small>' . $e($event['event_type']) . ' · ' . $e($event['actor_role']) . ' · ' . $e($event['created_at']) . '</small></div></li>';
-    }
-    echo '</ol></div>';
+    echo '<div class="demand-block"><h3>需求 Trace</h3>';
+    echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '需求事件时间线', 'order' => 'asc', 'density' => 'compact', 'empty_text' => '暂无事件']);
+    echo '</div>';
     if (($model['award_advice']['items'] ?? []) !== [] && ($isOwner || !empty($model['can_review']))) {
         $advice = $model['award_advice'];
         echo '<div class="demand-block"><h3>授标建议</h3>';

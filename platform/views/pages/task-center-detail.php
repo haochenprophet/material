@@ -67,6 +67,11 @@ echo '<style>
 .task-bar-form .task-bar-submit{min-width:74px}
 .task-bar-form .hint{font-size:9.5px;color:#94a3b8;align-self:center;margin:0 2px 2px}
 .task-trace-panel{padding:16px 18px 18px;background:#fff;border:1px solid #e6eaf0;border-radius:15px;box-shadow:0 1px 2px rgba(15,23,42,.03);min-width:0}
+.task-trace-timeline{margin:2px 0 12px;padding:12px 12px 10px;border:1px solid #edf1f6;border-radius:12px;background:linear-gradient(180deg,#fbfdff,#fff)}
+.task-trace-details{border-top:1px solid #eef2f7;padding-top:9px}
+.task-trace-details>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;color:#64748b;font-size:10.5px;font-weight:700;padding:4px 2px 8px}
+.task-trace-details>summary::-webkit-details-marker{display:none}
+.task-trace-details>summary small{color:#94a3b8;font-weight:500}
 .task-trace-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
 .task-trace-head h2{margin:0;font-size:15px;color:#1e293b}
 .task-trace-head p{margin:3px 0 0;color:#94a3b8;font-size:10.5px;line-height:1.55}
@@ -195,6 +200,9 @@ echo '<section class="task-trace-panel" aria-label="任务 Trace"><div class="ta
 if ($traces === []) {
     echo '<div class="task-trace-empty">还没有进展记录。点击右上角“添加 Trace”，记录第一条进展。</div>';
 } else {
+    $taskTimelineEvents = array_map([TimelineEvent::class, 'fromTaskTrace'], $traces);
+    echo '<div class="task-trace-timeline" aria-label="任务 Trace 时间线">' . CuiTimeline::render($taskTimelineEvents, ['label' => '任务 Trace 时间线', 'order' => 'asc', 'density' => 'compact']) . '</div>';
+    echo '<details class="task-trace-details" open><summary>详细记录与证据 <small>' . count($traces) . ' 条</small></summary>';
     echo '<ol class="task-trace-list">';
     $typeLabels = ['note' => '进展', 'update' => '任务更新', 'status' => '状态变更', 'progress' => '进展更新', 'assignment' => '归属变更', 'evidence' => '证据'];
     foreach ($traces as $trace) {
@@ -237,6 +245,7 @@ if ($traces === []) {
         echo '</div></li>';
     }
     echo '</ol>';
+    echo '</details>';
 }
 echo '<details class="trace-composer" id="traceComposer"' . ($traces === [] ? ' open' : '') . '><summary><span>记录一条 Trace</span><small>文字 / 图片 / 视频 / 文件</small></summary>';
 echo '<form class="trace-form" method="post" action="' . Cui::url('/task-center/task') . '" enctype="multipart/form-data">';

@@ -160,14 +160,7 @@ if ($detail !== null) {
     if ($detail['events'] === []) {
         echo '<p class="hint">暂无事件记录。</p>';
     } else {
-        echo '<ol class="pr-timeline" data-requirement-events>';
-        foreach ($detail['events'] as $event) {
-            echo '<li><time datetime="' . CuiHtml::e((string) $event['occurred_at']) . '">' . CuiHtml::e((string) $event['occurred_at']) . '</time>'
-                . '<span class="badge">' . CuiHtml::e((string) $event['event_type']) . '</span>'
-                . '<span>' . CuiHtml::e((string) $event['message']) . '</span>'
-                . '<span class="hint">' . CuiHtml::e((string) $event['actor']) . '</span></li>';
-        }
-        echo '</ol>';
+        echo '<div data-requirement-events>' . CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '采购需求事件时间线', 'order' => 'asc', 'density' => 'compact']) . '</div>';
     }
     echo '<p><a class="link" href="' . Cui::url('/buyer/requirements') . '">返回列表</a></p>';
     echo '</section>';

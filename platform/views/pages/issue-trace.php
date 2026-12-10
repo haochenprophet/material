@@ -46,4 +46,13 @@ if (!$hasTrace) {
 if ($closed) {
     echo '<div class="alert alert-warn">问题已闭环：Trace 默认只读；管理员可继续编辑，或先在追踪页重新打开问题。</div>';
 }
+$timelineEvents = array_map([TimelineEvent::class, 'fromIssueTrace'], $traces);
+echo CuiCard::render(
+    CuiCard::header('Trace 时间线', count($timelineEvents) . ' 条 · ' . ($traceOrder === 'asc' ? '正序' : '倒序'))
+    . CuiTimeline::render($timelineEvents, [
+        'label' => '问题追踪时间线',
+        'order' => $traceOrder,
+        'empty_text' => '暂无 Trace 记录',
+    ])
+);
 require PLATFORM_PATH . '/views/components/issue-trace-table.php';

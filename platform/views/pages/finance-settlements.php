@@ -172,17 +172,7 @@ if ($detail !== null) {
         echo '</div>';
     }
     echo '<h3>事件时间线</h3>';
-    echo '<ol class="st-timeline" data-settlement-events>';
-    if ($detail['events'] === []) {
-        echo '<li class="hint">暂无事件</li>';
-    }
-    foreach ($detail['events'] as $event) {
-        echo '<li data-settlement-event="' . CuiHtml::e((string) $event['event_type']) . '">'
-            . '<time datetime="' . CuiHtml::e((string) $event['occurred_at']) . '">' . CuiHtml::e((string) $event['occurred_at']) . '</time>'
-            . '<span>' . CuiHtml::e((string) $event['message']) . '</span>'
-            . '<em>' . CuiHtml::e((string) ($event['actor'] !== '' ? $event['actor'] : 'system')) . '</em></li>';
-    }
-    echo '</ol>';
+    echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '结算事件时间线', 'order' => 'asc', 'density' => 'compact']);
     echo '<a class="link" href="' . Cui::url('/finance/settlements') . '">返回结算列表</a>';
     echo '</section>';
 }

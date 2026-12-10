@@ -1,0 +1,64 @@
+<?php
+declare(strict_types=1);
+
+/** 统一时间线组件与适配器测试。 */
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+$pass = 0;
+$fail = 0;
+$check = static function (string $label, bool $ok, string $detail = '') use (&$pass, &$fail): void {
+    if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; }
+    else { $fail++; echo '  FAIL  ' . $label . ($detail !== '' ? ' (' . $detail . ')' : '') . PHP_EOL; }
+};
+
+$events = [
+    ['at' => '2026-12-10 10:42:00', 'title' => '发现 500', 'description' => 'HTTP/HTTPS 都返回空白页', 'actor' => 'ops', 'tone' => 'danger', 'type' => 'incident'],
+    ['at' => '2026-12-10 10:35:00', 'title' => '首次测试 22 端口', 'description' => 'TCP 超时', 'tone' => 'warn', 'type' => 'network'],
+    ['at' => '2026-12-10 10:50:00', 'title' => '恢复 language.php', 'description' => 'php -l 通过', 'actor' => 'ops', 'tone' => 'ok', 'type' => 'fix'],
+];
+$html = CuiTimeline::render($events, ['label' => '事件时间线', 'order' => 'asc']);
+$check('时间线渲染', str_contains($html, 'cui-timeline') && str_contains($html, '事件时间线'));
+$check('按时间升序', strpos($html, '首次测试 22 端口') < strpos($html, '发现 500'));
+$check('日期分组', substr_count($html, 'cui-timeline-day') >= 1);
+$check('状态色调', str_contains($html, 'is-danger') && str_contains($html, 'is-ok') && str_contains($html, 'is-warn'));
+$check('时间元素', str_contains($html, '<time datetime="'));
+$check('空态', str_contains(CuiTimeline::render([], ['empty_text' => '暂无事件']), '暂无事件'));
+$check('降序', strpos(CuiTimeline::render($events, ['order' => 'desc']), '恢复 language.php') < strpos(CuiTimeline::render($events, ['order' => 'desc']), '首次测试 22 端口'));
+$check('HTML 转义', str_contains(CuiTimeline::render([['at' => '', 'title' => '<script>x</script>']]), '&lt;script&gt;'));
+
+$issue = TimelineEvent::fromIssueTrace([
+    'id' => 7, 'timeline_at' => '2026-12-10 11:00:00', 'what_item' => '修复证书',
+    'item_type' => 'action', 'status' => 'done', 'trace_level' => 'P1', 'is_key' => 1,
+    'why_do' => '浏览器不信任旧证书', 'how_do' => '签发 Let\'s Encrypt', 'who_leading' => 'ops',
+]);
+$check('问题 Trace 适配', $issue['title'] === '修复证书' && $issue['tone'] === 'ok' && $issue['is_key'] === true);
+$task = TimelineEvent::fromTaskTrace(['id' => 9, 'entry_type' => 'status', 'body' => '状态推进', 'actor_name' => '张三', 'created_at' => '2026-12-10 11:10:00', 'status_from' => 'todo', 'status_to' => 'doing']);
+$check('任务 Trace 适配', $task['title'] === '状态变更' && $task['actor'] === '张三' && $task['tone'] === 'warn');
+$life = TimelineEvent::fromLifecycle(['id' => 3, 'event_type' => 'shipped', 'message' => '订单已发货', 'occurred_at' => '2026-12-10 11:20:00', 'actor' => 'seller']);
+$check('生命周期适配', $life['title'] === '订单已发货' && $life['tone'] === 'info');
+$viewFiles = [
+    'views/pages/issue-trace.php',
+    'views/pages/issue-trace-global.php',
+    'views/pages/task-center-detail.php',
+    'views/pages/buyer-orders.php',
+    'views/pages/buyer-payments.php',
+    'views/pages/buyer-after-sales.php',
+    'views/pages/buyer-contracts.php',
+    'views/pages/finance-settlements.php',
+    'views/pages/finance-credit.php',
+    'views/pages/buyer-purchase-requirements.php',
+    'views/pages/admin-release-pipeline.php',
+    'views/pages/demand-center.php',
+];
+$missing = [];
+foreach ($viewFiles as $file) {
+    $text = @file_get_contents(PLATFORM_PATH . '/' . $file);
+    if ($text === false || !str_contains($text, 'CuiTimeline::render')) { $missing[] = $file; }
+}
+$check('已接入页面使用统一组件', $missing === [], implode(',', $missing));
+$check('组件样式已发布', str_contains((string) @file_get_contents(PLATFORM_PATH . '/public/assets/css/app-extra.css'), '.cui-timeline-item'));
+$check('适配器覆盖问题/任务/生命周期/审计', method_exists('TimelineEvent', 'fromIssueTrace') && method_exists('TimelineEvent', 'fromTaskTrace') && method_exists('TimelineEvent', 'fromLifecycle') && method_exists('TimelineEvent', 'fromAudit'));
+
+echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
+exit($fail === 0 ? 0 : 1);

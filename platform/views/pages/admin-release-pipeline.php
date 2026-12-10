@@ -207,14 +207,7 @@ echo '<div class="section-head"><h2 id="' . CuiHtml::e((string) $model['aria']['
 if ($model['event_count'] === 0) {
     echo '<p class="hint">暂无事件；创建批次后会记录每次推进与灰度调整。</p>';
 } else {
-    echo '<ol class="release-timeline" data-release-events>';
-    foreach ($model['events'] as $event) {
-        echo '<li data-release-event><time datetime="' . CuiHtml::e((string) $event['occurred_at']) . '">' . CuiHtml::e((string) $event['occurred_at']) . '</time>'
-            . '<span class="badge">' . CuiHtml::e((string) $event['event_type']) . '</span>'
-            . '<span>' . CuiHtml::e((string) $event['message']) . '</span>'
-            . '<span class="hint">' . CuiHtml::e((string) $event['actor']) . '</span></li>';
-    }
-    echo '</ol>';
+    echo '<div data-release-events>' . CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $model['events']), ['label' => '发布事件时间线', 'order' => 'asc', 'density' => 'compact']) . '</div>';
 }
 echo '</section>';
 

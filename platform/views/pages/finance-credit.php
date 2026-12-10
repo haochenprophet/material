@@ -179,17 +179,7 @@ if ($detail !== null) {
             . CuiButton::render(['label' => '提交调额', 'type' => 'submit']) . '</form>';
     }
     echo '<h3>事件时间线</h3>';
-    echo '<ol class="cr-timeline" data-credit-events>';
-    if ($detail['events'] === []) {
-        echo '<li class="hint">暂无事件</li>';
-    }
-    foreach ($detail['events'] as $event) {
-        echo '<li data-credit-event="' . CuiHtml::e((string) $event['event_type']) . '">'
-            . '<time datetime="' . CuiHtml::e((string) $event['occurred_at']) . '">' . CuiHtml::e((string) $event['occurred_at']) . '</time>'
-            . '<span>' . CuiHtml::e((string) $event['message']) . '</span>'
-            . '<em>' . CuiHtml::e((string) $event['amount_display']) . ' · ' . CuiHtml::e((string) ($event['actor'] !== '' ? $event['actor'] : 'system')) . '</em></li>';
-    }
-    echo '</ol>';
+    echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '信用事件时间线', 'order' => 'asc', 'density' => 'compact']);
     echo '<a class="link" href="' . Cui::url('/finance/credit') . '">返回信用列表</a>';
     echo '</section>';
 }
