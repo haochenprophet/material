@@ -16,6 +16,17 @@ $dt = static function ($value): string {
     $ts = strtotime($raw);
     return $ts === false ? '' : date('Y-m-d\TH:i', $ts);
 };
+$renderTraceRich = static function (string $name, string $value, string $fieldKey) use ($issueId, $editable): void {
+    $richName = $name;
+    $richValue = $value;
+    $richPlaceholder = $fieldKey === 'trace_remark' ? '备注' : ($fieldKey === 'trace_why_do' ? '为什么做' : '怎么做');
+    $richRows = 2;
+    $richCompact = true;
+    $richIssueId = $issueId;
+    $richFieldKey = $fieldKey;
+    $richDisabled = !$editable;
+    require PLATFORM_PATH . '/views/components/rich-editor.php';
+};
 $statusLabels = PdoIssueRepository::TRACE_STATUSES;
 $traceFilter = (string) ($traceFilter ?? 'all');
 if (!in_array($traceFilter, ['all', 'open', 'done', 'blocked', 'key'], true)) { $traceFilter = 'all'; }
@@ -144,7 +155,7 @@ $traceOptionalColumns = [
           <?php if ($traces === []): ?>
             <tr class="trace-empty-row"><td colspan="15"><?= $traceFilter === 'all' ? '还没有追踪项。点击右上角「＋ 添加追踪项」开始记录行动项、决策、风险与证据。' : '当前筛选（' . CuiHtml::e($traceFilterLabels[$traceFilter]) . '）下暂无追踪项。' ?></td></tr>
           <?php endif; ?>
-          <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); $rowNo = $traceIsAsc ? $i + 1 : count($traces) - $i; $rowText = mb_strtolower(trim(implode(' ', array_filter([(string) $row['what_item'], (string) ($row['trace_ref'] ?? ''), (string) ($row['remark'] ?? ''), (string) ($row['why_do'] ?? ''), (string) ($row['how_do'] ?? '')])))); ?>
+          <?php foreach ($traces as $i => $row): $voided = !empty($row['voided_at']); $rowNo = $traceIsAsc ? $i + 1 : count($traces) - $i; $rowText = mb_strtolower(trim(implode(' ', array_filter([(string) $row['what_item'], (string) ($row['trace_ref'] ?? ''), RichText::plainText((string) ($row['remark'] ?? '')), RichText::plainText((string) ($row['why_do'] ?? '')), RichText::plainText((string) ($row['how_do'] ?? ''))])))); ?>
             <tr class="trace-row<?= $voided ? ' is-void' : '' ?>" data-row data-status="<?= CuiHtml::e((string) $row['status']) ?>" data-type="<?= CuiHtml::e((string) $row['item_type']) ?>" data-stage="<?= CuiHtml::e((string) ($row['stage'] ?? '')) ?>" data-level="<?= CuiHtml::e((string) ($row['trace_level'] ?? '')) ?>" data-key="<?= (int) ($row['is_key'] ?? 0) === 1 ? '1' : '0' ?>" data-who="<?= CuiHtml::e(mb_strtolower((string) ($row['who_leading'] ?? ''))) ?>" data-text="<?= CuiHtml::e($rowText) ?>">
               <td class="trace-col-no"><span class="trace-no"><?= $rowNo ?></span><input type="hidden" name="rows[<?= $i ?>][id]" value="<?= (int) $row['id'] ?>"></td>
               <td class="trace-col-iss"><a class="trace-iss-link" href="<?= Cui::url($issueDetailUrl) ?>" title="<?= te('issue.trace.open_issue', ['no' => (string) ($issue['issue_no'] ?? '')]) ?>"><?= CuiHtml::e((string) ($issue['issue_no'] ?? '')) ?> ↗</a></td>
@@ -158,9 +169,9 @@ $traceOptionalColumns = [
               <td class="trace-col-stage"><select class="input" name="rows[<?= $i ?>][stage]" aria-label="Stage <?= te('issue.trace.row', ['n' => $rowNo]) ?>"<?= $editable ? '' : ' disabled' ?>><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_STAGES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) ($row['stage'] ?? '') ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
               <td class="trace-col-level"><select class="input" name="rows[<?= $i ?>][trace_level]" aria-label="Level <?= te('issue.trace.row', ['n' => $rowNo]) ?>"<?= $editable ? '' : ' disabled' ?>><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_LEVELS as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === (string) ($row['trace_level'] ?? '') ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
               <td class="trace-col-key"><input class="trace-key-check" type="checkbox" name="rows[<?= $i ?>][is_key]" value="1"<?= (int) ($row['is_key'] ?? 0) === 1 ? ' checked' : '' ?><?= $editable ? '' : ' disabled' ?> aria-label="<?= te('issue.trace.field_key', ['n' => $rowNo]) ?>" title="标记关键项"></td>
-              <td class="trace-col-why"><textarea class="input" name="rows[<?= $i ?>][why_do]" rows="2" maxlength="4000" placeholder="为什么做" aria-label="Why do this <?= te('issue.trace.row', ['n' => $rowNo]) ?>" data-autogrow<?= $editable ? '' : ' disabled' ?>><?= CuiHtml::e((string) ($row['why_do'] ?? '')) ?></textarea></td>
-              <td class="trace-col-how"><textarea class="input" name="rows[<?= $i ?>][how_do]" rows="2" maxlength="4000" placeholder="怎么做" aria-label="How to do <?= te('issue.trace.row', ['n' => $rowNo]) ?>" data-autogrow<?= $editable ? '' : ' disabled' ?>><?= CuiHtml::e((string) ($row['how_do'] ?? '')) ?></textarea></td>
-              <td class="trace-col-remark"><input class="input" name="rows[<?= $i ?>][remark]" maxlength="1000" value="<?= CuiHtml::e((string) ($row['remark'] ?? '')) ?>" placeholder="备注" aria-label="Remark <?= te('issue.trace.row', ['n' => $rowNo]) ?>"<?= $editable ? '' : ' disabled' ?>></td>
+              <td class="trace-col-why"><?php $renderTraceRich("rows[$i][why_do]", (string) ($row['why_do'] ?? ''), 'trace_why_do'); ?></td>
+              <td class="trace-col-how"><?php $renderTraceRich("rows[$i][how_do]", (string) ($row['how_do'] ?? ''), 'trace_how_do'); ?></td>
+              <td class="trace-col-remark"><?php $renderTraceRich("rows[$i][remark]", (string) ($row['remark'] ?? ''), 'trace_remark'); ?></td>
             </tr>
           <?php endforeach; ?>
           <tr id="traceFilterEmpty" class="trace-empty-row" hidden><td colspan="15">没有符合筛选条件的追踪项。</td></tr>
@@ -182,9 +193,9 @@ $traceOptionalColumns = [
           <td class="trace-col-stage"><select class="input" name="rows[__i__][stage]" aria-label="新追踪项 Stage"><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_STAGES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
           <td class="trace-col-level"><select class="input" name="rows[__i__][trace_level]" aria-label="新追踪项 Level"><option value="">—</option><?php foreach (PdoIssueRepository::TRACE_LEVELS as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></td>
           <td class="trace-col-key"><input class="trace-key-check" type="checkbox" name="rows[__i__][is_key]" value="1" aria-label="<?= te('issue.trace.new_key') ?>" title="标记关键项"></td>
-          <td class="trace-col-why"><textarea class="input" name="rows[__i__][why_do]" rows="2" maxlength="4000" placeholder="为什么做" aria-label="新追踪项 Why do this" data-autogrow></textarea></td>
-          <td class="trace-col-how"><textarea class="input" name="rows[__i__][how_do]" rows="2" maxlength="4000" placeholder="怎么做" aria-label="新追踪项 How to do" data-autogrow></textarea></td>
-          <td class="trace-col-remark"><input class="input" name="rows[__i__][remark]" maxlength="1000" placeholder="备注" aria-label="新追踪项 Remark"></td>
+          <td class="trace-col-why"><?php $renderTraceRich("rows[__i__][why_do]", '', 'trace_why_do'); ?></td>
+          <td class="trace-col-how"><?php $renderTraceRich("rows[__i__][how_do]", '', 'trace_how_do'); ?></td>
+          <td class="trace-col-remark"><?php $renderTraceRich("rows[__i__][remark]", '', 'trace_remark'); ?></td>
         </tr>
       </template>
       <p class="hint trace-foot-hint">提示：新增追踪项默认显示在最上方（列表倒序）；作废 = 把 Status 改为「作废」，行会保留并可恢复；保存后行号按当前顺序重排。</p>
@@ -238,6 +249,7 @@ $traceOptionalColumns = [
     if (status) {
       status.addEventListener('change', function () { row.dataset.status = status.value; });
     }
+    if (window.initRichEditors) { window.initRichEditors(row); }
   }
   tbody.querySelectorAll('tr[data-row]').forEach(bindRow);
   function emptyRow() {
@@ -416,3 +428,4 @@ $traceOptionalColumns = [
   apply();
 })();
 </script>
+<script src="<?= CuiHtml::e(Cui::asset('js/rich-editor.js')) ?>" defer></script>

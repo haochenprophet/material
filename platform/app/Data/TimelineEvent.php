@@ -24,7 +24,7 @@ final class TimelineEvent
         $why = trim((string) ($row['why_do'] ?? ''));
         $how = trim((string) ($row['how_do'] ?? ''));
         $remark = trim((string) ($row['remark'] ?? ''));
-        $description = $why;
+        $description = RichText::plainText($why);
         $meta = [];
         $type = (string) ($row['item_type'] ?? 'other');
         if (isset($typeLabels[$type])) { $meta[] = (string) $typeLabels[$type]; }
@@ -32,8 +32,8 @@ final class TimelineEvent
         if ($level !== '') { $meta[] = $level; }
         if ((string) ($row['who_leading'] ?? '') !== '') { $meta[] = '负责 ' . (string) $row['who_leading']; }
         if ((string) ($row['when_target'] ?? '') !== '') { $meta[] = '目标 ' . (string) $row['when_target']; }
-        if ($how !== '') { $meta[] = 'How: ' . $how; }
-        if ($remark !== '') { $meta[] = '备注: ' . $remark; }
+        if ($how !== '') { $meta[] = 'How: ' . RichText::plainText($how); }
+        if ($remark !== '') { $meta[] = '备注: ' . RichText::plainText($remark); }
         return [
             'id' => 'issue-trace-' . (string) ($row['id'] ?? ''),
             'at' => (string) ($row['timeline_at'] ?? $row['created_at'] ?? ''),

@@ -86,7 +86,7 @@
       });
   }
 
-  each(document, '[data-rich-editor]').forEach(function (root) {
+  function initEditor(root) {
     if (root.getAttribute('data-rich-ready') === '1') { return; }
     root.setAttribute('data-rich-ready', '1');
     var canvas = root.querySelector('[data-rich-canvas]');
@@ -177,5 +177,9 @@
       });
     }
     sync(root);
-  });
+  }
+  window.initRichEditors = function (scope) {
+    each(scope || document, '[data-rich-editor]').forEach(initEditor);
+  };
+  window.initRichEditors(document);
 })();

@@ -807,7 +807,7 @@ final class CuiRouter
             $issueId = (int) ($_POST['issue_id'] ?? 0);
             $fieldKey = trim((string) ($_POST['field_key'] ?? ''));
             $uid = (int) (Auth::id() ?? 0);
-            $allowedFields = ['what_issue', 'why_reason', 'who_impact', 'how_repro', 'how_action', 'how_verify', 'root_cause', 'corrective_action', 'preventive_action', 'verify_note', 'closure_note', 'note_body', 'who_reporter', 'who_owner', 'where_scene', 'where_object_type', 'where_object_id', 'how_much_scope'];
+            $allowedFields = ['what_issue', 'why_reason', 'who_impact', 'how_repro', 'how_action', 'how_verify', 'root_cause', 'corrective_action', 'preventive_action', 'verify_note', 'closure_note', 'note_body', 'who_reporter', 'who_owner', 'where_scene', 'where_object_type', 'where_object_id', 'how_much_scope', 'trace_why_do', 'trace_how_do', 'trace_remark'];
             if ($issueId < 1 || !in_array($fieldKey, $allowedFields, true) || !isset($_FILES['file']) || !is_array($_FILES['file'])) {
                 Cui::json(['ok' => false, 'error' => 'invalid_request'], 422);
                 return;
@@ -938,14 +938,14 @@ final class CuiRouter
                         (string) ($trace['status'] ?? ''),
                         (string) ($trace['item_type'] ?? ''),
                         (string) ($trace['what_item'] ?? ''),
-                        (string) ($trace['why_do'] ?? ''),
-                        (string) ($trace['how_do'] ?? ''),
+                        RichText::plainText((string) ($trace['why_do'] ?? '')),
+                        RichText::plainText((string) ($trace['how_do'] ?? '')),
                         (string) ($trace['who_leading'] ?? ''),
                         (string) ($trace['when_target'] ?? ''),
                         (string) ($trace['stage'] ?? ''),
                         (string) ($trace['trace_level'] ?? ''),
                         !empty($trace['is_key']) ? '1' : '0',
-                        (string) ($trace['remark'] ?? ''),
+                        RichText::plainText((string) ($trace['remark'] ?? '')),
                         (string) ($trace['voided_at'] ?? ''),
                     ]);
                 }

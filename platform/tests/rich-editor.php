@@ -38,6 +38,11 @@ $check('追踪页接入富文本', str_contains($track, '$renderTrackRich') && s
 $check('追踪页单行描述字段也富文本', substr_count($track, ', 1, true)') >= 1 && !preg_match('/<input class="input" name="(?:who_reporter|who_owner|where_scene|where_object_type|where_object_id|how_much_scope)"/', $track));
 $detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 $check('问题回复接入富文本资源', str_contains($detail, "\$richFieldKey = 'note_body'") && str_contains($detail, 'rich-editor.php') && str_contains($detail, 'rich-editor.js') && str_contains($router, "'note_body'"));
+$traceTable = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-trace-table.php');
+$repo = (string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoIssueRepository.php');
+$check('Trace Why/How/Remark 富文本化', str_contains($traceTable, 'renderTraceRich') && str_contains($traceTable, "'trace_why_do'") && str_contains($traceTable, 'rich-editor.js') && str_contains($router, "'trace_why_do'"));
+$check('Trace 保存服务端清洗', str_contains($repo, 'RichText::sanitize') && str_contains($repo, "'why_do'") && str_contains($repo, "'how_do'"));
+$check('Trace 时间线剥离 HTML', !str_contains((string) (TimelineEvent::fromIssueTrace(['what_item' => 'x', 'why_do' => '<p>原因</p>', 'item_type' => 'action', 'status' => 'doing'])['description'] ?? ''), '<p>'));
 $check('编辑器工具栏/资源上传/链接', str_contains($component, 'data-rich-cmd="bold"') && str_contains($component, 'data-rich-color') && str_contains($component, 'data-rich-upload') && str_contains($component, 'data-rich-link'));
 $check('编辑器脚本含颜色/字体/资源', str_contains($js, "execCommand('foreColor'") && str_contains($js, "execCommand('fontName'") && str_contains($js, 'insertResource'));
 $check('资源上传鉴权路由', str_contains($router, "'/issues/media/upload'") && str_contains($router, "'field', \$fieldKey"));
