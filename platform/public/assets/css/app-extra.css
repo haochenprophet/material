@@ -2004,3 +2004,12 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 .rich-editor.is-disabled .rich-canvas{min-height:44px;color:#64748b}
 .issue-5w2h-grid .field>.rich-editor{width:100%}
 @media(max-width:620px){.rich-toolbar{gap:1px}.rich-select{max-width:68px}.rich-canvas{padding:7px 8px;font-size:11.5px;max-height:300px}.rich-upload-btn span{font-size:0}.rich-upload-btn span:before{content:"📎";font-size:12px}}
+
+/* 单行紧凑富文本：编号/负责人/环节等短字段 */
+.rich-editor.is-compact .rich-toolbar{padding:3px 4px;gap:1px}
+.rich-editor.is-compact .rich-btn{min-width:23px;height:23px;font-size:10px}
+.rich-editor.is-compact .rich-select{height:23px;max-width:70px;font-size:9px}
+.rich-editor.is-compact .rich-color-label{width:23px;height:23px}
+.rich-editor.is-compact .rich-upload-btn{height:23px;padding:0 6px}
+.rich-editor.is-compact .rich-canvas{min-height:34px;max-height:120px;padding:5px 8px;font-size:11.5px;line-height:1.5}
+.rich-editor.is-compact .rich-status:not(:empty){padding:2px 7px}

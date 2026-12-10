@@ -8,10 +8,11 @@ $richRows = max(2, (int) ($richRows ?? 3));
 $richIssueId = (int) ($richIssueId ?? 0);
 $richFieldKey = (string) ($richFieldKey ?? '');
 $richDisabled = (bool) ($richDisabled ?? false);
+$richCompact = (bool) ($richCompact ?? false);
 $richId = 'rich_' . substr(hash('sha256', $richName . ':' . $richFieldKey), 0, 10);
 $richInitial = RichText::html($richValue);
 ?>
-<div class="rich-editor<?= $richDisabled ? ' is-disabled' : '' ?>" data-rich-editor data-issue-id="<?= $richIssueId ?>" data-field-key="<?= CuiHtml::e($richFieldKey) ?>" data-upload-url="<?= CuiHtml::e(Cui::url('/issues/media/upload')) ?>" data-csrf="<?= CuiHtml::e(Cui::csrf()) ?>" data-max-text="4000">
+<div class="rich-editor<?= $richDisabled ? ' is-disabled' : '' ?><?= $richCompact ? ' is-compact' : '' ?>" data-rich-editor data-issue-id="<?= $richIssueId ?>" data-field-key="<?= CuiHtml::e($richFieldKey) ?>" data-upload-url="<?= CuiHtml::e(Cui::url('/issues/media/upload')) ?>" data-csrf="<?= CuiHtml::e(Cui::csrf()) ?>" data-max-text="4000">
   <?php if (!$richDisabled): ?>
   <div class="rich-toolbar" role="toolbar" aria-label="富文本工具栏">
     <button type="button" class="rich-btn" data-rich-cmd="bold" title="加粗" aria-label="加粗"><b>B</b></button>
@@ -53,7 +54,7 @@ $richInitial = RichText::html($richValue);
     </label>
   </div>
   <?php endif; ?>
-  <div class="rich-canvas" contenteditable="<?= $richDisabled ? 'false' : 'true' ?>" role="textbox" aria-multiline="true" aria-label="<?= CuiHtml::e($richPlaceholder !== '' ? $richPlaceholder : '富文本内容') ?>" data-rich-canvas data-placeholder="<?= CuiHtml::e($richPlaceholder) ?>" style="min-height:<?= 22 * $richRows + 18 ?>px"><?= $richInitial ?></div>
+  <div class="rich-canvas" contenteditable="<?= $richDisabled ? 'false' : 'true' ?>" role="textbox" aria-multiline="true" aria-label="<?= CuiHtml::e($richPlaceholder !== '' ? $richPlaceholder : '富文本内容') ?>" data-rich-canvas data-placeholder="<?= CuiHtml::e($richPlaceholder) ?>" style="min-height:<?= $richCompact ? 34 : 22 * $richRows + 18 ?>px"><?= $richInitial ?></div>
   <textarea class="sr-only" name="<?= CuiHtml::e($richName) ?>" data-rich-input maxlength="20000"><?= CuiHtml::e($richValue) ?></textarea>
   <div class="rich-status" data-rich-status aria-live="polite"></div>
 </div>

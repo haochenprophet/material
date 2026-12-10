@@ -19,7 +19,7 @@
 
 | 文件 | SHA-256 前 16 |
 |---|---|
-| `app/Router.php` | `84e3d17bc9c4bed2` |
+| `app/Router.php` | `228235575d8d3979` |
 | `app/Data/RndExcellenceEngine.php` | `92efb9842db380c3` |
 | `app/Data/RndExcellencePageData.php` | `fe7bbb6a5c7f1cbb` |
 | `app/Repository/PdoRndExcellenceRepository.php` | `75455fb9b536c379` |

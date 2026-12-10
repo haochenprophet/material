@@ -807,7 +807,7 @@ final class CuiRouter
             $issueId = (int) ($_POST['issue_id'] ?? 0);
             $fieldKey = trim((string) ($_POST['field_key'] ?? ''));
             $uid = (int) (Auth::id() ?? 0);
-            $allowedFields = ['what_issue', 'why_reason', 'who_impact', 'how_repro', 'how_action', 'how_verify', 'root_cause', 'corrective_action', 'preventive_action', 'verify_note', 'closure_note', 'note_body'];
+            $allowedFields = ['what_issue', 'why_reason', 'who_impact', 'how_repro', 'how_action', 'how_verify', 'root_cause', 'corrective_action', 'preventive_action', 'verify_note', 'closure_note', 'note_body', 'who_reporter', 'who_owner', 'where_scene', 'where_object_type', 'where_object_id', 'how_much_scope'];
             if ($issueId < 1 || !in_array($fieldKey, $allowedFields, true) || !isset($_FILES['file']) || !is_array($_FILES['file'])) {
                 Cui::json(['ok' => false, 'error' => 'invalid_request'], 422);
                 return;

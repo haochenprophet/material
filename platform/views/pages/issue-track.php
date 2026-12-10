@@ -48,11 +48,12 @@ $fieldMeta = [
     'how_much_amount' => ['How much · 影响金额（元）', 'number', ''],
     'how_much_hours' => ['How much · 已投入 / 预计工时', 'number', ''],
 ];
-$renderTrackRich = static function (string $name, string $value, string $hint = '', int $rows = 3) use ($issue): void {
+$renderTrackRich = static function (string $name, string $value, string $hint = '', int $rows = 3, bool $compact = false) use ($issue): void {
     $richName = $name;
     $richValue = $value;
     $richPlaceholder = $hint;
     $richRows = $rows;
+    $richCompact = $compact;
     $richIssueId = (int) $issue['id'];
     $richFieldKey = $name;
     $richDisabled = (string) $issue['state'] === 'closed';
@@ -123,7 +124,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
               <?php if ($kind === 'textarea'): ?><?php $renderTrackRich($field, $value, $hint, 3); ?>
               <?php elseif ($kind === 'datetime'): $dt = $value !== '' ? date('Y-m-d\TH:i', strtotime($value) ?: time()) : ''; ?><input class="input" type="datetime-local" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($dt) ?>">
               <?php elseif ($kind === 'number'): ?><input class="input" type="number" step="0.01" min="0" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($value) ?>">
-              <?php else: ?><input class="input" name="<?= CuiHtml::e($field) ?>" maxlength="500" value="<?= CuiHtml::e($value) ?>" placeholder="<?= CuiHtml::e($hint) ?>"><?php endif; ?>
+              <?php else: ?><?php $renderTrackRich($field, $value, $hint, 1, true); ?><?php endif; ?>
             </label>
           <?php endforeach; ?>
         </fieldset>
