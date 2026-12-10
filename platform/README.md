@@ -1,10 +1,10 @@
-# 格物致知平台 v3.74.0（MaterialGrid Platform）
+# 格物致知平台 v3.75.0（MaterialGrid Platform）
 
 `material/platform/` 是物料商城与供应链的 PHP 模块化单体应用，覆盖：
 物料目录、BOM、需求/报价、交易、履约、售后、结算、研发/NPI、店铺管理、企业采购、多语言与发布门禁。
 
-- 当前版本：`3.74.0`
-- Release：`git-ai-test-v3.74.0`
+- 当前版本：`3.75.0`
+- Release：`git-ai-test-v3.75.0`
 - 分支：`ai-test`
 - 运行时：PHP 8.4 / MySQL 8.0 / PDO，无 Composer 依赖
 - 旧 `material/class`、`material/material`、旧页面与 `.git` 未删除
@@ -95,10 +95,11 @@ API 说明见 [`docs/API.md`](docs/API.md)；店铺 API 见 [`docs/STORE-OVERVIE
 - [`docs/TIMELINE-API.md`](docs/TIMELINE-API.md)
 - [`docs/TIMELINE-FINAL-ACCEPTANCE.md`](docs/TIMELINE-FINAL-ACCEPTANCE.md)
 
-### 问题多媒体描述
+### 富文本资源编辑器
 
 - [`docs/ISSUE-MEDIA-DESIGN.md`](docs/ISSUE-MEDIA-DESIGN.md)
 - [`docs/RICH-INPUT-INVENTORY.md`](docs/RICH-INPUT-INVENTORY.md)
+- [`docs/RELEASE-NOTES-v3.75.0.md`](docs/RELEASE-NOTES-v3.75.0.md)
 
 ## 代码结构
 
@@ -137,6 +138,7 @@ php -S 127.0.0.1:8091 -t material\platform\public material\platform\public\route
 
 发布流程、回滚与证据：
 
+- [`docs/RELEASE-SMOKE-v3.75.0.md`](docs/RELEASE-SMOKE-v3.75.0.md)
 - [`docs/RELEASE-SMOKE-v3.74.0.md`](docs/RELEASE-SMOKE-v3.74.0.md)
 - [`docs/RELEASE-SMOKE-v3.73.0.md`](docs/RELEASE-SMOKE-v3.73.0.md)
 - [`docs/RELEASE-SMOKE-v3.72.0.md`](docs/RELEASE-SMOKE-v3.72.0.md)

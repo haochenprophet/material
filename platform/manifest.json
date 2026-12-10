@@ -1,9 +1,9 @@
 {
     "app": "格物致知 MaterialGrid",
-    "version": "3.74.0",
-    "release": "git-ai-test-v3.74.0",
+    "version": "3.75.0",
+    "release": "git-ai-test-v3.75.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T15:29:40+08:00",
+    "generated_at": "2026-12-10T15:38:57+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -27,14 +27,14 @@
             "mtime": "2026-12-10T00:14:54+08:00"
         },
         "README.md": {
-            "size": 5654,
-            "sha256": "497a4c91c5c3030ace0bf539c1c95998ccd5a868d468daf702c46870a732345d",
-            "mtime": "2026-12-10T14:55:26+08:00"
+            "size": 5791,
+            "sha256": "8cd116f413717e0b34825ad00e2926c04781460f138651070b60e577b3fb7aec",
+            "mtime": "2026-12-10T15:38:51+08:00"
         },
         "VERSION": {
-            "size": 7,
-            "sha256": "38583e6fcca0bfe3030d30e7b28cc8611d7cf90a7993027e01eadeb1b53b9065",
-            "mtime": "2026-12-10T14:15:57+08:00"
+            "size": 6,
+            "sha256": "11c50e043266a80f2fa0c1e661a723af01326dc617451b420adfdd7cc583d38f",
+            "mtime": "2026-12-10T15:38:45+08:00"
         },
         "api/openapi.json": {
             "size": 259568,
@@ -6721,6 +6721,11 @@
             "sha256": "ace46bc5e58debe596991b54880955a43240c292abe9d655b51ae53114ec593a",
             "mtime": "2026-12-10T14:41:14+08:00"
         },
+        "docs/RELEASE-SMOKE-v3.75.0.md": {
+            "size": 2957,
+            "sha256": "e407ecd4bb952909e2cb87644785b25dc0046631e236fc4e82326d121366b84e",
+            "mtime": "2026-12-10T15:38:45+08:00"
+        },
         "docs/REPLY-EMOJI-PREVIEW-OPTIMIZATION-100.md": {
             "size": 7151,
             "sha256": "e96c30b2abae86898c96e6a528bf8823260538228b4ef88bb529c0b4591e69a4",
@@ -7149,7 +7154,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-10T15:21:54+08:00"
+            "mtime": "2026-12-10T15:31:13+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
