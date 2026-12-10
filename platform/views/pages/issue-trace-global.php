@@ -106,6 +106,6 @@ $selectedReturnUrl = $selected !== null
   <?php $issue = $selected; // 共享 Trace 表格组件入参 ?>
   <?php $traceReturnUrl = $selectedReturnUrl; ?>
   <?php $timelineEvents = array_map([TimelineEvent::class, 'fromIssueTrace'], $traces); ?>
-  <?php echo CuiCard::render(CuiCard::header('Trace 时间线', count($timelineEvents) . ' 条 · ' . ($traceOrder === 'asc' ? '正序' : '倒序')) . CuiTimeline::render($timelineEvents, ['label' => '问题追踪时间线', 'order' => $traceOrder, 'empty_text' => '暂无 Trace 记录'])); ?>
+  <?php echo CuiCard::render(CuiCard::header('Trace 时间线', count($timelineEvents) . ' 条 · ' . ($traceOrder === 'asc' ? '正序' : '倒序')) . CuiTimeline::render($timelineEvents, ['label' => '问题追踪时间线', 'order' => $traceOrder, 'searchable' => true, 'empty_text' => '暂无 Trace 记录'])); ?>
   <?php require PLATFORM_PATH . '/views/components/issue-trace-table.php'; ?>
 <?php endif; ?>

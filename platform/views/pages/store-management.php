@@ -161,7 +161,7 @@ if ($topMaterials === []) { $topHtml .= '<p class="hint">暂无在售物料。</
 echo CuiCard::render(CuiCard::header('物料表现', '按库存价值排序') . $topHtml);
 
 if ($activityTimeline !== []) {
-    echo CuiCard::render(CuiCard::header('店铺动态', count($activityTimeline) . ' 条 · 订单/售后/物流/评价/公告/活动') . CuiTimeline::render($activityTimeline, ['label' => '店铺动态时间线', 'order' => 'desc', 'density' => 'compact', 'limit' => 15]));
+    echo CuiCard::render(CuiCard::header('店铺动态', count($activityTimeline) . ' 条 · 订单/售后/物流/评价/公告/活动') . CuiTimeline::render($activityTimeline, ['label' => '店铺动态时间线', 'order' => 'desc', 'density' => 'compact', 'limit' => 15, 'searchable' => true]));
 }
 
 echo '<div class="store-grid"><div class="store-stack">';

@@ -703,7 +703,7 @@ if ($detail === null) {
     }
     echo '</div>';
     echo '<div class="demand-block"><h3>需求 Trace</h3>';
-    echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '需求事件时间线', 'order' => 'asc', 'density' => 'compact', 'empty_text' => '暂无事件']);
+    echo CuiTimeline::render(array_map([TimelineEvent::class, 'fromLifecycle'], $detail['events']), ['label' => '需求事件时间线', 'order' => 'asc', 'density' => 'compact', 'searchable' => true, 'empty_text' => '暂无事件']);
     echo '</div>';
     if (($model['award_advice']['items'] ?? []) !== [] && ($isOwner || !empty($model['can_review']))) {
         $advice = $model['award_advice'];

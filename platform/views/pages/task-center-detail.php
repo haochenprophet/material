@@ -201,7 +201,7 @@ if ($traces === []) {
     echo '<div class="task-trace-empty">还没有进展记录。点击右上角“添加 Trace”，记录第一条进展。</div>';
 } else {
     $taskTimelineEvents = array_map([TimelineEvent::class, 'fromTaskTrace'], $traces);
-    echo '<div class="task-trace-timeline" aria-label="任务 Trace 时间线">' . CuiTimeline::render($taskTimelineEvents, ['label' => '任务 Trace 时间线', 'order' => 'asc', 'density' => 'compact']) . '</div>';
+    echo '<div class="task-trace-timeline" aria-label="任务 Trace 时间线">' . CuiTimeline::render($taskTimelineEvents, ['label' => '任务 Trace 时间线', 'order' => 'asc', 'density' => 'compact', 'searchable' => true]) . '</div>';
     echo '<details class="task-trace-details" open><summary>详细记录与证据 <small>' . count($traces) . ' 条</small></summary>';
     echo '<ol class="task-trace-list">';
     $typeLabels = ['note' => '进展', 'update' => '任务更新', 'status' => '状态变更', 'progress' => '进展更新', 'assignment' => '归属变更', 'evidence' => '证据'];

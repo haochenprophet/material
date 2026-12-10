@@ -25,6 +25,7 @@ final class CuiTimeline
         $density = $density === 'compact' ? 'compact' : 'comfortable';
         $emptyText = (string) ($options['empty_text'] ?? '暂无事件');
         $showActor = (bool) ($options['show_actor'] ?? true);
+        $searchable = (bool) ($options['searchable'] ?? false);
         $limit = max(0, (int) ($options['limit'] ?? 0));
         $timeFormat = (string) ($options['time_format'] ?? 'H:i');
 
@@ -56,6 +57,16 @@ final class CuiTimeline
             return $html;
         }
 
+        if ($searchable) {
+            $html .= '<div class="cui-timeline-toolbar" role="group" aria-label="timeline">';
+            $html .= '<input type="search" class="input cui-timeline-search" data-cui-timeline-search placeholder="搜索" aria-label="Search timeline">';
+            $html .= '<div class="cui-timeline-filters" role="group" aria-label="Filter timeline">';
+            foreach (['' => '∗', 'ok' => '✓', 'warn' => '!', 'danger' => '×', 'info' => 'i', 'muted' => '—'] as $toneKey => $toneLabel) {
+                $html .= '<button type="button" class="cui-timeline-filter' . ($toneKey === '' ? ' is-active' : '') . '" data-cui-timeline-tone="' . CuiHtml::e($toneKey) . '" aria-label="Filter ' . CuiHtml::e($toneKey !== '' ? $toneKey : 'all') . '">' . CuiHtml::e($toneLabel) . '</button>';
+            }
+            $html .= '</div><span class="cui-timeline-visible" data-cui-timeline-count>' . count($normalized) . '</span></div>';
+        }
+
         $html .= '<ol class="cui-timeline" aria-label="' . CuiHtml::e($label) . '">';
         $lastDay = '';
         $lastIndex = count($normalized) - 1;
@@ -63,13 +74,14 @@ final class CuiTimeline
             $day = $event['day'];
             if ($groupByDay && $day !== '' && $day !== $lastDay) {
                 $lastDay = $day;
-                $html .= '<li class="cui-timeline-day" role="presentation"><span>' . CuiHtml::e($day) . '</span></li>';
+                $html .= '<li class="cui-timeline-day" role="presentation" data-cui-timeline-day="' . CuiHtml::e($day) . '"><span>' . CuiHtml::e($day) . '</span></li>';
             }
             $itemClasses = ['cui-timeline-item', 'is-' . $event['tone']];
             if ($event['is_key']) { $itemClasses[] = 'is-key'; }
             if ($event['voided']) { $itemClasses[] = 'is-void'; }
             if ($i === $lastIndex) { $itemClasses[] = 'is-last'; }
-            $html .= '<li class="' . CuiHtml::e(implode(' ', $itemClasses)) . '">';
+            $searchText = mb_strtolower(trim(implode(' ', array_filter([$event['title'], $event['description'], $event['actor'], $event['badge'], implode(' ', $event['meta'])]))));
+            $html .= '<li class="' . CuiHtml::e(implode(' ', $itemClasses)) . '" data-cui-timeline-item data-cui-timeline-tone="' . CuiHtml::e($event['tone']) . '" data-cui-timeline-day="' . CuiHtml::e($day) . '" data-cui-timeline-text="' . CuiHtml::e($searchText) . '">';
             $html .= '<div class="cui-timeline-time">';
             if ($event['datetime'] !== '') {
                 $html .= '<time datetime="' . CuiHtml::e($event['datetime']) . '">' . CuiHtml::e($event['time_label']) . '</time>';
@@ -104,7 +116,12 @@ final class CuiTimeline
             }
             $html .= '</div></li>';
         }
-        $html .= '</ol></div>';
+        $html .= '</ol>';
+        if ($searchable) {
+            $nonce = CuiHtml::e(Cui::cspNonce());
+            $html .= '<script nonce="' . $nonce . '">(function(){var s=document.currentScript;if(!s)return;var r=s.closest(".cui-timeline-shell");if(!r)return;var q=r.querySelector("[data-cui-timeline-search]");var b=r.querySelectorAll("[data-cui-timeline-tone]");var c=r.querySelector("[data-cui-timeline-count]");var its=r.querySelectorAll("[data-cui-timeline-item]");var days=r.querySelectorAll("[data-cui-timeline-day]");var tone="";function apply(){var v=q?q.value.trim().toLowerCase():"";var shown=0;var last="";for(var i=0;i<its.length;i++){var it=its[i];var ok=(!tone||it.getAttribute("data-cui-timeline-tone")===tone)&&(!v||(it.getAttribute("data-cui-timeline-text")||"").indexOf(v)>=0);it.hidden=!ok;if(ok){shown++;var d=it.getAttribute("data-cui-timeline-day")||"";if(d&&d!==last){last=d;for(var j=0;j<days.length;j++){if(days[j].getAttribute("data-cui-timeline-day")===d){days[j].hidden=false;break;}}}}}for(var k=0;k<days.length;k++){var dd=days[k].getAttribute("data-cui-timeline-day");var keep=false;for(var m=0;m<its.length;m++){if(!its[m].hidden&&its[m].getAttribute("data-cui-timeline-day")===dd){keep=true;break;}}days[k].hidden=!keep;}if(c)c.textContent=String(shown);}if(q)q.addEventListener("input",apply);for(var n=0;n<b.length;n++){b[n].addEventListener("click",function(){for(var x=0;x<b.length;x++)b[x].classList.remove("is-active");this.classList.add("is-active");tone=this.getAttribute("data-cui-timeline-tone")||"";apply();});}apply();})();</script>';
+        }
+        $html .= '</div>';
         return $html;
     }
 

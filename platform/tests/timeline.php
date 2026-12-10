@@ -26,6 +26,9 @@ $check('时间元素', str_contains($html, '<time datetime="'));
 $check('空态', str_contains(CuiTimeline::render([], ['empty_text' => '暂无事件']), '暂无事件'));
 $check('降序', strpos(CuiTimeline::render($events, ['order' => 'desc']), '恢复 language.php') < strpos(CuiTimeline::render($events, ['order' => 'desc']), '首次测试 22 端口'));
 $check('HTML 转义', str_contains(CuiTimeline::render([['at' => '', 'title' => '<script>x</script>']]), '&lt;script&gt;'));
+$searchable = CuiTimeline::render($events, ['searchable' => true]);
+$check('时间线搜索/筛选', str_contains($searchable, 'data-cui-timeline-search') && str_contains($searchable, 'data-cui-timeline-tone') && str_contains($searchable, 'data-cui-timeline-item') && str_contains($searchable, 'cui-timeline-toolbar'));
+$check('时间线搜索脚本', str_contains($searchable, 'data-cui-timeline-text') && str_contains($searchable, 'addEventListener("input"') && str_contains($searchable, 'nonce='));
 
 $issue = TimelineEvent::fromIssueTrace([
     'id' => 7, 'timeline_at' => '2026-12-10 11:00:00', 'what_item' => '修复证书',

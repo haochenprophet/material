@@ -52,6 +52,7 @@ echo CuiCard::render(
     . CuiTimeline::render($timelineEvents, [
         'label' => '问题追踪时间线',
         'order' => $traceOrder,
+        'searchable' => true,
         'empty_text' => '暂无 Trace 记录',
     ])
 );

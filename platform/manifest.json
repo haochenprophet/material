@@ -3,7 +3,7 @@
     "version": "3.72.0",
     "release": "git-ai-test-v3.72.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T11:52:11+08:00",
+    "generated_at": "2026-12-10T11:54:08+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -8877,9 +8877,9 @@
             "mtime": "2026-12-08T23:07:05+08:00"
         },
         "framework/components/CuiTimeline.php": {
-            "size": 9225,
-            "sha256": "5aa2ea2330a16efb7c0c97850dc274d83d1370d5e8e7b80f0e571a28f561bbf3",
-            "mtime": "2026-12-10T11:35:17+08:00"
+            "size": 12265,
+            "sha256": "626c80117e782bb859e45b1beded832570c4b097d6722c5c557e36ee9807b1d9",
+            "mtime": "2026-12-10T11:53:43+08:00"
         },
         "framework/components/CuiUploader.php": {
             "size": 1711,
@@ -9107,9 +9107,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 156709,
-            "sha256": "5966f1b14b81f43a3b926201e4ce2050290234fc76f078117f4755609ab52671",
-            "mtime": "2026-12-10T11:33:19+08:00"
+            "size": 157903,
+            "sha256": "43e24c6dde935b3a3692ccecb7a8446d3db92bc9384061d1683240b7fccca6be",
+            "mtime": "2026-12-10T11:53:48+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -11612,9 +11612,9 @@
             "mtime": "2026-11-28T22:46:10+08:00"
         },
         "tests/timeline.php": {
-            "size": 5162,
-            "sha256": "9dfde2c72957f7cc875f7c652049283efbcfd12cb1f35b0542c03a0b89e32a2a",
-            "mtime": "2026-12-10T11:51:58+08:00"
+            "size": 5664,
+            "sha256": "c484c7b38d682b0af2ff71ca8e4f47323bf45f84a153402997cade922469048a",
+            "mtime": "2026-12-10T11:54:04+08:00"
         },
         "tests/trade-closed-loop.php": {
             "size": 3073,
@@ -12062,9 +12062,9 @@
             "mtime": "2026-11-28T13:00:11+08:00"
         },
         "views/pages/demand-center.php": {
-            "size": 75233,
-            "sha256": "30dcdd826981768a6376322369780065ad98a86c513ad02a5291020ab86a719e",
-            "mtime": "2026-12-10T11:35:46+08:00"
+            "size": 75255,
+            "sha256": "e06180d95c95e9a02fc272c81a9720bb29501de5bbda3288952c6d25feb78c15",
+            "mtime": "2026-12-10T11:53:52+08:00"
         },
         "views/pages/demand-dashboard.php": {
             "size": 7573,
@@ -12222,14 +12222,14 @@
             "mtime": "2026-12-09T15:22:08+08:00"
         },
         "views/pages/issue-trace-global.php": {
-            "size": 7607,
-            "sha256": "33ee5eac132351d5ca41deef7473530cf0a3288773f923c583f02ca449eab902",
-            "mtime": "2026-12-10T11:33:30+08:00"
+            "size": 7629,
+            "sha256": "bfe0e4867d337804ef9e8d73a361b24b8a15a1794386846b76fe749d832f219e",
+            "mtime": "2026-12-10T11:53:52+08:00"
         },
         "views/pages/issue-trace.php": {
-            "size": 3542,
-            "sha256": "f270bd581ed9fe1ddfe1c0e3139c737cdbfff43185ed584f028184c53beee580",
-            "mtime": "2026-12-10T11:33:30+08:00"
+            "size": 3572,
+            "sha256": "7936d896265a3015ff58551ea78440d0040457b9afcca4d894a16de44819db03",
+            "mtime": "2026-12-10T11:53:52+08:00"
         },
         "views/pages/issue-track.php": {
             "size": 17942,
@@ -12552,9 +12552,9 @@
             "mtime": "2026-12-09T21:23:37+08:00"
         },
         "views/pages/store-management.php": {
-            "size": 30252,
-            "sha256": "845dfc39acb7ad8eaa572810044b91d3e3eeb30b98f617a64b595a7413c5dfdc",
-            "mtime": "2026-12-10T11:50:58+08:00"
+            "size": 30274,
+            "sha256": "4196c83166865045b7cf4335a83176c4a37c1ac402065b749715e44a7c4796c6",
+            "mtime": "2026-12-10T11:53:52+08:00"
         },
         "views/pages/store-orders.php": {
             "size": 3736,
@@ -12577,9 +12577,9 @@
             "mtime": "2026-12-01T01:29:54+08:00"
         },
         "views/pages/task-center-detail.php": {
-            "size": 19691,
-            "sha256": "664b7cdacde0459cd745c6ef38a202c297bbc3fdc58e56deb5cf0a4c3fec3245",
-            "mtime": "2026-12-10T11:33:44+08:00"
+            "size": 19713,
+            "sha256": "ab71bf3710ea09f3638417d6508a1fb42929e807ba469cab9f0812cfbbf31202",
+            "mtime": "2026-12-10T11:53:52+08:00"
         },
         "views/pages/task-center-edit.php": {
             "size": 9458,
