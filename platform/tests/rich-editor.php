@@ -42,6 +42,10 @@ $traceTable = (string) file_get_contents(PLATFORM_PATH . '/views/components/issu
 $repo = (string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoIssueRepository.php');
 $check('Trace Why/How/Remark 富文本化', str_contains($traceTable, 'renderTraceRich') && str_contains($traceTable, "'trace_why_do'") && str_contains($traceTable, 'rich-editor.js') && str_contains($router, "'trace_why_do'"));
 $check('Trace 保存服务端清洗', str_contains($repo, 'RichText::sanitize') && str_contains($repo, "'why_do'") && str_contains($repo, "'how_do'"));
+$taskDetail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/task-center-detail.php');
+$taskService = (string) file_get_contents(PLATFORM_PATH . '/app/Domain/TaskCenterService.php');
+$check('任务 Trace 富文本接入', str_contains($taskDetail, 'richNoUpload') && str_contains($taskDetail, 'rich-editor.php') && str_contains($taskDetail, 'RichText::html') && str_contains($taskService, 'RichText::sanitize'));
+$check('任务 Trace 时间线剥离 HTML', !str_contains((string) (TimelineEvent::fromTaskTrace(['entry_type' => 'note', 'body' => '<p>进展</p>', 'created_at' => ''])['description'] ?? ''), '<p>'));
 $check('Trace 时间线剥离 HTML', !str_contains((string) (TimelineEvent::fromIssueTrace(['what_item' => 'x', 'why_do' => '<p>原因</p>', 'item_type' => 'action', 'status' => 'doing'])['description'] ?? ''), '<p>'));
 $check('编辑器工具栏/资源上传/链接', str_contains($component, 'data-rich-cmd="bold"') && str_contains($component, 'data-rich-color') && str_contains($component, 'data-rich-upload') && str_contains($component, 'data-rich-link'));
 $check('编辑器脚本含颜色/字体/资源', str_contains($js, "execCommand('foreColor'") && str_contains($js, "execCommand('fontName'") && str_contains($js, 'insertResource'));

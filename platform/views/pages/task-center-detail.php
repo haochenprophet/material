@@ -213,7 +213,7 @@ if ($traces === []) {
         echo '<li class="task-trace-item"><span class="task-trace-avatar" aria-hidden="true">' . CuiHtml::e($actor !== '' ? Cui::initials($actor) : '•') . '</span><div class="task-trace-body">';
         echo '<div class="task-trace-meta"><b>' . CuiHtml::e($actor !== '' ? $actor : '系统') . '</b><span>' . CuiHtml::e($time) . '</span><span class="task-trace-type">' . CuiHtml::e($typeLabels[$type] ?? $type) . '</span></div>';
         $body = trim((string) ($trace['body'] ?? ''));
-        if ($body !== '') { echo '<p class="task-trace-text">' . nl2br(CuiHtml::e($body)) . '</p>'; }
+        if ($body !== '') { echo '<p class="task-trace-text">' . RichText::html($body) . '</p>'; }
         $from = (string) ($trace['status_from'] ?? '');
         $to = (string) ($trace['status_to'] ?? '');
         $pf = $trace['progress_from'] ?? null;
@@ -252,7 +252,15 @@ echo '<form class="trace-form" method="post" action="' . Cui::url('/task-center/
 echo Cui::csrfField();
 echo '<input type="hidden" name="action" value="add_trace"><input type="hidden" name="id" value="' . CuiHtml::e($taskId) . '"><input type="hidden" name="return" value="' . CuiHtml::e($backHref) . '">';
 echo '<label for="task-trace-body" class="hint">记录本次进展、阻塞、决策或需要同步的事项</label>';
-echo '<textarea class="input" id="task-trace-body" name="body" maxlength="12000" placeholder="例如：已完成规格核对，等待 DQA 签核…"></textarea>';
+$richName = 'body';
+$richValue = '';
+$richPlaceholder = '记录本次进展、阻塞、决策或需要同步的事项；支持格式、颜色、字体和超级链接。';
+$richRows = 4;
+$richIssueId = 0;
+$richFieldKey = '';
+$richDisabled = false;
+$richNoUpload = true;
+require PLATFORM_PATH . '/views/components/rich-editor.php';
 echo '<div class="trace-form-row"><input class="input" type="file" name="media[]" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,application/pdf,application/zip,.docx,.xlsx,.txt,.csv"><button class="btn btn-primary" type="submit">发布 Trace</button><span class="hint">最多 9 个附件</span></div>';
 echo '</form></details>';
 echo '</section>';
@@ -260,6 +268,7 @@ echo '</div>';
 
 echo '<script nonce="' . CuiHtml::e(Cui::cspNonce()) . '">'
     . '(function(){var d=document.getElementById("traceComposer");var a=document.querySelector("[data-trace-open]");if(!d||!a)return;'
-    . 'a.addEventListener("click",function(e){e.preventDefault();d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});var t=d.querySelector("textarea");if(t){window.setTimeout(function(){t.focus();},220);}a.setAttribute("aria-expanded","true");});'
+    . 'a.addEventListener("click",function(e){e.preventDefault();d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});var t=d.querySelector("[data-rich-canvas]")||d.querySelector("textarea");if(t){window.setTimeout(function(){t.focus();},220);}a.setAttribute("aria-expanded","true");});'
     . 'd.addEventListener("toggle",function(){a.setAttribute("aria-expanded",d.open?"true":"false");});'
     . '})();</script>';
+echo '<script src="' . CuiHtml::e(Cui::asset('js/rich-editor.js')) . '" defer></script>';

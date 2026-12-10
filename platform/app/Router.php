@@ -980,7 +980,7 @@ final class CuiRouter
                     $write([
                         (string) ($trace['created_at'] ?? ''),
                         (string) ($trace['entry_type'] ?? ''),
-                        (string) ($trace['body'] ?? ''),
+                        RichText::plainText((string) ($trace['body'] ?? '')),
                         (string) ($trace['status_from'] ?? ''),
                         (string) ($trace['status_to'] ?? ''),
                         (string) ($trace['progress_from'] ?? ''),

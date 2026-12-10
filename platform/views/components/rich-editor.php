@@ -9,6 +9,7 @@ $richIssueId = (int) ($richIssueId ?? 0);
 $richFieldKey = (string) ($richFieldKey ?? '');
 $richDisabled = (bool) ($richDisabled ?? false);
 $richCompact = (bool) ($richCompact ?? false);
+$richNoUpload = (bool) ($richNoUpload ?? false);
 $richId = 'rich_' . substr(hash('sha256', $richName . ':' . $richFieldKey), 0, 10);
 $richInitial = RichText::html($richValue);
 ?>
@@ -48,10 +49,12 @@ $richInitial = RichText::html($richValue);
     <button type="button" class="rich-btn" data-rich-command="removeFormat" title="清除格式" aria-label="清除格式">Tx</button>
     <span class="rich-sep" aria-hidden="true"></span>
     <button type="button" class="rich-btn" data-rich-link title="插入超级链接" aria-label="插入超级链接">🔗</button>
+    <?php if (!$richNoUpload): ?>
     <label class="rich-upload-btn" title="插入资源">
       <span>📎 资源</span>
       <input type="file" class="sr-only" data-rich-upload accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,audio/mpeg,audio/wav,audio/mp4,audio/ogg,audio/aac,audio/webm,application/pdf,application/zip,.docx,.xlsx,.txt,.csv">
     </label>
+    <?php endif; ?>
   </div>
   <?php endif; ?>
   <div class="rich-canvas" contenteditable="<?= $richDisabled ? 'false' : 'true' ?>" role="textbox" aria-multiline="true" aria-label="<?= CuiHtml::e($richPlaceholder !== '' ? $richPlaceholder : '富文本内容') ?>" data-rich-canvas data-placeholder="<?= CuiHtml::e($richPlaceholder) ?>" style="min-height:<?= $richCompact ? 34 : 22 * $richRows + 18 ?>px"><?= $richInitial ?></div>

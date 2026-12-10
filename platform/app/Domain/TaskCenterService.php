@@ -568,9 +568,9 @@ final class TaskCenterService
     public function addTrace(string $taskKey, int $actorId, string $actorName, string $body, string $entryType = 'note', array $media = []): int
     {
         if (!$this->validTaskKey($taskKey) || $this->find($taskKey) === null) { throw new RuntimeException('任务不存在或无权访问'); }
-        $body = trim($body);
-        if ($body === '' && $media === []) { throw new InvalidArgumentException('进展内容不能为空'); }
-        if (mb_strlen($body) > 12000) { throw new InvalidArgumentException('进展内容过长'); }
+        $body = RichText::sanitize(trim($body), 12000);
+        if (RichText::plainText($body) === '' && $media === [] && preg_match('/<\s*(img|video|audio)\b/i', $body) !== 1) { throw new InvalidArgumentException('进展内容不能为空'); }
+        if (mb_strlen(RichText::plainText($body), 'UTF-8') > 12000) { throw new InvalidArgumentException('进展内容过长'); }
         if (!in_array($entryType, ['note', 'update', 'status', 'progress', 'assignment', 'evidence'], true)) { $entryType = 'note'; }
         try {
             $this->pdo->beginTransaction();

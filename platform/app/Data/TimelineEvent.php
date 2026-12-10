@@ -65,7 +65,7 @@ final class TimelineEvent
             'id' => 'task-trace-' . (string) ($row['id'] ?? ''),
             'at' => (string) ($row['created_at'] ?? ''),
             'title' => $typeLabels[$type] ?? $type,
-            'description' => (string) ($row['body'] ?? ''),
+            'description' => RichText::plainText((string) ($row['body'] ?? '')),
             'actor' => (string) ($row['actor_name'] ?? ''),
             'type' => $typeLabels[$type] ?? $type,
             'tone' => in_array($type, ['status'], true) ? 'warn' : 'info',
