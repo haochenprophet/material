@@ -100,3 +100,16 @@ if ($finance !== null) {
     echo '<p class="hint">未绑定企业，暂无收益汇总。绑定后可查看成交、佣金、净额与待结算。</p>';
 }
 echo '</div>';
+
+if ($dbReady && $storeId !== null) {
+    try {
+        $sellerTimeline = (new StoreManagementService(Database::pdo()))->activityTimeline($storeId, 15);
+        if ($sellerTimeline !== []) {
+            echo '<div class="commerce-section"><div class="section-head"><h2>经营动态</h2><span>店铺 ' . (int) $storeId . ' · 最近 ' . count($sellerTimeline) . ' 条</span></div>'
+                . CuiTimeline::render($sellerTimeline, ['label' => '卖家经营时间线', 'order' => 'desc', 'density' => 'compact', 'limit' => 12, 'searchable' => true])
+                . '</div>';
+        }
+    } catch (Throwable $e) {
+        AppLog::warning(__FILE__, $e);
+    }
+}

@@ -3,9 +3,11 @@ declare(strict_types=1);
 $orders = DemoData::orders();
 $buyerFinance = null;
 $buyerOverview = null;
+$buyerTimeline = [];
 if (Database::configured()) {
     try { $buyerFinance = (new PdoFinanceRepository(Database::pdo()))->buyerSummary(Auth::id()); } catch (Throwable) { $buyerFinance = null; }
     try { $buyerOverview = (new BuyerAccountOverviewService(Database::pdo()))->overview((int) (Auth::id() ?? 0)); } catch (Throwable) { $buyerOverview = null; }
+    try { $buyerTimeline = (new BuyerActivityTimelineService(Database::pdo()))->timeline((int) (Auth::id() ?? 0), null, 20); } catch (Throwable) { $buyerTimeline = []; }
 }
 
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '买家中心']]);
@@ -64,6 +66,12 @@ if (is_array($buyerOverview)) {
 if (is_array($buyerFinance)) {
     $bf = $buyerFinance;
     echo '<section class="service-panel"><div class="section-head"><h3>我的累计财务</h3><span>付出 / 收获</span></div><div class="kpis"><div class="kpi"><b>¥' . number_format((float) $bf['paid'], 2) . '</b><span>累计已付</span><em>' . (int) $bf['orders'] . ' 单</em></div><div class="kpi"><b>¥' . number_format((float) $bf['outstanding'], 2) . '</b><span>待付/售后</span><em>' . (int) $bf['pending_orders'] . ' 单</em></div><div class="kpi"><b>¥' . number_format((float) $bf['refunds'], 2) . '</b><span>累计退款</span><em>退回</em></div><div class="kpi"><b>' . number_format((float) $bf['items']) . '</b><span>累计收获件数</span><em>' . (int) $bf['completed'] . ' 单完成</em></div></div><p><a class="btn btn-sm" href="' . Cui::url('/finance?as=buyer') . '">查看完整买家财务 →</a></p></section>';
+}
+
+if ($buyerTimeline !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h3>我的动态</h3><span>订单 / 支付 · 最近 ' . count($buyerTimeline) . ' 条</span></div>'
+        . CuiTimeline::render($buyerTimeline, ['label' => '买家动态时间线', 'order' => 'desc', 'density' => 'compact', 'limit' => 15, 'searchable' => true])
+        . '</section>';
 }
 
 echo '<section class="account-grid">';
