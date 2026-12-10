@@ -1,10 +1,10 @@
-# 研发产品卓越层 · 产物摘要（v3.73.0）
+# 研发产品卓越层 · 产物摘要（v3.74.0）
 
 > 用途：发布前核对产物完整性。SHA-256 以 2026-12-08 03:01 CST 工作区为准；代码不变时摘要稳定，manifest 单独校验。
 
 | 文件 | SHA-256 |
 |---|---|
-| `app/Router.php` | `627b1eee50e4fd6dc1846a295cf3634094792b9be0f76836429113f4716a1e31` |
+| `app/Router.php` | `d1cb2bb9616084e79aa10f627e33ea164ffcedef50415756389c3ff7d71a4265` |
 | `app/Data/RndExcellenceEngine.php` | `92efb9842db380c3640549d6c507f78d8c1090b8b251dc0a97903d2224de2b38` |
 | `app/Data/RndExcellencePageData.php` | `fe7bbb6a5c7f1cbb60319e58535b554e10cc1dc89463fbfd1eae28380e39f8cd` |
 | `app/Repository/PdoRndExcellenceRepository.php` | `75455fb9b536c379eeef8a5bb61d1583dd05d2918963f9fc3d5206fb15e881c5` |

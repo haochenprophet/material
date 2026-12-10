@@ -54,7 +54,7 @@ if ($uid < 1) {
 ?>
 <div class="issue-new-layout">
   <main class="issue-new-main">
-    <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-create-form issue-new-form" id="issueNewForm">
+    <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-create-form issue-new-form" id="issueNewForm" enctype="multipart/form-data">
       <?= Cui::csrfField() ?>
       <input type="hidden" name="action" value="create">
       <input type="hidden" name="client_token" value="<?= bin2hex(random_bytes(16)) ?>">
@@ -77,8 +77,8 @@ if ($uid < 1) {
           <label class="field"><span>问题类型</span><select class="input" name="issue_type"><?php foreach (PdoIssueRepository::TYPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === $prefillType ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
           <label class="field"><span>提报角色</span><select class="input" name="scope_type"><?php foreach (PdoIssueRepository::SCOPES as $k => $v): ?><option value="<?= CuiHtml::e($k) ?>"<?= $k === $prefillScope ? ' selected' : '' ?>><?= CuiHtml::e($v) ?></option><?php endforeach; ?></select></label>
         </div>
+        <?php require PLATFORM_PATH . '/views/components/issue-media-composer.php'; ?>
       </section>
-
       <section class="issue-form-card" aria-labelledby="issue-sec-5w2h">
         <div class="issue-form-card-head">
           <span class="issue-step-no" aria-hidden="true">2</span>

@@ -1,4 +1,4 @@
-# Jobs 24 条理念 · 实现追踪矩阵（v3.73.0）
+# Jobs 24 条理念 · 实现追踪矩阵（v3.74.0）
 
 > 目的：证明 `JOBS-PRINCIPLES-RND.md` 的 24 条理念不是“口号”，每条都有系统落点、判定规则与验证证据。
 > 证据目录：`RndExcellenceEngine`（规则/评分）、`RndExcellencePageData`（页面）、`PdoRndExcellenceRepository`（持久化）、`tests/rnd-excellence-*.php`。

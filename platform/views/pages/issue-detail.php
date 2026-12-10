@@ -10,6 +10,15 @@ if ($issue === null || $repo === null || !$repo->canView($issue, $uid, $role)) {
     return;
 }
 $isAdmin = $role === 'admin';
+$descriptionMedia = [];
+if (Database::configured()) {
+    try {
+        $canSeeInternal = $role === 'admin' || (int) ($issue['reporter_user_id'] ?? 0) === $uid || (int) ($issue['assignee_user_id'] ?? 0) === $uid;
+        $descriptionMedia = (new PdoIssueMediaRepository(Database::pdo()))->forIssue((int) $issue['id'], $canSeeInternal);
+    } catch (Throwable $e) {
+        AppLog::warning(__FILE__, $e);
+    }
+}
 $returnFrom = (string) ($_GET['from'] ?? '');
 $traceReturnHref = '';
 $rawReturn = trim((string) ($_GET['return'] ?? ''));
@@ -73,6 +82,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <?php if ($issue['sla_state'] === 'breached'): ?><span class="issue-sla is-breached">SLA 超时</span><?php elseif ($issue['sla_state'] === 'at_risk'): ?><span class="issue-sla is-risk">即将超时</span><?php endif; ?>
       </div>
       <div class="comment-body issue-description"><?= CommentText::html((string) $issue['description']) ?></div>
+      <?php if ($descriptionMedia !== []): $issueMedia = $descriptionMedia; require PLATFORM_PATH . '/views/components/issue-media-gallery.php'; endif; ?>
       <div class="issue-source">
         <span>来源：<?= CuiHtml::e($sourceLabel) ?></span>
         <?php if ($sourceHref !== ''): ?><a href="<?= Cui::url($sourceHref) ?>">打开来源</a><?php endif; ?>

@@ -793,6 +793,78 @@ final class CuiRouter
             }
         }
 
+        // ---- 问题多媒体描述：鉴权下发（storage 非 public；支持 Range） ----
+        if (preg_match('#^/issues/media/(\d+)$#', $path, $m) === 1 && $method === 'GET') {
+            if (!Auth::check() || !Auth::can('issue.view') || !Database::configured()) { http_response_code(404); return; }
+            try {
+                $pdo = Database::pdo();
+                $mediaRepo = new PdoIssueMediaRepository($pdo);
+                $media = $mediaRepo->find((int) $m[1]);
+                if ($media === null) { http_response_code(404); return; }
+                $issueRepo = new PdoIssueRepository($pdo);
+                $issue = $issueRepo->find((int) $media['issue_id']);
+                $uid = (int) (Auth::id() ?? 0);
+                if ($issue === null || !$issueRepo->canView($issue, $uid, Auth::role())) { http_response_code(404); return; }
+                if ((string) ($media['visibility'] ?? 'public') === 'internal'
+                    && Auth::role() !== 'admin'
+                    && (int) ($issue['reporter_user_id'] ?? 0) !== $uid
+                    && (int) ($issue['assignee_user_id'] ?? 0) !== $uid) {
+                    http_response_code(404);
+                    return;
+                }
+                if ((string) ($media['external_url'] ?? '') !== '') {
+                    header('Location: ' . (string) $media['external_url'], true, 302);
+                    return;
+                }
+                $storageKey = (string) ($media['storage_key'] ?? '');
+                $filePath = (new IssueMediaStorage())->pathFor($storageKey);
+                if ($filePath === null) { http_response_code(404); return; }
+                $type = (string) ($media['media_type'] ?? 'file');
+                $mime = (string) ($media['mime'] ?? '');
+                $inlineTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'video/mp4', 'video/webm', 'audio/mpeg', 'audio/mp4', 'audio/wav', 'audio/x-wav', 'audio/ogg', 'audio/aac', 'audio/webm'];
+                $mime = in_array($mime, $inlineTypes, true) ? $mime : 'application/octet-stream';
+                $size = filesize($filePath) ?: 0;
+                $start = 0;
+                $end = $size > 0 ? $size - 1 : 0;
+                $partial = false;
+                $range = (string) ($_SERVER['HTTP_RANGE'] ?? '');
+                if ($size > 0 && preg_match('/^bytes=(\d*)-(\d*)$/', trim($range), $rm) === 1) {
+                    if ($rm[1] !== '') { $start = max(0, (int) $rm[1]); }
+                    if ($rm[2] !== '') { $end = min($end, (int) $rm[2]); }
+                    if ($start <= $end) { $partial = true; }
+                }
+                $length = $end - $start + 1;
+                $name = preg_replace('/[\r\n"]/', '', (string) ($media['title'] ?? 'media')) ?: 'media';
+                $ascii = preg_replace('/[^A-Za-z0-9._-]/', '_', $name) ?: 'media';
+                header('Content-Type: ' . $mime);
+                header('Content-Length: ' . $length);
+                header('Accept-Ranges: bytes');
+                header('Content-Disposition: ' . (in_array($type, ['image', 'video', 'audio'], true) ? 'inline' : 'attachment') . '; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+                header('Cache-Control: private, max-age=300');
+                header('X-Content-Type-Options: nosniff');
+                if ($partial) {
+                    http_response_code(206);
+                    header('Content-Range: bytes ' . $start . '-' . $end . '/' . $size);
+                }
+                $fp = fopen($filePath, 'rb');
+                if ($fp === false) { http_response_code(500); return; }
+                fseek($fp, $start);
+                $remaining = $length;
+                while ($remaining > 0 && !feof($fp)) {
+                    $chunk = fread($fp, min(1048576, $remaining));
+                    if ($chunk === false) { break; }
+                    echo $chunk;
+                    $remaining -= strlen($chunk);
+                }
+                fclose($fp);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(404);
+                return;
+            }
+        }
+
         // ---- 问题 Trace CSV（只读，按可见问题范围） ----
         if (preg_match('#^/issues/(\d+)/trace\.csv$#', $path, $m) === 1 && $method === 'GET') {
             if (!Auth::can('issue.view')) { http_response_code(403); return; }
@@ -3009,7 +3081,7 @@ final class CuiRouter
             if (!Auth::check()) { header('Location: ' . Cui::url('/login?next=/files')); return; }
             $uid = (int) (Auth::user()['id'] ?? 0);
             try {
-                if ($uid < 1 || !Database::configured()) { throw new RuntimeException('文件管理需要数据库账号登录（演示账号无文件空间）'); }
+                if (!Auth::hasDatabaseIdentity() || !Database::configured()) { throw new RuntimeException('文件管理需要数据库账号登录（演示账号无文件空间）'); }
                 $repo = new PdoFileRepository(Database::pdo());
                 $enterpriseId = $repo->enterpriseIdForUser($uid);
                 $action = (string) ($_POST['action'] ?? '');
@@ -3300,7 +3372,7 @@ final class CuiRouter
             $redirect = $editUrl;
             try {
                 $uid = self::fileUserId();
-                if ($uid === null || !Database::configured()) { throw new RuntimeException('文件管理需要数据库账号登录'); }
+                if (!Auth::hasDatabaseIdentity() || !Database::configured()) { throw new RuntimeException('文件管理需要数据库账号登录'); }
                 $repo = new PdoFileRepository(Database::pdo());
                 $file = $repo->findOwned($key, $uid);
                 if ($file === null) { throw new RuntimeException('文件不存在或无权限'); }
@@ -3458,6 +3530,14 @@ final class CuiRouter
                 }
                 if ($action === 'create') {
                     if (!Auth::can('issue.create') && $role !== 'admin') { throw new RuntimeException('没有创建问题的权限'); }
+                    $mediaVisibility = ($role === 'admin' && (string) ($_POST['media_visibility'] ?? 'public') === 'internal') ? 'internal' : 'public';
+                    $mediaStorage = new IssueMediaStorage();
+                    $mediaService = new IssueMediaService($mediaStorage);
+                    $mediaItems = $mediaService->storeFiles(IssueMediaService::normalizeUploadFiles(is_array($_FILES['media_files'] ?? null) ? $_FILES['media_files'] : []));
+                    $mediaLinks = $mediaService->links(
+                        is_array($_POST['media_link_url'] ?? null) ? $_POST['media_link_url'] : [],
+                        is_array($_POST['media_link_title'] ?? null) ? $_POST['media_link_title'] : []
+                    );
                     $id = $repo->create([
                         'issue_type' => (string) ($_POST['issue_type'] ?? 'customer'),
                         'scope_type' => (string) ($_POST['scope_type'] ?? 'buyer'),
@@ -3482,8 +3562,19 @@ final class CuiRouter
                     }
                     $issueNo = (string) $repo->find($id)['issue_no'];
                     $hasTraceTable = $repo->hasTrace();
-                    $target = '/issues/' . $id . ($hasTraceTable ? '/trace' : '');
-                    $flash = '问题已提交' . ($hasTraceTable ? '并已自动加入问题追踪表' : '') . '：' . $issueNo . ($saved5w2h ? '（5W2H 已保存）' : '');
+                    $mediaCount = 0;
+                    $mediaWarning = '';
+                    if ($mediaItems !== [] || $mediaLinks !== []) {
+                        try {
+                            $mediaRepo = new PdoIssueMediaRepository(Database::pdo());
+                            $mediaCount = $mediaService->attach($mediaRepo, $id, $uid, array_merge($mediaItems, $mediaLinks), $mediaVisibility);
+                        } catch (Throwable $e) {
+                            AppLog::warning(__FILE__, $e);
+                            $mediaWarning = '；多媒体保存失败，请在详情页补充';
+                        }
+                    }
+                    $target = '/issues/' . $id;
+                    $flash = '问题已提交' . ($hasTraceTable ? '并已自动加入问题追踪表' : '') . '：' . $issueNo . ($saved5w2h ? '（5W2H 已保存）' : '') . ($mediaCount > 0 ? '；多媒体 ' . $mediaCount . ' 项' : '') . $mediaWarning;
                     Cui::flash('issue_notice', $flash);
                     header('Location: ' . Cui::url($target));
                     return;
@@ -3566,6 +3657,7 @@ final class CuiRouter
             $trackActions = ['save_5w2h', 'verify', 'close_5w2h', 'reopen', 'pause_sla', 'resume_sla', 'participant_add', 'participant_remove'];
             $issueId = (int) ($_POST['issue_id'] ?? 0);
             $back = $issueId > 0 && in_array($action, $trackActions, true) ? '/issues/' . $issueId . '/track' : ($issueId > 0 ? '/issues/' . $issueId : '/issues');
+            if ($action === 'create' && $issueId < 1) { $back = '/issues/new'; }
             if ($action === 'save_trace' && $issueId > 0) { $back = '/issues/' . $issueId . '/trace'; }
             $traceFilter = (string) ($_POST['trace_filter'] ?? '');
             if ($action === 'save_trace' && in_array($traceFilter, ['open', 'done', 'blocked', 'key'], true)) {
@@ -5083,7 +5175,7 @@ final class CuiRouter
                 if ($storedDatasheet !== null) {
                     try {
                         $uid = (int) (Auth::id() ?? 0);
-                        if ($uid < 1) { throw new RuntimeException('规格书上传需要数据库用户'); }
+                        if (!Auth::hasDatabaseIdentity()) { throw new RuntimeException('规格书上传需要数据库用户'); }
                         $fileRepo = new PdoFileRepository(Database::pdo());
                         $res = $fileRepo->create($uid, $fileRepo->enterpriseIdForUser($uid), $storedDatasheet, 'material', 'public');
                         $fileId = (int) ($res['id'] ?? 0);
@@ -5712,9 +5804,8 @@ final class CuiRouter
     /** 当前文件用户的数据库 ID（演示会话 id=null 视为未登录文件空间）。 */
     private static function fileUserId(): ?int
     {
-        if (!Auth::check()) { return null; }
-        $id = (int) (Auth::user()['id'] ?? 0);
-        return $id > 0 ? $id : null;
+        if (!Auth::hasDatabaseIdentity()) { return null; }
+        return Auth::id();
     }
 
     /**
