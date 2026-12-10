@@ -3,7 +3,7 @@
     "version": "3.76.0",
     "release": "git-ai-test-v3.76.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T16:40:27+08:00",
+    "generated_at": "2026-12-10T16:48:40+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -27,9 +27,9 @@
             "mtime": "2026-12-10T00:14:54+08:00"
         },
         "README.md": {
-            "size": 5927,
-            "sha256": "b1e2fef8d5e597a25593d5c084fc3215e77f0134379f91734c71e3744ece9980",
-            "mtime": "2026-12-10T16:32:32+08:00"
+            "size": 6008,
+            "sha256": "5e0e346a044c16badad09e32d92d407532fca27ab664640e33a6ace5fd06891c",
+            "mtime": "2026-12-10T16:41:59+08:00"
         },
         "VERSION": {
             "size": 6,
@@ -6781,6 +6781,11 @@
             "sha256": "da11c89ee54a21bfd0d31626cec5222bad715de048d05d0eb2175110c5ed35a2",
             "mtime": "2026-11-25T21:40:05+08:00"
         },
+        "docs/RICH-EDITOR-FINAL-ACCEPTANCE.md": {
+            "size": 3398,
+            "sha256": "8348b30f432feb1e6f08978a058b15222e0c4656f3e6c99c2f3c8ff287310fb2",
+            "mtime": "2026-12-10T16:41:57+08:00"
+        },
         "docs/RICH-INPUT-INVENTORY.md": {
             "size": 4151,
             "sha256": "b831a0c1293b49fcab1bbbcf5b53aef944f2876e90e8489257be72fc86051ea1",
@@ -7164,7 +7169,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-10T16:33:28+08:00"
+            "mtime": "2026-12-10T16:43:00+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
