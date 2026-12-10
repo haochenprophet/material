@@ -161,11 +161,14 @@ final class RichText
     private static function safeLink(string $url): bool
     {
         if (preg_match('#^https?://#i', $url) === 1 && filter_var($url, FILTER_VALIDATE_URL) !== false) { return true; }
-        return preg_match('#^/(issues/media/\d+|files/(view|raw|download)\?[^"\s]+)$#i', $url) === 1;
+        return preg_match('#^/issues/media/\d+$#i', $url) === 1
+            || preg_match('#^/uploads/(tasks|comments)/[A-Za-z0-9/._-]+$#', $url) === 1
+            || preg_match('#^/files/(view|raw|download)\?[^"\s]+$#i', $url) === 1;
     }
 
     private static function safeMediaUrl(string $url): bool
     {
-        return preg_match('#^/issues/media/\d+$#', $url) === 1;
+        return preg_match('#^/issues/media/\d+$#', $url) === 1
+            || preg_match('#^/uploads/(tasks|comments)/[A-Za-z0-9/._-]+$#', $url) === 1;
     }
 }

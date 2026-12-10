@@ -74,7 +74,13 @@ Trace 时间线和 CSV 导出自动剥离 HTML，只保留纯文本摘要。
 - 附件上传保留原有 `media[]` 文件输入；
 - 时间线和 CSV 输出剥离 HTML。
 
-任务 Trace 当前不内联上传资源（上传入口仍走原有附件字段），后续可复用通用资源接口扩展。
+任务 Trace 当前支持内联资源上传：
+
+```text
+POST /task-center/media/upload
+```
+
+支持图片、视频、声音、文件；文件落到 `public/uploads/tasks`，Trace 正文保存 HTML，时间线/CSV 仍输出纯文本。
 
 ## 2. 全站同类输入候选
 

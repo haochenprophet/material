@@ -10,10 +10,12 @@ $richFieldKey = (string) ($richFieldKey ?? '');
 $richDisabled = (bool) ($richDisabled ?? false);
 $richCompact = (bool) ($richCompact ?? false);
 $richNoUpload = (bool) ($richNoUpload ?? false);
+$richUploadUrl = (string) ($richUploadUrl ?? Cui::url('/issues/media/upload'));
+$richTaskKey = (string) ($richTaskKey ?? '');
 $richId = 'rich_' . substr(hash('sha256', $richName . ':' . $richFieldKey), 0, 10);
 $richInitial = RichText::html($richValue);
 ?>
-<div class="rich-editor<?= $richDisabled ? ' is-disabled' : '' ?><?= $richCompact ? ' is-compact' : '' ?>" data-rich-editor data-issue-id="<?= $richIssueId ?>" data-field-key="<?= CuiHtml::e($richFieldKey) ?>" data-upload-url="<?= CuiHtml::e(Cui::url('/issues/media/upload')) ?>" data-csrf="<?= CuiHtml::e(Cui::csrf()) ?>" data-max-text="4000">
+<div class="rich-editor<?= $richDisabled ? ' is-disabled' : '' ?><?= $richCompact ? ' is-compact' : '' ?>" data-rich-editor data-issue-id="<?= $richIssueId ?>" data-field-key="<?= CuiHtml::e($richFieldKey) ?>" data-task-key="<?= CuiHtml::e($richTaskKey) ?>" data-upload-url="<?= CuiHtml::e($richUploadUrl) ?>" data-csrf="<?= CuiHtml::e(Cui::csrf()) ?>" data-max-text="4000">
   <?php if (!$richDisabled): ?>
   <div class="rich-toolbar" role="toolbar" aria-label="富文本工具栏">
     <button type="button" class="rich-btn" data-rich-cmd="bold" title="加粗" aria-label="加粗"><b>B</b></button>

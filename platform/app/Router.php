@@ -793,6 +793,38 @@ final class CuiRouter
             }
         }
 
+        // ---- 任务 Trace 富文本内联资源（原有 media[] 附件之外的快捷上传） ----
+        if ($path === '/task-center/media/upload' && $method === 'POST') {
+            if (!Auth::check() || !Auth::can('issue.view') || !Database::configured()) {
+                Cui::json(['ok' => false, 'error' => 'forbidden'], 403);
+                return;
+            }
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                Cui::json(['ok' => false, 'error' => 'csrf_failed'], 403);
+                return;
+            }
+            $taskKey = trim((string) ($_POST['task_key'] ?? ''));
+            if ($taskKey === '' || !isset($_FILES['file']) || !is_array($_FILES['file'])) {
+                Cui::json(['ok' => false, 'error' => 'invalid_request'], 422);
+                return;
+            }
+            try {
+                $service = new TaskCenterService(Database::pdo(), Auth::user());
+                if ($service->find($taskKey) === null) { Cui::json(['ok' => false, 'error' => 'not_found'], 404); return; }
+                $stored = (new CommentMediaStorage(PUBLIC_PATH . '/uploads/tasks', '/uploads/tasks'))->store($_FILES['file']);
+                Cui::json(['ok' => true, 'data' => [
+                    'id' => 0,
+                    'url' => (string) $stored['url'],
+                    'media_type' => (string) $stored['type'],
+                    'title' => (string) $stored['name'],
+                ]]);
+            } catch (Throwable $e) {
+                Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 422);
+            }
+            return;
+        }
+
         // ---- 富文本字段资源上传（问题跟踪内联图片/视频/声音/文件） ----
         if ($path === '/issues/media/upload' && $method === 'POST') {
             if (!Auth::check() || !Auth::can('issue.view') || !Database::configured()) {

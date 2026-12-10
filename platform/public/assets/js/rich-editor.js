@@ -60,14 +60,19 @@
     if (!file) { return; }
     var issueId = root.getAttribute('data-issue-id') || '0';
     var fieldKey = root.getAttribute('data-field-key') || '';
-    if (Number(issueId) < 1 || fieldKey === '') {
+    var taskKey = root.getAttribute('data-task-key') || '';
+    if (Number(issueId) < 1 && taskKey === '') {
       setStatus(root, '请先保存问题后再插入资源', true);
       return;
     }
     var url = root.getAttribute('data-upload-url') || '/issues/media/upload';
     var csrf = root.getAttribute('data-csrf') || '';
     var form = new FormData();
-    form.append('issue_id', issueId);
+    if (taskKey !== '') {
+      form.append('task_key', taskKey);
+    } else {
+      form.append('issue_id', issueId);
+    }
     form.append('field_key', fieldKey);
     form.append('_csrf', csrf);
     form.append('file', file);
