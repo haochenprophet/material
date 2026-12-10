@@ -26,7 +26,7 @@
 
 ## 2. 版本
 
-- 当前：`3.72.0` / `git-ai-test-v3.72.0`
+- 当前：`3.73.0` / `git-ai-test-v3.73.0`
 - 时间线功能建议版本：`3.73.0`
 - 需要更新：
   - `VERSION`
@@ -70,7 +70,7 @@ git -C material push origin ai-test-v3.73.0
 - [ ] `/supply-chain` 库存流水可见（有数据时）；
 - [ ] `/api/v1/timeline/issue/1` 返回 `ok:true`；
 - [ ] 移动端 390px 无横向溢出；
-- [ ] 回滚路径：上一 tag `ai-test-v3.72.0`。
+- [ ] 回滚路径：上一 tag `ai-test-v3.73.0`。
 
 ## 5. 已知边界
 

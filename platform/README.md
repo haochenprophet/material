@@ -1,10 +1,10 @@
-# 格物致知平台 v3.72.0（MaterialGrid Platform）
+# 格物致知平台 v3.73.0（MaterialGrid Platform）
 
 `material/platform/` 是物料商城与供应链的 PHP 模块化单体应用，覆盖：
 物料目录、BOM、需求/报价、交易、履约、售后、结算、研发/NPI、店铺管理、企业采购、多语言与发布门禁。
 
-- 当前版本：`3.72.0`
-- Release：`git-ai-test-v3.72.0`
+- 当前版本：`3.73.0`
+- Release：`git-ai-test-v3.73.0`
 - 分支：`ai-test`
 - 运行时：PHP 8.4 / MySQL 8.0 / PDO，无 Composer 依赖
 - 旧 `material/class`、`material/material`、旧页面与 `.git` 未删除
