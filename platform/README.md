@@ -137,6 +137,7 @@ php -S 127.0.0.1:8091 -t material\platform\public material\platform\public\route
 发布流程、回滚与证据：
 
 - [`docs/RELEASE-SMOKE-v3.74.0.md`](docs/RELEASE-SMOKE-v3.74.0.md)
+- [`docs/RELEASE-SMOKE-v3.73.0.md`](docs/RELEASE-SMOKE-v3.73.0.md)
 - [`docs/RELEASE-SMOKE-v3.72.0.md`](docs/RELEASE-SMOKE-v3.72.0.md)
 - [`docs/STORE-50-FINAL-VERIFICATION.md`](docs/STORE-50-FINAL-VERIFICATION.md)
 - [`docs/ROLLBACK.md`](docs/ROLLBACK.md)
