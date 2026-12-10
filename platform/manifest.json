@@ -3,7 +3,7 @@
     "version": "3.72.0",
     "release": "git-ai-test-v3.72.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T12:02:05+08:00",
+    "generated_at": "2026-12-10T12:03:26+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -8422,9 +8422,9 @@
             "mtime": "2026-12-10T12:01:34+08:00"
         },
         "docs/TIMELINE-APPLICATION-MATRIX.md": {
-            "size": 4935,
-            "sha256": "409717ed9640d3c56a463962a885768cefb20802f427f09e2c147047aa3b7fd4",
-            "mtime": "2026-12-10T11:59:36+08:00"
+            "size": 4960,
+            "sha256": "a3f60e2cbd9f23f2feca1467107e07def22c4508209c4b05cd4f7385ca0ed234",
+            "mtime": "2026-12-10T12:03:15+08:00"
         },
         "docs/TIMELINE-DESIGN.md": {
             "size": 4018,
@@ -11627,9 +11627,9 @@
             "mtime": "2026-11-28T22:46:10+08:00"
         },
         "tests/timeline.php": {
-            "size": 6511,
-            "sha256": "4fdb651e16902e4d1fc083e19dcaebc95cfe03da873f405767abf242d11a6e45",
-            "mtime": "2026-12-10T12:01:34+08:00"
+            "size": 6553,
+            "sha256": "4a66f679cbf5ed003fcf7b70219411076f551cb8e42180d48f7615030d06e99c",
+            "mtime": "2026-12-10T12:03:15+08:00"
         },
         "tests/trade-closed-loop.php": {
             "size": 3073,
@@ -11967,9 +11967,9 @@
             "mtime": "2026-12-10T11:41:31+08:00"
         },
         "views/pages/admin-risk-control.php": {
-            "size": 15292,
-            "sha256": "6fcd32963ba9776280beac254b1560bd2d6d31f72ffbd1b173f81c1df6cc70f2",
-            "mtime": "2026-11-27T16:59:52+08:00"
+            "size": 16603,
+            "sha256": "1d255e0d0c04ff5eb22cbf9e0620999b08e47be84247da8b607ccec8b66449b7",
+            "mtime": "2026-12-10T12:02:59+08:00"
         },
         "views/pages/admin-rollback-drill.php": {
             "size": 21981,

@@ -170,6 +170,23 @@ if ($detail !== null) {
     echo '<div><dt>创建时间</dt><dd>' . CuiHtml::e((string) $detail['created_at']) . '</dd></div>';
     echo '<div><dt>拦截时间</dt><dd>' . CuiHtml::e((string) ($detail['blocked_at'] !== '' ? $detail['blocked_at'] : '—')) . '</dd></div>';
     echo '</dl>';
+    $riskTimeline = [];
+    if ($detail['created_at'] !== '') {
+        $riskTimeline[] = ['at' => $detail['created_at'], 'title' => '风险事件创建 · ' . $detail['decision_label'], 'type' => '风控', 'tone' => 'info', 'description' => $detail['reason'], 'meta' => ['风险分 ' . $detail['score'], '命中 ' . count($detail['rule_hits']) . ' 条规则']];
+    }
+    if ($detail['reviewed_at'] !== '') {
+        $riskTimeline[] = ['at' => $detail['reviewed_at'], 'title' => '人工复核', 'type' => '风控', 'tone' => 'warn', 'meta' => [$detail['status_label']]];
+    }
+    if ($detail['blocked_at'] !== '') {
+        $riskTimeline[] = ['at' => $detail['blocked_at'], 'title' => '拦截', 'type' => '风控', 'tone' => 'danger', 'description' => '订单/交易进入拦截状态'];
+    }
+    if ($detail['released_at'] !== '') {
+        $riskTimeline[] = ['at' => $detail['released_at'], 'title' => '放行', 'type' => '风控', 'tone' => 'ok', 'description' => '复核通过，恢复交易'];
+    }
+    if ($riskTimeline !== []) {
+        usort($riskTimeline, static fn (array $a, array $b): int => strtotime($a['at']) <=> strtotime($b['at']));
+        echo CuiTimeline::render($riskTimeline, ['label' => '风控事件时间线', 'order' => 'asc', 'density' => 'compact', 'searchable' => true]);
+    }
     if ($detail['reason'] !== '') {
         echo '<div class="alert" data-risk-reason>原因摘要：' . CuiHtml::e((string) $detail['reason']) . '</div>';
     }

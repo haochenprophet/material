@@ -42,7 +42,7 @@ GAP       应有事件，但当前缺少持久化事件表
 | 10 | 采购需求 | requirement events | 发布/报价/关闭 | DONE |
 | 11 | 发布流水线 | release events | 构建/灰度/回滚 | DONE |
 | 12 | 需求中心 | demand events | 发布/审核/报价/关闭 | DONE |
-| 13 | 风控事件 | risk events | 评估/命中/处置 | NEXT |
+| 13 | 风控事件 | risk events | 评估/复核/拦截/放行 | DONE（时点视图） |
 | 14 | 研发卓越审计 | `sc_rnd_excellence_event` | 评估/门禁/签署 | DONE |
 | 15 | NPI 项目 | NPI events | 阶段/评审/变更 | DONE |
 | 16 | 笔记本 NPI | NPI events | 试产/验证/放量 | DONE |
