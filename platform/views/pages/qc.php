@@ -61,6 +61,22 @@ echo '<div class="kpi"><b>' . ($record['defect_qty'] !== null ? (int) $record['d
 echo '<div class="kpi"><b>' . CuiHtml::e((string) ($record['inspector'] ?? '未指定')) . '</b><span>检验人</span></div>';
 echo '<div class="kpi"><b>' . CuiHtml::e((string) ($record['defect_code'] ?? '无')) . '</b><span>缺陷码</span></div>';
 echo '</div>';
+$qcTimeline = [];
+if ((string) ($record['created_at'] ?? '') !== '') {
+    $qcTimeline[] = ['at' => (string) $record['created_at'], 'title' => '质检记录创建', 'type' => '质检', 'tone' => 'info', 'meta' => [(string) ($record['inspection_type'] ?? ''), '批次 ' . (string) ($record['lot_no'] ?? '未关联')]];
+}
+if ((string) ($record['spec_verified_at'] ?? '') !== '') {
+    $qcTimeline[] = ['at' => (string) $record['spec_verified_at'], 'title' => '规格书校验 · ' . (string) ($record['spec_verified_status'] ?? ''), 'type' => '质检', 'tone' => (string) ($record['spec_verified_status'] ?? '') === 'verified' ? 'ok' : 'warn'];
+}
+$qcFinalAt = (string) ($record['updated_at'] ?? $record['created_at'] ?? '');
+if ($qcFinalAt !== '' && $resultLabel !== '待判定') {
+    $qcTimeline[] = ['at' => $qcFinalAt, 'title' => '检验结论 · ' . $resultLabel, 'type' => '质检', 'tone' => $kind, 'description' => (string) ($record['notes'] ?? ''), 'meta' => [(string) ($record['disposition'] ?? '未判定')]];
+}
+if ($qcTimeline !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h2>质检里程碑</h2><span>' . count($qcTimeline) . ' 个节点</span></div>'
+        . CuiTimeline::render($qcTimeline, ['label' => '质检里程碑时间线', 'order' => 'asc', 'density' => 'compact'])
+        . '</section>';
+}
 $specKind = $specVerification['ok'] ? 'ok' : ($specVerification['status'] === 'missing' ? 'warn' : 'danger');
 echo '<section class="service-panel"><div class="section-head"><h2>规格书验真</h2><span>' . CuiBadge::render((string) $specVerification['label'], $specKind) . '</span></div>';
 echo '<div class="kv"><b>状态</b><span>' . CuiHtml::e((string) $specVerification['status']) . '</span><b>SHA-256</b><span><code>' . CuiHtml::e($specVerification['sha256'] !== '' ? substr($specVerification['sha256'], 0, 16) . '…' : '—') . '</code></span><b>版本</b><span>' . (int) $specVerification['version'] . '</span><b>说明</b><span>' . CuiHtml::e((string) $specVerification['reason']) . '</span></div>';

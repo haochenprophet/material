@@ -50,6 +50,7 @@ $viewFiles = [
     'views/pages/seller-workbench.php',
     'views/pages/merchant.php',
     'views/pages/admin-risk-control.php',
+    'views/pages/qc.php',
     'views/pages/detail.php',
     'views/pages/issue-trace.php',
     'views/pages/issue-trace-global.php',
