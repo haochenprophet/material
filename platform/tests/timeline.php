@@ -98,7 +98,7 @@ $pdo->exec("INSERT INTO listing (store_id,status,created_at,published_at,deleted
 $merchant = new MerchantOnboardingTimelineService($pdo);
 $merchantEvents = $merchant->timeline(1);
 $check('入驻里程碑聚合 SQL', count($merchantEvents) === 5 && $merchantEvents[0]['title'] === '店铺创建 · 测试店' && $merchantEvents[4]['title'] === '首件物料上架');
-$check('时间线 JSON API', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/issue/') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/task') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/store'));
+$check('时间线 JSON API', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/issue/') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/task') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/store') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/buyer') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/merchant'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

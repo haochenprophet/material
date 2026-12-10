@@ -95,7 +95,27 @@ GET /api/v1/timeline/store
 - 公告；
 - 活动。
 
-## 6. 与页面一致
+## 6. 买家动态
+
+```http
+GET /api/v1/timeline/buyer
+```
+
+权限：登录会话。
+
+返回当前买家的订单和支付动态。
+
+## 7. 商家入驻里程碑
+
+```http
+GET /api/v1/timeline/merchant
+```
+
+权限：`listing.view`，需要当前店铺上下文。
+
+返回店铺创建、认证、物料提报/上架等里程碑。
+
+## 8. 与页面一致
 
 - 问题事件由 `TimelineEvent::fromIssueTrace()` 生成；
 - 任务事件由 `TimelineEvent::fromTaskTrace()` 生成；

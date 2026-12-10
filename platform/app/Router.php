@@ -263,6 +263,36 @@ final class CuiRouter
                 return;
             }
         }
+        if ($method === 'GET' && $path === '/api/v1/timeline/buyer') {
+            if (!Auth::check()) { Cui::json(['ok' => false, 'error' => 'unauthorized'], 401); return; }
+            if (!Database::configured()) { Cui::json(['ok' => false, 'error' => 'database_not_configured'], 503); return; }
+            try {
+                $userId = (int) (Auth::id() ?? 0);
+                $events = (new BuyerActivityTimelineService(Database::pdo()))->timeline($userId, null, 30);
+                Cui::json(['ok' => true, 'generated_at' => date('c'), 'entity' => 'buyer', 'entity_id' => $userId, 'count' => count($events), 'events' => $events]);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::json(['ok' => false, 'error' => 'internal_error'], 500);
+                return;
+            }
+        }
+
+        if ($method === 'GET' && $path === '/api/v1/timeline/merchant') {
+            if (!Auth::can('listing.view')) { Cui::json(['ok' => false, 'error' => 'forbidden'], 403); return; }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null || !Database::configured()) { Cui::json(['ok' => false, 'error' => 'store_not_bound'], 403); return; }
+            try {
+                $events = (new MerchantOnboardingTimelineService(Database::pdo()))->timeline($storeId);
+                Cui::json(['ok' => true, 'generated_at' => date('c'), 'entity' => 'merchant', 'entity_id' => $storeId, 'count' => count($events), 'events' => $events]);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::json(['ok' => false, 'error' => 'internal_error'], 500);
+                return;
+            }
+        }
+
         if ($method === 'GET' && $path === '/api/v1/timeline/store') {
             if (!Auth::can('listing.view')) { Cui::json(['ok' => false, 'error' => 'forbidden'], 403); return; }
             $storeId = MerchantContext::storeId();
