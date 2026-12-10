@@ -800,7 +800,7 @@ final class UniversalSearchService
         $stmt->execute([$like]);
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
-            $out[] = $this->item('messages', (string) ($row['id'] ?? ''), mb_substr((string) ($row['body'] ?? ''), 0, 60), '会话 ' . (string) ($row['conversation_id'] ?? ''), '/messages?conversation=' . rawurlencode((string) ($row['conversation_id'] ?? '')), '');
+            $out[] = $this->item('messages', (string) ($row['id'] ?? ''), mb_substr(RichText::plainText((string) ($row['body'] ?? '')), 0, 60), '会话 ' . (string) ($row['conversation_id'] ?? ''), '/messages?conversation=' . rawurlencode((string) ($row['conversation_id'] ?? '')), '');
         }
         return $out;
     }

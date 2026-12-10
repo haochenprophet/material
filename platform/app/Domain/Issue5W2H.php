@@ -416,7 +416,7 @@ final class Issue5W2H
         $w = $w + self::empty();
         $comp = self::completeness($w);
         $clos = self::closureQuality($w);
-        return [
+        $row = [
             (string) ($issue['issue_no'] ?? ''),
             (string) ($issue['type_label'] ?? $issue['issue_type'] ?? ''),
             (string) ($issue['scope_label'] ?? $issue['scope_type'] ?? ''),
@@ -461,5 +461,9 @@ final class Issue5W2H
             (int) ($trace['blocked'] ?? 0),
             (int) ($trace['key'] ?? 0),
         ];
+        for ($i = 18; $i <= 38; $i++) {
+            $row[$i] = RichText::plainText((string) $row[$i]);
+        }
+        return $row;
     }
 }

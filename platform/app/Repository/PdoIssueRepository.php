@@ -1115,7 +1115,7 @@ final class PdoIssueRepository
         $sql = "SELECT id,issue_no,title,state,status_code,priority,severity,created_at FROM sc_issue WHERE state='open' AND id<>? AND (title LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!') ORDER BY updated_at DESC LIMIT 5";
         $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $keyword) . '%';
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([$excludeId, $like, '%' . mb_substr(trim($description), 0, 12) . '%']);
+        $stmt->execute([$excludeId, $like, '%' . mb_substr(RichText::plainText(trim($description)), 0, 12) . '%']);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 
@@ -1278,7 +1278,7 @@ final class PdoIssueRepository
         $what = trim((string) $issue['title']);
         if ($what === '') { $what = (string) $issue['issue_no']; }
         $why = trim((string) ($w['why_reason'] ?? ''));
-        if ($why === '') { $why = mb_substr(trim((string) $issue['description']), 0, 4000); }
+        if ($why === '') { $why = mb_substr(RichText::plainText(trim((string) $issue['description'])), 0, 4000); }
         $how = trim((string) ($w['how_action'] ?? ''));
         $levelMap = ['urgent' => 'P0', 'high' => 'P1', 'normal' => 'P2', 'low' => 'P3'];
         $level = $levelMap[(string) $issue['priority']] ?? 'P2';
