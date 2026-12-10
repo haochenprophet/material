@@ -7223,7 +7223,8 @@ final class CuiRouter
         }
         $isOrders = str_starts_with($path, '/buyer/orders');
         $isSummary = str_ends_with($path, 'summary.json');
-        $actorBuyerId = Auth::role() === 'buyer' ? (int) (Auth::id() ?? 0) : 0;
+        $hasDbBuyer = Auth::role() === 'buyer' && Auth::hasDatabaseIdentity();
+        $actorBuyerId = $hasDbBuyer ? (int) (Auth::id() ?? 0) : 0;
         if ($actorBuyerId > 0 && !$isSummary) {
             $_GET['buyer_id'] = $actorBuyerId;
         }

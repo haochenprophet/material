@@ -128,11 +128,9 @@ if ($uid < 1) {
           </fieldset>
           <fieldset class="issue-dim" data-dim="how">
             <legend><b>How</b><span>如何复现 / 处理 / 验证</span><b class="issue-opt">建议填写</b></legend>
-            <label class="field"><span>如何复现</span><textarea class="input" name="how_repro" rows="2" maxlength="4000" placeholder="步骤 1 / 2 / 3；必现还是偶发"></textarea></label>
-            <div class="issue-field-row">
-              <label class="field"><span>如何处理</span><textarea class="input" name="how_action" rows="2" maxlength="4000" placeholder="处置方案、责任人、时间点"></textarea></label>
-              <label class="field"><span>如何验证</span><textarea class="input" name="how_verify" rows="2" maxlength="4000" placeholder="验证口径、样本、通过标准"></textarea></label>
-            </div>
+            <label class="field"><span>如何复现</span><textarea class="input" name="how_repro" rows="3" maxlength="4000" placeholder="步骤 1 / 2 / 3；必现还是偶发"></textarea></label>
+            <label class="field"><span>如何处理</span><textarea class="input" name="how_action" rows="2" maxlength="4000" placeholder="处置方案、责任人、时间点"></textarea></label>
+            <label class="field"><span>如何验证</span><textarea class="input" name="how_verify" rows="2" maxlength="4000" placeholder="验证口径、样本、通过标准"></textarea></label>
           </fieldset>
           <fieldset class="issue-dim" data-dim="how_much">
             <legend><b>How much</b><span>影响范围 / 数量 / 金额 / 工时</span><b class="issue-opt">建议填写</b></legend>

@@ -1065,6 +1065,10 @@ body.emoji-open{overflow:hidden}
 .issue-req{font-size:9.5px;font-weight:800;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:99px;padding:1px 6px;line-height:1.5}
 .issue-opt{font-size:9.5px;font-weight:700;color:#64748b;background:#f1f5f9;border-radius:99px;padding:1px 6px;line-height:1.5}
 .issue-5w2h-grid.issue-new-dims{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:0}
+/* How 工作区：占右侧两行，底部与 How much 对齐；三块内容纵向铺满整张卡。 */
+.issue-new-dims .issue-dim[data-dim="how"]{grid-row:span 2;display:flex;flex-direction:column}
+.issue-new-dims .issue-dim[data-dim="how"] .field{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.issue-new-dims .issue-dim[data-dim="how"] .field textarea{flex:1 1 auto;min-height:68px}
 .issue-new-dims .issue-dim{padding:13px 14px 11px;border-radius:13px;background:#fff;transition:border-color .15s,background .15s}
 .issue-new-dims .issue-dim legend{display:flex;align-items:baseline;gap:8px;font-size:13px;padding:0 4px;width:100%}
 .issue-new-dims .issue-dim legend b:first-child{font-size:14px;letter-spacing:.2px;color:#0f172a}
@@ -1102,7 +1106,7 @@ body.emoji-open{overflow:hidden}
 .issue-form-submitbar .hint{margin:0;max-width:560px}
 .issue-form-submit-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto}
 @media(max-width:1080px){.issue-new-layout{grid-template-columns:1fr}.issue-new-side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
-@media(max-width:760px){.issue-new-dims{grid-template-columns:1fr!important}.issue-form-submitbar{flex-direction:column;align-items:stretch;bottom:8px}.issue-form-submit-actions{justify-content:flex-end}.issue-form-card{padding:15px 14px}.issue-form-card-head>em{display:none}}
+@media(max-width:760px){.issue-new-dims{grid-template-columns:1fr!important}.issue-new-dims .issue-dim[data-dim="how"]{grid-row:auto;display:block}.issue-form-submitbar{flex-direction:column;align-items:stretch;bottom:8px}.issue-form-submit-actions{justify-content:flex-end}.issue-form-card{padding:15px 14px}.issue-form-card-head>em{display:none}}
 
 /* ---- 问题 Trace 可编辑表格 ---- */
 .trace-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
