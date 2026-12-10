@@ -446,9 +446,9 @@ final class PdoIssueRepository
 
     public function addNote(int $issueId, ?int $userId, string $body, string $type = 'public', array $meta = []): int
     {
-        $body = trim($body);
-        if ($body === '') { throw new InvalidArgumentException('评论内容不能为空'); }
-        if (mb_strlen($body) > 10000) { throw new InvalidArgumentException('评论过长'); }
+        $body = RichText::sanitize(trim($body), 10000);
+        if (RichText::plainText($body) === '' && preg_match('/<\s*(img|video|audio)\b/i', $body) !== 1) { throw new InvalidArgumentException('评论内容不能为空'); }
+        if (mb_strlen(RichText::plainText($body), 'UTF-8') > 10000) { throw new InvalidArgumentException('评论过长'); }
         if (!in_array($type, ['public', 'internal'], true)) { throw new InvalidArgumentException('评论类型非法'); }
         $issue = $this->find($issueId);
         if ($issue === null || (string) $issue['state'] === 'closed') { throw new RuntimeException('问题不存在或已关闭'); }

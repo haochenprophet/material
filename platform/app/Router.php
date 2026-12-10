@@ -793,6 +793,53 @@ final class CuiRouter
             }
         }
 
+        // ---- 富文本字段资源上传（问题跟踪内联图片/视频/声音/文件） ----
+        if ($path === '/issues/media/upload' && $method === 'POST') {
+            if (!Auth::check() || !Auth::can('issue.view') || !Database::configured()) {
+                Cui::json(['ok' => false, 'error' => 'forbidden'], 403);
+                return;
+            }
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) {
+                Cui::json(['ok' => false, 'error' => 'csrf_failed'], 403);
+                return;
+            }
+            $issueId = (int) ($_POST['issue_id'] ?? 0);
+            $fieldKey = trim((string) ($_POST['field_key'] ?? ''));
+            $uid = (int) (Auth::id() ?? 0);
+            $allowedFields = ['what_issue', 'why_reason', 'who_impact', 'how_repro', 'how_action', 'how_verify', 'root_cause', 'corrective_action', 'preventive_action', 'verify_note', 'closure_note'];
+            if ($issueId < 1 || !in_array($fieldKey, $allowedFields, true) || !isset($_FILES['file']) || !is_array($_FILES['file'])) {
+                Cui::json(['ok' => false, 'error' => 'invalid_request'], 422);
+                return;
+            }
+            try {
+                $pdo = Database::pdo();
+                $issueRepo = new PdoIssueRepository($pdo);
+                $issue = $issueRepo->find($issueId);
+                if ($issue === null || !$issueRepo->canView($issue, $uid, Auth::role())) {
+                    Cui::json(['ok' => false, 'error' => 'not_found'], 404);
+                    return;
+                }
+                $canEdit = Auth::role() === 'admin' || (int) ($issue['reporter_user_id'] ?? 0) === $uid || (int) ($issue['assignee_user_id'] ?? 0) === $uid || Auth::can('issue.create');
+                if (!$canEdit || (string) ($issue['state'] ?? '') === 'closed') {
+                    Cui::json(['ok' => false, 'error' => 'forbidden'], 403);
+                    return;
+                }
+                $stored = (new IssueMediaStorage())->store($_FILES['file']);
+                $mediaId = (new PdoIssueMediaRepository($pdo))->add($issueId, $uid, $stored, 'public', 0, 'field', $fieldKey);
+                Cui::json(['ok' => true, 'data' => [
+                    'id' => $mediaId,
+                    'url' => Cui::url('/issues/media/' . $mediaId),
+                    'media_type' => (string) $stored['media_type'],
+                    'title' => (string) $stored['title'],
+                ]]);
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 422);
+            }
+            return;
+        }
+
         // ---- 问题多媒体描述：鉴权下发（storage 非 public；支持 Range） ----
         if (preg_match('#^/issues/media/(\d+)$#', $path, $m) === 1 && $method === 'GET') {
             if (!Auth::check() || !Auth::can('issue.view') || !Database::configured()) { http_response_code(404); return; }

@@ -1974,3 +1974,33 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
   .issue-media-drop-label{align-items:flex-start}
   .issue-media-card.is-image img{height:90px}
 }
+
+/* ---- 富文本资源编辑器（问题追踪/全站复用） ---- */
+.rich-editor{position:relative;display:flex;flex-direction:column;gap:0;border:1px solid #dbe3ee;border-radius:9px;background:#fff;overflow:hidden}
+.rich-editor:focus-within{border-color:#0066cc;box-shadow:0 0 0 3px rgba(0,113,227,.10)}
+.rich-toolbar{display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:4px 5px;border-bottom:1px solid #eef2f7;background:#fbfdff}
+.rich-btn{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;padding:0 5px;border:1px solid transparent;border-radius:6px;background:transparent;color:#475569;font-size:11px;line-height:1;cursor:pointer}
+.rich-btn:hover{background:#eff6ff;border-color:#dbeafe;color:#0066cc}
+.rich-btn:focus-visible{outline:3px solid rgba(0,113,227,.25);outline-offset:1px}
+.rich-sep{width:1px;height:16px;background:#e2e8f0;margin:0 3px;flex:none}
+.rich-select{height:25px;max-width:78px;border:1px solid #e2e8f0;border-radius:6px;background:#fff;color:#475569;font-size:9.5px;padding:0 3px}
+.rich-color-label{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid #e2e8f0;border-radius:6px;background:#fff;cursor:pointer;overflow:hidden}
+.rich-color-label input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+.rich-upload-btn{display:inline-flex;align-items:center;gap:3px;height:25px;padding:0 7px;border:1px solid #dbeafe;border-radius:6px;background:#eff6ff;color:#0066cc;font-size:9.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rich-upload-btn:hover{background:#dbeafe}
+.rich-canvas{min-height:72px;max-height:420px;overflow:auto;padding:8px 10px;color:#1d1d1f;font-size:12px;line-height:1.65;outline:0;overflow-wrap:anywhere}
+.rich-canvas:empty:before{content:attr(data-placeholder);color:#94a3b8;pointer-events:none}
+.rich-canvas p{margin:0 0 5px}
+.rich-canvas ul,.rich-canvas ol{margin:3px 0 5px;padding-left:20px}
+.rich-canvas blockquote{margin:4px 0;padding:4px 9px;border-left:3px solid #bfdbfe;background:#f8fbff;color:#475569}
+.rich-canvas img,.rich-canvas video{max-width:100%;height:auto;border-radius:6px;margin:3px 0;display:block}
+.rich-canvas video{max-height:240px}
+.rich-canvas audio{width:100%;min-width:180px;max-width:420px;margin:3px 0}
+.rich-canvas a{color:#0066cc;text-decoration:underline}
+.rich-status{min-height:0;padding:0 8px;color:#64748b;font-size:9.5px;line-height:1.5}
+.rich-status:not(:empty){padding:4px 8px 5px;border-top:1px dashed #eef2f7;background:#fbfdff}
+.rich-status.is-error{color:#b91c1c;background:#fef2f2;border-top-color:#fecaca}
+.rich-editor.is-disabled{background:#f8fafc;opacity:.8}
+.rich-editor.is-disabled .rich-canvas{min-height:44px;color:#64748b}
+.issue-5w2h-grid .field>.rich-editor{width:100%}
+@media(max-width:620px){.rich-toolbar{gap:1px}.rich-select{max-width:68px}.rich-canvas{padding:7px 8px;font-size:11.5px;max-height:300px}.rich-upload-btn span{font-size:0}.rich-upload-btn span:before{content:"📎";font-size:12px}}

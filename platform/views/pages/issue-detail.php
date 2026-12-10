@@ -146,7 +146,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <?php foreach ($notes as $note): ?>
           <article class="issue-note <?= $note['note_type'] === 'internal' ? 'is-internal' : '' ?>">
             <div class="issue-note-head"><b><?= CuiHtml::e($userNames[(int) $note['user_id']] ?? ('用户 #' . (int) $note['user_id'])) ?></b><time><?= CuiHtml::e((string) $note['created_at']) ?></time><?php if ($note['note_type'] === 'internal'): ?><span class="issue-internal-badge">内部备注</span><?php endif; ?></div>
-            <div class="comment-body"><?= CommentText::html((string) $note['body']) ?></div>
+            <div class="comment-body"><?= RichText::html((string) $note['body']) ?></div>
           </article>
         <?php endforeach; ?>
         <?php if ($events !== []): ?>

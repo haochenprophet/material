@@ -11,9 +11,15 @@ final class PdoIssueMediaRepository
     }
 
     /** @param array{media_type?:string,storage_key?:string,external_url?:string,title?:string,mime?:string,size?:int,sha256?:string} $media */
-    public function add(int $issueId, ?int $uploaderId, array $media, string $visibility = 'public', int $sortOrder = 0): int
+    public function add(int $issueId, ?int $uploaderId, array $media, string $visibility = 'public', int $sortOrder = 0, string $scope = 'description', ?string $fieldKey = null, ?int $noteId = null): int
     {
         if ($issueId < 1) { throw new InvalidArgumentException('问题非法'); }
+        $scope = in_array($scope, ['description', 'field', 'note'], true) ? $scope : 'description';
+        $fieldKey = $scope === 'field' ? trim((string) $fieldKey) : null;
+        if ($scope === 'field' && ($fieldKey === null || $fieldKey === '')) { throw new InvalidArgumentException('字段键必填'); }
+        if ($fieldKey !== null && preg_match('/^[a-z][a-z0-9_]{1,48}$/', $fieldKey) !== 1) { throw new InvalidArgumentException('字段键非法'); }
+        $noteId = $scope === 'note' ? max(0, (int) $noteId) : null;
+        if ($scope === 'note' && $noteId < 1) { throw new InvalidArgumentException('备注非法'); }
         $type = (string) ($media['media_type'] ?? '');
         if (!in_array($type, self::TYPES, true)) { throw new InvalidArgumentException('媒体类型非法'); }
         $visibility = in_array($visibility, ['public', 'internal'], true) ? $visibility : 'public';
@@ -32,9 +38,12 @@ final class PdoIssueMediaRepository
         }
         $title = trim((string) ($media['title'] ?? ''));
         if ($title === '') { $title = $type === 'link' ? (string) (parse_url($external, PHP_URL_HOST) ?: '链接') : '媒体'; }
-        $stmt = $this->pdo->prepare('INSERT INTO sc_issue_media (issue_id,uploader_user_id,media_type,storage_key,external_url,title,mime,size_bytes,sha256,visibility,sort_order) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
+        $stmt = $this->pdo->prepare('INSERT INTO sc_issue_media (issue_id,scope,field_key,note_id,uploader_user_id,media_type,storage_key,external_url,title,mime,size_bytes,sha256,visibility,sort_order) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
         $stmt->execute([
-            $issueId, $uploaderId, $type,
+            $issueId, $scope,
+            $fieldKey !== '' ? $fieldKey : null,
+            $noteId,
+            $uploaderId, $type,
             $storageKey !== '' ? $storageKey : null,
             $external !== '' ? $external : null,
             mb_substr($title, 0, 255),
@@ -49,11 +58,20 @@ final class PdoIssueMediaRepository
     }
 
     /** @return array<int,array<string,mixed>> */
-    public function forIssue(int $issueId, bool $includeInternal = true): array
+    public function forIssue(int $issueId, bool $includeInternal = true, string $scope = 'description'): array
     {
-        $sql = 'SELECT * FROM sc_issue_media WHERE issue_id=?' . ($includeInternal ? '' : " AND visibility='public'") . ' ORDER BY sort_order ASC, id ASC';
+        $sql = 'SELECT * FROM sc_issue_media WHERE issue_id=? AND scope=?' . ($includeInternal ? '' : " AND visibility='public'") . ' ORDER BY sort_order ASC, id ASC';
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([$issueId]);
+        $stmt->execute([$issueId, in_array($scope, ['description', 'field', 'note'], true) ? $scope : 'description']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    public function forField(int $issueId, string $fieldKey, bool $includeInternal = true): array
+    {
+        $sql = 'SELECT * FROM sc_issue_media WHERE issue_id=? AND scope=\'field\' AND field_key=?' . ($includeInternal ? '' : " AND visibility='public'") . ' ORDER BY sort_order ASC, id ASC';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$issueId, $fieldKey]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 

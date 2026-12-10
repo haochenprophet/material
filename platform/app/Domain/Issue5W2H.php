@@ -121,8 +121,13 @@ final class Issue5W2H
                 }
             } else {
                 $value = trim((string) $value);
-                $value = str_replace(["\r\n", "\r"], "\n", $value);
-                $value = mb_substr($value, 0, $key === 'verify_note' || $key === 'closure_note' ? 2000 : 4000);
+                $limit = $key === 'verify_note' || $key === 'closure_note' ? 2000 : 4000;
+                if (RichText::isRich($value)) {
+                    $value = RichText::sanitize($value, $limit);
+                } else {
+                    $value = str_replace(["\r\n", "\r"], "\n", $value);
+                    $value = mb_substr($value, 0, $limit);
+                }
             }
             $out[$key] = $value;
         }
@@ -132,9 +137,18 @@ final class Issue5W2H
         return $out;
     }
 
-    /** @param array<string,mixed> $w */
-    public static function isFilled(array $w, string $dimension): bool
+    /** 富文本/纯文本是否含有实际内容（排除空段落、空媒体锚点）。 */
+    private static function meaningful(string $value): bool
     {
+        if (trim($value) === '') { return false; }
+        if (RichText::isRich($value)) {
+            return RichText::plainText($value) !== '' || preg_match('/<\s*(img|video|audio)\b/i', $value) === 1;
+        }
+        return true;
+    }
+
+    /** @param array<string,mixed> $w */
+    public static function isFilled(array $w, string $dimension): bool    {
         $dim = self::DIMENSIONS[$dimension] ?? null;
         if ($dim === null) {
             return false;
@@ -145,7 +159,7 @@ final class Issue5W2H
             if ($value !== null && $value !== '' && (float) $value > 0) {
                 return true;
             }
-        } elseif (trim((string) $value) !== '') {
+        } elseif (self::meaningful((string) $value)) {
             return true;
         }
         // How much 允许用数量/金额/工时任一表达。
@@ -200,7 +214,7 @@ final class Issue5W2H
                     $missing[] = $field;
                     $missingLabels[] = $label . '（需验证通过）';
                 }
-            } elseif (trim((string) ($w[$field] ?? '')) === '') {
+            } elseif (!self::meaningful((string) ($w[$field] ?? ''))) {
                 $missing[] = $field;
                 $missingLabels[] = $label;
             }

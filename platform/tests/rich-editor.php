@@ -1,0 +1,44 @@
+<?php
+declare(strict_types=1);
+
+/** 富文本资源编辑器：安全渲染、字段资源、问题追踪页契约。 */
+if (PHP_SAPI !== 'cli') { http_response_code(403); exit(1); }
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+$pass = 0;
+$fail = 0;
+$check = static function (string $label, bool $ok, string $detail = '') use (&$pass, &$fail): void {
+    if ($ok) { $pass++; echo '  PASS  ' . $label . PHP_EOL; }
+    else { $fail++; echo '  FAIL  ' . $label . ($detail !== '' ? ' (' . $detail . ')' : '') . PHP_EOL; }
+};
+
+$html = '<p style="color:#ff0000;font-family:Arial">现场 <b>红色</b></p><script>alert(1)</script><a href="https://example.com" onclick="x()">报告</a>';
+$safe = RichText::sanitize($html);
+$check('富文本颜色/字体保留', str_contains($safe, 'color: #ff0000') && str_contains($safe, 'font-family: Arial'));
+$check('脚本和事件属性移除', !str_contains($safe, '<script') && !str_contains($safe, 'onclick'));
+$check('外部链接补安全属性', str_contains($safe, 'rel="nofollow ugc noopener noreferrer"') && str_contains($safe, 'target="_blank"'));
+$check('图片/音频资源保留', str_contains(RichText::sanitize('<img src="/issues/media/12" onerror="x"><audio controls src="/issues/media/13"></audio>'), '<img') && str_contains(RichText::sanitize('<img src="/issues/media/12"><audio controls src="/issues/media/13"></audio>'), '<audio'));
+$check('非白名单媒体域名拒绝', !str_contains(RichText::sanitize('<img src="https://evil.example/x.png">'), '<img'));
+$check('纯文本回退', str_contains(RichText::html('普通问题说明'), '普通问题说明'));
+$check('脚本纯文本转义', str_contains(RichText::html('<script>alert(1)</script>'), '&lt;script&gt;'));
+$check('空富文本无内容', RichText::sanitize('<p><br></p>') === '');
+$check('纯媒体不算空内容', RichText::sanitize('<p><img src="/issues/media/12" alt="证据"></p>') !== '');
+$check('文本长度上限', mb_strlen(RichText::plainText(RichText::sanitize('<p>' . str_repeat('字', 9000) . '</p>')), 'UTF-8') <= 8000);
+
+$w = Issue5W2H::normalize(['what_issue' => '<p style="color:#ff0000">红色说明</p>', 'verify_result' => 'pending']);
+$check('5W2H 富文本保存', str_contains((string) $w['what_issue'], 'color: #ff0000') && Issue5W2H::isFilled($w, 'what'));
+$empty = Issue5W2H::normalize(['what_issue' => '<p><br></p>']);
+$check('空富文本不算已填', !Issue5W2H::isFilled($empty, 'what'));
+
+$track = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
+$component = (string) file_get_contents(PLATFORM_PATH . '/views/components/rich-editor.php');
+$js = (string) file_get_contents(PLATFORM_PATH . '/public/assets/js/rich-editor.js');
+$router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
+$check('追踪页接入富文本', str_contains($track, '$renderTrackRich') && substr_count($track, '$renderTrackRich(') >= 8 && !preg_match('/<textarea class="input" name="(?:what_issue|why_reason|root_cause|verify_note|closure_note)"/', $track));
+$check('编辑器工具栏/资源上传/链接', str_contains($component, 'data-rich-cmd="bold"') && str_contains($component, 'data-rich-color') && str_contains($component, 'data-rich-upload') && str_contains($component, 'data-rich-link'));
+$check('编辑器脚本含颜色/字体/资源', str_contains($js, "execCommand('foreColor'") && str_contains($js, "execCommand('fontName'") && str_contains($js, 'insertResource'));
+$check('资源上传鉴权路由', str_contains($router, "'/issues/media/upload'") && str_contains($router, "'field', \$fieldKey"));
+$check('字段资源迁移 additive', str_contains((string) file_get_contents(PLATFORM_PATH . '/database/148_issue_rich_editor.sql'), 'ADD COLUMN scope') && !preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) file_get_contents(PLATFORM_PATH . '/database/148_issue_rich_editor.sql')));
+
+echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
+exit($fail === 0 ? 0 : 1);

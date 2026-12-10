@@ -48,6 +48,16 @@ $fieldMeta = [
     'how_much_amount' => ['How much · 影响金额（元）', 'number', ''],
     'how_much_hours' => ['How much · 已投入 / 预计工时', 'number', ''],
 ];
+$renderTrackRich = static function (string $name, string $value, string $hint = '', int $rows = 3) use ($issue): void {
+    $richName = $name;
+    $richValue = $value;
+    $richPlaceholder = $hint;
+    $richRows = $rows;
+    $richIssueId = (int) $issue['id'];
+    $richFieldKey = $name;
+    $richDisabled = (string) $issue['state'] === 'closed';
+    require PLATFORM_PATH . '/views/components/rich-editor.php';
+};
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no'], 'href' => '/issues/' . (int) $issue['id']], ['label' => '追踪与闭环']]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
 require PLATFORM_PATH . '/views/components/issue-subnav.php';
@@ -110,7 +120,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
           <legend><?= CuiHtml::e((string) $dim['label']) ?><em><?= CuiHtml::e((string) $dim['hint']) ?></em></legend>
           <?php foreach ($dim['fields'] as $field): if (!isset($fieldMeta[$field])) { continue; } [$label, $kind, $hint] = $fieldMeta[$field]; $value = (string) ($w[$field] ?? ''); ?>
             <label class="field"><span><?= CuiHtml::e($label) ?></span>
-              <?php if ($kind === 'textarea'): ?><textarea class="input" name="<?= CuiHtml::e($field) ?>" rows="2" maxlength="4000" placeholder="<?= CuiHtml::e($hint) ?>"><?= CuiHtml::e($value) ?></textarea>
+              <?php if ($kind === 'textarea'): ?><?php $renderTrackRich($field, $value, $hint, 3); ?>
               <?php elseif ($kind === 'datetime'): $dt = $value !== '' ? date('Y-m-d\TH:i', strtotime($value) ?: time()) : ''; ?><input class="input" type="datetime-local" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($dt) ?>">
               <?php elseif ($kind === 'number'): ?><input class="input" type="number" step="0.01" min="0" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($value) ?>">
               <?php else: ?><input class="input" name="<?= CuiHtml::e($field) ?>" maxlength="500" value="<?= CuiHtml::e($value) ?>" placeholder="<?= CuiHtml::e($hint) ?>"><?php endif; ?>
@@ -121,12 +131,12 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     </div>
     <div class="section-head section-head-sub"><h2>闭环四要素</h2><span>根因 / 纠正 / 预防 / 验证；闭环门禁使用这些字段</span></div>
     <div class="issue-5w2h-grid">
-      <label class="field"><span>根因分析</span><textarea class="input" name="root_cause" rows="3" maxlength="4000"><?= CuiHtml::e((string) ($w['root_cause'] ?? '')) ?></textarea></label>
-      <label class="field"><span>纠正措施</span><textarea class="input" name="corrective_action" rows="3" maxlength="4000"><?= CuiHtml::e((string) ($w['corrective_action'] ?? '')) ?></textarea></label>
-      <label class="field"><span>预防措施</span><textarea class="input" name="preventive_action" rows="3" maxlength="4000"><?= CuiHtml::e((string) ($w['preventive_action'] ?? '')) ?></textarea></label>
+      <label class="field"><span>根因分析</span><?php $renderTrackRich('root_cause', (string) ($w['root_cause'] ?? ''), '根因分析，可插入图片、声音、视频、文件或链接', 3); ?></label>
+      <label class="field"><span>纠正措施</span><?php $renderTrackRich('corrective_action', (string) ($w['corrective_action'] ?? ''), '纠正措施与证据', 3); ?></label>
+      <label class="field"><span>预防措施</span><?php $renderTrackRich('preventive_action', (string) ($w['preventive_action'] ?? ''), '预防措施与责任人', 3); ?></label>
       <label class="field"><span>验证结果</span><select class="input" name="verify_result"><?php foreach (Issue5W2H::VERIFY_RESULTS as $code => $label): ?><option value="<?= CuiHtml::e($code) ?>"<?= $code === (string) $w['verify_result'] ? ' selected' : '' ?>><?= CuiHtml::e($label) ?></option><?php endforeach; ?></select></label>
-      <label class="field"><span>验证说明</span><textarea class="input" name="verify_note" rows="2" maxlength="2000"><?= CuiHtml::e((string) ($w['verify_note'] ?? '')) ?></textarea></label>
-      <label class="field"><span>闭环备注</span><textarea class="input" name="closure_note" rows="2" maxlength="2000"><?= CuiHtml::e((string) ($w['closure_note'] ?? '')) ?></textarea></label>
+      <label class="field"><span>验证说明</span><?php $renderTrackRich('verify_note', (string) ($w['verify_note'] ?? ''), '验证口径、样本、截图或报告', 2); ?></label>
+      <label class="field"><span>闭环备注</span><?php $renderTrackRich('closure_note', (string) ($w['closure_note'] ?? ''), '关闭依据、后续跟进', 2); ?></label>
     </div>
     <div class="filter-actions">
       <?php if ((string) $issue['state'] === 'open'): ?>
@@ -187,12 +197,12 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">
       <?= Cui::csrfField() ?><input type="hidden" name="action" value="verify"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
       <label class="field"><span>登记验证结果</span><select class="input" name="verify_result"><option value="passed">验证通过</option><option value="failed">验证未通过</option></select></label>
-      <label class="field"><span>验证说明</span><textarea class="input" name="verify_note" rows="2" maxlength="2000"></textarea></label>
+      <label class="field"><span>验证说明</span><?php $renderTrackRich('verify_note', '', '验证口径、样本、截图或报告', 2); ?></label>
       <button class="btn btn-primary" type="submit">登记验证</button>
     </form>
     <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">
       <?= Cui::csrfField() ?><input type="hidden" name="action" value="close_5w2h"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
-      <label class="field"><span>闭环备注</span><textarea class="input" name="closure_note" rows="3" maxlength="2000" placeholder="关闭依据、后续跟进"></textarea></label>
+      <label class="field"><span>闭环备注</span><?php $renderTrackRich('closure_note', '', '关闭依据、后续跟进', 3); ?></label>
       <label class="check-line"><input type="checkbox" name="force" value="1"> 门禁未通过时强制关闭（留痕）</label>
       <button class="btn btn-primary" type="submit">闭环问题</button>
       <p class="hint">当前闭环质量 <?= (int) $closure['score'] ?>%；<?= $gate['ok'] ? '门禁已通过' : '门禁未通过：' . CuiHtml::e(implode('、', $gate['missing'])) ?></p>
@@ -200,3 +210,4 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
   </div>
 </section>
 <?php endif; ?>
+<script src="<?= CuiHtml::e(Cui::asset('js/rich-editor.js')) ?>" defer></script>

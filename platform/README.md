@@ -98,6 +98,7 @@ API 说明见 [`docs/API.md`](docs/API.md)；店铺 API 见 [`docs/STORE-OVERVIE
 ### 问题多媒体描述
 
 - [`docs/ISSUE-MEDIA-DESIGN.md`](docs/ISSUE-MEDIA-DESIGN.md)
+- [`docs/RICH-INPUT-INVENTORY.md`](docs/RICH-INPUT-INVENTORY.md)
 
 ## 代码结构
 

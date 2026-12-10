@@ -36,13 +36,16 @@ $check('链接数量上限', (static function () use ($service): bool { try { $s
 $pdo = new PDO('sqlite::memory:');
 $pdo->exec('CREATE TABLE sc_issue (id INTEGER PRIMARY KEY AUTOINCREMENT, updated_at TEXT)');
 $pdo->exec("INSERT INTO sc_issue (id) VALUES (1)");
-$pdo->exec('CREATE TABLE sc_issue_media (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INTEGER,uploader_user_id INTEGER,media_type TEXT,storage_key TEXT,external_url TEXT,title TEXT,mime TEXT,size_bytes INTEGER,sha256 TEXT,visibility TEXT,sort_order INTEGER,created_at TEXT)');
+$pdo->exec('CREATE TABLE sc_issue_media (id INTEGER PRIMARY KEY AUTOINCREMENT,issue_id INTEGER,scope TEXT DEFAULT \'description\',field_key TEXT NULL,note_id INTEGER NULL,uploader_user_id INTEGER,media_type TEXT,storage_key TEXT,external_url TEXT,title TEXT,mime TEXT,size_bytes INTEGER,sha256 TEXT,visibility TEXT,sort_order INTEGER,created_at TEXT)');
 $repo = new PdoIssueMediaRepository($pdo);
 $repo->add(1, 7, ['media_type' => 'link', 'external_url' => 'https://example.com/a', 'title' => '证据 A'], 'public', 0);
 $repo->add(1, 7, ['media_type' => 'audio', 'storage_key' => '2026/12/abcdefabcdefabcdefabcdef.mp3', 'title' => '声音', 'mime' => 'audio/mpeg', 'size' => 100], 'internal', 1);
+$repo->add(1, 7, ['media_type' => 'image', 'storage_key' => '2026/12/1234567890abcdef12345678.png', 'title' => '字段图片', 'mime' => 'image/png', 'size' => 100], 'public', 0, 'field', 'what_issue');
 $all = $repo->forIssue(1, true);
 $public = $repo->forIssue(1, false);
+$field = $repo->forField(1, 'what_issue', true);
 $check('多媒体仓储写入/排序', count($all) === 2 && $all[0]['media_type'] === 'link' && $all[1]['media_type'] === 'audio');
+$check('富文本字段资源隔离', count($field) === 1 && $field[0]['title'] === '字段图片');
 $check('内部可见性过滤', count($public) === 1 && $public[0]['media_type'] === 'link');
 $check('多媒体读取', ($repo->find((int) $all[1]['id'])['title'] ?? '') === '声音');
 
