@@ -3,7 +3,7 @@
     "version": "3.72.0",
     "release": "git-ai-test-v3.72.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T11:59:38+08:00",
+    "generated_at": "2026-12-10T12:02:05+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -1626,6 +1626,11 @@
             "sha256": "ce1e6ffb6e1277fee201658b94e531dcc5b68687a2584a489c2608afe0f84a17",
             "mtime": "2026-11-29T23:01:09+08:00"
         },
+        "app/Domain/MerchantOnboardingTimelineService.php": {
+            "size": 2828,
+            "sha256": "0884939de3e8dc0cf0c68174cac77b20dc77a37f19d17c67db55867151759de6",
+            "mtime": "2026-12-10T11:59:20+08:00"
+        },
         "app/Domain/MigrationRunner.php": {
             "size": 2358,
             "sha256": "a3d9c3856900d300f113e3e1ae19e61d97ea68d4d3e287b1f1cb7087efc5b11e",
@@ -2627,9 +2632,9 @@
             "mtime": "2026-12-09T04:24:50+08:00"
         },
         "app/Router.php": {
-            "size": 473620,
-            "sha256": "b8a9362891a96f22798e9eb649584447761a1ca8b6b01539d3a4ffe15e32c75e",
-            "mtime": "2026-12-10T11:58:11+08:00"
+            "size": 476232,
+            "sha256": "c036c3bfa670c3fd6c641e440d6506f8c934db0cfeebc0b7a8fafceb0300d77a",
+            "mtime": "2026-12-10T12:01:08+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -6828,8 +6833,8 @@
         },
         "docs/RND-EXCELLENCE-ARTIFACT-DIGEST.md": {
             "size": 1484,
-            "sha256": "5280d247dc30f5890e4c9b7e9af4d66c7573dedaf364042dcf790971270edbd5",
-            "mtime": "2026-12-10T11:58:32+08:00"
+            "sha256": "6a3d2fc8d8a3f8e5a629816e196d9965073f666f949f5d96a2b33dfd19938544",
+            "mtime": "2026-12-10T12:01:46+08:00"
         },
         "docs/RND-EXCELLENCE-DATA-MODEL.md": {
             "size": 6522,
@@ -6868,8 +6873,8 @@
         },
         "docs/RND-EXCELLENCE-RELEASE-READINESS.md": {
             "size": 5241,
-            "sha256": "b2afd5186dae85f039144c9b5032833ada15736872b9aef3a353061be298d0ec",
-            "mtime": "2026-12-10T11:58:32+08:00"
+            "sha256": "08506e3624ee48e8a94f70c76ec2b91144ef69426572eae2e4d4b5693ed7a041",
+            "mtime": "2026-12-10T12:01:46+08:00"
         },
         "docs/RND-EXCELLENCE-TEST-MATRIX.md": {
             "size": 6232,
@@ -8410,6 +8415,11 @@
             "size": 4848,
             "sha256": "49f480d4cb601680ecc043b71631d250549b897fee62f37157cb74fcd9668668",
             "mtime": "2026-11-26T17:02:52+08:00"
+        },
+        "docs/TIMELINE-API.md": {
+            "size": 1369,
+            "sha256": "1ec3c2a4f6f0d0ca3004f46beba9b99e140e5177e73a5c3f5ac730bde7bd9938",
+            "mtime": "2026-12-10T12:01:34+08:00"
         },
         "docs/TIMELINE-APPLICATION-MATRIX.md": {
             "size": 4935,
@@ -11617,9 +11627,9 @@
             "mtime": "2026-11-28T22:46:10+08:00"
         },
         "tests/timeline.php": {
-            "size": 6273,
-            "sha256": "9d9a8d1ebbe5c6bb48093e55147abbc6c8eea7f0c4bb017d193c8e1afa711950",
-            "mtime": "2026-12-10T11:59:36+08:00"
+            "size": 6511,
+            "sha256": "4fdb651e16902e4d1fc083e19dcaebc95cfe03da873f405767abf242d11a6e45",
+            "mtime": "2026-12-10T12:01:34+08:00"
         },
         "tests/trade-closed-loop.php": {
             "size": 3073,

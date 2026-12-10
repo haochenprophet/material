@@ -1,0 +1,75 @@
+# 统一时间线 API（只读）
+
+> 版本：v3.72.0 · 2026-12-10
+> 仅返回当前会话可见实体的事件，不写数据库。
+
+## 1. 问题 Trace
+
+```http
+GET /api/v1/timeline/issue/{id}
+```
+
+权限：`issue.view`，并通过问题可见范围校验。
+
+响应：
+
+```json
+{
+  "ok": true,
+  "generated_at": "2026-12-10T12:00:00+08:00",
+  "entity": "issue",
+  "entity_id": 1,
+  "count": 2,
+  "events": [
+    {
+      "id": "issue-trace-1",
+      "at": "2026-11-28 15:59:00.000",
+      "title": "test",
+      "description": "Why do this",
+      "actor": "",
+      "type": "已完成",
+      "tone": "ok",
+      "meta": ["行动", "P1"]
+    }
+  ]
+}
+```
+
+## 2. 任务 Trace
+
+```http
+GET /api/v1/timeline/task?key=issue%3A3
+GET /api/v1/timeline/task/issue%3A3
+```
+
+权限：`issue.view`。
+
+响应：
+
+```json
+{
+  "ok": true,
+  "entity": "task",
+  "entity_id": "issue:3",
+  "count": 4,
+  "events": []
+}
+```
+
+## 3. 错误
+
+| HTTP | error |
+|---:|---|
+| 400 | `task_key_required` |
+| 403 | `forbidden` |
+| 404 | `not_found` |
+| 500 | `internal_error` |
+| 503 | `database_not_configured` |
+
+## 4. 与页面一致
+
+- 问题事件由 `TimelineEvent::fromIssueTrace()` 生成；
+- 任务事件由 `TimelineEvent::fromTaskTrace()` 生成；
+- 与页面时间线共用同一字段模型；
+- 不返回附件二进制，只返回事件摘要；
+- 不改变原 Trace 数据。

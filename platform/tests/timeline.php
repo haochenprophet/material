@@ -78,6 +78,7 @@ $check('已接入页面使用统一组件', $missing === [], implode(',', $missi
 $check('组件样式已发布', str_contains((string) @file_get_contents(PLATFORM_PATH . '/public/assets/css/app-extra.css'), '.cui-timeline-item'));
 $check('适配器覆盖问题/任务/生命周期/审计', method_exists('TimelineEvent', 'fromIssueTrace') && method_exists('TimelineEvent', 'fromTaskTrace') && method_exists('TimelineEvent', 'fromLifecycle') && method_exists('TimelineEvent', 'fromAudit'));
 $check('问题 Trace CSV 导出', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), 'trace\\.csv') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace.php'), '/trace.csv'));
+$check('时间线 JSON API', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/issue/') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/task'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
 exit($fail === 0 ? 0 : 1);

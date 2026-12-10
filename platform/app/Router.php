@@ -243,6 +243,44 @@ final class CuiRouter
             }
         }
 
+        // ---- 统一时间线只读 API（问题 / 任务） ----
+        if (preg_match('#^/api/v1/timeline/issue/(\d+)$#', $path, $tm) === 1 && $method === 'GET') {
+            if (!Auth::can('issue.view')) { Cui::json(['ok' => false, 'error' => 'forbidden'], 403); return; }
+            if (!Database::configured()) { Cui::json(['ok' => false, 'error' => 'database_not_configured'], 503); return; }
+            try {
+                $repo = new PdoIssueRepository(Database::pdo());
+                $issue = $repo->find((int) $tm[1]);
+                if ($issue === null || !$repo->canView($issue, (int) (Auth::id() ?? 0), Auth::role())) {
+                    Cui::json(['ok' => false, 'error' => 'not_found'], 404);
+                    return;
+                }
+                $events = array_map([TimelineEvent::class, 'fromIssueTrace'], $repo->traces((int) $tm[1], true, 'asc'));
+                Cui::json(['ok' => true, 'generated_at' => date('c'), 'entity' => 'issue', 'entity_id' => (int) $tm[1], 'count' => count($events), 'events' => $events]);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::json(['ok' => false, 'error' => 'internal_error'], 500);
+                return;
+            }
+        }
+        if ($method === 'GET' && ($path === '/api/v1/timeline/task' || preg_match('#^/api/v1/timeline/task/(.+)$#', $path, $tm) === 1)) {
+            if (!Auth::can('issue.view')) { Cui::json(['ok' => false, 'error' => 'forbidden'], 403); return; }
+            if (!Database::configured()) { Cui::json(['ok' => false, 'error' => 'database_not_configured'], 503); return; }
+            $taskKey = isset($tm[1]) ? rawurldecode((string) $tm[1]) : trim((string) ($_GET['key'] ?? ''));
+            if ($taskKey === '') { Cui::json(['ok' => false, 'error' => 'task_key_required'], 400); return; }
+            try {
+                $service = new TaskCenterService(Database::pdo(), Auth::user());
+                if ($service->find($taskKey) === null) { Cui::json(['ok' => false, 'error' => 'not_found'], 404); return; }
+                $events = array_map([TimelineEvent::class, 'fromTaskTrace'], $service->traces($taskKey));
+                Cui::json(['ok' => true, 'generated_at' => date('c'), 'entity' => 'task', 'entity_id' => $taskKey, 'count' => count($events), 'events' => $events]);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::json(['ok' => false, 'error' => 'internal_error'], 500);
+                return;
+            }
+        }
+
         if (str_starts_with($path, '/api/v1/')) {
             Api::dispatch($method, $path);
             return;
