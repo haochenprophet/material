@@ -103,13 +103,17 @@ release-manifest-audit：   PASS 7 / FAIL 0
 i18n_ui_residual：         PASS 5 / FAIL 0
 ```
 
-完整 `release-check.php` 在提交 `344468ae` 返回：
+完整 `release-check.php` 在发布提交 `e59092a6` 返回：
 
 ```text
 release: READY
 ```
 
-提交 `a332e49a` 之后的全量复跑见最新后台结果。
+发布 tag：
+
+```text
+ai-test-v3.73.0 -> e59092a6
+```
 
 ## 6. 已知边界
 
@@ -124,5 +128,6 @@ release: READY
 - 统一组件与事件模型完成；
 - 核心高频 trace 场景完成接入；
 - 测试、静态检查、manifest 检查完成；
-- 全量发布门禁此前 READY，最新提交复跑中；
-- 发布前仍需确认最新 `release-check` 结果并执行 release 快照/tag 流程。
+- 全量发布门禁在发布提交 `e59092a6` 返回 `release: READY`；
+- `v3.73.0` 本地 tag 已创建并推送（远程校验受网络影响，push 输出显示 new tag）；
+- 发布后健康检查返回 `version=3.73.0`、`release=git-ai-test-v3.73.0`。
