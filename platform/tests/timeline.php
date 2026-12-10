@@ -44,10 +44,11 @@ $shipment = TimelineEvent::fromShipment(['id' => 4, 'status' => 'delivered', 'so
 $check('物流轨迹适配', $shipment['title'] === '已签收' && $shipment['tone'] === 'ok' && $shipment['actor'] === 'carrier');
 $comment = TimelineEvent::fromComment(['id' => 5, 'user_id' => 8, 'body' => '批次照片已上传', 'created_at' => '2026-12-10 12:10:00'], 1);
 $check('评论/回复适配', $comment['title'] === '回复 · 用户 #8' && $comment['type'] === '回复' && $comment['href'] === '#comment-5');
-$check('买家/卖家动态服务', class_exists('BuyerActivityTimelineService') && method_exists('BuyerActivityTimelineService', 'timeline') && method_exists('StoreManagementService', 'activityTimeline'));
+$check('买家/卖家动态服务', class_exists('BuyerActivityTimelineService') && method_exists('BuyerActivityTimelineService', 'timeline') && method_exists('StoreManagementService', 'activityTimeline') && method_exists('MerchantOnboardingTimelineService', 'timeline'));
 $viewFiles = [
     'views/pages/account.php',
     'views/pages/seller-workbench.php',
+    'views/pages/merchant.php',
     'views/pages/detail.php',
     'views/pages/issue-trace.php',
     'views/pages/issue-trace-global.php',

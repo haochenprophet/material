@@ -2,8 +2,13 @@
 declare(strict_types=1);
 
 $merchantOverview = ['store_id' => null, 'kyc_status' => 'not_started', 'listings' => 0, 'listed' => 0, 'pending' => 0, 'next' => ['label' => '提交商家认证', 'href' => '/seller/kyc']];
-if (Database::configured()) {
-    try { $merchantOverview = (new MerchantOnboardingOverviewService(Database::pdo()))->overview(MerchantContext::storeId()); } catch (Throwable) {}
+$onboardingTimeline = [];
+$onboardingStoreId = MerchantContext::storeId();
+if (Database::configured() && $onboardingStoreId !== null) {
+    try { $merchantOverview = (new MerchantOnboardingOverviewService(Database::pdo()))->overview($onboardingStoreId); } catch (Throwable) {}
+    try { $onboardingTimeline = (new MerchantOnboardingTimelineService(Database::pdo()))->timeline($onboardingStoreId); } catch (Throwable) { $onboardingTimeline = []; }
+} elseif (Database::configured()) {
+    try { $merchantOverview = (new MerchantOnboardingOverviewService(Database::pdo()))->overview(null); } catch (Throwable) {}
 }
 
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '商家入驻']]);
@@ -40,6 +45,12 @@ echo '<section class="service-panel"><div class="section-head"><h3>入驻流程<
 $steps = [['01', '提交资料', '企业 / 联系人 / 资质'], ['02', 'KYC 审核', '主体 / 受益人 / 风险'], ['03', '提报物料', '参数 / 库存 / 图片'], ['04', '开店经营', '报价 / 成交 / 结算']];
 foreach ($steps as [$n, $t, $d]) { echo '<div class="service-step"><span>' . $n . '</span><b>' . CuiHtml::e($t) . '</b><small>' . CuiHtml::e($d) . '</small></div>'; }
 echo '</div></section>';
+
+if ($onboardingTimeline !== []) {
+    echo '<section class="service-panel"><div class="section-head"><h3>入驻里程碑</h3><span>店铺 / 认证 / 物料 · ' . count($onboardingTimeline) . ' 个节点</span></div>'
+        . CuiTimeline::render($onboardingTimeline, ['label' => '商家入驻里程碑', 'order' => 'asc', 'density' => 'compact', 'searchable' => true])
+        . '</section>';
+}
 
 echo '<section class="service-panel"><div class="section-head"><h3>商家权益</h3><span>与买家共赢</span></div><div class="dev-notes">';
 $notes = [
