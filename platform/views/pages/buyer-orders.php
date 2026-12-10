@@ -205,7 +205,9 @@ foreach ($fields as $name => [$label, $type, $required]) {
         . ' value="' . CuiHtml::e((string) ($model['create'][$name] ?? '')) . '"'
         . ($required ? ' required' : '') . '></div>';
 }
-echo '<div class="field"><label for="bo-note">备注</label><textarea class="input" id="bo-note" name="note" rows="2"></textarea></div>';
+echo '<div class="field"><label>备注</label>';
+$richName='note'; $richValue=''; $richPlaceholder='订单备注'; $richRows=2; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+echo '</div>';
 echo '<div class="bo-form-actions">' . CuiButton::render(['label' => '创建订单', 'type' => 'submit', 'variant' => 'primary']) . '</div>';
 echo '</form>';
 echo '</section>';

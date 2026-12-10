@@ -224,7 +224,9 @@ foreach ($model['channels'] as $code => $label) {
     echo '<option value="' . CuiHtml::e((string) $code) . '">' . CuiHtml::e((string) $label) . '</option>';
 }
 echo '</select></div>';
-echo '<div class="field"><label for="pay-note">备注</label><textarea class="input" id="pay-note" name="note" rows="2"></textarea></div>';
+echo '<div class="field"><label>备注</label>';
+$richName='note'; $richValue=''; $richPlaceholder='支付备注'; $richRows=2; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+echo '</div>';
 echo '<div class="pay-form-actions">' . CuiButton::render(['label' => '创建支付', 'type' => 'submit', 'variant' => 'primary']) . '</div>';
 echo '</form>';
 echo '</section>';

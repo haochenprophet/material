@@ -189,7 +189,9 @@ echo '<div class="field"><label for="ct-sign_mode">签署方式</label><select c
     . '<option value="online">在线签署</option><option value="seal">电子印章</option></select></div>';
 echo '<div class="field"><label for="ct-start_date">开始日期</label><input class="input" id="ct-start_date" name="start_date" type="date" value="' . CuiHtml::e((string) $model['create']['start_date']) . '"></div>';
 echo '<div class="field"><label for="ct-end_date">结束日期</label><input class="input" id="ct-end_date" name="end_date" type="date" value="' . CuiHtml::e((string) $model['create']['end_date']) . '"></div>';
-echo '<div class="field"><label for="ct-note">备注</label><textarea class="input" id="ct-note" name="note" rows="2"></textarea></div>';
+echo '<div class="field"><label>备注</label>';
+$richName='note'; $richValue=''; $richPlaceholder='合同备注'; $richRows=2; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+echo '</div>';
 echo '<div class="ct-form-actions">' . CuiButton::render(['label' => '创建合同', 'type' => 'submit', 'variant' => 'primary']) . '</div>';
 echo '</form>';
 echo '</section>';

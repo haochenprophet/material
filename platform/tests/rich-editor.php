@@ -62,6 +62,19 @@ foreach ($rndPages as $file => $field) {
     if (!str_contains($src, 'rich-editor.php') || preg_match('/<textarea[^>]*name="' . preg_quote($field, '/') . '"/', $src) === 1) { $rndOk = false; }
 }
 $check('R&D 低风险长文本富文本', $rndOk && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoRndRepository.php'), 'RichText::sanitize') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoRndExcellenceRepository.php'), 'RichText::sanitize'));
+$tradePages = ['buyer-orders.php', 'buyer-contracts.php', 'buyer-payments.php'];
+$tradeOk = true;
+foreach ($tradePages as $file) {
+    $src = (string) file_get_contents(PLATFORM_PATH . '/views/pages/' . $file);
+    if (!str_contains($src, 'rich-editor.php') || preg_match('/<textarea[^>]*name="note"/', $src) === 1) { $tradeOk = false; }
+}
+$tradeRepos = ['PdoOrderLifecycleRepository.php', 'PdoContractRepository.php', 'PdoPaymentIntentRepository.php'];
+$tradeRepoOk = true;
+foreach ($tradeRepos as $file) {
+    $src = (string) file_get_contents(PLATFORM_PATH . '/app/Repository/' . $file);
+    if (!str_contains($src, 'RichText::sanitize') || !str_contains($src, "RichText::plainText((string) (\$row['note']")) { $tradeRepoOk = false; }
+}
+$check('交易备注富文本降级', $tradeOk && $tradeRepoOk);
 $exportRow = Issue5W2H::exportRow(['issue_no' => 'ISS-1'], ['what_issue' => '<p style="color:#f00">红色</p><script>alert(1)</script>'], []);
 $check('问题 CSV 富文本转纯文本', isset($exportRow[18]) && str_contains((string) $exportRow[18], '红色') && !str_contains((string) $exportRow[18], '<p'));
 $check('任务 Trace 时间线剥离 HTML', !str_contains((string) (TimelineEvent::fromTaskTrace(['entry_type' => 'note', 'body' => '<p>进展</p>', 'created_at' => ''])['description'] ?? ''), '<p>'));

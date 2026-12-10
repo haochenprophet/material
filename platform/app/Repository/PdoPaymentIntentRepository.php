@@ -435,7 +435,7 @@ final class PdoPaymentIntentRepository
             'external_ref' => (string) ($row['external_ref'] ?? ''),
             'failure_reason' => (string) ($row['failure_reason'] ?? ''),
             'refunded_amount' => round((float) ($row['refunded_amount'] ?? 0), 2),
-            'note' => (string) ($row['note'] ?? ''),
+            'note' => RichText::plainText((string) ($row['note'] ?? '')),
             'version' => (int) ($row['version'] ?? 1),
             'created_at' => (string) ($row['created_at'] ?? ''),
             'updated_at' => (string) ($row['updated_at'] ?? ''),
@@ -522,6 +522,10 @@ final class PdoPaymentIntentRepository
             throw new InvalidArgumentException('退款金额必须在 0 与支付金额之间');
         }
         $note = trim((string) ($input['note'] ?? ''));
+        if (RichText::isRich($note)) {
+            $note = RichText::sanitize($note, 500);
+            if (mb_strlen($note) > 500) { $note = mb_substr(RichText::plainText($note), 0, 500); }
+        }
         if (mb_strlen($note) > 500) {
             throw new InvalidArgumentException('备注最长 500 字符');
         }

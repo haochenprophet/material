@@ -404,7 +404,7 @@ final class PdoContractRepository
             'start_date' => (string) ($row['start_date'] ?? ''),
             'end_date' => (string) ($row['end_date'] ?? ''),
             'owner' => (string) ($row['owner'] ?? ''),
-            'note' => (string) ($row['note'] ?? ''),
+            'note' => RichText::plainText((string) ($row['note'] ?? '')),
             'dedupe_key' => $row['dedupe_key'] === null ? null : (string) $row['dedupe_key'],
             'version' => (int) ($row['version'] ?? 1),
             'created_at' => (string) ($row['created_at'] ?? ''),
@@ -495,6 +495,10 @@ final class PdoContractRepository
             throw new InvalidArgumentException('负责人最长 80 字符');
         }
         $note = trim((string) ($input['note'] ?? ''));
+        if (RichText::isRich($note)) {
+            $note = RichText::sanitize($note, 500);
+            if (mb_strlen($note) > 500) { $note = mb_substr(RichText::plainText($note), 0, 500); }
+        }
         if (mb_strlen($note) > 500) {
             throw new InvalidArgumentException('备注最长 500 字符');
         }

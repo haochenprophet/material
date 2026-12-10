@@ -422,7 +422,7 @@ final class PdoOrderLifecycleRepository
             'status' => (string) ($row['status'] ?? 'pending_confirm'),
             'source_type' => (string) ($row['source_type'] ?? 'manual'),
             'source_no' => (string) ($row['source_no'] ?? ''),
-            'note' => (string) ($row['note'] ?? ''),
+            'note' => RichText::plainText((string) ($row['note'] ?? '')),
             'dedupe_key' => $row['dedupe_key'] === null ? null : (string) $row['dedupe_key'],
             'version' => (int) ($row['version'] ?? 1),
             'created_at' => (string) ($row['created_at'] ?? ''),
@@ -520,6 +520,10 @@ final class PdoOrderLifecycleRepository
             throw new InvalidArgumentException('来源单号最长 40 字符');
         }
         $note = trim((string) ($input['note'] ?? ''));
+        if (RichText::isRich($note)) {
+            $note = RichText::sanitize($note, 500);
+            if (mb_strlen($note) > 500) { $note = mb_substr(RichText::plainText($note), 0, 500); }
+        }
         if (mb_strlen($note) > 500) {
             throw new InvalidArgumentException('备注最长 500 字符');
         }
