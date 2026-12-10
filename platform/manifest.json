@@ -3,7 +3,7 @@
     "version": "3.72.0",
     "release": "git-ai-test-v3.72.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T09:18:51+08:00",
+    "generated_at": "2026-12-10T09:23:10+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -7084,7 +7084,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-10T09:15:08+08:00"
+            "mtime": "2026-12-10T09:19:37+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8285,6 +8285,11 @@
             "size": 4028,
             "sha256": "02679c3e028c994a406fa859ba8d2fa00f8bf3468aca3f3532b4dee84fc87e0e",
             "mtime": "2026-11-26T17:32:26+08:00"
+        },
+        "docs/STORE-WRAPUP-AUDIT.md": {
+            "size": 2990,
+            "sha256": "c1d6264a3ddc72e5a957cf21f94a22f22f9bd3874bc1fd8e853af2de4a11efc4",
+            "mtime": "2026-12-10T09:18:49+08:00"
         },
         "docs/SUBSCRIPTION-MEMBERSHIP.md": {
             "size": 664,
