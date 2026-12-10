@@ -166,3 +166,28 @@ sc_issue_media.field_key = 表单字段名
 5. 交易/售后/结算；
 6. R&D/NPI/供应链；
 7. 全站输入审计、测试、发布。
+
+## 5. v3.78.0 增量
+
+已接入：
+
+- 任务 Trace 内联资源：`POST /task-center/media/upload` → `GET /resources/{id}`；
+- 任务 Trace `media[]` 附件私有化；
+- 旧 `/uploads/tasks|messages` 鉴权兼容垫片；
+- R&D 低风险长文本：
+  - `rnd-requirements acceptance_criteria`
+  - `rnd-iterations goal`
+  - `rnd-releases notes`
+  - `rnd-excellence focus reason`
+- 富文本 plain-text 物化列 + 搜索回退；
+- 5W2H 窄列扩宽，避免 HTML 撑爆 VARCHAR。
+
+仍待评估：
+
+- 需求 spec/quality（报价/模板/去重/风控链路）；
+- 售后 reason（VARCHAR 255）；
+- 交易备注（VARCHAR 500）；
+- 点评 content（VARCHAR 2000）；
+- 结算/R&D 结构化字段。
+
+详见 [RICH-RESOURCE-AUTH.md](RICH-RESOURCE-AUTH.md)。

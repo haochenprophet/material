@@ -60,6 +60,20 @@ final class PdoIssueRepository
     {
     }
 
+    private ?bool $plainDescription = null;
+
+    private function hasPlainDescription(): bool
+    {
+        if ($this->plainDescription !== null) { return $this->plainDescription; }
+        try {
+            $this->pdo->query('SELECT description_plain FROM sc_issue LIMIT 0');
+            $this->plainDescription = true;
+        } catch (Throwable) {
+            $this->plainDescription = false;
+        }
+        return $this->plainDescription;
+    }
+
     /** 默认路由：按问题类型/角色/优先级分配到队列。 */
     public static function routeQueue(string $type, string $scope, string $priority, string $severity): string
     {
@@ -1112,7 +1126,8 @@ final class PdoIssueRepository
         $title = trim($title);
         if ($title === '') { return []; }
         $keyword = mb_substr($title, 0, 12);
-        $sql = "SELECT id,issue_no,title,state,status_code,priority,severity,created_at FROM sc_issue WHERE state='open' AND id<>? AND (title LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!') ORDER BY updated_at DESC LIMIT 5";
+        $descExpr = $this->hasPlainDescription() ? 'COALESCE(description_plain,description)' : 'description';
+        $sql = "SELECT id,issue_no,title,state,status_code,priority,severity,created_at FROM sc_issue WHERE state='open' AND id<>? AND (title LIKE ? ESCAPE '!' OR " . $descExpr . " LIKE ? ESCAPE '!') ORDER BY updated_at DESC LIMIT 5";
         $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $keyword) . '%';
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$excludeId, $like, '%' . mb_substr(RichText::plainText(trim($description)), 0, 12) . '%']);

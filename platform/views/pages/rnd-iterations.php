@@ -117,7 +117,9 @@ foreach ($projectOptions as $projectId => $projectLabel) {
 }
 echo '</select></div>';
 echo '<div class="filter-group"><span>迭代名称</span><input class="input" name="name" required maxlength="120" placeholder="如 Sprint 9 · 稳定性"></div>';
-echo '<div class="filter-group"><span>迭代目标</span><textarea class="input" name="goal" rows="2" maxlength="1000" placeholder="本次迭代要达成的结果"></textarea></div>';
+echo '<div class="filter-group"><span>迭代目标</span>';
+$richName='goal'; $richValue=''; $richPlaceholder='本次迭代要达成的结果'; $richRows=2; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+echo '</div>';
 echo '<div class="filter-group"><span>容量点数</span><input class="input" name="capacity_points" type="number" min="0" step="0.5" value="20"></div>';
 echo '<div class="filter-group"><span>开始日期</span><input class="input" name="start_date" type="date"></div>';
 echo '<div class="filter-group"><span>结束日期</span><input class="input" name="end_date" type="date"></div>';
@@ -171,7 +173,7 @@ foreach ($iterations as $iteration) {
 
     $goal = trim((string) ($iteration['goal'] ?? ''));
     $nameCell = '<b>' . CuiHtml::e((string) ($iteration['name'] ?? $iterationId)) . '</b>'
-        . ($goal !== '' ? '<br><span class="hint">' . CuiHtml::e($goal) . '</span>' : '');
+        . ($goal !== '' ? '<br><span class="hint">' . RichText::html($goal) . '</span>' : '');
     $range = implode(' ~ ', array_filter([
         trim((string) ($iteration['start_date'] ?? '')),
         trim((string) ($iteration['end_date'] ?? '')),

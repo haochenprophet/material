@@ -527,7 +527,9 @@ final class PdoRndRepository
 
     private function text(array $input, string $key): string
     {
-        return (string) ($input[$key] ?? '');
+        $value = trim((string) ($input[$key] ?? ''));
+        if (RichText::isRich($value)) { $value = RichText::sanitize($value, 8000); }
+        return $value;
     }
 
     private function optionalText(array $input, string $key, int $limit = 0): string

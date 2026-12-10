@@ -117,6 +117,35 @@ final class UniversalSearchService
     {
     }
 
+    private ?bool $richPlain = null;
+    private ?bool $messagePlain = null;
+
+    private function supportsPlain(): bool
+    {
+        if ($this->richPlain !== null) { return $this->richPlain; }
+        try {
+            $this->pdo->query('SELECT description_plain FROM sc_issue LIMIT 0');
+            $this->pdo->query('SELECT search_plain FROM sc_issue_5w2h LIMIT 0');
+            $this->pdo->query('SELECT body_plain FROM sc_issue_note LIMIT 0');
+            $this->richPlain = true;
+        } catch (Throwable) {
+            $this->richPlain = false;
+        }
+        return $this->richPlain;
+    }
+
+    private function supportsMessagePlain(): bool
+    {
+        if ($this->messagePlain !== null) { return $this->messagePlain; }
+        try {
+            $this->pdo->query('SELECT body_plain FROM sc_message LIMIT 0');
+            $this->messagePlain = true;
+        } catch (Throwable) {
+            $this->messagePlain = false;
+        }
+        return $this->messagePlain;
+    }
+
     /** @return array{scope:string,label:string,query:string,items:array<int,array<string,mixed>>,total:int,error:?string} */
     public function search(string $q, string $scope = 'all', ?array $viewer = null, int $limit = 20, int $page = 1, array $filters = []): array
     {
@@ -457,17 +486,29 @@ final class UniversalSearchService
         $admin = (string) ($viewer['role'] ?? '') === 'admin';
         if ($uid < 1 && !$admin) { return []; }
         $like = $this->like($q);
+        $rich = $this->supportsPlain();
+        $params = [$like, $like, $like, $like, $like, $like];
+        $where = "(i.title LIKE ? OR " . ($rich ? 'i.description_plain' : 'i.description') . " LIKE ? OR i.issue_no LIKE ? OR i.labels_json LIKE ? OR i.queue_code LIKE ? OR i.source_ref_id LIKE ?";
+        if ($rich) {
+            $where .= " OR EXISTS (SELECT 1 FROM sc_issue_5w2h w WHERE w.issue_id=i.id AND w.search_plain LIKE ?)"
+                . " OR EXISTS (SELECT 1 FROM sc_issue_note n WHERE n.issue_id=i.id AND n.body_plain LIKE ?" . ($admin ? '' : " AND n.note_type='public'") . ")";
+            $params[] = $like;
+            $params[] = $like;
+        } else {
+            $where .= " OR EXISTS (SELECT 1 FROM sc_issue_5w2h w WHERE w.issue_id=i.id AND (w.what_issue LIKE ? OR w.why_reason LIKE ? OR w.where_scene LIKE ? OR w.root_cause LIKE ? OR w.corrective_action LIKE ?))"
+                . " OR EXISTS (SELECT 1 FROM sc_issue_note n WHERE n.issue_id=i.id AND n.body LIKE ?" . ($admin ? '' : " AND n.note_type='public'") . ")";
+            $params = array_merge($params, array_fill(0, 6, $like));
+        }
+        $where .= ")";
         $sql = "SELECT i.id,i.issue_no,i.title,i.status_code,i.priority,i.severity,i.queue_code,i.sla_due_at,i.source_channel,i.source_ref_id
                 FROM sc_issue i
-                WHERE (i.title LIKE ? OR i.description LIKE ? OR i.issue_no LIKE ? OR i.labels_json LIKE ? OR i.queue_code LIKE ? OR i.source_ref_id LIKE ?
-                    OR EXISTS (SELECT 1 FROM sc_issue_5w2h w WHERE w.issue_id=i.id AND (w.what_issue LIKE ? OR w.why_reason LIKE ? OR w.where_scene LIKE ? OR w.root_cause LIKE ? OR w.corrective_action LIKE ?))
-                    OR EXISTS (SELECT 1 FROM sc_issue_note n WHERE n.issue_id=i.id AND n.body LIKE ?))
+                WHERE " . $where . "
                   AND (i.reporter_user_id=" . $uid . " OR i.assignee_user_id=" . $uid . " OR " . ($admin ? '1' : '0') . "
                     OR EXISTS (SELECT 1 FROM sc_issue_participant p WHERE p.issue_id=i.id AND p.user_id=" . $uid . " AND p.active=1)
                     OR EXISTS (SELECT 1 FROM sc_issue_watcher w2 WHERE w2.issue_id=i.id AND w2.user_id=" . $uid . "))
                 ORDER BY i.id DESC LIMIT " . $limit;
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([$like, $like, $like, $like, $like, $like, $like, $like, $like, $like, $like, $like]);
+        $stmt->execute($params);
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
             $meta = array_filter([(string) ($row['priority'] ?? ''), (string) ($row['severity'] ?? ''), (string) ($row['queue_code'] ?? '')], static fn (string $v): bool => $v !== '');
@@ -796,7 +837,8 @@ final class UniversalSearchService
         $admin = (string) ($viewer['role'] ?? '') === 'admin';
         if ($uid < 1) { return []; }
         $like = $this->like($q);
-        $stmt = $this->pdo->prepare("SELECT id,conversation_id,sender_user_id,body,created_at FROM sc_message WHERE body LIKE ? AND (sender_user_id=" . $uid . " OR " . ($admin ? '1' : '0') . ") ORDER BY id DESC LIMIT " . $limit);
+        $bodyExpr = $this->supportsMessagePlain() ? 'COALESCE(body_plain,body)' : 'body';
+        $stmt = $this->pdo->prepare("SELECT id,conversation_id,sender_user_id,body,created_at FROM sc_message WHERE " . $bodyExpr . " LIKE ? AND status NOT IN ('recalled','deleted') AND (sender_user_id=" . $uid . " OR " . ($admin ? '1' : '0') . ") ORDER BY id DESC LIMIT " . $limit);
         $stmt->execute([$like]);
         $out = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {

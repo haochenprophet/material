@@ -807,13 +807,14 @@ final class CuiRouter
             try {
                 $uid = (int) (Auth::id() ?? 0);
                 $repo = new PdoMessagingRepository(Database::pdo());
-                if (!$repo->isMember($conversationId, $uid)) { Cui::json(['ok' => false, 'error' => 'not_found'], 404); return; }
-                $stored = (new CommentMediaStorage(PUBLIC_PATH . '/uploads/messages', '/uploads/messages'))->store($_FILES['file']);
+                if (!$repo->isActiveMember($conversationId, $uid)) { Cui::json(['ok' => false, 'error' => 'not_found'], 404); return; }
+                $stored = (new IssueMediaStorage(PLATFORM_PATH . '/storage/rich-resource'))->store($_FILES['file']);
+                $rid = (new PdoRichResourceRepository(Database::pdo()))->add('conversation', (string) $conversationId, $uid, $stored);
                 Cui::json(['ok' => true, 'data' => [
-                    'id' => 0,
-                    'url' => (string) $stored['url'],
-                    'media_type' => (string) $stored['type'],
-                    'title' => (string) $stored['name'],
+                    'id' => $rid,
+                    'url' => Cui::url('/resources/' . $rid),
+                    'media_type' => (string) $stored['media_type'],
+                    'title' => (string) $stored['title'],
                 ]]);
             } catch (Throwable $e) {
                 Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 422);
@@ -840,12 +841,14 @@ final class CuiRouter
             try {
                 $service = new TaskCenterService(Database::pdo(), Auth::user());
                 if ($service->find($taskKey) === null) { Cui::json(['ok' => false, 'error' => 'not_found'], 404); return; }
-                $stored = (new CommentMediaStorage(PUBLIC_PATH . '/uploads/tasks', '/uploads/tasks'))->store($_FILES['file']);
+                $uid = (int) (Auth::id() ?? 0);
+                $stored = (new IssueMediaStorage(PLATFORM_PATH . '/storage/rich-resource'))->store($_FILES['file']);
+                $rid = (new PdoRichResourceRepository(Database::pdo()))->add('task', $taskKey, $uid, $stored);
                 Cui::json(['ok' => true, 'data' => [
-                    'id' => 0,
-                    'url' => (string) $stored['url'],
-                    'media_type' => (string) $stored['type'],
-                    'title' => (string) $stored['name'],
+                    'id' => $rid,
+                    'url' => Cui::url('/resources/' . $rid),
+                    'media_type' => (string) $stored['media_type'],
+                    'title' => (string) $stored['title'],
                 ]]);
             } catch (Throwable $e) {
                 Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 422);
@@ -898,6 +901,137 @@ final class CuiRouter
                 Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 422);
             }
             return;
+        }
+
+        // ---- 旧版任务/消息公开上传的鉴权兼容垫片（存量 URL 不迁移也可受控） ----
+        if (preg_match('#^/uploads/(tasks|messages)/([A-Za-z0-9/._-]+)$#', $path, $legacy) === 1 && in_array($method, ['GET', 'HEAD'], true)) {
+            if (!Auth::check() || !Database::configured()) { http_response_code(404); return; }
+            $bucket = (string) $legacy[1];
+            $rel = (string) $legacy[2];
+            $uid = (int) (Auth::id() ?? 0);
+            try {
+                $pdo = Database::pdo();
+                if ($bucket === 'tasks') {
+                    if (!Auth::can('issue.view')) { http_response_code(404); return; }
+                    $stmt = $pdo->prepare('SELECT t.task_key FROM sc_task_center_trace_media m JOIN sc_task_center_trace t ON t.id=m.trace_id WHERE m.url=? LIMIT 1');
+                    $stmt->execute(['/uploads/tasks/' . $rel]);
+                    $taskKey = (string) ($stmt->fetchColumn() ?: '');
+                    if ($taskKey === '') { http_response_code(404); return; }
+                    $service = new TaskCenterService($pdo, Auth::user());
+                    if ($service->find($taskKey) === null) { http_response_code(404); return; }
+                } else {
+                    $stmt = $pdo->prepare("SELECT conversation_id FROM sc_message WHERE body LIKE ? LIMIT 1");
+                    $stmt->execute(['%' . '/uploads/messages/' . $rel . '%']);
+                    $conversationId = (int) ($stmt->fetchColumn() ?: 0);
+                    if ($conversationId < 1 || !(new PdoMessagingRepository($pdo))->isActiveMember($conversationId, $uid)) { http_response_code(404); return; }
+                }
+                $baseDir = realpath(PUBLIC_PATH . '/uploads/' . $bucket);
+                $filePath = realpath(PUBLIC_PATH . '/uploads/' . $bucket . '/' . $rel);
+                if ($baseDir === false || $filePath === false || !str_starts_with($filePath, $baseDir . DIRECTORY_SEPARATOR) || !is_file($filePath)) {
+                    http_response_code(404);
+                    return;
+                }
+                $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file($filePath);
+                $inline = str_starts_with($mime, 'image/') || str_starts_with($mime, 'video/') || str_starts_with($mime, 'audio/');
+                $size = filesize($filePath) ?: 0;
+                header('Content-Type: ' . $mime);
+                header('Content-Length: ' . $size);
+                header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . '; filename="' . basename($filePath) . '"');
+                header('Cache-Control: private, max-age=300');
+                header('X-Content-Type-Options: nosniff');
+                if ($method === 'HEAD') { return; }
+                readfile($filePath);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(404);
+                return;
+            }
+        }
+
+        // ---- 通用水印资源鉴权下发（任务 / 会话富文本内联媒体） ----
+        if (preg_match('#^/resources/(\d+)$#', $path, $rm) === 1 && in_array($method, ['GET', 'HEAD'], true)) {
+            if (!Auth::check() || !Database::configured()) { http_response_code(404); return; }
+            try {
+                $pdo = Database::pdo();
+                $resource = (new PdoRichResourceRepository($pdo))->find((int) $rm[1]);
+                if ($resource === null) { http_response_code(404); return; }
+                $uid = (int) (Auth::id() ?? 0);
+                $ownerType = (string) ($resource['owner_type'] ?? '');
+                $ownerId = (string) ($resource['owner_id'] ?? '');
+                if ($ownerType === 'task') {
+                    if (!Auth::can('issue.view')) { http_response_code(404); return; }
+                    $service = new TaskCenterService($pdo, Auth::user());
+                    if ($service->find($ownerId) === null) { http_response_code(404); return; }
+                } elseif ($ownerType === 'conversation') {
+                    $conversationId = (int) $ownerId;
+                    if ($conversationId < 1 || !(new PdoMessagingRepository($pdo))->isActiveMember($conversationId, $uid)) { http_response_code(404); return; }
+                } else {
+                    http_response_code(404);
+                    return;
+                }
+                $storageKey = (string) ($resource['storage_key'] ?? '');
+                $filePath = (new IssueMediaStorage(PLATFORM_PATH . '/storage/rich-resource'))->pathFor($storageKey);
+                if ($filePath === null) { http_response_code(404); return; }
+                $type = (string) ($resource['media_type'] ?? 'file');
+                $mime = (string) ($resource['mime'] ?? '');
+                $inlineTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'video/mp4', 'video/webm', 'audio/mpeg', 'audio/mp4', 'audio/wav', 'audio/x-wav', 'audio/ogg', 'audio/aac', 'audio/webm'];
+                $mime = in_array($mime, $inlineTypes, true) ? $mime : 'application/octet-stream';
+                $size = filesize($filePath) ?: 0;
+                $start = 0;
+                $end = $size > 0 ? $size - 1 : 0;
+                $partial = false;
+                $range = (string) ($_SERVER['HTTP_RANGE'] ?? '');
+                if ($size > 0 && preg_match('/^bytes=(\d*)-(\d*)$/', trim($range), $rm2) === 1) {
+                    if ($rm2[1] === '' && $rm2[2] !== '') {
+                        $suffix = (int) $rm2[2];
+                        if ($suffix > 0) {
+                            $start = max(0, $size - $suffix);
+                            $end = $size - 1;
+                            $partial = true;
+                        }
+                    } else {
+                        if ($rm2[1] !== '') { $start = max(0, (int) $rm2[1]); }
+                        if ($rm2[2] !== '') { $end = min($end, (int) $rm2[2]); }
+                        if ($start <= $end) { $partial = true; }
+                    }
+                }
+                if ($size > 0 && $start >= $size) {
+                    http_response_code(416);
+                    header('Content-Range: bytes */' . $size);
+                    return;
+                }
+                $length = $end - $start + 1;
+                $name = preg_replace('/[\r\n"]/', '', (string) ($resource['title'] ?? 'resource')) ?: 'resource';
+                $ascii = preg_replace('/[^A-Za-z0-9._-]/', '_', $name) ?: 'resource';
+                header('Content-Type: ' . $mime);
+                header('Content-Length: ' . $length);
+                header('Accept-Ranges: bytes');
+                header('Content-Disposition: ' . (in_array($type, ['image', 'video', 'audio'], true) ? 'inline' : 'attachment') . '; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+                header('Cache-Control: private, max-age=300');
+                header('X-Content-Type-Options: nosniff');
+                if ($partial) {
+                    http_response_code(206);
+                    header('Content-Range: bytes ' . $start . '-' . $end . '/' . $size);
+                }
+                if ($method === 'HEAD') { return; }
+                $fp = fopen($filePath, 'rb');
+                if ($fp === false) { http_response_code(500); return; }
+                fseek($fp, $start);
+                $remaining = $length;
+                while ($remaining > 0 && !feof($fp)) {
+                    $chunk = fread($fp, min(1048576, $remaining));
+                    if ($chunk === false) { break; }
+                    echo $chunk;
+                    $remaining -= strlen($chunk);
+                }
+                fclose($fp);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                http_response_code(404);
+                return;
+            }
         }
 
         // ---- 问题多媒体描述：鉴权下发（storage 非 public；支持 Range） ----
@@ -953,6 +1087,7 @@ final class CuiRouter
                     http_response_code(206);
                     header('Content-Range: bytes ' . $start . '-' . $end . '/' . $size);
                 }
+                if ($method === 'HEAD') { return; }
                 $fp = fopen($filePath, 'rb');
                 if ($fp === false) { http_response_code(500); return; }
                 fseek($fp, $start);
@@ -1828,7 +1963,19 @@ final class CuiRouter
                 $rows = $repo->messages($cid, $uid, $after);
                 $repo->markRead($cid, $uid);
                 $out = [];
-                foreach ($rows as $m) { $out[] = ['id' => (int) $m['id'], 'sender_user_id' => (int) $m['sender_user_id'], 'body' => (string) $m['body'], 'created_at' => (string) $m['created_at'], 'mine' => (int) $m['sender_user_id'] === $uid]; }
+                foreach ($rows as $m) {
+                    $status = (string) ($m['status'] ?? 'sent');
+                    $hidden = in_array($status, ['recalled', 'deleted'], true);
+                    $out[] = [
+                        'id' => (int) $m['id'],
+                        'sender_user_id' => (int) $m['sender_user_id'],
+                        'body' => $hidden ? '' : (string) $m['body'],
+                        'body_html' => $hidden ? '' : RichText::html((string) $m['body']),
+                        'status' => $status,
+                        'created_at' => (string) $m['created_at'],
+                        'mine' => (int) $m['sender_user_id'] === $uid,
+                    ];
+                }
                 echo json_encode(['ok' => true, 'data' => $out], JSON_UNESCAPED_UNICODE);
             } catch (Throwable) { http_response_code(400); echo json_encode(['ok' => false, 'error' => 'bad conversation']); }
             return;
@@ -1968,8 +2115,19 @@ final class CuiRouter
                     foreach ($files as $file) { $total += (int) ($file['size'] ?? 0); }
                     if ($total > 62914560) { throw new InvalidArgumentException('单次附件总大小不得超过 60MB'); }
                     $media = [];
-                    $storage = new CommentMediaStorage(PUBLIC_PATH . '/uploads/tasks', '/uploads/tasks');
-                    foreach ($files as $file) { $media[] = $storage->store($file); }
+                    $storage = new IssueMediaStorage(PLATFORM_PATH . '/storage/rich-resource');
+                    $resourceRepo = new PdoRichResourceRepository(Database::pdo());
+                    foreach ($files as $file) {
+                        $stored = $storage->store($file);
+                        $rid = $resourceRepo->add('task', $taskKey, $uid, $stored);
+                        $media[] = [
+                            'type' => (string) $stored['media_type'],
+                            'url' => Cui::url('/resources/' . $rid),
+                            'name' => (string) $stored['title'],
+                            'mime' => (string) $stored['mime'],
+                            'size' => (int) $stored['size'],
+                        ];
+                    }
                     $service->addTrace($taskKey, $uid, $actor, (string) ($_POST['body'] ?? ''), $media !== [] ? 'evidence' : 'note', $media);
                 } else {
                     throw new InvalidArgumentException('未知操作');

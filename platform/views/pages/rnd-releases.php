@@ -129,7 +129,9 @@ foreach ($gateOptions as $gateCode => $gateLabel) {
 }
 echo '</select></div>';
 echo '<div class="filter-group"><span>计划日期</span><input class="input" name="planned_date" type="date"></div>';
-echo '<div class="filter-group"><span>备注</span><textarea class="input" name="notes" rows="2" maxlength="2000" placeholder="发布范围、已知风险、回滚方案"></textarea></div>';
+echo '<div class="filter-group"><span>备注</span>';
+$richName='notes'; $richValue=''; $richPlaceholder='发布范围、已知风险、回滚方案'; $richRows=2; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+echo '</div>';
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '创建发布', 'variant' => 'primary', 'type' => 'submit']) . '</div>';
 echo '</form>';
 echo '</section>';

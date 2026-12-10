@@ -560,7 +560,7 @@ foreach ($exFocusItems as $exFocusKind => $exFocusList) {
         $exFocusRows[] = [
             CuiBadge::render($exFocusKind === 'kill' ? 'KILL' : ($exFocusKind === 'defer' ? 'DEFER' : 'BET'), $exFocusKind === 'kill' ? 'fail' : ($exFocusKind === 'defer' ? 'warn' : 'blue')),
             CuiHtml::e($exFocusProgramId !== '' ? $exProgramLabel($exFocusProgramId) : ($exFocusDisplay !== '' ? $exFocusDisplay : '—')),
-            CuiHtml::e($exFocusReason !== '' ? $exFocusReason : '未记录理由'),
+            RichText::html($exFocusReason !== '' ? $exFocusReason : '未记录理由'),
             CuiHtml::e($exFocusRecommit !== '' ? $exFocusRecommit : '—'),
             CuiHtml::e($exFocusOwner !== '' ? $exFocusOwner : '—'),
         ];
@@ -585,7 +585,9 @@ if ($exCanManage) {
     echo '</select></div>';
     echo '<div class="filter-group"><span>动作</span><select class="input" name="action"><option value="defer">DEFER（延后/重提）</option><option value="kill">KILL（止损终止）</option></select></div>';
     echo '<div class="filter-group"><span>标题</span><input class="input" name="title" maxlength="160" required placeholder="如：平台认证窗口未确认，延后量产"></div>';
-    echo '<div class="filter-group"><span>理由（必填）</span><textarea class="input textarea" name="reason" rows="2" required placeholder="为什么做这个决定"></textarea></div>';
+    echo '<div class="filter-group"><span>理由（必填）</span>';
+$richName='reason'; $richValue=''; $richPlaceholder='为什么做这个决定'; $richRows=2; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+echo '</div>';
     echo '<div class="filter-group"><span>重提条件</span><input class="input" name="revisit_condition" maxlength="300" placeholder="满足什么条件可以重提/复盘"></div>';
     echo '<div class="filter-actions">' . CuiButton::render(['label' => '记录 Kill/Defer', 'variant' => 'primary', 'type' => 'submit']) . '</div>';
     echo '</form></section>';

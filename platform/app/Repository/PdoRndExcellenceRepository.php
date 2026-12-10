@@ -167,7 +167,8 @@ final class PdoRndExcellenceRepository
             throw new InvalidArgumentException('专注动作非法：' . $action);
         }
         $title = $this->requireText($data, 'title', '专注动作标题');
-        $reason = $this->requireText($data, 'reason', '专注动作理由');
+        $reason = RichText::sanitize($this->requireText($data, 'reason', '专注动作理由'), 2000);
+        if (RichText::plainText($reason) === '') { throw new InvalidArgumentException('专注动作理由不能为空'); }
         $revisitCondition = mb_substr($this->optionalText($data, 'revisit_condition'), 0, 500);
         $programId = $this->optionalPositiveId($data['program_id'] ?? null);
         $status = $this->optionalEnum($data, 'status', self::FOCUS_STATUSES, '专注动作状态', 'active');

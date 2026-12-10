@@ -209,6 +209,13 @@ final class PdoMessagingRepository
         return $stmt->fetchColumn() !== false;
     }
 
+    public function isActiveMember(int $conversationId, int $userId): bool
+    {
+        $stmt = $this->pdo->prepare('SELECT 1 FROM sc_conversation_member WHERE conversation_id=? AND user_id=? AND left_at IS NULL');
+        $stmt->execute([$conversationId, $userId]);
+        return $stmt->fetchColumn() !== false;
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function members(int $conversationId): array
     {

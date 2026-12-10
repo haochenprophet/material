@@ -125,7 +125,7 @@ foreach ($files as $f) {
             $action = 'skipped_other';
         }
         $fileLog['statements'][] = ['status' => $action, 'sql' => mb_substr(preg_replace('/\s+/', ' ', $s), 0, 160)];
-        if ($action === 'execute' && $execute) {
+        if (($action === 'execute' || $action === 'alt_generic') && $execute) {
             try { $pdo->exec($s); } catch (Throwable $e) {
                 $fileLog['statements'][count($fileLog['statements']) - 1]['status'] = 'error:' . substr($e->getMessage(), 0, 120);
                 $fileLog['status'] = 'error';
@@ -141,7 +141,7 @@ foreach ($files as $f) {
 $planned = 0; $executed = 0; $exists = 0; $unsafe = 0; $errors = 0;
 foreach ($results['files'] as $f) {
     foreach ($f['statements'] ?? [] as $s) {
-        if ($s['status'] === 'execute') { $execute ? $executed++ : $planned++; }
+        if ($s['status'] === 'execute' || $s['status'] === 'alt_generic') { $execute ? $executed++ : $planned++; }
         elseif ($s['status'] === 'exists') { $exists++; }
         elseif (str_starts_with($s['status'], 'error')) { $errors++; }
         elseif (str_starts_with($s['status'], 'skipped')) { $unsafe++; }

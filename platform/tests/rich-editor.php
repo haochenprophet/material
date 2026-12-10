@@ -55,6 +55,13 @@ $check('消息正文富文本资源', str_contains($messages, 'richOwnerType') &
 $issueNew = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-new.php');
 $check('提报问题页 5W2H/描述富文本', substr_count($issueNew, '$renderNewRich(') >= 7 && !str_contains($issueNew, '<textarea') && str_contains($issueNew, 'rich-editor.js'));
 $check('问题描述富文本保存/渲染', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoIssueRepository.php'), 'RichText::sanitize($description') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php'), 'RichText::html((string) $issue'));
+$rndPages = ['rnd-requirements.php' => 'acceptance_criteria', 'rnd-iterations.php' => 'goal', 'rnd-releases.php' => 'notes', 'rnd-excellence.php' => 'reason'];
+$rndOk = true;
+foreach ($rndPages as $file => $field) {
+    $src = (string) file_get_contents(PLATFORM_PATH . '/views/pages/' . $file);
+    if (!str_contains($src, 'rich-editor.php') || preg_match('/<textarea[^>]*name="' . preg_quote($field, '/') . '"/', $src) === 1) { $rndOk = false; }
+}
+$check('R&D 低风险长文本富文本', $rndOk && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoRndRepository.php'), 'RichText::sanitize') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Repository/PdoRndExcellenceRepository.php'), 'RichText::sanitize'));
 $exportRow = Issue5W2H::exportRow(['issue_no' => 'ISS-1'], ['what_issue' => '<p style="color:#f00">红色</p><script>alert(1)</script>'], []);
 $check('问题 CSV 富文本转纯文本', isset($exportRow[18]) && str_contains((string) $exportRow[18], '红色') && !str_contains((string) $exportRow[18], '<p'));
 $check('任务 Trace 时间线剥离 HTML', !str_contains((string) (TimelineEvent::fromTaskTrace(['entry_type' => 'note', 'body' => '<p>进展</p>', 'created_at' => ''])['description'] ?? ''), '<p>'));

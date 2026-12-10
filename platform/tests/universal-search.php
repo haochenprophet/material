@@ -21,7 +21,7 @@ $pdo->exec("CREATE TABLE sc_material_quality_issue (id INTEGER PRIMARY KEY AUTOI
 $pdo->exec("CREATE TABLE sc_demand_notification (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, rfq_no TEXT, notice_type TEXT, title TEXT, message TEXT, status TEXT)");
 $pdo->exec("CREATE TABLE api_token (id INTEGER PRIMARY KEY AUTOINCREMENT, client_name TEXT, scopes_json TEXT, status TEXT)");
 $pdo->exec("CREATE TABLE sc_service_ticket (id INTEGER PRIMARY KEY AUTOINCREMENT, ticket_no TEXT, subject TEXT, description TEXT, status TEXT, priority TEXT, user_id INTEGER, assignee_user_id INTEGER)");
-$pdo->exec("CREATE TABLE sc_message (id INTEGER PRIMARY KEY AUTOINCREMENT, conversation_id TEXT, sender_user_id INTEGER, body TEXT, created_at TEXT)");
+$pdo->exec("CREATE TABLE sc_message (id INTEGER PRIMARY KEY AUTOINCREMENT, conversation_id TEXT, sender_user_id INTEGER, body TEXT, status TEXT DEFAULT 'sent', created_at TEXT)");
 $pdo->exec("CREATE TABLE commission_rule (id INTEGER PRIMARY KEY AUTOINCREMENT, rule_key TEXT, category_id TEXT, rate REAL, status TEXT, note TEXT)");
 $pdo->exec("CREATE TABLE sc_service_charge (id INTEGER PRIMARY KEY AUTOINCREMENT, charge_no TEXT, order_no TEXT, charge_type TEXT, amount REAL, status TEXT, note TEXT)");
 $pdo->exec("CREATE TABLE merchant_kyc (id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER, legal_name TEXT, license_no TEXT, tax_no TEXT, status TEXT)");
@@ -43,7 +43,7 @@ $pdo->exec("CREATE TABLE sc_seller_order_read (id INTEGER PRIMARY KEY AUTOINCREM
 $pdo->exec("CREATE TABLE sc_universal_search_event (id INTEGER PRIMARY KEY AUTOINCREMENT, query_text TEXT, scope TEXT, event_type TEXT NOT NULL DEFAULT 'search', result_id TEXT NOT NULL DEFAULT '', result_count INTEGER, viewer_role TEXT, latency_ms REAL, created_at TEXT)");
 $pdo->exec("CREATE TABLE event_log (id INTEGER PRIMARY KEY AUTOINCREMENT, event_type TEXT, aggregate_type TEXT, aggregate_id TEXT, occurred_at TEXT)");
 $pdo->exec("CREATE TABLE sc_issue_5w2h (issue_id INTEGER, what_issue TEXT, why_reason TEXT, where_scene TEXT, root_cause TEXT, corrective_action TEXT)");
-$pdo->exec("CREATE TABLE sc_issue_note (issue_id INTEGER, body TEXT)");
+$pdo->exec("CREATE TABLE sc_issue_note (issue_id INTEGER, body TEXT, note_type TEXT DEFAULT 'public')");
 $pdo->exec("CREATE TABLE sc_issue_participant (issue_id INTEGER, user_id INTEGER, active INTEGER)");
 $pdo->exec("CREATE TABLE sc_issue_watcher (issue_id INTEGER, user_id INTEGER)");
 $pdo->exec("CREATE TABLE sc_inventory_lot (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER, material_part TEXT, material_name TEXT, warehouse TEXT, lot_no TEXT, quantity REAL, reserved REAL, status TEXT)");
@@ -71,7 +71,7 @@ $pdo->exec("INSERT INTO invoice (invoice_no,title,tax_no,status,amount,currency)
 $pdo->exec("INSERT INTO sc_demand_settlement (settlement_no,bill_no,seller_name,status,net_amount) VALUES ('SET-1','BILL-1','华强北连接器','paid',800)");
 $pdo->exec("INSERT INTO sc_inventory_summary (material_part,warehouse,quantity,available,updated_at) VALUES ('PART-INV','WH-1',100,80,'2026-12-01')");
 $pdo->exec("INSERT INTO sc_issue_5w2h (issue_id,what_issue,why_reason,where_scene,root_cause,corrective_action) VALUES (1,'CONNECTOR batch','solder','SMT','CONNECTOR root cause','reflow')");
-$pdo->exec("INSERT INTO sc_issue_note (issue_id,body) VALUES (1,'CONNECTOR note')");
+$pdo->exec("INSERT INTO sc_issue_note (issue_id,body,note_type) VALUES (1,'CONNECTOR note','public')");
 $pdo->exec("INSERT INTO sc_issue_participant (issue_id,user_id,active) VALUES (1,9,1)");
 $pdo->exec("INSERT INTO sc_issue_watcher (issue_id,user_id) VALUES (1,8)");
 $pdo->exec("INSERT INTO sc_inventory_summary (material_part,warehouse,quantity,reserved,available,stock_value,updated_at) VALUES ('CONNECTOR-INV','WH-2',100,10,90,1000,'2026-12-01')");
@@ -102,7 +102,7 @@ $pdo->exec("INSERT INTO sc_seller_order_read (seller_id,order_no,status,total,bu
 $pdo->exec("INSERT INTO event_log (event_type,aggregate_type,aggregate_id,occurred_at) VALUES ('连接器审计','rfq','RFQ-A','2026-12-01')");
 $pdo->exec("INSERT INTO api_token (client_name,scopes_json,status) VALUES ('连接器集成','[\"read\"]','active')");
 $pdo->exec("INSERT INTO sc_service_ticket (ticket_no,subject,description,status,priority,user_id,assignee_user_id) VALUES ('T-1','连接器售后','连接器损坏','open','high',7,8)");
-$pdo->exec("INSERT INTO sc_message (conversation_id,sender_user_id,body,created_at) VALUES ('C-1',7,'连接器报价已发','2026-12-01')");
+$pdo->exec("INSERT INTO sc_message (conversation_id,sender_user_id,body,status,created_at) VALUES ('C-1',7,'连接器报价已发','sent','2026-12-01')");
 $pdo->exec("INSERT INTO commission_rule (rule_key,category_id,rate,status,note) VALUES ('连接器佣金','connector',0.03,'active','连接器')");
 $pdo->exec("INSERT INTO sc_service_charge (charge_no,order_no,charge_type,amount,status,note) VALUES ('CH-1','SO-1','连接器服务费',10,'billed','连接器')");
 $pdo->exec("INSERT INTO merchant_kyc (store_id,legal_name,license_no,tax_no,status) VALUES (1,'连接器商家','LIC-1','TAX-1','approved')");

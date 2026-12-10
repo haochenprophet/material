@@ -92,7 +92,7 @@ echo '<p class="hint">联系买家/卖家：填写对方用户 ID，选择“一
       if(!j.ok || !Array.isArray(j.data)) return;
       for(const m of j.data){
         if(m.id<=last) continue;
-        const d=document.createElement('div'); d.className='msg-bubble'+(m.mine?' msg-mine':''); d.innerHTML='<span>用户 #'+m.sender_user_id+' · '+esc(m.created_at)+'</span><p>'+esc(m.body).replace(/\n/g,'<br>')+'</p>';
+        const d=document.createElement('div'); d.className='msg-bubble'+(m.mine?' msg-mine':''); const hidden=(m.status==='recalled'||m.status==='deleted'); const bodyHtml=hidden?'[消息已撤回或删除]':(m.body_html||''); d.innerHTML='<span>用户 #'+m.sender_user_id+' · '+esc(m.created_at)+'</span><div class="msg-body">'+bodyHtml+'</div>';
         thread.appendChild(d); last=m.id; thread.dataset.last=String(last); thread.scrollTop=thread.scrollHeight;
       }
     } catch(e){}

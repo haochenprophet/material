@@ -99,6 +99,7 @@ API 说明见 [`docs/API.md`](docs/API.md)；店铺 API 见 [`docs/STORE-OVERVIE
 
 - [`docs/ISSUE-MEDIA-DESIGN.md`](docs/ISSUE-MEDIA-DESIGN.md)
 - [`docs/RICH-INPUT-INVENTORY.md`](docs/RICH-INPUT-INVENTORY.md)
+- [`docs/RICH-RESOURCE-AUTH.md`](docs/RICH-RESOURCE-AUTH.md)
 - [`docs/RICH-EDITOR-FINAL-ACCEPTANCE.md`](docs/RICH-EDITOR-FINAL-ACCEPTANCE.md)
 - [`docs/RELEASE-NOTES-v3.77.0.md`](docs/RELEASE-NOTES-v3.77.0.md)\n- [`docs/RELEASE-NOTES-v3.76.0.md`](docs/RELEASE-NOTES-v3.76.0.md)\n- [`docs/RELEASE-NOTES-v3.75.0.md`](docs/RELEASE-NOTES-v3.75.0.md)
 

@@ -3,7 +3,7 @@
     "version": "3.77.0",
     "release": "git-ai-test-v3.77.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T16:55:04+08:00",
+    "generated_at": "2026-12-10T17:27:36+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -27,9 +27,9 @@
             "mtime": "2026-12-10T00:14:54+08:00"
         },
         "README.md": {
-            "size": 6144,
-            "sha256": "7cf9158b9db72e781a2989cf9b29b0b47094ae058cc7b44405f3ed06d9b7fd40",
-            "mtime": "2026-12-10T16:54:59+08:00"
+            "size": 6205,
+            "sha256": "26461748dae1a5d2acef6b90f5714a625df3a3e6926f57bca03b9bbbd87bc89d",
+            "mtime": "2026-12-10T17:27:17+08:00"
         },
         "VERSION": {
             "size": 6,
@@ -667,9 +667,9 @@
             "mtime": "2026-11-26T18:43:55+08:00"
         },
         "app/Data/RichText.php": {
-            "size": 8269,
-            "sha256": "18974486884c47c378bb0a50bc742866e8ab31a8209cd90bd3e7f845e5468c76",
-            "mtime": "2026-12-10T16:40:17+08:00"
+            "size": 8786,
+            "sha256": "36918d4f69c132f3ace06896c0c1332515989941127e06817d8437c5c6cf4b6c",
+            "mtime": "2026-12-10T17:25:27+08:00"
         },
         "app/Data/RndClaimVerification.php": {
             "size": 2521,
@@ -2102,9 +2102,9 @@
             "mtime": "2026-12-09T04:05:37+08:00"
         },
         "app/Domain/UniversalSearchService.php": {
-            "size": 71848,
-            "sha256": "2ba7e94197b8566b45742e6fe9a0030fdfc9040e415ba216058111f369385a11",
-            "mtime": "2026-12-10T16:26:38+08:00"
+            "size": 73620,
+            "sha256": "8454d1505191c17cf1874081389fbe4527bef9322b53a105cbc9e93dcd1f1411",
+            "mtime": "2026-12-10T17:26:31+08:00"
         },
         "app/Domain/ViewportBudget.php": {
             "size": 2457,
@@ -2337,9 +2337,9 @@
             "mtime": "2026-12-10T14:53:56+08:00"
         },
         "app/Repository/PdoIssueRepository.php": {
-            "size": 83503,
-            "sha256": "e1ec8506da8629137a48c980731b9b5583463214d9dc3557e04b539ae590d8e2",
-            "mtime": "2026-12-10T16:26:42+08:00"
+            "size": 84072,
+            "sha256": "fbe8778ef187b21b6185ff8cd85373c1e95823764564a74750d7978fc9cfec50",
+            "mtime": "2026-12-10T17:15:57+08:00"
         },
         "app/Repository/PdoLaptopNpiRepository.php": {
             "size": 50973,
@@ -2412,9 +2412,9 @@
             "mtime": "2026-11-29T05:17:24+08:00"
         },
         "app/Repository/PdoMessagingRepository.php": {
-            "size": 12893,
-            "sha256": "d35974081b78bf4f5ad0e5d120233776da95919674af77a712ce417ce9c97c60",
-            "mtime": "2026-12-10T15:18:29+08:00"
+            "size": 13215,
+            "sha256": "f4f9376c43d72a233d96764623ad1bb90535b4c4fd48ea7b8d6471b29dbbcf62",
+            "mtime": "2026-12-10T17:25:04+08:00"
         },
         "app/Repository/PdoMultiWarehouseRepository.php": {
             "size": 23901,
@@ -2501,10 +2501,15 @@
             "sha256": "c14211ef2090710c16aec29cb29b27392cb48f7136f06bdeb36609277805883d",
             "mtime": "2026-11-30T10:40:27+08:00"
         },
+        "app/Repository/PdoRichResourceRepository.php": {
+            "size": 2080,
+            "sha256": "5bcbae21230cb94a1e5d42c20cf11f58029ed0940bba9ac0045b913abcd6983b",
+            "mtime": "2026-12-10T17:11:35+08:00"
+        },
         "app/Repository/PdoRndExcellenceRepository.php": {
-            "size": 48656,
-            "sha256": "75455fb9b536c379eeef8a5bb61d1583dd05d2918963f9fc3d5206fb15e881c5",
-            "mtime": "2026-12-09T00:46:25+08:00"
+            "size": 48805,
+            "sha256": "cb3acaa87b74251db043e6ab9ace01e217857f616ae4911bbff5372cb4db5237",
+            "mtime": "2026-12-10T17:21:47+08:00"
         },
         "app/Repository/PdoRndFunctionMatrixRepository.php": {
             "size": 20503,
@@ -2517,9 +2522,9 @@
             "mtime": "2026-12-09T13:12:03+08:00"
         },
         "app/Repository/PdoRndRepository.php": {
-            "size": 32211,
-            "sha256": "52c8598fab08baa11249021b88c27422614ad5e9d8489735ebdcf446f93d87fe",
-            "mtime": "2026-12-07T11:26:48+08:00"
+            "size": 32327,
+            "sha256": "5e3a4c2ca8f825b4c2d03bce665c0d400b30facaa1f02ff5dd405826030de468",
+            "mtime": "2026-12-10T17:21:47+08:00"
         },
         "app/Repository/PdoRollbackDrillRepository.php": {
             "size": 23996,
@@ -2647,9 +2652,9 @@
             "mtime": "2026-12-09T04:24:50+08:00"
         },
         "app/Router.php": {
-            "size": 494410,
-            "sha256": "b461fdc7e712084b791b2b7ee560c457ee4b4184e82ca4d356b7aaa8f4ad2f79",
-            "mtime": "2026-12-10T15:18:55+08:00"
+            "size": 503751,
+            "sha256": "0a9a6e529bb31e42fdc091a78f7f3a2daf0691e5fcdcfe3ca27a196b40c07c54",
+            "mtime": "2026-12-10T17:26:01+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -2997,9 +3002,9 @@
             "mtime": "2026-11-27T12:02:44+08:00"
         },
         "bin/db-migrations-apply.php": {
-            "size": 7667,
-            "sha256": "6501718aed130debcee701ff0a82ea5985a9f8631495135cff5406c161ab3cb1",
-            "mtime": "2026-11-27T14:24:37+08:00"
+            "size": 7732,
+            "sha256": "620cb9896b5fbba2b5abe3b995757c342f5ac6ee5be6c0781fada1199047e956",
+            "mtime": "2026-12-10T17:24:02+08:00"
         },
         "bin/db-opt-mark.php": {
             "size": 1155,
@@ -3352,9 +3357,9 @@
             "mtime": "2026-11-25T14:36:00+08:00"
         },
         "bin/release-check.php": {
-            "size": 30125,
-            "sha256": "8a351a69e7e0a7cc44eb7d27b14c5389a9d53400220cd24a6c92eee4afdf9ad3",
-            "mtime": "2026-12-10T14:54:39+08:00"
+            "size": 30192,
+            "sha256": "039beacd789f96d09a70bf35b07f45669738d113a605c06d7ee0fbe9740b5956",
+            "mtime": "2026-12-10T17:12:43+08:00"
         },
         "bin/release-evidence.php": {
             "size": 2123,
@@ -4441,6 +4446,21 @@
             "sha256": "7da4411674aa77c1f6a469d75c03032042e368f3b1c055ae10f92d748597aea1",
             "mtime": "2026-12-10T14:50:04+08:00"
         },
+        "database/149_rich_resource.sql": {
+            "size": 675,
+            "sha256": "228aa955f57627cf0cfbce0e54b964711514b17716b5eb9e724184ebbeeb478e",
+            "mtime": "2026-12-10T17:11:34+08:00"
+        },
+        "database/150_rich_text_plain.sql": {
+            "size": 1946,
+            "sha256": "42b647925d3305d2d669de8dd445152c736dafc19640c2ea6205b764b4a30365",
+            "mtime": "2026-12-10T17:14:51+08:00"
+        },
+        "database/151_rich_text_widen.sql": {
+            "size": 758,
+            "sha256": "1c1a9795df68eb0d734afed066d1eb2749f5e0e75381d17f87829ace94576a7d",
+            "mtime": "2026-12-10T17:23:33+08:00"
+        },
         "database/README.md": {
             "size": 371,
             "sha256": "11ee814d99bb89c1e63eefd5f41f0834a0ebad92b0ad592b612791965229c727",
@@ -5062,9 +5082,9 @@
             "mtime": "2026-11-26T09:57:16+08:00"
         },
         "deploy/nginx-material.conf": {
-            "size": 1462,
-            "sha256": "6de1930c226d77e80274ec098e96cae715ded91af5844b992424014ca72fabad",
-            "mtime": "2026-11-26T21:11:46+08:00"
+            "size": 1683,
+            "sha256": "ee23385d904944b5628f948e0b2912f81f5e324de567b85439490bec278cf2f3",
+            "mtime": "2026-12-10T17:26:01+08:00"
         },
         "deploy/nginx.conf.example": {
             "size": 1781,
@@ -6797,9 +6817,14 @@
             "mtime": "2026-12-10T16:41:57+08:00"
         },
         "docs/RICH-INPUT-INVENTORY.md": {
-            "size": 4151,
-            "sha256": "b831a0c1293b49fcab1bbbcf5b53aef944f2876e90e8489257be72fc86051ea1",
-            "mtime": "2026-12-10T15:20:01+08:00"
+            "size": 4919,
+            "sha256": "c1dd7ecb76c65e82375315594dc17f0ce56e4557d866afe8a588aff8c3505597",
+            "mtime": "2026-12-10T17:27:26+08:00"
+        },
+        "docs/RICH-RESOURCE-AUTH.md": {
+            "size": 2628,
+            "sha256": "080bb3895f5f316cc63b83941635ac8332e1e7129a42d2c4c53d4c5d9e4aa3f2",
+            "mtime": "2026-12-10T17:27:17+08:00"
         },
         "docs/RISK-CONTROL.md": {
             "size": 4875,
@@ -7179,7 +7204,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-10T16:49:53+08:00"
+            "mtime": "2026-12-10T16:56:10+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -8852,9 +8877,9 @@
             "mtime": "2026-11-28T22:34:52+08:00"
         },
         "framework/CuiLayout.php": {
-            "size": 7355,
-            "sha256": "7827cd134cde4cd23a4d6a1e823e618c11532d0bcfca3ccdab73e41d49518278",
-            "mtime": "2026-12-07T11:08:34+08:00"
+            "size": 7453,
+            "sha256": "c83f2e513979dc2f1b93a00f77bf615cb58abb78d390fb2c3060b390fb4bb49c",
+            "mtime": "2026-12-10T17:22:58+08:00"
         },
         "framework/CuiPage.php": {
             "size": 1046,
@@ -9207,9 +9232,9 @@
             "mtime": "2026-12-10T15:56:46+08:00"
         },
         "public/.htaccess": {
-            "size": 138,
-            "sha256": "6737e9da51d830872bcb5f10a97488e7ebb364a57650f58255e918e0138c48a3",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 195,
+            "sha256": "3a43b5056f067b47ce1e9c20f9d63950dda4029cca9c4bd564e79fdce7f49a99",
+            "mtime": "2026-12-10T17:26:01+08:00"
         },
         "public/assets/css/app-extra.css": {
             "size": 171939,
@@ -9347,9 +9372,9 @@
             "mtime": "2026-11-26T22:17:05+08:00"
         },
         "public/router.php": {
-            "size": 406,
-            "sha256": "ec558c1dcfa53839ec5b1379de4c217f6b23b48a76e572bc269e47775e945b41",
-            "mtime": "2026-11-25T10:50:22+08:00"
+            "size": 520,
+            "sha256": "6601a8d44fecd50a3131fbb658546980565ae87fd9b1fc80da6a6fdde89f6e64",
+            "mtime": "2026-12-10T17:26:01+08:00"
         },
         "public/sw.js": {
             "size": 795,
@@ -10582,9 +10607,14 @@
             "mtime": "2026-11-28T18:44:26+08:00"
         },
         "tests/rich-editor.php": {
-            "size": 8452,
-            "sha256": "cdd156ef51e1060ff45ca17157fe4e76d85fcc4d6e59319e2b15c5e921732974",
-            "mtime": "2026-12-10T16:40:20+08:00"
+            "size": 9207,
+            "sha256": "61c052ec866c641feb6a2980c747c572c35e09bbffe7d043e938193a2a1efb7a",
+            "mtime": "2026-12-10T17:26:21+08:00"
+        },
+        "tests/rich-resource.php": {
+            "size": 4491,
+            "sha256": "d68bf4f23a9c10f56205d88f8635b6ddf58b5265774e2fa6a45676138142cc59",
+            "mtime": "2026-12-10T17:26:13+08:00"
         },
         "tests/rnd-authz-plan.php": {
             "size": 1977,
@@ -11767,9 +11797,9 @@
             "mtime": "2026-11-27T10:34:54+08:00"
         },
         "tests/universal-search.php": {
-            "size": 34221,
-            "sha256": "5ee8ad57283e9a122abcb7c3ed78ae8de4f1e79326b78f344775ff6adc939186",
-            "mtime": "2026-12-09T14:21:17+08:00"
+            "size": 34315,
+            "sha256": "1f968e5d4493af51db13b41f9f86e9c091ba32b0eafbe6e181ee3732941d4af2",
+            "mtime": "2026-12-10T17:26:47+08:00"
         },
         "tests/upload-security.php": {
             "size": 2182,
@@ -12442,9 +12472,9 @@
             "mtime": "2026-12-10T11:59:26+08:00"
         },
         "views/pages/messages.php": {
-            "size": 11087,
-            "sha256": "5ef531f7d1e96308c88b2fb8ea3496b3dc703234a0cfa04e50867edf9eb2c457",
-            "mtime": "2026-12-10T15:18:51+08:00"
+            "size": 11212,
+            "sha256": "791dace594d5b2c30c3f99b711d0862713d1f225c8c23ed0da2250a341ef0836",
+            "mtime": "2026-12-10T17:25:18+08:00"
         },
         "views/pages/ops-capacity.php": {
             "size": 3758,
@@ -12512,9 +12542,9 @@
             "mtime": "2026-12-08T09:56:51+08:00"
         },
         "views/pages/rnd-excellence.php": {
-            "size": 82105,
-            "sha256": "2075d3082c92f4af3e5732b5f2bbea4034ec82c36e61fdb952edd91ba0709722",
-            "mtime": "2026-12-10T11:49:20+08:00"
+            "size": 82232,
+            "sha256": "a00971b4bc79425050eef66522c07da7c291d25fb18fd96ac027fc5126707b65",
+            "mtime": "2026-12-10T17:23:01+08:00"
         },
         "views/pages/rnd-final-items.php": {
             "size": 12544,
@@ -12532,9 +12562,9 @@
             "mtime": "2026-12-07T14:57:58+08:00"
         },
         "views/pages/rnd-iterations.php": {
-            "size": 11161,
-            "sha256": "5b01404e3db2ae25d534802a34f4c404c6d71ef416c498f3dbf84b3dacfd33c3",
-            "mtime": "2026-12-07T11:28:18+08:00"
+            "size": 11289,
+            "sha256": "b5d44e7eb6abf02cde729cfba312e4f4084b3c75a15ad676c27572951a8be3b4",
+            "mtime": "2026-12-10T17:23:01+08:00"
         },
         "views/pages/rnd-metrics.php": {
             "size": 12411,
@@ -12562,14 +12592,14 @@
             "mtime": "2026-12-09T12:00:34+08:00"
         },
         "views/pages/rnd-releases.php": {
-            "size": 11575,
-            "sha256": "a82a76ba6f343465543c1b07cebbd7b1760fcb78ec2aedf259ec3928079f8219",
-            "mtime": "2026-12-07T11:28:18+08:00"
+            "size": 11700,
+            "sha256": "299265162edddecda4a678d74e7fa276c47d696a27232bcb936f02ba38b28b05",
+            "mtime": "2026-12-10T17:23:01+08:00"
         },
         "views/pages/rnd-requirements.php": {
-            "size": 11580,
-            "sha256": "3de5e11b6e1cd696429911858e054d85aa313eb8a5cf5831fab6be2fedd7d3bb",
-            "mtime": "2026-12-07T11:28:18+08:00"
+            "size": 11705,
+            "sha256": "519e2b48d6cc28d365ba76b9c592501d9ca83b9adc4278314bb44343e92b79e5",
+            "mtime": "2026-12-10T17:23:01+08:00"
         },
         "views/pages/rnd.php": {
             "size": 35380,

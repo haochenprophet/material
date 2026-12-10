@@ -176,7 +176,9 @@ foreach ($priorityOptions as $priorityCode => $priorityLabel) {
 echo '</select></div>';
 echo '<div class="filter-group"><span>负责人</span><input class="input" name="owner" maxlength="80" placeholder="负责人姓名"></div>';
 echo '<div class="filter-group"><span>估算点数</span><input class="input" name="estimate_points" type="number" min="0" step="0.5" value="3"></div>';
-echo '<div class="filter-group"><span>验收标准</span><textarea class="input" name="acceptance_criteria" rows="2" maxlength="2000" placeholder="可验证的验收口径"></textarea></div>';
+echo '<div class="filter-group"><span>验收标准</span>';
+$richName='acceptance_criteria'; $richValue=''; $richPlaceholder='可验证的验收口径'; $richRows=2; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+echo '</div>';
 echo '<div class="filter-group"><span>截止日期</span><input class="input" name="due_date" type="date"></div>';
 echo '<div class="filter-actions">' . CuiButton::render(['label' => '创建需求', 'variant' => 'primary', 'type' => 'submit']) . '</div>';
 echo '</form>';
