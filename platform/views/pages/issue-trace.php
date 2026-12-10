@@ -32,6 +32,7 @@ echo CuiPageHeader::render([
     'title' => '问题追踪 · ' . (string) $issue['issue_no'],
     'subtitle' => (string) $issue['title'] . ' · ' . $issue['status_label'] . ' · 以表格追踪行动项、决策、风险与证据，支持在线编辑。',
     'actions' => [
+        CuiButton::render(['label' => '下载', 'icon' => 'file', 'href' => '/issues/' . $issueId . '/trace.csv']),
         CuiButton::render(['label' => '问题详情', 'href' => '/issues/' . $issueId]),
         CuiButton::render(['label' => '追踪与闭环', 'href' => '/issues/' . $issueId . '/track']),
         CuiButton::render(['label' => '所有问题追踪', 'href' => '/issues/trace']),
