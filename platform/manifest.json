@@ -3,7 +3,7 @@
     "version": "3.72.0",
     "release": "git-ai-test-v3.72.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T11:50:24+08:00",
+    "generated_at": "2026-12-10T11:52:11+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -957,9 +957,9 @@
             "mtime": "2026-11-25T23:04:58+08:00"
         },
         "app/Data/TimelineEvent.php": {
-            "size": 7030,
-            "sha256": "338c44344c9447ccf506031ee3fdda5c2092320833ad89b4e0772ba70be42a63",
-            "mtime": "2026-12-10T11:49:10+08:00"
+            "size": 7777,
+            "sha256": "b65dd777f31474eab02a6febd34e9b8a8a07533887086010290f0fe32894320e",
+            "mtime": "2026-12-10T11:51:34+08:00"
         },
         "app/Data/TradeRiskApi.php": {
             "size": 7872,
@@ -2007,9 +2007,9 @@
             "mtime": "2026-11-25T10:50:22+08:00"
         },
         "app/Domain/StoreManagementService.php": {
-            "size": 47642,
-            "sha256": "f3933ee0c2545fbdf6a7cd627f8df4c38297e77fff1dce4b3d0372d52d86bcfe",
-            "mtime": "2026-12-10T00:00:08+08:00"
+            "size": 51170,
+            "sha256": "1b301babeeb1ad02c7c0e4030d91cf71c18c756038f006f571d2339395ffe3ea",
+            "mtime": "2026-12-10T11:50:58+08:00"
         },
         "app/Domain/StoreProductDirectoryService.php": {
             "size": 10099,
@@ -8407,14 +8407,14 @@
             "mtime": "2026-11-26T17:02:52+08:00"
         },
         "docs/TIMELINE-APPLICATION-MATRIX.md": {
-            "size": 4521,
-            "sha256": "4c2f4fd43ca079d057d435ddcd56049213933f49b8e1e97c651e8348ce88105a",
-            "mtime": "2026-12-10T11:50:09+08:00"
+            "size": 4746,
+            "sha256": "50aa327b50bf44f7f3133ee784725546fb50a2ae679f91e157a1431644827e26",
+            "mtime": "2026-12-10T11:51:52+08:00"
         },
         "docs/TIMELINE-DESIGN.md": {
-            "size": 3649,
-            "sha256": "d3d29f14118e0e2a853f1c7eb65efebd0163466f589a897a66d78472a276daf1",
-            "mtime": "2026-12-10T11:35:34+08:00"
+            "size": 3732,
+            "sha256": "898afd0d25a18c5e24596cb8dee9fa1cf664689a7bead7cb4a6912cd69ccfbd9",
+            "mtime": "2026-12-10T11:52:08+08:00"
         },
         "docs/TRACEABILITY.md": {
             "size": 75604,
@@ -11612,9 +11612,9 @@
             "mtime": "2026-11-28T22:46:10+08:00"
         },
         "tests/timeline.php": {
-            "size": 4801,
-            "sha256": "dcf0c75a37968268ead9dfac19afa125e95785fbdb99749b0ad980042f0092b8",
-            "mtime": "2026-12-10T11:50:09+08:00"
+            "size": 5162,
+            "sha256": "9dfde2c72957f7cc875f7c652049283efbcfd12cb1f35b0542c03a0b89e32a2a",
+            "mtime": "2026-12-10T11:51:58+08:00"
         },
         "tests/trade-closed-loop.php": {
             "size": 3073,
@@ -12092,9 +12092,9 @@
             "mtime": "2026-11-29T10:55:51+08:00"
         },
         "views/pages/detail.php": {
-            "size": 33572,
-            "sha256": "1c4c0d1ea61ea0b946d399edde8515d9ffbe28805cc54b5ab17fb874076bc1a2",
-            "mtime": "2026-11-28T22:01:50+08:00"
+            "size": 34356,
+            "sha256": "d6dba0c8db43b4c43cb4758e62b8bc1ce9089d0fd915523d8f948dc7bc0a7d6f",
+            "mtime": "2026-12-10T11:51:44+08:00"
         },
         "views/pages/developers.php": {
             "size": 4334,
@@ -12552,9 +12552,9 @@
             "mtime": "2026-12-09T21:23:37+08:00"
         },
         "views/pages/store-management.php": {
-            "size": 29851,
-            "sha256": "a6d18063ea279b6e41063f8d11da97f776fc323a36835e5d6714e1a33957a49a",
-            "mtime": "2026-12-09T23:55:23+08:00"
+            "size": 30252,
+            "sha256": "845dfc39acb7ad8eaa572810044b91d3e3eeb30b98f617a64b595a7413c5dfdc",
+            "mtime": "2026-12-10T11:50:58+08:00"
         },
         "views/pages/store-orders.php": {
             "size": 3736,

@@ -729,6 +729,38 @@ final class StoreManagementService
         return ['badges' => $this->trustBadges($store), 'tags' => $this->serviceTags($store)];
     }
 
+    /** @return array<int,array<string,mixed>> 店铺动态时间线（订单/售后/物流/评价/公告/活动）。 */
+    public function activityTimeline(int $storeId, int $limit = 20): array
+    {
+        $events = [];
+        try {
+            foreach ($this->orders($storeId, '', 20) as $order) {
+                $events[] = ['at' => (string) ($order['created_at'] ?? ''), 'title' => '订单 ' . (string) ($order['order_no'] ?? '') . ' · ' . (string) ($order['status'] ?? ''), 'type' => '订单', 'tone' => (string) ($order['status'] ?? '') === 'completed' ? 'ok' : 'info', 'href' => '/orders/' . rawurlencode((string) ($order['order_no'] ?? '')), 'meta' => ['¥' . number_format((float) ($order['total'] ?? 0), 2)]];
+            }
+            foreach ($this->afterSales($storeId, '', 10) as $case) {
+                $events[] = ['at' => (string) ($case['created_at'] ?? ''), 'title' => '售后 ' . (string) ($case['case_no'] ?? '') . ' · ' . (string) ($case['type'] ?? ''), 'type' => '售后', 'tone' => in_array((string) ($case['status'] ?? ''), ['refunded', 'closed'], true) ? 'ok' : 'warn', 'href' => '/buyer/after-sales?case_no=' . rawurlencode((string) ($case['case_no'] ?? '')), 'meta' => ['¥' . number_format((float) ($case['amount'] ?? 0), 2), (string) ($case['status'] ?? '')]];
+            }
+            foreach ($this->shipments($storeId, 10) as $shipment) {
+                $at = (string) ($shipment['delivered_at'] ?? '') !== '' ? (string) $shipment['delivered_at'] : (string) ($shipment['shipped_at'] ?? '');
+                $events[] = ['at' => $at, 'title' => '物流 ' . (string) ($shipment['shipment_no'] ?? '') . ' · ' . (string) ($shipment['status'] ?? ''), 'type' => '物流', 'tone' => in_array((string) ($shipment['status'] ?? ''), ['delivered', 'signed'], true) ? 'ok' : 'info', 'href' => '/orders/' . rawurlencode((string) ($shipment['order_no'] ?? '')), 'meta' => [(string) ($shipment['carrier'] ?? ''), (string) ($shipment['tracking_no'] ?? '')]];
+            }
+            foreach ($this->reviews($storeId, 10) as $review) {
+                $events[] = ['at' => (string) ($review['created_at'] ?? ''), 'title' => '评价 · ★' . (int) ($review['rating'] ?? 0), 'description' => (string) ($review['content'] ?? ''), 'actor' => (string) ($review['author_name'] ?? ''), 'type' => '评价', 'tone' => (int) ($review['rating'] ?? 0) >= 4 ? 'ok' : 'warn'];
+            }
+            foreach ($this->announcements($storeId, 5) as $announcement) {
+                $events[] = ['at' => (string) ($announcement['published_at'] ?? ''), 'title' => '公告 · ' . (string) ($announcement['title'] ?? ''), 'type' => '公告', 'tone' => (string) ($announcement['status'] ?? '') === 'active' ? 'info' : 'muted'];
+            }
+            foreach ($this->promotions($storeId, false, 5) as $promotion) {
+                $events[] = ['at' => (string) ($promotion['created_at'] ?? ''), 'title' => '活动 · ' . (string) ($promotion['title'] ?? ''), 'type' => '活动', 'tone' => (string) ($promotion['status'] ?? '') === 'active' ? 'ok' : 'muted', 'meta' => [(string) ($promotion['benefit'] ?? '')]];
+            }
+        } catch (Throwable) {
+            return [];
+        }
+        $events = array_values(array_filter($events, static fn (array $event): bool => (string) ($event['at'] ?? '') !== ''));
+        usort($events, static fn (array $a, array $b): int => strtotime((string) $b['at']) <=> strtotime((string) $a['at']));
+        return array_slice($events, 0, max(1, min(50, $limit)));
+    }
+
     /** @return array<int,array<string,mixed>> */
     public function announcements(int $storeId, int $limit = 10): array    {
         try {

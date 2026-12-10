@@ -476,6 +476,19 @@ if ($dbProduct !== null && $commentEntityId !== '') {
     $legacyCount = count($legacyComments);
     echo '<section class="comment-thread" aria-labelledby="product-comment-title">';
     echo '<div class="comment-thread-head"><div><h2 id="product-comment-title">评论与回复</h2><p>' . $commentsCount . ' 条新评论' . ($legacyCount > 0 ? ' · ' . $legacyCount . ' 个历史根评论' : '') . ' · 支持文字、图片、视频、文件、表情和超链接 · 无限层级</p></div><span class="comment-thread-object">物料 · ' . CuiHtml::e($commentEntityLabel !== '' ? $commentEntityLabel : (string) ($d['title'] ?? '')) . '</span></div>';
+    $commentTimeline = [];
+    $commentRepo = Database::configured() ? new PdoCommentRepository(Database::pdo()) : null;
+    foreach (($comments['items'] ?? []) as $commentRow) {
+        $commentTimeline[] = TimelineEvent::fromComment((array) $commentRow);
+        if ($commentRepo !== null) {
+            foreach ($commentRepo->descendants((int) $commentRow['id'], $uid, 100) as $replyRow) {
+                $commentTimeline[] = TimelineEvent::fromComment((array) $replyRow, 1);
+            }
+        }
+    }
+    if ($commentTimeline !== []) {
+        echo CuiCard::render(CuiCard::header('评论动态', count($commentTimeline) . ' 条') . CuiTimeline::render($commentTimeline, ['label' => '评论动态时间线', 'order' => 'desc', 'density' => 'compact', 'limit' => 12]));
+    }
     require PLATFORM_PATH . '/views/components/comment-composer.php';
     if ($hasUniversal) {
         echo '<div data-comment-list>';

@@ -39,7 +39,10 @@ $life = TimelineEvent::fromLifecycle(['id' => 3, 'event_type' => 'shipped', 'mes
 $check('生命周期适配', $life['title'] === '订单已发货' && $life['tone'] === 'info');
 $shipment = TimelineEvent::fromShipment(['id' => 4, 'status' => 'delivered', 'source' => 'carrier', 'note' => '已签收', 'occurred_at' => '2026-12-10 12:00:00']);
 $check('物流轨迹适配', $shipment['title'] === '已签收' && $shipment['tone'] === 'ok' && $shipment['actor'] === 'carrier');
+$comment = TimelineEvent::fromComment(['id' => 5, 'user_id' => 8, 'body' => '批次照片已上传', 'created_at' => '2026-12-10 12:10:00'], 1);
+$check('评论/回复适配', $comment['title'] === '回复 · 用户 #8' && $comment['type'] === '回复' && $comment['href'] === '#comment-5');
 $viewFiles = [
+    'views/pages/detail.php',
     'views/pages/issue-trace.php',
     'views/pages/issue-trace-global.php',
     'views/pages/issue-detail.php',
@@ -54,6 +57,7 @@ $viewFiles = [
     'views/pages/buyer-purchase-requirements.php',
     'views/pages/admin-release-pipeline.php',
     'views/pages/demand-center.php',
+    'views/pages/store-management.php',
     'views/pages/rnd-excellence.php',
     'views/pages/rnd-program-detail.php',
     'views/pages/laptop-npi-program-detail.php',

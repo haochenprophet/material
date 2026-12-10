@@ -79,6 +79,8 @@ CuiTimeline::render(array $events, array $options = []): string
 | `fromIssueTrace` | 问题 Trace 行 |
 | `fromTaskTrace` | 任务中心 Trace 行 |
 | `fromLifecycle` | order/payment/after-sales/contract/settlement/credit/requirement/release |
+| `fromShipment` | 物流轨迹 shipment_event |
+| `fromComment` | 评论/回复 |
 | `fromAudit` | 审计事件 |
 | `make` | 已规范化事件透传 |
 

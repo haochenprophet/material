@@ -98,6 +98,24 @@ final class TimelineEvent
     }
 
     /** @param array<string,mixed> $row */
+    public static function fromComment(array $row, int $depth = 0): array
+    {
+        $userId = (int) ($row['user_id'] ?? 0);
+        $id = (int) ($row['id'] ?? 0);
+        return [
+            'id' => 'comment-' . $id,
+            'at' => (string) ($row['created_at'] ?? ''),
+            'title' => $depth > 0 ? '回复 · 用户 #' . $userId : '评论 · 用户 #' . $userId,
+            'description' => (string) ($row['body'] ?? ''),
+            'actor' => $depth > 0 ? '回复' : '评论',
+            'type' => $depth > 0 ? '回复' : '评论',
+            'tone' => 'info',
+            'href' => '#comment-' . $id,
+            'meta' => $depth > 0 ? ['层级 ' . $depth] : [],
+        ];
+    }
+
+    /** @param array<string,mixed> $row */
     public static function fromShipment(array $row): array
     {
         $status = (string) ($row['status'] ?? '');
