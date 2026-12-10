@@ -319,11 +319,10 @@ if (!empty($model['can_publish'])) {
     echo '</select></label>'
         . '<label class="publish-field"><span>报价截止日</span><input class="input" type="date" name="deadline"></label>'
         . '</div></div>';
-    echo '<div class="publish-block"><div class="publish-block-head"><h3>需求内容</h3><span>描述越具体，报价越准确</span></div>'
-        . '<div class="publish-grid">'
-        . '<label class="publish-field"><span>技术规格与核心要素 *</span><textarea class="input" name="spec" rows="3" required placeholder="型号 / 封装 / 参数 / 工作温度 / 镀层 / 认证等；关联规格书时请填写文件 key">' . $e((string) ($tplData['spec'] ?? '')) . '</textarea></label>'
-        . '<label class="publish-field"><span>品质与交付要求 *</span><textarea class="input" name="quality_requirements" rows="3" required placeholder="原厂/授权、COC、批次追溯、AQL、包装、交期、质保">' . $e((string) ($tplData['quality_requirements'] ?? '')) . '</textarea></label>'
-        . '</div></div>';
+    echo '<div class="publish-block"><div class="publish-block-head"><h3>需求内容</h3><span>描述越具体，报价越准确</span></div><div class="publish-grid">';
+$richName='spec'; $richValue=(string) ($tplData['spec'] ?? ''); $richPlaceholder='型号 / 封装 / 参数 / 工作温度 / 镀层 / 认证等；关联规格书时请填写文件 key'; $richRows=3; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+$richName='quality_requirements'; $richValue=(string) ($tplData['quality_requirements'] ?? ''); $richPlaceholder='原厂/授权、COC、批次追溯、AQL、包装、交期、质保'; $richRows=3; $richIssueId=0; $richFieldKey=''; $richDisabled=false; $richNoUpload=true; require PLATFORM_PATH . '/views/components/rich-editor.php';
+echo '</div></div>';
     echo '<div class="publish-block"><div class="publish-block-head"><h3>物料明细</h3><span>第 1 行必填，第 2 / 3 行可选</span></div>'
         . '<div class="publish-lines">'
         . '<div class="publish-line-head" aria-hidden="true"><span>料号 *</span><span>名称</span><span>数量</span><span>单位</span><span>目标单价</span><span>到货日</span><span>备注</span></div>'
@@ -517,9 +516,10 @@ if (($model['items'] ?? []) === []) {
         echo '<div class="demand-card-head"><a href="' . $e($detailUrl($row)) . '">' . $e($rfq['title']) . '</a><div>' . $reviewBadge((string) $profile['review_status']) . ' ' . $rfqBadge((string) $rfq['status']) . '</div></div>';
         echo '<div class="demand-card-meta"><span>编号 ' . $e($rfq['rfq_no']) . '</span><span>发布方 ' . $e($profile['buyer_name']) . '</span><span>类别 ' . $e($categoryName((string) $profile['category_key'])) . '</span><span>截止 ' . $e($rfq['deadline'] ?: '未设置') . '</span><span>报价 ' . (int) $rfq['quote_count'] . '</span><span>物料合计 ' . Cui::money((float) ($profile['estimated_total'] ?? 0)) . '</span><span>打包价 ' . Cui::money((float) ($profile['package_price'] ?? 0)) . '</span></div>';
         $specText = (string) ($profile['spec_text'] ?? '');
+        $specPlain = RichText::plainText($specText);
         $creditLevel = (string) ($profile['credit_level'] ?? '—');
         $creditScore = (int) ($profile['credit_score'] ?? 0);
-        echo '<p class="demand-card-spec">' . $e(mb_substr($specText, 0, 140)) . (mb_strlen($specText) > 140 ? '…' : '') . '</p>';
+        echo '<p class="demand-card-spec">' . $e(mb_substr($specPlain, 0, 140)) . (mb_strlen($specPlain) > 140 ? '…' : '') . '</p>';
         echo '<div class="demand-card-foot"><span>信用 ' . $e($creditLevel) . ' · ' . $creditScore . ' 分</span><a class="link" href="' . $e($detailUrl($row)) . '">查看 Trace →</a></div>';
         echo '</article>';
     }
@@ -554,7 +554,7 @@ if ($detail === null) {
         }
         echo '</ul></div>';
     }
-    echo '<div class="demand-block"><h3>技术规格与核心要素</h3><pre class="demand-spec">' . $e($profile['spec_text']) . '</pre></div>';    echo '<div class="demand-block"><h3>品质与交付要求</h3><p>' . nl2br($e($profile['quality_requirements'])) . '</p></div>';
+    echo '<div class="demand-block"><h3>技术规格与核心要素</h3><div class="demand-spec-rich">' . RichText::html((string) $profile['spec_text']) . '</div></div>';    echo '<div class="demand-block"><h3>品质与交付要求</h3><div class="demand-spec-rich">' . RichText::html((string) $profile['quality_requirements']) . '</div></div>';
     echo '<div class="demand-block" id="demand-lines"><div class="section-head"><h3>需求物料</h3><a class="link" href="' . Cui::url('/demands/lines-export?rfq_no=' . rawurlencode((string) ($detail['rfq']['rfq_no'] ?? ''))) . '">导出物料行 CSV</a></div>';
     $lineTotal = count((array) $detail['lines']);
     $linePageSize = 100;

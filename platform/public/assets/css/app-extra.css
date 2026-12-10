@@ -2025,3 +2025,10 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 .msg-form .rich-editor.is-compact .rich-toolbar{max-height:56px;overflow:auto}
 .msg-form .btn{flex:0 0 auto;height:34px}
 @media(max-width:640px){.msg-form{flex-wrap:wrap}.msg-form .rich-editor{flex:1 1 100%}.msg-form .btn{width:100%}}
+
+/* 需求富文本规格 */
+.demand-spec-rich{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:11.5px;color:#334155}
+.demand-spec-rich p{margin:0 0 5px}
+.demand-spec-rich ul,.demand-spec-rich ol{padding-left:20px;margin:3px 0}
+.demand-spec-rich img,.demand-spec-rich video{max-width:100%;height:auto;border-radius:6px}
+.demand-spec-rich a{color:#0066cc;text-decoration:underline}

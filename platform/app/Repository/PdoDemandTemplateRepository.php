@@ -21,8 +21,10 @@ final class PdoDemandTemplateRepository
         if ($name === '') { throw new InvalidArgumentException('模板名称不能为空'); }
         $title = mb_substr(trim((string) ($input['title'] ?? '')), 0, 160);
         $spec = trim((string) ($input['spec'] ?? ''));
+        if (RichText::isRich($spec)) { $spec = RichText::sanitize($spec, 8000); }
         $quality = trim((string) ($input['quality_requirements'] ?? ''));
-        if ($title === '' || $spec === '' || $quality === '' || $lines === []) {
+        if (RichText::isRich($quality)) { $quality = RichText::sanitize($quality, 4000); }
+        if ($title === '' || RichText::plainText($spec) === '' || RichText::plainText($quality) === '' || $lines === []) {
             throw new InvalidArgumentException('模板需要标题、规格、品质要求和至少一行物料');
         }
         $now = date('Y-m-d H:i:s');

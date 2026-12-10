@@ -979,9 +979,11 @@ final class PdoDemandCenterRepository
             ? (string) $input['buyer_role'] : 'buyer';
         $category = mb_substr(trim((string) ($input['category_key'] ?? '')), 0, 60);
         $spec = trim((string) ($input['spec'] ?? ''));
-        if ($spec === '') { throw new InvalidArgumentException('技术规格不能为空'); }
+        if (RichText::isRich($spec)) { $spec = RichText::sanitize($spec, 8000); }
+        if (RichText::plainText($spec) === '') { throw new InvalidArgumentException('技术规格不能为空'); }
         $quality = trim((string) ($input['quality_requirements'] ?? ''));
-        if ($quality === '') { throw new InvalidArgumentException('品质要求不能为空'); }
+        if (RichText::isRich($quality)) { $quality = RichText::sanitize($quality, 4000); }
+        if (RichText::plainText($quality) === '') { throw new InvalidArgumentException('品质要求不能为空'); }
         $packagePrice = (float) ($input['package_price'] ?? 0);
         if (!is_finite($packagePrice) || $packagePrice < 0) { throw new InvalidArgumentException('打包价格非法'); }
         $currency = strtoupper(trim((string) ($input['currency'] ?? 'CNY')));
@@ -991,7 +993,7 @@ final class PdoDemandCenterRepository
             throw new InvalidArgumentException('截止日期格式必须为 YYYY-MM-DD');
         }
         $lines = $this->normalizeLines($input['lines'] ?? []);
-        $dedupeBase = $buyerId . '|' . $title . '|' . $spec . '|' . $quality . '|' . json_encode($lines, JSON_UNESCAPED_UNICODE);
+        $dedupeBase = $buyerId . '|' . $title . '|' . RichText::plainText($spec) . '|' . RichText::plainText($quality) . '|' . json_encode($lines, JSON_UNESCAPED_UNICODE);
         $dedupeKey = 'demand-' . substr(hash('sha256', $dedupeBase), 0, 24);
         $rfqNo = 'RFQ-' . date('Ymd') . '-' . strtoupper(substr(hash('sha256', $dedupeKey), 0, 6));
         $datasheet = trim((string) ($input['datasheet_file_key'] ?? ''));
@@ -1002,7 +1004,7 @@ final class PdoDemandCenterRepository
             'rfq_no' => $rfqNo, 'buyer_id' => $buyerId, 'buyer_name' => $buyerName, 'buyer_role' => $buyerRole,
             'title' => $title, 'category_key' => $category,
             'spec_json' => json_encode(['text' => $spec], JSON_UNESCAPED_UNICODE),
-            'quality_requirements' => mb_substr($quality, 0, 4000),
+            'quality_requirements' => $quality,
             'package_price' => round($packagePrice, 4), 'estimated_total' => round(array_sum(array_map(static fn (array $line): float => (float) $line['quantity'] * (float) $line['target_price'], $lines)), 4),
             'currency' => $currency,
             'datasheet_file_key' => $datasheet, 'deadline' => $deadline !== '' ? $deadline : null,
@@ -1054,7 +1056,7 @@ final class PdoDemandCenterRepository
     /** @param array<string,mixed> $rfq @param array<string,mixed> $profile @return array<int,string> */
     private function contentFlags(array $rfq, array $profile): array
     {
-        $text = (string) ($rfq['title'] ?? '') . "\n" . (string) ($profile['spec_text'] ?? '') . "\n" . (string) ($profile['quality_requirements'] ?? '');
+        $text = (string) ($rfq['title'] ?? '') . "\n" . RichText::plainText((string) ($profile['spec_text'] ?? '')) . "\n" . RichText::plainText((string) ($profile['quality_requirements'] ?? ''));
         $flags = [];
         if (preg_match('/(?:\+?86[- ]?)?1[3-9]\d{9}/', $text) === 1) { $flags[] = '手机号'; }
         if (preg_match('/(微信|加v|vx|qq号|二维码)/iu', $text) === 1) { $flags[] = '站外联系方式'; }
