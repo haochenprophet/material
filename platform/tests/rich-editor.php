@@ -35,6 +35,8 @@ $component = (string) file_get_contents(PLATFORM_PATH . '/views/components/rich-
 $js = (string) file_get_contents(PLATFORM_PATH . '/public/assets/js/rich-editor.js');
 $router = (string) file_get_contents(PLATFORM_PATH . '/app/Router.php');
 $check('追踪页接入富文本', str_contains($track, '$renderTrackRich') && substr_count($track, '$renderTrackRich(') >= 8 && !preg_match('/<textarea class="input" name="(?:what_issue|why_reason|root_cause|verify_note|closure_note)"/', $track));
+$detail = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
+$check('问题回复接入富文本资源', str_contains($detail, "\$richFieldKey = 'note_body'") && str_contains($detail, 'rich-editor.php') && str_contains($detail, 'rich-editor.js') && str_contains($router, "'note_body'"));
 $check('编辑器工具栏/资源上传/链接', str_contains($component, 'data-rich-cmd="bold"') && str_contains($component, 'data-rich-color') && str_contains($component, 'data-rich-upload') && str_contains($component, 'data-rich-link'));
 $check('编辑器脚本含颜色/字体/资源', str_contains($js, "execCommand('foreColor'") && str_contains($js, "execCommand('fontName'") && str_contains($js, 'insertResource'));
 $check('资源上传鉴权路由', str_contains($router, "'/issues/media/upload'") && str_contains($router, "'field', \$fieldKey"));

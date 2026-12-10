@@ -163,8 +163,17 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
       <?php else: ?>
         <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-note-form">
           <?= Cui::csrfField() ?><input type="hidden" name="action" value="note"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
-          <label class="sr-only" for="issue-note-body">回复内容</label>
-          <textarea id="issue-note-body" class="input" name="body" rows="4" maxlength="10000" required placeholder="补充处理过程、证据、结果；内部备注不会展示给客户。"></textarea>
+          <span class="sr-only">回复内容</span>
+          <?php
+          $richName = 'body';
+          $richValue = '';
+          $richPlaceholder = '补充处理过程、证据、结果；可插入图片、声音、视频、文件或链接；内部备注不会展示给客户。';
+          $richRows = 4;
+          $richIssueId = (int) $issue['id'];
+          $richFieldKey = 'note_body';
+          $richDisabled = false;
+          require PLATFORM_PATH . '/views/components/rich-editor.php';
+          ?>
           <div class="issue-note-actions">
             <?php if ($isAdmin): ?><label class="check-line"><input type="checkbox" name="note_type" value="internal"> 内部备注（仅平台可见）</label><?php endif; ?>
             <button class="btn btn-primary" type="submit">发布回复</button>
@@ -238,3 +247,4 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     </div>
   </aside>
 </section>
+<script src="<?= CuiHtml::e(Cui::asset('js/rich-editor.js')) ?>" defer></script>

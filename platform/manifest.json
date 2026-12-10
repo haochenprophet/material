@@ -3,7 +3,7 @@
     "version": "3.74.0",
     "release": "git-ai-test-v3.74.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T14:55:30+08:00",
+    "generated_at": "2026-12-10T14:58:43+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -2647,9 +2647,9 @@
             "mtime": "2026-12-09T04:24:50+08:00"
         },
         "app/Router.php": {
-            "size": 490799,
-            "sha256": "f2eb41fe033a5bc1c7fda794da44dc1ed3d34f5bd250fa5f092ef35b7bf719f4",
-            "mtime": "2026-12-10T14:51:01+08:00"
+            "size": 490812,
+            "sha256": "84e3d17bc9c4bed23711bc575076810f667d855f2c70aa00861b023e5aa25b9d",
+            "mtime": "2026-12-10T14:57:57+08:00"
         },
         "app/Security/ApiAuth.php": {
             "size": 2199,
@@ -6878,8 +6878,8 @@
         },
         "docs/RND-EXCELLENCE-ARTIFACT-DIGEST.md": {
             "size": 1484,
-            "sha256": "8a1a574bae369dcd9a6f6759ccbb79c0bbe88b0a446309e2774bedb2e34de1f4",
-            "mtime": "2026-12-10T14:30:27+08:00"
+            "sha256": "8a5fa5ecfade8e5cf9f042dd034972687ccd0f2afaadc5c26be0c6eb7577d65c",
+            "mtime": "2026-12-10T14:58:36+08:00"
         },
         "docs/RND-EXCELLENCE-DATA-MODEL.md": {
             "size": 6522,
@@ -6918,8 +6918,8 @@
         },
         "docs/RND-EXCELLENCE-RELEASE-READINESS.md": {
             "size": 5241,
-            "sha256": "419c48ccf21d7eaabf9c4204933ad15aca999fd1b23b2c528941c3dbe8b25c1c",
-            "mtime": "2026-12-10T14:30:27+08:00"
+            "sha256": "2975722d46fff91423dff8f9cb41f8d8426886bfc9baf78a122eaba38d30a1ef",
+            "mtime": "2026-12-10T14:58:36+08:00"
         },
         "docs/RND-EXCELLENCE-TEST-MATRIX.md": {
             "size": 6232,
@@ -10547,9 +10547,9 @@
             "mtime": "2026-11-28T18:44:26+08:00"
         },
         "tests/rich-editor.php": {
-            "size": 3975,
-            "sha256": "3e1ed96604c8e46f35bc2c9f7aab7fb75e686b9ea7c1cf5e66cdcf40be802753",
-            "mtime": "2026-12-10T14:54:34+08:00"
+            "size": 4289,
+            "sha256": "2361dcc9bc4695fe53a9a469dd5e09f7a2f920d6ddfc91446eea6b939e59b6d4",
+            "mtime": "2026-12-10T14:58:24+08:00"
         },
         "tests/rnd-authz-plan.php": {
             "size": 1977,
@@ -12302,9 +12302,9 @@
             "mtime": "2026-11-27T17:12:55+08:00"
         },
         "views/pages/issue-detail.php": {
-            "size": 18850,
-            "sha256": "26437e6f64750257abe8ee9dc8b9ccd77f8ff81502ae6bf1c8e94f766fc5dcb7",
-            "mtime": "2026-12-10T14:51:48+08:00"
+            "size": 19164,
+            "sha256": "7bf17b12cf9dac3b17517e9a338a657260108a968262b9136416db5e20b250cf",
+            "mtime": "2026-12-10T14:58:09+08:00"
         },
         "views/pages/issue-new.php": {
             "size": 20397,
