@@ -2013,3 +2013,15 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 .rich-editor.is-compact .rich-upload-btn{height:23px;padding:0 6px}
 .rich-editor.is-compact .rich-canvas{min-height:34px;max-height:120px;padding:5px 8px;font-size:11.5px;line-height:1.5}
 .rich-editor.is-compact .rich-status:not(:empty){padding:2px 7px}
+
+/* 消息富文本 */
+.msg-body{overflow-wrap:anywhere;line-height:1.65}
+.msg-body p{margin:0 0 4px}
+.msg-body ul,.msg-body ol{margin:3px 0;padding-left:18px}
+.msg-body img,.msg-body video{display:block;max-width:280px;max-height:240px;height:auto;border-radius:7px;margin:4px 0}
+.msg-body audio{width:260px;max-width:100%;margin:3px 0}
+.msg-form .rich-editor{flex:1 1 auto;min-width:0}
+.msg-form{display:flex;align-items:flex-end;gap:7px}
+.msg-form .rich-editor.is-compact .rich-toolbar{max-height:56px;overflow:auto}
+.msg-form .btn{flex:0 0 auto;height:34px}
+@media(max-width:640px){.msg-form{flex-wrap:wrap}.msg-form .rich-editor{flex:1 1 100%}.msg-form .btn{width:100%}}

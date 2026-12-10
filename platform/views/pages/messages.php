@@ -42,15 +42,29 @@ if ($contactLabel !== '' && $selected === 0) {
     echo '</section>';
 }
 echo '<div class="msg-layout"><aside class="service-panel msg-side"><div class="section-head"><h3>会话</h3><span>'.count($conversations).'</span></div>';
-if ($conversations === []) { echo '<p class="hint">暂无会话。</p>'; } else { foreach ($conversations as $c) { $active = (int)$c['id'] === $selected ? ' msg-active' : ''; $title = ($c['type']==='group' ? ($c['title'] ?: '群聊') : ('用户 #'.(int)$c['id'])); echo '<a class="msg-conv'.$active.'" href="'.Cui::url('/messages?c='.(int)$c['id']).'"><b>'.CuiHtml::e($title).'</b><small>'.CuiHtml::e((string)($c['last_body']??'')).'</small>'.((int)$c['unread']>0?'<em>'.(int)$c['unread'].'</em>':'').'</a>'; } }
+if ($conversations === []) { echo '<p class="hint">暂无会话。</p>'; } else { foreach ($conversations as $c) { $active = (int)$c['id'] === $selected ? ' msg-active' : ''; $title = ($c['type']==='group' ? ($c['title'] ?: '群聊') : ('用户 #'.(int)$c['id'])); echo '<a class="msg-conv'.$active.'" href="'.Cui::url('/messages?c='.(int)$c['id']).'"><b>'.CuiHtml::e($title).'</b><small>'.CuiHtml::e(RichText::plainText((string)($c['last_body']??''))).'</small>'.((int)$c['unread']>0?'<em>'.(int)$c['unread'].'</em>':'').'</a>'; } }
 echo '</aside><main class="service-panel msg-main">';
 if ($selected === 0) { echo '<p class="hint">选择左侧会话，或新建对话。</p>'; } else {
     echo '<div class="section-head"><h3>会话 #'.$selected.'</h3><span>'.count($messages).' 条消息</span></div>';
 if (Auth::role() === 'admin') { echo '<form method="post" action="' . Cui::url('/issues') . '" class="issue-from-message">' . Cui::csrfField() . '<input type="hidden" name="action" value="create"><input type="hidden" name="issue_type" value="customer"><input type="hidden" name="scope_type" value="platform"><input type="hidden" name="source_channel" value="message"><input type="hidden" name="source_ref_type" value="message"><input type="hidden" name="source_ref_id" value="' . $selected . '"><input type="hidden" name="title" value="消息会话 #' . $selected . ' 升级问题"><input type="hidden" name="description" value="来自消息中心会话 #' . $selected . ' 的问题，请结合上下文跟进。"><input type="hidden" name="client_token" value="' . bin2hex(random_bytes(16)) . '"><button class="btn btn-sm" type="submit">转问题</button></form>'; }
     echo '<div class="msg-thread" id="msg-thread" data-c="'.$selected.'" data-last="'.($messages===[]?0:(int)end($messages)['id']).'">';
-    foreach ($messages as $m) { $mine = (int)$m['sender_user_id']===$uid; $st=(string)($m['status']??'sent'); $body=in_array($st,['recalled','deleted'],true)?'['.($st==='recalled'?'消息已撤回':'消息已删除').']':(string)$m['body']; echo '<div class="msg-bubble'.($mine?' msg-mine':'').'"><span>用户 #'.(int)$m['sender_user_id'].' · '.CuiHtml::e((string)$m['created_at']).' · '.CuiHtml::e($st).'</span><p>'.nl2br(CuiHtml::e($body)).'</p>'; if($mine&&in_array($st,['sent','delivered','read'],true)){echo '<form method="post" action="'.Cui::url('/messages?c='.$selected).'" style="display:inline">'.Cui::csrfField().'<input type="hidden" name="action" value="recall"><input type="hidden" name="message_id" value="'.(int)$m['id'].'"><button class="btn btn-sm" type="submit">撤回</button></form> <form method="post" action="'.Cui::url('/messages?c='.$selected).'" style="display:inline">'.Cui::csrfField().'<input type="hidden" name="action" value="delete"><input type="hidden" name="message_id" value="'.(int)$m['id'].'"><button class="btn btn-sm" type="submit">删除</button></form>';} echo '</div>'; }
+    foreach ($messages as $m) { $mine = (int)$m['sender_user_id']===$uid; $st=(string)($m['status']??'sent'); $body=in_array($st,['recalled','deleted'],true)?'['.($st==='recalled'?'消息已撤回':'消息已删除').']':(string)$m['body']; echo '<div class="msg-bubble'.($mine?' msg-mine':'').'"><span>用户 #'.(int)$m['sender_user_id'].' · '.CuiHtml::e((string)$m['created_at']).' · '.CuiHtml::e($st).'</span><div class="msg-body">'.(in_array($st,['recalled','deleted'],true)?CuiHtml::e($body):RichText::html($body)).'</div>'; if($mine&&in_array($st,['sent','delivered','read'],true)){echo '<form method="post" action="'.Cui::url('/messages?c='.$selected).'" style="display:inline">'.Cui::csrfField().'<input type="hidden" name="action" value="recall"><input type="hidden" name="message_id" value="'.(int)$m['id'].'"><button class="btn btn-sm" type="submit">撤回</button></form> <form method="post" action="'.Cui::url('/messages?c='.$selected).'" style="display:inline">'.Cui::csrfField().'<input type="hidden" name="action" value="delete"><input type="hidden" name="message_id" value="'.(int)$m['id'].'"><button class="btn btn-sm" type="submit">删除</button></form>';} echo '</div>'; }
     echo '</div>';
-    echo '<form method="post" action="'.Cui::url('/messages?c='.$selected).'" class="msg-form">'.Cui::csrfField().'<input type="hidden" name="action" value="send"><input type="hidden" name="conversation_id" value="'.$selected.'"><input class="input" name="body" maxlength="4000" required placeholder="输入消息，Enter 发送"><button class="btn btn-primary" type="submit">发送</button></form>';
+    echo '<form method="post" action="'.Cui::url('/messages?c='.$selected).'" class="msg-form">'.Cui::csrfField().'<input type="hidden" name="action" value="send"><input type="hidden" name="conversation_id" value="'.$selected.'">';
+    $richName = 'body';
+    $richValue = '';
+    $richPlaceholder = '输入消息，支持格式、颜色、字体、链接和资源';
+    $richRows = 1;
+    $richCompact = true;
+    $richIssueId = 0;
+    $richFieldKey = 'message_body';
+    $richTaskKey = '';
+    $richOwnerType = 'conversation';
+    $richOwnerId = (string) $selected;
+    $richUploadUrl = Cui::url('/messages/media/upload');
+    $richDisabled = false;
+    require PLATFORM_PATH . '/views/components/rich-editor.php';
+    echo '<button class="btn btn-primary" type="submit">发送</button></form>';
     echo '<div class="section-head"><h3>会话管理</h3><span>置顶 / 免打扰 / 归档 / 离开</span></div><div class="cat-filter">';
     foreach (['pinned'=>'置顶','muted'=>'免打扰','archived'=>'归档'] as $flag=>$label) { echo '<form method="post" action="'.Cui::url('/messages?c='.$selected).'" style="display:inline">'.Cui::csrfField().'<input type="hidden" name="action" value="state"><input type="hidden" name="conversation_id" value="'.$selected.'"><input type="hidden" name="flag" value="'.$flag.'"><button class="btn btn-sm" type="submit">'.$label.'</button></form> '; }
     echo '<form method="post" action="'.Cui::url('/messages?c='.$selected).'" style="display:inline">'.Cui::csrfField().'<input type="hidden" name="action" value="leave"><input type="hidden" name="conversation_id" value="'.$selected.'"><button class="btn btn-sm" type="submit">离开会话</button></form></div>';
@@ -88,3 +102,4 @@ echo '<p class="hint">联系买家/卖家：填写对方用户 ID，选择“一
   setInterval(()=>fetch('/api/presence/heartbeat', {method:'POST', headers:{'Accept':'application/json'}}).catch(()=>{}), 60000);
 })();
 </script>
+<script src="<?= CuiHtml::e(Cui::asset('js/rich-editor.js')) ?>" defer></script>

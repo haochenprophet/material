@@ -82,6 +82,23 @@ POST /task-center/media/upload
 
 支持图片、视频、声音、文件；文件落到 `public/uploads/tasks`，Trace 正文保存 HTML，时间线/CSV 仍输出纯文本。
 
+### 消息中心
+
+消息发送框已改为紧凑富文本，支持：
+
+- 颜色、字体、字号；
+- 加粗、列表、引用；
+- 超级链接；
+- 图片/视频/声音/文件内联资源。
+
+```text
+POST /messages/media/upload
+owner_type=conversation
+owner_id=会话 ID
+```
+
+消息正文服务端清洗；消息列表预览和搜索使用纯文本。
+
 ## 2. 全站同类输入候选
 
 ### 批次 A：问题中心

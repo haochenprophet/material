@@ -793,6 +793,34 @@ final class CuiRouter
             }
         }
 
+        // ---- 消息富文本内联资源 ----
+        if ($path === '/messages/media/upload' && $method === 'POST') {
+            if (!Auth::check() || !Database::configured()) { Cui::json(['ok' => false, 'error' => 'forbidden'], 403); return; }
+            $token = $_POST['_csrf'] ?? '';
+            if (!is_string($token) || !hash_equals(Cui::csrf(), $token)) { Cui::json(['ok' => false, 'error' => 'csrf_failed'], 403); return; }
+            $conversationId = (int) ($_POST['owner_id'] ?? 0);
+            $ownerType = (string) ($_POST['owner_type'] ?? '');
+            if ($ownerType !== 'conversation' || $conversationId < 1 || !isset($_FILES['file']) || !is_array($_FILES['file'])) {
+                Cui::json(['ok' => false, 'error' => 'invalid_request'], 422);
+                return;
+            }
+            try {
+                $uid = (int) (Auth::id() ?? 0);
+                $repo = new PdoMessagingRepository(Database::pdo());
+                if (!$repo->isMember($conversationId, $uid)) { Cui::json(['ok' => false, 'error' => 'not_found'], 404); return; }
+                $stored = (new CommentMediaStorage(PUBLIC_PATH . '/uploads/messages', '/uploads/messages'))->store($_FILES['file']);
+                Cui::json(['ok' => true, 'data' => [
+                    'id' => 0,
+                    'url' => (string) $stored['url'],
+                    'media_type' => (string) $stored['type'],
+                    'title' => (string) $stored['name'],
+                ]]);
+            } catch (Throwable $e) {
+                Cui::json(['ok' => false, 'error' => UserError::message($e, '上传失败')], 422);
+            }
+            return;
+        }
+
         // ---- 任务 Trace 富文本内联资源（原有 media[] 附件之外的快捷上传） ----
         if ($path === '/task-center/media/upload' && $method === 'POST') {
             if (!Auth::check() || !Auth::can('issue.view') || !Database::configured()) {

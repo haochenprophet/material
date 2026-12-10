@@ -64,13 +64,14 @@ final class PdoMessagingRepository
 
     public function send(int $conversationId, int $senderId, string $body): int
     {
-        $body = trim($body);
-        if ($body === '' || mb_strlen($body) > 4000) { throw new InvalidArgumentException('消息内容为空或过长'); }
+        $body = RichText::sanitize(trim($body), 4000);
+        if (RichText::plainText($body) === '' && preg_match('/<\s*(img|video|audio)\b/i', $body) !== 1) { throw new InvalidArgumentException('消息内容为空或过长'); }
+        if (mb_strlen(RichText::plainText($body), 'UTF-8') > 4000) { throw new InvalidArgumentException('消息内容为空或过长'); }
         if (!$this->isMember($conversationId, $senderId)) { throw new RuntimeException('非会话成员'); }
         $this->pdo->beginTransaction();
         try {
             $stmt = $this->pdo->prepare('INSERT INTO sc_message (conversation_id,sender_user_id,body,content_type) VALUES (?,?,?,?)');
-            $stmt->execute([$conversationId, $senderId, $body, 'text']);
+            $stmt->execute([$conversationId, $senderId, $body, RichText::isRich($body) ? 'rich' : 'text']);
             $id = (int) $this->pdo->lastInsertId();
             $this->receipt($id, $senderId, 'read');
             $this->emitEvent($conversationId, $id, ['conversation_id' => $conversationId, 'sender_user_id' => $senderId, 'message_id' => $id]);
