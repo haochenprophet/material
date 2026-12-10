@@ -81,6 +81,23 @@ $check('组件样式已发布', str_contains((string) @file_get_contents(PLATFOR
 $check('适配器覆盖问题/任务/生命周期/审计', method_exists('TimelineEvent', 'fromIssueTrace') && method_exists('TimelineEvent', 'fromTaskTrace') && method_exists('TimelineEvent', 'fromLifecycle') && method_exists('TimelineEvent', 'fromAudit'));
 $check('问题 Trace CSV 导出', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), 'trace\\.csv') && str_contains((string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace.php'), '/trace.csv'));
 $check('任务 Trace CSV 导出', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), 'task-center/task.csv'));
+$pdo = new PDO('sqlite::memory:');
+$pdo->exec('CREATE TABLE sales_order (id INTEGER PRIMARY KEY AUTOINCREMENT,buyer_user_id INTEGER,buyer_org_id INTEGER,order_no TEXT,status TEXT,currency TEXT,total REAL,paid_amount REAL,created_at TEXT)');
+$pdo->exec("INSERT INTO sales_order (buyer_user_id,order_no,status,total,paid_amount,created_at) VALUES (7,'SO-T1','paid',100,100,'2026-12-10 09:00:00')");
+$pdo->exec('CREATE TABLE payment (id INTEGER PRIMARY KEY AUTOINCREMENT,payment_no TEXT,order_id INTEGER,channel TEXT,amount REAL,currency TEXT,status TEXT,created_at TEXT)');
+$pdo->exec("INSERT INTO payment (payment_no,order_id,channel,amount,currency,status,created_at) VALUES ('PAY-T1',1,'alipay',100,'CNY','succeeded','2026-12-10 09:05:00')");
+$buyer = new BuyerActivityTimelineService($pdo);
+$buyerEvents = $buyer->timeline(7, null, 10);
+$check('买家动态聚合 SQL', count($buyerEvents) === 2 && $buyerEvents[0]['type'] === '支付' && $buyerEvents[1]['type'] === '订单');
+$pdo->exec('CREATE TABLE store (id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,status TEXT,created_at TEXT)');
+$pdo->exec("INSERT INTO store (name,status,created_at) VALUES ('测试店','active','2026-12-01 09:00:00')");
+$pdo->exec('CREATE TABLE merchant_kyc (id INTEGER PRIMARY KEY AUTOINCREMENT,store_id INTEGER,status TEXT,created_at TEXT,reviewed_at TEXT)');
+$pdo->exec("INSERT INTO merchant_kyc (store_id,status,created_at,reviewed_at) VALUES (1,'verified','2026-12-02 09:00:00','2026-12-03 09:00:00')");
+$pdo->exec('CREATE TABLE listing (id INTEGER PRIMARY KEY AUTOINCREMENT,store_id INTEGER,status TEXT,created_at TEXT,published_at TEXT,deleted_at TEXT)');
+$pdo->exec("INSERT INTO listing (store_id,status,created_at,published_at,deleted_at) VALUES (1,'listed','2026-12-04 09:00:00','2026-12-05 09:00:00',NULL)");
+$merchant = new MerchantOnboardingTimelineService($pdo);
+$merchantEvents = $merchant->timeline(1);
+$check('入驻里程碑聚合 SQL', count($merchantEvents) === 5 && $merchantEvents[0]['title'] === '店铺创建 · 测试店' && $merchantEvents[4]['title'] === '首件物料上架');
 $check('时间线 JSON API', str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/issue/') && str_contains((string) file_get_contents(PLATFORM_PATH . '/app/Router.php'), '/api/v1/timeline/task'));
 
 echo PHP_EOL . '结果：PASS ' . $pass . ' / FAIL ' . $fail . PHP_EOL;
