@@ -78,7 +78,24 @@ GET /task-center/task.csv?id={task_key}
 - UTF-8 BOM；
 - 任务 CSV 字段：时间、类型、内容、状态从/到、进度从/到、操作人。
 
-## 5. 与页面一致
+## 5. 店铺动态
+
+```http
+GET /api/v1/timeline/store
+```
+
+权限：`listing.view`，需要当前店铺上下文。
+
+返回当前店铺聚合动态：
+
+- 订单；
+- 售后；
+- 物流；
+- 评价；
+- 公告；
+- 活动。
+
+## 6. 与页面一致
 
 - 问题事件由 `TimelineEvent::fromIssueTrace()` 生成；
 - 任务事件由 `TimelineEvent::fromTaskTrace()` 生成；

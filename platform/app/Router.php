@@ -263,6 +263,21 @@ final class CuiRouter
                 return;
             }
         }
+        if ($method === 'GET' && $path === '/api/v1/timeline/store') {
+            if (!Auth::can('listing.view')) { Cui::json(['ok' => false, 'error' => 'forbidden'], 403); return; }
+            $storeId = MerchantContext::storeId();
+            if ($storeId === null || !Database::configured()) { Cui::json(['ok' => false, 'error' => 'store_not_bound'], 403); return; }
+            try {
+                $events = (new StoreManagementService(Database::pdo()))->activityTimeline($storeId, 30);
+                Cui::json(['ok' => true, 'generated_at' => date('c'), 'entity' => 'store', 'entity_id' => $storeId, 'count' => count($events), 'events' => $events]);
+                return;
+            } catch (Throwable $e) {
+                AppLog::warning(__FILE__, $e);
+                Cui::json(['ok' => false, 'error' => 'internal_error'], 500);
+                return;
+            }
+        }
+
         if ($method === 'GET' && ($path === '/api/v1/timeline/task' || preg_match('#^/api/v1/timeline/task/(.+)$#', $path, $tm) === 1)) {
             if (!Auth::can('issue.view')) { Cui::json(['ok' => false, 'error' => 'forbidden'], 403); return; }
             if (!Database::configured()) { Cui::json(['ok' => false, 'error' => 'database_not_configured'], 503); return; }
