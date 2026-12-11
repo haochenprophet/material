@@ -2181,3 +2181,54 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
   .issue-track-page .issue-5w2h-grid>.issue-dim[data-dim="when"]{grid-template-columns:repeat(3,minmax(0,1fr))}
   .issue-track-page .issue-5w2h-grid>.issue-dim[data-dim="who"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* 5W2H 追踪：横向紧凑摘要 */
+.issue-track-summary .section-head{margin-bottom:6px}
+.issue-track-summary .issue-track-metrics{margin:6px 0 8px;gap:8px}
+.issue-track-summary .issue-track-metrics>div{padding:7px 8px;border-radius:10px}
+.issue-track-summary .issue-track-metrics b{font-size:18px}
+.issue-track-summary .issue-track-metrics span{font-size:9.5px}
+.issue-facts-inline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 14px;margin:8px 0 0;padding:8px 0 0;border-top:1px solid #eef2f7;font-size:10px}
+.issue-facts-inline>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.issue-facts-inline dt{font-size:9px;color:#94a3b8;font-weight:600}
+.issue-facts-inline dd{font-size:10.5px;font-weight:700;color:#0f172a;overflow-wrap:anywhere}
+.issue-track-nextline{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:8px;font-size:10.5px}
+.issue-track-nextline .issue-next{flex:1 1 420px;margin:0}
+.issue-track-nextline .issue-gate-missing{flex:1 1 320px;margin:0}
+@media(max-width:900px){
+  .issue-facts-inline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .issue-track-nextline .issue-next,.issue-track-nextline .issue-gate-missing{flex:1 1 100%}
+}
+
+/* 页头“更新状态”菜单 */
+.page-action-menu{position:relative;display:inline-block}
+.page-action-menu>summary{display:inline-flex;align-items:center;justify-content:center;list-style:none;cursor:pointer;height:34px;padding:0 13px;border:1px solid var(--line,#d2d2d7);border-radius:9px;background:#fff;color:#1d1d1f;font-size:12px;font-weight:700;white-space:nowrap}
+.page-action-menu>summary::-webkit-details-marker{display:none}
+.page-action-menu>summary:hover{border-color:#93c5fd;background:#f8fbff;color:#0066cc}
+.page-action-menu[open]>summary{border-color:#0066cc;background:#eff6ff;color:#0066cc}
+.page-action-menu-panel{position:absolute;right:0;top:calc(100% + 6px);z-index:90;width:326px;padding:12px;border:1px solid #dbe3ee;border-radius:12px;background:#fff;box-shadow:0 14px 36px rgba(15,23,42,.16)}
+.page-action-menu-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+.page-action-menu-head b{font-size:12px;color:#0f172a}
+.page-action-menu-head span{font-size:10px;color:#64748b}
+.page-action-form{display:flex;flex-direction:column;gap:6px}
+.page-action-form .input{width:100%;min-height:34px;font-size:11.5px}
+.page-action-form .btn{width:100%}
+.page-action-sep{height:1px;background:#eef2f7;margin:10px 0}
+@media(max-width:640px){.page-action-menu{display:block;width:100%}.page-action-menu>summary{width:100%}.page-action-menu-panel{position:fixed;left:12px;right:12px;top:auto;bottom:72px;width:auto;max-height:70vh;overflow:auto}}
+
+/* 5W2H 追踪压缩到约一半高度 */
+.issue-track-summary{padding:12px 16px}
+.issue-track-summary .section-head{margin:0 0 4px}
+.issue-track-summary .section-head h2{margin:0;font-size:18px;line-height:1.2}
+.issue-track-summary .section-head>span{font-size:10px;line-height:1.3}
+.issue-track-summary .issue-track-metrics{margin:4px 0;gap:6px}
+.issue-track-summary .issue-track-metrics>div{padding:5px 6px;border-radius:9px}
+.issue-track-summary .issue-track-metrics b{font-size:16px;line-height:1.15}
+.issue-track-summary .issue-track-metrics span{font-size:9px;line-height:1.3}
+.issue-facts-inline{margin:4px 0 0;padding:6px 0 0;gap:4px 12px}
+.issue-facts-inline dt{font-size:8.5px}
+.issue-facts-inline dd{font-size:10px;line-height:1.35}
+.issue-track-nextline{margin-top:4px;gap:10px;font-size:9.5px;line-height:1.35}
+.issue-track-nextline .issue-next{flex:1 1 360px}
+.issue-track-nextline .issue-gate-missing{flex:1 1 300px}
+@media(max-width:900px){.issue-track-summary{padding:12px}.issue-facts-inline{grid-template-columns:repeat(2,minmax(0,1fr))}}

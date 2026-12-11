@@ -65,11 +65,32 @@ $shortFieldLabel = static function (string $label): string {
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no'], 'href' => '/issues/' . (int) $issue['id']], ['label' => '追踪与闭环']]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
 require PLATFORM_PATH . '/views/components/issue-subnav.php';
+$statusMenuHtml = '';
+if ($isAdmin && (string) $issue['state'] === 'open') {
+    $statusOptions = '';
+    foreach (PdoIssueRepository::STATUSES as $code => $meta) {
+        $statusOptions .= '<option value="' . CuiHtml::e($code) . '"' . ($code === (string) $issue['status_code'] ? ' selected' : '') . '>' . CuiHtml::e((string) $meta[0]) . '</option>';
+    }
+    $slaAction = !empty($slaInfo['paused_at']) ? 'resume_sla' : 'pause_sla';
+    $slaLabel = !empty($slaInfo['paused_at']) ? '恢复 SLA' : '暂停 SLA';
+    $slaPlaceholder = !empty($slaInfo['paused_at']) ? '恢复原因' : '暂停原因（等待客户/物流/质检）';
+    $statusMenuHtml = '<details class="page-action-menu">'
+        . '<summary class="btn">更新状态</summary>'
+        . '<div class="page-action-menu-panel">'
+        . '<div class="page-action-menu-head"><b>更新状态</b><span>当前：' . CuiHtml::e((string) $issue['status_label']) . '</span></div>'
+        . '<form method="post" action="' . Cui::url('/issues') . '" class="page-action-form">' . Cui::csrfField() . '<input type="hidden" name="action" value="status"><input type="hidden" name="issue_id" value="' . (int) $issue['id'] . '">'
+        . '<select class="input" name="status_code" aria-label="目标状态">' . $statusOptions . '</select><button class="btn btn-primary btn-sm" type="submit">更新状态</button></form>'
+        . '<div class="page-action-sep"></div>'
+        . '<form method="post" action="' . Cui::url('/issues') . '" class="page-action-form">' . Cui::csrfField() . '<input type="hidden" name="action" value="' . $slaAction . '"><input type="hidden" name="issue_id" value="' . (int) $issue['id'] . '">'
+        . '<input class="input" name="reason" placeholder="' . CuiHtml::e($slaPlaceholder) . '"><button class="btn btn-sm" type="submit">' . $slaLabel . '</button></form>'
+        . '</div></details>';
+}
 echo CuiPageHeader::render([
     'title' => (string) $issue['title'],
     'subtitle' => (string) $issue['issue_no'] . ' · ' . $issue['type_label'] . ' · ' . $issue['scope_label'] . ' · ' . $stage['label'],
     'actions' => [
         CuiButton::render(['label' => '问题详情', 'href' => '/issues/' . (int) $issue['id']]),
+        $statusMenuHtml,
         CuiButton::render(['label' => '问题追踪', 'href' => '/issues/' . (int) $issue['id'] . '/trace']),
         CuiButton::render(['label' => '问题看板', 'href' => '/issues/board']),
         CuiButton::render(['label' => '问题报告', 'href' => '/issues/report']),
@@ -79,39 +100,25 @@ if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiH
 if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($error) . '</div>'; }
 ?>
 <div class="issue-track-page">
-<section class="service-panel">
-  <div class="issue-track-top">
-    <div>
-      <div class="section-head"><h2>5W2H 追踪</h2><span>当前阶段：<?= CuiHtml::e($stage['label']) ?><?= $stage['gate_ok'] ? ' · 门禁通过' : ' · 门禁未通过' ?></span></div>
-      <div class="issue-track-metrics">
-        <div><b><?= (int) $comp['score'] ?>%</b><span>5W2H 完整度</span></div>
-        <div><b><?= (int) $closure['score'] ?>%</b><span>闭环质量</span></div>
-        <div><b><?= (int) $tracking['risk'] ?></b><span>风险分（<?= CuiHtml::e($tracking['risk_label']) ?>）</span></div>
-        <div><b class="<?= $tracking['sla_state'] === 'breached' ? 'is-breached' : '' ?>"><?= $tracking['sla_remaining_hours'] === null ? '—' : CuiHtml::e((string) $tracking['sla_remaining_hours']) . 'h' ?></b><span>SLA 剩余</span></div>
-      </div>
-      <div class="issue-next"><b>下一步：</b><?= CuiHtml::e($stage['next_action']) ?></div>
-      <?php if ($stage['missing'] !== []): ?><div class="issue-gate-missing">待补齐：<?= CuiHtml::e(implode('、', $stage['missing'])) ?></div><?php endif; ?>
-    </div>
-    <div class="issue-track-side">
-      <dl class="issue-facts">
-        <dt>状态</dt><dd><?= CuiHtml::e((string) $issue['status_label']) ?></dd>
-        <dt>SLA</dt><dd><?= CuiHtml::e((string) ($issue['sla_due_at'] ?? '—')) ?></dd>
-        <dt>处理人</dt><dd><?= $issue['assignee_user_id'] ? CuiHtml::e($userNames[(int) $issue['assignee_user_id']] ?? ('用户 #' . (int) $issue['assignee_user_id'])) : '未分派' ?></dd>
-        <dt>验证结果</dt><dd><?= CuiHtml::e(Issue5W2H::VERIFY_RESULTS[(string) $w['verify_result']] ?? (string) $w['verify_result']) ?></dd>
-        <?php if ($csat !== null && !empty($csat['token']) && (string) $issue['state'] === 'closed'): ?><dt>满意度</dt><dd><a href="<?= Cui::url('/issues/csat?token=' . urlencode((string) $csat['token'])) ?>">邀请评价 / 查看结果</a></dd><?php endif; ?>
-        <dt>问题 Trace</dt><dd>完成 <?= (int) $traceSummary['done'] ?>/<?= max(0, (int) $traceSummary['total'] - (int) $traceSummary['voided']) ?>（<a href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/trace') ?>">查看 / 编辑</a>）</dd>
-      </dl>
-      <?php if ($isAdmin && (string) $issue['state'] === 'open'): ?>
-        <div class="issue-sla-pause"><b>SLA 暂停</b><?php if (!empty($slaInfo['paused_at'])): ?><span>已暂停：<?= CuiHtml::e((string) $slaInfo['paused_at']) ?> · 累计 <?= (int) ($slaInfo['paused_seconds'] ?? 0) ?> 秒</span><form method="post" action="<?= Cui::url('/issues') ?>"><?= Cui::csrfField() ?><input type="hidden" name="action" value="resume_sla"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>"><input class="input" name="reason" placeholder="恢复原因"><button class="btn btn-sm" type="submit">恢复 SLA</button></form><?php else: ?><form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form"><?= Cui::csrfField() ?><input type="hidden" name="action" value="pause_sla"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>"><input class="input" name="reason" placeholder="暂停原因（等客户/物流/质检）"><button class="btn btn-sm" type="submit">暂停 SLA</button></form><?php endif; ?></div>
-      <?php endif; ?>
-<?php if ($isAdmin && (string) $issue['state'] === 'open'): ?>
-        <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">
-          <?= Cui::csrfField() ?><input type="hidden" name="action" value="status"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
-          <select class="input" name="status_code"><?php foreach (PdoIssueRepository::STATUSES as $code => $meta): ?><option value="<?= CuiHtml::e($code) ?>"<?= $code === (string) $issue['status_code'] ? ' selected' : '' ?>><?= CuiHtml::e((string) $meta[0]) ?></option><?php endforeach; ?></select>
-          <button class="btn btn-primary" type="submit">更新状态</button>
-        </form>
-      <?php endif; ?>
-    </div>
+<section class="service-panel issue-track-summary">
+  <div class="section-head"><h2>5W2H 追踪</h2><span>当前阶段：<?= CuiHtml::e($stage['label']) ?><?= $stage['gate_ok'] ? ' · 门禁通过' : ' · 门禁未通过' ?></span></div>
+  <div class="issue-track-metrics">
+    <div><b><?= (int) $comp['score'] ?>%</b><span>5W2H 完整度</span></div>
+    <div><b><?= (int) $closure['score'] ?>%</b><span>闭环质量</span></div>
+    <div><b><?= (int) $tracking['risk'] ?></b><span>风险分（<?= CuiHtml::e($tracking['risk_label']) ?>）</span></div>
+    <div><b class="<?= $tracking['sla_state'] === 'breached' ? 'is-breached' : '' ?>"><?= $tracking['sla_remaining_hours'] === null ? '—' : CuiHtml::e((string) $tracking['sla_remaining_hours']) . 'h' ?></b><span>SLA 剩余</span></div>
+  </div>
+  <dl class="issue-facts issue-facts-inline">
+    <div><dt>状态</dt><dd><?= CuiHtml::e((string) $issue['status_label']) ?></dd></div>
+    <div><dt>SLA</dt><dd><?= CuiHtml::e((string) ($issue['sla_due_at'] ?? '—')) ?></dd></div>
+    <div><dt>处理人</dt><dd><?= $issue['assignee_user_id'] ? CuiHtml::e($userNames[(int) $issue['assignee_user_id']] ?? ('用户 #' . (int) $issue['assignee_user_id'])) : '未分派' ?></dd></div>
+    <div><dt>验证结果</dt><dd><?= CuiHtml::e(Issue5W2H::VERIFY_RESULTS[(string) $w['verify_result']] ?? (string) $w['verify_result']) ?></dd></div>
+    <div><dt>问题 Trace</dt><dd>完成 <?= (int) $traceSummary['done'] ?>/<?= max(0, (int) $traceSummary['total'] - (int) $traceSummary['voided']) ?> · <a href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/trace') ?>">查看 / 编辑</a></dd></div>
+    <?php if ($csat !== null && !empty($csat['token']) && (string) $issue['state'] === 'closed'): ?><div><dt>满意度</dt><dd><a href="<?= Cui::url('/issues/csat?token=' . urlencode((string) $csat['token'])) ?>">邀请评价 / 查看结果</a></dd></div><?php endif; ?>
+  </dl>
+  <div class="issue-track-nextline">
+    <div class="issue-next"><b>下一步：</b><?= CuiHtml::e($stage['next_action']) ?></div>
+    <?php if ($stage['missing'] !== []): ?><div class="issue-gate-missing">待补齐：<?= CuiHtml::e(implode('、', $stage['missing'])) ?></div><?php endif; ?>
   </div>
 </section>
 
