@@ -61,8 +61,16 @@ final class CuiTimeline
             $html .= '<div class="cui-timeline-toolbar" role="group" aria-label="timeline">';
             $html .= '<input type="search" class="input cui-timeline-search" data-cui-timeline-search placeholder="搜索" aria-label="Search timeline">';
             $html .= '<div class="cui-timeline-filters" role="group" aria-label="Filter timeline">';
-            foreach (['' => '∗', 'ok' => '✓', 'warn' => '!', 'danger' => '×', 'info' => 'i', 'muted' => '—'] as $toneKey => $toneLabel) {
-                $html .= '<button type="button" class="cui-timeline-filter' . ($toneKey === '' ? ' is-active' : '') . '" data-cui-timeline-tone="' . CuiHtml::e($toneKey) . '" aria-pressed="' . ($toneKey === '' ? 'true' : 'false') . '" aria-label="Filter ' . CuiHtml::e($toneKey !== '' ? $toneKey : 'all') . '">' . CuiHtml::e($toneLabel) . '</button>';
+            $toneFilters = [
+                '' => ['label' => '全部', 'hint' => '显示全部时间线事件'],
+                'ok' => ['label' => '已完成', 'hint' => '只看已完成或成功事件'],
+                'warn' => ['label' => '待处理', 'hint' => '只看待处理、阻塞或风险事件'],
+                'danger' => ['label' => '异常', 'hint' => '只看失败、异常或紧急事件'],
+                'info' => ['label' => '信息', 'hint' => '只看一般信息事件'],
+                'muted' => ['label' => '已取消', 'hint' => '只看已取消或已停用事件'],
+            ];
+            foreach ($toneFilters as $toneKey => $toneMeta) {
+                $html .= '<button type="button" class="cui-timeline-filter' . ($toneKey === '' ? ' is-active' : '') . '" data-cui-timeline-tone="' . CuiHtml::e($toneKey) . '" aria-pressed="' . ($toneKey === '' ? 'true' : 'false') . '" aria-label="' . CuiHtml::e($toneMeta['hint']) . '" title="' . CuiHtml::e($toneMeta['hint']) . '">' . CuiHtml::e($toneMeta['label']) . '</button>';
             }
             $html .= '</div><span class="cui-timeline-visible" data-cui-timeline-count aria-live="polite" aria-atomic="true">' . count($normalized) . '</span>';
             $html .= '<div class="cui-timeline-empty cui-timeline-no-results" data-cui-timeline-no-results hidden>' . CuiHtml::e($emptyText) . '</div>';

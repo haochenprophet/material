@@ -31,6 +31,8 @@ $check('时间线搜索/筛选', str_contains($searchable, 'data-cui-timeline-se
 $check('时间线搜索脚本', str_contains($searchable, 'data-cui-timeline-text') && str_contains($searchable, 'addEventListener("input"') && str_contains($searchable, 'nonce='));
 $check('时间线无障碍状态', str_contains($searchable, 'aria-live="polite"') && str_contains($searchable, 'aria-pressed="true"') && str_contains($searchable, 'aria-atomic="true"'));
 $check('时间线空筛选提示', str_contains($searchable, 'data-cui-timeline-no-results') && str_contains($searchable, 'e.hidden=shown!==0'));
+$check('时间线筛选按钮文字化', str_contains($searchable, '>全部</button>') && str_contains($searchable, '>已完成</button>') && str_contains($searchable, '>待处理</button>') && str_contains($searchable, '>异常</button>') && str_contains($searchable, '>信息</button>') && str_contains($searchable, '>已取消</button>') && !str_contains($searchable, '>∗</button>'));
+$check('时间线筛选按钮功能说明', str_contains($searchable, '显示全部时间线事件') && str_contains($searchable, '只看已完成或成功事件') && str_contains($searchable, '只看待处理、阻塞或风险事件') && str_contains($searchable, '只看失败、异常或紧急事件'));
 
 $issue = TimelineEvent::fromIssueTrace([
     'id' => 7, 'timeline_at' => '2026-12-10 11:00:00', 'what_item' => '修复证书',

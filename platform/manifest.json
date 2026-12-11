@@ -3,7 +3,7 @@
     "version": "3.80.0",
     "release": "git-ai-test-v3.80.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-10T18:05:58+08:00",
+    "generated_at": "2026-12-11T11:10:36+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -7239,7 +7239,7 @@
         "docs/SCALE-CAPACITY-REPORT.md": {
             "size": 1076,
             "sha256": "4a62900decb33f50bfa0595abe8eab0761d82c65f5b089b26b117f3535bf23e9",
-            "mtime": "2026-12-10T17:55:18+08:00"
+            "mtime": "2026-12-10T18:07:04+08:00"
         },
         "docs/SCALE-COMPLETION-REPORT.md": {
             "size": 2725,
@@ -9042,9 +9042,9 @@
             "mtime": "2026-12-08T23:07:05+08:00"
         },
         "framework/components/CuiTimeline.php": {
-            "size": 12706,
-            "sha256": "6586bf812de036972fbfe34fb82afe6d048decf266ac19795a7afc10ab260409",
-            "mtime": "2026-12-10T12:17:07+08:00"
+            "size": 13270,
+            "sha256": "9d7ecd6ec5d7825588ca448e59d34f6f4d95d5fcd50fa3c3fdefbadafeff754c",
+            "mtime": "2026-12-11T11:10:05+08:00"
         },
         "framework/components/CuiUploader.php": {
             "size": 1711,
@@ -9272,9 +9272,9 @@
             "mtime": "2026-12-10T17:26:01+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 172343,
-            "sha256": "fdb58213a74c1ec5fda4c2d874702dda095040b143167e124a1e0669d8b32ee2",
-            "mtime": "2026-12-10T18:05:02+08:00"
+            "size": 172383,
+            "sha256": "e43675d5323bc04bf2bea6590b20fdc2ed9e4915c0f5cdc1d4881e9e93ff4863",
+            "mtime": "2026-12-11T11:10:08+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -11802,9 +11802,9 @@
             "mtime": "2026-11-28T22:46:10+08:00"
         },
         "tests/timeline.php": {
-            "size": 10982,
-            "sha256": "773bbe5ae1c8a18e75c150ce1914c188272e5a9fff584459149f828ae6201fee",
-            "mtime": "2026-12-10T12:17:12+08:00"
+            "size": 11679,
+            "sha256": "12593ee97d37bb6da04511bf2a0d22bfbf55104f0086624f07376822bf92761c",
+            "mtime": "2026-12-11T11:10:23+08:00"
         },
         "tests/trade-closed-loop.php": {
             "size": 3073,
