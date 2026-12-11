@@ -124,8 +124,10 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <fieldset class="issue-dim">
           <legend><?= CuiHtml::e((string) $dim['label']) ?><em><?= CuiHtml::e((string) $dim['hint']) ?></em></legend>
           <?php foreach ($dim['fields'] as $field): if (!isset($fieldMeta[$field])) { continue; } [$label, $kind, $hint] = $fieldMeta[$field]; $value = (string) ($w[$field] ?? ''); ?>
-            <label class="field<?= $kind === 'textarea' ? ' field-wide' : '' ?>"><span><?= CuiHtml::e($shortFieldLabel($label)) ?></span>
+            <?php $wideField = $kind === 'textarea' || $kind === 'text'; ?>
+            <label class="field<?= $wideField ? ' field-wide' : '' ?><?= $kind === 'text' ? ' field-rich-short' : '' ?>"><span><?= CuiHtml::e($shortFieldLabel($label)) ?></span>
               <?php if ($kind === 'textarea'): ?><?php $renderTrackRich($field, $value, $hint, 3); ?>
+              <?php elseif ($kind === 'text'): ?><?php $renderTrackRich($field, $value, $hint, 2); ?>
               <?php elseif ($kind === 'datetime'): $dt = $value !== '' ? date('Y-m-d\TH:i', strtotime($value) ?: time()) : ''; ?><input class="input" type="datetime-local" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($dt) ?>">
               <?php elseif ($kind === 'number'): ?><input class="input" type="number" step="0.01" min="0" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($value) ?>">
               <?php else: ?><?php $renderTrackRich($field, $value, $hint, 1, true); ?><?php endif; ?>

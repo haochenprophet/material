@@ -2129,3 +2129,7 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 .issue-track-page .issue-5w2h-grid>.issue-dim>.field.field-wide .rich-editor:not(.is-compact) .rich-canvas{min-height:132px}
 .issue-track-page .issue-5w2h-grid>.issue-dim>.field .rich-editor:not(.is-compact) .rich-toolbar{display:flex}
 .issue-track-page .issue-5w2h-grid>.issue-dim>.field.field-wide>span{font-size:11.5px;color:#334155;font-weight:700}
+
+/* Who/Where/How much 的短文本：与长文本同样整行富文本，高度压缩约 20% */
+.issue-track-page .issue-5w2h-grid>.issue-dim>.field.field-rich-short .rich-editor:not(.is-compact) .rich-canvas{min-height:104px}
+.issue-track-page .issue-5w2h-grid>.issue-dim>.field.field-rich-short .rich-toolbar{display:flex}
