@@ -2699,6 +2699,7 @@
     var inputs = document.querySelectorAll('input[type="file"]');
     for (var i = 0; i < inputs.length; i++) {
       var input = inputs[i];
+      if (input.closest('.rich-upload-btn') || input.closest('[data-rich-editor]')) continue;
       if (input.parentNode && input.parentNode.classList && input.parentNode.classList.contains('file-i18n')) continue;
       var wrap = document.createElement('span');
       wrap.className = 'file-i18n';

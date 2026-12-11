@@ -80,8 +80,9 @@ ui_check('提报自动生成追踪项', str_contains((string) file_get_contents(
 ui_check('详情页展示自动生成与最近更新', str_contains($detailHtml, 'trace_seeded') && str_contains($detailHtml, '首条追踪项由问题提报自动生成') && str_contains($detailHtml, 'last_updated_at'));
 $detailBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 $trackBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
-ui_check('详情/追踪页含 Trace 入口', str_contains($detailBody, '/trace') && str_contains($trackBody, '/trace'));
 $timelineCss = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app-extra.css');
+ui_check('追踪页紧凑编辑器布局', str_contains($trackBody, 'issue-track-page') && str_contains($trackBody, 'issue-5w2h-closure') && str_contains($trackBody, 'form="issue5w2hForm"') && str_contains($trackBody, '点击输入框显示格式工具') && str_contains($timelineCss, '.issue-track-page .rich-toolbar{display:none}') && str_contains($timelineCss, '.issue-track-page .rich-editor:focus-within .rich-toolbar{display:flex}') && str_contains($timelineCss, '.issue-track-page .issue-5w2h-grid{display:flex;flex-direction:column'));
+ui_check('详情/追踪页含 Trace 入口', str_contains($detailBody, '/trace') && str_contains($trackBody, '/trace'));
 ui_check('Trace 时间线默认折叠且位于追踪表右侧', str_contains($tracePage, 'trace-workspace') && str_contains($tracePage, 'trace-workspace-aside') && str_contains($tracePage, '<details class="trace-timeline-panel"') && !str_contains($tracePage, '<details class="trace-timeline-panel" open') && str_contains($timelineCss, '.trace-workspace{display:grid') && str_contains($timelineCss, '.trace-timeline-panel[open]'));
 $traceSql = (string) file_get_contents(PLATFORM_PATH . '/database/090_issue_trace.sql');
 ui_check('090 仅新增 Trace 表', str_contains($traceSql, 'CREATE TABLE IF NOT EXISTS sc_issue_trace') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $traceSql)) !== 1);

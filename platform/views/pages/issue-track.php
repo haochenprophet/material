@@ -59,6 +59,9 @@ $renderTrackRich = static function (string $name, string $value, string $hint = 
     $richDisabled = (string) $issue['state'] === 'closed';
     require PLATFORM_PATH . '/views/components/rich-editor.php';
 };
+$shortFieldLabel = static function (string $label): string {
+    return trim((string) preg_replace('/^(What|Why|Who|When|Where|How much|How)\s*·\s*/u', '', $label));
+};
 echo CuiBreadcrumb::render([['label' => '首页', 'href' => '/'], ['label' => '问题中心', 'href' => '/issues'], ['label' => (string) $issue['issue_no'], 'href' => '/issues/' . (int) $issue['id']], ['label' => '追踪与闭环']]);
 require_once PLATFORM_PATH . '/views/components/issue-tabs.php';
 require PLATFORM_PATH . '/views/components/issue-subnav.php';
@@ -75,6 +78,7 @@ echo CuiPageHeader::render([
 if ($notice !== null) { echo '<div class="alert alert-ok" role="status">' . CuiHtml::e($notice) . '</div>'; }
 if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . CuiHtml::e($error) . '</div>'; }
 ?>
+<div class="issue-track-page">
 <section class="service-panel">
   <div class="issue-track-top">
     <div>
@@ -112,15 +116,15 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
 </section>
 
 <section class="service-panel">
-  <div class="section-head"><h2>5W2H 问题画像</h2><span>七维完整度 <?= (int) $comp['score'] ?>% · 数据越完整，分诊和闭环越可靠</span></div>
-  <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-5w2h-form<?= (string) $issue['state'] === 'closed' ? ' is-readonly' : '' ?>">
+  <div class="section-head"><h2>5W2H 问题画像</h2><span>七维完整度 <?= (int) $comp['score'] ?>% · 7 个维度逐行展开，每个 W / H 独占一行 · 点击输入框显示格式工具</span><?php if ((string) $issue['state'] === 'open'): ?><button class="btn btn-primary btn-sm" type="submit" form="issue5w2hForm">保存 5W2H</button><?php endif; ?></div>
+  <form method="post" action="<?= Cui::url('/issues') ?>" id="issue5w2hForm" class="issue-5w2h-form<?= (string) $issue['state'] === 'closed' ? ' is-readonly' : '' ?>">
     <?= Cui::csrfField() ?><input type="hidden" name="action" value="save_5w2h"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
     <div class="issue-5w2h-grid">
       <?php foreach (Issue5W2H::DIMENSIONS as $dimKey => $dim): ?>
         <fieldset class="issue-dim">
           <legend><?= CuiHtml::e((string) $dim['label']) ?><em><?= CuiHtml::e((string) $dim['hint']) ?></em></legend>
           <?php foreach ($dim['fields'] as $field): if (!isset($fieldMeta[$field])) { continue; } [$label, $kind, $hint] = $fieldMeta[$field]; $value = (string) ($w[$field] ?? ''); ?>
-            <label class="field"><span><?= CuiHtml::e($label) ?></span>
+            <label class="field"><span><?= CuiHtml::e($shortFieldLabel($label)) ?></span>
               <?php if ($kind === 'textarea'): ?><?php $renderTrackRich($field, $value, $hint, 3); ?>
               <?php elseif ($kind === 'datetime'): $dt = $value !== '' ? date('Y-m-d\TH:i', strtotime($value) ?: time()) : ''; ?><input class="input" type="datetime-local" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($dt) ?>">
               <?php elseif ($kind === 'number'): ?><input class="input" type="number" step="0.01" min="0" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($value) ?>">
@@ -131,7 +135,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
       <?php endforeach; ?>
     </div>
     <div class="section-head section-head-sub"><h2>闭环四要素</h2><span>根因 / 纠正 / 预防 / 验证；闭环门禁使用这些字段</span></div>
-    <div class="issue-5w2h-grid">
+    <div class="issue-5w2h-grid issue-5w2h-closure">
       <label class="field"><span>根因分析</span><?php $renderTrackRich('root_cause', (string) ($w['root_cause'] ?? ''), '根因分析，可插入图片、声音、视频、文件或链接', 3); ?></label>
       <label class="field"><span>纠正措施</span><?php $renderTrackRich('corrective_action', (string) ($w['corrective_action'] ?? ''), '纠正措施与证据', 3); ?></label>
       <label class="field"><span>预防措施</span><?php $renderTrackRich('preventive_action', (string) ($w['preventive_action'] ?? ''), '预防措施与责任人', 3); ?></label>
@@ -150,6 +154,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
   </form>
 </section>
 
+<?php if ($canEditAttachments || $canManageParticipants): ?><div class="issue-track-lower"><?php endif; ?>
 <?php if ($canEditAttachments): ?>
 <section class="service-panel">
   <div class="section-head"><h2>附件与证据</h2><span>图片、视频、PDF、文档；公开/内部可见</span></div>
@@ -190,6 +195,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
   </form>
 </section>
 <?php endif; ?>
+<?php if ($canEditAttachments || $canManageParticipants): ?></div><?php endif; ?>
 
 <?php if ($isAdmin): ?>
 <section class="service-panel">
@@ -211,4 +217,5 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
   </div>
 </section>
 <?php endif; ?>
+</div>
 <script src="<?= CuiHtml::e(Cui::asset('js/rich-editor.js')) ?>" defer></script>

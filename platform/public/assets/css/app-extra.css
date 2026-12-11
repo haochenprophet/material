@@ -2076,3 +2076,50 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
   .trace-timeline-summary{grid-template-columns:1fr auto;padding:10px 12px}
   .trace-timeline-panel-body{max-height:none}
 }
+
+/* ---- 问题追踪页终稿：减少 19 个编辑器带来的视觉噪声 ---- */
+.issue-track-page .rich-toolbar{display:none}
+.issue-track-page .rich-editor:focus-within .rich-toolbar{display:flex}
+.issue-track-page .rich-editor.is-compact .rich-canvas{min-height:32px}
+.issue-track-page .rich-editor:not(:focus-within){background:#fcfdff}
+.issue-track-page .rich-editor:not(:focus-within) .rich-canvas:empty:before{color:#94a3b8}
+.issue-track-page .rich-editor:focus-within{background:#fff}
+.issue-track-page .issue-dim>.field:last-child{margin-bottom:0}
+.issue-track-page .rich-status:empty{display:none}
+
+/* 追踪页底部：附件/参与方并排，验证与闭环全宽 */
+.issue-track-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:0 0 14px}
+.issue-track-lower>.service-panel{margin:0}
+.issue-track-lower>:only-child{grid-column:1/-1}
+@media(max-width:980px){.issue-track-lower{grid-template-columns:minmax(0,1fr)}}
+
+.issue-track-page .issue-5w2h-grid.issue-5w2h-closure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-count:auto;gap:12px;align-items:start}
+.issue-track-page .issue-5w2h-grid.issue-5w2h-closure>.field{display:flex;width:auto;margin:0}
+.issue-track-page .issue-5w2h-closure .rich-editor{width:100%}
+@media(max-width:980px){.issue-track-page .issue-5w2h-grid.issue-5w2h-closure{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.issue-track-page .issue-5w2h-grid.issue-5w2h-closure{grid-template-columns:1fr}}
+
+@media(max-width:700px){
+  .issue-track-page .section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px}
+  .issue-track-page .section-head>h2{grid-column:1;grid-row:1;font-size:15px;line-height:1.35;min-width:0;white-space:normal}
+  .issue-track-page .section-head>span{grid-column:1/-1;grid-row:2;font-size:9.5px;line-height:1.5}
+  .issue-track-page .section-head>.btn{grid-column:2;grid-row:1;min-height:30px;font-size:10px;padding:0 8px;white-space:nowrap}
+  .issue-track-page .issue-track-top .section-head{display:block}
+  .issue-track-page .issue-track-top .section-head>span{display:block;margin-top:2px}
+}
+
+/* 5W2H 七个维度各占一整行（用户要求） */
+.issue-track-page .issue-5w2h-grid{display:flex;flex-direction:column;column-count:auto;gap:12px}
+.issue-track-page .issue-5w2h-grid>.issue-dim{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start;gap:10px 12px;width:100%;margin:0;break-inside:auto;padding:13px 15px}
+.issue-track-page .issue-5w2h-grid>.issue-dim>legend{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:0 0 2px;padding:0 3px;font-size:14px;line-height:1.3}
+.issue-track-page .issue-5w2h-grid>.issue-dim>legend em{font-size:10.5px;color:#64748b;font-weight:400}
+.issue-track-page .issue-5w2h-grid>.issue-dim>.field{margin:0;min-width:0}
+.issue-track-page .issue-5w2h-grid>.issue-dim>.field>span{font-size:11px;color:#475569}
+.issue-track-page .issue-5w2h-grid>.issue-dim>.field .rich-canvas{min-height:70px}
+.issue-track-page .issue-5w2h-grid>.issue-dim>.field .rich-editor.is-compact .rich-canvas{min-height:32px}
+@media(max-width:980px){.issue-track-page .issue-5w2h-grid>.issue-dim{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.issue-track-page .issue-5w2h-grid>.issue-dim{grid-template-columns:minmax(0,1fr);padding:12px}}
+
+/* 兜底：5W2H 七个维度严格单列逐行，禁止任何旧规则把两个 W 并排 */
+.issue-track-page .issue-5w2h-grid{display:flex !important;flex-direction:column !important;column-count:auto !important;width:100% !important}
+.issue-track-page .issue-5w2h-grid>.issue-dim{flex:0 0 auto !important;width:100% !important;max-width:none !important}

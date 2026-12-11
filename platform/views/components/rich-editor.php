@@ -27,7 +27,7 @@ $richInitial = RichText::html($richValue);
     <span class="rich-sep" aria-hidden="true"></span>
     <button type="button" class="rich-btn" data-rich-cmd="insertUnorderedList" title="无序列表" aria-label="无序列表">•</button>
     <button type="button" class="rich-btn" data-rich-cmd="insertOrderedList" title="有序列表" aria-label="有序列表">1.</button>
-    <button type="button" class="rich-btn" data-rich-cmd="formatBlock" data-rich-value="blockquote" title="引用" aria-label="引用">❝</button>
+    <button type="button" class="rich-btn" data-rich-cmd="formatBlock" data-rich-value="blockquote" title="引用" aria-label="引用">引用</button>
     <span class="rich-sep" aria-hidden="true"></span>
     <label class="rich-select-label"><span class="sr-only">字体</span>
       <select class="rich-select" data-rich-font aria-label="字体">
@@ -50,12 +50,12 @@ $richInitial = RichText::html($richValue);
       </select>
     </label>
     <label class="rich-color-label" title="文字颜色"><span class="sr-only">文字颜色</span><input type="color" value="#1d1d1f" data-rich-color aria-label="文字颜色"></label>
-    <button type="button" class="rich-btn" data-rich-command="removeFormat" title="清除格式" aria-label="清除格式">Tx</button>
+    <button type="button" class="rich-btn" data-rich-command="removeFormat" title="清除格式" aria-label="清除格式">清除</button>
     <span class="rich-sep" aria-hidden="true"></span>
-    <button type="button" class="rich-btn" data-rich-link title="插入超级链接" aria-label="插入超级链接">🔗</button>
+    <button type="button" class="rich-btn" data-rich-link title="插入超级链接" aria-label="插入超级链接">链接</button>
     <?php if (!$richNoUpload): ?>
     <label class="rich-upload-btn" title="插入资源">
-      <span>📎 资源</span>
+      <span>资源</span>
       <input type="file" class="sr-only" data-rich-upload accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,audio/mpeg,audio/wav,audio/mp4,audio/ogg,audio/aac,audio/webm,application/pdf,application/zip,.docx,.xlsx,.txt,.csv">
     </label>
     <?php endif; ?>

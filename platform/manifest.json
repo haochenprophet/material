@@ -3,7 +3,7 @@
     "version": "3.80.0",
     "release": "git-ai-test-v3.80.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-11T11:20:46+08:00",
+    "generated_at": "2026-12-11T11:44:08+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -9272,9 +9272,9 @@
             "mtime": "2026-12-10T17:26:01+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 175886,
-            "sha256": "2368615ba890fc6b6322b4737f731d3ac838321f3f029aa25b69cbc25f91c079",
-            "mtime": "2026-12-11T11:20:23+08:00"
+            "size": 179663,
+            "sha256": "0ad46f0c09a58451b0a1c70280351e3a35cad29bca14da7f4606c5e700eb0a68",
+            "mtime": "2026-12-11T11:43:49+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -9352,9 +9352,9 @@
             "mtime": "2026-11-26T11:15:16+08:00"
         },
         "public/assets/js/app.js": {
-            "size": 112094,
-            "sha256": "ad9373ed6cde345c80782d3a6b85fdd40123f2e32aa1ac20d0b051e61463d881",
-            "mtime": "2026-12-09T15:45:07+08:00"
+            "size": 112188,
+            "sha256": "3138f07a7d8eb32e45a3698a19d83818d55c58c40021adca0b84e6c4cd8ef7ea",
+            "mtime": "2026-12-11T11:38:41+08:00"
         },
         "public/assets/js/commerce.js": {
             "size": 849,
@@ -10192,9 +10192,9 @@
             "mtime": "2026-11-29T00:19:15+08:00"
         },
         "tests/issue-center-ui.php": {
-            "size": 12810,
-            "sha256": "14883dcf85e1881a5edc8d3ebb1708635925a8b36e653ce84ebbc725b82efb0f",
-            "mtime": "2026-12-11T11:20:34+08:00"
+            "size": 13354,
+            "sha256": "108b67bb10a7ff7817eb4d65c6f4a0088a198dfa1e7f284ef6e9803875c7f4b7",
+            "mtime": "2026-12-11T11:43:29+08:00"
         },
         "tests/issue-management.php": {
             "size": 5520,
@@ -12032,9 +12032,9 @@
             "mtime": "2026-12-01T20:22:58+08:00"
         },
         "views/components/rich-editor.php": {
-            "size": 4937,
-            "sha256": "abb538d13c877b95a66a1fc87849f77c02986b5282339eb0e8046cc8a42b1109",
-            "mtime": "2026-12-10T15:18:29+08:00"
+            "size": 4941,
+            "sha256": "52e5c899fafa39236f1389444f273ebd173492b9af5bd3e09874bc35b84676bd",
+            "mtime": "2026-12-11T11:42:06+08:00"
         },
         "views/components/rnd-demo-banner.php": {
             "size": 943,
@@ -12437,9 +12437,9 @@
             "mtime": "2026-12-11T11:20:20+08:00"
         },
         "views/pages/issue-track.php": {
-            "size": 18198,
-            "sha256": "c853a2f9593d16f9051451ca9d8467e8e6b24e9e12f12f0d727abf1684ec34a8",
-            "mtime": "2026-12-10T14:59:18+08:00"
+            "size": 18856,
+            "sha256": "349b7cb7eeba001b7bc5a932f0ae4f6eae9ac458e135a4146cdc582d35c6c1bb",
+            "mtime": "2026-12-11T11:43:49+08:00"
         },
         "views/pages/issues.php": {
             "size": 24334,
