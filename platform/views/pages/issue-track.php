@@ -136,16 +136,32 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         </fieldset>
       <?php endforeach; ?>
     </div>
-    <div class="section-head section-head-sub"><h2>闭环四要素</h2><span>根因 / 纠正 / 预防 / 验证；闭环门禁使用这些字段</span></div>
-    <div class="issue-5w2h-grid issue-5w2h-closure">
-      <label class="field"><span>根因分析</span><?php $renderTrackRich('root_cause', (string) ($w['root_cause'] ?? ''), '根因分析，可插入图片、声音、视频、文件或链接', 3); ?></label>
-      <label class="field"><span>纠正措施</span><?php $renderTrackRich('corrective_action', (string) ($w['corrective_action'] ?? ''), '纠正措施与证据', 3); ?></label>
-      <label class="field"><span>预防措施</span><?php $renderTrackRich('preventive_action', (string) ($w['preventive_action'] ?? ''), '预防措施与责任人', 3); ?></label>
-      <label class="field"><span>验证结果</span><select class="input" name="verify_result"><?php foreach (Issue5W2H::VERIFY_RESULTS as $code => $label): ?><option value="<?= CuiHtml::e($code) ?>"<?= $code === (string) $w['verify_result'] ? ' selected' : '' ?>><?= CuiHtml::e($label) ?></option><?php endforeach; ?></select></label>
-      <label class="field"><span>验证说明</span><?php $renderTrackRich('verify_note', (string) ($w['verify_note'] ?? ''), '验证口径、样本、截图或报告', 2); ?></label>
-      <label class="field"><span>闭环备注</span><?php $renderTrackRich('closure_note', (string) ($w['closure_note'] ?? ''), '关闭依据、后续跟进', 2); ?></label>
-    </div>
-    <div class="filter-actions">
+    <div class="section-head section-head-sub"><h2>闭环四要素</h2><span>根因 / 纠正 / 预防 / 验证；按 1 → 4 顺序完成</span></div>
+    <div class="closure-four">
+      <article class="closure-step">
+        <div class="closure-step-head"><span class="closure-step-no">1</span><div><h3>根因分析</h3><p>为什么会发生，证据是什么</p></div></div>
+        <?php $renderTrackRich('root_cause', (string) ($w['root_cause'] ?? ''), '根因分析，可插入图片、声音、视频、文件或链接', 3); ?>
+      </article>
+      <article class="closure-step">
+        <div class="closure-step-head"><span class="closure-step-no">2</span><div><h3>纠正措施</h3><p>已经做了什么，证据在哪里</p></div></div>
+        <?php $renderTrackRich('corrective_action', (string) ($w['corrective_action'] ?? ''), '纠正措施与证据', 3); ?>
+      </article>
+      <article class="closure-step">
+        <div class="closure-step-head"><span class="closure-step-no">3</span><div><h3>预防措施</h3><p>如何防止再次发生，责任人是谁</p></div></div>
+        <?php $renderTrackRich('preventive_action', (string) ($w['preventive_action'] ?? ''), '预防措施与责任人', 3); ?>
+      </article>
+      <article class="closure-step">
+        <div class="closure-step-head"><span class="closure-step-no">4</span><div><h3>验证结果</h3><p>验证结论、样本、截图或报告</p></div></div>
+        <div class="closure-step-verify">
+          <label class="field"><span>验证结论</span><select class="input" name="verify_result"><?php foreach (Issue5W2H::VERIFY_RESULTS as $code => $label): ?><option value="<?= CuiHtml::e($code) ?>"<?= $code === (string) $w['verify_result'] ? ' selected' : '' ?>><?= CuiHtml::e($label) ?></option><?php endforeach; ?></select></label>
+          <label class="field"><span>验证说明</span><?php $renderTrackRich('verify_note', (string) ($w['verify_note'] ?? ''), '验证口径、样本、截图或报告', 3); ?></label>
+        </div>
+      </article>
+      <article class="closure-step closure-step-extra">
+        <div class="closure-step-head"><span class="closure-step-no closure-step-no-extra">+</span><div><h3>闭环备注</h3><p>关闭依据、后续跟进</p></div></div>
+        <?php $renderTrackRich('closure_note', (string) ($w['closure_note'] ?? ''), '关闭依据、后续跟进', 2); ?>
+      </article>
+    </div>    <div class="filter-actions">
       <?php if ((string) $issue['state'] === 'open'): ?>
         <button class="btn btn-primary" type="submit">保存 5W2H</button>
       <?php else: ?>

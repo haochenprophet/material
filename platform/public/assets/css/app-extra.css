@@ -2133,3 +2133,20 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 /* Who/Where/How much 的短文本：与长文本同样整行富文本，高度压缩约 20% */
 .issue-track-page .issue-5w2h-grid>.issue-dim>.field.field-rich-short .rich-editor:not(.is-compact) .rich-canvas{min-height:104px}
 .issue-track-page .issue-5w2h-grid>.issue-dim>.field.field-rich-short .rich-toolbar{display:flex}
+
+/* 闭环四要素：编号 + 整行大输入 */
+.closure-four{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.closure-step{border:1px solid #e2e8f0;border-radius:14px;background:#fff;padding:14px 16px 16px}
+.closure-step-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px}
+.closure-step-no{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#eff6ff;border:1px solid #bfdbfe;color:#0066cc;font-size:13px;font-weight:900;line-height:1}
+.closure-step-no-extra{background:#f8fafc;border-color:#e2e8f0;color:#64748b}
+.closure-step-head h3{margin:0;font-size:14px;line-height:1.35;color:#0f172a}
+.closure-step-head p{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:#64748b}
+.closure-step .rich-editor{width:100%}
+.closure-step .rich-toolbar{display:flex}
+.closure-step .rich-editor:not(.is-compact) .rich-canvas{min-height:132px}
+.closure-step-extra .rich-editor:not(.is-compact) .rich-canvas{min-height:88px}
+.closure-step-verify{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start}
+.closure-step-verify>.field{margin:0;min-width:0}
+.closure-step-verify>.field>span{font-size:11px;color:#475569}
+@media(max-width:760px){.closure-step{padding:12px}.closure-step-verify{grid-template-columns:minmax(0,1fr)}}
