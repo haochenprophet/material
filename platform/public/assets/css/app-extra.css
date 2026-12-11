@@ -2150,3 +2150,10 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 .closure-step-verify>.field{margin:0;min-width:0}
 .closure-step-verify>.field>span{font-size:11px;color:#475569}
 @media(max-width:760px){.closure-step{padding:12px}.closure-step-verify{grid-template-columns:minmax(0,1fr)}}
+
+/* 验证结果：上下结构，先选结论，再写验证说明 */
+.closure-step-verify{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.closure-step-verify>.field{width:100%;min-width:0}
+.closure-step-verify>.field>span{font-size:11px;color:#475569;font-weight:700}
+.closure-step-verify .rich-editor{width:100%}
+.closure-step-verify .input{width:100%}

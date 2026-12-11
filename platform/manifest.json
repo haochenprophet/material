@@ -3,7 +3,7 @@
     "version": "3.80.0",
     "release": "git-ai-test-v3.80.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-11T16:10:38+08:00",
+    "generated_at": "2026-12-11T16:13:30+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -9272,9 +9272,9 @@
             "mtime": "2026-12-10T17:26:01+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 181920,
-            "sha256": "d88f925f8b62a249a7e5ee8bf2ae6bf8a4ba11b56dda5843b948b46e8ef4e732",
-            "mtime": "2026-12-11T16:10:11+08:00"
+            "size": 182295,
+            "sha256": "f0b9d1a8183b119914c15a79bd6313c0b55b1b78239dd8dedca07aa137582e33",
+            "mtime": "2026-12-11T16:13:07+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
