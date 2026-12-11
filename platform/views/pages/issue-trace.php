@@ -48,13 +48,32 @@ if ($closed) {
     echo '<div class="alert alert-warn">问题已闭环：Trace 默认只读；管理员可继续编辑，或先在追踪页重新打开问题。</div>';
 }
 $timelineEvents = array_map([TimelineEvent::class, 'fromIssueTrace'], $traces);
-echo CuiCard::render(
-    CuiCard::header('Trace 时间线', count($timelineEvents) . ' 条 · ' . ($traceOrder === 'asc' ? '正序' : '倒序'))
-    . CuiTimeline::render($timelineEvents, [
-        'label' => '问题追踪时间线',
-        'order' => $traceOrder,
-        'searchable' => true,
-        'empty_text' => '暂无 Trace 记录',
-    ])
-);
-require PLATFORM_PATH . '/views/components/issue-trace-table.php';
+$timelineHtml = CuiTimeline::render($timelineEvents, [
+    'label' => '问题追踪时间线',
+    'order' => $traceOrder,
+    'searchable' => true,
+    'empty_text' => '暂无 Trace 记录',
+]);
+?>
+<div class="trace-workspace">
+  <div class="trace-workspace-main">
+    <?php require PLATFORM_PATH . '/views/components/issue-trace-table.php'; ?>
+  </div>
+  <aside class="trace-workspace-aside" aria-label="Trace 时间线侧栏">
+    <details class="trace-timeline-panel">
+      <summary class="trace-timeline-summary">
+        <span class="trace-timeline-summary-kicker">按时间回看</span>
+        <span class="trace-timeline-summary-title">Trace 时间线</span>
+        <span class="trace-timeline-summary-meta"><?= count($timelineEvents) ?> 条 · <?= $traceOrder === 'asc' ? '正序' : '倒序' ?></span>
+        <span class="trace-timeline-summary-action" aria-hidden="true">展开</span>
+      </summary>
+      <div class="trace-timeline-panel-body">
+        <div class="trace-timeline-panel-head">
+          <b>Trace 时间线</b>
+          <span>行动、决策、风险与证据的时间视图</span>
+        </div>
+        <?= $timelineHtml ?>
+      </div>
+    </details>
+  </aside>
+</div>

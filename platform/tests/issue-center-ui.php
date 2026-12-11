@@ -81,6 +81,8 @@ ui_check('详情页展示自动生成与最近更新', str_contains($detailHtml,
 $detailBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-detail.php');
 $trackBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-track.php');
 ui_check('详情/追踪页含 Trace 入口', str_contains($detailBody, '/trace') && str_contains($trackBody, '/trace'));
+$timelineCss = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app-extra.css');
+ui_check('Trace 时间线默认折叠且位于追踪表右侧', str_contains($tracePage, 'trace-workspace') && str_contains($tracePage, 'trace-workspace-aside') && str_contains($tracePage, '<details class="trace-timeline-panel"') && !str_contains($tracePage, '<details class="trace-timeline-panel" open') && str_contains($timelineCss, '.trace-workspace{display:grid') && str_contains($timelineCss, '.trace-timeline-panel[open]'));
 $traceSql = (string) file_get_contents(PLATFORM_PATH . '/database/090_issue_trace.sql');
 ui_check('090 仅新增 Trace 表', str_contains($traceSql, 'CREATE TABLE IF NOT EXISTS sc_issue_trace') && preg_match('/\b(DROP|DELETE|TRUNCATE)\b/i', (string) preg_replace('/^\s*--.*$/m', '', $traceSql)) !== 1);
 
