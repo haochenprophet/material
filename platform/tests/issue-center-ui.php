@@ -109,6 +109,7 @@ $posReport = mb_strpos($tabs, "['key' => 'report'");
 ui_check('菜单：问题看板后新增全部问题一览', $posBoard !== false && $posOverview !== false && $posTrace !== false && $posReport !== false && $posBoard < $posOverview && $posOverview < $posTrace && $posTrace < $posReport);
 $boardBody = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-board.php');
 ui_check('看板筛选卡压缩高度', str_contains($boardBody, 'issue-board-filter-panel') && str_contains($timelineCss, '.issue-board-filter-panel{padding:16px 16px}') && str_contains($timelineCss, '.issue-board-filter-panel .section-head h2{margin:0;font-size:18px') && str_contains($timelineCss, '.issue-board-filter-panel .filter-group .input{min-height:34px'));
+ui_check('看板 KPI 三等分铺满且压缩', str_contains($boardBody, 'issue-board-kpis') && str_contains($timelineCss, '.issue-board-kpis{grid-template-columns:repeat(3,minmax(0,1fr))') && str_contains($timelineCss, '.issue-board-kpis .kpi{display:flex;flex-direction:column;justify-content:center;min-height:0;padding:6px 12px}') && str_contains($timelineCss, '.issue-board-kpis .kpi b{font-size:18px'));
 $sideKeys = [];
 foreach (CuiSidebar::groups('buyer') as $group) { foreach ($group['items'] as $item) { $sideKeys[$item['key']] = true; } }
 ui_check('侧栏含全部问题一览入口', isset($sideKeys['issue-overview']) && str_contains((string) file_get_contents(PLATFORM_PATH . '/framework/CuiSidebar.php'), '/issues/overview'));

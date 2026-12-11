@@ -63,7 +63,7 @@ if ($uid < 1) {
   </form>
 </section>
 
-<div class="kpis issue-kpis">
+<div class="kpis issue-kpis issue-board-kpis">
   <div class="kpi"><b><?= $openTotal ?></b><span>看板内问题</span><em>open</em></div>
   <div class="kpi"><b><?= $breached ?></b><span>SLA 超时</span><em>breached</em></div>
   <div class="kpi"><b><?= count($board['columns']) ?></b><span>流程阶段</span><em>status</em></div>

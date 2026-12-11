@@ -2318,3 +2318,11 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 .issue-board-filter-panel .filter-actions{padding-bottom:0}
 .issue-board-filter-panel .filter-actions .btn{min-height:34px;height:34px;padding:0 12px;font-size:11px}
 @media(max-width:760px){.issue-board-filter-panel{padding:10px 12px}.issue-board-filter-panel .section-head{margin-bottom:4px}}
+
+/* 问题看板 KPI：三等分铺满整行，高度压缩约 30% */
+.issue-board-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.issue-board-kpis .kpi{display:flex;flex-direction:column;justify-content:center;min-height:0;padding:6px 12px}
+.issue-board-kpis .kpi b{font-size:18px;line-height:1.1}
+.issue-board-kpis .kpi span{font-size:9.5px;line-height:1.25}
+.issue-board-kpis .kpi em{font-size:8.5px;line-height:1.2;margin-top:1px}
+@media(max-width:640px){.issue-board-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.issue-board-kpis .kpi{padding:6px 8px}.issue-board-kpis .kpi b{font-size:16px}}
