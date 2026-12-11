@@ -20,8 +20,8 @@ $renderTraceRich = static function (string $name, string $value, string $fieldKe
     $richName = $name;
     $richValue = $value;
     $richPlaceholder = $fieldKey === 'trace_remark' ? '备注' : ($fieldKey === 'trace_why_do' ? '为什么做' : '怎么做');
-    $richRows = 2;
-    $richCompact = true;
+    $richRows = 4;
+    $richCompact = false;
     $richIssueId = $issueId;
     $richFieldKey = $fieldKey;
     $richDisabled = !$editable;
