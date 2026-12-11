@@ -144,7 +144,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
       <?php endforeach; ?>
     </div>
     <div class="section-head section-head-sub"><h2>闭环四要素</h2><span>根因 / 纠正 / 预防 / 验证；按 1 → 4 顺序完成</span></div>
-    <div class="closure-four">
+    <div class="closure-four" id="closure-four">
       <article class="closure-step">
         <div class="closure-step-head"><span class="closure-step-no">1</span><div><h3>根因分析</h3><p>为什么会发生，证据是什么</p></div></div>
         <?php $renderTrackRich('root_cause', (string) ($w['root_cause'] ?? ''), '根因分析，可插入图片、声音、视频、文件或链接', 3); ?>

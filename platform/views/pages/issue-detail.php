@@ -95,7 +95,15 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     $w5h2Closure = Issue5W2H::closureGate($w5h2);
     ?>
     <div class="service-panel issue-w5h2-summary">
-      <div class="section-head"><h2>5W2H 画像</h2><span>完整度 <?= (int) $w5h2Comp['score'] ?>% · 闭环质量 <?= (int) $w5h2['closure_quality'] ?>%</span></div>
+      <div class="section-head issue-w5h2-head">
+        <h2>5W2H 画像</h2>
+        <span>完整度 <?= (int) $w5h2Comp['score'] ?>% · 闭环质量 <?= (int) $w5h2['closure_quality'] ?>%</span>
+        <div class="issue-w5h2-head-actions">
+          <a class="btn btn-sm btn-primary" href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/track') ?>">补齐</a>
+          <a class="btn btn-sm" href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/trace') ?>">追踪</a>
+          <a class="btn btn-sm" href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/track#closure-four') ?>">闭环</a>
+        </div>
+      </div>
       <div class="issue-progress" role="img" aria-label="<?= te('issue.w5h2_completeness', ['p' => (int) $w5h2Comp['score']]) ?>"><span style="width:<?= max(0, min(100, (int) $w5h2Comp['score'])) ?>%"></span></div>
       <?php if ($w5h2Comp['missing_labels'] !== []): ?>
         <p class="issue-gate is-missing">待补齐：<?= CuiHtml::e(implode('、', $w5h2Comp['missing_labels'])) ?></p>
@@ -104,9 +112,10 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
       <?php else: ?>
         <p class="issue-gate is-ok">七维与闭环四要素齐全，可提交验证并关闭。</p>
       <?php endif; ?>
-      <div class="filter-actions">
-        <a class="btn btn-sm btn-primary" href="<?= Cui::url('/issues/' . (int) $issue['id'] . '/track') ?>">补齐 / 追踪闭环</a>
-      </div>
+      <details class="issue-w5h2-view">
+        <summary><b>查看 5W2H 画像</b><em>展开完整七维与闭环信息</em></summary>
+        <?php $w = $w5h2; require PLATFORM_PATH . '/views/components/issue-5w2h-view.php'; ?>
+      </details>
     </div>
 
     <?php
