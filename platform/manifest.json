@@ -3,7 +3,7 @@
     "version": "3.80.0",
     "release": "git-ai-test-v3.80.0",
     "branch": "ai-test",
-    "generated_at": "2026-12-11T17:49:11+08:00",
+    "generated_at": "2026-12-11T17:55:05+08:00",
     "php": "8.4.3",
     "files": {
         ".env.example": {
@@ -9272,9 +9272,9 @@
             "mtime": "2026-12-10T17:26:01+08:00"
         },
         "public/assets/css/app-extra.css": {
-            "size": 192793,
-            "sha256": "96628682c59eaa02989447649b9d84fe83da7ed194abc72c9454040843fb4580",
-            "mtime": "2026-12-11T17:48:25+08:00"
+            "size": 193843,
+            "sha256": "8719dcb6a7976565682fcb807fbd808addd8677546f2111acd015ecb83a22b29",
+            "mtime": "2026-12-11T17:54:45+08:00"
         },
         "public/assets/css/app.css": {
             "size": 64904,
@@ -10192,9 +10192,9 @@
             "mtime": "2026-11-29T00:19:15+08:00"
         },
         "tests/issue-center-ui.php": {
-            "size": 15953,
-            "sha256": "6f43015de6b091817df0af1bbc4b3235ce68c2bbe71029da6e8a68d7dad1541d",
-            "mtime": "2026-12-11T17:49:01+08:00"
+            "size": 16411,
+            "sha256": "a62a657022369074a55c1305138f9bb62dba5357961f3fac637b93cde0decb8a",
+            "mtime": "2026-12-11T17:54:57+08:00"
         },
         "tests/issue-management.php": {
             "size": 5520,
@@ -12397,9 +12397,9 @@
             "mtime": "2026-12-01T07:06:29+08:00"
         },
         "views/pages/issue-board.php": {
-            "size": 7808,
-            "sha256": "5de49650fd1c53a3c32599ee63f7ce129da3561d4a3d89d92a29564a0c4d0cfa",
-            "mtime": "2026-12-01T07:06:26+08:00"
+            "size": 7833,
+            "sha256": "fe9c78c1672ca5fe1c3f0378fd84bc1007e9c8bafd07499c68827cb12cb869ef",
+            "mtime": "2026-12-11T17:54:18+08:00"
         },
         "views/pages/issue-csat.php": {
             "size": 2021,

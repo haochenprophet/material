@@ -49,7 +49,7 @@ if ($uid < 1) {
     return;
 }
 ?>
-<section class="service-panel">
+<section class="service-panel issue-board-filter-panel">
   <div class="section-head"><h2>筛选</h2><span>看板只展示未关闭问题</span></div>
   <form method="get" action="<?= Cui::url('/issues/board') ?>" class="cat-filter">
     <div class="filter-group"><span>搜索</span><input class="input" name="q" value="<?= CuiHtml::e($filters['q']) ?>" placeholder="问题号/标题/描述"></div>
