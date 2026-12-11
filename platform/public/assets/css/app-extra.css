@@ -2173,3 +2173,11 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 .verify-close-card .btn-primary{width:100%}
 .verify-close-card .hint{margin:0;font-size:10px;line-height:1.6;color:#64748b}
 @media(max-width:760px){.verify-close-card{padding:12px}.verify-close-card .rich-editor:not(.is-compact) .rich-canvas{min-height:112px}}
+
+/* 维度内部短字段：按字段数精确均分，右侧与整行边界对齐 */
+@media(min-width:981px){
+  .issue-track-page .issue-5w2h-grid>.issue-dim[data-dim="how_much"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .issue-track-page .issue-5w2h-grid>.issue-dim[data-dim="where"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .issue-track-page .issue-5w2h-grid>.issue-dim[data-dim="when"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .issue-track-page .issue-5w2h-grid>.issue-dim[data-dim="who"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

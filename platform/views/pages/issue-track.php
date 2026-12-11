@@ -121,7 +121,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
     <?= Cui::csrfField() ?><input type="hidden" name="action" value="save_5w2h"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
     <div class="issue-5w2h-grid">
       <?php foreach (Issue5W2H::DIMENSIONS as $dimKey => $dim): ?>
-        <fieldset class="issue-dim">
+        <fieldset class="issue-dim" data-dim="<?= CuiHtml::e((string) $dimKey) ?>">
           <legend><?= CuiHtml::e((string) $dim['label']) ?><em><?= CuiHtml::e((string) $dim['hint']) ?></em></legend>
           <?php foreach ($dim['fields'] as $field): if (!isset($fieldMeta[$field])) { continue; } [$label, $kind, $hint] = $fieldMeta[$field]; $value = (string) ($w[$field] ?? ''); ?>
             <?php $wideField = $kind === 'textarea' || $kind === 'text'; ?>
