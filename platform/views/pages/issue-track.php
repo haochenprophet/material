@@ -218,16 +218,18 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
 <?php if ($isAdmin): ?>
 <section class="service-panel">
   <div class="section-head"><h2>验证与闭环</h2><span>验证通过后才能正常关闭；管理员可强制关闭并留痕</span></div>
-  <div class="issue-track-bottom">
-    <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">
+  <div class="verify-close-stack">
+    <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form verify-close-card">
       <?= Cui::csrfField() ?><input type="hidden" name="action" value="verify"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
-      <label class="field"><span>登记验证结果</span><select class="input" name="verify_result"><option value="passed">验证通过</option><option value="failed">验证未通过</option></select></label>
-      <label class="field"><span>验证说明</span><?php $renderTrackRich('verify_note', '', '验证口径、样本、截图或报告', 2); ?></label>
+      <div class="verify-close-head"><h3>登记验证结果</h3><p>先选择验证结论，再填写验证口径、样本与证据</p></div>
+      <label class="field verify-close-field"><span>验证结论</span><select class="input" name="verify_result"><option value="passed">验证通过</option><option value="failed">验证未通过</option></select></label>
+      <label class="field verify-close-field"><span>验证说明</span><?php $renderTrackRich('verify_note', '', '验证口径、样本、截图或报告', 3); ?></label>
       <button class="btn btn-primary" type="submit">登记验证</button>
     </form>
-    <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form">
+    <form method="post" action="<?= Cui::url('/issues') ?>" class="issue-side-form verify-close-card">
       <?= Cui::csrfField() ?><input type="hidden" name="action" value="close_5w2h"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
-      <label class="field"><span>闭环备注</span><?php $renderTrackRich('closure_note', '', '关闭依据、后续跟进', 3); ?></label>
+      <div class="verify-close-head"><h3>闭环备注</h3><p>记录关闭依据、后续跟进，以及是否强制关闭</p></div>
+      <label class="field verify-close-field"><span>备注内容</span><?php $renderTrackRich('closure_note', '', '关闭依据、后续跟进', 3); ?></label>
       <label class="check-line"><input type="checkbox" name="force" value="1"> 门禁未通过时强制关闭（留痕）</label>
       <button class="btn btn-primary" type="submit">闭环问题</button>
       <p class="hint">当前闭环质量 <?= (int) $closure['score'] ?>%；<?= $gate['ok'] ? '门禁已通过' : '门禁未通过：' . CuiHtml::e(implode('、', $gate['missing'])) ?></p>
