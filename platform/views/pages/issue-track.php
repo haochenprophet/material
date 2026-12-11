@@ -116,7 +116,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
 </section>
 
 <section class="service-panel">
-  <div class="section-head"><h2>5W2H 问题画像</h2><span>七维完整度 <?= (int) $comp['score'] ?>% · 7 个维度逐行展开，每个 W / H 独占一行 · 点击输入框显示格式工具</span><?php if ((string) $issue['state'] === 'open'): ?><button class="btn btn-primary btn-sm" type="submit" form="issue5w2hForm">保存 5W2H</button><?php endif; ?></div>
+  <div class="section-head"><h2>5W2H 问题画像</h2><span>七维完整度 <?= (int) $comp['score'] ?>% · 7 个维度逐行展开，每个 W / H 独占一行 · 长文本字段占满整行并提供格式工具</span><?php if ((string) $issue['state'] === 'open'): ?><button class="btn btn-primary btn-sm" type="submit" form="issue5w2hForm">保存 5W2H</button><?php endif; ?></div>
   <form method="post" action="<?= Cui::url('/issues') ?>" id="issue5w2hForm" class="issue-5w2h-form<?= (string) $issue['state'] === 'closed' ? ' is-readonly' : '' ?>">
     <?= Cui::csrfField() ?><input type="hidden" name="action" value="save_5w2h"><input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
     <div class="issue-5w2h-grid">
@@ -124,7 +124,7 @@ if ($error !== null) { echo '<div class="alert alert-error" role="alert">' . Cui
         <fieldset class="issue-dim">
           <legend><?= CuiHtml::e((string) $dim['label']) ?><em><?= CuiHtml::e((string) $dim['hint']) ?></em></legend>
           <?php foreach ($dim['fields'] as $field): if (!isset($fieldMeta[$field])) { continue; } [$label, $kind, $hint] = $fieldMeta[$field]; $value = (string) ($w[$field] ?? ''); ?>
-            <label class="field"><span><?= CuiHtml::e($shortFieldLabel($label)) ?></span>
+            <label class="field<?= $kind === 'textarea' ? ' field-wide' : '' ?>"><span><?= CuiHtml::e($shortFieldLabel($label)) ?></span>
               <?php if ($kind === 'textarea'): ?><?php $renderTrackRich($field, $value, $hint, 3); ?>
               <?php elseif ($kind === 'datetime'): $dt = $value !== '' ? date('Y-m-d\TH:i', strtotime($value) ?: time()) : ''; ?><input class="input" type="datetime-local" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($dt) ?>">
               <?php elseif ($kind === 'number'): ?><input class="input" type="number" step="0.01" min="0" name="<?= CuiHtml::e($field) ?>" value="<?= CuiHtml::e($value) ?>">
