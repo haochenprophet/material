@@ -57,6 +57,8 @@ ui_check('提报页为分区卡片布局', str_contains($newPage, 'issue-new-lay
 ui_check('提报页含实时 5W2H 完整度', str_contains($newPage, 'issueNewProgress') && str_contains($newPage, 'aria-valuenow') && str_contains($newPage, 'Cui::cspNonce()'));
 ui_check('提报页无内联事件（CSP 友好）', !str_contains($newPage, 'onclick=') && !str_contains($newPage, 'onchange='));
 ui_check('提报页标注分诊必填维度', str_contains($newPage, '进入分诊必填') && str_contains($newPage, 'data-dim="what"'));
+$newCss = (string) file_get_contents(PLATFORM_PATH . '/public/assets/css/app-extra.css');
+ui_check('提报页 5W2H 七行大输入', str_contains($newPage, 'issue-new-dims') && str_contains($newCss, '.issue-new-dims{display:flex !important;flex-direction:column;gap:12px') && str_contains($newCss, '.issue-new-dims .issue-dim{display:block !important;width:100%') && str_contains($newCss, '.issue-new-dims .issue-dim .rich-canvas{min-height:132px !important'));
 
 $tracePage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-trace.php');
 $traceTable = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-trace-table.php');

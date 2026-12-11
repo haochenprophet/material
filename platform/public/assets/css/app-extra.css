@@ -2326,3 +2326,26 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 .issue-board-kpis .kpi span{font-size:9.5px;line-height:1.25}
 .issue-board-kpis .kpi em{font-size:8.5px;line-height:1.2;margin-top:1px}
 @media(max-width:640px){.issue-board-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.issue-board-kpis .kpi{padding:6px 8px}.issue-board-kpis .kpi b{font-size:16px}}
+
+/* 提报问题 5W2H：参考追踪页，七个维度各占一整行并扩大输入区 */
+.issue-new-dims{display:flex !important;flex-direction:column;gap:12px;margin-top:0}
+.issue-new-dims .issue-dim{display:block !important;width:100%;grid-row:auto !important;padding:13px 15px}
+.issue-new-dims .issue-dim .field,
+.issue-new-dims .issue-dim .rich-editor{width:100%}
+.issue-new-dims .issue-dim .rich-canvas{min-height:132px;max-height:260px}
+.issue-new-dims .issue-dim .rich-toolbar{display:flex}
+.issue-new-dims .issue-field-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.issue-new-dims .issue-dim[data-dim="who"] .issue-field-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.issue-new-dims .issue-dim[data-dim="how_much"] .issue-field-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.issue-new-dims .issue-dim legend{margin-bottom:2px}
+.issue-new-dims .issue-dim .field+.field{margin-top:8px}
+@media(max-width:760px){
+  .issue-new-dims .issue-dim{padding:12px}
+  .issue-new-dims .issue-dim .rich-canvas{min-height:112px}
+  .issue-new-dims .issue-field-row,
+  .issue-new-dims .issue-dim[data-dim="who"] .issue-field-row,
+  .issue-new-dims .issue-dim[data-dim="how_much"] .issue-field-row{grid-template-columns:1fr}
+}
+
+.issue-new-dims .issue-dim .rich-canvas{min-height:132px !important}
+@media(max-width:760px){.issue-new-dims .issue-dim .rich-canvas{min-height:112px !important}}
