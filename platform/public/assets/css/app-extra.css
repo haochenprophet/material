@@ -2349,3 +2349,33 @@ a.cui-timeline-title:hover{color:#0066cc;text-decoration:underline}
 
 .issue-new-dims .issue-dim .rich-canvas{min-height:132px !important}
 @media(max-width:760px){.issue-new-dims .issue-dim .rich-canvas{min-height:112px !important}}
+
+/* 问题报告：KPI 可点击 + 高度压缩 15% */
+.issue-report-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.issue-report-kpis .kpi{position:relative;display:block;padding:7px 10px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s,background .15s,transform .15s;min-height:0}
+.issue-report-kpis .kpi:hover,.issue-report-kpis .kpi:focus-visible{border-color:#93c5fd;background:#f8fbff;box-shadow:0 6px 16px rgba(15,23,42,.06);text-decoration:none;transform:translateY(-1px)}
+.issue-report-kpis .kpi.is-active{border-color:#0066cc;background:#eff6ff;box-shadow:0 0 0 1px #0066cc inset}
+.issue-report-kpis .kpi b{font-size:18px;line-height:1.15}
+.issue-report-kpis .kpi span{font-size:9.5px;line-height:1.3;padding-right:12px}
+.issue-report-kpis .kpi em{font-size:8.5px;line-height:1.2;margin-top:1px}
+.issue-report-kpi-go{position:absolute;right:8px;bottom:7px;font-style:normal;font-size:11px;color:#93c5fd;opacity:.45;transition:opacity .15s}
+.issue-report-kpi:hover .issue-report-kpi-go,.issue-report-kpi:focus-visible .issue-report-kpi-go,.issue-report-kpi.is-active .issue-report-kpi-go{opacity:1}
+@media(max-width:900px){.issue-report-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.issue-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 问题报告：点击 KPI 后的对应问题明细 */
+.issue-report-metric .section-head{align-items:center;flex-wrap:wrap;gap:8px}
+.issue-report-metric .section-head h2{font-size:15px}
+.issue-report-metric .section-head>span{font-size:10.5px;color:#64748b}
+.issue-report-metric .filter-actions{margin-top:10px}
+.issue-report-metric-table{font-size:11.5px}
+.issue-report-metric-table th{white-space:nowrap}
+.issue-report-metric-table td{vertical-align:middle}
+.issue-report-metric-no{font-weight:800;white-space:nowrap}
+.issue-report-metric-title{display:block;font-weight:700;color:#0f172a;line-height:1.4}
+.issue-report-metric-title:hover{color:#0066cc}
+.issue-report-metric-table small{display:block;margin-top:2px;font-size:9px;color:#64748b}
+.issue-report-trace-bad,.issue-report-trace-key{display:inline-block;margin-left:4px;padding:1px 4px;border-radius:4px;font-size:8.5px;font-weight:800;white-space:nowrap}
+.issue-report-trace-bad{background:#fef2f2;color:#b91c1c}
+.issue-report-trace-key{background:#fffbeb;color:#b45309}
+@media(max-width:760px){.issue-report-metric-table{min-width:760px}}

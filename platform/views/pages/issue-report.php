@@ -55,22 +55,79 @@ if ($report === null) {
     return;
 }
 ?>
+<?php
+$reportMetric = trim((string) ($_GET['metric'] ?? ''));
+$reportMetricMeta = [
+    'total' => ['label' => '问题总数', 'sub' => '最近可见的全部问题', 'kind' => 'all', 'filter' => [], 'issues' => '/issues?status='],
+    'open' => ['label' => '未关闭', 'sub' => '当前仍未关闭的问题', 'kind' => 'all', 'filter' => ['status' => 'open'], 'issues' => '/issues?status=open'],
+    'closed' => ['label' => '已闭环', 'sub' => '最近周期内已闭环的问题', 'kind' => 'all', 'filter' => ['status' => 'closed'], 'issues' => '/issues?status=closed'],
+    'overdue' => ['label' => 'SLA 超时', 'sub' => '已超过 SLA 截止时间的问题', 'kind' => 'all', 'filter' => ['overdue' => '1'], 'issues' => '/issues?overdue=1'],
+    'w5h2' => ['label' => '5W2H 平均完整度', 'sub' => '完整度低于 100% 的问题', 'kind' => 'w5h2_incomplete', 'filter' => [], 'issues' => '/issues?completeness=incomplete'],
+    'closure' => ['label' => '闭环质量均分', 'sub' => '闭环质量低于 100% 的问题', 'kind' => 'closure_incomplete', 'filter' => [], 'issues' => '/issues?status=verifying'],
+    'gap' => ['label' => '未填 5W2H', 'sub' => '5W2H 完整度为 0 的问题', 'kind' => 'missing', 'filter' => ['completeness' => 'missing'], 'issues' => '/issues?completeness=missing'],
+    'reopen' => ['label' => '重开问题', 'sub' => '重开次数大于 0 的问题', 'kind' => 'reopened', 'filter' => [], 'issues' => '/issues?status='],
+    'trace' => ['label' => 'Trace 行数', 'sub' => '已有 Trace 行的问题', 'kind' => 'trace_any', 'filter' => [], 'issues' => '/issues/trace'],
+    'trace_rate' => ['label' => 'Trace 完成率', 'sub' => 'Trace 尚未全部完成的问题', 'kind' => 'trace_incomplete', 'filter' => [], 'issues' => '/issues/trace'],
+    'trace_blocked' => ['label' => 'Trace 阻塞', 'sub' => '存在阻塞 Trace 项的问题', 'kind' => 'trace_blocked', 'filter' => [], 'issues' => '/issues/trace?trace=blocked'],
+    'trace_key' => ['label' => 'Trace 关键项', 'sub' => '存在关键 Trace 项的问题', 'kind' => 'trace_key', 'filter' => [], 'issues' => '/issues/trace?trace=key'],
+];
+if (!isset($reportMetricMeta[$reportMetric])) { $reportMetric = ''; }
+$reportMetricUrl = fn (string $key): string => Cui::url('/issues/report?days=' . $days . '&metric=' . $key) . '#metric-detail';
+?>
 <div class="issue-report-range"><?= $rangeLinks ?></div>
-<div class="kpis issue-kpis">
-  <div class="kpi"><b><?= (int) $report['total'] ?></b><span>问题总数</span><em>total</em></div>
-  <div class="kpi"><b><?= (int) $report['open'] ?></b><span>未关闭</span><em>open</em></div>
-  <div class="kpi"><b><?= (int) $report['closed'] ?></b><span>已闭环</span><em>closed</em></div>
-  <div class="kpi"><b><?= (int) $report['overdue'] ?></b><span>SLA 超时</span><em>overdue</em></div>
-  <div class="kpi"><b><?= (int) $report['avg_completeness'] ?>%</b><span>5W2H 平均完整度</span><em>w5h2</em></div>
-  <div class="kpi"><b><?= (int) $report['avg_closure_quality'] ?>%</b><span>闭环质量均分</span><em>closure</em></div>
-  <div class="kpi"><b><?= (int) $report['missing_w5h2'] ?></b><span>未填 5W2H</span><em>gap</em></div>
-  <div class="kpi"><b><?= (int) $report['reopened'] ?></b><span>重开问题</span><em>reopen</em></div>
-  <div class="kpi"><b><?= (int) $report['trace_total'] ?></b><span>Trace 行数</span><em>trace</em></div>
-  <div class="kpi"><b><?= (int) $report['trace_done_rate'] ?>%</b><span>Trace 完成率</span><em>trace</em></div>
-  <div class="kpi"><b><?= (int) $report['trace_blocked'] ?></b><span>Trace 阻塞</span><em>trace</em></div>
-  <div class="kpi"><b><?= (int) $report['trace_key'] ?></b><span>Trace 关键项</span><em>trace</em></div>
+<?php
+$renderReportKpi = static function (string $key, string $value, string $label, string $code) use ($report, $reportMetric, $reportMetricUrl): string {
+    $active = $reportMetric === $key;
+    return '<a class="kpi issue-report-kpi' . ($active ? ' is-active' : '') . '" href="' . $reportMetricUrl($key) . '"' . ($active ? ' aria-current="true"' : '') . '>'
+        . '<b>' . CuiHtml::e($value) . '</b><span>' . CuiHtml::e($label) . '</span><em>' . CuiHtml::e($code) . '</em>'
+        . '<i class="issue-report-kpi-go" aria-hidden="true">→</i></a>';
+};
+?>
+<div class="kpis issue-kpis issue-report-kpis">
+  <?= $renderReportKpi('total', (string) (int) $report['total'], '问题总数', 'total') ?>
+  <?= $renderReportKpi('open', (string) (int) $report['open'], '未关闭', 'open') ?>
+  <?= $renderReportKpi('closed', (string) (int) $report['closed'], '已闭环', 'closed') ?>
+  <?= $renderReportKpi('overdue', (string) (int) $report['overdue'], 'SLA 超时', 'overdue') ?>
+  <?= $renderReportKpi('w5h2', (int) $report['avg_completeness'] . '%', '5W2H 平均完整度', 'w5h2') ?>
+  <?= $renderReportKpi('closure', (int) $report['avg_closure_quality'] . '%', '闭环质量均分', 'closure') ?>
+  <?= $renderReportKpi('gap', (string) (int) $report['missing_w5h2'], '未填 5W2H', 'gap') ?>
+  <?= $renderReportKpi('reopen', (string) (int) $report['reopened'], '重开问题', 'reopen') ?>
+  <?= $renderReportKpi('trace', (string) (int) $report['trace_total'], 'Trace 行数', 'trace') ?>
+  <?= $renderReportKpi('trace_rate', (int) $report['trace_done_rate'] . '%', 'Trace 完成率', 'trace') ?>
+  <?= $renderReportKpi('trace_blocked', (string) (int) $report['trace_blocked'], 'Trace 阻塞', 'trace') ?>
+  <?= $renderReportKpi('trace_key', (string) (int) $report['trace_key'], 'Trace 关键项', 'trace') ?>
 </div>
-
+<?php if ($reportMetric !== ''): $metric = $reportMetricMeta[$reportMetric]; $metricKind = $metric['kind']; $metricRows = $repo->listForUser($uid, $role, (array) $metric['filter'], 5000); $metricCutoff = strtotime('-' . $days . ' days'); $metricIds = array_map(static fn (array $r): int => (int) $r['id'], $metricRows); $metricW = $repo->w5h2Map($metricIds); $metricRows = array_values(array_filter($metricRows, static function (array $row) use ($metricKind, $metricW, $metricCutoff): bool { $created = strtotime((string) ($row['created_at'] ?? '')); if ($metricCutoff > 0 && $created > 0 && $created < $metricCutoff) { return false; } $id = (int) $row['id']; $w = $metricW[$id] ?? []; $comp = (int) ($w['completeness'] ?? $row['w5h2_completeness'] ?? 0); $closure = (int) ($w['closure_quality'] ?? 0); $traceTotal = (int) ($row['trace_total'] ?? 0); $traceDone = (int) ($row['trace_done'] ?? 0); $traceBlocked = (int) ($row['trace_blocked'] ?? 0); $traceKey = (int) ($row['trace_key'] ?? 0); return match ($metricKind) { 'w5h2_incomplete' => $comp < 100, 'closure_incomplete' => $closure < 100, 'missing' => $comp === 0, 'reopened' => (int) ($row['reopen_count'] ?? 0) > 0, 'trace_any' => $traceTotal > 0, 'trace_incomplete' => $traceTotal > 0 && $traceDone < $traceTotal, 'trace_blocked' => $traceBlocked > 0, 'trace_key' => $traceKey > 0, default => true }; })); ?>
+<section class="service-panel issue-report-metric" id="metric-detail">
+  <div class="section-head">
+    <h2><?= CuiHtml::e($metric['label']) ?> · 对应问题</h2>
+    <span>最近 <?= (int) $days ?> 天 · <?= count($metricRows) ?> 个问题</span>
+    <a class="btn btn-sm" href="<?= Cui::url('/issues/report?days=' . (int) $days) ?>">收起明细</a>
+  </div>
+  <p class="hint"><?= CuiHtml::e($metric['sub']) ?>。点击问题号或标题进入详情，或继续在问题中心筛选。</p>
+  <?php if ($metricRows === []): ?>
+    <div class="issue-empty"><h3>当前指标没有匹配问题</h3><p>可以调整统计周期，或前往问题中心查看全部问题。</p></div>
+  <?php else: ?>
+    <div class="table-wrap"><table class="data-table issue-report-metric-table">
+      <thead><tr><th>问题号</th><th>标题</th><th>状态</th><th>SLA</th><th>5W2H</th><th>Trace</th><th></th></tr></thead>
+      <tbody>
+      <?php foreach ($metricRows as $row): $rowId = (int) $row['id']; $rowW = $metricW[$rowId] ?? []; $rowComp = (int) ($rowW['completeness'] ?? $row['w5h2_completeness'] ?? 0); $rowTotal = (int) ($row['trace_total'] ?? 0); $rowDone = (int) ($row['trace_done'] ?? 0); $rowBlocked = (int) ($row['trace_blocked'] ?? 0); $rowKey = (int) ($row['trace_key'] ?? 0); ?>
+        <tr>
+          <td><a class="issue-report-metric-no" href="<?= Cui::url('/issues/' . $rowId) ?>"><?= CuiHtml::e((string) $row['issue_no']) ?></a></td>
+          <td><a class="issue-report-metric-title" href="<?= Cui::url('/issues/' . $rowId) ?>"><?= CuiHtml::e((string) $row['title']) ?></a><small><?= CuiHtml::e((string) ($row['type_label'] ?? '')) ?> · <?= CuiHtml::e((string) ($row['scope_label'] ?? '')) ?></small></td>
+          <td><span class="badge<?= (string) ($row['state'] ?? '') === 'closed' ? ' badge-ok' : ((string) ($row['status_code'] ?? '') === 'triage' ? ' badge-warn' : ' badge-blue') ?>"><?= CuiHtml::e((string) ($row['status_label'] ?? '')) ?></span></td>
+          <td><?= !empty($row['sla_due_at']) ? CuiHtml::e((string) $row['sla_due_at']) : '—' ?></td>
+          <td><b><?= $rowComp ?>%</b></td>
+          <td><?php if ($rowTotal === 0): ?>—<?php else: ?><?= $rowDone ?>/<?= $rowTotal ?><?php if ($rowBlocked > 0): ?><span class="issue-report-trace-bad">阻塞 <?= $rowBlocked ?></span><?php endif; ?><?php if ($rowKey > 0): ?><span class="issue-report-trace-key">关键 <?= $rowKey ?></span><?php endif; ?><?php endif; ?></td>
+          <td><a class="btn btn-sm" href="<?= Cui::url('/issues/' . $rowId) ?>">打开</a></td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table></div>
+  <?php endif; ?>
+  <div class="filter-actions"><a class="btn btn-sm" href="<?= Cui::url((string) $metric['issues']) ?>">在问题中心继续筛选</a></div>
+</section>
+<?php endif; ?>
 <?php $dailyAll = array_values(array_filter($dailyMetrics, static fn (array $m): bool => (string) ($m['scope_key'] ?? '') === 'all' && (string) ($m['issue_type'] ?? '') === 'all')); ?>
 <section class="service-panel">
   <div class="section-head"><h2>日指标预聚合</h2><span>最近 14 天 · 打开/关闭/超时/首响/解决</span></div>

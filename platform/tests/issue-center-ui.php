@@ -101,6 +101,7 @@ ui_check('详情页含 Trace 摘要与二级导航', str_contains($detailBody, '
 ui_check('追踪/Trace 页含二级导航', str_contains($trackBody, 'issue-subnav.php') && str_contains($tracePage, 'issue-subnav.php'));
 ui_check('列表页含 Trace 徽标', str_contains($list, 'issue-trace-chip'));
 $reportPage = (string) file_get_contents(PLATFORM_PATH . '/views/pages/issue-report.php');
+ui_check('问题报告 KPI 可点击并展示对应问题', str_contains($reportPage, 'issue-report-kpis') && str_contains($reportPage, 'metric-detail') && str_contains($reportPage, 'reportMetricMeta') && str_contains($reportPage, 'w5h2Map') && substr_count($reportPage, '$renderReportKpi(') >= 12 && str_contains($timelineCss, '.issue-report-kpis .kpi{position:relative;display:block;padding:7px 10px') && str_contains($timelineCss, '.issue-report-metric-table'));
 ui_check('报告页含 Trace 指标', str_contains($reportPage, 'trace_done_rate') && str_contains($reportPage, 'Trace 执行'));
 
 $tabs = (string) file_get_contents(PLATFORM_PATH . '/views/components/issue-tabs.php');
